@@ -10,6 +10,12 @@ import com.aionemu.commons.configuration.Property;
 public class WorldConfig {
 
 	/**
+	 * Centralized comma-separated list of enabled maps (ID, name_en, or cName from world_maps.xml).
+	 */
+	@Property(key = "gameserver.world.enabled_maps", defaultValue = "tiamaranta_mesa")
+	public static String ENABLED_MAPS;
+
+	/**
 	 * World region size
 	 */
 	@Property(key = "gameserver.world.region.size", defaultValue = "128")

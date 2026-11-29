@@ -1,6 +1,5 @@
 package com.aionemu.gameserver.services.event;
 
-import java.time.LocalDateTime;
 import java.time.ZonedDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -18,18 +17,11 @@ import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.team.TeamMember;
 import com.aionemu.gameserver.model.team.TemporaryPlayerTeam;
 import com.aionemu.gameserver.model.templates.Guides.GuideTemplate;
-import com.aionemu.gameserver.model.templates.QuestTemplate;
 import com.aionemu.gameserver.model.templates.event.EventTemplate;
 import com.aionemu.gameserver.model.templates.event.InventoryDrop;
-import com.aionemu.gameserver.model.templates.quest.QuestCategory;
 import com.aionemu.gameserver.model.templates.spawns.Spawn;
 import com.aionemu.gameserver.model.templates.spawns.SpawnMap;
 import com.aionemu.gameserver.model.templates.spawns.SpawnTemplate;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_ACTION;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_ACTION.ActionType;
-import com.aionemu.gameserver.questEngine.model.QuestState;
-import com.aionemu.gameserver.questEngine.model.QuestStatus;
-import com.aionemu.gameserver.services.QuestService;
 import com.aionemu.gameserver.services.RespawnService;
 import com.aionemu.gameserver.services.item.ItemPacketService.ItemAddType;
 import com.aionemu.gameserver.services.item.ItemPacketService.ItemUpdateType;
@@ -40,7 +32,6 @@ import com.aionemu.gameserver.spawnengine.SpawnEngine;
 import com.aionemu.gameserver.spawnengine.TemporarySpawnEngine;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
-import com.aionemu.gameserver.utils.time.ServerTime;
 import com.aionemu.gameserver.world.World;
 import com.aionemu.gameserver.world.WorldMap;
 import com.aionemu.gameserver.world.WorldMapInstance;
@@ -82,8 +73,10 @@ public class Event {
 			Config.load();
 		if (eventTemplate.getSpawns() != null && eventTemplate.getSpawns().size() > 0) {
 			for (SpawnMap map : eventTemplate.getSpawns().getTemplates()) {
-				byte difficultId = 0;
 				WorldMap worldMap = World.getInstance().getWorldMap(map.getMapId());
+				if (worldMap == null)
+					continue;
+				byte difficultId = 0;
 				for (Spawn spawn : map.getSpawns()) {
 					spawn.setEventTemplate(eventTemplate);
 					if (spawn.isCustom())
@@ -137,7 +130,10 @@ public class Event {
 			TemporarySpawnEngine.unregister(eventTemplate);
 			int[] count = { 0 };
 			for (SpawnMap map : eventTemplate.getSpawns().getTemplates()) {
-				World.getInstance().getWorldMap(map.getMapId()).forEachObject(o -> {
+				WorldMap worldMap = World.getInstance().getWorldMap(map.getMapId());
+				if (worldMap == null)
+					continue;
+				worldMap.forEachObject(o -> {
 					SpawnTemplate spawn = o.getSpawn();
 					if (spawn != null && eventTemplate.equals(spawn.getEventTemplate())) {
 						o.getController().deleteIfAliveOrCancelRespawn();
@@ -194,7 +190,6 @@ public class Event {
 	}
 
 	public void onPlayerLogin(Player player) {
-		startOrMaintainQuests(player);
 		if (eventTemplate.getLoginMessage() != null && !eventTemplate.getLoginMessage().isEmpty())
 			PacketSendUtility.sendMessage(player, eventTemplate.getLoginMessage());
 	}
@@ -222,47 +217,6 @@ public class Event {
 	public void onPvpKill(Player killer, Player victim) {
 		if (eventBuffHandler != null)
 			eventBuffHandler.onPvpKill(killer, victim);
-	}
-
-	private void startOrMaintainQuests(Player player) {
-		for (int startableQuestId : eventTemplate.getStartableQuests()) {
-			if (isAllowedToStartEventQuest(player, startableQuestId)) {
-				QuestState qs = player.getQuestStateList().getQuestState(startableQuestId);
-				if (qs == null) {
-					qs = new QuestState(startableQuestId, QuestStatus.START);
-					player.getQuestStateList().addQuest(startableQuestId, qs);
-					PacketSendUtility.sendPacket(player, new SM_QUEST_ACTION(ActionType.ADD, qs));
-				} else if (qs.getStatus() != QuestStatus.START && qs.getCompleteCount() > 0 && eventTemplate.getStartDate() != null) {
-					LocalDateTime completeTime = ServerTime.atDate(qs.getLastCompleteTime()).toLocalDateTime();
-					if (eventTemplate.getStartDate().isAfter(completeTime)) { // quest was last completed on a previous event, reset & restart it
-						ActionType actionType = qs.getStatus() == QuestStatus.COMPLETE ? ActionType.ADD : ActionType.UPDATE;
-						qs.setStatus(QuestStatus.START);
-						qs.setQuestVar(0);
-						qs.setCompleteCount(0);
-						qs.setRewardGroup(null);
-						PacketSendUtility.sendPacket(player, new SM_QUEST_ACTION(actionType, qs));
-					}
-				}
-			}
-		}
-		for (int maintainableQuestId : eventTemplate.getMaintainableQuests()) {
-			QuestState qs = player.getQuestStateList().getQuestState(maintainableQuestId);
-			if (qs != null && qs.getCompleteCount() > 0 && isAllowedToStartEventQuest(player, maintainableQuestId)) {
-				LocalDateTime completeTime = ServerTime.atDate(qs.getLastCompleteTime()).toLocalDateTime();
-				if (eventTemplate.getStartDate().isAfter(completeTime)) { // quest was last completed on a previous event, reset it
-					qs.setCompleteCount(0);
-				}
-			}
-		}
-	}
-
-	private boolean isAllowedToStartEventQuest(Player player, int questId) {
-		QuestTemplate template = DataManager.QUEST_DATA.getQuestById(questId);
-		if (template.getCategory() != QuestCategory.EVENT)
-			return false;
-		if (!QuestService.checkStartConditions(player, questId, false, 0, true, true, false))
-			return false;
-		return true;
 	}
 
 	private void despawnNonEventSpawns(int npcId, WorldMap worldMap) {

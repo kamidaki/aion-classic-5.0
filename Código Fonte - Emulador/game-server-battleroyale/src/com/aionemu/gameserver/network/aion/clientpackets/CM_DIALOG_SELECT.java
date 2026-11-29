@@ -12,14 +12,10 @@ import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
-import com.aionemu.gameserver.model.templates.QuestTemplate;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
 import com.aionemu.gameserver.network.aion.AionConnection.State;
-import com.aionemu.gameserver.questEngine.QuestEngine;
-import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.services.ClassChangeService;
 import com.aionemu.gameserver.services.DialogService;
-import com.aionemu.gameserver.services.QuestService;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.audit.AuditLogger;
 
@@ -73,35 +69,6 @@ public class CM_DIALOG_SELECT extends AionClientPacket {
 		}
 
 		if (targetObjectId == 0 || targetObjectId == player.getObjectId()) {
-			QuestTemplate questTemplate = DataManager.QUEST_DATA.getQuestById(questId);
-			if (questTemplate == null)
-				return;
-
-			QuestEnv env = new QuestEnv(null, player, questId, dialogActionId);
-			if (questTemplate.isCanReport()) {
-				switch (dialogActionId) {
-					case SELECTED_QUEST_AUTO_REWARD:
-					case SELECTED_QUEST_AUTO_REWARD1:
-					case SELECTED_QUEST_AUTO_REWARD2:
-					case SELECTED_QUEST_AUTO_REWARD3:
-					case SELECTED_QUEST_AUTO_REWARD4:
-					case SELECTED_QUEST_AUTO_REWARD5:
-					case SELECTED_QUEST_AUTO_REWARD6:
-					case SELECTED_QUEST_AUTO_REWARD7:
-					case SELECTED_QUEST_AUTO_REWARD8:
-					case SELECTED_QUEST_AUTO_REWARD9:
-					case SELECTED_QUEST_AUTO_REWARD10:
-					case SELECTED_QUEST_AUTO_REWARD11:
-					case SELECTED_QUEST_AUTO_REWARD12:
-					case SELECTED_QUEST_AUTO_REWARD13:
-					case SELECTED_QUEST_AUTO_REWARD14:
-					case SELECTED_QUEST_AUTO_REWARD15:
-						QuestService.finishQuest(env);
-						return;
-				}
-			}
-			if (QuestEngine.getInstance().onDialog(env))
-				return;
 			if (questId == 1010 || questId == 2010 || (CustomConfig.ENABLE_SIMPLE_2NDCLASS && (questId == 1006 || questId == 2008)))
 				ClassChangeService.changeClassToSelection(player, dialogActionId);
 			return;

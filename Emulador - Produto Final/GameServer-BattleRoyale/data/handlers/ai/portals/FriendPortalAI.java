@@ -27,8 +27,7 @@ public class FriendPortalAI extends NpcAI {
 		SummonedHouseNpc me = (SummonedHouseNpc) getOwner();
 		int playerOwner = me.getCreator().getOwnerId();
 
-		boolean allowed = playerOwner == 0 || player.getObjectId() == playerOwner || player.getFriendList().getFriend(playerOwner) != null
-			|| (player.getLegion() != null && player.getLegion().isMember(playerOwner));
+		boolean allowed = playerOwner == 0 || player.getObjectId() == playerOwner || player.getFriendList().getFriend(playerOwner) != null;
 
 		if (allowed) {
 			PacketSendUtility.sendPacket(player, new SM_FRIEND_LIST()); // client needs friendlist info to list entries in housing friendlist

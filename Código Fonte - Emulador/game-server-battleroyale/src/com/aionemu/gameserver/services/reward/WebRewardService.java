@@ -18,16 +18,11 @@ import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.items.ItemId;
 import com.aionemu.gameserver.model.templates.rewards.RewardEntryItem;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_ACTION;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_ACTION.ActionType;
-import com.aionemu.gameserver.questEngine.model.QuestState;
-import com.aionemu.gameserver.questEngine.model.QuestStatus;
 import com.aionemu.gameserver.services.item.ItemService;
 import com.aionemu.gameserver.services.mail.SystemMailService;
 import com.aionemu.gameserver.services.teleport.TeleportService;
 import com.aionemu.gameserver.utils.ChatUtil;
 import com.aionemu.gameserver.utils.PacketSendUtility;
-import com.aionemu.gameserver.utils.PositionUtil;
 
 /**
  * @author KID, Neon
@@ -104,38 +99,14 @@ public class WebRewardService {
 		}
 
 		public static boolean reward(Player player) {
-			if (!player.getCommonData().isDaeva()) {
-				if (!pendingAscension.add(player.getObjectId()))
-					return false;
-				if (player.getLevel() < 9)
-					player.getCommonData().setLevel(9); // reaching level 9 starts the ascension quest
-				int questNpcId = player.getRace() == Race.ELYOS ? 790001 : 203550; // Pernos / Munin
-				int questId = player.getRace() == Race.ELYOS ? 1006 : 2008;
-				int questVar = player.getRace() == Race.ELYOS ? 5 : 6;
-				QuestState qs = player.getQuestStateList().getQuestState(questId);
-				if (qs.getStatus() != QuestStatus.REWARD) { // class selection is complete at this point
-					if (qs.getStatus() == QuestStatus.COMPLETE) { // if player switched back to a starting class (GM command or DB change)
-						qs.setStatus(QuestStatus.START);
-						PacketSendUtility.sendPacket(player, new SM_QUEST_ACTION(ActionType.ADD, qs));
-					}
-					if (qs.getQuestVars().getQuestVars() != questVar)
-						qs.setQuestVar(questVar);
-					PacketSendUtility.sendPacket(player, new SM_QUEST_ACTION(ActionType.UPDATE, qs));
-				}
-				VisibleObject questNpc = player.getKnownList().findObject(o -> o.get() instanceof Npc npc && npc.getNpcId() == questNpcId);
-				if (questNpc == null || PositionUtil.getDistance(player, questNpc) >= 20)
-					TeleportService.sendTeleportRequest(player, questNpcId); // completing the quest (updates daeva status) calls the reward method again
-			} else {
-				int maxLevel = DataManager.PLAYER_EXPERIENCE_TABLE.getMaxLevel() - 1; // max is 66
-				if (player.getLevel() >= maxLevel)
-					return false;
-				pendingAscension.remove(player.getObjectId());
-				addBasicGear(player);
-				player.getCommonData().setLevel(maxLevel);
-				String message = ChatUtil.l10n(904804) + " Level " + player.getLevel(); // You receive the following reward: Level 65
-				PacketSendUtility.sendMessage(player, message, ChatType.BRIGHT_YELLOW);
-				TeleportService.sendTeleportRequest(player, player.getRace() == Race.ELYOS ? 798926 : 799225); // Outremus / Richelle for daevanion quests
-			}
+			int maxLevel = DataManager.PLAYER_EXPERIENCE_TABLE.getMaxLevel() - 1;
+			if (player.getLevel() >= maxLevel)
+				return false;
+			pendingAscension.remove(player.getObjectId());
+			addBasicGear(player);
+			player.getCommonData().setLevel(maxLevel);
+			String message = ChatUtil.l10n(904804) + " Level " + player.getLevel();
+			PacketSendUtility.sendMessage(player, message, ChatType.BRIGHT_YELLOW);
 			return true;
 		}
 

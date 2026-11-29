@@ -196,7 +196,7 @@ public class InventoryDAO {
 	public static boolean store(Player player) {
 		int playerId = player.getObjectId();
 		Integer accountId = player.getAccount() != null ? player.getAccount().getId() : null;
-		Integer legionId = player.getLegion() != null ? player.getLegion().getLegionId() : null;
+		Integer legionId = null;
 
 		List<Item> allPlayerItems = player.getDirtyItemsToUpdate();
 		return store(allPlayerItems, playerId, accountId, legionId);
@@ -205,7 +205,7 @@ public class InventoryDAO {
 	public static boolean store(Item item, Player player) {
 		int playerId = player.getObjectId();
 		int accountId = player.getAccount().getId();
-		Integer legionId = player.getLegion() != null ? player.getLegion().getLegionId() : null;
+		Integer legionId = null;
 
 		return store(item, playerId, accountId, legionId);
 	}

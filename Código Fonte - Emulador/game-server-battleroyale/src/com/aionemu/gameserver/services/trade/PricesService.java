@@ -2,7 +2,6 @@ package com.aionemu.gameserver.services.trade;
 
 import com.aionemu.gameserver.configs.main.PricesConfig;
 import com.aionemu.gameserver.model.Race;
-import com.aionemu.gameserver.model.siege.Influence;
 
 /**
  * @author Lost Academy Team & Durak
@@ -49,11 +48,8 @@ public class PricesService {
 	}
 
 	private static float getPriceInfluenceRate(Race playerRace) {
-		switch (playerRace) {
-			case ASMODIANS:
-				return Influence.getInstance().getAsmodianInfluenceRate();
-			case ELYOS:
-				return Influence.getInstance().getElyosInfluenceRate();
+		if (playerRace == Race.ASMODIANS || playerRace == Race.ELYOS) {
+			return 0.5f;
 		}
 		throw new IllegalArgumentException(playerRace + " is no valid player race.");
 	}

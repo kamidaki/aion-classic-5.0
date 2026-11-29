@@ -8,8 +8,6 @@ import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.player.PlayerAppearance;
 import com.aionemu.gameserver.model.gameobjects.player.PlayerCommonData;
 import com.aionemu.gameserver.model.items.GodStone;
-import com.aionemu.gameserver.model.team.legion.Legion;
-import com.aionemu.gameserver.model.team.legion.LegionEmblem;
 import com.aionemu.gameserver.network.aion.AionConnection;
 
 /**
@@ -81,23 +79,9 @@ public class SM_PLAYER_INFO extends AbstractPlayerInfoPacket {
 		writeH(player.getCommonData().isHaveMentorFlag() ? 1 : 0);
 		writeH(player.getCastingSkillId());
 
-		// 7. Legion: [D id][C emblema][C tipo][C a][C r][C g][C b][S nome], zerado e com nome vazio fora de Legion (Durak/AinzOO, Chinike/Org Asmo e
-		// Kamidakii sem Legion, capturas oficiais). O nome é o que o cliente mostra sob o personagem.
-		Legion legion = player.getLegion();
-		if (legion != null) {
-			LegionEmblem emblem = legion.getLegionEmblem();
-			writeD(legion.getLegionId());
-			writeC(emblem.getEmblemId());
-			writeC(emblem.getEmblemType().getValue());
-			writeC(emblem.getColor_a());
-			writeC(emblem.getColor_r());
-			writeC(emblem.getColor_g());
-			writeC(emblem.getColor_b());
-			writeS(legion.getName());
-		} else {
-			writeB(new byte[10]);
-			writeS("");
-		}
+		// 7. Legion: [D id][C emblema][C tipo][C a][C r][C g][C b][S nome], zerado e com nome vazio fora de Legion
+		writeB(new byte[10]);
+		writeS("");
 
 		// 8. %HP (4B) + Máscara de Equipamentos (4B)
 		int maxHp = player.getLifeStats().getMaxHp();

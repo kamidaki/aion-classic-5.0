@@ -8,8 +8,6 @@ import com.aionemu.gameserver.model.gameobjects.Item;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.skill.PlayerSkillEntry;
 import com.aionemu.gameserver.model.team.group.PlayerGroup;
-import com.aionemu.gameserver.model.team.legion.Legion;
-import com.aionemu.gameserver.model.team.legion.LegionMember;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.utils.ChatUtil;
 import com.aionemu.gameserver.utils.PacketSendUtility;
@@ -24,7 +22,7 @@ public class PlayerInfo extends AdminCommand {
 
 	public PlayerInfo() {
 		super("playerinfo", "Shows information about a player.");
-		setSyntaxInfo("<player name> <loc|item|group|skills|legion|ap|chars|knownlist>");
+		setSyntaxInfo("<player name> <loc|item|group|skills|ap|chars|knownlist>");
 	}
 
 	@Override
@@ -76,17 +74,6 @@ public class PlayerInfo extends AdminCommand {
 		} else if (params[1].equals("loc")) {
 			String chatLink = ChatUtil.position(target.getName(), target.getPosition());
 			sendInfo(admin, "- " + chatLink + "'s location:\n\t" + target.getPosition().toCoordString());
-		} else if (params[1].equals("legion")) {
-			Legion legion = target.getLegion();
-			if (legion == null)
-				sendInfo(admin, "-legion info: no legion");
-			else {
-				StringBuilder strbld = new StringBuilder();
-				strbld.append("-legion info:\n\tname: " + legion.getName() + ", level: " + legion.getLegionLevel() + "\n\tmembers(online):\n");
-				for (LegionMember lm : legion.getMembers())
-					strbld.append("\t\t" + lm.getName() + "(" + (lm.isOnline() ? "online" : "offline") + ")" + lm.getRank().toString() + "\n");
-				sendInfo(admin, strbld.toString());
-			}
 		} else if (params[1].equals("ap")) {
 			sendInfo(admin, "AP info about " + target.getName());
 			sendInfo(admin, "Total AP = " + target.getAbyssRank().getAp());

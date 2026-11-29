@@ -9,8 +9,6 @@ import com.aionemu.gameserver.model.templates.housing.PartType;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
 import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_HOUSE_EDIT;
-import com.aionemu.gameserver.questEngine.QuestEngine;
-import com.aionemu.gameserver.questEngine.model.QuestEnv;
 
 /**
  * @author Lost Academy Team & Durak
@@ -54,7 +52,6 @@ public class CM_HOUSE_DECORATE extends AionClientPacket {
 
 		sendPacket(new SM_HOUSE_EDIT(4, 2, objectId));
 		house.getController().updateAppearance();
-		QuestEngine.getInstance().onHouseItemUseEvent(new QuestEnv(null, player, 0));
 	}
 
 }

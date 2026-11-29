@@ -43,10 +43,6 @@ public class SM_CUBE_UPDATE extends AionServerPacket {
 				npcExpands = player.getWhNpcExpands();
 				questExpands = player.getWhBonusExpands();
 				break;
-			case LEGION_WAREHOUSE:
-				itemsCount = player.getLegion().getLegionWarehouse().size();
-				npcExpands = player.getLegion().getWarehouseExpansions();
-				break;
 		}
 
 		return new SM_CUBE_UPDATE(0, type.ordinal(), itemsCount, npcExpands, questExpands, itemExpands);

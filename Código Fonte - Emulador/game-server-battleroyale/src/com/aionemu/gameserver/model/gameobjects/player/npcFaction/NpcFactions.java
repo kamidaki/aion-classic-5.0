@@ -16,16 +16,11 @@ import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.player.RequestResponseHandler;
 import com.aionemu.gameserver.model.skill.PlayerSkillEntry;
-import com.aionemu.gameserver.model.templates.QuestTemplate;
 import com.aionemu.gameserver.model.templates.factions.FactionCategory;
 import com.aionemu.gameserver.model.templates.factions.NpcFactionTemplate;
-import com.aionemu.gameserver.model.templates.quest.QuestMentorType;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_DIALOG_WINDOW;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_QUESTION_WINDOW;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_ACTION;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_TITLE_INFO;
-import com.aionemu.gameserver.services.QuestService;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.time.ServerTime;
 
@@ -100,7 +95,6 @@ public class NpcFactions {
 		npcFaction.setActive(false);
 		activeNpcFaction[npcFactionTemplate.isMentor() ? 1 : 0] = null;
 		if (npcFaction.getState() == ENpcFactionQuestState.START) {
-			QuestService.abandonQuest(owner, npcFaction.getQuestId());
 			npcFaction.setState(ENpcFactionQuestState.NOTING);
 		}
 	}
@@ -174,69 +168,8 @@ public class NpcFactions {
 		}
 	}
 
-	public void startQuest(QuestTemplate questTemplate) {
-		NpcFaction npcFaction = activeNpcFaction[questTemplate.isMentor() ? 1 : 0];
-		if (npcFaction == null)
-			return;
-		if (npcFaction.getState() != ENpcFactionQuestState.NOTING && npcFaction.getQuestId() == 0)
-			return;
-		npcFaction.setState(ENpcFactionQuestState.START);
-	}
-
-	public void abortQuest(QuestTemplate questTemplate) {
-		NpcFaction npcFaction = factions.get(questTemplate.getNpcFactionId());
-		if (npcFaction == null || !npcFaction.isActive())
-			return;
-		npcFaction.setState(ENpcFactionQuestState.NOTING);
-		sendDailyQuest();
-	}
-
-	public void completeQuest(QuestTemplate questTemplate) {
-		NpcFaction npcFaction = activeNpcFaction[questTemplate.isMentor() ? 1 : 0];
-		if (npcFaction == null)
-			return;
-		npcFaction.setTime(getNextTime());
-		npcFaction.setState(ENpcFactionQuestState.COMPLETE);
-		timeLimit[npcFaction.isMentor() ? 1 : 0] = npcFaction.getTime();
-		if (questTemplate.getMentorType() == QuestMentorType.MENTOR) {
-			owner.getCommonData().setMentorFlagTime((int) (System.currentTimeMillis() / 1000) + 60 * 60 * 24); // TODO 1 day
-			PacketSendUtility.broadcastPacket(owner, new SM_TITLE_INFO(owner, true), false);
-			PacketSendUtility.sendPacket(owner, new SM_TITLE_INFO(true));
-		}
-	}
-
 	public void sendDailyQuest() {
-		for (int i = 0; i < 2; i++) {
-			NpcFaction faction = activeNpcFaction[i];
-			if (faction == null || !faction.isActive())
-				continue;
-			if (timeLimit[i] > System.currentTimeMillis() / 1000)
-				continue;
-			int questId = 0;
-			switch (faction.getState()) {
-				case COMPLETE:
-					if (faction.getTime() > System.currentTimeMillis() / 1000)
-						continue;
-					break;
-				case START:
-					continue;
-				case NOTING:
-					if (faction.getTime() > System.currentTimeMillis() / 1000)
-						questId = faction.getQuestId();
-					break;
-			}
-
-			if (questId == 0) {
-				List<QuestTemplate> quests = DataManager.QUEST_DATA.getQuestsByNpcFaction(faction.getId(), owner);
-				if (quests.isEmpty())
-					continue;
-				questId = Rnd.get(quests).getId();
-				faction.setQuestId(questId);
-				faction.setTime(getNextTime());
-				faction.setState(ENpcFactionQuestState.NOTING);
-			}
-			PacketSendUtility.sendPacket(owner, new SM_QUEST_ACTION(questId));
-		}
+		// Quest system removed in Battle Royale GameServer
 	}
 
 	public void onLevelUp() {
@@ -248,26 +181,9 @@ public class NpcFactions {
 			if (npcFactionTemplate.getMaxLevel() < owner.getLevel()) {
 				faction.setActive(false);
 				activeNpcFaction[i] = null;
-				if (faction.getState() == ENpcFactionQuestState.START)
-					QuestService.abandonQuest(owner, faction.getQuestId());
 				PacketSendUtility.sendPacket(owner, SM_SYSTEM_MESSAGE.STR_FACTION_LEAVE_BY_LEVEL_LIMIT(npcFactionTemplate.getL10n()));
 				faction.setState(ENpcFactionQuestState.NOTING);
 			}
 		}
-	}
-
-	private int getNextTime() {
-		ZonedDateTime now = ServerTime.now();
-		long repeatDateEpochSeconds;
-		if (now.getHour() >= 9)
-			repeatDateEpochSeconds = now.with(LocalTime.MIDNIGHT).withHour(9).plusDays(1).toEpochSecond(); // tomorrow morning at 9:00 AM
-		else
-			repeatDateEpochSeconds = now.with(LocalTime.MIDNIGHT).withHour(9).toEpochSecond(); // today morning at 9:00 AM
-		return (int) repeatDateEpochSeconds;
-	}
-
-	public boolean canStartQuest(QuestTemplate template) {
-		int type = template.isMentor() ? 1 : 0;
-		return activeNpcFaction[type] != null && timeLimit[type] < System.currentTimeMillis() / 1000;
 	}
 }

@@ -5,7 +5,6 @@ import java.util.Iterator;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
-import com.aionemu.gameserver.model.gameobjects.siege.SiegeNpc;
 import com.aionemu.gameserver.skillengine.model.SkillTemplate;
 
 /**
@@ -63,16 +62,6 @@ public class TargetRelationProperty {
 	public static boolean isBuffAllowed(Creature source, Creature target) {
 		if (source == null || target == null) {
 			return false;
-		}
-
-		if (target instanceof SiegeNpc) {
-			switch (((SiegeNpc) target).getObjectTemplate().getAbyssNpcType()) {
-				case ARTIFACT:
-				case ARTIFACT_EFFECT_CORE:
-				case DOOR:
-				case DOORREPAIR:
-					return false;
-			}
 		}
 
 		return isSameAreaType(source, target);

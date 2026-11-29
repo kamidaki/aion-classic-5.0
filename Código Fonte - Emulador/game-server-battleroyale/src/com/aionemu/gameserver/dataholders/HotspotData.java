@@ -18,7 +18,7 @@ import com.aionemu.gameserver.model.templates.hotspot.HotspotTemplate;
 public class HotspotData {
 
 	@XmlElement(name = "hotspot_location")
-	private List<HotspotTemplate> hotspotTemplates;
+	private List<HotspotTemplate> hotspotTemplates = new ArrayList<>();
 
 	public int size() {
 		if (hotspotTemplates == null) {
@@ -36,6 +36,8 @@ public class HotspotData {
 	}
 
 	public HotspotTemplate getHotspotTemplateById(int id) {
+		if (hotspotTemplates == null)
+			return null;
 		for (HotspotTemplate t : hotspotTemplates) {
 			if (t.getId() == id)
 				return t;

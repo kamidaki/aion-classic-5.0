@@ -14,6 +14,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.aionemu.gameserver.utils.ThreadPoolManager;
+import com.aionemu.gameserver.world.EnabledMapsManager;
 import com.aionemu.gameserver.world.World;
 import com.aionemu.gameserver.world.WorldMap;
 import com.aionemu.gameserver.world.WorldMapInstance;
@@ -160,6 +161,9 @@ public final class NativePathData {
 
 				try {
 					int worldId = Integer.parseInt(idStr);
+					if (!EnabledMapsManager.getInstance().isMapEnabled(worldId)) {
+						continue;
+					}
 					Path datFile = findDatFile(subDir);
 					if (datFile != null) {
 						mapFileIndex.put(worldId, datFile);

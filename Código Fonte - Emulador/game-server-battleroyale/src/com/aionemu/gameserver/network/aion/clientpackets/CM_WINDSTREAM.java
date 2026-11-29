@@ -14,8 +14,6 @@ import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_EMOTION;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_TRANSFORM;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_WINDSTREAM;
-import com.aionemu.gameserver.questEngine.QuestEngine;
-import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 
 public class CM_WINDSTREAM extends AionClientPacket {
@@ -65,7 +63,6 @@ public class CM_WINDSTREAM extends AionClientPacket {
 				player.setFlyState(FlyState.FLYING);
 				PacketSendUtility.broadcastPacket(player, new SM_EMOTION(player, EmotionType.WINDSTREAM, teleportId, distance), true);
 				player.getLifeStats().triggerFpRestore();
-				QuestEngine.getInstance().onEnterWindStream(new QuestEnv(null, player, 0), teleportId);
 				return; // don't send SM_WINDSTREAM
 			case 2: // leaving windstream (gliding)
 			case 3: // leaving windstream

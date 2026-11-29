@@ -36,8 +36,6 @@ public class AionPacketHandlerFactory {
 		addPacket(CM_AUTH_SUCCESS.class, 0x00E2, State.AUTHED); // 0x00E2 READY_ENTER_WORLD_ACK (AUTHED)
 		addPacket(CM_AUTH_SUCCESS.class, 0x190, State.AUTHED, State.IN_GAME); // 0x0190
 		addPacket(CM_AUTH_SUCCESS.class, 0x193, State.AUTHED, State.IN_GAME); // Legacy fallback
-		addPacket(CM_LEGION_SEND_EMBLEM_INFO.class, 0x00E2, State.IN_GAME); // 0x00E2 C_REQUEST_GUILD_NAME (IN_GAME)
-		addPacket(CM_LEGION_SEND_EMBLEM_INFO.class, 0x10, State.IN_GAME); // Raw alias
 		addPacket(CM_MAC_ADDRESS.class, 0x1AC, State.CONNECTED, State.AUTHED, State.IN_GAME); // 0x00D6 MACHINE_INFO
 		addPacket(CM_MAC_ADDRESS.class, 0x174, State.CONNECTED, State.AUTHED, State.IN_GAME); // Legacy fallback
 
@@ -102,7 +100,6 @@ public class AionPacketHandlerFactory {
 		addPacket(CM_MOVE.class, 0xC2, State.IN_GAME); // 0x0030 MOVE_NEW
 		addPacket(CM_MOVE_IN_AIR.class, 0xC3, State.IN_GAME); // 0x0031 PATH_FLY
 		addPacket(CM_QUESTION_RESPONSE.class, 0xC0, State.IN_GAME); // 0x0032 QUESTION_RESPONSE
-		addPacket(CM_BUY_ITEM.class, 0xC1, State.IN_GAME); // 0x0033 BUY_SELL
 		addPacket(CM_TARGET_SELECT.class, 0xCD, State.IN_GAME); // 0x0037 CHANGE_TARGET
 		addPacket(CM_TARGET_SELECT.class, 0x95, State.IN_GAME); // Legacy fallback
 		addPacket(CM_PLAYER_LISTENER.class, 0xCA, State.IN_GAME); // 0x0038 MOVE_OBJECT
@@ -125,14 +122,12 @@ public class AionPacketHandlerFactory {
 		addPacket(CM_EXCHANGE_OK.class, 0x12E, State.IN_GAME); // 0x0054 EXCHANGE_OK
 		// O cru 0xF5 (dec 0xFFFF) na 5.0 é [D página][C aba 0..3], o pedido de histórico da Legion (respondido com o S 0x0C da aba), e não pedido de
 		// troca: o CM_EXCHANGE_REQUEST respondia "no one to trade with" a cada um. O pedido de troca da 5.0 não aparece em nenhuma captura.
-		addPacket(CM_LEGION_HISTORY.class, 0xF5, State.IN_GAME); // 0xFFFF C_REQUEST_GUILD_HISTORY
 		addPacket(CM_INIT_LEVEL.class, 0x12C, State.IN_GAME); // 0x0056 INIT_LEVEL (5.0 Classic)
 		// 5.0: o dec 0x0047 é o pedido de amizade [S nome] (captura 06_Sistemas_Novos 2026-10-20 00:30; 3/3 nas capturas), não a loja pessoal
 		addPacket(CM_FRIEND_ADD.class, 0x13D, State.IN_GAME); // 0x0047 ADD_BUDDY
 		addPacket(CM_PRIVATE_STORE_NAME.class, 0x13A, State.IN_GAME); // 0x0048 PRIVATE_STORE_NAME
 		addPacket(CM_SUMMON_COMMAND.class, 0x13B, State.IN_GAME); // 0x0049 SUMMON_COMMAND
 		addPacket(CM_BROKER_LIST.class, 0x139, State.IN_GAME); // 0x004B BROKER_LIST
-		addPacket(CM_LEGION_WH_KINAH.class, 0x126, State.IN_GAME); // 0x004C GUILD_WH_KINAH
 		addPacket(CM_PLAY_MOVIE_END.class, 0x123, State.IN_GAME); // 0x0051 PLAY_MOVIE_END
 		addPacket(CM_PLAYER_STATUS_INFO.class, 0x112, State.IN_GAME); // 0x0060 PARTY
 		addPacket(CM_INVITE_TO_GROUP.class, 0x113, State.IN_GAME); // 0x0061 PARTY_BY_NAME
@@ -156,8 +151,6 @@ public class AionPacketHandlerFactory {
 		// 0x008D não é C_COMBINE na 5.0: é o C_MAIL_LIST (1 b, respondido pelo S_MAIL tipo 2) nas capturas Black Cloud Mail e express.
 		// O opcode do C_COMBINE na 5.0 ainda não apareceu em captura.
 		// addPacket(CM_CRAFT.class, 0x167, State.IN_GAME);
-		addPacket(CM_SIEL_ANVIL.class, 0x1FA, State.IN_GAME); // decoded 0x0108 Siel Anvil, Classic 5.0
-		addPacket(CM_SIEL_ANVIL_CANCEL.class, 0x1FB, State.IN_GAME);
 		addPacket(CM_SIEL_HAMMER.class, 0x1F5, State.IN_GAME);
 		addPacket(CM_SIEL_HAMMER_CANCEL.class, 0x220, State.IN_GAME);
 		addPacket(CM_SEND_MAIL.class, 0x17E, State.IN_GAME); // 0x0084 SEND_MAIL
@@ -180,13 +173,9 @@ public class AionPacketHandlerFactory {
 		addPacket(CM_FRIEND_STATUS.class, 0x148, State.IN_GAME); // 0x00BA FRIEND_STATUS
 		addPacket(CM_INSTANCE_INFO.class, 0x1B3, State.IN_GAME); // 0x00C1 INSTANCE_DUNGEON_COOLTIMES
 		addPacket(CM_BOARD_BUSINESS.class, 0x1BE, State.IN_GAME); // 0x00C4 BOARD_BUSINESS
-		addPacket(CM_QUEST_TELEPORT.class, 0x1B4, State.IN_GAME); // 0x00BE C_REQUEST_TELEPORT_TO_NPC (5.0 Classic Quest Teleport Icon)
-		addPacket(CM_QUEST_TELEPORT.class, 0x00BE, State.IN_GAME); // Raw alias dec 0x00BE
-		addPacket(CM_QUEST_TELEPORT.class, 0x1BF, State.IN_GAME); // 0x00C5 REQUEST_GUILD_HISTORY / Legacy fallback
 		addPacket(CM_SUMMON_ATTACK.class, 0x15E, State.IN_GAME); // 0x00A4 SUMMON_ATTACK (5.0 Classic: [D summon][D alvo][C][H tempo][C], 43 pacotes de 12 b nas capturas do Spirit Master)
 		addPacket(CM_SUMMON_CASTSPELL.class, 0x15C, State.IN_GAME); // 0x00A6 SUMMON_CASTSPELL (5.0 Classic: [D summon][H skill][C 1][D alvo][F], 25 pacotes de 15 b)
 		addPacket(CM_SHOW_MAP.class, 0x1AF, State.AUTHED, State.IN_GAME); // 0x00D5 SHOW_MAP (5.0: [C 0] logo depois do C_ENTER_WORLD, antes do LEVEL_READY)
-		addPacket(CM_AUTO_GROUP.class, 0x1AB, State.IN_GAME); // 0x00D9 AUTO_GROUP
 		addPacket(CM_SUMMON_MOVE.class, 0x1A8, State.IN_GAME); // 0x00DA SUMMON_MOVE
 		addPacket(CM_SUMMON_EMOTION.class, 0x1A9, State.IN_GAME); // 0x00DB SUMMON_EMOTION
 		// sem CM_CUSTOM_SETTINGS no cru 0xE6: no 5.0 o dec 0x000C vem sempre vazio, antes dos dois C 0x1A que salvam a interface ao sair ou trocar
@@ -199,20 +188,14 @@ public class AionPacketHandlerFactory {
 		addPacket(CM_TITLE_SET.class, 0x169, State.IN_GAME); // 0x009B TITLE_SET
 		addPacket(CM_QUESTIONNAIRE.class, 0x163, State.IN_GAME); // 0x0091 QUESTIONNAIRE
 		// MOVE_ITEM e SPLIT_ITEM da 5.0 sao dec 0x00B4/0x00B5 (registrados acima e abaixo); dec 0x009C/0x009D nunca aparecem nas capturas
-		addPacket(CM_DELETE_QUEST.class, 0x122, State.IN_GAME); // DELETE_QUEST
 		// C_DEAD_RESTART na 5.0 é dec 0x000D [C tipo]: 7 de 7 nas capturas, sempre depois do S_RESURRECT_INFO (0xC0) e seguido da ressurreição.
 		// O dec 0x0005 da 4.8 é outro pacote na 5.0 (7 b, 08 00 00 00 00 00 00, um por sessão), que o CM_REVIVE lia como revive no obelisco.
 		addPacket(CM_REVIVE.class, 0xE7, State.IN_GAME); // 0x000D C_DEAD_RESTART (5.0 Classic)
 		// C_GUILD: [C 08][D 0][H 0] -> S_GUILD_INFO depois de cada troca de mapa (83 de 100). Criar, convidar, cargo e aviso conferidos na
 		// criação da Lost Academy (22/09 10:23); ver CM_LEGION.
-		addPacket(CM_LEGION.class, 0x00FF, State.IN_GAME); // 0x0005 C_GUILD
 		addPacket(CM_REVIVE.class, 0x0005, State.IN_GAME); // Raw alias
 		addPacket(CM_REVIVE.class, 0xEF, State.IN_GAME); // Legacy fallback
 		addPacket(CM_BIND_POINT_TELEPORT.class, 0x231, State.IN_GAME); // 0x0143 C_HOTSPOT: [C 1][D hotspot][Q kinah] (captura oficial 21/10, teleporte pelo mapa)
-		addPacket(CM_TELEPORT_SELECT.class, 0x116, State.IN_GAME); // 0x005C TELEPORT_SELECT (5.0 Classic wire)
-		addPacket(CM_TELEPORT_SELECT.class, 0x005C, State.IN_GAME); // Raw alias dec 0x005C
-		addPacket(CM_TELEPORT_SELECT.class, 0x16E, State.IN_GAME); // 0x0094 TELEPORT_SELECT (Flight & Teleport NPCs)
-		addPacket(CM_TELEPORT_SELECT.class, 0x0094, State.IN_GAME); // Raw alias
 		addPacket(CM_PLAYER_SEARCH.class, 0x14D, State.IN_GAME); // 0x00B7 busca de jogadores, 64 b -> S_SEARCH_USER_RESULT 0xD2 (capturas oficiais); o 0x009F é um pacote de 4 b do login
 		addPacket(CM_PING_REQUEST.class, 0x105, State.IN_GAME); // 0x006F vazio -> S_PING 0x7F [C 4], um por pedido (captura de combate de 14/09)
 		addPacket(CM_MOTION.class, 0x125, State.IN_GAME); // 0x004F MOTION (motion.pcapng; o 0x12D = dec 0x0057 nunca chega)
@@ -226,7 +209,6 @@ public class AionPacketHandlerFactory {
 		addPacket(CM_MANASTONE.class, 0x128, State.IN_GAME); // MANASTONE / ENCHANMENT_STONES
 		addPacket(CM_GODSTONE_SOCKET.class, 0x2D9, State.IN_GAME); // 0x022B GIVE_ITEM_PROC
 		addPacket(CM_GODSTONE_CLEAR.class, 0x1F9, State.IN_GAME); // 0x010B GIVE_ITEM_PROC_CLEAR
-		addPacket(CM_GATHER.class, 0xE1, State.IN_GAME); // GATHER
 		addPacket(CM_MACRO_DELETE.class, 0x142, State.IN_GAME); // MACRO_DELETE
 		// sem o CM_MACRO_CREATE no cru 0x145: no 5.0 é o desbloquear (0x00AF); a macro fica no 0x017D
 		addPacket(CM_ABYSS_RANKING_PLAYERS.class, 0x177, State.IN_GAME); // ABYSS_RANKING_PLAYERS
@@ -236,11 +218,7 @@ public class AionPacketHandlerFactory {
 		// (0x4E) da 4.x é outro pacote no 5.0 (33 nas capturas, 12 b, sem carga)
 		addPacket(CM_CHARGE_ITEM.class, 0x2DC, State.IN_GAME);
 		// busca de Legion e candidatura (Nova Pasta 2026-09-29 16:49); os stubs GUILD_JOIN_REQUEST/CANCEL estavam trocados com a busca
-		addPacket(CM_LEGION_SEARCH.class, 0x1EA, State.IN_GAME); // dec 0x118 [C modo][H 0 | S nome] -> S 0x150
-		addPacket(CM_LEGION_APPLY.class, 0x1EB, State.IN_GAME); // dec 0x119 [D Legion][S nome][C 0][S apresentação] -> S 0x151
-		addPacket(CM_LEGION_APPLY_CANCEL.class, 0x1E8, State.IN_GAME); // dec 0x11A [D Legion] -> S 0x151 vazio
 		// [D Legion] -> S_GUILD_EMBLEM_IMG_BEGIN + S_GUILD_EMBLEM_IMG_DATA (12 de 12; 22/09 16:14 e 10:23). Aqui ficava um CM_GUILD_TABS vazio.
-		addPacket(CM_LEGION_SEND_EMBLEM.class, 0xFD, State.IN_GAME); // 0x0007 C_REQUEST_GUILD_EMBLEM_IMG
 		addPacket(CM_EQUIPMENT_CHANGE.class, 0x182, State.IN_GAME); // EQUIPMENT_CHANGE
 		addPacket(CM_EQUIPMENT_CHANGE_USE.class, 0x183, State.IN_GAME); // EQUIPMENT_CHANGE_USE
 		// Wardrobe 5.0: capturas 06_Sistemas_Novos_5.0 de 2026-09-21 14:56 e 15:16. A 2.4/2.7 tinha REGISTER..EXTEND seguidos em 0xF5-0xFA.
@@ -250,8 +228,6 @@ public class AionPacketHandlerFactory {
 		addPacket(CM_USER_CLASSIC_WARDROBE_FAVORITE.class, 0x18B, State.IN_GAME); // 0x00F9 [D entrada][C 1] (1 de 1)
 		addPacket(CM_USER_CLASSIC_WARDROBE_APPLY.class, 0x188, State.IN_GAME); // 0x00FA [D item][D entrada ou 0] (5 de 5)
 		addPacket(CM_USER_CLASSIC_WARDROBE_EXTEND.class, 0x189, State.IN_GAME); // 0x00FB [H 1][C 1 Quna, 2 item]: sem captura, conferido no cliente em 21/09
-		addPacket(CM_RECIPE_LIST.class, 0x14C, State.AUTHED, State.IN_GAME); // 0x00B6 RECIPE_LIST (5.0 Classic)
-		addPacket(CM_RECIPE_LIST.class, 0xB6, State.AUTHED, State.IN_GAME); // Alias dec opcode
 		// Global Auction House 5.0 (capturas de 2026-09-11 a 21). O 0x1ED tinha o CM_GUILD_SEARCH da 4.x, sem ação.
 		addPacket(CM_GLOBAL_TRADE_CANCEL.class, 0x1F2, State.IN_GAME); // 0x0100 C_GLOBAL_TRADE_CANCEL [Q anúncio]
 		addPacket(CM_GLOBAL_TRADE_SALESLOG.class, 0x1F3, State.IN_GAME); // 0x0101 C_GLOBAL_TRADE_SALESLOG [C][C][C moeda][C][H]
@@ -269,7 +245,6 @@ public class AionPacketHandlerFactory {
 		addPacket(CM_ITEM_SKILL_REASSIGN_SELECT.class, 0x1C2, State.IN_GAME); // 0x0130 escolha do Reassign [D item][D skill, 0 mantém]
 		addPacket(CM_ITEM_UPGRADE.class, 0x1FC, State.IN_GAME); // 0x0106 Ascend [D receita][D objeto][D opção]
 		addPacket(CM_ITEM_UPGRADE_CANCEL.class, 0x230, State.IN_GAME); // 0x0142 C_CANCEL_ITEM_UPGRADE [D itemId]
-		addPacket(CM_MOROS_RECORD.class, 0x1E3, State.IN_GAME); // 0x0111 Moreth [H n][n x (D objeto, Q qtd)]
 		addPacket(CM_STORYBOOK_APPRAISE.class, 0x196, State.IN_GAME); // 0x00DC Book of Legends, identificação [H n][n x (D objeto, Q qtd)]
 		addPacket(CM_STORYBOOK_DISASSEMBLE.class, 0x197, State.IN_GAME); // 0x00DD Book of Legends, desmontagem [H n][n x (D objeto, Q qtd)]
 		addPacket(CM_STORYBOOK_REGISTER.class, 0x19E, State.IN_GAME); // 0x00E4 C_USER_STORY_BOOK_REGISTER_ITEM [D livro]

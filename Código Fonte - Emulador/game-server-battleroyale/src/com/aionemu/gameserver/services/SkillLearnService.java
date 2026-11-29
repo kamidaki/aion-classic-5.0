@@ -52,11 +52,7 @@ public class SkillLearnService {
 					log.error("Could not apply passive skill " + skillId + " to " + player, e);
 				}
 			}
-			if (skill.isProfessionSkill() && (skill.getSkillLevel() == 399 || skill.getSkillLevel() == 499))
-				player.getController().updateNearbyQuests();
 		}
-		if (skill.isCraftingSkill() || skill.isMorphSkill())
-			RecipeService.autoLearnRecipes(player, skillId, skillLevel);
 		if (skillId == 3858) {
 			removeSkill(player, 182);
 		}

@@ -73,12 +73,6 @@
 			<Pattern>${date} %message%n</Pattern>
 		</encoder>
 	</appender>
-	<appender name="app_craft" class="ch.qos.logback.core.FileAppender">
-		<file>${logFolder}/craft.log</file>
-		<encoder>
-			<Pattern>${date} %message%n</Pattern>
-		</encoder>
-	</appender>
 	<appender name="app_exchange" class="ch.qos.logback.core.FileAppender">
 		<file>${logFolder}/exchange.log</file>
 		<encoder>
@@ -146,12 +140,6 @@
 			<Pattern>${date} %message%n</Pattern>
 		</encoder>
 	</appender>
-	<appender name="app_siege" class="ch.qos.logback.core.FileAppender">
-		<file>${logFolder}/siege.log</file>
-		<encoder>
-			<Pattern>${date} %message%n</Pattern>
-		</encoder>
-	</appender>
 	<appender name="app_sysmail" class="ch.qos.logback.core.FileAppender">
 		<file>${logFolder}/sysmail.log</file>
 		<encoder>
@@ -179,9 +167,6 @@
 	<logger name="CHAT_LOG" additivity="false">
 		<appender-ref ref="app_chat" />
 	</logger>
-	<logger name="CRAFT_LOG" additivity="false">
-		<appender-ref ref="app_craft" />
-	</logger>
 	<logger name="EXCHANGE_LOG">
 		<appender-ref ref="app_exchange" />
 	</logger>
@@ -208,9 +193,6 @@
 	</logger>
 	<logger name="MAIL_LOG">
 		<appender-ref ref="app_mail" />
-	</logger>
-	<logger name="SIEGE_LOG">
-		<appender-ref ref="app_siege" />
 	</logger>
 	<logger name="SYSMAIL_LOG">
 		<appender-ref ref="app_sysmail" />

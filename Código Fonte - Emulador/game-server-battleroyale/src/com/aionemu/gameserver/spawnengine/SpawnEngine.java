@@ -7,16 +7,12 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.aionemu.gameserver.dataholders.DataManager;
-import com.aionemu.gameserver.model.gameobjects.Gatherable;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
-import com.aionemu.gameserver.model.siege.SiegeModType;
-import com.aionemu.gameserver.model.siege.SiegeRace;
 import com.aionemu.gameserver.model.templates.event.EventTemplate;
 import com.aionemu.gameserver.model.templates.spawns.SpawnGroup;
 import com.aionemu.gameserver.model.templates.spawns.SpawnTemplate;
 import com.aionemu.gameserver.model.templates.spawns.riftspawns.RiftSpawnTemplate;
-import com.aionemu.gameserver.model.templates.spawns.siegespawns.SiegeSpawnTemplate;
 import com.aionemu.gameserver.model.templates.spawns.vortexspawns.VortexSpawnTemplate;
 import com.aionemu.gameserver.services.rift.RiftManager;
 import com.aionemu.gameserver.world.World;
@@ -42,14 +38,8 @@ public class SpawnEngine {
 	}
 
 	private static VisibleObject getSpawnedObject(SpawnTemplate spawn, int instanceIndex) {
-		int npcId = spawn.getNpcId();
-
-		if (npcId > 400000 && npcId < 499999) {
-			return VisibleObjectSpawner.spawnGatherable(spawn, instanceIndex);
-		} else if (spawn instanceof RiftSpawnTemplate) {
+		if (spawn instanceof RiftSpawnTemplate) {
 			return VisibleObjectSpawner.spawnRiftNpc((RiftSpawnTemplate) spawn, instanceIndex);
-		} else if (spawn instanceof SiegeSpawnTemplate) {
-			return VisibleObjectSpawner.spawnSiegeNpc((SiegeSpawnTemplate) spawn, instanceIndex);
 		} else if (spawn instanceof VortexSpawnTemplate) {
 			return VisibleObjectSpawner.spawnInvasionNpc((VortexSpawnTemplate) spawn, instanceIndex);
 		} else {
@@ -81,14 +71,6 @@ public class SpawnEngine {
 	private static SpawnTemplate newSpawn(int worldId, int npcId, float x, float y, float z, byte heading, int respawnTime, int creatorId,
 			String aiName, EventTemplate eventTemplate) {
 		return new SpawnTemplate(new SpawnGroup(worldId, npcId, respawnTime, eventTemplate), x, y, z, heading, 0, null, 0, creatorId, aiName);
-	}
-
-	/**
-	 * Should be used when you need to add a siegespawn through code and not from static_data spawns (e.g. CustomBalaurAssault)
-	 */
-	public static SiegeSpawnTemplate newSiegeSpawn(int worldId, int npcId, int siegeId, SiegeRace race, SiegeModType mod, float x, float y, float z,
-		byte heading) {
-		return new SiegeSpawnTemplate(siegeId, race, mod, new SpawnGroup(worldId, npcId, 0, null), x, y, z, heading, 0, null, 0);
 	}
 
 	/**
@@ -260,29 +242,21 @@ public class SpawnEngine {
 		StatsCollector function = new StatsCollector();
 		World.getInstance().forEachObject(function);
 		log.info("Loaded " + function.getNpcCount() + " npc spawns");
-		log.info("Loaded " + function.getGatherableCount() + " gatherable spawns");
 	}
 
 	static class StatsCollector implements Consumer<VisibleObject> {
 
 		int npcCount;
-		int gatherableCount;
 
 		@Override
 		public void accept(VisibleObject object) {
 			if (object instanceof Npc) {
 				npcCount++;
-			} else if (object instanceof Gatherable) {
-				gatherableCount++;
 			}
 		}
 
 		public int getNpcCount() {
 			return npcCount;
-		}
-
-		public int getGatherableCount() {
-			return gatherableCount;
 		}
 
 	}

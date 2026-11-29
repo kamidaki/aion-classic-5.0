@@ -7,46 +7,30 @@ import org.slf4j.LoggerFactory;
 
 import com.lostacademy.nav.NavData;
 
-import com.aionemu.gameserver.configs.main.SecurityConfig;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.dataholders.PlayerInitialData;
-import com.aionemu.gameserver.model.CreatureType;
-import com.aionemu.gameserver.model.EmotionType;
 import com.aionemu.gameserver.model.Race;
 import com.aionemu.gameserver.model.TaskId;
 import com.aionemu.gameserver.model.animations.ArrivalAnimation;
 import com.aionemu.gameserver.model.animations.TeleportAnimation;
 import com.aionemu.gameserver.model.gameobjects.Creature;
-import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.BindPointPosition;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.player.RequestResponseHandler;
-import com.aionemu.gameserver.model.gameobjects.state.CreatureState;
-import com.aionemu.gameserver.model.items.storage.Storage;
-import com.aionemu.gameserver.model.templates.flypath.FlyPathEntry;
 import com.aionemu.gameserver.model.templates.npc.NpcTemplate;
-import com.aionemu.gameserver.model.templates.portal.InstanceExit;
 import com.aionemu.gameserver.model.templates.portal.PortalLoc;
 import com.aionemu.gameserver.model.templates.portal.PortalPath;
 import com.aionemu.gameserver.model.templates.portal.PortalScroll;
 import com.aionemu.gameserver.model.templates.spawns.SpawnSearchResult;
 import com.aionemu.gameserver.model.templates.spawns.SpawnSpotTemplate;
-import com.aionemu.gameserver.model.templates.teleport.TelelocationTemplate;
-import com.aionemu.gameserver.model.templates.teleport.TeleportLocation;
-import com.aionemu.gameserver.model.templates.teleport.TeleportType;
-import com.aionemu.gameserver.model.templates.teleport.TeleporterTemplate;
 import com.aionemu.gameserver.network.aion.serverpackets.*;
 import com.aionemu.gameserver.services.*;
 import com.aionemu.gameserver.services.RecallService.CancelReason;
 import com.aionemu.gameserver.services.instance.InstanceService;
-import com.aionemu.gameserver.services.item.ItemPacketService.ItemUpdateType;
 import com.aionemu.gameserver.services.player.PlayerReviveService;
-import com.aionemu.gameserver.services.trade.PricesService;
-import com.aionemu.gameserver.skillengine.model.Effect;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.PositionUtil;
-import com.aionemu.gameserver.utils.audit.AuditLogger;
 import com.aionemu.gameserver.world.World;
 import com.aionemu.gameserver.world.WorldMapInstance;
 import com.aionemu.gameserver.world.WorldMapType;
@@ -61,120 +45,6 @@ public class TeleportService {
 	private static final Logger log = LoggerFactory.getLogger(TeleportService.class);
 	private static double[] eventPosAsmodians;
 	private static double[] eventPosElyos;
-
-	public static void teleportToFirstTeleportLocation(Player player, Npc teleporter, TeleportAnimation animation) {
-		TeleporterTemplate teleporterTemplate = validateTeleporterAndGetTemplate(player, teleporter);
-		if (teleporterTemplate == null)
-			return;
-		teleport(player, teleporterTemplate.getTeleLocIdData().getTelelocations().getFirst(), animation);
-	}
-
-	public static void teleport(Player player, TeleportLocation location, TeleportAnimation animation) {
-		TelelocationTemplate locationTemplate = DataManager.TELELOCATION_DATA.getTelelocationTemplate(location.getLocId());
-		if (locationTemplate == null) {
-			log.warn("Missing teleloc_template in teleport_location.xml with locId {}", location.getLocId());
-			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_CANNOT_MOVE_TO_AIRPORT_NO_ROUTE());
-			return;
-		}
-
-		// TODO: remove teleportation route if it's enemy fortress (1221, 1231, 1241)
-		int id = SiegeService.getInstance().getSiegeIdByLocId(location.getLocId());
-		if (id > 0 && !SiegeService.getInstance().getSiegeLocation(id).isCanTeleport(player)) {
-			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_CANNOT_MOVE_TO_AIRPORT_NO_ROUTE());
-			return;
-		}
-		if (location.getRequiredQuest() != 0 && !player.isCompleteQuest(location.getRequiredQuest())) {
-			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_CANNOT_MOVE_TO_AIRPORT_NEED_FINISH_QUEST());
-			return;
-		}
-
-		if (!checkKinahForTransportation(location, player))
-			return;
-
-		if (location.getType().equals(TeleportType.FLIGHT)) {
-			if (SecurityConfig.ENABLE_FLYPATH_VALIDATOR) {
-				FlyPathEntry flypath = DataManager.FLY_PATH.getPathTemplate(location.getLocId());
-				if (flypath == null) {
-					AuditLogger.log(player, "tried to use invalid flyPath #" + location.getLocId());
-					PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_CANNOT_MOVE_TO_AIRPORT_NO_ROUTE());
-					return;
-				}
-
-				double dist = PositionUtil.getDistance(player, flypath.getStartX(), flypath.getStartY(), flypath.getStartZ());
-				if (dist > 7) {
-					AuditLogger.log(player, "tried to use flyPath #" + location.getLocId() + " but he's too far " + dist);
-					PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_CANNOT_MOVE_TO_AIRPORT_NO_ROUTE());
-					return;
-				}
-
-				if (player.getWorldId() != flypath.getStartWorldId()) {
-					AuditLogger.log(player, "tried to use flyPath #" + location.getLocId() + " from invalid start world " + player.getWorldId()
-						+ ", expected " + flypath.getStartWorldId());
-					PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_CANNOT_MOVE_TO_AIRPORT_NO_ROUTE());
-					return;
-				}
-				player.setCurrentFlypath(flypath);
-			}
-			abortPlayerActions(player);
-			player.setState(CreatureState.FLYING);
-			player.unsetState(CreatureState.ACTIVE);
-			player.setFlightTeleportId(location.getTeleportId());
-			PacketSendUtility.broadcastPacket(player, new SM_EMOTION(player, EmotionType.START_FLYTELEPORT, location.getTeleportId(), 0), true);
-		} else {
-			int instanceId = 1;
-			int mapId = locationTemplate.getMapId();
-			if (player.getWorldId() == mapId) {
-				instanceId = player.getInstanceId();
-			}
-			sendLoc(player, mapId, instanceId, locationTemplate.getX(), locationTemplate.getY(), locationTemplate.getZ(),
-				(byte) locationTemplate.getHeading(), animation);
-		}
-	}
-
-	public static TeleporterTemplate validateTeleporterAndGetTemplate(Player player, Npc teleporter) {
-		TeleporterTemplate template = DataManager.TELEPORTER_DATA.getTeleporterTemplateByNpcId(teleporter.getNpcId());
-		if (template == null) {
-			AuditLogger.log(player, "tried to use invalid teleporter " + teleporter + " (no teleporter data) at " + player.getPosition());
-			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_CANNOT_MOVE_TO_AIRPORT_WRONG_NPC());
-			return null;
-		}
-		CreatureType creatureType = teleporter.getType(player);
-		if (creatureType != CreatureType.FRIEND && creatureType != CreatureType.SUPPORT) {
-			AuditLogger.log(player, "tried to use invalid teleporter " + teleporter + " (wrong race) at " + player.getPosition());
-			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_CANNOT_MOVE_TO_AIRPORT_WRONG_NPC());
-			return null;
-		}
-		if (!PositionUtil.isInTalkRange(player, teleporter)) {
-			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_CANNOT_MOVE_TO_AIRPORT_FAR_FROM_NPC());
-			return null;
-		}
-		if (player.isInFlyingState()) {
-			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_CANNOT_USE_AIRPORT_WHEN_FLYING());
-			return null;
-		}
-		return template;
-	}
-
-	private static boolean checkKinahForTransportation(TeleportLocation location, Player player) {
-		Storage inventory = player.getInventory();
-
-		long transportationPrice;
-
-		// If HiPassEffect is active, then all flight/teleport prices are 1 kinah
-		if (player.getEffectController().hasAbnormalEffect(Effect::isHiPass))
-			transportationPrice = 1;
-		else {
-			int basePrice = location.getPrice();
-			// TODO check for location.getPricePvp()
-			transportationPrice = PricesService.getPriceForService(basePrice, player.getRace());
-		}
-
-		if (!inventory.tryDecreaseKinah(transportationPrice, ItemUpdateType.DEC_KINAH_FLY)) {
-			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_NOT_ENOUGH_KINA(transportationPrice));
-			return false;
-		}
-		return true;
-	}
 
 	private static void sendLoc(Player player, int worldId, int instanceId, float x, float y, float z, byte h, TeleportAnimation animation) {
 		abortPlayerActions(player);
@@ -245,9 +115,6 @@ public class TeleportService {
 		PacketSendUtility.sendPacket(player, new SM_PLAYER_SPAWN(player));
 		player.setPortAnimation(ArrivalAnimation.LANDING);
 		PacketSendUtility.sendPacket(player, new SM_PLAYER_INFO(player));
-
-		if (player.isLegionMember() && player.getLegionMember().getWorldId() != worldId)
-			LegionService.getInstance().updateMemberInfo(player);
 	}
 
 	public static void teleportTo(Player player, int worldId, float x, float y, float z) {
@@ -290,12 +157,6 @@ public class TeleportService {
 			DuelService.getInstance().loseDuel(player);
 		}
 		sendLoc(player, worldId, instanceId, x, y, z, heading, animation);
-	}
-
-	public static void showMap(Player player, Npc npc) {
-		TeleporterTemplate template = validateTeleporterAndGetTemplate(player, npc);
-		if (template != null)
-			PacketSendUtility.sendPacket(player, new SM_TELEPORT_MAP(npc.getObjectId(), template.getTeleportId()));
 	}
 
 	public static void teleportToPrison(Player player) {
@@ -396,14 +257,7 @@ public class TeleportService {
 	}
 
 	public static void moveToInstanceExit(Player player, int worldId, Race race) {
-		InstanceExit instanceExit = DataManager.INSTANCE_EXIT_DATA.getInstanceExit(worldId, race);
-		if (instanceExit != null && InstanceService.instanceExists(instanceExit.getExitWorld(), 1)) {
-			teleportTo(player, instanceExit.getExitWorld(), instanceExit.getX(), instanceExit.getY(), instanceExit.getZ(), instanceExit.getH());
-		} else {
-			if (instanceExit == null)
-				log.warn("No instance exit found for race: " + race + " " + worldId);
-			moveToBindLocation(player);
-		}
+		moveToBindLocation(player);
 	}
 
 	public static void useTeleportScroll(Player player, String portalName, int worldId) {
@@ -538,8 +392,6 @@ public class TeleportService {
 				if (DataManager.WORLD_MAPS_DATA.getTemplate(worldId).isInstance() && !WorldMapType.getWorld(worldId).isPersonal())
 					PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_INSTANCE_DUNGEON_OPENED_FOR_SELF(worldId));
 			}
-			if (player.isLegionMember() && player.getLegionMember().getWorldId() != worldId)
-				LegionService.getInstance().updateMemberInfo(player);
 		}
 
 	}

@@ -27,6 +27,8 @@ public class CuringObjectsData {
 	private List<CuringTemplate> curingObjects = new ArrayList<>();
 
 	void afterUnmarshal(Unmarshaller unmarshaller, Object parent) {
+		if (curingObject == null)
+			return;
 		for (CuringTemplate template : curingObject) {
 			curingObjects.add(template);
 		}

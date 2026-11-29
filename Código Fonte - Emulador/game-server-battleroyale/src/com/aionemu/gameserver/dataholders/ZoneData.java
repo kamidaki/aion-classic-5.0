@@ -20,6 +20,7 @@ import com.aionemu.gameserver.model.templates.zone.ZoneClassName;
 import com.aionemu.gameserver.model.templates.zone.ZoneInfo;
 import com.aionemu.gameserver.model.templates.zone.ZoneTemplate;
 import com.aionemu.gameserver.utils.xml.XmlUtil;
+import com.aionemu.gameserver.world.EnabledMapsManager;
 
 /**
  * @author Lost Academy Team & Durak
@@ -44,9 +45,14 @@ public class ZoneData {
 	private int count;
 
 	void afterUnmarshal(Unmarshaller u, Object parent) {
+		if (zoneList == null)
+			return;
+		EnabledMapsManager enabledMaps = EnabledMapsManager.getInstance();
 		int lastMapId = 0;
 		int weatherZoneId = 1;
 		for (ZoneTemplate zone : zoneList) {
+			if (!enabledMaps.isMapEnabled(zone.getMapid()))
+				continue;
 			Area area = null;
 			switch (zone.getAreaType()) {
 				case POLYGON:

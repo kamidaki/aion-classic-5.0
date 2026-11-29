@@ -10,7 +10,6 @@ import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.items.storage.IStorage;
 import com.aionemu.gameserver.model.items.storage.StorageType;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
-import com.aionemu.gameserver.services.LegionService;
 import com.aionemu.gameserver.services.item.ItemPacketService.ItemUpdateType;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.idfactory.IDFactory;
@@ -54,9 +53,7 @@ public class ItemSplitService {
 		}
 
 		if (sourceStorageType == StorageType.LEGION_WAREHOUSE.getId() || destinationStorageType == StorageType.LEGION_WAREHOUSE.getId()) {
-			if (player.getLegion() == null || player.getLegion().getLegionWarehouse().getCurrentUser() != player.getObjectId()) {
-				return;
-			}
+			return;
 		}
 
 		if (sourceStorageType != destinationStorageType
@@ -81,9 +78,6 @@ public class ItemSplitService {
 			if (sourceItem.getItemCount() < splitAmount || oldItemCount == 0) {
 				return;
 			}
-			if (sourceStorageType != destinationStorageType) {
-				LegionService.getInstance().addWHItemHistory(player, sourceItem.getItemId(), splitAmount, sourceStorage, destStorage);
-			}
 			Item newItem = ItemFactory.newItem(sourceItem.getItemTemplate().getTemplateId(), splitAmount);
 			if (sourceStorageType == destinationStorageType)
 				newItem.setEquipmentSlot(slotNum);
@@ -96,9 +90,6 @@ public class ItemSplitService {
 				IDFactory.getInstance().releaseId(newItem.getObjectId());
 			}
 		} else if (targetItem.getItemId() == sourceItem.getItemId()) {
-			if (sourceStorageType != destinationStorageType) {
-				LegionService.getInstance().addWHItemHistory(player, sourceItem.getItemId(), splitAmount, sourceStorage, destStorage);
-			}
 			mergeStacks(sourceStorage, destStorage, sourceItem, targetItem, splitAmount);
 		}
 	}

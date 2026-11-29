@@ -8,10 +8,8 @@ import com.aionemu.gameserver.model.gameobjects.player.PlayerAppearance;
 import com.aionemu.gameserver.model.gameobjects.player.PlayerCommonData;
 import com.aionemu.gameserver.model.items.GodStone;
 import com.aionemu.gameserver.model.items.ItemSlot;
-import com.aionemu.gameserver.model.team.legion.LegionMember;
 import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.AionServerPacket;
-import com.aionemu.gameserver.services.LegionService;
 
 /**
  * Classic 5.0 AbstractPlayerInfoPacket
@@ -25,7 +23,6 @@ public abstract class AbstractPlayerInfoPacket extends AionServerPacket {
 	protected void writePlayerInfo(PlayerAccountData accPlData, AionConnection con) {
 		PlayerCommonData pcd = accPlData.getPlayerCommonData();
 		int playerId = pcd.getPlayerObjId();
-		LegionMember legionMember = LegionService.getInstance().getLegionMember(pcd);
 		PlayerAppearance playerAppearance = accPlData.getAppearance();
 
 		writeD(playerId);
@@ -99,14 +96,9 @@ public abstract class AbstractPlayerInfoPacket extends AionServerPacket {
 		writeD(pcd.getHeading());
 		writeD(pcd.getLevel());
 		writeD(pcd.getTitleId());
-		if (legionMember != null) {
-			writeD(legionMember.getLegion().getLegionId());
-			writeS(legionMember.getLegion().getName(), 40);
-		} else {
-			writeD(0);
-			writeB(new byte[82]);
-		}
-		writeH(legionMember != null ? 1 : 0);
+		writeD(0);
+		writeB(new byte[82]);
+		writeH(0);
 		writeD(pcd.getLastOnlineEpochSeconds());
 
 		int itemsDataSize = 0;

@@ -8,7 +8,6 @@ import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
-import com.aionemu.gameserver.model.team.legion.Legion;
 import com.aionemu.gameserver.network.aion.AionServerPacket;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_MESSAGE;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
@@ -173,27 +172,6 @@ public class PacketSendUtility {
 			if (filter.test(player))
 				sendPacket(player, packet);
 		});
-	}
-
-	/**
-	 * Broadcasts packet to all legion members of a legion
-	 *
-	 * @param legion
-	 *          Legion to broadcast packet to
-	 * @param packet
-	 *          ServerPacket to be broadcast
-	 */
-	public static void broadcastToLegion(Legion legion, AionServerPacket packet) {
-		for (Player onlineLegionMember : legion.getOnlinePlayers()) {
-			sendPacket(onlineLegionMember, packet);
-		}
-	}
-
-	public static void broadcastToLegion(Legion legion, AionServerPacket packet, int playerObjId) {
-		for (Player onlineLegionMember : legion.getOnlinePlayers()) {
-			if (onlineLegionMember.getObjectId() != playerObjId)
-				sendPacket(onlineLegionMember, packet);
-		}
 	}
 
 	/**

@@ -31,6 +31,8 @@ public class WalkerData {
 	private Map<String, WalkerTemplate> walkerlistData = new LinkedHashMap<>();
 
 	void afterUnmarshal(Unmarshaller u, Object parent) {
+		if (walkerlist == null)
+			return;
 		for (WalkerTemplate route : walkerlist) {
 			if (walkerlistData.putIfAbsent(route.getRouteId(), route) != null)
 				log.warn("Duplicate route ID: " + route.getRouteId());

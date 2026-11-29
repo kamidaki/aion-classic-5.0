@@ -1,6 +1,8 @@
 package com.aionemu.gameserver.dataholders;
 
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -27,12 +29,16 @@ import com.aionemu.gameserver.model.templates.housing.HousingLand;
 public class HouseData {
 
 	@XmlElement(name = "land")
-	private List<HousingLand> lands;
+	private List<HousingLand> lands = new ArrayList<>();
 
 	@XmlTransient
 	private Map<Integer, HouseAddress> addressesById = new HashMap<>();
 
 	void afterUnmarshal(Unmarshaller u, Object parent) {
+		if (lands == null) {
+			lands = new ArrayList<>();
+			return;
+		}
 		for (HousingLand land : lands) {
 			for (HouseAddress address : land.getAddresses()) {
 				if (addressesById.put(address.getId(), address) != null)
@@ -54,10 +60,10 @@ public class HouseData {
 	}
 
 	public Collection<HousingLand> getLands() {
-		return lands;
+		return lands == null ? Collections.emptyList() : lands;
 	}
 
 	public int size() {
-		return lands.size();
+		return lands == null ? 0 : lands.size();
 	}
 }

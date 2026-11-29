@@ -11,7 +11,6 @@ import com.aionemu.gameserver.model.gameobjects.Item;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.player.PlayerCommonData;
-import com.aionemu.gameserver.model.gameobjects.player.QuestStateList;
 import com.aionemu.gameserver.model.gameobjects.player.RequestResponseHandler;
 import com.aionemu.gameserver.model.items.storage.IStorage;
 import com.aionemu.gameserver.model.items.storage.StorageType;
@@ -19,7 +18,6 @@ import com.aionemu.gameserver.model.templates.StorageExpansionTemplate;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_QUESTION_WINDOW;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_WAREHOUSE_INFO;
-import com.aionemu.gameserver.questEngine.model.QuestStatus;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.PositionUtil;
 
@@ -103,7 +101,7 @@ public class WarehouseService {
 	public static boolean canExpandByTicket(Player player, int ticketLevel) {
 		if (!canExpand(player))
 			return false;
-		if (player.getWhBonusExpands() - getCompletedWhQuests(player) >= ticketLevel) {
+		if (player.getWhBonusExpands() >= ticketLevel) {
 			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_EXTEND_CHAR_WAREHOUSE_CANT_EXTEND_MORE());
 			return false;
 		}
@@ -119,17 +117,6 @@ public class WarehouseService {
 			return false;
 		}
 		return true;
-	}
-
-	private static int getCompletedWhQuests(Player player) {
-		int result = 0;
-		QuestStateList qs = player.getQuestStateList();
-		int[] questIds = { 1987, 2985 };
-		for (int q : questIds) {
-			if (qs.getQuestState(q) != null && qs.getQuestState(q).getStatus().equals(QuestStatus.COMPLETE))
-				result++;
-		}
-		return result;
 	}
 
 	/**

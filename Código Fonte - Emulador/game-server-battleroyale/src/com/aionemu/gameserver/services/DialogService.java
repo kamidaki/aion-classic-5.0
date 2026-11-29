@@ -8,41 +8,24 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.aionemu.gameserver.ai.event.AIEventType;
-import com.aionemu.gameserver.configs.main.AutoGroupConfig;
-import com.aionemu.gameserver.dataholders.DataManager;
-import com.aionemu.gameserver.model.DialogAction;
 import com.aionemu.gameserver.model.DialogPage;
-import com.aionemu.gameserver.model.autogroup.AutoGroupType;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.PetAction;
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.Mailbox;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.player.RequestResponseHandler;
-import com.aionemu.gameserver.model.siege.FortressLocation;
 import com.aionemu.gameserver.model.team.alliance.PlayerAlliance;
-import com.aionemu.gameserver.model.templates.goods.GoodsList;
 import com.aionemu.gameserver.model.templates.npc.TalkInfo;
-import com.aionemu.gameserver.model.templates.tradelist.TradeListTemplate;
-import com.aionemu.gameserver.model.templates.tradelist.TradeListTemplate.TradeTab;
-import com.aionemu.gameserver.model.templates.zone.ZoneClassName;
-import com.aionemu.gameserver.model.templates.zone.ZoneTemplate;
 import com.aionemu.gameserver.network.aion.clientpackets.CM_CHARACTER_EDIT;
 import com.aionemu.gameserver.network.aion.serverpackets.*;
-import com.aionemu.gameserver.questEngine.QuestEngine;
-import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.services.abyss.AbyssRankingCache;
-import com.aionemu.gameserver.services.craft.CraftSkillUpdateService;
-import com.aionemu.gameserver.services.craft.RelinquishCraftStatus;
-import com.aionemu.gameserver.services.instance.PeriodicInstanceManager;
 import com.aionemu.gameserver.services.item.ItemChargeService;
 import com.aionemu.gameserver.services.item.ItemPacketService.ItemUpdateType;
 import com.aionemu.gameserver.services.player.PlayerMailboxState;
 import com.aionemu.gameserver.services.teleport.TeleportService;
-import com.aionemu.gameserver.services.trade.PricesService;
 import com.aionemu.gameserver.skillengine.model.DispelSlotType;
 import com.aionemu.gameserver.utils.PacketSendUtility;
-import com.aionemu.gameserver.world.zone.ZoneInstance;
 
 /**
  * @author Lost Academy Team & Durak
@@ -57,9 +40,6 @@ public class DialogService {
 
 		if (target instanceof Npc npc) {
 			npc.getAi().onCreatureEvent(AIEventType.DIALOG_FINISH, player);
-
-			if (npc.getObjectTemplate().supportsAction(DialogAction.OPEN_LEGION_WAREHOUSE) && player.isLegionMember())
-				player.getLegion().getLegionWarehouse().unsetInUse(player.getObjectId());
 		}
 
 		Mailbox mailbox = player.getMailbox();
@@ -72,42 +52,14 @@ public class DialogService {
 
 		if (questId == 0) {
 			switch (dialogActionId) {
-				case BUY: {
-					TradeListTemplate tradeListTemplate = DataManager.TRADE_LIST_DATA.getTradeListTemplate(npc.getNpcId());
-					if (tradeListTemplate == null) {
-						PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_BUY_SELL_HE_DOES_NOT_SELL_ITEM(npc.getObjectTemplate().getL10n()));
-						break;
-					}
-					int tradeModifier = tradeListTemplate.getSellPriceRate();
-					int legionLevel = player.getLegion() == null ? 0 : player.getLegion().getLegionLevel();
-					boolean hasAnythingToSell = false;
-					for (TradeTab tab : tradeListTemplate.getTradeTablist()) {
-						GoodsList goodsList = DataManager.GOODSLIST_DATA.getGoodsListById(tab.getId());
-						if (goodsList == null || goodsList.getLegionLevel() > legionLevel)
-							continue;
-						hasAnythingToSell = true;
-						break;
-					}
-					if (hasAnythingToSell)
-						PacketSendUtility.sendPacket(player,
-							new SM_TRADELIST(player, npc, tradeListTemplate, PricesService.getVendorBuyModifier() * tradeModifier / 100));
-					else
-						PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_BUY_SELL_HE_DOES_NOT_SELL_ITEM(npc.getObjectTemplate().getL10n()));
-					break;
-				}
 				case DEPOSIT_CHAR_WAREHOUSE: // warehouse (2.5)
 				case OPEN_VENDOR: // Consign trade?? npc karinerk, koorunerk (2.5)
 				case OPEN_STIGMA_WINDOW: // stigma
-				case CREATE_LEGION: // create legion
 				case OPEN_STIGMA_ENCHANT:
 				case GIVE_ITEM_PROC: // Godstone socketing (2.5)
 				case REMOVE_ITEM_OPTION: // remove manastone (2.5)
 				case CHANGE_ITEM_SKIN: // modify appearance (2.5)
 				case ITEM_UPGRADE: // item upgrade (4.7)
-				case CLOSE_LEGION_WAREHOUSE: // WTF??? Quest dialog packet (2.5)
-				case COMBINE_TASK: // crafting (2.5)
-				case OPEN_INSTANCE_RECRUIT: // handled by AI
-				case INSTANCE_ENTRY: // (2.5)
 				case COMPOUND_WEAPON: // armsfusion (2.5)
 				case DECOMPOUND_WEAPON: // armsbreaking (2.5)
 				case HOUSING_BUILD: // housing build
@@ -120,12 +72,6 @@ public class DialogService {
 					break;
 				case TOWN_CHALLENGE: // town improvement
 					sendDialogWindow(dialogActionId, player, npc);
-					break;
-				case DISPERSE_LEGION: // disband legion
-					LegionService.getInstance().requestDisbandLegion(npc, player);
-					break;
-				case RECREATE_LEGION: // recreate legion
-					LegionService.getInstance().recreateLegion(npc, player);
 					break;
 				case RECOVERY: // soul healing (2.5)
 				case RECOVERY_WITH_HEAL: // Classic 5.0: também restaura HP e MP (captura de 2026-09-21: pergunta 909382)
@@ -195,52 +141,21 @@ public class DialogService {
 							break;
 					}
 					break;
-				case AIRLINE_SERVICE: { // flight and teleport (2.5)
-					switch (npc.getNpcId()) {
-						case 203679: // ishalgen teleporter
-						case 203194: // poeta teleporter
-							if (!player.getCommonData().isDaeva()) {
-								PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(npc.getObjectId(), DialogPage.NO_RIGHT.id()));
-								return;
-							}
-					}
-					TeleportService.showMap(player, npc);
-					break;
-				}
-				case GATHER_SKILL_LEVELUP: // improve extraction (2.5)
-				case COMBINE_SKILL_LEVELUP: // learn tailoring armor smithing etc. (2.5)
-					CraftSkillUpdateService.getInstance().learnSkill(player, npc);
-					break;
 				case EXTEND_INVENTORY: // expand cube (2.5)
 					CubeExpandService.expandCube(player, npc);
 					break;
 				case EXTEND_CHAR_WAREHOUSE: // (2.5)
 					WarehouseService.expandWarehouse(player, npc);
 					break;
-				case OPEN_LEGION_WAREHOUSE: // legion warehouse (2.5)
-					LegionService.getInstance().openLegionWarehouse(player, npc);
-					break;
 				case EDIT_CHARACTER_ALL:
 				case EDIT_CHARACTER_GENDER: // (2.5) and (4.3)
-					CM_CHARACTER_EDIT.openEditScreen(player, dialogActionId == DialogAction.EDIT_CHARACTER_GENDER, "NPC " + npc.getNpcId());
-					break;
-				case MATCH_MAKER: // dredgion
-					if (AutoGroupConfig.AUTO_GROUP_ENABLE) {
-						AutoGroupType agt = AutoGroupType.getAutoGroup(npc.getNpcId());
-						if (agt != null && PeriodicInstanceManager.getInstance().isRegistrationOpen(agt.getTemplate().getMaskId()))
-							PacketSendUtility.sendPacket(player, new SM_AUTO_GROUP(agt.getTemplate().getMaskId()));
-					} else {
-						PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(targetObjectId, 1011));
-					}
+					CM_CHARACTER_EDIT.openEditScreen(player, dialogActionId == EDIT_CHARACTER_GENDER, "NPC " + npc.getNpcId());
 					break;
 				case FACTION_JOIN: // join npcFaction (2.5)
 					player.getNpcFactions().enterGuild(npc);
 					break;
 				case FACTION_SEPARATE: // leave npcFaction (2.5)
 					player.getNpcFactions().leaveNpcFaction(npc);
-					break;
-				case BUY_AGAIN: // repurchase (2.5)
-					PacketSendUtility.sendPacket(player, new SM_REPURCHASE(player, npc.getObjectId()));
 					break;
 				case FUNC_PET_ADOPT: // adopt pet (2.5)
 					PacketSendUtility.sendPacket(player, new SM_PET(PetAction.TALK_WITH_MERCHANT));
@@ -250,23 +165,6 @@ public class DialogService {
 					break;
 				case CHARGE_ITEM_MULTI: // condition all equiped items
 					ItemChargeService.startChargingEquippedItems(player, targetObjectId, 1);
-					break;
-				case TRADE_IN:
-					TradeListTemplate tradeListTemplate = DataManager.TRADE_LIST_DATA.getTradeInListTemplate(npc.getNpcId());
-					if (tradeListTemplate == null)
-						PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_BUY_SELL_HE_DOES_NOT_SELL_ITEM(npc.getObjectTemplate().getL10n()));
-					else
-						PacketSendUtility.sendPacket(player, new SM_TRADE_IN_LIST(npc, tradeListTemplate, 100));
-					break;
-				case SELL:
-				case TRADE_SELL_LIST:
-					PacketSendUtility.sendPacket(player, new SM_SELL_ITEM(npc));
-					break;
-				case GIVEUP_CRAFT_EXPERT: // relinquish Expert Status
-					RelinquishCraftStatus.relinquishExpertStatus(player, CraftSkillUpdateService.getInstance().getProfessionByNpc(npc));
-					break;
-				case GIVEUP_CRAFT_MASTER: // relinquish Master Status
-					RelinquishCraftStatus.relinquishMasterStatus(player, CraftSkillUpdateService.getInstance().getProfessionByNpc(npc));
 					break;
 				case FUNC_PET_H_ADOPT:
 					PacketSendUtility.sendPacket(player, new SM_PET(PetAction.H_ADOPT));
@@ -281,23 +179,12 @@ public class DialogService {
 					HousingService.getInstance().recreatePlayerStudio(player);
 					break;
 				default:
-					handleQuestDialogueOrSendNextPage(dialogActionId, player, npc, questId, extendedRewardIndex);
+					PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(npc.getObjectId(), dialogActionId, questId));
 					break;
 			}
 		} else {
-			handleQuestDialogueOrSendNextPage(dialogActionId, player, npc, questId, extendedRewardIndex);
+			PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(npc.getObjectId(), dialogActionId, questId));
 		}
-	}
-
-	private static void handleQuestDialogueOrSendNextPage(int dialogActionId, Player player, Npc npc, int questId, int extendedRewardIndex) {
-		if (questId != 0 || dialogActionId == USE_OBJECT || dialogActionId == EXCHANGE_COIN) {
-			QuestEnv env = new QuestEnv(npc, player, questId, dialogActionId);
-			env.setExtendedRewardIndex(extendedRewardIndex);
-			if (QuestEngine.getInstance().onDialog(env))
-				return;
-		}
-		// action id = next page id
-		PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(npc.getObjectId(), dialogActionId, questId));
 	}
 
 	private static void sendDialogWindow(int dialogActionId, final Player player, Npc npc) {
@@ -317,7 +204,7 @@ public class DialogService {
 			case PRIVATE -> playerIsCreator;
 			case GROUP -> playerIsCreator || player.getCurrentGroup() != null && player.getCurrentGroup().hasMember(npc.getCreatorId());
 			case ALLIANCE -> playerIsCreator || player.getCurrentTeam()instanceof PlayerAlliance alliance && alliance.hasMember(npc.getCreatorId());
-			case LEGION -> playerIsCreator || player.isLegionMember() && player.getLegion().isMember(npc.getCreatorId());
+			case LEGION -> playerIsCreator;
 		};
 	}
 
@@ -327,28 +214,8 @@ public class DialogService {
 			return false;
 		switch (talkInfo.getSubDialogType()) {
 			case FORT_CAPTURE:
-				if (player.getLegion() == null)
-					return true;
-				ZoneTemplate fortZone = null;
-				for (ZoneInstance zone : npc.findZones()) {
-					if (zone.getZoneTemplate().getZoneType() != ZoneClassName.FORT)
-						continue;
-					fortZone = zone.getZoneTemplate();
-					break;
-				}
-				if (fortZone == null) {
-					log.warn("Could not find FORT zone for npc: " + npc.getNpcId());
-					return true;
-				}
-				List<Integer> siegeIds = fortZone.getSiegeId();
-				for (Integer siegeId : siegeIds) {
-					FortressLocation loc = SiegeService.getInstance().getFortress(siegeId);
-					if (loc == null)
-						continue;
-					if (loc.getRace().getRaceId() == player.getRace().getRaceId() && loc.getLegionId() == player.getLegion().getLegionId()) {
-						return false;
-					}
-				}
+			case TARGET_LEGION_DOMINION:
+			case LEGION_DOMINION_NPC:
 				return true;
 			case SKILL_ID:
 				return player.getSkillList().getSkillEntry(talkInfo.getSubDialogValue()) == null;
@@ -362,18 +229,6 @@ public class DialogService {
 				return player.getAbyssRank().getRank().getId() < talkInfo.getSubDialogValue();
 			case ABYSSRANKING:
 				return AbyssRankingCache.getInstance().getRankingListPosition(player) > talkInfo.getSubDialogValue();
-			case TARGET_LEGION_DOMINION:
-				if (LegionDominionService.getInstance().isInCalculationTime())
-					return true;
-				if (player.getLegion() != null) {
-					return player.getLegion().getCurrentLegionDominion() != talkInfo.getSubDialogValue();
-				}
-				return true;
-			case LEGION_DOMINION_NPC:
-				if (player.getLegion() != null) {
-					return player.getLegion().getOccupiedLegionDominion() != talkInfo.getSubDialogValue();
-				}
-				return true;
 			case LEVEL:
 				return player.getLevel() != talkInfo.getSubDialogValue();
 			case LEVEL_LOW:

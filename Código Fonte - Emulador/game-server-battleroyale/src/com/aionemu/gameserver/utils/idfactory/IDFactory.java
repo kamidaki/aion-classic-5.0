@@ -185,7 +185,6 @@ public class IDFactory {
 		lockIds(PlayerDAO.getUsedIDs());
 		lockIds(InventoryDAO.getUsedIDs());
 		lockIds(PlayerRegisteredItemsDAO.getUsedIDs());
-		lockIds(LegionDAO.getUsedIDs());
 		lockIds(MailDAO.getUsedIDs());
 		lockIds(GuideDAO.getUsedIDs());
 		lockIds(HousesDAO.getUsedIDs());

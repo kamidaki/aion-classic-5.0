@@ -9,9 +9,7 @@ import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_ABYSS_RANK;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_ABYSS_RANK_UPDATE;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_LEGION_EDIT;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
-import com.aionemu.gameserver.services.SiegeService;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.stats.AbyssRankEnum;
 
@@ -27,7 +25,6 @@ public class AbyssPointsService {
 			log.warn("WARN BIG COUNT AP: " + value + " for " + player + " from " + obj);
 		}
 		addAp(player, value);
-		SiegeService.getInstance().onAbyssPointsAdded(player, obj, value);
 	}
 
 	public static void addAp(Player player, int amount) {
@@ -46,10 +43,6 @@ public class AbyssPointsService {
 		SM_SYSTEM_MESSAGE msg = amount >= 0 ? gainMessage.apply(added) : SM_SYSTEM_MESSAGE.STR_MSG_USE_ABYSSPOINT(-added);
 		PacketSendUtility.sendPacket(player, msg);
 		onRankChanged(player, added != 0, oldAbyssRank != player.getAbyssRank().getRank(), null);
-		if (player.isLegionMember() && added > 0) {
-			player.getLegion().addContributionPoints(added);
-			PacketSendUtility.broadcastToLegion(player.getLegion(), new SM_LEGION_EDIT(0x03, player.getLegion()));
-		}
 	}
 
 	public static void onRankChanged(Player player, boolean abyssPointChanged, boolean abyssRankChanged, Integer newRankingListPosition) {

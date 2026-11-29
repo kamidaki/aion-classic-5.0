@@ -16,14 +16,10 @@ import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.player.Rates;
 import com.aionemu.gameserver.model.team.TemporaryPlayerTeam;
 import com.aionemu.gameserver.model.team.alliance.PlayerAlliance;
-import com.aionemu.gameserver.questEngine.QuestEngine;
-import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.services.abyss.AbyssPointsService;
 import com.aionemu.gameserver.services.drop.DropRegistrationService;
 import com.aionemu.gameserver.utils.PositionUtil;
 import com.aionemu.gameserver.utils.stats.StatFunctions;
-import com.aionemu.gameserver.dataholders.LegionMissionData;
-import com.aionemu.gameserver.services.LegionMissionService;
 
 /**
  * @author Lost Academy Team & Durak
@@ -121,9 +117,6 @@ public class PlayerTeamDistributionService {
 		@Override
 		public void accept(Player member) {
 			if (member.isOnline() && PositionUtil.isInRange(member, owner, disableRangeChecks ? 9999 : GroupConfig.GROUP_MAX_DISTANCE)) {
-				QuestEngine.getInstance().onKill(new QuestEnv(owner, member, 0));
-				LegionMissionService.getInstance().onEvent(member, LegionMissionData.ActionType.HUNT, owner.getNpcId(), 1, owner.getLevel());
-
 				if (member.isMentor()) {
 					mentorCount++;
 				} else {

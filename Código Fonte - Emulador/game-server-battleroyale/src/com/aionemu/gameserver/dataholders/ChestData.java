@@ -30,7 +30,8 @@ public class ChestData {
 	 */
 	void afterUnmarshal(Unmarshaller u, Object parent) {
 		chestData.clear();
-
+		if (chests == null)
+			return;
 		for (ChestTemplate chest : chests) {
 			chestData.put(chest.getNpcId(), chest);
 		}

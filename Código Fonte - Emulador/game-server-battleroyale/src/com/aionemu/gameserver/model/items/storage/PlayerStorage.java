@@ -2,7 +2,6 @@ package com.aionemu.gameserver.model.items.storage;
 
 import com.aionemu.gameserver.model.gameobjects.Item;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
-import com.aionemu.gameserver.questEngine.model.QuestStatus;
 import com.aionemu.gameserver.services.item.ItemPacketService.ItemAddType;
 import com.aionemu.gameserver.services.item.ItemPacketService.ItemDeleteType;
 import com.aionemu.gameserver.services.item.ItemPacketService.ItemUpdateType;
@@ -84,11 +83,6 @@ public class PlayerStorage extends Storage {
 	}
 
 	@Override
-	public long decreaseItemCount(Item item, long count, ItemUpdateType updateType, QuestStatus questStatus) {
-		return decreaseItemCount(item, count, updateType, questStatus, actor);
-	}
-
-	@Override
 	public Item add(Item item) {
 		return add(item, actor);
 	}
@@ -119,11 +113,6 @@ public class PlayerStorage extends Storage {
 	}
 
 	@Override
-	public boolean decreaseByItemId(int itemId, long count, QuestStatus questStatus) {
-		return decreaseByItemId(itemId, count, questStatus, actor);
-	}
-
-	@Override
 	public boolean decreaseByItemId(int itemId, long count, ItemUpdateType updateType) {
 		return decreaseByItemId(itemId, count, updateType, actor);
 	}
@@ -131,11 +120,6 @@ public class PlayerStorage extends Storage {
 	@Override
 	public boolean decreaseByObjectId(int itemObjId, long count) {
 		return decreaseByObjectId(itemObjId, count, actor);
-	}
-
-	@Override
-	public boolean decreaseByObjectId(int itemObjId, long count, QuestStatus questStatus) {
-		return decreaseByObjectId(itemObjId, count, questStatus, actor);
 	}
 
 	@Override

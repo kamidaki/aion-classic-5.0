@@ -24,6 +24,8 @@ public class WindstreamData {
 	private final Map<Integer, WindstreamTemplate> windstreams = new HashMap<>();
 
 	void afterUnmarshal(Unmarshaller u, Object parent) {
+		if (wts == null)
+			return;
 		for (WindstreamTemplate wt : wts) {
 			windstreams.put(wt.getMapId(), wt);
 		}

@@ -19,7 +19,6 @@ import com.aionemu.gameserver.model.templates.item.Stigma;
 import com.aionemu.gameserver.model.templates.item.Stigma.StigmaKind;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_UPDATE_PLAYER_APPEARANCE;
-import com.aionemu.gameserver.services.LegionService;
 import com.aionemu.gameserver.services.StigmaService;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 
@@ -124,11 +123,8 @@ public class ItemMoveService {
 		}
 
 		if (sourceStorageType == StorageType.LEGION_WAREHOUSE.getId() || destinationStorageType == StorageType.LEGION_WAREHOUSE.getId()) {
-			if (player.getLegion() == null || player.getLegion().getLegionWarehouse().getCurrentUser() != player.getObjectId()) {
-				sendItemUnlockPacket(player, item);
-				return;
-			}
-			LegionService.getInstance().addWHItemHistory(player, item.getItemId(), item.getItemCount(), sourceStorage, targetStorage);
+			sendItemUnlockPacket(player, item);
+			return;
 		}
 		if (slot == -1) {
 			if (item.getItemTemplate().isStackable()) {
@@ -197,11 +193,9 @@ public class ItemMoveService {
 		}
 
 		if (sourceStorageType == StorageType.LEGION_WAREHOUSE.getId() || replaceStorageType == StorageType.LEGION_WAREHOUSE.getId()) {
-			if (player.getLegion() == null || player.getLegion().getLegionWarehouse().getCurrentUser() != player.getObjectId()) {
-				sendItemUnlockPacket(player, sourceItem);
-				sendItemUnlockPacket(player, replaceItem);
-				return;
-			}
+			sendItemUnlockPacket(player, sourceItem);
+			sendItemUnlockPacket(player, replaceItem);
+			return;
 		}
 
 		if (sourceItem.getItemId() == replaceItem.getItemId() && sourceItem.getItemTemplate().isStackable()) {

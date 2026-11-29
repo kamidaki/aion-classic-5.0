@@ -359,28 +359,28 @@ public class Npc extends Creature {
 	 * @return True if this npc sells items.
 	 */
 	public boolean canSell() {
-		return DataManager.TRADE_LIST_DATA.getTradeListTemplate(getNpcId()) != null || getObjectTemplate().supportsAction(DialogAction.BUY);
+		return false;
 	}
 
 	/**
 	 * @return True if this npc buys items.
 	 */
 	public boolean canBuy() {
-		return getObjectTemplate().supportsAction(DialogAction.SELL) || canSell();
+		return false;
 	}
 
 	/**
 	 * @return True if this npc trades items for other items.
 	 */
 	public boolean canTradeIn() {
-		return DataManager.TRADE_LIST_DATA.getTradeInListTemplate(getNpcId()) != null && getObjectTemplate().supportsAction(DialogAction.TRADE_IN);
+		return false;
 	}
 
 	/**
 	 * @return True if this npc buys specific items.
 	 */
 	public boolean canPurchase() {
-		return DataManager.TRADE_LIST_DATA.getPurchaseTemplate(getNpcId()) != null && getObjectTemplate().supportsAction(DialogAction.TRADE_SELL_LIST);
+		return false;
 	}
 
 	public GroupDropType getGroupDrop() {

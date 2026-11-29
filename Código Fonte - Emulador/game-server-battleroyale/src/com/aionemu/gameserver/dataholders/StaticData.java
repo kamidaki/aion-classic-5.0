@@ -29,23 +29,8 @@ public class StaticData {
 	@XmlElement(name = "weather")
 	public MapWeatherData mapWeatherData;
 
-	@XmlElement(name = "npc_trade_list")
-	public TradeListData tradeListData;
-
-	@XmlElement(name = "npc_teleporter")
-	public TeleporterData teleporterData;
-
-	@XmlElement(name = "teleport_location")
-	public TeleLocationData teleLocationData;
-
 	@XmlElement(name = "bind_points")
 	public BindPointData bindPointData;
-
-	@XmlElement(name = "quests")
-	public QuestsData questData;
-
-	@XmlElement(name = "quest_scripts")
-	public XMLQuests questsScriptData;
 
 	@XmlElement(name = "player_experience_table")
 	public PlayerExperienceTable playerExperienceTable;
@@ -89,23 +74,14 @@ public class StaticData {
 	@XmlElement(name = "player_titles")
 	public TitleData titleData;
 
-	@XmlElement(name = "gatherable_templates")
-	public GatherableData gatherableData;
-
 	@XmlElement(name = "npc_walker")
 	public WalkerData walkerData;
 
 	@XmlElement(name = "zones")
 	public ZoneData zoneData;
 
-	@XmlElement(name = "goodslists")
-	public GoodsListData goodsListData;
-
 	@XmlElement(name = "tribe_relations")
 	public TribeRelationsData tribeRelationsData;
-
-	@XmlElement(name = "recipe_templates")
-	public RecipeData recipeData;
 
 	@XmlElement(name = "chest_templates")
 	public ChestData chestData;
@@ -125,29 +101,17 @@ public class StaticData {
 	@XmlElement(name = "pet_skill_templates")
 	public PetSkillData petSkillData;
 
-	@XmlElement(name = "camp_world_states")
-	public CampWorldStateData campWorldStateData;
-
-	@XmlElement(name = "siege_locations")
-	public SiegeLocationData siegeLocationData;
-
 	@XmlElement(name = "dimensional_vortex")
 	public VortexData vortexData;
 
 	@XmlElement(name = "rift_locations")
 	public RiftData riftData;
 
-	@XmlElement(name = "base_locations")
-	public BaseData baseData;
-
 	@XmlElement(name = "fly_rings")
 	public FlyRingData flyRingData;
 
 	@XmlElement(name = "fly_loot")
 	public FlyLootData flyLootData;
-
-	@XmlElement(name = "shields")
-	public ShieldData shieldData;
 
 	@XmlElement(name = "pets")
 	public PetData petData;
@@ -166,9 +130,6 @@ public class StaticData {
 
 	@XmlElement(name = "roads")
 	public RoadData roadData;
-
-	@XmlElement(name = "instance_cooltimes")
-	public InstanceCooltimeData instanceCooltimeData;
 
 	@XmlElement(name = "decomposable_items")
 	public DecomposableItemsData decomposableItemsData;
@@ -203,9 +164,6 @@ public class StaticData {
 	@XmlElement(name = "cosmetic_items")
 	public CosmeticItemsData cosmeticItemsData;
 
-	@XmlElement(name = "auto_groups")
-	public AutoGroupData autoGroupData;
-
 	@XmlElement(name = "timed_events")
 	public EventData eventData;
 
@@ -218,14 +176,8 @@ public class StaticData {
 	@XmlElement(name = "polymorph_panels")
 	public PanelSkillsData panelSkillsData;
 
-	@XmlElement(name = "instance_bonusattrs")
-	public InstanceBuffData instanceBuffData;
-
 	@XmlElement(name = "housing_objects")
 	public HousingObjectData housingObjectData;
-
-	@XmlElement(name = "instance_exits")
-	public InstanceExitData instanceExitData;
 
 	@XmlElement(name = "portal_locs")
 	public PortalLocData portalLocData;
@@ -256,9 +208,6 @@ public class StaticData {
 
 	@XmlElement(name = "material_templates")
 	public MaterialData materiaData;
-
-	@XmlElement(name = "challenge_tasks")
-	public ChallengeData challengeData;
 
 	@XmlElement(name = "town_spawns_data")
 	public TownSpawnsData townSpawnsData;
@@ -293,8 +242,6 @@ public class StaticData {
 	@XmlElement(name = "classic_item_systems")
 	public ClassicItemSystemsData classicItemSystemsData;
 
-	@XmlElement(name = "siel_anvil_recipes")
-	public SielAnvilData sielAnvilData;
 	@XmlElement(name = "siel_hammer")
 	public SielHammerData sielHammerData;
 	@XmlElement(name = "global_trade")
@@ -310,18 +257,6 @@ public class StaticData {
 	public CombatPowerRankBuffData combatPowerRankBuffData;
 	@XmlElement(name = "item_upgrades")
 	public ItemUpgradeData itemUpgradeData;
-	@XmlElement(name = "legion_mission")
-	public LegionMissionData legionMissionData;
-	@XmlElement(name = "legion_growth")
-	public LegionGrowthData legionGrowthData;
-	@XmlElement(name = "legion_craft")
-	public LegionCraftData legionCraftData;
-	@XmlElement(name = "legion_donation")
-	public LegionDonationData legionDonationData;
-	@XmlElement(name = "legion_settings")
-	public LegionSettingsData legionSettingsData;
-	@XmlElement(name = "moros")
-	public MorosData morosData;
 	@XmlElement(name = "storybooks")
 	public StorybookData storybookData;
 
@@ -331,14 +266,8 @@ public class StaticData {
 	@XmlElement(name = "login_events")
 	public AtreianPassportData atreianPassportData;
 
-	@XmlElement(name = "world_raid_locations")
-	public WorldRaidData worldRaidData;
-
 	@XmlElement(name = "kill_bounties")
 	public KillBountyData killBountyData;
-
-	@XmlElement(name = "legion_dominion_template")
-	public LegionDominionData legionDominionData;
 
 	@XmlElement(name = "alias_locations")
 	public SkillAliasLocationData skillAliasLocationData;
@@ -356,8 +285,32 @@ public class StaticData {
 	}
 
 	void afterUnmarshal(Unmarshaller unmarshaller, Object parent) {
+		// Initialize deactivated/optional map-specific static data holders to safe empty instances
+		if (walkerData == null) walkerData = new WalkerData();
+		if (zoneData == null) zoneData = new ZoneData();
+		if (chestData == null) chestData = new ChestData();
+		if (staticDoorData == null) staticDoorData = new StaticDoorData();
+		if (vortexData == null) vortexData = new VortexData();
+		if (riftData == null) riftData = new RiftData();
+		if (flyRingData == null) flyRingData = new FlyRingData();
+		if (roadData == null) roadData = new RoadData();
+		if (flyPath == null) flyPath = new FlyPathData();
+		if (windstreamsData == null) windstreamsData = new WindstreamData();
+		if (housingObjectData == null) housingObjectData = new HousingObjectData();
+		if (portalLocData == null) portalLocData = new PortalLocData();
+		if (portalTemplate2 == null) portalTemplate2 = new Portal2Data();
+		if (houseData == null) houseData = new HouseData();
+		if (houseBuildingData == null) houseBuildingData = new HouseBuildingData();
+		if (housePartsData == null) housePartsData = new HousePartsData();
+		if (houseNpcsData == null) houseNpcsData = new HouseNpcsData();
+		if (curingObjectsData == null) curingObjectsData = new CuringObjectsData();
+		if (townSpawnsData == null) townSpawnsData = new TownSpawnsData();
+		if (hotspotData == null) hotspotData = new HotspotData();
+		if (spawnsData == null) spawnsData = new SpawnsData();
+		if (npcSkillData == null) npcSkillData = new NpcSkillData();
+
 		Logger log = LoggerFactory.getLogger(StaticData.class);
-		log.info("Loaded " + worldMapsData.size() + " maps");
+		log.info("Loaded " + worldMapsData.size() + " enabled maps");
 		log.info("Loaded " + materiaData.size() + " material ids");
 		log.info("Loaded weather for " + mapWeatherData.size() + " maps");
 		log.info("Loaded " + playerExperienceTable.getMaxLevel() + " player experience table entries");
@@ -374,9 +327,6 @@ public class StaticData {
 		log.info("Loaded " + petDopingData.size() + " pet doping templates");
 		log.info("Loaded " + petBuffsData.size() + " pet buffs templates");
 		log.info("Loaded " + playerInitialData.size() + " initial player templates");
-		log.info("Loaded " + tradeListData.size() + " trade lists");
-		log.info("Loaded " + teleporterData.size() + " npc teleporter templates");
-		log.info("Loaded " + teleLocationData.size() + " teleport locations");
 		log.info("Loaded " + skillData.size() + " skill templates");
 		log.info("Loaded " + skillChargeData.size() + " skill charge entries");
 		log.info("Loaded " + motionData.size() + " motion times");
@@ -384,73 +334,35 @@ public class StaticData {
 		log.info("Loaded " + cubeExpandData.size() + " cube expand entries");
 		log.info("Loaded " + warehouseExpandData.size() + " warehouse expand entries");
 		log.info("Loaded " + bindPointData.size() + " bind point entries");
-		log.info("Loaded " + questData.size() + " quest data entries");
-		log.info("Loaded " + gatherableData.size() + " gatherable entries");
 		log.info("Loaded " + titleData.size() + " title entries");
 		log.info("Loaded " + walkerData.size() + " walker routes");
 		log.info("Loaded " + walkerVersionsData.size() + " walker group variants");
 		log.info("Loaded " + zoneData.size() + " zone entries");
-		log.info("Loaded " + goodsListData.size() + " goodslist entries");
 		log.info("Loaded " + tribeRelationsData.size() + " tribe relation entries");
-		log.info("Loaded " + recipeData.size() + " recipe entries");
-		log.info("Loaded " + chestData.size() + " chest locations");
-		log.info("Loaded " + staticDoorData.size() + " static door locations");
 		log.info("Loaded " + itemSetData.size() + " item set entries");
 		log.info("Loaded " + npcFactionsData.size() + " npc factions");
 		log.info("Loaded " + npcSkillData.size() + " npc skill list entries");
 		log.info("Loaded " + petSkillData.size() + " pet skill list entries");
-		log.info("Loaded " + siegeLocationData.size() + " siege location entries");
-		log.info("Loaded " + vortexData.size() + " vortex entries");
-		log.info("Loaded " + riftData.size() + " rift entries");
-		log.info("Loaded " + baseData.size() + " base entries");
-		log.info("Loaded " + flyRingData.size() + " fly ring entries");
 		if (flyLootData != null) {
 			log.info("Loaded " + flyLootData.size() + " fly loot templates");
 		}
-		log.info("Loaded " + shieldData.size() + " shield entries");
-		log.info("Loaded " + petData.size() + " pet entries");
 		log.info("Loaded " + guideData.size() + " guide entries");
-		log.info("Loaded " + roadData.size() + " road entries");
-		log.info("Loaded " + instanceCooltimeData.size() + " instance cooltime entries");
 		log.info("Loaded " + decomposableItemsData.size() + " decomposable items entries");
 		log.info("Loaded " + aiData.size() + " ai templates");
-		log.info("Loaded " + flyPath.size() + " flypath templates");
-		log.info("Loaded " + windstreamsData.size() + " windstream entries");
 		log.info("Loaded " + assembledNpcData.size() + " assembled npcs entries");
 		log.info("Loaded " + cosmeticItemsData.size() + " cosmetic items entries");
-		log.info("Loaded " + autoGroupData.size() + " auto group entries");
 		log.info("Loaded " + spawnsData.size() + " spawn maps entries");
 		log.info("Loaded " + eventData.size() + " events");
 		log.info("Loaded " + panelSkillsData.size() + " skill panel entries");
-		log.info("Loaded " + instanceBuffData.size() + " instance Buffs entries");
-		log.info("Loaded " + housingObjectData.size() + " housing object entries");
-		log.info("Loaded " + instanceExitData.size() + " instance exit entries");
-		log.info("Loaded " + portalLocData.size() + " portal loc entries");
-		log.info("Loaded " + portalTemplate2.size() + " portal templates2 entries");
-		log.info("Loaded " + houseData.size() + " housing lands");
-		log.info("Loaded " + houseBuildingData.size() + " house building styles");
-		log.info("Loaded " + housePartsData.size() + " house parts");
-		log.info("Loaded " + houseNpcsData.size() + " house spawns");
-		log.info("Loaded " + curingObjectsData.size() + " curing object entries");
 		log.info("Loaded " + assemblyItemData.size() + " assembly items entries");
-		log.info("Loaded " + challengeData.size() + " challenge tasks entries");
-		log.info("Loaded " + townSpawnsData.getSpawnsCount() + " town spawns");
 		log.info("Loaded " + enchantData.size() + " enchants");
 		log.info("Loaded " + globalDropData.size() + " global drop rules" + (globalExclusionData.isEmpty() ? "" : " with global drop npc exclusions"));
 		log.info("Loaded " + multiReturnItem.size() + " multi return item entries");
-		log.info("Loaded " + hotspotData.size() + " hotspot entries");
 		log.info("Loaded " + itemPurificationData.size() + " item purifications entries");
 		log.info("Loaded " + optionClearData.size() + " option clear entries");
 		log.info("Loaded " + upgradeArcadeData.size() + " upgrade arcade entries");
 		log.info("Loaded " + atreianPassportData.size() + " atreian passports");
-		log.info("Loaded " + worldRaidData.size() + " world raid locations");
 		log.info("Loaded " + killBountyData.size() + " kill bounty templates");
-		log.info("Loaded " + legionDominionData.size() + " legion dominion locations");
-		log.info("Loaded " + legionSettingsData.size() + " legion levels");
-		log.info("Loaded " + legionDonationData.size() + " legion donation groups");
-		log.info("Loaded " + legionCraftData.size() + " legion craft recipes");
-		log.info("Loaded " + legionMissionData.size() + " legion missions");
-		log.info("Loaded " + legionGrowthData.size() + " legion growth levels");
 		log.info("Loaded " + skillAliasLocationData.size() + " skill alias locations");
 		log.info("Loaded " + signetDataTemplates.size() + " signet data templates");
 	}

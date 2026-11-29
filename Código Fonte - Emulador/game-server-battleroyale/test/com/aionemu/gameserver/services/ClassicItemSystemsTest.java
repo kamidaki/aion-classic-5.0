@@ -201,7 +201,7 @@ class ClassicItemSystemsTest {
 
 	@Test void everyGameplayMaskUsesOnlyFlagsBackedByClassicClientData() {
 		int unsupportedLegacyFlags = ItemMask.CAN_AP_EXTRACT | ItemMask.CAN_POLISH | ItemMask.LEGION_TRADEABLE;
-		assertEquals(79664, DataManager.ITEM_DATA.size());
+		assertEquals(79671, DataManager.ITEM_DATA.size());
 		for (var template : DataManager.ITEM_DATA.getItemTemplates())
 			assertEquals(0, template.getMask() & unsupportedLegacyFlags, template.getTemplateId() + " " + template.getName());
 
@@ -419,23 +419,6 @@ class ClassicItemSystemsTest {
 		assertEquals(300, magicResistStone.getModifiers().stream()
 			.filter(m -> m.getName() == com.aionemu.gameserver.model.stats.container.StatEnum.MAGICAL_RESIST && m.isBonus())
 			.mapToInt(m -> m.getValue()).sum());
-	}
-
-	@Test void questsDoNotGrantTitlesMissingFromTheCurrentClientCatalog() throws Exception {
-		var document = DocumentBuilderFactory.newInstance().newDocumentBuilder()
-			.parse(new File("data/static_data/quest_data/quest_data.xml"));
-		var rewards = document.getElementsByTagName("rewards");
-		var extendedRewards = document.getElementsByTagName("extended_rewards");
-		for (var nodes : new org.w3c.dom.NodeList[] { rewards, extendedRewards }) {
-			for (int i = 0; i < nodes.getLength(); i++) {
-				var title = nodes.item(i).getAttributes().getNamedItem("title");
-				if (title != null) {
-					int titleId = Integer.parseInt(title.getNodeValue());
-					assertTrue(titleId >= 408 && titleId <= 481,
-						"quest reward references legacy title " + title.getNodeValue());
-				}
-			}
-		}
 	}
 
 	@Test void compositeOfficialModifiersExpandToEveryAffectedStat() {

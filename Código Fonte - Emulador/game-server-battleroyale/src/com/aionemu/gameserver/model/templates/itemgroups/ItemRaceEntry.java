@@ -13,7 +13,6 @@ import com.aionemu.gameserver.dataholders.StaticData;
 import com.aionemu.gameserver.dataholders.loadingutils.StaticDataListener;
 import com.aionemu.gameserver.model.Chance;
 import com.aionemu.gameserver.model.Race;
-import com.aionemu.gameserver.model.templates.QuestTemplate;
 import com.aionemu.gameserver.model.templates.item.ItemTemplate;
 import com.aionemu.gameserver.model.templates.rewards.IdLevelReward;
 
@@ -57,21 +56,6 @@ public class ItemRaceEntry implements Chance {
 	@Override
 	public float getChance() {
 		return 100f;
-	}
-
-	public final boolean matches(Race playerRace, QuestTemplate questTemplate) {
-		ItemTemplate itemTemplate = DataManager.ITEM_DATA.getItemTemplate(id);
-		if (!matchesRace(itemTemplate, playerRace))
-			return false;
-		if (!matchesLevel(itemTemplate, questTemplate.getBonus().getLevel()))
-			return false;
-		if (!matchesQuest(questTemplate))
-			return false;
-		return true;
-	}
-
-	protected boolean matchesQuest(QuestTemplate questTemplate) {
-		return true;
 	}
 
 	protected boolean matchesLevel(ItemTemplate itemTemplate, int bonusItemLevel) {

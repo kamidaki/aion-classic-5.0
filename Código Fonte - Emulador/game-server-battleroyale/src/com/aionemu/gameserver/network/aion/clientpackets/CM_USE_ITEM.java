@@ -13,17 +13,11 @@ import com.aionemu.gameserver.model.templates.item.actions.DecomposeAction;
 import com.aionemu.gameserver.model.templates.item.actions.DyeAction;
 import com.aionemu.gameserver.model.templates.item.actions.InstanceTimeClear;
 import com.aionemu.gameserver.model.templates.item.actions.MultiReturnAction;
-import com.aionemu.gameserver.model.templates.item.actions.QuestStartAction;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
 import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
-import com.aionemu.gameserver.questEngine.QuestEngine;
-import com.aionemu.gameserver.questEngine.handlers.HandlerResult;
-import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.restrictions.PlayerRestrictions;
 import com.aionemu.gameserver.utils.PacketSendUtility;
-import com.aionemu.gameserver.dataholders.LegionMissionData;
-import com.aionemu.gameserver.services.LegionMissionService;
 
 /**
  * @author Lost Academy Team & Durak
@@ -103,11 +97,7 @@ public class CM_USE_ITEM extends AionClientPacket {
 		List<AbstractItemAction> itemActions = item.getItemTemplate().getActions() == null ? Collections.emptyList()
 			: item.getItemTemplate().getActions().getItemActions();
 
-		// QuestStartAction opens the quest dialog itself (after the casting delay), quest handlers must not open it a second time
-		HandlerResult result = itemActions.stream().anyMatch(a -> a instanceof QuestStartAction) ? HandlerResult.UNKNOWN
-			: QuestEngine.getInstance().onItemUseEvent(new QuestEnv(null, player, 0), item);
-
-		if (itemActions.isEmpty() && result != HandlerResult.SUCCESS) {
+		if (itemActions.isEmpty()) {
 			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_ITEM_IS_NOT_USABLE());
 			return;
 		}
@@ -144,6 +134,5 @@ public class CM_USE_ITEM extends AionClientPacket {
 				default -> itemAction.act(player, item, targetItem);
 			}
 		}
-		LegionMissionService.getInstance().onEvent(player, LegionMissionData.ActionType.ITEMPLAY, item.getItemId(), count, 0);
 	}
 }

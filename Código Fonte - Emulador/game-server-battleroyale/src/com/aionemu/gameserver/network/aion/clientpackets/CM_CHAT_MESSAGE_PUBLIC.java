@@ -73,10 +73,7 @@ public class CM_CHAT_MESSAGE_PUBLIC extends AionClientPacket {
 					broadcastToAllianceMembers(player);
 				break;
 			case LEGION:
-				if (!player.isLegionMember())
-					return;
-				broadcastToLegionMembers(player);
-				break;
+				return;
 			case LEAGUE:
 			case LEAGUE_ALERT:
 				if (!player.isInLeague())
@@ -140,14 +137,5 @@ public class CM_CHAT_MESSAGE_PUBLIC extends AionClientPacket {
 	 */
 	private void broadcastToLeagueMembers(final Player player) {
 		player.getPlayerAlliance().getLeague().sendPackets(new SM_MESSAGE(player, message, type));
-	}
-
-	/**
-	 * Sends message to all legion members
-	 *
-	 * @param player
-	 */
-	private void broadcastToLegionMembers(final Player player) {
-		PacketSendUtility.broadcastToLegion(player.getLegion(), new SM_MESSAGE(player, message, type));
 	}
 }

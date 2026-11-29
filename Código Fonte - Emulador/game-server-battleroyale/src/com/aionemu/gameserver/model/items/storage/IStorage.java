@@ -7,7 +7,6 @@ import com.aionemu.gameserver.model.gameobjects.Item;
 import com.aionemu.gameserver.model.gameobjects.Persistable;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
-import com.aionemu.gameserver.questEngine.model.QuestStatus;
 import com.aionemu.gameserver.services.item.ItemPacketService.ItemAddType;
 import com.aionemu.gameserver.services.item.ItemPacketService.ItemDeleteType;
 import com.aionemu.gameserver.services.item.ItemPacketService.ItemUpdateType;
@@ -48,8 +47,6 @@ public interface IStorage extends Persistable {
 
 	long decreaseItemCount(Item item, long count, ItemUpdateType updateType);
 
-	long decreaseItemCount(Item item, long count, ItemUpdateType updateType, QuestStatus questStatus);
-
 	/**
 	 * Add operation should be used for new items incoming into storage from outside
 	 */
@@ -70,15 +67,11 @@ public interface IStorage extends Persistable {
 
 	boolean decreaseByItemId(int itemId, long count);
 
-	boolean decreaseByItemId(int itemId, long count, QuestStatus questStatus);
-
 	boolean decreaseByItemId(int itemId, long count, ItemUpdateType updateType);
 
 	boolean decreaseByObjectId(int itemObjId, long count);
 
 	boolean decreaseByObjectId(int itemObjId, long count, ItemUpdateType updateType);
-
-	boolean decreaseByObjectId(int itemObjId, long count, QuestStatus questStatus);
 
 	Item getFirstItemByItemId(int itemId);
 

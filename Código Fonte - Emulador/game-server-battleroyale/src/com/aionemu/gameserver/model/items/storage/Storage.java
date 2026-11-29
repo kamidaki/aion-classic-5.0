@@ -11,16 +11,12 @@ import com.aionemu.gameserver.configs.main.LoggingConfig;
 import com.aionemu.gameserver.model.gameobjects.Item;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.items.ItemId;
-import com.aionemu.gameserver.questEngine.QuestEngine;
-import com.aionemu.gameserver.questEngine.model.QuestStatus;
 import com.aionemu.gameserver.services.item.ItemFactory;
 import com.aionemu.gameserver.services.item.ItemPacketService;
 import com.aionemu.gameserver.services.item.ItemPacketService.ItemAddType;
 import com.aionemu.gameserver.services.item.ItemPacketService.ItemDeleteType;
 import com.aionemu.gameserver.services.item.ItemPacketService.ItemUpdateType;
 import com.aionemu.gameserver.services.item.ItemService;
-import com.aionemu.gameserver.dataholders.LegionMissionData;
-import com.aionemu.gameserver.services.LegionMissionService;
 
 /**
  * @author Lost Academy Team & Durak
@@ -135,14 +131,10 @@ public abstract class Storage implements IStorage {
 	 * decrease item count and return left count
 	 */
 	long decreaseItemCount(Item item, long count, ItemUpdateType updateType, Player actor) {
-		return decreaseItemCount(item, count, updateType, null, actor);
-	}
-
-	long decreaseItemCount(Item item, long count, ItemUpdateType updateType, QuestStatus questStatus, Player actor) {
 		if (item == null)
 			return 0;
 
-		ItemDeleteType deleteType = questStatus != null ? ItemDeleteType.fromQuestStatus(questStatus) : ItemDeleteType.fromUpdateType(updateType);
+		ItemDeleteType deleteType = ItemDeleteType.fromUpdateType(updateType);
 		long leftCount = item.decreaseItemCount(count);
 		boolean isKinah = item.getItemTemplate().isKinah();
 		if (item.getItemCount() <= 0 && !isKinah)
@@ -185,11 +177,6 @@ public abstract class Storage implements IStorage {
 		if (actor != null) {
 			actor.getController().markInventoryDirty();
 			ItemPacketService.sendStorageUpdatePacket(actor, storageType, item, addType);
-			if (storageType == StorageType.CUBE) {
-				QuestEngine.getInstance().onItemGet(actor, item.getItemId());
-				LegionMissionService.getInstance().onEvent(actor, LegionMissionData.ActionType.COLLECTITEM, item.getItemId(),
-					(int) Math.min(item.getItemCount(), Integer.MAX_VALUE), 0);
-			}
 		}
 		return item;
 	}
@@ -256,7 +243,6 @@ public abstract class Storage implements IStorage {
 				String name = (item.getEnchantLevel() > 0 ? "+" + item.getEnchantLevel() + " " : "") + item.getItemName();
 				log.info("Deleted " +  item.getItemId() + " " + name + " from " + actor + " (count: " + item.getItemCount() + ") (deletion type: " + deleteType + ")");
 			}
-			QuestEngine.getInstance().onItemRemoved(actor, item.getItemId());
 			return item;
 		}
 		return null;
@@ -266,15 +252,7 @@ public abstract class Storage implements IStorage {
 		return decreaseByItemId(itemId, count, ItemUpdateType.DEC_ITEM_USE, actor);
 	}
 
-	boolean decreaseByItemId(int itemId, long count, QuestStatus questStatus, Player actor) {
-		return decreaseItemsById(itemId, count, ItemUpdateType.DEC_ITEM_USE, questStatus, actor);
-	}
-
 	boolean decreaseByItemId(int itemId, long count, ItemUpdateType updateType, Player actor) {
-		return decreaseItemsById(itemId, count, updateType, null, actor);
-	}
-
-	private boolean decreaseItemsById(int itemId, long count, ItemUpdateType updateType, QuestStatus questStatus, Player actor) {
 		List<Item> items = itemStorage.getItemsById(itemId);
 		if (items.size() == 0)
 			return false;
@@ -283,7 +261,7 @@ public abstract class Storage implements IStorage {
 			if (count == 0) {
 				break;
 			}
-			count = decreaseItemCount(item, count, updateType, questStatus, actor);
+			count = decreaseItemCount(item, count, updateType, actor);
 		}
 
 		return count == 0;
@@ -291,14 +269,6 @@ public abstract class Storage implements IStorage {
 
 	boolean decreaseByObjectId(int itemObjId, long count, Player actor) {
 		return decreaseByObjectId(itemObjId, count, ItemUpdateType.DEC_ITEM_USE, actor);
-	}
-
-	boolean decreaseByObjectId(int itemObjId, long count, QuestStatus questStatus, Player actor) {
-		Item item = itemStorage.getItemByObjId(itemObjId);
-		if (item == null || item.getItemCount() < count)
-			return false;
-
-		return decreaseItemCount(item, count, ItemUpdateType.DEC_ITEM_USE, questStatus, actor) == 0;
 	}
 
 	boolean decreaseByObjectId(int itemObjId, long count, ItemUpdateType updateType, Player actor) {

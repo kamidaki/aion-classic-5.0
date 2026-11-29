@@ -19,9 +19,7 @@ import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.BindPointPosition;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
-import com.aionemu.gameserver.model.gameobjects.siege.SiegeNpc;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
-import com.aionemu.gameserver.services.ShieldService;
 import com.aionemu.gameserver.utils.audit.AuditLogger;
 import com.aionemu.gameserver.utils.collections.CollectionUtil;
 import com.aionemu.gameserver.world.container.PlayerContainer;
@@ -46,11 +44,6 @@ public class World {
 	private final Map<Integer, VisibleObject> allObjects = new ConcurrentHashMap<>();
 
 	/**
-	 * Container with all SiegeNpcs in the world [SiegeNpcs,SiegeProtectors etc]
-	 */
-	private final Map<Integer, Collection<SiegeNpc>> localSiegeNpcs = new ConcurrentHashMap<>();
-
-	/**
 	 * World maps supported by server.
 	 */
 	private final Map<Integer, WorldMap> worldMaps = new HashMap<>();
@@ -62,7 +55,6 @@ public class World {
 				worldMaps.put(template.getMapId(), worldMap);
 			}
 		});
-		ShieldService.getInstance().logDetachedShields();
 		log.info("World: " + worldMaps.size() + " world maps created.");
 	}
 
@@ -79,9 +71,7 @@ public class World {
 		if (oldObject != null)
 			throw new DuplicateAionObjectException(object, oldObject);
 
-		if (object instanceof SiegeNpc siegeNpc) {
-			localSiegeNpcs.computeIfAbsent(siegeNpc.getSiegeId(), _ -> new CopyOnWriteArrayList<>()).add(siegeNpc);
-		} else if (object instanceof Player player) {
+		if (object instanceof Player player) {
 			allPlayers.add(player);
 		}
 	}
@@ -112,18 +102,11 @@ public class World {
 			}
 		}
 		if (removed) {
-			if (object instanceof SiegeNpc siegeNpc) {
-				localSiegeNpcs.get(siegeNpc.getSiegeId()).remove(siegeNpc);
-			} else if (object instanceof Player player) {
+			if (object instanceof Player player) {
 				allPlayers.remove(player);
 			}
 		}
 		return removed;
-	}
-
-	public Collection<SiegeNpc> getLocalSiegeNpcs(int locationId) {
-		Collection<SiegeNpc> result = localSiegeNpcs.get(locationId);
-		return result != null ? result : Collections.emptySet();
 	}
 
 	/**

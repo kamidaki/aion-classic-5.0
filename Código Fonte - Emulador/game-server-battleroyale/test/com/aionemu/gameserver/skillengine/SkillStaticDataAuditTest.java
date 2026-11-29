@@ -39,7 +39,7 @@ class SkillStaticDataAuditTest {
 	private static final Path SKILLS_XSD = Path.of("data", "static_data", "skills", "skills.xsd");
 	private static final Path SKILL_TREE = Path.of("data", "static_data", "skill_tree", "skill_tree.xml");
 	private static final Path NPC_SKILLS = Path.of("data", "static_data", "npc_skills", "npc_skills.xml");
-	private static final Path PRODUCT_SKILLS = Path.of("..", "..", "Emulador - Produto Final", "GameServer", "data", "static_data", "skills",
+	private static final Path PRODUCT_SKILLS = Path.of("..", "..", "Emulador - Produto Final", "GameServer-BattleRoyale", "data", "static_data", "skills",
 		"skill_templates.xml");
 	private static final Path CLIENT_DATA = resolveClientData();
 	private static final Path CLIENT_SKILLS = CLIENT_DATA.resolve(Path.of("data", "skills", "client_skills.xml"));

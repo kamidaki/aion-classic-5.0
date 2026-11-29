@@ -28,6 +28,8 @@ public class TownSpawnsData {
 	private final Map<Integer, TownSpawnMap> spawnMapsData = new HashMap<>();
 
 	void afterUnmarshal(Unmarshaller u, Object parent) {
+		if (spawnMap == null)
+			return;
 		for (TownSpawnMap map : spawnMap)
 			spawnMapsData.put(map.getMapId(), map);
 		spawnMap = null;

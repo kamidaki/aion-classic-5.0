@@ -38,7 +38,6 @@ import com.aionemu.gameserver.model.house.House;
 import com.aionemu.gameserver.model.items.storage.IStorage;
 import com.aionemu.gameserver.model.items.storage.Storage;
 import com.aionemu.gameserver.model.items.storage.StorageType;
-import com.aionemu.gameserver.model.siege.FortressLocation;
 import com.aionemu.gameserver.model.team.alliance.PlayerAllianceService;
 import com.aionemu.gameserver.model.team.group.PlayerGroupService;
 import com.aionemu.gameserver.model.templates.housing.HouseAddress;
@@ -52,12 +51,10 @@ import com.aionemu.gameserver.services.item.EnchantSynergyService;
 import com.aionemu.gameserver.services.*;
 import com.aionemu.gameserver.services.globaltrade.GlobalTradeService;
 import com.aionemu.gameserver.services.instance.InstanceService;
-import com.aionemu.gameserver.services.LegionService;
 import com.aionemu.gameserver.services.SkillLearnService;
 import com.aionemu.gameserver.services.mail.MailService;
 import com.aionemu.gameserver.services.teleport.TeleportService;
 import com.aionemu.gameserver.services.toypet.PetService;
-import com.aionemu.gameserver.questEngine.QuestEngine;
 import com.aionemu.gameserver.taskmanager.tasks.ExpireTimerTask;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.PositionUtil;
@@ -156,8 +153,7 @@ public final class PlayerEnterWorldService {
 			World.getInstance().storeObject(player);
 			NavData.getInstance().onPlayerEnterMap(player.getWorldId());
 
-			if (validateFortressZone(player))
-				validateVortexZone(player);
+			validateVortexZone(player);
 
 			player.getController().onLevelChange(PlayerDAO.getOldCharacterLevel(player.getObjectId()), player.getLevel());
 			// o onLevelChange só ensina os níveis novos; skill que virou autoLearn depois (as _high do Brawler eram skillBook) nunca chegava a quem
@@ -213,7 +209,6 @@ public final class PlayerEnterWorldService {
 			PlayerWardrobeService.getInstance().onEnterWorld(player); // S 0x122, logo antes do 0x138 como na captura
 			client.sendPacket(new SM_RANKING_BADGE(player.getPlayerSettings().isRankingBadgeShown()));
 			StorybookService.onEnterWorld(player); // S 0x14C e 0x14D
-			MorosService.onEnterWorld(player); // S 0x169, logo depois do 0x14D como na captura
 			com.lostacademy.lostsocket.secure.SecureAreaService.getInstance().onEnterWorld(player); // S 0x16B (SM_ALTER_INFO)
 			PlayerWardrobeService.getInstance().onEnterWorldHairstyle(player); // S 0x177, lista de cabelo do Wardrobe
 			client.sendPacket(new SM_AVATAR_PRESENCE_INIT(player.getObjectId()));
@@ -260,7 +255,6 @@ public final class PlayerEnterWorldService {
 			player.setState(CreatureState.ACTIVE);
 			client.sendPacket(new SM_PLAYER_SPAWN(player));
 			client.sendPacket(new SM_GAME_TIME());
-			LegionApplicantService.getInstance().onEnterWorld(player); // S 0x151
 			sendWarehouseItemInfos(client, player);
 
 			// 12. Tax Info, Dungeon Cooltimes, Abyss Rank, Status Info
@@ -272,13 +266,9 @@ public final class PlayerEnterWorldService {
 			CombatTalentRewardService.sendProgress(player);
 			QunaService.onEnterWorld(player); // S 0x11B com o saldo da conta; o oficial não manda no login (lê do STS)
 
-			// 13. Quests: listas primeiro e depois o ADD das que entram agora, na ordem da captura subida-1-60 (908.42 s: listas;
-			// 911.67 s: S_QUEST ADD 20153)
-			boolean newCharacter = player.getQuestStateList().getAllQuestState().isEmpty();
-			QuestEngine.getInstance().sendCompletedQuests(player);
-			client.sendPacket(new SM_QUEST_LIST(player.getQuestStateList().getUncompletedQuests()));
-			QuestEngine.getInstance().onLevelChanged(player, !newCharacter);
-
+			// 13. Minimal empty quest warmup lists for Classic 5.0 client login compatibility
+			client.sendPacket(new SM_QUEST_COMPLETED_LIST());
+			client.sendPacket(new SM_QUEST_LIST());
 
 			// 14. Equipe & Servicos sociais
 			PlayerAllianceService.onPlayerLogin(player);
@@ -294,17 +284,10 @@ public final class PlayerEnterWorldService {
 
 			// 16. S_CUR_STATUS (1) - status carregando no 5.0
 			client.sendPacket(new SM_FRIEND_STATUS(1));
-			if (player.isLegionMember()) {
-				LegionService.getInstance().onLogin(player);
-			}
 
-			// 17. Receitas & Stats
-			client.sendPacket(new SM_RECIPE_LIST(player.getRecipeList().getRecipeList()));
-			// S_BUDDY_LIST sem pedido, logo depois das receitas, como na entrada oficial (aionlook.pcapng: S 0x83 depois do S 0xD0/0xA4). O emulador
-			// nao mandava; o cliente entao nunca seguia com o C 0xB8 (bloqueados) e o C 0x86 (chat). Suspeita, em teste em 01/10: a tela preta do
-			// Aion Look (o cliente so troca de cena ~12 s depois do mapa pronto)
+			// 17. Minimal empty recipe list & friend list & stats
+			client.sendPacket(new SM_RECIPE_LIST());
 			client.sendPacket(new SM_FRIEND_LIST());
-			com.aionemu.gameserver.services.craft.SielAnvilService.sendProgress(player);
 			player.getLifeStats().updateCurrentStats();
 
 			// 18. Tarefas de expiracao
@@ -454,24 +437,6 @@ public final class PlayerEnterWorldService {
 		}
 	}
 
-	private static boolean validateFortressZone(Player player) {
-		FortressLocation fortress = SiegeService.getInstance().findFortress(player.getWorldId(), player.getX(), player.getY(), player.getZ());
-		if (fortress != null && fortress.isVulnerable() && fortress.isEnemy(player)) {
-			long lastOnlineMillis = player.getCommonData().getLastOnline() == null ? 0 : player.getCommonData().getLastOnline().getTime();
-			if (lastOnlineMillis < SiegeService.getInstance().getSiege(fortress).getStartTime()) {
-				BindPointPosition bind = player.getBindPoint();
-				if (bind != null) {
-					World.getInstance().setPosition(player, bind.getMapId(), bind.getX(), bind.getY(), bind.getZ(), bind.getHeading());
-				} else {
-					PlayerInitialData.LocationData start = DataManager.PLAYER_INITIAL_DATA.getSpawnLocation(player.getRace());
-					World.getInstance().setPosition(player, start.getMapId(), start.getX(), start.getY(), start.getZ(), start.getHeading());
-				}
-				return false;
-			}
-		}
-		return true;
-	}
-
 	private static void validateVortexZone(Player player) {
 		VortexLocation loc = VortexService.getInstance().getLocationByWorld(player.getWorldId());
 		if (loc != null && player.getRace().equals(loc.getInvadersRace())) {
@@ -509,10 +474,6 @@ class GeneralUpdateTask implements Runnable {
 				if (player.isDirty(Player.DirtyFlag.SKILLS)) {
 					player.clearDirty(Player.DirtyFlag.SKILLS);
 					PlayerSkillListDAO.storeSkills(player);
-				}
-				if (player.isDirty(Player.DirtyFlag.QUESTS)) {
-					player.clearDirty(Player.DirtyFlag.QUESTS);
-					PlayerQuestListDAO.store(player);
 				}
 				PlayerDAO.storePlayer(player);
 				for (House house : player.getHouses())

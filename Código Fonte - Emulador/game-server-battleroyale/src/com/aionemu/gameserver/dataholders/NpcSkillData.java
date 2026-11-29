@@ -26,6 +26,8 @@ public class NpcSkillData {
 	private final Map<Integer, NpcSkillTemplates> npcSkillData = new HashMap<>();
 
 	void afterUnmarshal(Unmarshaller u, Object parent) {
+		if (npcSkills == null)
+			return;
 		for (NpcSkillTemplates npcSkillList : npcSkills) {
 			for (Integer npcId : npcSkillList.getNpcIds()) {
 				if (npcSkillData.putIfAbsent(npcId, npcSkillList) != null)

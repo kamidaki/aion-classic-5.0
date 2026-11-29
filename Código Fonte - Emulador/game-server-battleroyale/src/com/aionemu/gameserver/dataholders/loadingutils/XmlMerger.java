@@ -26,6 +26,7 @@ import org.xml.sax.helpers.DefaultHandler;
 import com.aionemu.gameserver.configs.main.GSConfig;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 import com.aionemu.gameserver.utils.xml.XmlUtil;
+import com.aionemu.gameserver.world.EnabledMapsManager;
 import com.sun.xml.bind.v2.util.ByteArrayOutputStreamEx;
 
 /**
@@ -48,10 +49,12 @@ public class XmlMerger {
 	private static final QName qNameRecursiveImport = new QName("recursiveImport");
 
 	private static final Map<Integer, String> COUNTRY_REGION = Map.of(1, "usa", 2, "europe", 4, "japan", 5, "china", 6, "taiwan", 7, "russia");
+	private static final String ENABLED_MAPS_SIGNATURE_KEY = "__enabled_maps_signature__";
 
 	private final File sourceFile;
 	private final File destFile;
 	private final File metaDataFile;
+	private int skippedDisabledMapXmlCount;
 
 	private final XMLInputFactory inputFactory = XMLInputFactory.newInstance();
 	private final XMLOutputFactory outputFactory = XMLOutputFactory.newInstance();
@@ -97,6 +100,14 @@ public class XmlMerger {
 
 		Metadata metadata = new Metadata();
 		metadata.load(metaDataFile);
+		if (EnabledMapsManager.getInstance().isInitialized()) {
+			String currentSig = EnabledMapsManager.getInstance().getEnabledMapsSignature();
+			String cachedSig = metadata.getProperty(ENABLED_MAPS_SIGNATURE_KEY);
+			if (!currentSig.equals(cachedSig)) {
+				log.info("Enabled maps configuration changed ({} -> {}). Rebuilding static data cache...", cachedSig, currentSig);
+				return true;
+			}
+		}
 		ImportFileHashChecker handler = new ImportFileHashChecker(sourceFile.getParentFile(), metadata);
 		SAXParserFactory.newInstance().newSAXParser().parse(sourceFile, handler);
 
@@ -111,6 +122,10 @@ public class XmlMerger {
 		XMLStreamWriter writer = null;
 
 		Metadata metadata = new Metadata();
+		skippedDisabledMapXmlCount = 0;
+		if (EnabledMapsManager.getInstance().isInitialized()) {
+			metadata.setProperty(ENABLED_MAPS_SIGNATURE_KEY, EnabledMapsManager.getInstance().getEnabledMapsSignature());
+		}
 
 		try (InputStream in = new BufferedInputStream(new FileInputStream(sourceFile))) {
 			ByteArrayOutputStreamEx outputStream = new ByteArrayOutputStreamEx(100 * 1024 * 1024);
@@ -143,6 +158,9 @@ public class XmlMerger {
 			}
 			writer.writeEndDocument();
 			writer.flush();
+			if (skippedDisabledMapXmlCount > 0) {
+				log.info("XmlMerger pre-read filter skipped {} XML file(s) belonging to disabled maps.", skippedDisabledMapXmlCount);
+			}
 
 			MergeResult mergeResult = new MergeResult(destFile, outputStream.getBuffer(), outputStream.size());
 			mergeResult.fileWriteTask = ThreadPoolManager.getInstance().submit(() -> {
@@ -175,16 +193,26 @@ public class XmlMerger {
 
 		QName startElement = null;
 		if (file.isFile()) {
+			if (!EnabledMapsManager.getInstance().shouldLoadXmlFile(file)) {
+				skippedDisabledMapXmlCount++;
+				return;
+			}
 			importFile(file, false, false, writer, metadata);
 		} else {
 			boolean singleRootTag = Boolean.parseBoolean(getAttributeValue(reader, qNameSingleRootTag, "false"));
 			boolean recImport = Boolean.parseBoolean(getAttributeValue(reader, qNameRecursiveImport, "true"));
 			log.debug("Processing dir " + file);
 			for (File file2 : XmlUtil.listFiles(file, recImport)) {
+				if (!EnabledMapsManager.getInstance().shouldLoadXmlFile(file2)) {
+					skippedDisabledMapXmlCount++;
+					continue;
+				}
 				boolean skipRootStartElement = singleRootTag && startElement != null;
 				startElement = importFile(file2, skipRootStartElement, singleRootTag, writer, metadata);
 			}
-			writer.writeEndElement();
+			if (singleRootTag && startElement != null) {
+				writer.writeEndElement();
+			}
 		}
 	}
 
@@ -339,10 +367,15 @@ public class XmlMerger {
 
 			try {
 				if (file.isFile()) {
-					isModified |= metadata.checkIsNewOrModified(file);
+					if (EnabledMapsManager.getInstance().shouldLoadXmlFile(file)) {
+						isModified |= metadata.checkIsNewOrModified(file);
+					}
 				} else if (file.isDirectory()) {
 					String rec = attributes.getValue(qNameRecursiveImport.getLocalPart());
 					for (File childFile : XmlUtil.listFiles(file, rec == null || Boolean.parseBoolean(rec))) {
+						if (!EnabledMapsManager.getInstance().shouldLoadXmlFile(childFile)) {
+							continue;
+						}
 						if (metadata.checkIsNewOrModified(childFile)) {
 							isModified = true;
 							return;
@@ -368,6 +401,14 @@ public class XmlMerger {
 
 		void add(File file) throws IOException {
 			properties.setProperty(file.getPath(), String.valueOf(hash(file)));
+		}
+
+		void setProperty(String key, String value) {
+			properties.setProperty(key, value);
+		}
+
+		String getProperty(String key) {
+			return properties.getProperty(key);
 		}
 
 		long hash(File file) throws IOException {

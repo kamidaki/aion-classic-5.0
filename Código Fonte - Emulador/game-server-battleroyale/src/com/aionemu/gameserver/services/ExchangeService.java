@@ -110,8 +110,7 @@ public class ExchangeService {
 			if (partner == null)
 				return;
 			if (item.getPackCount() <= 0 && !item.isTradeable() && !TemporaryTradeTimeTask.getInstance().canTrade(item, partner.getObjectId())) {
-				if (!item.isLegionTradeable() || activePlayer.getLegion() == null || !activePlayer.getLegion().equals(partner.getLegion()))
-					return;
+				return;
 			}
 
 			if (itemCount < 1)

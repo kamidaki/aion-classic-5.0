@@ -10,7 +10,6 @@ import com.aionemu.gameserver.model.gameobjects.LetterType;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.player.PlayerCommonData;
 import com.aionemu.gameserver.model.house.House;
-import com.aionemu.gameserver.model.siege.SiegeLocation;
 import com.aionemu.gameserver.model.templates.mail.MailPart;
 import com.aionemu.gameserver.model.templates.mail.MailTemplate;
 
@@ -103,63 +102,6 @@ public final class MailFormatter {
 		String message = template.getFormattedMessage(formatter);
 
 		SystemMailService.sendMail("$$HS_AUCTION_MAIL", playerData.getName(), title, message, 0, 0, returnKinah, LetterType.NORMAL);
-	}
-
-	public static void sendAbyssRewardMail(SiegeLocation siegeLocation, PlayerCommonData playerData, AbyssSiegeLevel level, SiegeResult result,
-		long time, int attachedItemObjId, long attachedItemCount, long attachedKinahCount) {
-
-		MailTemplate template = DataManager.SYSTEM_MAIL_TEMPLATES.getMailTemplate("$$ABYSS_REWARD_MAIL", "", playerData.getRace());
-
-		MailPart formatter = new MailPart() {
-
-			@Override
-			public String getParamValue(String name) {
-				if ("siegelocid".equals(name))
-					return Integer.toString(siegeLocation.getTemplate().getId());
-				else if ("datetime".equals(name))
-					return Long.toString(time / 1000);
-				else if ("rankid".equals(name))
-					return Integer.toString(level.getId());
-				else if ("raceid".equals(name))
-					return Integer.toString(playerData.getRace().getRaceId());
-				else if ("resultid".equals(name))
-					return Integer.toString(result.getId());
-				return "";
-			}
-		};
-
-		String title = template.getFormattedTitle(formatter);
-		String message = template.getFormattedMessage(formatter);
-
-		SystemMailService.sendMail("$$ABYSS_REWARD_MAIL", playerData.getName(), title, message, attachedItemObjId, attachedItemCount, attachedKinahCount,
-			LetterType.NORMAL);
-	}
-
-	public static void sendGuildDominionRewardMail(Player player, int territorialId, Timestamp participantDate, int itemId, int itemCount) {
-		MailTemplate template = DataManager.SYSTEM_MAIL_TEMPLATES.getMailTemplate("$$GD_REWARD_MAIL", "", player.getRace());
-		LocalDateTime participationDate = participantDate.toLocalDateTime();
-		MailPart formatter = new MailPart() {
-
-			@Override
-			public String getParamValue(String name) {
-				String val = "";
-				if ("month".equals(name)) {
-					val = Integer.toString(participationDate.getMonthValue());
-				} else if ("day".equals(name)) {
-					val = Integer.toString(participationDate.getDayOfMonth());
-				} else if ("territorial".equals(name)) {
-					val = Integer.toString(territorialId);
-				} else if ("legionName".equals(name)) {
-					val = player.getLegion() == null ? "" : player.getLegion().getName();
-				}
-				return val;
-			}
-		};
-
-		String title = template.getFormattedTitle(formatter);
-		String body = template.getFormattedMessage(formatter);
-
-		SystemMailService.sendMail("$$GD_REWARD_MAIL", player.getName(), title, body, itemId, itemCount, 0, LetterType.NORMAL);
 	}
 
 	public static void sendCustomAbyssDefeatRewardMail(PlayerCommonData playerCommonData, int itemId, int itemCount) {

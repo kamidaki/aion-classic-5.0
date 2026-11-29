@@ -5,13 +5,8 @@ import java.util.*;
 import org.slf4j.LoggerFactory;
 
 import com.aionemu.commons.utils.Rnd;
-import com.aionemu.gameserver.model.base.BaseOccupier;
-import com.aionemu.gameserver.model.siege.SiegeModType;
-import com.aionemu.gameserver.model.siege.SiegeRace;
 import com.aionemu.gameserver.model.templates.event.EventTemplate;
-import com.aionemu.gameserver.model.templates.spawns.basespawns.BaseSpawnTemplate;
 import com.aionemu.gameserver.model.templates.spawns.riftspawns.RiftSpawnTemplate;
-import com.aionemu.gameserver.model.templates.spawns.siegespawns.SiegeSpawnTemplate;
 import com.aionemu.gameserver.model.templates.spawns.vortexspawns.VortexSpawnTemplate;
 import com.aionemu.gameserver.model.vortex.VortexStateType;
 import com.aionemu.gameserver.spawnengine.SpawnHandlerType;
@@ -49,16 +44,6 @@ public class SpawnGroup {
 		}
 	}
 
-	public SpawnGroup(int worldId, Spawn spawn, int id, BaseOccupier occupier) {
-		this(worldId, spawn, new ArrayList<>(spawn.getSpawnSpotTemplates().size()));
-		for (SpawnSpotTemplate template : spawn.getSpawnSpotTemplates()) {
-			BaseSpawnTemplate spawnTemplate = new BaseSpawnTemplate(this, template);
-			spawnTemplate.setId(id);
-			spawnTemplate.setOccupier(occupier);
-			spots.add(spawnTemplate);
-		}
-	}
-
 	public SpawnGroup(int worldId, Spawn spawn, int id) {
 		this(worldId, spawn, new ArrayList<>(spawn.getSpawnSpotTemplates().size()));
 		for (SpawnSpotTemplate template : spawn.getSpawnSpotTemplates()) {
@@ -74,14 +59,6 @@ public class SpawnGroup {
 			VortexSpawnTemplate spawnTemplate = new VortexSpawnTemplate(this, template);
 			spawnTemplate.setId(id);
 			spawnTemplate.setStateType(type);
-			spots.add(spawnTemplate);
-		}
-	}
-
-	public SpawnGroup(int worldId, Spawn spawn, int siegeId, SiegeRace race, SiegeModType mod) {
-		this(worldId, spawn, new ArrayList<>(spawn.getSpawnSpotTemplates().size()));
-		for (SpawnSpotTemplate template : spawn.getSpawnSpotTemplates()) {
-			SiegeSpawnTemplate spawnTemplate = new SiegeSpawnTemplate(siegeId, race, mod, this, template);
 			spots.add(spawnTemplate);
 		}
 	}

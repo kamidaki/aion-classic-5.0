@@ -4,10 +4,6 @@ import java.util.BitSet;
 
 import com.aionemu.gameserver.geoEngine.collision.Collidable;
 import com.aionemu.gameserver.geoEngine.collision.CollisionResults;
-import com.aionemu.gameserver.geoEngine.collision.IgnoreProperties;
-import com.aionemu.gameserver.model.siege.SiegeLocation;
-import com.aionemu.gameserver.model.siege.SiegeRace;
-import com.aionemu.gameserver.services.SiegeService;
 import com.aionemu.gameserver.services.event.EventService;
 
 public class DespawnableNode extends Node {
@@ -51,20 +47,7 @@ public class DespawnableNode extends Node {
 			if (EventService.getInstance().getEventTheme().getId() != id)
 				return 0;
 		} else if (type == DespawnableType.SHIELD) {
-			IgnoreProperties ignoreProperties = results.getIgnoreProperties();
-			if (ignoreProperties == IgnoreProperties.ANY_RACE)
-				return 0;
-			SiegeLocation loc = SiegeService.getInstance().getSiegeLocation(id);
-			if (loc != null) {
-				if (!loc.isUnderShield())
-					return 0;
-				if (ignoreProperties != null) {
-					if (loc.getRace() != SiegeRace.BALAUR && ignoreProperties.getRace().getRaceId() == loc.getRace().getRaceId())
-						return 0;
-					if (loc.getRace() == SiegeRace.BALAUR && ignoreProperties.getRace() == IgnoreProperties.BALAUR.getRace())
-						return 0;
-				}
-			}
+			return 0;
 		} else if (type != DespawnableType.HOUSE && !isActive(results.getInstanceId())) {
 			return 0;
 		} else if (results.getIgnoreProperties() != null) {

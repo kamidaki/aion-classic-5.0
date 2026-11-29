@@ -1,7 +1,6 @@
 package admincommands;
 
 import com.aionemu.gameserver.dataholders.DataManager;
-import com.aionemu.gameserver.model.gameobjects.Gatherable;
 import com.aionemu.gameserver.model.gameobjects.HouseObject;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
@@ -47,7 +46,7 @@ public class Delete extends AdminCommand {
 	}
 
 	private boolean delete(Player admin, VisibleObject target, boolean notifyOnFail) {
-		if (!(target instanceof Npc) && !(target instanceof Gatherable) && !(target instanceof HouseObject)) {
+		if (!(target instanceof Npc) && !(target instanceof HouseObject)) {
 			if (notifyOnFail)
 				PacketSendUtility.sendPacket(admin, SM_SYSTEM_MESSAGE.STR_INVALID_TARGET());
 			return false;

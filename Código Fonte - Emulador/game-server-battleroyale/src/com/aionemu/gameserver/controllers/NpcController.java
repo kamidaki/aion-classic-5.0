@@ -22,24 +22,18 @@ import com.aionemu.gameserver.model.gameobjects.player.Rates;
 import com.aionemu.gameserver.model.gameobjects.state.CreatureState;
 import com.aionemu.gameserver.model.team.TemporaryPlayerTeam;
 import com.aionemu.gameserver.model.team.common.service.PlayerTeamDistributionService;
-import com.aionemu.gameserver.model.templates.spawns.basespawns.BaseSpawnTemplate;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_ATTACK_STATUS.LOG;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_ATTACK_STATUS.TYPE;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_LOOKATOBJECT;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_PET;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
-import com.aionemu.gameserver.questEngine.QuestEngine;
-import com.aionemu.gameserver.questEngine.model.QuestEnv;
-import com.aionemu.gameserver.services.CampWarService;
 import com.aionemu.gameserver.services.DialogService;
 import com.aionemu.gameserver.services.RespawnService;
 import com.aionemu.gameserver.services.abyss.AbyssPointsService;
 import com.aionemu.gameserver.services.drop.DropRegistrationService;
 import com.aionemu.gameserver.services.drop.DropService;
 import com.aionemu.gameserver.services.event.EventService;
-import com.aionemu.gameserver.services.instance.InstanceScaler;
 import com.aionemu.gameserver.skillengine.model.Effect;
-import com.aionemu.gameserver.spawnengine.SpawnHandlerType;
 import com.aionemu.gameserver.skillengine.model.HopType;
 import com.aionemu.gameserver.skillengine.model.SkillTemplate;
 import com.aionemu.gameserver.taskmanager.tasks.MoveTaskManager;
@@ -50,8 +44,6 @@ import com.aionemu.gameserver.utils.stats.StatFunctions;
 import com.aionemu.gameserver.world.World;
 import com.aionemu.gameserver.world.geo.GeoService;
 import com.aionemu.gameserver.world.zone.ZoneInstance;
-import com.aionemu.gameserver.dataholders.LegionMissionData;
-import com.aionemu.gameserver.services.LegionMissionService;
 
 /**
  * @author Lost Academy Team & Durak
@@ -111,7 +103,6 @@ public class NpcController extends CreatureController<Npc> {
 				owner.setState(CreatureState.FLYING);
 		}
 
-		InstanceScaler.onBeforeSpawn(owner);
 		owner.getLifeStats().setCurrentHpPercent(100);
 		owner.getAi().onGeneralEvent(AIEventType.BEFORE_SPAWNED);
 	}
@@ -160,10 +151,6 @@ public class NpcController extends CreatureController<Npc> {
 		}
 
 		super.onDie(lastAttacker);
-
-		// Camp war 5.0: a torre de Tiamaranta so troca de dono quando morre o NPC de handler BOSS da base.
-		if (owner.getSpawn() instanceof BaseSpawnTemplate baseSpawn && baseSpawn.getHandlerType() == SpawnHandlerType.BOSS)
-			CampWarService.getInstance().onBaseBossKilled(baseSpawn, lastAttacker);
 
 		if (allowDecay) {
 			if (shouldLoot)
@@ -234,8 +221,6 @@ public class NpcController extends CreatureController<Npc> {
 					rewardAp *= percentage;
 					rewardAp *= apMultiplier;
 
-					QuestEngine.getInstance().onKill(new QuestEnv(getOwner(), player, 0));
-					LegionMissionService.getInstance().onEvent(player, LegionMissionData.ActionType.HUNT, getOwner().getNpcId(), 1, getOwner().getLevel());
 					EventService.getInstance().onPveKill(player, getOwner());
 					player.getCommonData().addExp(rewardXp, Rates.XP_HUNTING, getOwner().getObjectTemplate().getL10n());
 					player.getCommonData().addDp(rewardDp);
@@ -280,14 +265,6 @@ public class NpcController extends CreatureController<Npc> {
 
 	@Override
 	public void onAddHate(Creature attacker, boolean isNewInAggroList) {
-		if (isNewInAggroList && attacker instanceof Player) {
-			if (((Player) attacker).isInTeam()) {
-				for (Player player : ((Player) attacker).getCurrentTeam().filterMembers(m -> PositionUtil.isInRange(getOwner(), m, 50)))
-					QuestEngine.getInstance().onAddAggroList(new QuestEnv(getOwner(), player, 0));
-			} else {
-				QuestEngine.getInstance().onAddAggroList(new QuestEnv(getOwner(), (Player) attacker, 0));
-			}
-		}
 		super.onAddHate(attacker, isNewInAggroList);
 	}
 
@@ -308,8 +285,6 @@ public class NpcController extends CreatureController<Npc> {
 
 		Npc npc = getOwner();
 		ShoutEventHandler.onEnemyAttack((NpcAI) npc.getAi(), attacker);
-		if (actingCreature instanceof Player)
-			QuestEngine.getInstance().onAttack(new QuestEnv(npc, (Player) actingCreature, 0));
 	}
 
 	@Override

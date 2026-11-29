@@ -97,7 +97,6 @@ public class TitleList {
 		PacketSendUtility.sendPacket(owner, SM_TITLE_INFO.selfTitle(titleId, owner.getCommonData().getBonusTitleId()));
 		PacketSendUtility.broadcastPacketAndReceive(owner, (new SM_TITLE_INFO(owner, titleId)));
 		owner.getCommonData().setTitleId(titleId);
-		owner.getController().updateNearbyQuests();
 	}
 
 	public void setBonusTitle(int bonusTitleId) {

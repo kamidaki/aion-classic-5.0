@@ -34,13 +34,6 @@ class ClassicProgressionPacketsTest {
 	}
 
 	@Test
-	void morosInfoMatchesOfficialCaptures() throws Exception {
-		assertEquals("010001050000000000001400", HEX.formatHex(body(new SM_MOROS_INFO(1, 1281, 20)))); // login da captura do Moreth
-		assertEquals("010003050000000000001300", HEX.formatHex(body(new SM_MOROS_INFO(1, 1283, 19)))); // depois de gravar o capacete
-		assertEquals("0200ae0b0000000000001400", HEX.formatHex(body(new SM_MOROS_INFO(2, 2990, 20)))); // login da captura do Ascend
-	}
-
-	@Test
 	void storybookLoginPacketsMatchOfficialCapture() throws Exception {
 		assertEquals("84330f2e0000", HEX.formatHex(body(new SM_STORYBOOK_FINISHED_LIST(PLAYER))));
 		List<SM_STORYBOOK_REGISTERED_LIST.Entry> entries = List.of(189700060, 189700061, 189700077, 189700081, 189700084).stream()

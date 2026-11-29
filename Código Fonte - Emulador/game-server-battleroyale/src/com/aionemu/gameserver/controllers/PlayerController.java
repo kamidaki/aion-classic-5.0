@@ -31,15 +31,12 @@ import com.aionemu.gameserver.model.gameobjects.state.FlyState;
 import com.aionemu.gameserver.model.house.House;
 import com.aionemu.gameserver.model.stats.container.PlayerGameStats;
 import com.aionemu.gameserver.model.summons.UnsummonType;
-import com.aionemu.gameserver.model.templates.QuestTemplate;
 import com.aionemu.gameserver.model.templates.flypath.FlightPath;
 import com.aionemu.gameserver.model.templates.flypath.FlyPathEntry;
 import com.aionemu.gameserver.model.templates.panels.SkillPanel;
 import com.aionemu.gameserver.network.aion.serverpackets.*;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_ATTACK_STATUS.LOG;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_ATTACK_STATUS.TYPE;
-import com.aionemu.gameserver.questEngine.QuestEngine;
-import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.restrictions.PlayerRestrictions;
 import com.aionemu.gameserver.services.*;
 import com.aionemu.gameserver.services.RecallService.CancelReason;
@@ -88,8 +85,6 @@ public class PlayerController extends CreatureController<Player> {
 				if (npc instanceof Kisk) {
 					if (getOwner().getRace() == ((Kisk) npc).getOwnerRace())
 						PacketSendUtility.sendPacket(getOwner(), new SM_KISK_UPDATE((Kisk) npc));
-				} else {
-					QuestEngine.getInstance().onAtDistance(new QuestEnv(npc, getOwner(), 0));
 				}
 				DropService.getInstance().see(getOwner(), npc);
 			} else if (creature instanceof Player player) {
@@ -101,8 +96,6 @@ public class PlayerController extends CreatureController<Player> {
 				PacketSendUtility.sendPacket(getOwner(), new SM_ABNORMAL_EFFECT(creature));
 			if (creature instanceof Player player && player.getTransformModel().needsPolymorphOnSpawn())
 				PacketSendUtility.sendPacket(getOwner(), new SM_TRANSFORM(player));
-		} else if (object instanceof Gatherable || object instanceof StaticObject) {
-			PacketSendUtility.sendPacket(getOwner(), new SM_GATHERABLE_INFO(object));
 		} else if (object instanceof Pet pet) {
 			PacketSendUtility.sendPacket(getOwner(), new SM_PET(pet));
 			if (pet.getMaster().isInFlyingState())
@@ -145,10 +138,6 @@ public class PlayerController extends CreatureController<Player> {
 		getOwner().markDirty(Player.DirtyFlag.INVENTORY);
 	}
 
-	public void markQuestListDirty() {
-		getOwner().markDirty(Player.DirtyFlag.QUESTS);
-	}
-
 	public void markSkillListDirty() {
 		getOwner().markDirty(Player.DirtyFlag.SKILLS);
 	}
@@ -178,28 +167,6 @@ public class PlayerController extends CreatureController<Player> {
 		super.onHideEnd();
 	}
 
-	public void updateNearbyQuests() {
-		Map<Integer, Integer> nearbyQuestList = new HashMap<>();
-		for (int questId : getOwner().getPosition().getMapRegion().getParent().getQuestIds()) {
-			if (QuestService.checkStartConditions(getOwner(), questId, false, 2, false, false, false))
-				nearbyQuestList.put(questId, QuestService.getLevelRequirementDiff(questId, getOwner().getCommonData().getLevel()));
-		}
-		PacketSendUtility.sendPacket(getOwner(), new SM_NEARBY_QUESTS(nearbyQuestList));
-	}
-
-	public void updateRepeatableQuests() {
-		List<Integer> reapeatQuestList = new ArrayList<>();
-		for (int questId : getOwner().getPosition().getMapRegion().getParent().getQuestIds()) {
-			QuestTemplate template = DataManager.QUEST_DATA.getQuestById(questId);
-			if (!template.isTimeBased())
-				continue;
-			if (QuestService.checkStartConditions(getOwner(), questId, false))
-				reapeatQuestList.add(questId);
-		}
-		if (!reapeatQuestList.isEmpty())
-			PacketSendUtility.sendPacket(getOwner(), new SM_QUEST_REPEAT(reapeatQuestList));
-	}
-
 	@Override
 	public void onEnterZone(ZoneInstance zone) {
 		Player player = getOwner();
@@ -207,8 +174,6 @@ public class PlayerController extends CreatureController<Player> {
 		ZoneName zoneName = zone.getAreaTemplate().getZoneName();
 		if (zoneName == null)
             log.warn("No name found for a zone in map {} with xml name {}", zone.getAreaTemplate().getWorldId(), zone.getZoneTemplate().getXmlName());
-		else
-			QuestEngine.getInstance().onEnterZone(new QuestEnv(null, player, 0), zoneName);
 	}
 
 	@Override
@@ -218,8 +183,6 @@ public class PlayerController extends CreatureController<Player> {
 		ZoneName zoneName = zone.getAreaTemplate().getZoneName();
 		if (zoneName == null)
             log.warn("No name found for a zone in map {} with xml name {}", zone.getAreaTemplate().getWorldId(), zone.getZoneTemplate().getXmlName());
-		else
-			QuestEngine.getInstance().onLeaveZone(new QuestEnv(null, player, 0), zoneName);
 	}
 
 	/**
@@ -334,8 +297,6 @@ public class PlayerController extends CreatureController<Player> {
 			if (player.getLevel() > 4 && !player.getEffectController().hasAbnormalEffect(Effect::isNoDeathPenalty))
 				player.getCommonData().calculateExpLoss();
 		}
-
-		QuestEngine.getInstance().onDie(new QuestEnv(null, player, 0));
 	}
 
 	private void setRebirthReviveInfo() {
@@ -419,10 +380,6 @@ public class PlayerController extends CreatureController<Player> {
 			return;
 		}
 
-		if (target instanceof Npc) {
-			QuestEngine.getInstance().onAttack(new QuestEnv(target, getOwner(), 0));
-		}
-
 		int attackSpeed = gameStats.getAttackSpeed().getCurrent();
 
 		long milis = System.currentTimeMillis();
@@ -455,7 +412,6 @@ public class PlayerController extends CreatureController<Player> {
 
 		if (attacker instanceof Npc) {
 			ShoutEventHandler.onAttack((NpcAI) attacker.getAi(), getOwner());
-			QuestEngine.getInstance().onAttack(new QuestEnv(attacker, getOwner(), 0));
 		}
 
 		enterCombat(false);
@@ -572,13 +528,6 @@ public class PlayerController extends CreatureController<Player> {
 			case BUY:
 				PacketSendUtility.sendPacket(player, new SM_PRIVATE_STORE(getOwner().getStore(), player));
 				break;
-			case QUEST_ACCEPT_1:
-			case QUEST_ACCEPT_SIMPLE:
-				if (!getOwner().equals(player) && PositionUtil.isInRange(getOwner(), player, 100)) { // TODO check if owner really shared
-					if (!DataManager.QUEST_DATA.getQuestById(questId).isCannotShare())
-						QuestService.startQuest(new QuestEnv(null, player, questId, dialogActionId));
-				}
-				break;
 		}
 	}
 
@@ -604,8 +553,6 @@ public class PlayerController extends CreatureController<Player> {
 		PacketSendUtility.broadcastPacket(player, new SM_ACTION_ANIMATION(player.getObjectId(), ActionAnimation.LEVEL_UP, newLevel), true);
 
 		player.getNpcFactions().onLevelUp();
-		QuestEngine.getInstance().onLevelChanged(player);
-		updateNearbyQuests();
 		if (HTMLConfig.ENABLE_GUIDES && player.isSpawned())
 			HTMLService.sendGuideHtml(player, minNewLevel, newLevel);
 		SkillLearnService.learnNewSkills(player, minNewLevel, newLevel);
@@ -620,9 +567,6 @@ public class PlayerController extends CreatureController<Player> {
 
 		if (player.isInTeam()) // SM_GROUP_MEMBER_INFO / SM_ALLIANCE_MEMBER_INFO task
 			TeamStatUpdater.getInstance().add(player);
-
-		if (player.isLegionMember()) // SM_LEGION_UPDATE_MEMBER
-			LegionService.getInstance().updateMemberInfo(player);
 	}
 
 	/**

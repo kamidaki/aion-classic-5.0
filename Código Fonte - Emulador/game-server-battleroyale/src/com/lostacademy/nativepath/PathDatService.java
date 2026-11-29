@@ -14,6 +14,7 @@ import com.aionemu.gameserver.configs.main.GeoDataConfig;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.templates.world.WorldMapTemplate;
+import com.aionemu.gameserver.world.EnabledMapsManager;
 import com.aionemu.gameserver.world.geo.GeoService;
 
 /**
@@ -45,7 +46,7 @@ public final class PathDatService {
 	}
 
 	private Optional<PathDatGrid> grade(int worldId) {
-		if (!GeoDataConfig.PATHDAT_ENABLE)
+		if (!GeoDataConfig.PATHDAT_ENABLE || !EnabledMapsManager.getInstance().isMapEnabled(worldId))
 			return Optional.empty();
 		return grades.computeIfAbsent(worldId, this::carrega);
 	}

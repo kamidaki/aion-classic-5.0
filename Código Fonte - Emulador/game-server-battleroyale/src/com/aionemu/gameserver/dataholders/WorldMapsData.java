@@ -10,6 +10,7 @@ import javax.xml.bind.Unmarshaller;
 import javax.xml.bind.annotation.*;
 
 import com.aionemu.gameserver.model.templates.world.WorldMapTemplate;
+import com.aionemu.gameserver.world.EnabledMapsManager;
 
 /**
  * @author Lost Academy Team & Durak
@@ -25,8 +26,13 @@ public class WorldMapsData implements Iterable<WorldMapTemplate> {
 	private final Map<Integer, WorldMapTemplate> mapsById = new LinkedHashMap<>();
 
 	void afterUnmarshal(Unmarshaller u, Object parent) {
-		for (WorldMapTemplate map : worldMaps) {
-			mapsById.put(map.getMapId(), map);
+		if (worldMaps != null) {
+			EnabledMapsManager enabledMaps = EnabledMapsManager.getInstance();
+			for (WorldMapTemplate map : worldMaps) {
+				if (enabledMaps.isMapEnabled(map.getMapId())) {
+					mapsById.put(map.getMapId(), map);
+				}
+			}
 		}
 		worldMaps = null;
 	}

@@ -7,7 +7,6 @@ import com.aionemu.gameserver.model.gameobjects.Item;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.items.storage.StorageType;
 import com.aionemu.gameserver.network.aion.serverpackets.*;
-import com.aionemu.gameserver.questEngine.model.QuestStatus;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 
 /**
@@ -209,14 +208,6 @@ public class ItemPacketService {
 				default -> DEFAULT;
 			};
 		}
-
-		public static ItemDeleteType fromQuestStatus(QuestStatus questStatus) {
-			return switch (questStatus) {
-				case START -> QUEST_START;
-				case COMPLETE -> QUEST_COMPLETE;
-				default -> DEFAULT;
-			};
-		}
 	}
 
 	public static void updateItemAfterInfoChange(Player player, Item item) {
@@ -267,19 +258,11 @@ public class ItemPacketService {
 	/**
 	 * Item will be updated in UI slot (stacked items)
 	 */
-	@SuppressWarnings("fallthrough")
 	public static void sendItemUpdatePacket(Player player, StorageType storageType, Item item, ItemUpdateType updateType) {
-		switch (storageType) {
-			case CUBE:
-				PacketSendUtility.sendPacket(player, new SM_INVENTORY_UPDATE_ITEM(player, item, updateType));
-				break;
-			case LEGION_WAREHOUSE:
-				if (item.getItemTemplate().isKinah()) {
-					PacketSendUtility.sendPacket(player, new SM_LEGION_EDIT(0x04, player.getLegion()));
-					break;
-				}
-			default:
-				PacketSendUtility.sendPacket(player, new SM_WAREHOUSE_UPDATE_ITEM(player, item, storageType.getId(), updateType));
+		if (storageType == StorageType.CUBE) {
+			PacketSendUtility.sendPacket(player, new SM_INVENTORY_UPDATE_ITEM(player, item, updateType));
+		} else {
+			PacketSendUtility.sendPacket(player, new SM_WAREHOUSE_UPDATE_ITEM(player, item, storageType.getId(), updateType));
 		}
 	}
 
@@ -290,19 +273,11 @@ public class ItemPacketService {
 	/**
 	 * New item will be displayed in storage
 	 */
-	@SuppressWarnings("fallthrough")
 	public static void sendStorageUpdatePacket(Player player, StorageType storageType, Item item, ItemAddType addType) {
-		switch (storageType) {
-			case CUBE:
-				PacketSendUtility.sendPacket(player, new SM_INVENTORY_ADD_ITEM(Collections.singletonList(item), player, addType));
-				break;
-			case LEGION_WAREHOUSE:
-				if (item.getItemTemplate().isKinah()) {
-					PacketSendUtility.sendPacket(player, new SM_LEGION_EDIT(0x04, player.getLegion()));
-					break;
-				}
-			default:
-				PacketSendUtility.sendPacket(player, new SM_WAREHOUSE_ADD_ITEM(item, storageType.getId(), player, addType));
+		if (storageType == StorageType.CUBE) {
+			PacketSendUtility.sendPacket(player, new SM_INVENTORY_ADD_ITEM(Collections.singletonList(item), player, addType));
+		} else {
+			PacketSendUtility.sendPacket(player, new SM_WAREHOUSE_ADD_ITEM(item, storageType.getId(), player, addType));
 		}
 		if (addType != ItemAddType.CRUSH_RESULT)
 			sendCubeSize(player, storageType);

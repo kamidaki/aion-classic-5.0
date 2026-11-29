@@ -5,7 +5,6 @@ import org.slf4j.LoggerFactory;
 
 import com.aionemu.gameserver.ai.event.AIEventType;
 import com.aionemu.gameserver.configs.main.CustomConfig;
-import com.aionemu.gameserver.configs.main.SiegeConfig;
 import com.aionemu.gameserver.controllers.*;
 import com.aionemu.gameserver.controllers.effect.EffectController;
 import com.aionemu.gameserver.dataholders.DataManager;
@@ -16,7 +15,6 @@ import com.aionemu.gameserver.model.Race;
 import com.aionemu.gameserver.model.gameobjects.*;
 import com.aionemu.gameserver.model.gameobjects.player.PetCommonData;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
-import com.aionemu.gameserver.model.gameobjects.siege.SiegeNpc;
 import com.aionemu.gameserver.model.gameobjects.state.CreatureState;
 import com.aionemu.gameserver.model.house.House;
 import com.aionemu.gameserver.model.rift.RiftLocation;
@@ -25,7 +23,6 @@ import com.aionemu.gameserver.model.templates.npc.NpcTemplate;
 import com.aionemu.gameserver.model.templates.pet.PetTemplate;
 import com.aionemu.gameserver.model.templates.spawns.SpawnTemplate;
 import com.aionemu.gameserver.model.templates.spawns.riftspawns.RiftSpawnTemplate;
-import com.aionemu.gameserver.model.templates.spawns.siegespawns.SiegeSpawnTemplate;
 import com.aionemu.gameserver.model.templates.spawns.vortexspawns.VortexSpawnTemplate;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_PLAYER_STATE;
 import com.aionemu.gameserver.services.RiftService;
@@ -109,22 +106,6 @@ public class VisibleObjectSpawner {
 		return npc;
 	}
 
-	protected static VisibleObject spawnSiegeNpc(SiegeSpawnTemplate spawn, int instanceIndex) {
-		if (!SiegeConfig.SIEGE_ENABLED)
-			return null;
-
-		NpcTemplate npcTemplate = DataManager.NPC_DATA.getNpcTemplate(spawn.getNpcId());
-		if (npcTemplate == null) {
-			log.debug("No template for NPC {}", spawn.getNpcId());
-			return null;
-		}
-		Npc npc = new SiegeNpc(new NpcController(), spawn, npcTemplate);
-		npc.setKnownlist(new NpcKnownList(npc));
-		npc.setEffectController(new EffectController(npc));
-		SpawnEngine.bringIntoWorld(npc, spawn, instanceIndex);
-		return npc;
-	}
-
 	protected static VisibleObject spawnInvasionNpc(VortexSpawnTemplate spawn, int instanceIndex) {
 		if (!CustomConfig.VORTEX_ENABLED) {
 			return null;
@@ -140,12 +121,6 @@ public class VisibleObjectSpawner {
 		npc.setEffectController(new EffectController(npc));
 		SpawnEngine.bringIntoWorld(npc, spawn, instanceIndex);
 		return npc;
-	}
-
-	public static Gatherable spawnGatherable(SpawnTemplate spawn, int instanceIndex) {
-		Gatherable gatherable = new Gatherable(spawn, new GatherableController());
-		SpawnEngine.bringIntoWorld(gatherable, spawn, instanceIndex);
-		return gatherable;
 	}
 
 	public static Trap spawnTrap(SpawnTemplate spawn, int instanceIndex, Creature creator) {
@@ -260,8 +235,7 @@ public class VisibleObjectSpawner {
 		SpawnTemplate spawn = SpawnEngine.newSingleTimeSpawn(worldId, npcId, pos.getX(), pos.getY(), pos.getZ(), heading);
 		NpcTemplate npcTemplate = DataManager.NPC_DATA.getNpcTemplate(npcId);
 
-		boolean isSiegeWeapon = "siege_weapon".equals(npcTemplate.getAiName());
-		Summon summon = new Summon(IDFactory.getInstance().nextNpcId(), isSiegeWeapon ? new SiegeWeaponController(npcId) : new SummonController(), spawn,
+		Summon summon = new Summon(IDFactory.getInstance().nextNpcId(), new SummonController(), spawn,
 			npcTemplate, creator, time);
 		summon.setKnownlist(new CreatureAwareKnownList(summon));
 		summon.setEffectController(new EffectController(summon));
@@ -269,8 +243,6 @@ public class VisibleObjectSpawner {
 		summon.setSummonedBySkillId(skillId);
 
 		SpawnEngine.bringIntoWorld(summon, spawn, instanceId);
-		if (isSiegeWeapon)
-			summon.getAi().onGeneralEvent(AIEventType.SPAWNED);
 		return summon;
 	}
 

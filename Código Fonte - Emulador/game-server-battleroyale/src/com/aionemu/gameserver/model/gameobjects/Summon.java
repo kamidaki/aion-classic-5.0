@@ -3,11 +3,9 @@ package com.aionemu.gameserver.model.gameobjects;
 import java.util.Queue;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
-import com.aionemu.gameserver.controllers.SiegeWeaponController;
 import com.aionemu.gameserver.controllers.SummonController;
 import com.aionemu.gameserver.controllers.attack.AggroList;
 import com.aionemu.gameserver.controllers.attack.PlayerAggroList;
-import com.aionemu.gameserver.controllers.movement.SiegeWeaponMoveController;
 import com.aionemu.gameserver.controllers.movement.SummonMoveController;
 import com.aionemu.gameserver.model.CreatureType;
 import com.aionemu.gameserver.model.Race;
@@ -40,7 +38,7 @@ public class Summon extends Creature {
 	public Summon(int objId, SummonController controller, SpawnTemplate spawnTemplate, NpcTemplate objectTemplate, Player master, int time) {
 		super(objId, controller, spawnTemplate, objectTemplate, new WorldPosition(spawnTemplate.getWorldId()), true);
 		controller.setOwner(this);
-		moveController = controller instanceof SiegeWeaponController ? new SiegeWeaponMoveController(this) : new SummonMoveController(this);
+		moveController = new SummonMoveController(this);
 		this.liveTime = time;
 		this.master = master;
 		setGameStats(new SummonGameStats(this));

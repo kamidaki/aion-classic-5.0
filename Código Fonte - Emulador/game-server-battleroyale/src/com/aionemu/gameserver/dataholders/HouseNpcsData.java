@@ -31,6 +31,8 @@ public class HouseNpcsData {
 	private Map<Integer, List<HouseSpawn>> houseSpawnsByAddressId = new HashMap<>();
 
 	void afterUnmarshal(Unmarshaller u, Object parent) {
+		if (houseSpawnsData == null)
+			return;
 		for (HouseSpawns houseSpawns : houseSpawnsData) {
 			Set<SpawnType> spawnTypes = new HashSet<>();
 			houseSpawnsByAddressId.put(houseSpawns.getAddress(), houseSpawns.getSpawns());

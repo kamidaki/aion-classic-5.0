@@ -22,6 +22,7 @@ import com.aionemu.gameserver.configs.main.GeoDataConfig;
 import com.aionemu.gameserver.geoEngine.models.GeoMap;
 import com.aionemu.gameserver.geoEngine.scene.NavGeometry;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
+import com.aionemu.gameserver.world.EnabledMapsManager;
 import com.aionemu.gameserver.world.WorldMapType;
 
 /**
@@ -59,7 +60,7 @@ public class NavData {
 	}
 
 	public void onPlayerEnterMap(int worldId) {
-		if (!GeoDataConfig.GEO_NAV_ENABLE)
+		if (!GeoDataConfig.GEO_NAV_ENABLE || !EnabledMapsManager.getInstance().isMapEnabled(worldId))
 			return;
 
 
@@ -80,7 +81,7 @@ public class NavData {
 	}
 
 	public GeoMap getNavMap(int worldId) {
-		if (!GeoDataConfig.GEO_NAV_ENABLE)
+		if (!GeoDataConfig.GEO_NAV_ENABLE || !EnabledMapsManager.getInstance().isMapEnabled(worldId))
 			return null;
 
 

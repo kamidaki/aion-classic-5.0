@@ -6,10 +6,6 @@ import java.util.Map;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.aionemu.commons.scripting.ScriptManager;
-import com.aionemu.commons.scripting.classlistener.AggregatedClassListener;
-import com.aionemu.commons.scripting.classlistener.OnClassLoadUnloadListener;
-import com.aionemu.gameserver.configs.main.InstanceConfig;
 import com.aionemu.gameserver.instance.handlers.GeneralInstanceHandler;
 import com.aionemu.gameserver.instance.handlers.InstanceHandler;
 import com.aionemu.gameserver.instance.handlers.InstanceID;
@@ -17,6 +13,9 @@ import com.aionemu.gameserver.model.GameEngine;
 import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
+ * Generic map instance handler registry preserved for future Battle Royale match instances.
+ * Conventional Aion dungeon/PvE instance handlers under data/handlers/instance were removed.
+ *
  * @author Lost Academy Team & Durak
  */
 public class InstanceEngine implements GameEngine {
@@ -26,13 +25,7 @@ public class InstanceEngine implements GameEngine {
 
 	@Override
 	public void init() {
-		ScriptManager scriptManager = new ScriptManager();
-		AggregatedClassListener acl = new AggregatedClassListener();
-		acl.addClassListener(new OnClassLoadUnloadListener());
-		acl.addClassListener(new InstanceHandlerClassListener());
-		scriptManager.setGlobalClassListener(acl);
-		scriptManager.load(InstanceConfig.HANDLER_DIRECTORY);
-		log.info("Loaded " + instanceHandlers.size() + " instance handlers.");
+		log.info("Instance engine initialized with {} registered instance handlers.", instanceHandlers.size());
 	}
 
 	public InstanceHandler getNewInstanceHandler(WorldMapInstance instance) {
@@ -49,7 +42,7 @@ public class InstanceEngine implements GameEngine {
 		return instanceHandler != null ? instanceHandler : new GeneralInstanceHandler(instance);
 	}
 
-	final void addInstanceHandlerClass(Class<? extends InstanceHandler> handler) {
+	public final void addInstanceHandlerClass(Class<? extends InstanceHandler> handler) {
 		InstanceID idAnnotation = handler.getAnnotation(InstanceID.class);
 		if (idAnnotation != null) {
 			instanceHandlers.put(idAnnotation.value(), handler);

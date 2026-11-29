@@ -5,10 +5,6 @@ import java.util.function.Function;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.aionemu.gameserver.configs.main.AutoGroupConfig;
-import com.aionemu.gameserver.configs.main.InstanceConfig;
-import com.aionemu.gameserver.configs.main.MembershipConfig;
-import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.instance.InstanceEngine;
 import com.aionemu.gameserver.instance.handlers.InstanceHandler;
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
@@ -17,9 +13,6 @@ import com.aionemu.gameserver.model.house.House;
 import com.aionemu.gameserver.model.team.GeneralTeam;
 import com.aionemu.gameserver.model.templates.housing.BuildingType;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
-import com.aionemu.gameserver.questEngine.model.QuestState;
-import com.aionemu.gameserver.questEngine.model.QuestStatus;
-import com.aionemu.gameserver.services.AutoGroupService;
 import com.aionemu.gameserver.services.event.Event;
 import com.aionemu.gameserver.services.event.EventService;
 import com.aionemu.gameserver.services.teleport.TeleportService;
@@ -32,30 +25,34 @@ import com.aionemu.gameserver.world.*;
 import com.aionemu.gameserver.world.zone.ZoneInstance;
 
 /**
+ * Generic map instance lifecycle manager preserved for future Battle Royale match instances.
+ * Conventional Aion dungeon/AutoGroup/cooltime/scaler integrations were removed.
+ *
  * @author Lost Academy Team & Durak
  */
 public class InstanceService {
 
 	private static final Logger log = LoggerFactory.getLogger(InstanceService.class);
+	private static final int SOLO_INSTANCE_DESTROY_DELAY_SECONDS = 300;
+	private static final int INSTANCE_DESTROY_DELAY_SECONDS = 600;
 
 	public static WorldMapInstance getNextAvailableInstance(int worldId, int ownerId, byte difficultyId, Function<WorldMapInstance, InstanceHandler> instanceHandlerSupplier, int maxPlayers, boolean autoDestroy) {
 		WorldMap map = World.getInstance().getWorldMap(worldId);
 
-		if (!map.isInstanceType())
-			throw new UnsupportedOperationException("Invalid call for next available instance  of " + worldId);
+		if (map == null || !map.isInstanceType())
+			throw new UnsupportedOperationException("Invalid call for next available instance of " + worldId);
 
 		WorldMapInstance instance;
 		if (instanceHandlerSupplier == null) {
 			instance = WorldMapInstanceFactory.createWorldMapInstance(map, ownerId, InstanceEngine.getInstance()::getNewInstanceHandler, maxPlayers);
 			SpawnEngine.spawnInstance(instance, difficultyId, ownerId);
-		}	else {
+		} else {
 			instance = WorldMapInstanceFactory.createWorldMapInstance(map, ownerId, instanceHandlerSupplier, maxPlayers);
 			EventService.getInstance().getActiveEvents().stream().map(Event::getEventTemplate).filter(t -> t.getSpawns() != null).forEach(
 				t -> SpawnEngine.spawnEventSpawns(instance, difficultyId, ownerId, t));
 		}
 		instance.getInstanceHandler().onInstanceCreate();
 
-		// finally start the checker
 		if (autoDestroy)
 			instance.setEmptyInstanceTask(ThreadPoolManager.getInstance().scheduleAtFixedRate(new EmptyInstanceCheckerTask(instance), 60000, 60000));
 
@@ -68,7 +65,8 @@ public class InstanceService {
 	}
 
 	public static WorldMapInstance getNextAvailableInstance(int worldId, Player player) {
-		int maxPlayers = DataManager.INSTANCE_COOLTIME_DATA.getMaxMemberCount(worldId, player.getRace());
+		WorldMap map = World.getInstance().getWorldMap(worldId);
+		int maxPlayers = map != null ? map.getTemplate().getMaxUser() : 0;
 		WorldMapInstance instance = getNextAvailableInstance(worldId, 0, (byte) 0, null, maxPlayers, true);
 		instance.register(player.getObjectId());
 		return instance;
@@ -79,7 +77,7 @@ public class InstanceService {
 	}
 
 	/**
-	 * Instance will be destroyed All players moved to bind location All objects - deleted
+	 * Instance will be destroyed, all players moved to exit/bind location, all objects deleted.
 	 */
 	public static void destroyInstance(WorldMapInstance instance) {
 		if (instance.getEmptyInstanceTask() != null)
@@ -87,7 +85,7 @@ public class InstanceService {
 
 		int worldId = instance.getMapId();
 		WorldMap map = World.getInstance().getWorldMap(worldId);
-		if (!map.isInstanceType())
+		if (map == null || !map.isInstanceType())
 			return;
 		int instanceId = instance.getInstanceId();
 
@@ -95,7 +93,7 @@ public class InstanceService {
 
 		log.info("Destroying " + instance);
 
-		TemporarySpawnEngine.onInstanceDestroy(instance); // first unregister all temporary spawns, then despawn mobs
+		TemporarySpawnEngine.onInstanceDestroy(instance);
 		com.aionemu.gameserver.spawnengine.RotatingSpawnEngine.onInstanceDestroy(instance);
 		for (VisibleObject obj : instance) {
 			if (obj instanceof Player player) {
@@ -117,31 +115,32 @@ public class InstanceService {
 	}
 
 	public static WorldMapInstance getRegisteredInstance(int worldId, int objectId) {
-		for (WorldMapInstance instance : World.getInstance().getWorldMap(worldId)) {
+		WorldMap map = World.getInstance().getWorldMap(worldId);
+		if (map == null)
+			return null;
+		for (WorldMapInstance instance : map) {
 			if (instance.isRegistered(objectId))
 				return instance;
 		}
 		return null;
 	}
 
-	/**
-	 * @return Instance for the given house or studio.
-	 */
 	public static WorldMapInstance getOrCreateHouseInstance(House house) {
 		WorldMapInstance instance = house.getPosition() == null ? null : house.getPosition().getWorldMapInstance();
-		if (instance == null && house.getBuilding().getType() == BuildingType.PERSONAL_INS) { // studio
+		if (instance == null && house.getBuilding().getType() == BuildingType.PERSONAL_INS) {
 			instance = getOrCreatePersonalInstance(house.getAddress().getMapId(), house.getOwnerId());
 		}
-		if (instance == null) // should never happen since only studios are spawned on demand
+		if (instance == null)
 			throw new NullPointerException(house + " has no instance");
 		return instance;
 	}
 
 	private static WorldMapInstance getOrCreatePersonalInstance(int worldId, int ownerId) {
-		if (ownerId == 0 || !WorldMapType.getWorld(worldId).isPersonal())
+		WorldMap map = World.getInstance().getWorldMap(worldId);
+		if (ownerId == 0 || map == null || !WorldMapType.getWorld(worldId).isPersonal())
 			return null;
 
-		for (WorldMapInstance instance : World.getInstance().getWorldMap(worldId)) {
+		for (WorldMapInstance instance : map) {
 			if (instance.isPersonal() && instance.getOwnerId() == ownerId)
 				return instance;
 		}
@@ -152,21 +151,11 @@ public class InstanceService {
 		int worldId = player.getWorldId();
 		int ownerId = player.getCommonData().getWorldOwnerId();
 		WorldMapInstance instance = ownerId != 0 ? getOrCreatePersonalInstance(worldId, ownerId) : getRegisteredInstance(worldId, player.getObjectId());
-		if (instance == null && canResumeLandOfShadows(player))
-			instance = getNextAvailableInstance(worldId, player);
 		if ((instance == null && player.getWorldMapInstance().getTemplate().isInstance()) || (instance != null && instance.isFull()))
 			moveToExitPoint(player);
-		else if (instance != null) // set to correct instanceId (default on login is 1)
+		else if (instance != null)
 			World.getInstance().setPosition(player, worldId, instance.getInstanceId(), player.getX(), player.getY(), player.getZ(), player.getHeading());
 		player.getWorldMapInstance().getInstanceHandler().onPlayerLogin(player);
-	}
-
-	private static boolean canResumeLandOfShadows(Player player) {
-		if (player.getWorldId() != 390000000)
-			return false;
-		int questId = player.getRace() == com.aionemu.gameserver.model.Race.ELYOS ? 10153 : 20153;
-		QuestState qs = player.getQuestStateList().getQuestState(questId);
-		return qs != null && qs.getStatus() == QuestStatus.START && qs.getQuestVarById(0) == 2;
 	}
 
 	public static void moveToExitPoint(Player player) {
@@ -174,7 +163,8 @@ public class InstanceService {
 	}
 
 	public static boolean instanceExists(int worldId, int instanceId) {
-		return World.getInstance().getWorldMap(worldId).getWorldMapInstance(instanceId) != null;
+		WorldMap map = World.getInstance().getWorldMap(worldId);
+		return map != null && map.getWorldMapInstance(instanceId) != null;
 	}
 
 	private static class EmptyInstanceCheckerTask implements Runnable {
@@ -200,7 +190,7 @@ public class InstanceService {
 
 		private long calculateDestroyTime() {
 			long lastActivity = Math.max(taskStartTime, worldMapInstance.getLastPlayerLeaveTime());
-			return lastActivity + getDestroyDelaySeconds(worldMapInstance) * 1000;
+			return lastActivity + getDestroyDelaySeconds(worldMapInstance) * 1000L;
 		}
 
 		@Override
@@ -216,24 +206,19 @@ public class InstanceService {
 
 	public static void onEnterInstance(Player player) {
 		player.getPosition().getWorldMapInstance().getInstanceHandler().onEnterInstance(player);
-		AutoGroupService.getInstance().onEnterInstance(player);
-		InstanceScaler.onEnterInstance(player);
 	}
 
 	public static void onLeaveInstance(Player player) {
 		WorldMapInstance instance = player.getWorldMapInstance();
 		instance.getInstanceHandler().onLeaveInstance(player);
 		if (instance.getRegisteredCount() > 0) {
-			if (instance.getMaxPlayers() == 1) // solo instance
+			if (instance.getMaxPlayers() == 1)
 				PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_LEAVE_INSTANCE(getDestroyDelaySeconds(instance) / 60));
 			else if (instance.getRegisteredTeam() != null && instance.getRegisteredTeam().getMembers().isEmpty())
 				PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_LEAVE_INSTANCE_PARTY(0));
 			else if (instance.getPlayersInside().size() <= 1)
 				PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_LEAVE_INSTANCE_PARTY(getDestroyDelaySeconds(instance) / 60));
 		}
-
-		if (AutoGroupConfig.AUTO_GROUP_ENABLE)
-			AutoGroupService.getInstance().onLeaveInstance(player);
 	}
 
 	public static void onEnterZone(Player player, ZoneInstance zone) {
@@ -245,10 +230,10 @@ public class InstanceService {
 	}
 
 	public static int getInstanceRate(Player player, int mapId) {
-		return player.hasPermission(MembershipConfig.INSTANCES_COOLDOWN) && !InstanceConfig.INSTANCE_COOLDOWN_RATE_EXCLUDED_MAPS.contains(mapId) ? InstanceConfig.INSTANCE_COOLDOWN_RATE : 1;
+		return 1;
 	}
 
 	public static int getDestroyDelaySeconds(WorldMapInstance worldMapInstance) {
-		return worldMapInstance.getMaxPlayers() == 1 ? InstanceConfig.SOLO_INSTANCE_DESTROY_DELAY_SECONDS : InstanceConfig.INSTANCE_DESTROY_DELAY_SECONDS;
+		return worldMapInstance.getMaxPlayers() == 1 ? SOLO_INSTANCE_DESTROY_DELAY_SECONDS : INSTANCE_DESTROY_DELAY_SECONDS;
 	}
 }

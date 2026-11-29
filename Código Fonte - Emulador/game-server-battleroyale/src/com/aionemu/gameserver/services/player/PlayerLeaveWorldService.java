@@ -7,7 +7,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.lostacademy.nav.NavData;
-import com.aionemu.gameserver.configs.main.AutoGroupConfig;
 import com.aionemu.gameserver.dao.*;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.dataholders.PlayerInitialData.LocationData;
@@ -22,8 +21,6 @@ import com.aionemu.gameserver.model.team.group.PlayerGroupService;
 import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.clientpackets.CM_QUIT;
 import com.aionemu.gameserver.network.chatserver.ChatServer;
-import com.aionemu.gameserver.questEngine.QuestEngine;
-import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.services.item.EnchantSynergyService;
 import com.aionemu.gameserver.services.item.ItemSkillService;
 import com.aionemu.gameserver.services.*;
@@ -96,9 +93,6 @@ public class PlayerLeaveWorldService {
 			player.getFriendList().setStatus(FriendList.Status.OFFLINE, player.getCommonData());
 			BrokerService.getInstance().removePlayerCache(player);
 			ExchangeService.getInstance().cancelExchange(player);
-			RepurchaseService.getInstance().removeRepurchaseItems(player);
-			if (AutoGroupConfig.AUTO_GROUP_ENABLE)
-				AutoGroupService.getInstance().onLogout(player);
 			MultiClientingService.onLeaveWorld(player);
 			NavData.getInstance().onPlayerLeaveMap(player.getWorldId());
 			InstanceService.onLogout(player);
@@ -107,11 +101,8 @@ public class PlayerLeaveWorldService {
 			ItemSkillService.onLogout(player);
 			EnchantSynergyService.onLogout(player);
 			SielEnergyService.getInstance().onLogout(player);
-			MorosService.onLogout(player);
 			DecomposeAction.selectionClosed(player);
 			PlayerMoveTaskManager.getInstance().removePlayer(player);
-			com.aionemu.gameserver.network.aion.clientpackets.CM_QUEST_TELEPORT.onPlayerLogout(player.getObjectId());
-			SiegeService.getInstance().getRvrEventPlayers().remove(player);
 
 			if (player.isDead()) {
 				if (player.isInInstance() || player.getWorldId() == 400030000)
@@ -132,8 +123,6 @@ public class PlayerLeaveWorldService {
 
 			PlayerGroupService.onPlayerLogout(player);
 			PlayerAllianceService.onPlayerLogout(player);
-			// fix legion warehouse exploits
-			LegionService.getInstance().LegionWhUpdate(player);
 			player.getEffectController().removeAllEffects(true);
 			player.getLifeStats().cancelAllTasks();
 
@@ -155,12 +144,9 @@ public class PlayerLeaveWorldService {
 			if (player.getInteractionTask() != null)
 				player.getInteractionTask().abort();
 
-			QuestEngine.getInstance().onLogOut(new QuestEnv(null, player, 0));
 			player.getController().delete();
 			player.getCommonData().setOnline(false);
 			player.getCommonData().setLastOnline(lastOnline);
-			if (player.isLegionMember()) // must be called after setOnline and setLastOnline
-				LegionService.getInstance().onLogout(player);
 			player.getCommonData().setX(player.getX());
 			player.getCommonData().setY(player.getY());
 			player.getCommonData().setZ(player.getZ());

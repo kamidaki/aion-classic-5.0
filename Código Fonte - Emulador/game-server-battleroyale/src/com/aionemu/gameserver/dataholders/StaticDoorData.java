@@ -26,15 +26,17 @@ public class StaticDoorData {
 	@XmlElement(name = "world")
 	private List<StaticDoorWorld> staticDoorWorlds;
 	@XmlTransient
-	private Map<Integer, StaticDoorWorld> doorWorlds;
+	private Map<Integer, StaticDoorWorld> doorWorlds = new HashMap<>();
 
 	void afterUnmarshal(Unmarshaller u, Object parent) {
 		doorWorlds = new HashMap<>();
-		for (StaticDoorWorld world : staticDoorWorlds) {
-			if (doorWorlds.putIfAbsent(world.getWorldId(), world) != null)
-				throw new IllegalArgumentException("Duplicate static door world " + world.getWorldId());
+		if (staticDoorWorlds != null) {
+			for (StaticDoorWorld world : staticDoorWorlds) {
+				if (doorWorlds.putIfAbsent(world.getWorldId(), world) != null)
+					throw new IllegalArgumentException("Duplicate static door world " + world.getWorldId());
+			}
+			staticDoorWorlds = null;
 		}
-		staticDoorWorlds = null;
 	}
 
 	public int size() {

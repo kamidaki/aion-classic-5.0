@@ -51,8 +51,6 @@ import com.aionemu.gameserver.model.team.TemporaryPlayerTeam;
 import com.aionemu.gameserver.model.team.alliance.PlayerAlliance;
 import com.aionemu.gameserver.model.team.alliance.PlayerAllianceGroup;
 import com.aionemu.gameserver.model.team.group.PlayerGroup;
-import com.aionemu.gameserver.model.team.legion.Legion;
-import com.aionemu.gameserver.model.team.legion.LegionMember;
 import com.aionemu.gameserver.model.templates.flypath.FlightPath;
 import com.aionemu.gameserver.model.templates.flypath.FlyPathEntry;
 import com.aionemu.gameserver.model.templates.item.ItemAttackType;
@@ -62,8 +60,6 @@ import com.aionemu.gameserver.model.templates.zone.ZoneType;
 import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_STATS_INFO;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
-import com.aionemu.gameserver.questEngine.model.QuestState;
-import com.aionemu.gameserver.questEngine.model.QuestStatus;
 import com.aionemu.gameserver.services.DuelService;
 import com.aionemu.gameserver.services.ExchangeService;
 import com.aionemu.gameserver.services.HousingService;
@@ -85,7 +81,6 @@ public class Player extends Creature {
 	public volatile InRoll inRoll;
 	private final PlayerAccountData playerAccountData;
 	private final Account playerAccount;
-	private LegionMember legionMember;
 
 	private Macros macros;
 	private PlayerSkillList skillList;
@@ -95,15 +90,11 @@ public class Player extends Creature {
 	private Mailbox mailbox;
 	private PrivateStore store;
 	private TitleList titleList;
-	private PlayerMoros moros;
 	private PlayerStorybook storybook;
-	private QuestStateList questStateList;
-	private RecipeList recipeList;
 	private List<House> houses;
 
 	public enum DirtyFlag {
 		INVENTORY,
-		QUESTS,
 		SKILLS,
 		ABYSS_RANK
 	}
@@ -219,8 +210,6 @@ public class Player extends Creature {
 		this.playerAccount = account;
 
 		this.requester = new ResponseRequester(this);
-		this.questStateList = new QuestStateList();
-		this.questStateList.setOwner(this);
 		this.titleList = new TitleList();
 		this.equipment = new Equipment(this);
 		this.inventory = new PlayerStorage(this, StorageType.CUBE);
@@ -555,32 +544,6 @@ public class Player extends Creature {
 		this.store = store;
 	}
 
-	/**
-	 * @return the questStatesList
-	 */
-	public QuestStateList getQuestStateList() {
-		return questStateList;
-	}
-
-	/**
-	 * @param questStateList
-	 *          the QuestStateList to set
-	 */
-	public void setQuestStateList(QuestStateList questStateList) {
-		this.questStateList = questStateList;
-		if (questStateList != null) {
-			questStateList.setOwner(this);
-		}
-	}
-
-	public RecipeList getRecipeList() {
-		return recipeList;
-	}
-
-	public void setRecipeList(RecipeList recipeList) {
-		this.recipeList = recipeList;
-	}
-
 	public Storage getStorage(int storageType) {
 		if (storageType == StorageType.CUBE.getId())
 			return inventory;
@@ -590,9 +553,6 @@ public class Player extends Creature {
 
 		if (storageType == StorageType.ACCOUNT_WAREHOUSE.getId())
 			return playerAccount.getAccountWarehouse();
-
-		if (storageType == StorageType.LEGION_WAREHOUSE.getId() && getLegion() != null)
-			return new LegionStorageProxy(getLegion().getLegionWarehouse(), this);
 
 		if (storageType >= StorageType.PET_BAG_MIN && storageType <= StorageType.PET_BAG_MAX)
 			return petBags[storageType - StorageType.PET_BAG_MIN];
@@ -678,17 +638,6 @@ public class Player extends Creature {
 	}
 
 	/**
-	 * Moreth, Chronicle of Time; null até o personagem entrar no mundo.
-	 */
-	public PlayerMoros getMoros() {
-		return moros;
-	}
-
-	public void setMoros(PlayerMoros moros) {
-		this.moros = moros;
-	}
-
-	/**
 	 * Book of Legends; null até o personagem entrar no mundo.
 	 */
 	public PlayerStorybook getStorybook() {
@@ -731,46 +680,10 @@ public class Player extends Creature {
 	}
 
 	/**
-	 * Returns true if has valid LegionMember
-	 */
-	public boolean isLegionMember() {
-		return legionMember != null;
-	}
-
-	/**
-	 * @param legionMember
-	 *          the legionMember to set
-	 */
-	public void setLegionMember(LegionMember legionMember) {
-		this.legionMember = legionMember;
-	}
-
-	/**
-	 * @return the legionMember
-	 */
-	public LegionMember getLegionMember() {
-		return legionMember;
-	}
-
-	/**
-	 * @return the legion
-	 */
-	public Legion getLegion() {
-		return legionMember != null ? legionMember.getLegion() : null;
-	}
-
-	/**
 	 * @return true if a player has a store opened
 	 */
 	public boolean hasStore() {
 		return getStore() != null;
-	}
-
-	/**
-	 * Removes legion from player
-	 */
-	public void resetLegionMember() {
-		setLegionMember(null);
 	}
 
 	public boolean isInGroup() {
@@ -1227,17 +1140,6 @@ public class Player extends Creature {
 
 	public Timestamp getCreationDate() {
 		return playerAccountData.getCreationDate();
-	}
-
-	/**
-	 * Quest completion
-	 * 
-	 * @param questId
-	 * @return
-	 */
-	public boolean isCompleteQuest(int questId) {
-		QuestState qs = getQuestStateList().getQuestState(questId);
-		return qs != null && qs.getStatus() == QuestStatus.COMPLETE;
 	}
 
 	public long getNextSkillUse() {

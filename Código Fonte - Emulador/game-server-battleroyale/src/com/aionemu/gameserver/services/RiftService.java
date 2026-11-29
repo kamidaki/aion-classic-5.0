@@ -21,6 +21,7 @@ import com.aionemu.gameserver.services.rift.RiftInformer;
 import com.aionemu.gameserver.services.rift.RiftManager;
 import com.aionemu.gameserver.services.rift.RiftOpenRunnable;
 import com.aionemu.gameserver.spawnengine.SpawnEngine;
+import com.aionemu.gameserver.world.EnabledMapsManager;
 import com.aionemu.gameserver.world.World;
 
 /**
@@ -34,7 +35,13 @@ public class RiftService {
 
 	public void initRiftLocations() {
 		if (CustomConfig.RIFT_ENABLED) {
-			locations = DataManager.RIFT_DATA.getRiftLocations();
+			Map<Integer, RiftLocation> filtered = new ConcurrentHashMap<>();
+			for (Map.Entry<Integer, RiftLocation> entry : DataManager.RIFT_DATA.getRiftLocations().entrySet()) {
+				if (EnabledMapsManager.getInstance().isMapEnabled(entry.getValue().getWorldId())) {
+					filtered.put(entry.getKey(), entry.getValue());
+				}
+			}
+			locations = filtered;
 		} else {
 			locations = Collections.emptyMap();
 		}
@@ -43,9 +50,12 @@ public class RiftService {
 	public void initRifts() {
 		if (CustomConfig.RIFT_ENABLED) {
 			schedule = RiftSchedule.load();
-			for (RiftSchedule.Rift rift : schedule.getRiftsList())
+			for (RiftSchedule.Rift rift : schedule.getRiftsList()) {
+				if (!EnabledMapsManager.getInstance().isMapEnabled(rift.getWorldId()))
+					continue;
 				for (OpenRift open : rift.getRift())
 					CronService.getInstance().schedule(new RiftOpenRunnable(rift.getWorldId(), open.spawnGuards()), open.getSchedule());
+			}
 		}
 	}
 

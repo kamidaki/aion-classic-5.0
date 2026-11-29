@@ -93,7 +93,7 @@ public class SM_CHAT_WINDOW extends AionServerPacket {
 		} else {
 			writeC(1);
 			writeS(target.getName(true));
-			writeS(target.getLegion() != null ? target.getLegion().getName() : "");
+			writeS("");
 			writeC(target.getLevel());
 			writeH(target.getPlayerClass().getClassId());
 			writeS(target.getCommonData().getNote());

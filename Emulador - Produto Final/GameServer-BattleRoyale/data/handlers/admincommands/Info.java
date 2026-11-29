@@ -12,12 +12,9 @@ import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.player.npcFaction.ENpcFactionQuestState;
 import com.aionemu.gameserver.model.gameobjects.player.npcFaction.NpcFaction;
-import com.aionemu.gameserver.model.gameobjects.siege.SiegeNpc;
-import com.aionemu.gameserver.model.siege.FortressLocation;
 import com.aionemu.gameserver.model.stats.container.PlayerGameStats;
 import com.aionemu.gameserver.model.stats.container.StatEnum;
 import com.aionemu.gameserver.restrictions.PlayerRestrictions;
-import com.aionemu.gameserver.services.SiegeService;
 import com.aionemu.gameserver.services.TownService;
 import com.aionemu.gameserver.spawnengine.ClusteredNpc;
 import com.aionemu.gameserver.utils.PositionUtil;
@@ -121,8 +118,6 @@ public class Info extends AdminCommand {
 				sendInfo(admin, "[Template info]\n\tRating: " + npc.getRating() + ", Rank: " + npc.getRank()
 						+ "\n\tTemplateType: " + npc.getNpcTemplateType() + ", AbyssType: " + npc.getAbyssNpcType()
 						+ "\n\tRelative XP reward: " + StatFunctions.calculateExperienceReward(admin.getLevel(), npc));
-				if (npc instanceof SiegeNpc)
-					sendInfo(admin, "[Siege info]\n\tSiegeId: " + ((SiegeNpc) npc).getSiegeId() + ", SiegeRace: " + ((SiegeNpc) npc).getSiegeRace());
 				sendInfo(admin,
 					"[AI info]\n\tAI: " + npc.getAi().getName()
 							+ "\n\tState: " + npc.getAi().getState() + ", SubState: " + npc.getAi().getSubState());
@@ -159,11 +154,9 @@ public class Info extends AdminCommand {
 	}
 
 	private String createZoneInfo(Creature creature) {
-		FortressLocation fortress = SiegeService.getInstance().findFortress(creature.getWorldId(), creature.getX(), creature.getY(), creature.getZ());
 		int townId = TownService.getInstance().getTownIdByPosition(creature);
 		StringBuilder sb = new StringBuilder("[Current zone]");
 		sb.append("\n\t" + creature.getPosition().toCoordString());
-		sb.append("\n\tFortress Location ID: " + (fortress == null ? "-" : fortress.getLocationId()));
 		sb.append("\n\tTown ID: " + (townId == 0 ? "-" : townId));
 		sb.append("\n\tPvP: " + creature.isInsidePvPZone());
 		return sb.toString();

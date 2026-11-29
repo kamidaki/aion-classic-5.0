@@ -18,7 +18,6 @@ import com.aionemu.gameserver.model.templates.spawns.SpawnTemplate;
 import com.aionemu.gameserver.model.templates.stats.KiskStatsTemplate;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_KISK_UPDATE;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
-import com.aionemu.gameserver.services.LegionService;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.world.World;
 import com.aionemu.gameserver.world.knownlist.PlayerAwareKnownList;
@@ -44,7 +43,7 @@ public class Kisk extends SummonedObject<Player> {
 			: getObjectTemplate().getKiskStatsTemplate();
 		this.kiskMemberIds = ConcurrentHashMap.newKeySet();
 		this.remainingResurrections = this.kiskStatsTemplate.getMaxResurrects();
-		this.legionId = owner.getLegion() == null ? 0 : owner.getLegion().getLegionId();
+		this.legionId = 0;
 		this.ownerRace = owner.getRace();
 		setCreatorId(owner.getObjectId());
 		setMasterName(owner.getName());
@@ -144,10 +143,8 @@ public class Kisk extends SummonedObject<Player> {
 				if (ownerRace == player.getRace())
 					return true;
 				break;
-			case 2: // Legion
-				if (player.getObjectId() == getCreatorId() || legionId != 0 && LegionService.getInstance().getLegion(legionId).isMember(player.getObjectId()))
-					return true;
-				break;
+			case 2: // Legion (removed in Battle Royale)
+				return player.getObjectId() == getCreatorId();
 			case 3: // Solo
 				return player.getObjectId() == getCreatorId();
 			case 4: // Group (PlayerGroup or PlayerAllianceGroup)

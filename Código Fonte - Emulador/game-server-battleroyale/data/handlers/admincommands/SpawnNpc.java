@@ -49,7 +49,7 @@ public class SpawnNpc extends AdminCommand {
 		int staticId = params.length < 2 ? 0 : Integer.parseInt(params[1]);
 		int respawnTime = params.length < 3 ? 0 : Integer.parseInt(params[2]);
 
-		if (DataManager.NPC_DATA.getNpcTemplate(npcId) == null && DataManager.GATHERABLE_DATA.getGatherableTemplate(npcId) == null) {
+		if (DataManager.NPC_DATA.getNpcTemplate(npcId) == null) {
 			sendInfo(admin, "Invalid npc ID.");
 			return;
 		}

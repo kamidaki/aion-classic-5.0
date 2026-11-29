@@ -29,6 +29,8 @@ public class HousingObjectData {
 	private final Map<Integer, PlaceableHouseObject> objectTemplatesById = new HashMap<>();
 
 	void afterUnmarshal(Unmarshaller u, Object parent) {
+		if (housingObjects == null)
+			return;
 		for (PlaceableHouseObject obj : housingObjects) {
 			objectTemplatesById.put(obj.getTemplateId(), obj);
 		}

@@ -335,7 +335,7 @@ public class House extends VisibleObject implements Persistable {
 				case CLOSED:
 					return false;
 				case CLOSED_EXCEPT_FRIENDS:
-					if (player.getFriendList().getFriend(getOwnerId()) == null && (player.getLegion() == null || !player.getLegion().isMember(getOwnerId())))
+					if (player.getFriendList().getFriend(getOwnerId()) == null)
 						return false;
 			}
 		}

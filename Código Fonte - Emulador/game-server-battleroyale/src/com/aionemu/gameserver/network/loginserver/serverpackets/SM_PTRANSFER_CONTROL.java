@@ -26,7 +26,6 @@ import com.aionemu.gameserver.model.skill.PlayerSkillEntry;
 import com.aionemu.gameserver.model.skill.PlayerSkillList;
 import com.aionemu.gameserver.network.loginserver.LoginServerConnection;
 import com.aionemu.gameserver.network.loginserver.LsServerPacket;
-import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.services.transfers.TransferablePlayer;
 
 /**
@@ -301,34 +300,11 @@ public class SM_PTRANSFER_CONTROL extends LsServerPacket {
 				break;
 			case RECIPE_INFORMATION:
 				writeD(this.taskId);
-				RecipeList rec = this.player.getRecipeList();
-				writeD(rec.getRecipeList().size());
-				for (int id : rec.getRecipeList()) {
-					writeD(id);
-				}
+				writeD(0);
 				break;
 			case QUEST_INFORMATION:
 				writeD(this.taskId);
-				QuestStateList qsl = this.player.getQuestStateList();
-				List<QuestState> quests = new ArrayList<>();
-				for (QuestState qs : qsl.getAllQuestState()) {
-					if (qs == null) {
-						log.warn("there are null quest on player " + this.player.getName() + ". taskId #" + this.taskId + ". transfer skip that");
-						continue;
-					}
-					quests.add(qs);
-				}
-				writeD(quests.size());
-				for (QuestState qs : quests) {
-					writeD(qs.getQuestId());
-					writeS(qs.getStatus().toString());
-					writeD(qs.getQuestVars().getQuestVars());
-					writeD(qs.getCompleteCount());
-					writeD(qs.getRewardGroup() == null ? -1 : qs.getRewardGroup());
-					writeQ(qs.getLastCompleteTime().getTime());
-					writeQ(qs.getNextRepeatTime().getTime());
-					writeD(qs.getFlags());
-				}
+				writeD(0);
 				break;
 		}
 	}

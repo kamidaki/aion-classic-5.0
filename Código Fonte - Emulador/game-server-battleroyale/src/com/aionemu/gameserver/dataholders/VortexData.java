@@ -26,6 +26,8 @@ public class VortexData {
 	private LinkedHashMap<Integer, VortexLocation> vortex = new LinkedHashMap<>();
 
 	void afterUnmarshal(Unmarshaller u, Object parent) {
+		if (vortexTemplates == null)
+			return;
 		for (VortexTemplate template : vortexTemplates) {
 			vortex.put(template.getId(), new VortexLocation(template));
 		}

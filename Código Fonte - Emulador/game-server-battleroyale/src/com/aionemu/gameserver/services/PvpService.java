@@ -29,8 +29,6 @@ import com.aionemu.gameserver.model.templates.bounty.BountyTemplate;
 import com.aionemu.gameserver.model.templates.bounty.BountyType;
 import com.aionemu.gameserver.model.templates.bounty.KillBountyTemplate;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
-import com.aionemu.gameserver.questEngine.QuestEngine;
-import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.services.abyss.AbyssPointsService;
 import com.aionemu.gameserver.services.abyss.AbyssService;
 import com.aionemu.gameserver.services.event.EventService;
@@ -44,7 +42,6 @@ import com.aionemu.gameserver.utils.audit.AuditLogger;
 import com.aionemu.gameserver.utils.collections.Predicates;
 import com.aionemu.gameserver.utils.stats.StatFunctions;
 import com.aionemu.gameserver.world.zone.ZoneInstance;
-import com.aionemu.gameserver.dataholders.LegionMissionData;
 
 /**
  * @author Lost Academy Team & Durak
@@ -246,14 +243,6 @@ public class PvpService {
 	}
 
 	private void updateKillQuests(List<Player> killers, Player victim) {
-		List<ZoneInstance> zones = victim.findZones();
-		for (Player p : killers) {
-			for (ZoneInstance zone : zones)
-				QuestEngine.getInstance().onKillInZone(new QuestEnv(victim, p, 0), zone.getAreaTemplate().getZoneName().name());
-			QuestEngine.getInstance().onKillInWorld(new QuestEnv(victim, p, 0), victim.getWorldId());
-			QuestEngine.getInstance().onKillRanked(new QuestEnv(victim, p, 0), victim.getAbyssRank().getRank());
-			LegionMissionService.getInstance().onEvent(p, LegionMissionData.ActionType.PVP, victim.getWorldId(), 1, 0);
-		}
 	}
 
 	public Map<Integer, Headhunter> getAllHeadhunters() {

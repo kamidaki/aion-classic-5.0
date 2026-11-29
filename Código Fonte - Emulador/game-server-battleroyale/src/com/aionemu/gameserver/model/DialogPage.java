@@ -3,10 +3,7 @@ package com.aionemu.gameserver.model;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.templates.npc.TalkInfo;
-import com.aionemu.gameserver.model.templates.quest.QuestNpc;
-import com.aionemu.gameserver.questEngine.QuestEngine;
 import com.aionemu.gameserver.services.DialogService;
-import com.aionemu.gameserver.services.QuestService;
 
 /**
  * @author Lost Academy Team & Durak
@@ -117,8 +114,8 @@ public enum DialogPage {
 		if (!DialogService.isInteractionAllowed(player, npc))
 			return 1011; // HTML_PAGE_SELECT1 (npc will say you are not allowed to use their function)
 		boolean isFunctionalNpc = talkInfo.getFuncDialogIds() != null;
-		if (isFunctionalNpc || hasQuestInteraction(player, npc))
-			return 10; // HTML_PAGE_SELECT_QUEST (npc will offer their function or quests)
+		if (isFunctionalNpc)
+			return 10; // HTML_PAGE_SELECT_QUEST (npc will offer their function)
 		if (player.getCommonData().isDaeva() && hasAlternativeDialogAfterAscension(npc))
 			return 1352; // HTML_PAGE_SELECT2
 		return 1011; // HTML_PAGE_SELECT1 (default dialog)
@@ -181,13 +178,5 @@ public enum DialogPage {
 			default -> false;
 		};
 		//@formatter:on
-	}
-
-	private static boolean hasQuestInteraction(Player player, Npc npc) {
-		QuestNpc questNpc = QuestEngine.getInstance().getQuestNpc(npc.getNpcId());
-		if (questNpc == null)
-			return false;
-		return questNpc.getOnQuestStart().stream().anyMatch(startableQuest -> QuestService.checkStartConditions(player, startableQuest, false))
-			|| player.getQuestStateList().getUncompletedQuests().stream().anyMatch(activeQuest -> questNpc.getOnTalkEvent().contains(activeQuest.getQuestId()));
 	}
 }

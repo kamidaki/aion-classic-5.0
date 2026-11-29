@@ -14,6 +14,7 @@ import com.aionemu.gameserver.model.templates.curingzones.CuringTemplate;
 import com.aionemu.gameserver.skillengine.SkillEngine;
 import com.aionemu.gameserver.utils.PositionUtil;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
+import com.aionemu.gameserver.world.EnabledMapsManager;
 
 /**
  * @author Lost Academy Team & Durak
@@ -25,12 +26,16 @@ public class CuringZoneService {
 
 	private CuringZoneService() {
 		for (CuringTemplate t : DataManager.CURING_OBJECTS_DATA.getCuringObject()) {
+			if (!EnabledMapsManager.getInstance().isMapEnabled(t.getMapId()))
+				continue;
 			CuringObject obj = new CuringObject(t, 0);
 			obj.spawn();
 			curingObjects.add(obj);
 		}
-		log.info("spawned Curing Zones");
-		startTask();
+		if (!curingObjects.isEmpty()) {
+			log.info("spawned Curing Zones");
+			startTask();
+		}
 	}
 
 	private void startTask() {

@@ -29,7 +29,6 @@ import com.aionemu.gameserver.model.items.ItemSlot;
 import com.aionemu.gameserver.model.items.storage.Storage;
 import com.aionemu.gameserver.model.skill.PlayerSkillList;
 import com.aionemu.gameserver.model.stats.calc.functions.PlayerStatFunctions;
-import com.aionemu.gameserver.model.team.legion.LegionMember;
 import com.aionemu.gameserver.model.templates.item.ItemTemplate;
 import com.aionemu.gameserver.model.templates.item.actions.EmotionLearnAction;
 import com.aionemu.gameserver.network.aion.AionConnection;
@@ -39,7 +38,6 @@ import com.aionemu.gameserver.services.AccountService;
 import com.aionemu.gameserver.services.BrokerService;
 import com.aionemu.gameserver.services.globaltrade.GlobalTradeService;
 import com.aionemu.gameserver.services.HousingService;
-import com.aionemu.gameserver.services.LegionService;
 import com.aionemu.gameserver.services.PunishmentService.PunishmentType;
 import com.aionemu.gameserver.services.SkillLearnService;
 import com.aionemu.gameserver.services.item.ItemFactory;
@@ -103,7 +101,6 @@ public class PlayerService {
 		PlayerDAO.storePlayer(player);
 		PlayerSkillListDAO.storeSkills(player);
 		PlayerSettingsDAO.saveSettings(player);
-		PlayerQuestListDAO.store(player);
 		AbyssRankDAO.storeAbyssRank(player);
 		PlayerPunishmentsDAO.storePlayerPunishment(player, PunishmentType.PRISON);
 		PlayerPunishmentsDAO.storePlayerPunishment(player, PunishmentType.GATHER);
@@ -113,13 +110,11 @@ public class PlayerService {
 		ItemStoneListDAO.save(player);
 		MailDAO.storeMailbox(player);
 		PortalCooldownsDAO.storePortalCooldowns(player);
-		CraftCooldownsDAO.storeCraftCooldowns(player);
 		HouseObjectCooldownsDAO.storeHouseObjectCooldowns(player);
 		PlayerNpcFactionsDAO.storeNpcFactions(player);
 		AccountPassportsDAO.storePassport(player.getAccount());
 		player.clearDirty(Player.DirtyFlag.ABYSS_RANK);
 		player.clearDirty(Player.DirtyFlag.SKILLS);
-		player.clearDirty(Player.DirtyFlag.QUESTS);
 		player.clearDirty(Player.DirtyFlag.INVENTORY);
 	}
 
@@ -129,12 +124,17 @@ public class PlayerService {
 		PlayerCommonData pcd = playerAccountData.getPlayerCommonData();
 		Player player = new Player(playerAccountData, account);
 		int oldOwnerId = pcd.getWorldOwnerId();
+		if (World.getInstance().getWorldMap(pcd.getMapId()) == null) {
+			LocationData fallback = DataManager.PLAYER_INITIAL_DATA.getSpawnLocation(pcd.getRace());
+			log.info("Player {} was saved on disabled map {}; relocating to enabled spawn map {}", pcd.getName(), pcd.getMapId(), fallback.getMapId());
+			pcd.setMapId(fallback.getMapId());
+			pcd.setX(fallback.getX());
+			pcd.setY(fallback.getY());
+			pcd.setZ(fallback.getZ());
+			pcd.setHeading(fallback.getHeading());
+		}
 		player.setPosition(World.getInstance().createPosition(pcd.getMapId(), pcd.getX(), pcd.getY(), pcd.getZ(), pcd.getHeading(), 0));
 		pcd.setWorldOwnerId(oldOwnerId);
-		LegionMember legionMember = LegionService.getInstance().getLegionMember(pcd);
-		if (legionMember != null) {
-			player.setLegionMember(legionMember);
-		}
 
 		// Parallelize independent database loads to eliminate sequential network latency
 		var macrosFuture = CompletableFuture.supplyAsync(() -> PlayerMacrosDAO.loadMacros(playerObjId));
@@ -143,8 +143,6 @@ public class PlayerService {
 		var blockFuture = CompletableFuture.supplyAsync(() -> BlockListDAO.load(playerObjId));
 		var titleFuture = CompletableFuture.supplyAsync(() -> PlayerTitleListDAO.loadTitleList(playerObjId));
 		var settingsFuture = CompletableFuture.supplyAsync(() -> PlayerSettingsDAO.loadSettings(playerObjId));
-		var questFuture = CompletableFuture.supplyAsync(() -> PlayerQuestListDAO.load(playerObjId));
-		var recipeFuture = CompletableFuture.supplyAsync(() -> PlayerRecipesDAO.load(player.getObjectId()));
 		var abyssFuture = CompletableFuture.runAsync(() -> AbyssRankDAO.loadAbyssRank(player));
 		var factionsFuture = CompletableFuture.runAsync(() -> PlayerNpcFactionsDAO.loadNpcFactions(player));
 		var motionFuture = CompletableFuture.runAsync(() -> MotionDAO.loadMotionList(player));
@@ -178,8 +176,6 @@ public class PlayerService {
 		player.setBlockList(blockFuture.join());
 		player.setTitleList(titleFuture.join());
 		player.setPlayerSettings(settingsFuture.join());
-		player.setQuestStateList(questFuture.join());
-		player.setRecipeList(recipeFuture.join());
 		abyssFuture.join();
 		factionsFuture.join();
 		motionFuture.join();
@@ -196,7 +192,6 @@ public class PlayerService {
 		var portalCooldownsFuture = CompletableFuture.runAsync(() -> PortalCooldownsDAO.loadPortalCooldowns(player));
 		var houseCooldownsFuture = CompletableFuture.runAsync(() -> HouseObjectCooldownsDAO.loadHouseObjectCooldowns(player));
 		var bindPointFuture = CompletableFuture.runAsync(() -> PlayerBindPointDAO.loadBindPoint(player));
-		var craftCooldownsFuture = CompletableFuture.runAsync(() -> CraftCooldownsDAO.loadCraftCooldowns(player));
 		var lifeStatsFuture = CompletableFuture.runAsync(() -> PlayerLifeStatsDAO.loadPlayerLifeStat(player));
 		var emotionsFuture = CompletableFuture.runAsync(() -> PlayerEmotionListDAO.loadEmotions(player));
 
@@ -207,7 +202,6 @@ public class PlayerService {
 		portalCooldownsFuture.join();
 		houseCooldownsFuture.join();
 		bindPointFuture.join();
-		craftCooldownsFuture.join();
 		lifeStatsFuture.join();
 		emotionsFuture.join();
 		if (player.hasPermission(MembershipConfig.EMOTIONS_ALL)) {
@@ -216,7 +210,6 @@ public class PlayerService {
 		}
 
 		PlayerEquipmentSettingDAO.loadEquipmentSetting(player);
-		MorosService.onLoad(player);
 		StorybookService.onLoad(player);
 		PlayerWardrobeService.getInstance().onLoad(player);
 
@@ -233,9 +226,7 @@ public class PlayerService {
 	public static Player newPlayer(PlayerAccountData playerAccountData, Account account) {
 		PlayerCommonData playerCommonData = playerAccountData.getPlayerCommonData();
 		PlayerInitialData playerInitialData = DataManager.PLAYER_INITIAL_DATA;
-		LocationData ld = (playerCommonData.getPlayerClass() == PlayerClass.REVENANT)
-			? playerInitialData.getTelosSpawnLocation(playerCommonData.getRace())
-			: playerInitialData.getSpawnLocation(playerCommonData.getRace());
+		LocationData ld = playerInitialData.getSpawnLocation(playerCommonData.getRace());
 
 		playerCommonData.setMapId(ld.getMapId());
 		playerCommonData.setX(ld.getX());

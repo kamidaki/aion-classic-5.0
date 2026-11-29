@@ -14,21 +14,15 @@ import com.aionemu.gameserver.model.animations.TeleportAnimation;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.items.storage.Storage;
-import com.aionemu.gameserver.model.siege.FortressLocation;
 import com.aionemu.gameserver.model.team.GeneralTeam;
 import com.aionemu.gameserver.model.team.alliance.PlayerAlliance;
 import com.aionemu.gameserver.model.team.group.PlayerGroup;
-import com.aionemu.gameserver.model.templates.InstanceCooltime;
 import com.aionemu.gameserver.model.templates.portal.ItemReq;
 import com.aionemu.gameserver.model.templates.portal.PortalLoc;
 import com.aionemu.gameserver.model.templates.portal.PortalPath;
-import com.aionemu.gameserver.model.templates.portal.QuestReq;
 import com.aionemu.gameserver.model.templates.world.WorldMapTemplate;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_DIALOG_WINDOW;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
-import com.aionemu.gameserver.questEngine.model.QuestState;
-import com.aionemu.gameserver.questEngine.model.QuestStatus;
-import com.aionemu.gameserver.services.SiegeService;
 import com.aionemu.gameserver.services.instance.InstanceService;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.world.WorldMapInstance;
@@ -55,19 +49,19 @@ public class PortalService {
 
 		boolean instanceGroupReq = !(player.hasAccess(AdminConfig.INSTANCE_ENTER_ALL) || player.hasPermission(MembershipConfig.INSTANCES_GROUP_REQ));
 		int mapId = loc.getWorldId();
-		InstanceCooltime instanceRestrictions = DataManager.INSTANCE_COOLTIME_DATA.getInstanceCooltimeByWorldId(mapId);
-		int maxPlayers = instanceRestrictions == null ? 0 : player.getRace() == Race.ELYOS ? instanceRestrictions.getMaxMemberLight() : instanceRestrictions.getMaxMemberDark();
+		WorldMapTemplate targetTemplate = DataManager.WORLD_MAPS_DATA.getTemplate(mapId);
+		if (targetTemplate == null) {
+			log.warn("Portal target map {} is not enabled", mapId);
+			return;
+		}
+		int maxPlayers = targetTemplate.getMaxUser();
 
 		if (!player.hasAccess(AdminConfig.INSTANCE_ENTER_ALL)) {
-			if (!checkMentor(player, mapId))
-				return;
 			if (!checkRace(player, npc, portalPath))
 				return;
 			if (!checkRank(player, npc, portalPath))
 				return;
 			if (!checkTitle(player, npc, portalPath))
-				return;
-			if (!checkQuests(player, npc, portalPath))
 				return;
 			if (instanceGroupReq && !checkPlayerSize(player, npc, portalPath, maxPlayers)) {
 				return;
@@ -109,7 +103,7 @@ public class PortalService {
 		}
 
 		if (!reenter) {
-			if (!checkEnterLevel(player, npc, portalPath, instanceRestrictions)) {
+			if (!checkEnterLevel(player, npc, portalPath)) {
 				return;
 			}
 			if (!checkAndRemoveRequiredItems(player, npc, portalPath)) {
@@ -190,29 +184,12 @@ public class PortalService {
 		}
 	}
 
-	private static boolean checkMentor(Player player, int mapId) {
-		InstanceCooltime instancecooltime = DataManager.INSTANCE_COOLTIME_DATA.getInstanceCooltimeByWorldId(mapId);
-		if (instancecooltime != null && player.isMentor()) {
-			if (!instancecooltime.getCanEnterMentor()) {
-				PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_MENTOR_CANT_ENTER(mapId));
-				return false;
-			}
-		}
-		return true;
-	}
-
-	private static boolean checkEnterLevel(Player player, Npc npc, PortalPath portalPath, InstanceCooltime instanceRestrictions) {
+	private static boolean checkEnterLevel(Player player, Npc npc, PortalPath portalPath) {
 		if (player.hasPermission(MembershipConfig.INSTANCES_LEVEL_REQ))
 			return true;
 		int enterMinLvl = portalPath.getMinLevel();
-		int enterMaxLvl = 0;
-		if (instanceRestrictions != null) {
-			if (enterMinLvl == 0)
-				enterMinLvl = player.getRace() == Race.ELYOS ? instanceRestrictions.getEnterMinLevelLight() : instanceRestrictions.getEnterMinLevelDark();
-			enterMaxLvl = player.getRace() == Race.ELYOS ? instanceRestrictions.getEnterMaxLevelLight() : instanceRestrictions.getEnterMaxLevelDark();
-		}
 		int lvl = player.getLevel();
-		if (lvl < enterMinLvl || enterMaxLvl > 0 && lvl > enterMaxLvl) {
+		if (lvl < enterMinLvl) {
 			if (portalPath.getErrLevel() != 0) {
 				PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(npc.getObjectId(), portalPath.getErrLevel()));
 			} else {
@@ -226,25 +203,14 @@ public class PortalService {
 	private static boolean checkRace(Player player, Npc npc, PortalPath portalPath) {
 		if (player.hasPermission(MembershipConfig.INSTANCES_RACE_REQ))
 			return true;
-		int siegeId = portalPath.getSiegeId();
 		Race portalRace = portalPath.getRace();
-		if (portalRace != Race.PC_ALL && player.getRace() != portalRace || siegeId != 0 && !checkSiegeId(player, siegeId)) {
+		if (portalRace != Race.PC_ALL && player.getRace() != portalRace) {
 			if (npc.getObjectTemplate().isDialogNpc()) {
 				PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(npc.getObjectId(), DialogPage.NO_RIGHT.id()));
 			} else {
 				PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MOVE_PORTAL_ERROR_INVALID_RACE());
 			}
 			return false;
-		}
-		return true;
-	}
-
-	private static boolean checkSiegeId(Player player, int sigeId) {
-		FortressLocation loc = SiegeService.getInstance().getFortress(sigeId);
-		if (loc != null) {
-			if (loc.getRace().getRaceId() != player.getRace().getRaceId()) {
-				return false;
-			}
 		}
 		return true;
 	}
@@ -287,28 +253,6 @@ public class PortalService {
 		int titleId = portalPath.getTitleId();
 		if (titleId != 0 && player.getCommonData().getTitleId() != titleId) {
 			PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(npc.getObjectId(), DialogPage.NO_RIGHT.id()));
-			return false;
-		}
-		return true;
-	}
-
-	private static boolean checkQuests(Player player, Npc npc, PortalPath portalPath) {
-		if (player.hasPermission(MembershipConfig.INSTANCES_QUEST_REQ))
-			return true;
-		List<QuestReq> questReq = portalPath.getQuestReq();
-		if (questReq != null) {
-			for (QuestReq quest : questReq) {
-				int questId = quest.getQuestId();
-				int questStep = quest.getQuestStep();
-				final QuestState qs = player.getQuestStateList().getQuestState(questId);
-				if (qs != null && (qs.getStatus() == QuestStatus.COMPLETE || (questStep > 0 && qs.getQuestVarById(0) >= questStep))) {
-					return true; // one requirement matched
-				}
-			}
-			if (npc.getObjectTemplate().isDialogNpc())
-				PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(npc.getObjectId(), DialogPage.NO_RIGHT.id()));
-			else
-				PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_SKILL_CAN_NOT_USE_GROUPGATE_NO_RIGHT()); // seems there's no default msg
 			return false;
 		}
 		return true;
@@ -360,9 +304,5 @@ public class PortalService {
 		instance.register(player.getObjectId());
 		TeleportService.teleportTo(player, loc.getWorldId(), instance.getInstanceId(), loc.getX(), loc.getY(), loc.getZ(), loc.getH(),
 			TeleportAnimation.FADE_OUT_BEAM);
-		long useDelay = DataManager.INSTANCE_COOLTIME_DATA.calculateInstanceEntranceCooltime(player, instance.getMapId());
-		if (useDelay > 0 && !reenter) {
-			player.getPortalCooldownList().addPortalCooldown(loc.getWorldId(), useDelay);
-		}
 	}
 }

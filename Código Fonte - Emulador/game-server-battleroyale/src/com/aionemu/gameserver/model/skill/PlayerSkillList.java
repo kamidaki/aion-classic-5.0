@@ -5,7 +5,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-import com.aionemu.gameserver.configs.main.CraftConfig;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.gameobjects.Persistable.PersistentState;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
@@ -117,7 +116,7 @@ public final class PlayerSkillList implements SkillList<Player> {
 					return false; // human gathering is capped at 49 points
 			case 30002:
 			case 30003:
-				if (skillLvl == 449 || skillLvl >= 499 && CraftConfig.DISABLE_AETHER_AND_ESSENCE_TAPPING_CAP)
+				if (skillLvl == 449)
 					break; // break here to enable gather exp on master max lvl
 			case 40001:
 			case 40002:

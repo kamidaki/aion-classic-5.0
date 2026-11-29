@@ -23,6 +23,8 @@ public class FlyPathData {
 	private final Map<Integer, FlyPathEntry> loctlistData = new HashMap<>();
 
 	void afterUnmarshal(Unmarshaller u, Object parent) {
+		if (list == null)
+			return;
 		for (FlyPathEntry loc : list) {
 			loctlistData.put(loc.getId(), loc);
 		}

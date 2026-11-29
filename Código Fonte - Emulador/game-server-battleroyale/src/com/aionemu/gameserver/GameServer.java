@@ -31,11 +31,9 @@ import com.aionemu.gameserver.dataholders.StaticData;
 import com.aionemu.gameserver.instance.InstanceEngine;
 import com.aionemu.gameserver.model.GameEngine;
 import com.aionemu.gameserver.model.Race;
-import com.aionemu.gameserver.model.siege.Influence;
 import com.aionemu.gameserver.network.aion.GameConnectionFactoryImpl;
 import com.aionemu.gameserver.network.chatserver.ChatServer;
 import com.aionemu.gameserver.network.loginserver.LoginServer;
-import com.aionemu.gameserver.questEngine.QuestEngine;
 import com.aionemu.gameserver.services.*;
 import com.aionemu.gameserver.services.globaltrade.GlobalTradeService;
 import com.aionemu.gameserver.services.abyss.AbyssRankUpdateService;
@@ -44,19 +42,16 @@ import com.aionemu.gameserver.services.cron.CronExpressionTransformer;
 import com.aionemu.gameserver.services.cron.CronService;
 import com.aionemu.gameserver.services.drop.DropRegistrationService;
 import com.aionemu.gameserver.services.event.EventService;
-import com.aionemu.gameserver.services.instance.PeriodicInstanceManager;
 import com.aionemu.gameserver.services.player.BattlePassService;
 import com.aionemu.gameserver.services.player.PlayerLimitService;
 import com.aionemu.gameserver.services.transfers.PlayerTransferService;
 import com.aionemu.gameserver.spawnengine.SpawnEngine;
-import com.aionemu.gameserver.taskmanager.tasks.housing.AuctionAutoFillTask;
-import com.aionemu.gameserver.taskmanager.tasks.housing.AuctionEndTask;
-import com.aionemu.gameserver.taskmanager.tasks.housing.MaintenanceTask;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 import com.aionemu.gameserver.utils.chathandlers.ChatProcessor;
 import com.aionemu.gameserver.utils.cron.ThreadPoolManagerRunnableRunner;
 import com.aionemu.gameserver.utils.idfactory.IDFactory;
 import com.aionemu.gameserver.utils.xml.JAXBUtil;
+import com.aionemu.gameserver.world.EnabledMapsManager;
 import com.aionemu.gameserver.world.World;
 import com.aionemu.gameserver.world.geo.GeoService;
 import com.aionemu.gameserver.world.zone.ZoneService;
@@ -94,7 +89,7 @@ public class GameServer {
 
 		DataManager.getInstance();
 
-		Stream.of(QuestEngine.getInstance(), AIEngine.getInstance(), InstanceEngine.getInstance(), ChatProcessor.getInstance(), ZoneService.getInstance(),
+		Stream.of(AIEngine.getInstance(), InstanceEngine.getInstance(), ChatProcessor.getInstance(), ZoneService.getInstance(),
 			GeoService.getInstance()).parallel().forEach(GameEngine::init);
 		// ZoneService.getInstance().saveMaterialZones();
 
@@ -105,24 +100,9 @@ public class GameServer {
 
 		DropRegistrationService.getInstance();
 
-		// This is loading only siege location data, no siege schedule or spawns
-		// BaseService.getInstance(); // 4.8 retail residue
-		SiegeService.getInstance();
-		// WorldRaidService.getInstance().initWorldRaidLocations(); // 4.8 retail residue
-		// VortexService.getInstance().initVortexLocations(); // 4.8 retail residue
-		RiftService.getInstance().initRiftLocations();
-		LegionDominionService.getInstance().initLocations();
-
-		// HousingService.getInstance(); // 4.8 retail residue
-		// HousingBidService.getInstance(); // 4.8 retail residue
-		// AuctionEndTask.getInstance(); // 4.8 retail residue
-		// AuctionAutoFillTask.getInstance(); // 4.8 retail residue
-		// MaintenanceTask.getInstance(); // 4.8 retail residue
-		ChallengeTaskService.getInstance();
-
 		SpawnEngine.spawnAll();
-		// TownService.getInstance(); // 4.8 retail residue
 		FlyRingService.getInstance();
+		RiftService.getInstance().initRiftLocations();
 		RiftService.getInstance().initRifts();
 
 		if (GSConfig.ENABLE_RATIO_LIMITATION) { // TODO move all of this stuff in a separate class / service
@@ -130,27 +110,12 @@ public class GameServer {
 			ELYOS_COUNT = PlayerDAO.getCharacterCountForRace(Race.ELYOS);
 			updateRatio(null, 0);
 		}
-		LimitedItemTradeService.getInstance().start();
 		if (CustomConfig.LIMITS_ENABLED)
 			PlayerLimitService.getInstance().scheduleUpdate();
 
-		// Init Sieges... It's separated due to spawn engine.
-		// It should not spawn siege NPCs
-		SiegeService.getInstance().initSieges();
-
-		// BaseService.getInstance().initBases(); // 4.8 retail residue
-
-		// Camp war 5.0 (torres de Tiamaranta Mesa). Inicia so as bases das torres; as bases da 4.8 seguem desligadas.
-		CampWarService.getInstance().initCamps();
-
-		// WorldRaidService.getInstance().initWorldRaids(); // 4.8 retail residue
-
-		//AnnouncementService.getInstance();
-		// DebugService.getInstance();
 		WeatherService.getInstance();
 		BrokerService.getInstance();
 		GlobalTradeService.getInstance();
-		Influence.getInstance();
 		ExchangeService.getInstance();
 		PeriodicSaveService.getInstance();
 		BattlePassService.getInstance().init();
@@ -162,7 +127,6 @@ public class GameServer {
 		HTMLCache.getInstance();
 		AbyssRankingCache.getInstance();
 		AbyssRankUpdateService.scheduleUpdate();
-		PeriodicInstanceManager.getInstance();
 		EventService.getInstance().start();
 
 		AdminService.getInstance();
@@ -221,6 +185,7 @@ public class GameServer {
 
 		PropertyTransformers.register(new CronExpressionTransformer());
 		Config.load();
+		EnabledMapsManager.getInstance().init();
 		com.aionemu.commons.network.GeoIPFilterService.load();
 		// Second should be database factory
 		DatabaseFactory.init("battleroyale");

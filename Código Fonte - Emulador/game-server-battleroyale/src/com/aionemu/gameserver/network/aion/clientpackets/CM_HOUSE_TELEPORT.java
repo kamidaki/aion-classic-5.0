@@ -13,7 +13,6 @@ import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.Friend;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.house.House;
-import com.aionemu.gameserver.model.team.legion.Legion;
 import com.aionemu.gameserver.model.templates.npc.NpcTemplateType;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
 import com.aionemu.gameserver.network.aion.AionConnection.State;
@@ -98,13 +97,6 @@ public class CM_HOUSE_TELEPORT extends AionClientPacket {
 		List<House> houses = new ArrayList<>();
 		for (Friend friend : player.getFriendList())
 			addHouseIfAccessible(player, houses, friend.getObjectId());
-		Legion legion = player.getLegion();
-		if (legion != null) {
-			for (int memberId : legion.getMemberIds()) {
-				if (memberId != player.getObjectId())
-					addHouseIfAccessible(player, houses, memberId);
-			}
-		}
 		return houses;
 	}
 

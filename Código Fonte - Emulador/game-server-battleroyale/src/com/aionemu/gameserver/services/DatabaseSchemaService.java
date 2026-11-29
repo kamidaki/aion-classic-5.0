@@ -12,11 +12,6 @@ import org.slf4j.LoggerFactory;
 
 import com.aionemu.commons.database.DatabaseFactory;
 import com.aionemu.gameserver.dao.AccountQunaDAO;
-import com.aionemu.gameserver.dao.LegionDonationDAO;
-import com.aionemu.gameserver.dao.LegionApplicantDAO;
-import com.aionemu.gameserver.dao.LegionMissionDAO;
-import com.aionemu.gameserver.model.team.legion.LegionHistoryAction;
-import com.aionemu.gameserver.dao.PlayerMorosDAO;
 import com.aionemu.gameserver.dao.PlayerStorybookDAO;
 import com.aionemu.gameserver.dao.PlayerWardrobeDAO;
 import com.aionemu.gameserver.dao.PlayerHairstyleDAO;
@@ -53,19 +48,7 @@ public class DatabaseSchemaService {
 			") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;"
 		);
 
-		// 2. player_siel_anvil (Classic 5.0 Bigorna de Siel)
-		executeSql(con,
-			"CREATE TABLE IF NOT EXISTS `player_siel_anvil` (" +
-			"  `player_id` INT NOT NULL," +
-			"  `recipe_id` INT NOT NULL," +
-			"  `points` SMALLINT UNSIGNED NOT NULL DEFAULT 0," +
-			"  PRIMARY KEY (`player_id`, `recipe_id`)," +
-			"  CONSTRAINT `player_siel_anvil_player_fk` FOREIGN KEY (`player_id`)" +
-			"    REFERENCES `players` (`id`) ON DELETE CASCADE ON UPDATE CASCADE" +
-			") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;"
-		);
-
-		// 3. account_blackcloud_goods (Classic 5.0 Black Cloud Mail: mercadorias da conta, S 0x10A/0x10C/0x10D)
+		// 2. account_blackcloud_goods (Classic 5.0 Black Cloud Mail: mercadorias da conta, S 0x10A/0x10C/0x10D)
 		executeSql(con,
 			"CREATE TABLE IF NOT EXISTS `account_blackcloud_goods` (" +
 			"  `id` BIGINT NOT NULL AUTO_INCREMENT," +
@@ -81,7 +64,7 @@ public class DatabaseSchemaService {
 			") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;"
 		);
 
-		// 4. global_trade_listings (Classic 5.0 Global Auction House, C 0x114-0x117 / S 0x13C-0x145). O item fica no inventory com item_location 125.
+		// 3. global_trade_listings (Classic 5.0 Global Auction House, C 0x114-0x117 / S 0x13C-0x145). O item fica no inventory com item_location 125.
 		executeSql(con,
 			"CREATE TABLE IF NOT EXISTS `global_trade_listings` (" +
 			"  `id` BIGINT NOT NULL AUTO_INCREMENT," +
@@ -105,30 +88,16 @@ public class DatabaseSchemaService {
 			") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;"
 		);
 
-		// 5. player_moros (Classic 5.0 Moreth, Chronicle of Time: C 0x111 / S 0x169)
-		executeSql(con, PlayerMorosDAO.CREATE_TABLE);
-
-		// 6. player_storybook_items e player_storybook_finished (Classic 5.0 Book of Legends: C 0xDC/0xDD/0xE4 / S 0x14C-0x14E)
+		// 4. player_storybook_items e player_storybook_finished (Classic 5.0 Book of Legends: C 0xDC/0xDD/0xE4 / S 0x14C-0x14E)
 		executeSql(con, PlayerStorybookDAO.CREATE_ITEMS_TABLE);
 		executeSql(con, PlayerStorybookDAO.CREATE_FINISHED_TABLE);
 
-		// 7. player_wardrobe (Classic 5.0 Wardrobe: C 0xEE-0xFB / S 0x122-0x124)
+		// 5. player_wardrobe (Classic 5.0 Wardrobe: C 0xEE-0xFB / S 0x122-0x124)
 		executeSql(con, PlayerWardrobeDAO.CREATE_TABLE);
 		executeSql(con, PlayerHairstyleDAO.CREATE_TABLE); // lista de cabelo do Wardrobe (C 0xDE/0xDF/0xEB, S 0x177/0x178)
 
-		// 8. account_quna (Classic 5.0 Quna: saldo por conta, S 0x11B)
+		// 6. account_quna (Classic 5.0 Quna: saldo por conta, S 0x11B)
 		executeSql(con, AccountQunaDAO.CREATE_TABLE);
-
-		// legion_donation / player_legion_donation (produção de moedas da Legion 5.0, C_GUILD 0x13)
-		executeSql(con, LegionDonationDAO.CREATE_LEGION_TABLE);
-		executeSql(con, LegionDonationDAO.CREATE_PLAYER_TABLE);
-		executeSql(con, LegionDonationDAO.CREATE_CRAFT_TABLE);
-
-		// legion_mission / legion_growth (missões da Legion e crescimento, S 0x15C/0x15D/0x163/0x164)
-		executeSql(con, LegionMissionDAO.CREATE_MISSION_TABLE);
-		executeSql(con, LegionMissionDAO.CREATE_GROWTH_TABLE);
-		// legion_applicant (candidaturas da busca de Legion, S 0x151/0x152)
-		executeSql(con, LegionApplicantDAO.CREATE_TABLE);
 
 		// 9. player_participation_points (Pontos de Participação Lost Academy)
 		executeSql(con,
@@ -196,30 +165,6 @@ public class DatabaseSchemaService {
 		if (!hasColumn(con, "inventory", "wardrobe_skin")) {
 			log.info("Adicionando coluna 'wardrobe_skin' na tabela inventory...");
 			executeSql(con, "ALTER TABLE `inventory` ADD COLUMN `wardrobe_skin` boolean NOT NULL DEFAULT '0' AFTER `item_skin`;");
-		}
-		// legion_craft: início e estado da produção de item da Legion (S 0x15A), 29/09
-		if (!hasColumn(con, "legion_craft", "craft_start")) {
-			log.info("Adicionando colunas de produção na tabela legion_craft...");
-			executeSql(con, "ALTER TABLE `legion_craft` ADD COLUMN `craft_start` INT NOT NULL DEFAULT 0, ADD COLUMN `crafting` TINYINT NOT NULL DEFAULT 0;");
-		}
-		// legion_craft: favorito de produção (C_GUILD 0x16, C de cada receita no S 0x15A)
-		if (!hasColumn(con, "legion_craft", "bookmark")) {
-			log.info("Adicionando coluna 'bookmark' na tabela legion_craft...");
-			executeSql(con, "ALTER TABLE `legion_craft` ADD COLUMN `bookmark` TINYINT NOT NULL DEFAULT 0;");
-		}
-		// legions: Legion Join Settings e Legion Activity (C_GUILD 0x10/0x17, S_GUILD_INFO)
-		if (!hasColumn(con, "legions", "join_type")) {
-			log.info("Adicionando colunas de entrada e atividade na tabela legions...");
-			executeSql(con, "ALTER TABLE `legions` ADD COLUMN `join_type` TINYINT NOT NULL DEFAULT 0, ADD COLUMN `join_min_level` SMALLINT NOT NULL DEFAULT 0,"
-				+ " ADD COLUMN `join_intro` VARCHAR(64) NOT NULL DEFAULT '', ADD COLUMN `campaign_activity` INT NOT NULL DEFAULT 0,"
-				+ " ADD COLUMN `legion_activity` INT NOT NULL DEFAULT 0, ADD COLUMN `campaign_change_time` INT NOT NULL DEFAULT 0;");
-		}
-		// legion_history: ações de produção da 5.0 (aba 3), valores tirados do LegionHistoryAction
-		String historyTypes = java.util.Arrays.stream(LegionHistoryAction.values()).map(a -> "'" + a.name() + "'")
-			.collect(java.util.stream.Collectors.joining(","));
-		if (!columnTypeContains(con, "legion_history", "history_type", "'" + LegionHistoryAction.CAMPAIGN_CHANGE.name() + "'")) {
-			log.info("Atualizando os tipos de history_type na tabela legion_history...");
-			executeSql(con, "ALTER TABLE `legion_history` MODIFY `history_type` enum(" + historyTypes + ") NOT NULL;");
 		}
 	}
 

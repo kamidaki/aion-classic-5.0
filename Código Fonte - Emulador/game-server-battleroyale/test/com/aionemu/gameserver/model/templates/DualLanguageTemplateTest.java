@@ -12,12 +12,9 @@ import javax.xml.transform.stream.StreamSource;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import com.aionemu.gameserver.model.templates.gather.GatherableTemplate;
 import com.aionemu.gameserver.model.templates.item.ItemTemplate;
-import com.aionemu.gameserver.model.templates.itemset.ItemSetTemplate;
 import com.aionemu.gameserver.model.templates.npc.NpcTemplate;
 import com.aionemu.gameserver.model.templates.pet.PetTemplate;
-import com.aionemu.gameserver.model.templates.teleport.TelelocationTemplate;
 import com.aionemu.gameserver.model.templates.world.WorldMapTemplate;
 import com.aionemu.gameserver.skillengine.model.SkillTemplate;
 
@@ -67,28 +64,6 @@ class DualLanguageTemplateTest {
 	}
 
 	@Test
-	@DisplayName("QuestTemplate parses name_pt and name_en and routes getName()/getNameEn() correctly")
-	void questTemplateDualLanguage() throws Exception {
-		String xml = "<quest id=\"85\" name_en=\"Symbol of the Chosen\" name_pt=\"Símbolo dos escolhidos\" />";
-		QuestTemplate quest = unmarshal(xml, QuestTemplate.class);
-
-		assertNotNull(quest);
-		assertEquals("Símbolo dos escolhidos", quest.getName());
-		assertEquals("Symbol of the Chosen", quest.getNameEn());
-	}
-
-	@Test
-	@DisplayName("GatherableTemplate parses name_pt and name_en and routes getName()/getNameEn() correctly")
-	void gatherableTemplateDualLanguage() throws Exception {
-		String xml = "<gatherable_template id=\"400001\" name_en=\"Kukuru\" name_pt=\"Curto\" />";
-		GatherableTemplate gather = unmarshal(xml, GatherableTemplate.class);
-
-		assertNotNull(gather);
-		assertEquals("Curto", gather.getName());
-		assertEquals("Kukuru", gather.getNameEn());
-	}
-
-	@Test
 	@DisplayName("PetTemplate parses name_pt and name_en and routes getName()/getNameEn() correctly")
 	void petTemplateDualLanguage() throws Exception {
 		String xml = "<pet id=\"900000\" name_en=\"Siberian Wild Tiger\" name_pt=\"Tigre selvagem da Sibéria\" />";
@@ -111,17 +86,12 @@ class DualLanguageTemplateTest {
 	}
 
 	@Test
-	@DisplayName("WorldMapTemplate and TelelocationTemplate dual-language support")
-	void worldMapAndTeleportDualLanguage() throws Exception {
+	@DisplayName("WorldMapTemplate dual-language support")
+	void worldMapDualLanguage() throws Exception {
 		String mapXml = "<map id=\"110010000\" flags=\"\" name_en=\"Sanctum\" name_pt=\"Santuário\" />";
 		WorldMapTemplate map = unmarshal(mapXml, WorldMapTemplate.class);
 		assertEquals("Santuário", map.getName());
 		assertEquals("Sanctum", map.getNameEn());
-
-		String teleXml = "<teleloc_template id=\"1\" loc_id=\"1\" name_en=\"Sanctum Gate\" name_pt=\"Portão do Santuário\" />";
-		TelelocationTemplate tele = unmarshal(teleXml, TelelocationTemplate.class);
-		assertEquals("Portão do Santuário", tele.getName());
-		assertEquals("Sanctum Gate", tele.getNameEn());
 	}
 
 	@Test

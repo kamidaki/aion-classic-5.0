@@ -14,7 +14,6 @@ import com.aionemu.gameserver.dataholders.ZoneData;
 import com.aionemu.gameserver.geoEngine.scene.Spatial;
 import com.aionemu.gameserver.model.GameEngine;
 import com.aionemu.gameserver.model.geometry.*;
-import com.aionemu.gameserver.model.siege.SiegeLocation;
 import com.aionemu.gameserver.model.templates.materials.MaterialTemplate;
 import com.aionemu.gameserver.model.templates.world.WorldMapTemplate;
 import com.aionemu.gameserver.model.templates.zone.MaterialZoneTemplate;
@@ -22,7 +21,6 @@ import com.aionemu.gameserver.model.templates.zone.WorldZoneTemplate;
 import com.aionemu.gameserver.model.templates.zone.ZoneInfo;
 import com.aionemu.gameserver.model.templates.zone.ZoneTemplate;
 import com.aionemu.gameserver.model.vortex.VortexLocation;
-import com.aionemu.gameserver.services.ShieldService;
 import com.aionemu.gameserver.world.zone.handler.*;
 
 /**
@@ -108,25 +106,6 @@ public final class ZoneService implements GameEngine {
 				case NO_FLY:
 					instance = new NoFlyZoneInstance(mapId, area);
 					break;
-				case FORT:
-					instance = new SiegeZoneInstance(mapId, area);
-					SiegeLocation siege = DataManager.SIEGE_LOCATION_DATA.getSiegeLocations().get(area.getZoneTemplate().getSiegeId().get(0));
-					if (siege != null) {
-						siege.addZone((SiegeZoneInstance) instance);
-						ShieldService.getInstance().attachShield(siege);
-					}
-					break;
-				case ARTIFACT:
-					instance = new SiegeZoneInstance(mapId, area);
-					for (int artifactId : area.getZoneTemplate().getSiegeId()) {
-						SiegeLocation artifact = DataManager.SIEGE_LOCATION_DATA.getArtifacts().get(artifactId);
-						if (artifact == null) {
-							log.warn("Missing siege location data for zone " + area.getZoneTemplate().getName().name());
-						} else {
-							artifact.addZone((SiegeZoneInstance) instance);
-						}
-					}
-					break;
 				case PVP:
 					instance = new PvPZoneInstance(mapId, area);
 					break;
@@ -198,15 +177,12 @@ public final class ZoneService implements GameEngine {
 		ZoneHandler handler = collidableHandlers.get(zoneName);
 		if (handler == null) {
 			if (geometry.getMaterialId() == 11) {
-				handler = ShieldService.getInstance().tryRegisterShield(worldId, geometry);
-				if (handler == null)
-					return;
-			} else {
-				MaterialTemplate template = DataManager.MATERIAL_DATA.getTemplate(geometry.getMaterialId());
-				if (template == null)
-					return;
-				handler = new MaterialZoneHandler(geometry, template);
+				return;
 			}
+			MaterialTemplate template = DataManager.MATERIAL_DATA.getTemplate(geometry.getMaterialId());
+			if (template == null)
+				return;
+			handler = new MaterialZoneHandler(geometry, template);
 			collidableHandlers.put(zoneName, handler);
 		} else {
 			// Silenced duplicate material mesh warning (common in newer client meshes)

@@ -19,12 +19,10 @@ import com.aionemu.gameserver.model.team.common.legacy.LootRuleType;
 import com.aionemu.gameserver.model.templates.item.actions.AbstractItemAction;
 import com.aionemu.gameserver.model.templates.item.actions.SkillUseAction;
 import com.aionemu.gameserver.model.templates.pet.*;
-import com.aionemu.gameserver.model.trade.TradeList;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_EMOTION;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_ITEM_USAGE_ANIMATION;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_PET;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
-import com.aionemu.gameserver.services.TradeService;
 import com.aionemu.gameserver.services.item.ItemPacketService;
 import com.aionemu.gameserver.services.item.ItemPacketService.ItemUpdateType;
 import com.aionemu.gameserver.services.item.ItemService;
@@ -246,18 +244,7 @@ public class PetService {
 	}
 
 	public void sell(Pet pet, List<Item> items) {
-		if (pet == null || !pet.getCommonData().isSelling())
-			return;
-		PetFunction pf = pet.getObjectTemplate().getPetFunction(PetFunctionType.MERCHANT);
-		if (pf != null) {
-			TradeList tradeList = new TradeList(pet.getObjectId());
-			for (Item item : items)
-				tradeList.addItem(item.getObjectId(), item.getItemCount());
-			if (tradeList.size() > 0) {
-				TradeService.performSellToShop(pet.getMaster(), tradeList, null, pf.getRatePrice());
-				PacketSendUtility.sendPacket(pet.getMaster(), SM_SYSTEM_MESSAGE.STR_MSG_MERCHANT_PET_GET_SELL_ITEM(pet.getName()));
-			}
-		}
+		// NPC trade/merchant shop system removed in Battle Royale GameServer
 	}
 
 	private static class SingletonHolder {

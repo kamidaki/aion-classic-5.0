@@ -20,7 +20,6 @@ import com.aionemu.gameserver.model.account.PlayerAccountData;
 import com.aionemu.gameserver.model.gameobjects.player.Mailbox;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.player.PlayerCommonData;
-import com.aionemu.gameserver.model.team.legion.LegionRank;
 
 /**
  * @author Lost Academy Team & Durak
@@ -452,22 +451,20 @@ public class PlayerDAO {
 		}
 	}
 
-	public static List<PlayerAndLegionInfo> getPlayersOnInactiveAccounts(long maxExp, int daysOfAccountInactivity) {
-		List<PlayerAndLegionInfo> players = new ArrayList<>();
+	public static List<InactivePlayerInfo> getPlayersOnInactiveAccounts(long maxExp, int daysOfAccountInactivity) {
+		List<InactivePlayerInfo> players = new ArrayList<>();
 		//noinspection InconsistentTextBlockIndent
 		try (Connection con = DatabaseFactory.getConnection();
 				 PreparedStatement stmt = con.prepareStatement("""
-					 SELECT p.id, p.name, m.legion_id, m.rank
+					 SELECT p.id, p.name
 					 FROM players p
-					 LEFT JOIN legion_members m ON p.id = m.player_id
 					 WHERE p.exp <= ? AND p.account_id IN (SELECT account_id FROM players GROUP BY account_id HAVING MAX(last_online) < NOW() - INTERVAL ? DAY)
 					 """)) {
 			stmt.setLong(1, maxExp);
 			stmt.setInt(2, daysOfAccountInactivity);
 			ResultSet rs = stmt.executeQuery();
 			while (rs.next()) {
-				String legionRank = rs.getString("rank");
-				players.add(new PlayerAndLegionInfo(rs.getInt("id"), rs.getString("name"), rs.getInt("legion_id"), legionRank == null ? null : LegionRank.valueOf(legionRank)));
+				players.add(new InactivePlayerInfo(rs.getInt("id"), rs.getString("name")));
 			}
 		} catch (SQLException e) {
 			log.error("Couldn't get inactive players", e);
@@ -524,5 +521,5 @@ public class PlayerDAO {
 		}
 	}
 
-	public record PlayerAndLegionInfo(int playerId, String name, int legionId, LegionRank legionRank) {}
+	public record InactivePlayerInfo(int playerId, String name) {}
 }

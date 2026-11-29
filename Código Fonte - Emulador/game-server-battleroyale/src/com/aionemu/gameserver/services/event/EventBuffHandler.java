@@ -17,7 +17,6 @@ import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.team.TeamMember;
 import com.aionemu.gameserver.model.team.TemporaryPlayerTeam;
-import com.aionemu.gameserver.model.templates.InstanceCooltime;
 import com.aionemu.gameserver.model.templates.event.Buff;
 import com.aionemu.gameserver.model.templates.event.Buff.BuffMapType;
 import com.aionemu.gameserver.model.templates.event.Buff.Trigger;
@@ -248,11 +247,8 @@ public class EventBuffHandler {
 			return true;
 		TemporaryPlayerTeam<?> team = player.getCurrentTeam();
 		if (team != null) {
-			int maxAllowedTeamSize = DataManager.INSTANCE_COOLTIME_DATA.getMaxMemberCount(player.getWorldId(), player.getRace());
-			if (maxAllowedTeamSize == 0)
-				maxAllowedTeamSize = team.getMaxMemberCount();
-
-			if (buff.getRestriction().getTeamSizeMaxPercent() >= team.size() * 100f / maxAllowedTeamSize)
+			int maxAllowedTeamSize = team.getMaxMemberCount();
+			if (maxAllowedTeamSize > 0 && buff.getRestriction().getTeamSizeMaxPercent() >= team.size() * 100f / maxAllowedTeamSize)
 				return true;
 		}
 		return false;
@@ -279,12 +275,6 @@ public class EventBuffHandler {
 	}
 
 	private boolean checkInstanceLevel(Player player) {
-		// only allow if the player level is not too high (max 9 levels above the instance entry level)
-		InstanceCooltime template = DataManager.INSTANCE_COOLTIME_DATA.getInstanceCooltimeByWorldId(player.getWorldId());
-		if (template != null) {
-			int instanceLevel = player.getRace() == Race.ELYOS ? template.getEnterMinLevelLight() : template.getEnterMinLevelDark();
-			return instanceLevel == 0 || player.getLevel() - instanceLevel < 10;
-		}
 		return true;
 	}
 

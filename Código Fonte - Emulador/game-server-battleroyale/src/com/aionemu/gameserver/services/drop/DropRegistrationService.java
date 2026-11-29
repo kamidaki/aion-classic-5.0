@@ -25,11 +25,8 @@ import com.aionemu.gameserver.model.templates.globaldrops.*;
 import com.aionemu.gameserver.model.templates.housing.HouseType;
 import com.aionemu.gameserver.model.templates.item.ItemTemplate;
 import com.aionemu.gameserver.model.templates.npc.AbyssNpcType;
-import com.aionemu.gameserver.model.templates.spawns.basespawns.BaseSpawnTemplate;
-import com.aionemu.gameserver.model.templates.spawns.siegespawns.SiegeSpawnTemplate;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_LOOT_STATUS;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_LOOT_STATUS.Status;
-import com.aionemu.gameserver.services.QuestService;
 import com.aionemu.gameserver.services.event.EventService;
 import com.aionemu.gameserver.spawnengine.SpawnHandlerType;
 import com.aionemu.gameserver.utils.PacketSendUtility;
@@ -96,8 +93,6 @@ public class DropRegistrationService {
 
 		// Updating current dropMap
 		currentDropMap.put(npcObjId, droppedItems);
-
-		index = QuestService.getQuestDrop(droppedItems, index, npc, groupMembers, looter);
 
 		// if npc ai == quest_use_item it will be always excluded from global drops
 		boolean isNpcQuest = npc.getAi().getName().equals("quest_use_item");
@@ -186,12 +181,6 @@ public class DropRegistrationService {
 	}
 
 	public boolean isAllowedDefaultGlobalDropNpc(Npc npc, boolean isChest) {
-		// exclude most siege spawns, and inner base spawns
-		if (npc.getSpawn() instanceof SiegeSpawnTemplate && npc.getAbyssNpcType() != AbyssNpcType.DEFENDER)
-			return false;
-		if (npc.getSpawn() instanceof BaseSpawnTemplate && npc.getSpawn().getHandlerType() != SpawnHandlerType.OUTRIDER
-			&& npc.getSpawn().getHandlerType() != SpawnHandlerType.OUTRIDER_ENHANCED)
-			return false;
 		// if npc level == 1 means missing stats, so better exclude it from drops
 		if (npc.getLevel() < 2 && !isChest && npc.getWorldId() != WorldMapType.POETA.getId() && npc.getWorldId() != WorldMapType.ISHALGEN.getId())
 			return false;

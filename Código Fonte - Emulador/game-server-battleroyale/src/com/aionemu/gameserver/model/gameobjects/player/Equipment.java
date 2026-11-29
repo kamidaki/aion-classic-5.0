@@ -31,8 +31,6 @@ import com.aionemu.gameserver.model.templates.item.enums.ItemGroup;
 import com.aionemu.gameserver.model.templates.item.enums.ItemSubType;
 import com.aionemu.gameserver.model.templates.itemset.ItemSetTemplate;
 import com.aionemu.gameserver.network.aion.serverpackets.*;
-import com.aionemu.gameserver.questEngine.QuestEngine;
-import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.services.ArmsfusionService;
 import com.aionemu.gameserver.services.StigmaService;
 import com.aionemu.gameserver.services.item.ItemFactory;
@@ -304,7 +302,6 @@ public class Equipment implements Persistable {
 			owner.getLifeStats().updateCurrentStats();
 			owner.getGameStats().updateStatsAndSpeedVisually();
 			setPersistentState(PersistentState.UPDATE_REQUIRED);
-			QuestEngine.getInstance().onEquipItem(new QuestEnv(null, owner, 0), item.getItemId());
 
 			return item;
 		}

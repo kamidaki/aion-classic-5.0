@@ -24,6 +24,8 @@ public class PortalLocData {
 	private final Map<Integer, PortalLoc> portalLocs = new HashMap<>();
 
 	void afterUnmarshal(Unmarshaller unmarshaller, Object parent) {
+		if (portalLoc == null)
+			return;
 		for (PortalLoc loc : portalLoc) {
 			portalLocs.put(loc.getLocId(), loc);
 

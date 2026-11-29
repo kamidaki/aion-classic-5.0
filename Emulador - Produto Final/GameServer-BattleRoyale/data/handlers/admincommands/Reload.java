@@ -11,8 +11,6 @@ import com.aionemu.gameserver.dataholders.*;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.templates.event.EventTemplate;
 import com.aionemu.gameserver.model.templates.npcskill.NpcSkillTemplates;
-import com.aionemu.gameserver.questEngine.QuestEngine;
-import com.aionemu.gameserver.questEngine.handlers.models.XMLQuest;
 import com.aionemu.gameserver.services.event.EventService;
 import com.aionemu.gameserver.utils.chathandlers.AdminCommand;
 import com.aionemu.gameserver.utils.chathandlers.ChatProcessor;
@@ -31,7 +29,6 @@ public class Reload extends AdminCommand {
 		setSyntaxInfo(
 			"<config> - Reloads all configuration settings.",
 			"<commands|ai> - Reloads the specified handlers.",
-			"<quests> - Reloads quest templates and handlers.",
 			"<skills|npcskills> - Reloads the specified skill templates.",
 			"<events> - Reloads event templates and (re)starts events.",
 			"<arcade> - Reloads the Upgrade Arcade reward item list.",
@@ -47,16 +44,7 @@ public class Reload extends AdminCommand {
 			sendInfo(admin);
 			return;
 		}
-		if (params[0].equalsIgnoreCase("quests")) {
-			File xml = new File("./data/static_data/quest_data/quest_data.xml");
-			DataManager.QUEST_DATA = JAXBUtil.deserialize(xml, QuestsData.class, "./data/static_data/static_data.xsd");
-			List<XMLQuest> templates = new ArrayList<>();
-			Collection<File> files = XmlUtil.listFiles("./data/static_data/quest_script_data", true);
-			JAXBUtil.deserialize(files, XMLQuests.class, "./data/static_data/static_data.xsd").forEach(e -> templates.addAll(e.getAllQuests()));
-			DataManager.XML_QUESTS.setData(templates);
-			QuestEngine.getInstance().reload();
-			sendInfo(admin, DataManager.QUEST_DATA.size() + " quest templates loaded (" + QuestEngine.getInstance().getQuestHandlerCount() + " handlers).");
-		} else if (params[0].equalsIgnoreCase("skills")) {
+		if (params[0].equalsIgnoreCase("skills")) {
 			File xml = new File("./data/static_data/skills/skill_templates.xml");
 			DataManager.SKILL_DATA = JAXBUtil.deserialize(xml, SkillData.class, "./data/static_data/static_data.xsd");
 			sendInfo(admin, DataManager.SKILL_DATA.size() + " skills loaded.");

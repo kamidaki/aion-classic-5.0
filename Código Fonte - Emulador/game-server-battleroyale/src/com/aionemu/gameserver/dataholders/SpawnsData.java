@@ -17,22 +17,17 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.aionemu.gameserver.model.Race;
-import com.aionemu.gameserver.model.gameobjects.Gatherable;
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.templates.event.EventTemplate;
 import com.aionemu.gameserver.model.templates.spawns.*;
-import com.aionemu.gameserver.model.templates.spawns.basespawns.BaseSpawn;
-import com.aionemu.gameserver.model.templates.spawns.mercenaries.MercenaryRace;
-import com.aionemu.gameserver.model.templates.spawns.mercenaries.MercenarySpawn;
-import com.aionemu.gameserver.model.templates.spawns.mercenaries.MercenaryZone;
 import com.aionemu.gameserver.model.templates.spawns.riftspawns.RiftSpawn;
-import com.aionemu.gameserver.model.templates.spawns.siegespawns.SiegeSpawn;
 import com.aionemu.gameserver.model.templates.spawns.vortexspawns.VortexSpawn;
 import com.aionemu.gameserver.model.templates.world.WorldMapTemplate;
 import com.aionemu.gameserver.spawnengine.SpawnHandlerType;
 import com.aionemu.gameserver.utils.PositionUtil;
 import com.aionemu.gameserver.utils.xml.JAXBUtil;
+import com.aionemu.gameserver.world.EnabledMapsManager;
 import com.aionemu.gameserver.world.WorldPosition;
 import com.aionemu.gameserver.world.WorldType;
 
@@ -52,25 +47,19 @@ public class SpawnsData {
 	@XmlTransient
 	private final Map<Integer, Map<Integer, List<SpawnGroup>>> allSpawnMaps = new ConcurrentHashMap<>();
 	@XmlTransient
-	private final Map<Integer, List<SpawnGroup>> baseSpawnMaps = new HashMap<>();
-	@XmlTransient
 	private final Map<Integer, List<SpawnGroup>> riftSpawnMaps = new HashMap<>();
 	@XmlTransient
-	private final Map<Integer, List<SpawnGroup>> siegeSpawnMaps = new HashMap<>();
-	@XmlTransient
 	private final Map<Integer, List<SpawnGroup>> vortexSpawnMaps = new HashMap<>();
-	@XmlTransient
-	private final Map<Integer, MercenarySpawn> mercenarySpawns = new HashMap<>();
 
 	void afterUnmarshal(Unmarshaller u, Object parent) {
 		if (templates != null) {
+			EnabledMapsManager enabledMaps = EnabledMapsManager.getInstance();
 			for (SpawnMap map : templates) {
+				if (!enabledMaps.isMapEnabled(map.getMapId()))
+					continue;
 				addRegularSpawns(map);
-				addBaseSpawns(map);
 				addRiftSpawns(map);
-				addSiegeSpawns(map);
 				addVortexSpawns(map);
-				addMercenarySpawns(map);
 			}
 		}
 		if (parent instanceof StaticData)
@@ -98,23 +87,6 @@ public class SpawnsData {
 		});
 	}
 
-	private void addBaseSpawns(SpawnMap map) {
-		if (map.getBaseSpawns() == null)
-			return;
-		for (BaseSpawn baseSpawn : map.getBaseSpawns()) {
-			int baseId = baseSpawn.getId();
-			List<SpawnGroup> baseSpawns = baseSpawnMaps.computeIfAbsent(baseId, _ -> new ArrayList<>());
-			if (baseSpawn.getOccupierTemplates() == null)
-				continue;
-			for (BaseSpawn.BaseOccupierTemplate simpleRace : baseSpawn.getOccupierTemplates()) {
-				if (simpleRace == null || simpleRace.getSpawns() == null)
-					continue;
-				for (Spawn spawn : simpleRace.getSpawns())
-					baseSpawns.add(new SpawnGroup(map.getMapId(), spawn, baseId, simpleRace.getOccupier()));
-			}
-		}
-	}
-
 	private void addRiftSpawns(SpawnMap map) {
 		if (map.getRiftSpawns() == null)
 			return;
@@ -124,27 +96,6 @@ public class SpawnsData {
 				continue;
 			for (Spawn spawn : rift.getSpawns())
 				riftSpawns.add(new SpawnGroup(map.getMapId(), spawn, rift.getId()));
-		}
-	}
-
-	private void addSiegeSpawns(SpawnMap map) {
-		if (map.getSiegeSpawns() == null)
-			return;
-		for (SiegeSpawn siegeSpawn : map.getSiegeSpawns()) {
-			int siegeId = siegeSpawn.getSiegeId();
-			List<SpawnGroup> siegeSpawns = siegeSpawnMaps.computeIfAbsent(siegeId, _ -> new ArrayList<>());
-			if (siegeSpawn.getSiegeRaceTemplates() == null)
-				continue;
-			for (SiegeSpawn.SiegeRaceTemplate race : siegeSpawn.getSiegeRaceTemplates()) {
-				if (race.getSiegeModTemplates() == null)
-					continue;
-				for (SiegeSpawn.SiegeRaceTemplate.SiegeModTemplate mod : race.getSiegeModTemplates()) {
-					if (mod.getSpawns() == null)
-						continue;
-					for (Spawn spawn : mod.getSpawns())
-						siegeSpawns.add(new SpawnGroup(map.getMapId(), spawn, siegeId, race.getSiegeRace(), mod.getSiegeModType()));
-				}
-			}
 		}
 	}
 
@@ -165,25 +116,6 @@ public class SpawnsData {
 		}
 	}
 
-	private void addMercenarySpawns(SpawnMap map) {
-		if (map.getMercenarySpawns() == null)
-			return;
-		for (MercenarySpawn mercenarySpawn : map.getMercenarySpawns()) {
-			int id = mercenarySpawn.getSiegeId();
-			mercenarySpawns.put(id, mercenarySpawn);
-			if (mercenarySpawn.getMercenaryRaces() == null)
-				continue;
-			for (MercenaryRace mrace : mercenarySpawn.getMercenaryRaces()) {
-				if (mrace.getMercenaryZones() == null)
-					continue;
-				for (MercenaryZone mzone : mrace.getMercenaryZones()) {
-					mzone.setWorldId(map.getMapId());
-					mzone.setSiegeId(mercenarySpawn.getSiegeId());
-				}
-			}
-		}
-	}
-
 	public List<SpawnGroup> getSpawnsByWorldId(int worldId) {
 		Map<Integer, List<SpawnGroup>> spawnGroupsByNpcId = allSpawnMaps.get(worldId);
 		if (spawnGroupsByNpcId == null)
@@ -197,28 +129,14 @@ public class SpawnsData {
 		return spawnGroups == null ? Collections.emptyList() : spawnGroups;
 	}
 
-	public List<SpawnGroup> getBaseSpawnsByLocId(int id) {
-		List<SpawnGroup> spawns = baseSpawnMaps.get(id);
-		return spawns != null ? spawns : Collections.emptyList();
-	}
-
 	public List<SpawnGroup> getRiftSpawnsByLocId(int id) {
 		List<SpawnGroup> spawns = riftSpawnMaps.get(id);
-		return spawns != null ? spawns : Collections.emptyList();
-	}
-
-	public List<SpawnGroup> getSiegeSpawnsByLocId(int siegeId) {
-		List<SpawnGroup> spawns = siegeSpawnMaps.get(siegeId);
 		return spawns != null ? spawns : Collections.emptyList();
 	}
 
 	public List<SpawnGroup> getVortexSpawnsByLocId(int id) {
 		List<SpawnGroup> spawns = vortexSpawnMaps.get(id);
 		return spawns != null ? spawns : Collections.emptyList();
-	}
-
-	public MercenarySpawn getMercenarySpawnBySiegeId(int id) {
-		return mercenarySpawns.get(id);
 	}
 
 	public synchronized boolean saveSpawn(VisibleObject visibleObject, boolean delete) {
@@ -355,10 +273,6 @@ public class SpawnsData {
 	private static String getRelativePath(VisibleObject visibleObject) {
 		if (visibleObject.getSpawn().getHandlerType() == SpawnHandlerType.RIFT)
 			return "Rifts";
-		else if (visibleObject instanceof Gatherable)
-			return "Gather";
-		else if (visibleObject.getPosition().getWorldMapInstance().getParent().isInstanceType())
-			return "Instances";
 		else
 			return "Npcs";
 	}
@@ -491,13 +405,7 @@ public class SpawnsData {
 
 	public void addAllNpcIdsToSet(Set<Integer> npcIds) {
 		allSpawnMaps.values().forEach(spawnGroupsByNpcId -> npcIds.addAll(spawnGroupsByNpcId.keySet()));
-		mercenarySpawns.values().stream()
-			.flatMap(s -> s.getMercenaryRaces().stream())
-			.flatMap(r -> r.getMercenaryZones().stream())
-			.flatMap(z -> z.getSpawns().stream())
-			.map(Spawn::getNpcId)
-			.forEach(npcIds::add);
-		Stream.of(baseSpawnMaps, riftSpawnMaps, siegeSpawnMaps, vortexSpawnMaps)
+		Stream.of(riftSpawnMaps, vortexSpawnMaps)
 			.flatMap(map -> map.values().stream())
 			.flatMap(Collection::stream)
 			.map(SpawnGroup::getNpcId)

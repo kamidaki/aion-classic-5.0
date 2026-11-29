@@ -8,7 +8,6 @@ import org.slf4j.LoggerFactory;
 import com.aionemu.gameserver.configs.main.GSConfig;
 import com.aionemu.gameserver.configs.main.PlayerTransferConfig;
 import com.aionemu.gameserver.dao.InventoryDAO;
-import com.aionemu.gameserver.dao.LegionMemberDAO;
 import com.aionemu.gameserver.dao.PlayerDAO;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.player.PlayerCommonData;
@@ -57,13 +56,6 @@ public class PlayerTransferService {
 			log.warn("transfer #" + taskId + " player " + playerId + " is not present on account " + accountId + ".");
 			LoginServer.getInstance().sendPacket(
 				new SM_PTRANSFER_CONTROL(SM_PTRANSFER_CONTROL.TASK_STOP, taskId, "player " + playerId + " is not present on account " + accountId));
-			return;
-		}
-
-		if (LegionMemberDAO.isIdUsed(playerId)) {
-			log.warn("cannot transfer #" + taskId + " player with existing legion " + playerId + ".");
-			LoginServer.getInstance().sendPacket(
-				new SM_PTRANSFER_CONTROL(SM_PTRANSFER_CONTROL.TASK_STOP, taskId, "cannot transfer player with existing legion " + playerId));
 			return;
 		}
 

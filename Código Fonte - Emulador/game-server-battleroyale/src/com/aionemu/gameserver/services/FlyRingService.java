@@ -6,6 +6,7 @@ import org.slf4j.LoggerFactory;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.flyring.FlyRing;
 import com.aionemu.gameserver.model.templates.flyring.FlyRingTemplate;
+import com.aionemu.gameserver.world.EnabledMapsManager;
 
 /**
  * @author Lost Academy Team & Durak
@@ -25,6 +26,8 @@ public class FlyRingService {
 
 	private FlyRingService() {
 		for (FlyRingTemplate t : DataManager.FLY_RING_DATA.getFlyRingTemplates()) {
+			if (!EnabledMapsManager.getInstance().isMapEnabled(t.getMap()))
+				continue;
 			FlyRing f = new FlyRing(t, 0);
 			f.spawn();
 			log.debug("Added " + f.getName() + " at m=" + f.getWorldId() + ",x=" + f.getX() + ",y=" + f.getY() + ",z=" + f.getZ());

@@ -44,21 +44,6 @@ class ClassicProgressionDataTest {
 	}
 
 	@Test
-	void morosLevelsAndPoints() throws Exception {
-		MorosData data = (MorosData) JAXBContext.newInstance(MorosData.class).createUnmarshaller()
-			.unmarshal(new File("data/static_data/moros/moros.xml"));
-		assertEquals(10, data.getMaxLevel());
-		assertEquals(200, data.getLevel(1).getRate());
-		assertEquals(8850, data.getLevel(2).getPoints());
-		assertEquals(2544, data.getLevel(5).getSkillId());
-		assertEquals(3942, data.getLevel(10).getSkillId());
-		assertEquals(1, data.getPoint(125002030)); // capacete gravado na captura (gear_etc)
-		assertEquals(2, data.getPoint(189720134)); // fragmento (puzzle)
-		assertEquals(2, data.getPoint(166000050)); // pedra de encantamento (enchant)
-		assertEquals(0, data.getPoint(182400001)); // can_not_record: não pode ser gravado
-	}
-
-	@Test
 	void storybooksAndAppraise() throws Exception {
 		StorybookData data = (StorybookData) JAXBContext.newInstance(StorybookData.class).createUnmarshaller()
 			.unmarshal(new File("data/static_data/storybook/storybook.xml"));

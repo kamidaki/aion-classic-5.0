@@ -4,7 +4,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 import com.aionemu.gameserver.dao.PortalCooldownsDAO;
-import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_INSTANCE_INFO;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 
@@ -33,7 +32,7 @@ public class PortalCooldownList {
 			return false;
 		}
 
-		return coolDown.getEnterCount() >= DataManager.INSTANCE_COOLTIME_DATA.getInstanceMaxCountByWorldId(worldId);
+		return false;
 	}
 
 	public long getPortalCooldownTime(int worldId) {
@@ -58,8 +57,7 @@ public class PortalCooldownList {
 	 *         displays such instances as unlimited, as long as we don't send any entry info for them).
 	 */
 	public PortalCooldown getOrCreatePortalCooldown(int worldId) {
-		long reuseTime = DataManager.INSTANCE_COOLTIME_DATA.calculateInstanceEntranceCooltime(owner, worldId);
-		return reuseTime == 0 ? null : getOrCreatePortalCooldown(worldId, reuseTime);
+		return null;
 	}
 
 	private synchronized PortalCooldown getOrCreatePortalCooldown(int worldId, long reuseTime) {

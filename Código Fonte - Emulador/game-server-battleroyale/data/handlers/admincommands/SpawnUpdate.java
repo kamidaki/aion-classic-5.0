@@ -4,7 +4,6 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import com.aionemu.gameserver.dataholders.DataManager;
-import com.aionemu.gameserver.model.gameobjects.Gatherable;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
@@ -12,7 +11,6 @@ import com.aionemu.gameserver.model.templates.spawns.SpawnGroup;
 import com.aionemu.gameserver.model.templates.spawns.SpawnTemplate;
 import com.aionemu.gameserver.model.templates.walker.WalkerTemplate;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_DELETE;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_GATHERABLE_INFO;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_NPC_INFO;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.utils.PacketSendUtility;
@@ -46,7 +44,7 @@ public class SpawnUpdate extends AdminCommand {
 			return;
 		}
 
-		if (!(target instanceof Npc) && !(target instanceof Gatherable)) {
+		if (!(target instanceof Npc)) {
 			PacketSendUtility.sendPacket(admin, SM_SYSTEM_MESSAGE.STR_INVALID_TARGET());
 			return;
 		}
@@ -92,8 +90,6 @@ public class SpawnUpdate extends AdminCommand {
 
 		if (target instanceof Npc npc)
 			PacketSendUtility.sendPacket(admin, new SM_NPC_INFO(npc, admin));
-		else
-			PacketSendUtility.sendPacket(admin, new SM_GATHERABLE_INFO(target));
 		sendInfo(admin,
 			"Updated " + target.getClass().getSimpleName() + "'s coordinates to\nX:" + tPos.getX() + " Y:" + tPos.getY() + " Z:" + tPos.getZ() + " H:"
 				+ tPos.getHeading() + ".");

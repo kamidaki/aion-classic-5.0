@@ -28,6 +28,7 @@ import com.aionemu.gameserver.geoEngine.models.Terrain;
 import com.aionemu.gameserver.geoEngine.scene.*;
 import com.aionemu.gameserver.model.templates.world.WorldMapTemplate;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
+import com.aionemu.gameserver.world.EnabledMapsManager;
 import com.aionemu.gameserver.world.zone.ZoneName;
 import com.aionemu.gameserver.world.zone.ZoneService;
 
@@ -76,7 +77,16 @@ public class GeoWorldLoader {
 						}
 					}
 				}
-				mapIds.forEach(mapId -> log.warn(mapId + " of " + path + " could not be associated with a map"));
+				mapIds.forEach(mapId -> {
+					String numericPrefix = mapId.replaceAll("^(\\d+).*$", "$1");
+					try {
+						int parsedId = Integer.parseInt(numericPrefix);
+						if (!EnabledMapsManager.getInstance().isMapEnabled(parsedId))
+							return;
+					} catch (NumberFormatException ignored) {
+					}
+					log.warn(mapId + " of " + path + " could not be associated with a map");
+				});
 			});
 		} catch (IOException e) {
 			throw new RuntimeException(e);
@@ -92,8 +102,11 @@ public class GeoWorldLoader {
 			log.warn("No terrains were loaded");
 		else
 			log.info("Loaded terrains for " + terrainMapCount + " maps");
-		if (maps.stream().noneMatch(GeoMap::hasTerrainMaterials))
-			log.warn("No terrain materials were loaded");
+		long materialMapCount = maps.stream().filter(GeoMap::hasTerrainMaterials).count();
+		if (materialMapCount == 0)
+			log.info("No terrain material maps configured for the enabled world(s)");
+		else
+			log.info("Loaded terrain materials for " + materialMapCount + " maps");
 	}
 
 	private static void load(Collection<GeoMap> maps, Map<String, Node> models) {

@@ -26,6 +26,8 @@ public class RiftData {
 	private LinkedHashMap<Integer, RiftLocation> rift = new LinkedHashMap<>();
 
 	void afterUnmarshal(Unmarshaller u, Object parent) {
+		if (riftTemplates == null)
+			return;
 		for (RiftTemplate template : riftTemplates) {
 			rift.put(template.getId(), new RiftLocation(template));
 		}

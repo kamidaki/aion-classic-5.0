@@ -34,8 +34,6 @@ import com.aionemu.gameserver.model.items.storage.StorageType;
 import com.aionemu.gameserver.model.skill.PlayerSkillList;
 import com.aionemu.gameserver.model.templates.item.ItemTemplate;
 import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.questEngine.model.QuestState;
-import com.aionemu.gameserver.questEngine.model.QuestStatus;
 import com.aionemu.gameserver.services.AccountService;
 import com.aionemu.gameserver.services.item.ItemSocketService;
 import com.aionemu.gameserver.services.player.PlayerService;
@@ -363,33 +361,25 @@ public class CMT_CHARACTER_INFORMATION extends BaseClientPacket<AionConnection> 
 				player.getSkillList().addSkill(player, skillId, skillLvl);
 		}
 
-		// read recipe data
+		// skip legacy recipe data in wire stream (crafting removed in Battle Royale)
 		cnt = readD();
 		textLog.info("RecipeList:" + cnt);
-		player.setRecipeList(new RecipeList());
-		for (int a = 0; a < cnt; a++) { // recipes
-			int recipeId = readD();
-
-			if (PlayerTransferConfig.ALLOW_RECIPES)
-				player.getRecipeList().addRecipe(player, recipeId);
+		for (int a = 0; a < cnt; a++) {
+			readD();
 		}
 
-		// read quest data
+		// skip legacy quest data in wire stream (quests removed in Battle Royale)
 		cnt = readD();
 		textLog.info("QuestStateList:" + cnt);
-		player.setQuestStateList(new QuestStateList());
-		for (int a = 0; a < cnt; a++) { // quests
-			int questId = readD();
-			String status = readS();
-			int qvars = readD(), completeCount = readD(), reward = readD();
-			Timestamp completeTime = new Timestamp(readQ());
-			Timestamp nextRepeatTime = new Timestamp(readQ());
-			int flags = readD();
-
-			if (PlayerTransferConfig.ALLOW_QUESTS) {
-				player.getQuestStateList().addQuest(questId, new QuestState(questId, QuestStatus.valueOf(status), qvars, flags, completeCount, nextRepeatTime,
-					reward == -1 ? null : reward, completeTime));
-			}
+		for (int a = 0; a < cnt; a++) {
+			readD(); // questId
+			readS(); // status
+			readD(); // qvars
+			readD(); // completeCount
+			readD(); // reward
+			readQ(); // completeTime
+			readQ(); // nextRepeatTime
+			readD(); // flags
 		}
 
 		PlayerService.storePlayer(player);

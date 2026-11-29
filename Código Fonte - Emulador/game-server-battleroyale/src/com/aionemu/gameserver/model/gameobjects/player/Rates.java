@@ -168,8 +168,6 @@ public enum Rates {
 	private static float calcXpRate(Player player, float[] membershipRates, StatEnum boostRate) {
 		float endRate = get(player, membershipRates);
 		endRate *= player.getGameStats().getStat(boostRate, 100).getCurrent() / 100f;
-		if (player.isLegionMember() && player.getLegion().hasBonus())
-			endRate *= 1.1f;
 		return endRate;
 	}
 }

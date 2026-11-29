@@ -108,23 +108,11 @@ public class FindGroupService {
 
 	public void showInstanceGroups(Player player, boolean isUpdate) {
 		List<ServerWideGroup> instanceGroups = this.instanceGroups.values().stream().filter(group -> group.getRace() == player.getRace()).toList();
-
-		if (!isUpdate && GroupConfig.FORM_INSTANCE_GROUP_ANYWHERE) {
-			List<Integer> instanceMaskIds = null;
-			if (player.getTarget() instanceof Npc npc)
-				instanceMaskIds = DataManager.AUTO_GROUP.getRecruitableInstanceMaskIds(npc.getNpcId());
-			if (instanceMaskIds == null)
-				instanceMaskIds = DataManager.AUTO_GROUP.getRecruitableInstanceMaskIds();
-			PacketSendUtility.sendPacket(player, new SM_FIND_GROUP(instanceMaskIds));
-		}
-
 		PacketSendUtility.sendPacket(player, new SM_FIND_GROUP(10, instanceGroups));
 	}
 
 	public void showInstanceGroups(Player player, Npc portalNpc) {
-		List<Integer> instanceMaskIds = DataManager.AUTO_GROUP.getRecruitableInstanceMaskIds(portalNpc.getNpcId());
-		if (instanceMaskIds != null)
-			PacketSendUtility.sendPacket(player, new SM_FIND_GROUP(instanceMaskIds));
+		// Auto-group / conventional instance finder removed in Battle Royale GameServer
 	}
 
 	public void registerInstanceGroup(Player player, int instanceMaskId, String message, int minMembers) {

@@ -6,7 +6,6 @@ import javax.xml.bind.annotation.XmlAttribute;
 import javax.xml.bind.annotation.XmlSeeAlso;
 import javax.xml.bind.annotation.XmlType;
 
-import com.aionemu.gameserver.model.templates.QuestTemplate;
 import com.aionemu.gameserver.model.templates.itemgroups.ItemRaceEntry;
 
 /**
@@ -22,10 +21,5 @@ public abstract class CraftReward extends ItemRaceEntry {
 
 	public int getSkill() {
 		return skill;
-	}
-
-	@Override
-	protected boolean matchesQuest(QuestTemplate questTemplate) {
-		return questTemplate.getCombineSkill() == skill;
 	}
 }

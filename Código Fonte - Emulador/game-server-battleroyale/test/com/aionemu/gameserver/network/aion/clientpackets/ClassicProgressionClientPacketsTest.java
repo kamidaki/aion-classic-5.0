@@ -32,13 +32,6 @@ class ClassicProgressionClientPacketsTest {
 	}
 
 	@Test
-	void morosRecordFromCapture() throws Exception {
-		CM_MOROS_RECORD record = read(new CM_MOROS_RECORD(0x1E3, EnumSet.of(State.IN_GAME)), "0100fe8340c00100000000000000");
-		assertNull(field(record, "invalid"));
-		assertEquals(Map.of(0xC04083FE, 1L), field(record, "items"));
-	}
-
-	@Test
 	void storybookRequestsFromCapture() throws Exception {
 		CM_STORYBOOK_APPRAISE appraise = read(new CM_STORYBOOK_APPRAISE(0x196, EnumSet.of(State.IN_GAME)),
 			"0400c93441c00b00000000000000c03441c00200000000000000c43441c00200000000000000b73441c00200000000000000");
@@ -56,10 +49,10 @@ class ClassicProgressionClientPacketsTest {
 
 	@Test
 	void itemListRejectsRepeatedObjectAndWrongSize() throws Exception {
-		CM_MOROS_RECORD repeated = read(new CM_MOROS_RECORD(0x1E3, EnumSet.of(State.IN_GAME)),
+		CM_STORYBOOK_APPRAISE repeated = read(new CM_STORYBOOK_APPRAISE(0x196, EnumSet.of(State.IN_GAME)),
 			"0200fe8340c00100000000000000fe8340c00100000000000000");
 		assertNotNull(field(repeated, "invalid"));
-		CM_MOROS_RECORD shortBody = new CM_MOROS_RECORD(0x1E3, EnumSet.of(State.IN_GAME));
+		CM_STORYBOOK_APPRAISE shortBody = new CM_STORYBOOK_APPRAISE(0x196, EnumSet.of(State.IN_GAME));
 		shortBody.setBuffer(ByteBuffer.wrap(HexFormat.of().parseHex("0200fe8340c00100000000000000")).order(ByteOrder.LITTLE_ENDIAN));
 		assertTrue(shortBody.read());
 		assertNotNull(field(shortBody, "invalid"));

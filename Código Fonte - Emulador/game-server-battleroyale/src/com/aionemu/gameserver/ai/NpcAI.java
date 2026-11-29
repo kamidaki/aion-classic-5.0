@@ -7,7 +7,6 @@ import com.aionemu.gameserver.ai.manager.SimpleAttackManager;
 import com.aionemu.gameserver.ai.manager.WalkManager;
 import com.aionemu.gameserver.ai.poll.AIQuestion;
 import com.aionemu.gameserver.configs.main.AIConfig;
-import com.aionemu.gameserver.configs.main.SiegeConfig;
 import com.aionemu.gameserver.controllers.attack.AggroList;
 import com.aionemu.gameserver.controllers.effect.EffectController;
 import com.aionemu.gameserver.controllers.movement.NpcMoveController;
@@ -17,13 +16,11 @@ import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.world.geo.GeoService;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
-import com.aionemu.gameserver.model.gameobjects.siege.SiegeNpc;
 import com.aionemu.gameserver.model.skill.NpcSkillList;
 import com.aionemu.gameserver.model.stats.container.NpcLifeStats;
 import com.aionemu.gameserver.model.templates.npc.NpcTemplate;
 import com.aionemu.gameserver.model.templates.spawns.SpawnTemplate;
 import com.aionemu.gameserver.services.NpcShoutsService;
-import com.aionemu.gameserver.services.SiegeService;
 import com.aionemu.gameserver.utils.PositionUtil;
 import com.aionemu.gameserver.world.WorldType;
 import com.aionemu.gameserver.world.knownlist.KnownList;
@@ -107,7 +104,7 @@ public abstract class NpcAI extends AITemplate<Npc> {
 
 	@Override
 	protected void handleDeactivate() {
-		if (SiegeConfig.BALAUR_AUTO_ASSAULT && getOwner() instanceof SiegeNpc || getOwner().isRaidMonster())
+		if (getOwner().isRaidMonster())
 			return;
 		ActivateEventHandler.onDeactivate(this);
 	}
@@ -148,8 +145,7 @@ public abstract class NpcAI extends AITemplate<Npc> {
 	public boolean ask(AIQuestion question) {
 		return switch (question) {
 			case CAN_SHOUT -> AIConfig.SHOUTS_ENABLE && NpcShoutsService.getInstance().mayShout(getOwner());
-			case ALLOW_RESPAWN -> SiegeService.getInstance().isRespawnAllowed(getOwner());
-			case ALLOW_DECAY, REWARD_AP_XP_DP_LOOT, REWARD_LOOT -> true;
+			case ALLOW_RESPAWN, ALLOW_DECAY, REWARD_AP_XP_DP_LOOT, REWARD_LOOT -> true;
 			case IS_IMMUNE_TO_ABNORMAL_STATES -> getOwner().isBoss() || getOwner().hasStatic();
 			case REWARD_AP -> {
 				WorldType wt = getOwner().getWorldType();

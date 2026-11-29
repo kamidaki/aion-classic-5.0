@@ -189,10 +189,6 @@ public class GeneralInstanceHandler implements InstanceHandler {
 	}
 
 	@Override
-	public void onGather(Player player, Gatherable gatherable) {
-	}
-
-	@Override
 	public InstanceScore<?> getInstanceScore() {
 		return null;
 	}

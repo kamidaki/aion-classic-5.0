@@ -17,12 +17,9 @@ import com.aionemu.gameserver.model.gameobjects.StaticDoor;
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.team.GeneralTeam;
-import com.aionemu.gameserver.model.templates.quest.QuestNpc;
 import com.aionemu.gameserver.model.templates.world.WorldMapTemplate;
 import com.aionemu.gameserver.model.templates.zone.ZoneClassName;
 import com.aionemu.gameserver.model.templates.zone.ZoneType;
-import com.aionemu.gameserver.questEngine.QuestEngine;
-import com.aionemu.gameserver.utils.ThreadPoolManager;
 import com.aionemu.gameserver.utils.collections.CollectionUtil;
 import com.aionemu.gameserver.world.exceptions.DuplicateAionObjectException;
 import com.aionemu.gameserver.world.zone.RegionZone;
@@ -44,7 +41,6 @@ public abstract class WorldMapInstance implements Iterable<VisibleObject> {
 	private final Map<Integer, Npc> worldMapNpcs = new ConcurrentHashMap<>(); // All npcs spawned in this world map instance
 	private final Map<Integer, Player> worldMapPlayers = new ConcurrentHashMap<>(); // All players spawned in this world map instance
 	private final Set<Integer> registeredObjects = ConcurrentHashMap.newKeySet();
-	private final Set<Integer> questIds = ConcurrentHashMap.newKeySet();
 	private final Map<ZoneName, ZoneInstance> zones;
 	private final InstanceHandler instanceHandler;
 	private final int instanceId; // Id of this instance (channel)
@@ -52,7 +48,7 @@ public abstract class WorldMapInstance implements Iterable<VisibleObject> {
 	private WorldPosition startPos;
 	private long lastPlayerLeaveTime;
 	private GeneralTeam<?, ?> registeredTeam;
-	private Future<?> emptyInstanceTask, updateNearbyQuestsTask;
+	private Future<?> emptyInstanceTask;
 
 	public WorldMapInstance(WorldMap parent, int instanceId, int maxPlayers, Function<WorldMapInstance, InstanceHandler> instanceHandlerSupplier) {
 		this.parent = parent;
@@ -110,22 +106,6 @@ public abstract class WorldMapInstance implements Iterable<VisibleObject> {
 		}
 		if (object instanceof Npc) {
 			worldMapNpcs.put(object.getObjectId(), (Npc) object);
-			QuestNpc qNpc = QuestEngine.getInstance().getQuestNpc(object.getObjectTemplate().getTemplateId());
-			if (qNpc != null) {
-				boolean updateNearbyQuests = false;
-				for (int id : qNpc.getOnQuestStart()) {
-					if (questIds.add(id)) {
-						updateNearbyQuests = true;
-					}
-				}
-				if (updateNearbyQuests && updateNearbyQuestsTask == null) { // delayed with null check to prevent packet spam on multispawns (bases, siege,
-																																		// ...)
-					updateNearbyQuestsTask = ThreadPoolManager.getInstance().schedule(() -> {
-						updateNearbyQuestsTask = null;
-						forEachPlayer(player -> player.getController().updateNearbyQuests());
-					}, 1500);
-				}
-			}
 		}
 		if (object instanceof Player player) {
 			if (getParent().isFlightAllowed())
@@ -256,10 +236,6 @@ public abstract class WorldMapInstance implements Iterable<VisibleObject> {
 
 	public GeneralTeam<?, ?> getRegisteredTeam() {
 		return registeredTeam;
-	}
-
-	public Set<Integer> getQuestIds() {
-		return questIds;
 	}
 
 	public final InstanceHandler getInstanceHandler() {

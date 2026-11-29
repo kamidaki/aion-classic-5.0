@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <player_initial_data xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="player_initial_data.xsd">
 
-	<!-- Spawns Iniciais Oficiais Aion Classic 5.0 (Sanctum para Elyos & Pandaemonium para Asmodians) -->
-	<asmodian_spawn_location map_id="120030000" x="1679.0000" y="1399.0000" z="209.0000" heading="57"/>
-	<elyos_spawn_location map_id="110030000" x="1342.9700" y="1510.1800" z="571.0400" heading="92"/>
+	<!-- Spawns Iniciais Battle Royale (Tiamaranta Mesa - 800040000) -->
+	<asmodian_spawn_location map_id="800040000" x="1483.9800" y="2759.6900" z="458.9400" heading="83"/>
+	<elyos_spawn_location map_id="800040000" x="1567.7424" y="318.5808" z="436.8534" heading="36"/>
 	
-	<!-- Telos / Quest Locations (Classic 5.0) -->
-	<asmodian_telos_location map_id="120010000" x="1679.0000" y="1399.0000" z="209.0000" heading="57"/>
-	<elyos_telos_location map_id="110010000" x="1342.9700" y="1510.1800" z="571.0400" heading="92"/>
+	<!-- Fallback Locations (Tiamaranta Mesa - 800040000) -->
+	<asmodian_telos_location map_id="800040000" x="1483.9800" y="2759.6900" z="458.9400" heading="83"/>
+	<elyos_telos_location map_id="800040000" x="1567.7424" y="318.5808" z="436.8534" heading="36"/>
 
 
 	<player_data class="ASSASSIN">
