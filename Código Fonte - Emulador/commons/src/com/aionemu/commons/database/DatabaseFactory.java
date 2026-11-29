@@ -2,7 +2,9 @@ package com.aionemu.commons.database;
 
 import java.nio.file.Path;
 import java.sql.Connection;
+import java.sql.DriverManager;
 import java.sql.SQLException;
+import java.util.Properties;
 
 import javax.sql.DataSource;
 
@@ -75,10 +77,10 @@ public class DatabaseFactory {
 		);
 
 		String primaryFailure;
+		String primaryFriendlyReason;
 		if (!primaryProfile.isComplete()) {
 			primaryFailure = "arquivo ausente, vazio ou propriedades obrigatórias faltando (" + primaryProfile.missingFieldsDescription() + ")";
-			log.warn("[Database] Tentativa 1 ({}) ignorada: {}. Acionando fallback para {}...",
-				SOURCE_PROPERTIES, primaryFailure, SOURCE_CONFIG_JSON);
+			primaryFriendlyReason = primaryFailure;
 		} else {
 			log.info("[Database] Tentativa 1 (primária): conectando via {}...", primaryProfile.describeSanitized());
 			try {
@@ -90,8 +92,7 @@ public class DatabaseFactory {
 				return;
 			} catch (Throwable t) {
 				primaryFailure = formatRootCause(t, primaryProfile.password());
-				log.warn("[Database] Falha na Tentativa 1 ({}): {}. Acionando fallback para {}...",
-					primaryProfile.describeSanitized(), primaryFailure, SOURCE_CONFIG_JSON);
+				primaryFriendlyReason = formatSanitizedReason(t, primaryProfile.password());
 			}
 		}
 
@@ -107,6 +108,14 @@ public class DatabaseFactory {
 			String fullDiag = buildDualFailureMessage(primaryProfile, primaryFailure, null, secondaryFailure);
 			log.error("[Database] {}", fullDiag);
 			throw new IllegalStateException(fullDiag);
+		}
+
+		if (!primaryProfile.isComplete()) {
+			log.warn("[Database] Aviso: Tentativa 1 ({}) ignorada ({}). Acionando fallback para {}...",
+				SOURCE_PROPERTIES, primaryFriendlyReason, SOURCE_CONFIG_JSON);
+		} else {
+			log.warn("[Database] Aviso: Tentativa 1 ({}) indisponível ({}). Acionando fallback para {}...",
+				primaryProfile.describeSanitized(), primaryFriendlyReason, SOURCE_CONFIG_JSON);
 		}
 
 		DatabaseConnectionProfile fallbackProfile = fallbackLoad.profile();
@@ -125,7 +134,11 @@ public class DatabaseFactory {
 		}
 	}
 
-	private static DataSource createAndVerifyHikariPool(DatabaseConnectionProfile profile) throws SQLException {
+	static DataSource createAndVerifyHikariPool(DatabaseConnectionProfile profile) throws SQLException {
+		// Valida a conexão JDBC diretamente antes de instanciar o HikariDataSource para evitar
+		// que o HikariPool registre falso ERROR durante uma transição esperada de fallback.
+		probeDirectConnection(profile);
+
 		HikariConfig config = buildHikariConfig(profile);
 		HikariDataSource ds = null;
 		try {
@@ -142,6 +155,20 @@ public class DatabaseFactory {
 				throw sqlEx;
 			}
 			throw new SQLException(formatRootCause(t, profile.password()), t);
+		}
+	}
+
+	private static void probeDirectConnection(DatabaseConnectionProfile profile) throws SQLException {
+		Properties props = new Properties();
+		props.setProperty("user", profile.user());
+		props.setProperty("password", profile.password());
+		int timeoutMs = DatabaseConfig.DATABASE_TIMEOUT >= 250 ? Math.min(DatabaseConfig.DATABASE_TIMEOUT, 5000) : 5000;
+		props.setProperty("connectTimeout", String.valueOf(timeoutMs));
+		props.setProperty("socketTimeout", String.valueOf(timeoutMs));
+		try (Connection con = DriverManager.getConnection(profile.url(), props)) {
+			if (!con.isValid(3)) {
+				throw new SQLException("Conexão JDBC de validação não respondeu ao isValid(3).");
+			}
 		}
 	}
 
@@ -204,13 +231,23 @@ public class DatabaseFactory {
 	}
 
 	private static String formatRootCause(Throwable t, String secretPassword) {
+		Throwable root = unwrapRootCause(t);
+		String type = root.getClass().getSimpleName();
+		String msg = DatabaseConnectionProfile.sanitizeMessage(root.getMessage(), secretPassword);
+		return type + ": " + msg;
+	}
+
+	private static String formatSanitizedReason(Throwable t, String secretPassword) {
+		Throwable root = unwrapRootCause(t);
+		return DatabaseConnectionProfile.sanitizeMessage(root.getMessage(), secretPassword);
+	}
+
+	private static Throwable unwrapRootCause(Throwable t) {
 		Throwable root = t;
 		while (root.getCause() != null && root.getCause() != root) {
 			root = root.getCause();
 		}
-		String type = root.getClass().getSimpleName();
-		String msg = DatabaseConnectionProfile.sanitizeMessage(root.getMessage(), secretPassword);
-		return type + ": " + msg;
+		return root;
 	}
 
 	private static void closeQuietly(DataSource ds) {

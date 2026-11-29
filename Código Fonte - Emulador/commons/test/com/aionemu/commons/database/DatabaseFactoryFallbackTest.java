@@ -394,4 +394,75 @@ class DatabaseFactoryFallbackTest {
 		assertTrue(ex.getMessage().contains("Tentativa 2"));
 		assertNull(DatabaseFactory.getActiveSource());
 	}
+
+	@Test
+	void scenario11_expectedFallbackEmitsWarnAndZeroErrorsEvenOnRealPoolProbe() throws Exception {
+		ch.qos.logback.classic.Logger dbLogger = (ch.qos.logback.classic.Logger) org.slf4j.LoggerFactory.getLogger(DatabaseFactory.class);
+		ch.qos.logback.classic.Logger hikariLogger = (ch.qos.logback.classic.Logger) org.slf4j.LoggerFactory.getLogger("com.zaxxer.hikari");
+		ch.qos.logback.core.read.ListAppender<ch.qos.logback.classic.spi.ILoggingEvent> appender = new ch.qos.logback.core.read.ListAppender<>();
+		appender.start();
+		dbLogger.addAppender(appender);
+		hikariLogger.addAppender(appender);
+		try {
+			DatabaseConfig.DATABASE_URL = "jdbc:mysql://127.0.0.1:1/aionclassic_gs3?connectTimeout=300&socketTimeout=300";
+			DatabaseConfig.DATABASE_USER = "LostAcademyGroup";
+			DatabaseConfig.DATABASE_PASSWORD = "wrong_primary_password";
+			DatabaseConfig.DATABASE_TIMEOUT = 500;
+			Path cfg = writeMultiServerConfigJson("127.0.0.1", 3399, "fallback_ok_user", "fallback_ok_pass");
+
+			AtomicInteger calls = new AtomicInteger();
+			DatabaseFactory.initWithConnector("battleroyale", cfg, profile -> {
+				if (calls.incrementAndGet() == 1) {
+					return DatabaseFactory.createAndVerifyHikariPool(profile);
+				}
+				return new StubDataSource("fallback-ok");
+			});
+
+			assertEquals(2, calls.get());
+			assertEquals(DatabaseFactory.SOURCE_CONFIG_JSON, DatabaseFactory.getActiveSource());
+
+			long errorCount = appender.list.stream()
+				.filter(e -> e.getLevel() == ch.qos.logback.classic.Level.ERROR)
+				.count();
+			long warnCount = appender.list.stream()
+				.filter(e -> e.getLevel() == ch.qos.logback.classic.Level.WARN)
+				.count();
+			assertEquals(0, errorCount, "Fallback bem-sucedido não deve emitir nenhum log ERROR (inclusive do HikariPool)");
+			assertTrue(warnCount >= 1, "Fallback acionado deve emitir log WARN claro");
+			assertTrue(appender.list.stream().noneMatch(e -> e.getFormattedMessage().contains("wrong_primary_password")),
+				"Senha não pode vazar em logs WARN");
+		} finally {
+			dbLogger.detachAppender(appender);
+			hikariLogger.detachAppender(appender);
+			appender.stop();
+		}
+	}
+
+	@Test
+	void scenario12_definitiveDualFailureEmitsErrorLevelLog() throws Exception {
+		ch.qos.logback.classic.Logger dbLogger = (ch.qos.logback.classic.Logger) org.slf4j.LoggerFactory.getLogger(DatabaseFactory.class);
+		ch.qos.logback.core.read.ListAppender<ch.qos.logback.classic.spi.ILoggingEvent> appender = new ch.qos.logback.core.read.ListAppender<>();
+		appender.start();
+		dbLogger.addAppender(appender);
+		try {
+			DatabaseConfig.DATABASE_URL = "jdbc:mysql://127.0.0.1:3306/aionclassic_gs3";
+			DatabaseConfig.DATABASE_USER = "primary_user";
+			DatabaseConfig.DATABASE_PASSWORD = "primary_pass";
+			Path cfg = writeMultiServerConfigJson("127.0.0.1", 3399, "fallback_user", "fallback_pass");
+
+			assertThrows(IllegalStateException.class, () ->
+				DatabaseFactory.initWithConnector("battleroyale", cfg, profile -> {
+					throw new SQLException("Simulated total MySQL outage");
+				})
+			);
+
+			long errorCount = appender.list.stream()
+				.filter(e -> e.getLevel() == ch.qos.logback.classic.Level.ERROR)
+				.count();
+			assertTrue(errorCount >= 1, "Falha definitiva em ambas as fontes deve continuar emitindo ERROR");
+		} finally {
+			dbLogger.detachAppender(appender);
+			appender.stop();
+		}
+	}
 }

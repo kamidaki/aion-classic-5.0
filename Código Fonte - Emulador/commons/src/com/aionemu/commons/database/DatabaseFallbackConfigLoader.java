@@ -8,10 +8,8 @@ import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
-
-import com.alibaba.fastjson2.JSON;
-import com.alibaba.fastjson2.JSONObject;
 
 /**
  * Carregador centralizado do fallback de credenciais MySQL a partir de
@@ -78,9 +76,9 @@ public final class DatabaseFallbackConfigLoader {
 			return LoadResult.fail(resolved, "O arquivo " + resolved + " está vazio.");
 		}
 
-		JSONObject root;
+		Map<String, Object> root;
 		try {
-			root = JSON.parseObject(rawContent);
+			root = SimpleJsonParser.parseObject(rawContent);
 		} catch (RuntimeException e) {
 			return LoadResult.fail(resolved, "JSON inválido em " + resolved + ": " + e.getMessage());
 		}
@@ -143,14 +141,14 @@ public final class DatabaseFallbackConfigLoader {
 		return candidates;
 	}
 
-	private record Selection(String sectionKey, JSONObject node) {
+	private record Selection(String sectionKey, Map<String, Object> node) {
 	}
 
-	private static Selection selectDatabaseNode(JSONObject root, String serverKey) {
-		JSONObject databases = root.getJSONObject("databases");
+	private static Selection selectDatabaseNode(Map<String, Object> root, String serverKey) {
+		Map<String, Object> databases = getJsonObject(root, "databases");
 		if (databases != null && !databases.isEmpty()) {
 			for (String candidateKey : candidateKeysFor(serverKey)) {
-				JSONObject exact = databases.getJSONObject(candidateKey);
+				Map<String, Object> exact = getJsonObject(databases, candidateKey);
 				if (exact != null) {
 					return new Selection("databases." + candidateKey, exact);
 				}
@@ -161,11 +159,11 @@ public final class DatabaseFallbackConfigLoader {
 			if (cwdName != null && !cwdName.isBlank()) {
 				String cwdLower = cwdName.toLowerCase(Locale.ROOT);
 				for (String key : databases.keySet()) {
-					JSONObject entry = databases.getJSONObject(key);
+					Map<String, Object> entry = getJsonObject(databases, key);
 					if (entry == null) {
 						continue;
 					}
-					String propFile = entry.getString("properties_file");
+					String propFile = getJsonString(entry, "properties_file");
 					if (propFile != null && propFile.toLowerCase(Locale.ROOT).contains(cwdLower)) {
 						return new Selection("databases." + key, entry);
 					}
@@ -173,38 +171,64 @@ public final class DatabaseFallbackConfigLoader {
 			}
 		}
 
-		JSONObject singleDb = root.getJSONObject("database");
+		Map<String, Object> singleDb = getJsonObject(root, "database");
 		if (singleDb != null) {
 			return new Selection("database", singleDb);
 		}
 		return null;
 	}
 
-	private static DatabaseConnectionProfile buildProfileFromNode(Path resolvedPath, String sectionKey, JSONObject node) {
-		String url = trimToNull(node.getString("url"));
+	private static DatabaseConnectionProfile buildProfileFromNode(Path resolvedPath, String sectionKey, Map<String, Object> node) {
+		String url = trimToNull(getJsonString(node, "url"));
 		if (url == null) {
-			url = trimToNull(node.getString("jdbc_url"));
+			url = trimToNull(getJsonString(node, "jdbc_url"));
 		}
 		if (url == null) {
-			String host = trimToNull(node.getString("host"));
-			String dbName = trimToNull(node.getString("database"));
+			String host = trimToNull(getJsonString(node, "host"));
+			String dbName = trimToNull(getJsonString(node, "database"));
 			if (host != null && dbName != null) {
-				Integer portVal = node.getInteger("port");
+				Integer portVal = getJsonInteger(node, "port");
 				int port = (portVal != null && portVal > 0 && portVal <= 65535) ? portVal : 3306;
 				url = "jdbc:mysql://" + host + ":" + port + "/" + dbName + "?" + DEFAULT_JDBC_PARAMS;
 			}
 		}
 
-		String user = trimToNull(node.getString("user"));
+		String user = trimToNull(getJsonString(node, "user"));
 		if (user == null) {
-			user = trimToNull(node.getString("username"));
+			user = trimToNull(getJsonString(node, "username"));
 		}
 
 		// Mantém distinção entre senha ausente (null) e senha explicitamente vazia ("")
-		String password = node.containsKey("password") ? node.getString("password") : null;
+		String password = node.containsKey("password") ? getJsonString(node, "password") : null;
 
 		String sourceLabel = SOURCE_NAME + " (" + resolvedPath.getFileName() + ")";
 		return new DatabaseConnectionProfile(sourceLabel, sectionKey, url, user, password);
+	}
+
+	@SuppressWarnings("unchecked")
+	private static Map<String, Object> getJsonObject(Map<String, Object> map, String key) {
+		Object val = map.get(key);
+		return val instanceof Map<?, ?> obj ? (Map<String, Object>) obj : null;
+	}
+
+	private static String getJsonString(Map<String, Object> map, String key) {
+		Object val = map.get(key);
+		return val == null ? null : String.valueOf(val);
+	}
+
+	private static Integer getJsonInteger(Map<String, Object> map, String key) {
+		Object val = map.get(key);
+		if (val instanceof Number num) {
+			return num.intValue();
+		}
+		if (val instanceof String str && !str.isBlank()) {
+			try {
+				return Integer.parseInt(str.trim());
+			} catch (NumberFormatException ignored) {
+				return null;
+			}
+		}
+		return null;
 	}
 
 	private static String resolveEffectiveServerKey(String explicitKey, String primaryUrlHint) {
