@@ -95,7 +95,8 @@ Para manter o histórico do repositório organizado, rastreável e padronizado e
 +-- Emulador - Produto Final/             # Distribuição de produção executável e pronta para uso
 |   +-- Aion Classic - EMULADOR.exe       # Executável compilado do Supervisor e Inicializador nativo (Rust)
 |   +-- Config/                           # Diretório unificado de configurações, GeoIP e runtime
-|   |   +-- config.json                   # Configurações do supervisor, JVM e parâmetros de inicialização
+|   |   +-- config-example.json           # Modelo público versionado com credenciais genéricas de referência
+|   |   +-- config.json                   # [LOCAL / GITIGNORED] Credenciais privadas de fallback e parâmetros do supervisor
 |   |   +-- GeoIP/                        # Tabelas de prefixos IP por país do Firewall GeoIP
 |   |   \-- java-deployment/              # Runtime Java 25 LTS compilado/embutido para execução determinística
 |   +-- ChatServer/                       # Servidor de chat em produção (libs, logs, sql)
@@ -420,11 +421,11 @@ O ecossistema opera com **3 GameServers totalmente independentes** acoplados a u
 3. **BattleRoyale (GSID 3)**: Porta Jogo `7779`, Telemetria `2132`, Banco isolado `aionclassic_gs3`. Modalidade competitiva de sobrevivência.
 
 ### Orquestrador e Preparação Automatizada de Banco de Dados
-- **Verificação Prévia**: Antes de ligar qualquer processo, o Supervisor Rust testa conectividade com o MySQL configurado em `config.json` / `database.properties` (padrão local de desenvolvimento: `127.0.0.1:3306`).
+- **Ordem de Prioridade e Fallback Unificado**: Tanto os servidores Java (`commons/DatabaseFactory`) quanto o Supervisor Rust (`Aion Classic - EMULADOR.exe`) tentam primeiro `database.properties` e, em caso de ausência, campos incompletos ou falha de conexão/autenticação, executam fallback automático e isolado para `Emulador - Produto Final/Config/config.json` (criado localmente a partir de `config-example.json`, fora do Git).
 - **Criação Autônoma**: Caso os schemas configurados ainda não existam, o banco é criado (`CREATE DATABASE IF NOT EXISTS`) e o schema inicial correspondente é executado.
 - **Migrations Idempotentes**: Atualizações incrementais (`update_*.sql`) são registradas na tabela `__migration_history`, prevenindo duplicidade de execução.
 - **Registro no LoginServer**: O Supervisor garante que os identificadores GSID ativos estejam cadastrados na tabela `aionclassic_ls.gameservers`.
-- **Sequência Estrita de Boot**: ChatServer $\to$ LoginServer $\to$ GameForge (GSID 1, habilitado por padrão); Remake (GSID 2) e BattleRoyale (GSID 3) permanecem **desabilitados por padrão** no `config.json` e são omitidos na inicialização padrão.
+- **Sequência Estrita de Boot**: ChatServer $\to$ LoginServer $\to$ GameForge (GSID 1, habilitado por padrão); Remake (GSID 2) e BattleRoyale (GSID 3) permanecem **desabilitados por padrão** no `config-example.json` / `config.json` e são omitidos na inicialização padrão.
 
 ### Suporte do Cliente via `version.dll`
 - A DLL nativa intercepta as chamadas de socket do cliente (`connect`, `inet_ntoa`, `lstrcpynA`).

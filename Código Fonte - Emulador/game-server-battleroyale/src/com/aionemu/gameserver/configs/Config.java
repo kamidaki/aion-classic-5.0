@@ -46,6 +46,7 @@ public class Config {
 	 * Load configs of the given classes or all if allowedConfigs is empty.
 	 */
 	public static void load(Class<?>... allowedConfigs) {
+		DatabaseConfig.resetCredentials();
 		Properties properties = loadProperties();
 		properties.putAll(EventService.getInstance().getActiveEventConfigProperties());
 		for (Class<?> config : allowedConfigs) {

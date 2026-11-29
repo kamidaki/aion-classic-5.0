@@ -52,4 +52,14 @@ public class DatabaseConfig {
 	@Property(key = "database.connectionpool.keepalive", defaultValue = "30000")
 	public static long DATABASE_KEEPALIVE;
 
+	/**
+	 * Limpa as credenciais estáticas antes de recarregar os arquivos {@code .properties},
+	 * evitando reutilizar valores residuais quando {@code database.properties} estiver ausente ou vazio.
+	 */
+	public static void resetCredentials() {
+		DATABASE_URL = null;
+		DATABASE_USER = null;
+		DATABASE_PASSWORD = null;
+	}
+
 }

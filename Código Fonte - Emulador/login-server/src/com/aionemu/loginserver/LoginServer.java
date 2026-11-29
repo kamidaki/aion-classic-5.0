@@ -28,7 +28,7 @@ class LoginServer {
 
 		Config.load();
 		com.aionemu.commons.network.GeoIPFilterService.load();
-		DatabaseFactory.init();
+		DatabaseFactory.init("ls");
 		KeyGen.init();
 
 		GameServerTable.load();

@@ -49,7 +49,7 @@ Todas as validações críticas de integridade, inventário, coordenadas mundiai
   - ChatServer: `aionclassic_cs`
   - GameServer GameForge: `aionclassic_gs`
 * **Zero SQL Injection:** Todas as operações de persistência e consulta utilizam estritamente `PreparedStatement` parametrizado. É expressamente proibida a concatenação manual de strings em comandos SQL.
-* **Proteção de Credenciais Reais:** Arquivos versionados de configuração (`database.properties`, `network.properties`, `config.json`) contêm apenas valores de exemplo local (`127.0.0.1:3306`, `LostAcademyGroup`). Credenciais reais de produção, IPs privados e tokens nunca devem ser versionados no repositório.
+* **Proteção de Credenciais Reais:** Arquivos versionados de configuração (`database.properties`, `network.properties`, `config-example.json`) contêm apenas valores de exemplo local (`127.0.0.1:3306`, `LostAcademyGroup`). Credenciais reais de produção, IPs privados, tokens e o arquivo local `Emulador - Produto Final/Config/config.json` nunca devem ser versionados no repositório.
 
 ### 3.5 Superfície Administrativa e Supervisor Nativo em Rust
 * **Bind Estrito em Loopback (`127.0.0.1:18080`):** O painel gráfico administrativo, telemetria de processos e o Database Studio operam exclusivamente em interface de loopback local, sem exposição para a rede pública.

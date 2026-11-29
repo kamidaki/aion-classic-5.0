@@ -223,7 +223,7 @@ public class GameServer {
 		Config.load();
 		com.aionemu.commons.network.GeoIPFilterService.load();
 		// Second should be database factory
-		DatabaseFactory.init();
+		DatabaseFactory.init("battleroyale");
 		com.aionemu.gameserver.services.DatabaseSchemaService.init();
 		PlayerDAO.setAllPlayersOffline();
 		if (CleaningConfig.CLEANING_ENABLE)

@@ -8,7 +8,7 @@
 ## 1. Diagnóstico Básico para Ambiente Local (GameForge GSID 1)
 
 * **Compilação:** requer **JDK 25 LTS** e **Maven 3.9+**.
-* **Banco de Dados:** utilize as configurações de exemplo locais (`127.0.0.1`, porta `3306`, usuário `LostAcademyGroup`, senha `LostAcademyGroup`) nos arquivos `database.properties` ou ajuste para sua instância local (schemas `aionclassic_ls`, `aionclassic_cs`, `aionclassic_gs`).
+* **Banco de Dados:** os arquivos `database.properties` utilizam credenciais genéricas de referência (`127.0.0.1`, porta `3306`, usuário `LostAcademyGroup`, senha `LostAcademyGroup`). Para credenciais locais privadas, renomeie `Emulador - Produto Final/Config/config-example.json` para `config.json` (fallback automático protegido pelo `.gitignore`).
 * **Serviços Padrão Ativos:** `ChatServer` (`10241`), `LoginServer` (`2106`) e `GameServer-GameForge` (`7777` — GSID 1).
 * **Cliente Local e `version.dll`:** compile conforme [`Código Fonte - Version.dll/README.md`](../Ferramentas%20e%20Documentos/C%C3%B3digos%20bin64/C%C3%B3digo%20Fonte%20-%20Version.dll/README.md) e consulte [`Patch final - Client 5.0/README.md`](../Ferramentas%20e%20Documentos/Patch%20final%20-%20Client%205.0/README.md).
 

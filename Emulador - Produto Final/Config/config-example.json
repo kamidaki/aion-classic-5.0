@@ -23,18 +23,56 @@
   },
   "database": {
     "auto_read_properties": true,
+    "url": "jdbc:mysql://127.0.0.1:3306/aionclassic_cs?serverTimezone=&characterEncoding=UTF-8",
     "host": "127.0.0.1",
     "port": 3306,
     "user": "LostAcademyGroup",
     "password": "LostAcademyGroup",
-    "database": "aionclassic_gs",
+    "database": "aionclassic_cs",
     "properties_file": "",
     "label": "",
     "color": ""
   },
   "databases": {
+    "cs": {
+      "auto_read_properties": true,
+      "url": "jdbc:mysql://127.0.0.1:3306/aionclassic_cs?serverTimezone=&characterEncoding=UTF-8",
+      "host": "127.0.0.1",
+      "port": 3306,
+      "user": "LostAcademyGroup",
+      "password": "LostAcademyGroup",
+      "database": "aionclassic_cs",
+      "properties_file": "ChatServer/config/network/database.properties",
+      "label": "Chat Server",
+      "color": "#00CED1"
+    },
+    "ls": {
+      "auto_read_properties": true,
+      "url": "jdbc:mysql://127.0.0.1:3306/aionclassic_ls?serverTimezone=&characterEncoding=UTF-8",
+      "host": "127.0.0.1",
+      "port": 3306,
+      "user": "LostAcademyGroup",
+      "password": "LostAcademyGroup",
+      "database": "aionclassic_ls",
+      "properties_file": "LoginServer/config/network/database.properties",
+      "label": "Login Server",
+      "color": "#FFD700"
+    },
+    "gameforge": {
+      "auto_read_properties": true,
+      "url": "jdbc:mysql://127.0.0.1:3306/aionclassic_gs?serverTimezone=&characterEncoding=UTF-8",
+      "host": "127.0.0.1",
+      "port": 3306,
+      "user": "LostAcademyGroup",
+      "password": "LostAcademyGroup",
+      "database": "aionclassic_gs",
+      "properties_file": "GameServer-GameForge/config/network/database.properties",
+      "label": "GameForge DB (GSID 1)",
+      "color": "#38bdf8"
+    },
     "remake": {
       "auto_read_properties": true,
+      "url": "jdbc:mysql://127.0.0.1:3306/aionclassic_gs2?serverTimezone=&characterEncoding=UTF-8",
       "host": "127.0.0.1",
       "port": 3306,
       "user": "LostAcademyGroup",
@@ -46,6 +84,7 @@
     },
     "battleroyale": {
       "auto_read_properties": true,
+      "url": "jdbc:mysql://127.0.0.1:3306/aionclassic_gs3?serverTimezone=&characterEncoding=UTF-8",
       "host": "127.0.0.1",
       "port": 3306,
       "user": "LostAcademyGroup",
@@ -54,39 +93,6 @@
       "properties_file": "GameServer-BattleRoyale/config/network/database.properties",
       "label": "BattleRoyale DB (GSID 3)",
       "color": "#f97316"
-    },
-    "gameforge": {
-      "auto_read_properties": true,
-      "host": "127.0.0.1",
-      "port": 3306,
-      "user": "LostAcademyGroup",
-      "password": "LostAcademyGroup",
-      "database": "aionclassic_gs",
-      "properties_file": "GameServer-GameForge/config/network/database.properties",
-      "label": "GameForge DB (GSID 1)",
-      "color": "#38bdf8"
-    },
-    "ls": {
-      "auto_read_properties": true,
-      "host": "127.0.0.1",
-      "port": 3306,
-      "user": "LostAcademyGroup",
-      "password": "LostAcademyGroup",
-      "database": "aionclassic_ls",
-      "properties_file": "LoginServer/config/network/database.properties",
-      "label": "Login Server",
-      "color": "#FFD700"
-    },
-    "cs": {
-      "auto_read_properties": true,
-      "host": "127.0.0.1",
-      "port": 3306,
-      "user": "LostAcademyGroup",
-      "password": "LostAcademyGroup",
-      "database": "aionclassic_cs",
-      "properties_file": "ChatServer/config/network/database.properties",
-      "label": "Chat Server",
-      "color": "#00CED1"
     }
   },
   "servers": {

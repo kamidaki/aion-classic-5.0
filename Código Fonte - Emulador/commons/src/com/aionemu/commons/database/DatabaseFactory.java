@@ -1,10 +1,12 @@
 package com.aionemu.commons.database;
 
+import java.nio.file.Path;
 import java.sql.Connection;
 import java.sql.SQLException;
 
 import javax.sql.DataSource;
 
+import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.aionemu.commons.configs.DatabaseConfig;
@@ -13,29 +15,153 @@ import com.zaxxer.hikari.HikariDataSource;
 import com.zaxxer.hikari.pool.HikariPool;
 
 /**
+ * Gerenciador centralizado do pool de conexões JDBC (HikariCP) compartilhado por todos os servidores
+ * (ChatServer, LoginServer e GameServers).
+ * <p>
+ * Ordem de prioridade obrigatória na inicialização:
+ * <ol>
+ * <li><b>Tentativa 1 (Primária):</b> {@code database.properties} carregado em {@link DatabaseConfig}.</li>
+ * <li><b>Tentativa 2 (Fallback):</b> {@code Emulador - Produto Final/Config/config.json}.</li>
+ * </ol>
+ * As fontes nunca são mescladas e jamais há dois pools ativos simultaneamente.
+ *
  * @author Lost Academy Team & Durak
  */
 public class DatabaseFactory {
 
+	private static final Logger log = LoggerFactory.getLogger(DatabaseFactory.class);
+
+	public static final String SOURCE_PROPERTIES = "database.properties";
+	public static final String SOURCE_CONFIG_JSON = "Config/config.json";
+
+	@FunctionalInterface
+	interface PoolConnector {
+
+		DataSource connect(DatabaseConnectionProfile profile) throws Exception;
+	}
+
 	/**
 	 * Connection Pool holds all connections - Idle or Active
 	 */
-	private static DataSource dataSource;
+	private static volatile DataSource dataSource;
+	private static volatile String activeSource;
+	private static volatile String activeTargetDescription;
 
 	public synchronized static void init() {
+		init(null);
+	}
+
+	/**
+	 * Inicializa o pool de conexões utilizando a ordem de prioridade:
+	 * {@code database.properties} -> fallback {@code Config/config.json}.
+	 *
+	 * @param serverKey identificador da instância ({@code cs}, {@code ls}, {@code gameforge}, {@code remake}, {@code battleroyale})
+	 */
+	public synchronized static void init(String serverKey) {
+		initWithConnector(serverKey, null, DatabaseFactory::createAndVerifyHikariPool);
+	}
+
+	static synchronized void initWithConnector(String serverKey, Path explicitConfigJsonPath, PoolConnector connector) {
 		if (dataSource != null) {
 			return;
 		}
 
-		HikariConfig config = new HikariConfig();
-		config.setJdbcUrl(DatabaseConfig.DATABASE_URL);
-		config.setUsername(DatabaseConfig.DATABASE_USER);
-		config.setPassword(DatabaseConfig.DATABASE_PASSWORD);
-		config.setMaximumPoolSize(DatabaseConfig.DATABASE_CONNECTIONS_MAX);
-		if (DatabaseConfig.DATABASE_CONNECTIONS_MIN > 0 && DatabaseConfig.DATABASE_CONNECTIONS_MIN <= DatabaseConfig.DATABASE_CONNECTIONS_MAX) {
-			config.setMinimumIdle(DatabaseConfig.DATABASE_CONNECTIONS_MIN);
+		DatabaseConnectionProfile primaryProfile = new DatabaseConnectionProfile(
+			SOURCE_PROPERTIES,
+			serverKey,
+			DatabaseConfig.DATABASE_URL,
+			DatabaseConfig.DATABASE_USER,
+			DatabaseConfig.DATABASE_PASSWORD
+		);
+
+		String primaryFailure;
+		if (!primaryProfile.isComplete()) {
+			primaryFailure = "arquivo ausente, vazio ou propriedades obrigatórias faltando (" + primaryProfile.missingFieldsDescription() + ")";
+			log.warn("[Database] Tentativa 1 ({}) ignorada: {}. Acionando fallback para {}...",
+				SOURCE_PROPERTIES, primaryFailure, SOURCE_CONFIG_JSON);
+		} else {
+			log.info("[Database] Tentativa 1 (primária): conectando via {}...", primaryProfile.describeSanitized());
+			try {
+				DataSource pool = connector.connect(primaryProfile);
+				dataSource = pool;
+				activeSource = SOURCE_PROPERTIES;
+				activeTargetDescription = primaryProfile.describeSanitized();
+				log.info("[Database] Conexão estabelecida com sucesso usando a fonte primária: {}.", activeTargetDescription);
+				return;
+			} catch (Throwable t) {
+				primaryFailure = formatRootCause(t, primaryProfile.password());
+				log.warn("[Database] Falha na Tentativa 1 ({}): {}. Acionando fallback para {}...",
+					primaryProfile.describeSanitized(), primaryFailure, SOURCE_CONFIG_JSON);
+			}
 		}
-		config.setConnectionTimeout(DatabaseConfig.DATABASE_TIMEOUT);
+
+		// Tentativa 2 (Fallback completo e isolado): Emulador - Produto Final/Config/config.json
+		DatabaseFallbackConfigLoader.LoadResult fallbackLoad = DatabaseFallbackConfigLoader.load(
+			serverKey,
+			explicitConfigJsonPath,
+			DatabaseConfig.DATABASE_URL
+		);
+
+		if (!fallbackLoad.success()) {
+			String secondaryFailure = fallbackLoad.errorMessage();
+			String fullDiag = buildDualFailureMessage(primaryProfile, primaryFailure, null, secondaryFailure);
+			log.error("[Database] {}", fullDiag);
+			throw new IllegalStateException(fullDiag);
+		}
+
+		DatabaseConnectionProfile fallbackProfile = fallbackLoad.profile();
+		log.info("[Database] Tentativa 2 (fallback): conectando via {}...", fallbackProfile.describeSanitized());
+		try {
+			DataSource pool = connector.connect(fallbackProfile);
+			dataSource = pool;
+			activeSource = SOURCE_CONFIG_JSON;
+			activeTargetDescription = fallbackProfile.describeSanitized();
+			log.info("[Database] Conexão estabelecida com sucesso usando a fonte de fallback: {}.", activeTargetDescription);
+		} catch (Throwable t) {
+			String secondaryFailure = formatRootCause(t, fallbackProfile.password());
+			String fullDiag = buildDualFailureMessage(primaryProfile, primaryFailure, fallbackProfile, secondaryFailure);
+			log.error("[Database] {}", fullDiag);
+			throw new IllegalStateException(fullDiag, t);
+		}
+	}
+
+	private static DataSource createAndVerifyHikariPool(DatabaseConnectionProfile profile) throws SQLException {
+		HikariConfig config = buildHikariConfig(profile);
+		HikariDataSource ds = null;
+		try {
+			ds = new HikariDataSource(config);
+			try (Connection con = ds.getConnection()) {
+				if (!con.isValid(3)) {
+					throw new SQLException("Conexão obtida do pool não passou na validação isValid(3).");
+				}
+			}
+			return ds;
+		} catch (Throwable t) {
+			closeQuietly(ds);
+			if (t instanceof SQLException sqlEx) {
+				throw sqlEx;
+			}
+			throw new SQLException(formatRootCause(t, profile.password()), t);
+		}
+	}
+
+	static HikariConfig buildHikariConfig(DatabaseConnectionProfile profile) {
+		HikariConfig config = new HikariConfig();
+		config.setJdbcUrl(profile.url());
+		config.setUsername(profile.user());
+		config.setPassword(profile.password());
+
+		int maxPoolSize = DatabaseConfig.DATABASE_CONNECTIONS_MAX > 0 ? DatabaseConfig.DATABASE_CONNECTIONS_MAX : 5;
+		config.setMaximumPoolSize(maxPoolSize);
+
+		int minIdle = DatabaseConfig.DATABASE_CONNECTIONS_MIN;
+		if (minIdle > 0 && minIdle <= maxPoolSize) {
+			config.setMinimumIdle(minIdle);
+		}
+
+		int connectionTimeout = DatabaseConfig.DATABASE_TIMEOUT >= 250 ? DatabaseConfig.DATABASE_TIMEOUT : 30000;
+		config.setConnectionTimeout(connectionTimeout);
+
 		if (DatabaseConfig.DATABASE_MAX_LIFETIME >= 30000) {
 			config.setMaxLifetime(DatabaseConfig.DATABASE_MAX_LIFETIME);
 		}
@@ -45,7 +171,7 @@ public class DatabaseFactory {
 		if (DatabaseConfig.DATABASE_KEEPALIVE >= 10000) {
 			config.setKeepaliveTime(DatabaseConfig.DATABASE_KEEPALIVE);
 		}
-		config.setValidationTimeout(3000);
+		config.setValidationTimeout(Math.min(3000, connectionTimeout));
 
 		// Performance optimizations for MySQL / MariaDB over network
 		config.addDataSourceProperty("cachePrepStmts", "true");
@@ -60,9 +186,65 @@ public class DatabaseFactory {
 		config.addDataSourceProperty("maintainTimeStats", "false");
 		config.addDataSourceProperty("tcpKeepAlive", "true");
 		config.addDataSourceProperty("tcpNoDelay", "true");
+		return config;
+	}
 
-		dataSource = new HikariDataSource(config);
+	private static String buildDualFailureMessage(
+		DatabaseConnectionProfile primaryProfile,
+		String primaryFailure,
+		DatabaseConnectionProfile fallbackProfile,
+		String secondaryFailure
+	) {
+		String primaryDesc = primaryProfile.isComplete() ? primaryProfile.describeSanitized() : SOURCE_PROPERTIES;
+		String fallbackDesc = fallbackProfile != null ? fallbackProfile.describeSanitized() : SOURCE_CONFIG_JSON;
+		return "Falha ao inicializar conexão com o banco de dados MySQL em todas as fontes configuradas. "
+			+ "Tentativa 1 (" + primaryDesc + "): " + primaryFailure + " | "
+			+ "Tentativa 2 (" + fallbackDesc + "): " + secondaryFailure + ". "
+			+ "Verifique o serviço MySQL e as credenciais em database.properties ou Emulador - Produto Final/Config/config.json.";
+	}
 
+	private static String formatRootCause(Throwable t, String secretPassword) {
+		Throwable root = t;
+		while (root.getCause() != null && root.getCause() != root) {
+			root = root.getCause();
+		}
+		String type = root.getClass().getSimpleName();
+		String msg = DatabaseConnectionProfile.sanitizeMessage(root.getMessage(), secretPassword);
+		return type + ": " + msg;
+	}
+
+	private static void closeQuietly(DataSource ds) {
+		if (ds instanceof AutoCloseable closeable) {
+			try {
+				closeable.close();
+			} catch (Exception ignored) {
+				// Ignora falha ao encerrar pool parcialmente inicializado
+			}
+		}
+	}
+
+	/**
+	 * Encerra o pool ativo com segurança (útil em shutdown e testes automatizados).
+	 */
+	public synchronized static void shutdown() {
+		closeQuietly(dataSource);
+		dataSource = null;
+		activeSource = null;
+		activeTargetDescription = null;
+	}
+
+	/**
+	 * @return nome da fonte de configuração ativa ({@code database.properties} ou {@code Config/config.json}), ou {@code null} se não inicializado
+	 */
+	public static String getActiveSource() {
+		return activeSource;
+	}
+
+	/**
+	 * @return descrição sanitizada da conexão ativa (sem senha)
+	 */
+	public static String getActiveTargetDescription() {
+		return activeTargetDescription;
 	}
 
 	/**
@@ -70,10 +252,14 @@ public class DatabaseFactory {
 	 * @see HikariDataSource#getConnection()
 	 */
 	public static Connection getConnection() throws SQLException {
-		Connection con = dataSource.getConnection();
+		DataSource current = dataSource;
+		if (current == null) {
+			throw new SQLException("DatabaseFactory não foi inicializado.");
+		}
+		Connection con = current.getConnection();
 
 		if (!con.getAutoCommit()) {
-			LoggerFactory.getLogger(DatabaseFactory.class).error("Connection was not in auto-commit mode.", new IllegalStateException());
+			log.error("Connection was not in auto-commit mode.", new IllegalStateException());
 			con.setAutoCommit(true);
 		}
 

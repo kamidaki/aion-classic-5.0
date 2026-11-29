@@ -27,7 +27,7 @@ class ChatServer {
 
 		Config.load();
 		com.aionemu.commons.network.GeoIPFilterService.load();
-		DatabaseFactory.init();
+		DatabaseFactory.init("cs");
 		IdFactory.getInstance();
 		GameServerService.getInstance();
 		ChatService.getInstance();

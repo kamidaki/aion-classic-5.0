@@ -28,7 +28,7 @@ Para reportar problemas de segurança:
 
 ## 3. Diretrizes de Segurança do Repositório
 
-* **Sem Credenciais Reais no Repositório:** `database.properties`, `network.properties` e `config.json` utilizam exclusivamente valores locais de exemplo (`127.0.0.1:3306`, usuário/senha `LostAcademyGroup`). Credenciais reais, tokens e chaves privadas nunca devem ser submetidos.
+* **Sem Credenciais Reais no Repositório:** `database.properties`, `network.properties` e `config-example.json` utilizam exclusivamente valores locais de exemplo (`127.0.0.1:3306`, usuário/senha `LostAcademyGroup`). O arquivo local `Emulador - Produto Final/Config/config.json`, credenciais reais, tokens e chaves privadas nunca devem ser submetidos.
 * **Isolamento de Rede Local:** Painel de controle e endpoints administrativos locais devem permanecer restritos ao loopback (`127.0.0.1`).
 * **Validação de Rede NIO e GeoIP:** `GeoIPFilterService` e deserializadores de pacotes mantêm verificação estrita de limites de buffer.
 * **Registro de Vulnerabilidades Mitigadas:** Consulte [`Ferramentas e Documentos/docs/AUDITORIA_VULNERABILIDADES.md`](../Ferramentas%20e%20Documentos/docs/AUDITORIA_VULNERABILIDADES.md).

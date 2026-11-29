@@ -81,27 +81,59 @@ Toda implementação deve ser **idêntica à referência oficial Gameforge**, se
 │   └── docs/                                 # Relatórios de auditoria, PRs, vulnerabilidades e validação final
 ```
 
-Por padrão de distribuição e inicialização (`Emulador - Produto Final/Config/config.json`), **apenas o GameServer GameForge (`GSID 1`)** permanece habilitado em conjunto com `ChatServer` e `LoginServer`.
+Por padrão de distribuição e inicialização (`Emulador - Produto Final/Config/config-example.json`), **apenas o GameServer GameForge (`GSID 1`)** permanece habilitado em conjunto com `ChatServer` e `LoginServer`.
 
 ---
 
-## Requisitos, Configuração Local e Compilação
+## Requisitos, Configuração de Banco de Dados e Compilação
 
 ### Pré-requisitos
 - **Java Development Kit (JDK) 25 LTS** (compilação configurada com `<maven.compiler.release>25</maven.compiler.release>`).
 - **Apache Maven 3.9+**.
-- **MySQL 8.x** ou **MariaDB 10.x** em execução local.
+- **MySQL 8.x** ou **MariaDB 10.x** em execução local ou na rede configurada.
 
-### Configuração de Desenvolvimento Local (Exemplo Padrão)
-Os arquivos `database.properties` e `Emulador - Produto Final/Config/config.json` utilizam exclusivamente valores de exemplo para ambiente local:
+### Arquitetura de Configuração do Banco de Dados e Fallback Automático
 
-- **Host:** `127.0.0.1`
-- **Porta:** `3306`
-- **Usuário:** `LostAcademyGroup`
-- **Senha:** `LostAcademyGroup`
+Todos os servidores Java (`ChatServer`, `LoginServer`, `GameServer-GameForge`, `GameServer-Remake` e `GameServer-BattleRoyale`) e o launcher desktop em Rust (`Aion Classic - EMULADOR.exe`) utilizam uma estratégia unificada com **duas fontes de configuração**, sempre respeitando rigorosamente esta ordem de prioridade:
+
+1. **Primeira tentativa (fonte primária):** `config/network/database.properties` de cada servidor.
+   - Os arquivos `database.properties` distribuídos no repositório permanecem versionados exclusivamente com credenciais genéricas de referência (`127.0.0.1:3306`, usuário `LostAcademyGroup`, senha `LostAcademyGroup`, preservando o schema de cada servidor: `aionclassic_cs`, `aionclassic_ls`, `aionclassic_gs`, `aionclassic_gs2`, `aionclassic_gs3`).
+2. **Segunda tentativa (fallback automático):** `Emulador - Produto Final/Config/config.json`.
+   - Arquivo estritamente **local e privado** (ignorado pelo `.gitignore`, jamais versionado no GitHub).
+   - Acionado automaticamente durante a inicialização do pool HikariCP (`DatabaseFactory`) sempre que `database.properties` estiver ausente, vazio, incompleto ou falhar na conexão/autenticação com o MySQL.
+   - As credenciais da fonte de fallback são utilizadas integralmente e de forma isolada, sem jamais misturar usuário de uma fonte com senha de outra e sem manter dois pools simultâneos.
+
+### Instalação e Configuração das Credenciais Locais (Obrigatório)
+
+Antes de iniciar o emulador com suas próprias credenciais MySQL:
+
+1. Acesse a pasta:
+   ```text
+   Emulador - Produto Final/Config/
+   ```
+2. Renomeie (ou copie, mantendo `config-example.json` intacto para futuras atualizações do repositório) o arquivo:
+   ```text
+   config-example.json  --->  config.json
+   ```
+3. Abra `Emulador - Produto Final/Config/config.json` e configure suas credenciais MySQL (`url`, `host`, `port`, `user`, `password`) nos blocos `database` e `databases`.
+4. **Nunca publique ou adicione `Config/config.json` ao controle de versão.** O arquivo já está protegido pelo `.gitignore` raiz, enquanto `config-example.json` permanece intacto como modelo público.
 
 > [!IMPORTANT]
-> Essas credenciais destinam-se **unicamente ao ambiente local de exemplo e desenvolvimento** — nunca utilize usuário/senha padrão em ambientes expostos em rede ou produção.
+> As credenciais genéricas presentes em `database.properties` e `config-example.json` (`127.0.0.1:3306`, usuário `LostAcademyGroup`, senha `LostAcademyGroup`) destinam-se **unicamente a ambiente local de exemplo e desenvolvimento** — nunca utilize credenciais padrão em ambientes expostos em rede ou produção.
+
+### Como Iniciar os Servidores e Comportamento do Launcher Rust
+
+- **Via Launcher Desktop (`Emulador - Produto Final/Aion Classic - EMULADOR.exe`):**
+  - O executável Rust lê `Config/config.json` automaticamente. Caso `Config/config.json` ainda não exista, carrega `Config/config-example.json` apenas em modo leitura (sem criar ou sobrescrever arquivos `database.properties`) e exibe aviso orientando a renomeação para `config.json`.
+  - Na verificação de banco e na orquestração prévia de schemas/migrations, o launcher aplica exatamente a mesma prioridade dos servidores Java (`database.properties` -> fallback `Config/config.json`).
+  - A ordem de inicialização automática é: `ChatServer` (`10241`) -> `LoginServer` (`2106`) -> `GameServer-GameForge` (`7777`).
+- **Via Linha de Comando (Individual):**
+  - Execute cada servidor a partir do respectivo diretório em `Emulador - Produto Final/<Servidor>` utilizando o runtime em `../Config/java-deployment/bin/java.exe` e classpath `./libs/*`. Cada instância resolve automaticamente `../Config/config.json` caso a tentativa primária em `database.properties` falhe.
+
+### Diagnóstico de Falhas de Conexão
+
+- Os logs de inicialização dos servidores Java e do launcher Rust informam explicitamente qual fonte conectou (`database.properties` ou `Config/config.json`) e o alvo JDBC sanitizado, **nunca exibindo senhas ou tokens**.
+- Caso ambas as tentativas falhem, o sistema registra uma mensagem unificada de erro identificando separadamente a causa da **Tentativa 1 (`database.properties`)** e da **Tentativa 2 (`Config/config.json`)** (incluindo orientação caso `Config/config.json` ainda não tenha sido criado a partir de `config-example.json`).
 
 ### Compilação Maven
 Defina `JAVA_HOME` apontando para o JDK 25 antes de executar o Maven:

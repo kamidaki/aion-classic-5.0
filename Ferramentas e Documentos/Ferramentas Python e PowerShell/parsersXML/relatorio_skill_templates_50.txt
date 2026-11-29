@@ -1,0 +1,35 @@
+skill_templates canonizado pelo client_skills 5.0 (duration, cooldown, delayId, activation, skilltype).
+29 templates mudam. Por campo: {'activation': 28, 'cooldown': 1}
+activation: {('CHARGE', 'ACTIVE'): 28}
+skilltype: {}
+
+    id  nome                              mudancas
+ 22095                                    activation CHARGE->ACTIVE
+ 22098                                    activation CHARGE->ACTIVE
+ 22101                                    activation CHARGE->ACTIVE
+ 22104                                    activation CHARGE->ACTIVE
+ 22107                                    activation CHARGE->ACTIVE
+ 22110                                    activation CHARGE->ACTIVE
+ 22113                                    activation CHARGE->ACTIVE
+ 22116                                    activation CHARGE->ACTIVE
+ 22119                                    activation CHARGE->ACTIVE
+ 22122                                    activation CHARGE->ACTIVE
+ 22125                                    activation CHARGE->ACTIVE
+ 22128                                    activation CHARGE->ACTIVE
+ 22220                                    activation CHARGE->ACTIVE
+ 22223                                    activation CHARGE->ACTIVE
+ 22266                                    activation CHARGE->ACTIVE
+ 22269                                    activation CHARGE->ACTIVE
+ 22272                                    activation CHARGE->ACTIVE
+ 22275                                    activation CHARGE->ACTIVE
+ 22298                                    activation CHARGE->ACTIVE
+ 22301                                    activation CHARGE->ACTIVE
+ 22304                                    activation CHARGE->ACTIVE
+ 22307                                    activation CHARGE->ACTIVE
+ 22310                                    activation CHARGE->ACTIVE
+ 22313                                    activation CHARGE->ACTIVE
+ 22347                                    activation CHARGE->ACTIVE
+ 22350                                    activation CHARGE->ACTIVE
+ 22353                                    activation CHARGE->ACTIVE
+ 22356                                    activation CHARGE->ACTIVE
+ 50052                                    cooldown 2400->0

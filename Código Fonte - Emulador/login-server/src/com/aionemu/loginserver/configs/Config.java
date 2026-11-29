@@ -97,6 +97,7 @@ public class Config {
 	 * Load configs from files.
 	 */
 	public static void load() {
+		DatabaseConfig.resetCredentials();
 		Set<String> unusedProperties = ConfigurableProcessor.process(loadProperties(), Config.class, CommonsConfig.class, DatabaseConfig.class, GeoFirewallConfig.class);
 		if (!unusedProperties.isEmpty()) {
 			removePropertiesUsedInLogbackXml(unusedProperties);
