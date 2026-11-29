@@ -490,6 +490,32 @@ impl Default for RootConfig {
     }
 }
 
+impl ServerConfig {
+    /// Returns true when this entry represents a GameServer instance (as opposed to core `chat`/`login`).
+    pub fn is_gameserver(&self, key: &str) -> bool {
+        self.gsid.is_some() || (key != "chat" && key != "login")
+    }
+
+    /// Formats the JVM Xms/Xmx heap bounds configured in `jvm_args` for display.
+    pub fn jvm_heap_summary(&self) -> String {
+        let mut xms = None;
+        let mut xmx = None;
+        for arg in &self.jvm_args {
+            if let Some(v) = arg.strip_prefix("-Xms") {
+                xms = Some(v.to_string());
+            } else if let Some(v) = arg.strip_prefix("-Xmx") {
+                xmx = Some(v.to_string());
+            }
+        }
+        match (xms, xmx) {
+            (Some(a), Some(b)) => format!("Xms {} / Xmx {}", a, b),
+            (None, Some(b)) => format!("Xmx {}", b),
+            (Some(a), None) => format!("Xms {}", a),
+            (None, None) => "Padrão JVM".to_string(),
+        }
+    }
+}
+
 impl RootConfig {
     /// Synchronizes all `DatabaseSettings` fields from their `url` property (when `url` is present).
     pub fn sync_databases_from_urls(&mut self) {
@@ -504,6 +530,104 @@ impl RootConfig {
         self.database.sync_url_from_fields();
         for db in self.databases.values_mut() {
             db.sync_url_from_fields();
+        }
+    }
+
+    /// Returns server keys in canonical boot/display order:
+    /// `chat` -> `login` -> all GameServers sorted by `(gsid, key)`.
+    /// When `only_enabled` is true, strictly filters by `enabled == true` from `Config/config.json`.
+    pub fn ordered_server_keys(&self, only_enabled: bool) -> Vec<String> {
+        let mut result = Vec::with_capacity(self.servers.len());
+
+        for core_key in ["chat", "login"] {
+            if let Some(sc) = self.servers.get(core_key) {
+                if !only_enabled || sc.enabled {
+                    result.push(core_key.to_string());
+                }
+            }
+        }
+
+        let mut gs_entries: Vec<(u32, String)> = self
+            .servers
+            .iter()
+            .filter(|(k, sc)| {
+                k.as_str() != "chat"
+                    && k.as_str() != "login"
+                    && (!only_enabled || sc.enabled)
+            })
+            .map(|(k, sc)| (sc.gsid.unwrap_or(u32::MAX), k.clone()))
+            .collect();
+
+        gs_entries.sort_by(|a, b| a.0.cmp(&b.0).then_with(|| a.1.cmp(&b.1)));
+        for (_, k) in gs_entries {
+            result.push(k);
+        }
+
+        result
+    }
+
+    /// Returns all GameServer keys where `enabled == true`, sorted by `(gsid, key)`.
+    pub fn enabled_gameserver_keys(&self) -> Vec<String> {
+        self.ordered_server_keys(true)
+            .into_iter()
+            .filter(|k| {
+                self.servers
+                    .get(k)
+                    .map(|sc| sc.is_gameserver(k))
+                    .unwrap_or(false)
+            })
+            .collect()
+    }
+
+    /// Resolves the database key in `config.databases` associated with a server key.
+    pub fn resolve_server_db_key(&self, srv_key: &str) -> String {
+        match srv_key {
+            "chat" => "cs".to_string(),
+            "login" => "ls".to_string(),
+            other => {
+                if self.databases.contains_key(other) {
+                    other.to_string()
+                } else {
+                    "gs".to_string()
+                }
+            }
+        }
+    }
+
+    /// Resolves the MySQL schema name for a given server key directly from `config.databases`.
+    pub fn resolve_server_db_name(&self, srv_key: &str) -> String {
+        let db_key = self.resolve_server_db_key(srv_key);
+        if let Some(db_cfg) = self.databases.get(&db_key) {
+            if let Some((_, _, _, _, db)) = db_cfg.resolved_params() {
+                return db;
+            }
+            if !db_cfg.database.trim().is_empty() {
+                return db_cfg.database.clone();
+            }
+        }
+        match srv_key {
+            "chat" => "aionclassic_cs".to_string(),
+            "login" => "aionclassic_ls".to_string(),
+            "remake" => "aionclassic_gs2".to_string(),
+            "battleroyale" => "aionclassic_gs3".to_string(),
+            _ => "aionclassic_gs".to_string(),
+        }
+    }
+
+    /// Resolves the default TCP port for a given server key.
+    pub fn resolve_server_port(&self, srv_key: &str) -> Option<u16> {
+        if let Some(sc) = self.servers.get(srv_key) {
+            if sc.management_port.is_some() {
+                return sc.management_port;
+            }
+        }
+        match srv_key {
+            "chat" => Some(10241),
+            "login" => Some(2106),
+            "gameforge" | "game" => Some(7777),
+            "remake" => Some(7778),
+            "battleroyale" => Some(7779),
+            _ => None,
         }
     }
 }

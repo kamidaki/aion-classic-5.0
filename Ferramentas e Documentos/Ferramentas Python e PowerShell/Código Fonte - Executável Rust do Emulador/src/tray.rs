@@ -4,7 +4,8 @@ use std::sync::Arc;
 use windows_sys::Win32::Foundation::{HWND, LPARAM, LRESULT, POINT, WPARAM};
 use windows_sys::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows_sys::Win32::UI::Shell::{
-    Shell_NotifyIconW, NIF_ICON, NIF_MESSAGE, NIF_TIP, NIM_ADD, NIM_DELETE, NIM_MODIFY, NOTIFYICONDATAW,
+    Shell_NotifyIconW, NIF_ICON, NIF_MESSAGE, NIF_TIP, NIM_ADD, NIM_DELETE, NIM_MODIFY,
+    NOTIFYICONDATAW,
 };
 use windows_sys::Win32::UI::WindowsAndMessaging::*;
 
@@ -18,6 +19,7 @@ static IS_TRAY_REGISTERED: AtomicBool = AtomicBool::new(false);
 pub struct TrayManager {
     hwnd: HWND,
     nid: NOTIFYICONDATAW,
+    last_tooltip: String,
 }
 
 unsafe impl Send for TrayManager {}
@@ -56,7 +58,8 @@ unsafe extern "system" fn tray_wnd_proc(
             let hmenu = CreatePopupMenu();
 
             let item_open: Vec<u16> = "Abrir Painel Completo\0".encode_utf16().collect();
-            let item_compact: Vec<u16> = "Alternar Modo Compacto (Mini Widget)\0".encode_utf16().collect();
+            let item_compact: Vec<u16> =
+                "Alternar Modo Compacto (Mini Widget)\0".encode_utf16().collect();
             let item_exit: Vec<u16> = "Encerrar Emulador\0".encode_utf16().collect();
 
             AppendMenuW(hmenu, MF_STRING, ID_TRAY_OPEN, item_open.as_ptr());
@@ -105,8 +108,21 @@ impl TrayManager {
 
             let hinstance = GetModuleHandleW(std::ptr::null());
             let class_name: Vec<u16> = "AionClassicEmuTrayClass\0".encode_utf16().collect();
-            
-            let mut hicon = LoadIconW(hinstance, 1 as *const u16);
+
+            // Load exact native small icon size (DPI-aware) from multi-resolution .ico resource
+            let small_w = GetSystemMetrics(SM_CXSMICON).max(16);
+            let small_h = GetSystemMetrics(SM_CYSMICON).max(16);
+            let mut hicon = LoadImageW(
+                hinstance,
+                1 as *const u16,
+                IMAGE_ICON,
+                small_w,
+                small_h,
+                LR_SHARED,
+            ) as HICON;
+            if hicon == 0 {
+                hicon = LoadIconW(hinstance, 1 as *const u16);
+            }
             if hicon == 0 {
                 hicon = LoadIconW(0, 32512 as *const u16); // IDI_APPLICATION
             }
@@ -153,23 +169,34 @@ impl TrayManager {
             nid.uCallbackMessage = WM_TRAYICON;
             nid.hIcon = hicon;
 
-            let initial_tip = "Emulador Rust\nIniciando servidores...";
+            let initial_tip = "Aion Classic - EMULADOR\nIniciando painel...";
             let tip_utf16: Vec<u16> = initial_tip.encode_utf16().collect();
             let copy_len = tip_utf16.len().min(127);
             nid.szTip[..copy_len].copy_from_slice(&tip_utf16[..copy_len]);
 
             let res = Shell_NotifyIconW(NIM_ADD, &nid);
             if res == 0 {
-                eprintln!("WARN: [Tray] Initial Shell_NotifyIconW returned 0, attempting fallback...");
+                eprintln!(
+                    "WARN: [Tray] Initial Shell_NotifyIconW returned 0, attempting fallback..."
+                );
             }
 
             IS_TRAY_REGISTERED.store(true, Ordering::SeqCst);
 
-            Ok(Self { hwnd, nid })
+            Ok(Self {
+                hwnd,
+                nid,
+                last_tooltip: initial_tip.to_string(),
+            })
         }
     }
 
+    /// Updates tray tooltip ONLY when text actually changed (eliminates redundant Shell IPC spam).
     pub fn update_tooltip(&mut self, text: &str) {
+        if self.last_tooltip == text {
+            return;
+        }
+        self.last_tooltip = text.to_string();
         unsafe {
             let tip_utf16: Vec<u16> = text.encode_utf16().collect();
             let mut nid = self.nid;

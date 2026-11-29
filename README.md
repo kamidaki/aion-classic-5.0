@@ -124,9 +124,10 @@ Antes de iniciar o emulador com suas próprias credenciais MySQL:
 ### Como Iniciar os Servidores e Comportamento do Launcher Rust
 
 - **Via Launcher Desktop (`Emulador - Produto Final/Aion Classic - EMULADOR.exe`):**
-  - O executável Rust lê `Config/config.json` automaticamente. Caso `Config/config.json` ainda não exista, carrega `Config/config-example.json` apenas em modo leitura (sem criar ou sobrescrever arquivos `database.properties`) e exibe aviso orientando a renomeação para `config.json`.
+  - O executável Rust lê `Config/config.json` automaticamente com inicialização assíncrona de alta performance (sem bloqueio de abertura por MySQL ou varredura síncrona de processos) e perfil persistente do WebView2. Caso `Config/config.json` ainda não exista, carrega `Config/config-example.json` apenas em modo leitura (sem criar ou sobrescrever arquivos `database.properties`) e exibe aviso orientando a renomeação para `config.json`.
+  - O controle de quais GameServers permanecem ativos é feito **exclusivamente** pela propriedade `"enabled": true` / `false` no bloco `servers` de `Config/config.json` (editável diretamente no arquivo ou pela aba **Arquitetura & Portas** do painel, com recarregamento em tempo real). Ao habilitar 1, 2 ou mais GameServers, o orquestrador prepara automaticamente os bancos/migrations e registra os respectivos GSIDs no `LoginServer`, sem nenhuma etapa manual adicional.
   - Na verificação de banco e na orquestração prévia de schemas/migrations, o launcher aplica exatamente a mesma prioridade dos servidores Java (`database.properties` -> fallback `Config/config.json`).
-  - A ordem de inicialização automática é: `ChatServer` (`10241`) -> `LoginServer` (`2106`) -> `GameServer-GameForge` (`7777`).
+  - A ordem de inicialização automática é: `ChatServer` (`10241`) -> `LoginServer` (`2106`) -> GameServers habilitados em ordem de GSID (padrão Open Source: `GameServer-GameForge` na porta `7777`).
 - **Via Linha de Comando (Individual):**
   - Execute cada servidor a partir do respectivo diretório em `Emulador - Produto Final/<Servidor>` utilizando o runtime em `../Config/java-deployment/bin/java.exe` e classpath `./libs/*`. Cada instância resolve automaticamente `../Config/config.json` caso a tentativa primária em `database.properties` falhe.
 

@@ -1,45 +1,38 @@
 #![recursion_limit = "512"]
 #![windows_subsystem = "windows"]
+
 mod config;
 mod db_manager;
 mod job_object;
 mod logs;
-mod single_instance;
 mod properties_manager;
+mod single_instance;
 mod supervisor;
 mod tray;
 mod ui;
 mod webview;
-use properties_manager::PropertiesManager;
+
 use config::{load_config, resolve_and_load_config, resolve_config_save_path};
 use db_manager::DbManagerMulti;
 use job_object::JobObjectGuard;
 use logs::LogCenter;
+use properties_manager::PropertiesManager;
 use single_instance::SingleInstanceGuard;
-use supervisor::Supervisor;
+use std::collections::HashMap;
 use std::convert::Infallible;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
 use std::time::Duration;
+use supervisor::Supervisor;
 use tray::{TrayAction, TrayManager};
 use warp::Filter;
 use webview::{UserEvent, WebViewApp};
+
 fn is_port_available(port: u16) -> bool {
-    // 1. If any service is accepting connections on 127.0.0.1:port, it is occupied
-    if std::net::TcpStream::connect_timeout(
-        &std::net::SocketAddr::from(([127, 0, 0, 1], port)),
-        Duration::from_millis(60),
-    )
-    .is_ok()
-    {
-        return false;
-    }
-    // 2. Test binding to 127.0.0.1
     let l_local = match std::net::TcpListener::bind(("127.0.0.1", port)) {
         Ok(l) => l,
         Err(_) => return false,
     };
-    // 3. Test binding to 0.0.0.0 to prevent any wildcard port conflicts
     let l_all = match std::net::TcpListener::bind(("0.0.0.0", port)) {
         Ok(l) => l,
         Err(_) => {
@@ -51,6 +44,7 @@ fn is_port_available(port: u16) -> bool {
     drop(l_all);
     true
 }
+
 fn find_available_http_port(preferred: u16, max_attempts: u16) -> u16 {
     for offset in 0..max_attempts {
         let candidate = preferred.saturating_add(offset);
@@ -60,26 +54,31 @@ fn find_available_http_port(preferred: u16, max_attempts: u16) -> u16 {
     }
     preferred
 }
+
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let _ = std::fs::create_dir_all("logs");
     std::panic::set_hook(Box::new(|info| {
         let msg = format!("[PANIC] {:?}\n", info);
         let _ = std::fs::write("logs/panic.log", &msg);
     }));
+
     if let Ok(exe_path) = std::env::current_exe() {
         if let Some(parent) = exe_path.parent() {
             let _ = std::env::set_current_dir(parent);
         }
     }
-    // 1. Windows Job Object: guarantees all child Java processes die when launcher exits or crashes
+
+    // 1. Windows Job Object: guarantees all child Java processes terminate with the launcher
     let _job_guard = JobObjectGuard::init();
-    // 2. Strict Single Instance Protection via Global/Local Named Mutex & Process Scan
+
+    // 2. Strict Single Instance Protection (leak-free Named Mutex guard)
     let _instance_guard = match SingleInstanceGuard::acquire("Aion Classic - EMULADOR") {
         Some(g) => g,
         None => {
             std::process::exit(0);
         }
     };
+
     let loaded_cfg = resolve_and_load_config();
     if loaded_cfg.config_json_exists {
         println!(
@@ -89,17 +88,16 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     } else if loaded_cfg.loaded_from_example {
         eprintln!(
             "[AVISO] Config/config.json não encontrado. Usando Config/config-example.json como referência somente leitura. \
-            Renomeie Config/config-example.json para Config/config.json e configure suas credenciais MySQL."
+             Renomeie Config/config-example.json para Config/config.json e configure suas credenciais MySQL."
         );
     } else {
         eprintln!(
             "[AVISO] Config/config.json não encontrado. Usando padrões genéricos em memória. \
-            Renomeie Config/config-example.json para Config/config.json para configurar credenciais locais de fallback."
+             Renomeie Config/config-example.json para Config/config.json para configurar credenciais locais de fallback."
         );
     }
+
     let mut cfg = loaded_cfg.config;
-    // Dynamic HTTP Port Allocation: If preferred port is in use (e.g. by another emulator like Florensia),
-    // automatically find and bind the next free port.
     let preferred_http_port = cfg.gui.http_port;
     let actual_http_port = find_available_http_port(preferred_http_port, 100);
     if actual_http_port != preferred_http_port {
@@ -111,24 +109,42 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         println!("[OK] Painel web alocado na porta: {}", actual_http_port);
     }
     cfg.gui.http_port = actual_http_port;
+
+    let win_width = cfg.gui.window_width;
+    let win_height = cfg.gui.window_height;
+
     let log_center = LogCenter::new(
         cfg.launcher.clean_archived_logs_days,
         &cfg.paths.login_server_log_dir,
         &cfg.paths.game_server_log_dir,
         &cfg.paths.chat_server_log_dir,
     );
-    let db_manager = DbManagerMulti::new(&cfg.databases, Some(&cfg.database), loaded_cfg.config_json_exists);
-    let supervisor = Supervisor::new(cfg.clone(), log_center.clone(), db_manager.clone());
-    // 2. Initialize Tokio Runtime for background services
+
+    // Zero-blocking lazy DB manager & Supervisor (window opens immediately without waiting on MySQL/process scan!)
+    let db_manager =
+        DbManagerMulti::new_lazy(&cfg.databases, Some(&cfg.database), loaded_cfg.config_json_exists);
+    let supervisor = Supervisor::new(
+        cfg.clone(),
+        log_center.clone(),
+        db_manager.clone(),
+        loaded_cfg.active_path,
+        loaded_cfg.config_json_exists,
+    );
+
+    // Compact Tokio multi-thread runtime (4 worker threads is ample for local launcher IPC/UI)
     let rt = tokio::runtime::Builder::new_multi_thread()
+        .worker_threads(4)
         .enable_all()
         .build()?;
+    let rt_handle = rt.handle().clone();
     let _rt_guard = rt.enter();
-    // 3. Initialize WebView App on main thread
+
+    // Initialize WebView App on main thread
     let webview_app = WebViewApp::new();
     let proxy = webview_app.get_proxy();
     let is_shutting_down = Arc::new(AtomicBool::new(false));
-    // 4. Initialize Windows System Tray
+
+    // Initialize Windows System Tray
     let proxy_for_tray = proxy.clone();
     let sup_for_tray = supervisor.clone();
     let tray_manager_arc = Arc::new(parking_lot::Mutex::new(
@@ -144,13 +160,16 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 let prx = proxy_for_tray.clone();
                 tokio::spawn(async move {
                     s.graceful_shutdown().await;
-                    tokio::time::sleep(Duration::from_millis(600)).await;
+                    tokio::time::sleep(Duration::from_millis(400)).await;
                     let _ = prx.send_event(UserEvent::ExitProcess);
                 });
             }
         }))
         .expect("Failed to initialize Windows System Tray"),
     ));
+
+    let (ready_tx, ready_rx) = std::sync::mpsc::sync_channel::<u16>(1);
+
     let sup_clone = supervisor.clone();
     let cfg_clone = cfg.clone();
     let log_center_clone = log_center.clone();
@@ -158,18 +177,44 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let is_shutting_down_bg = is_shutting_down.clone();
     let proxy_for_web = proxy.clone();
     let db_for_routes = db_manager.clone();
+
     rt.spawn(async move {
-        sup_clone.spawn_crash_monitor();
-        sup_clone.spawn_metrics_sampler();
-        // Auto-start servers sequentially if enabled in config (Chat -> 5s -> Login -> 5s -> Game)
-        if cfg_clone.launcher.auto_start_servers_on_launch {
-            let s = sup_clone.clone();
+        // Background startup pipeline (runs concurrently AFTER window is already open!)
+        {
+            let sup_boot = sup_clone.clone();
+            let lc_boot = log_center_clone.clone();
+            let db_boot = db_for_routes.clone();
+            let auto_start = cfg_clone.launcher.auto_start_servers_on_launch;
             tokio::spawn(async move {
-                tokio::time::sleep(Duration::from_millis(1500)).await;
-                s.start_all_servers_sequentially().await;
+                // 1. Clean expired log files in background
+                let lc_clean = lc_boot.clone();
+                tokio::task::spawn_blocking(move || lc_clean.cleanup_old_logs());
+
+                // 2. Purge orphaned Java processes in background (fast, non-blocking)
+                let sup_orphan = sup_boot.clone();
+                let _ = tokio::task::spawn_blocking(move || sup_orphan.ensure_orphans_purged_once())
+                    .await;
+
+                // 3. Warm enabled MySQL pools in parallel + populate initial summary cache
+                let db_warm = db_boot.clone();
+                let cfg_live = sup_boot.get_config();
+                tokio::task::spawn_blocking(move || {
+                    db_warm.warm_enabled_databases(&cfg_live);
+                    let _ = db_warm.get_all_summaries();
+                });
+
+                // 4. Auto-start enabled servers sequentially if configured
+                if auto_start {
+                    tokio::time::sleep(Duration::from_millis(800)).await;
+                    sup_boot.start_all_servers_sequentially().await;
+                }
             });
         }
-        // Periodic tray tooltip updater (1s interval)
+
+        sup_clone.spawn_crash_monitor();
+        sup_clone.spawn_metrics_sampler();
+
+        // Deduplicated tray tooltip updater (only calls Shell_NotifyIconW when text changes)
         let sup_for_tip = sup_clone.clone();
         let is_shutting_down_tip = is_shutting_down_bg.clone();
         tokio::spawn(async move {
@@ -182,7 +227,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 tray_manager_for_tooltip.lock().update_tooltip(&tip_text);
             }
         });
-        // Set up Warp web dashboard routes
+
         let sup_filter = {
             let s = sup_clone.clone();
             warp::any().map(move || s.clone())
@@ -191,35 +236,51 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let lc = log_center_clone.clone();
             warp::any().map(move || lc.clone())
         };
+        let db_filter = {
+            let db = db_for_routes.clone();
+            warp::any().map(move || db.clone())
+        };
+
         // Route: GET / -> Dashboard HTML
         let index_route = warp::path::end().map(|| warp::reply::html(ui::HTML_DASHBOARD));
-        // Route: GET /api/metrics -> Full state JSON with metrics
+
+        // Route: GET /api/metrics -> Instant lock-free/in-memory JSON state (<0.1ms)
         let metrics_route = warp::path!("api" / "metrics")
             .and(warp::get())
             .and(sup_filter.clone())
-            .map(|sup: Supervisor| {
-                let state = sup.get_dashboard_state();
-                warp::reply::json(&state)
-            });
-        // Route: GET /api/players -> Online players list from MySQL
+            .map(|sup: Supervisor| warp::reply::json(&sup.get_dashboard_state()));
+
+        // Route: GET /api/players -> Online players across active GameServers (offloaded)
         let players_route = warp::path!("api" / "players")
             .and(warp::get())
             .and(sup_filter.clone())
-            .map(|sup: Supervisor| {
-                let players = sup.get_online_players();
-                warp::reply::json(&players)
+            .and_then(|sup: Supervisor| async move {
+                let players = tokio::task::spawn_blocking(move || sup.get_online_players())
+                    .await
+                    .unwrap_or_default();
+                Ok::<_, Infallible>(warp::reply::json(&players))
             });
-        // Route: GET /api/logs?server=all -> Centralized JSON recent logs
+
+        // Route: GET /api/logs?server=all&since_id=0 -> Supports incremental fetch!
         let logs_route = warp::path!("api" / "logs")
             .and(warp::get())
-            .and(warp::query::<std::collections::HashMap<String, String>>())
+            .and(warp::query::<HashMap<String, String>>())
             .and(log_filter)
-            .map(|params: std::collections::HashMap<String, String>, lc: LogCenter| {
+            .map(|params: HashMap<String, String>, lc: LogCenter| {
                 let srv = params.get("server").map(|s| s.as_str());
-                let entries = lc.get_recent_entries(250, srv, None);
+                let since_id = params
+                    .get("since_id")
+                    .and_then(|v| v.parse::<u64>().ok())
+                    .unwrap_or(0);
+                let entries = if since_id > 0 {
+                    lc.get_entries_since(since_id, 250, srv, None)
+                } else {
+                    lc.get_recent_entries(250, srv, None)
+                };
                 warp::reply::json(&entries)
             });
-        // Route: POST /api/control/:server/:action -> Control server (start, stop, restart)
+
+        // Route: POST /api/control/:server/:action
         let control_route = warp::path!("api" / "control" / String / String)
             .and(warp::post())
             .and(sup_filter.clone())
@@ -243,7 +304,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                         let s = sup.clone();
                         tokio::spawn(async move {
                             s.graceful_shutdown().await;
-                            tokio::time::sleep(Duration::from_secs(5)).await;
+                            tokio::time::sleep(Duration::from_secs(3)).await;
                             s.start_all_servers_sequentially().await;
                         });
                         Ok(())
@@ -258,7 +319,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                     Err(e) => Ok::<_, Infallible>(warp::reply::json(&serde_json::json!({ "status": "error", "message": e }))),
                 }
             });
-        // Route: POST /api/shutdown -> Synchronous Graceful shutdown trigger
+
+        // Route: POST /api/shutdown
         let is_shutting_down_api = is_shutting_down_bg.clone();
         let sup_shutdown_api = sup_clone.clone();
         let proxy_api = proxy_for_web.clone();
@@ -272,7 +334,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                     if !flag.swap(true, Ordering::SeqCst) {
                         sup.graceful_shutdown().await;
                         tokio::spawn(async move {
-                            tokio::time::sleep(Duration::from_millis(800)).await;
+                            tokio::time::sleep(Duration::from_millis(500)).await;
                             let _ = prx.send_event(UserEvent::ExitProcess);
                         });
                     }
@@ -282,7 +344,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                     })))
                 }
             });
-        // Route: POST /api/window/fullscreen -> Toggle Native Fullscreen
+
         let proxy_fs = proxy_for_web.clone();
         let fullscreen_route = warp::path!("api" / "window" / "fullscreen")
             .and(warp::post())
@@ -290,7 +352,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 let _ = proxy_fs.send_event(UserEvent::ToggleFullscreen);
                 warp::reply::json(&serde_json::json!({ "status": "ok" }))
             });
-        // Route: POST /api/ui/compact -> Toggle Native Compact Mode
+
         let proxy_compact = proxy_for_web.clone();
         let compact_route = warp::path!("api" / "ui" / "compact")
             .and(warp::post())
@@ -298,7 +360,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 let _ = proxy_compact.send_event(UserEvent::ToggleCompactMode);
                 warp::reply::json(&serde_json::json!({ "status": "ok" }))
             });
-        // Route: POST /api/window/hide -> Hide window to tray
+
         let proxy_hide = proxy_for_web.clone();
         let hide_route = warp::path!("api" / "window" / "hide")
             .and(warp::post())
@@ -306,7 +368,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 let _ = proxy_hide.send_event(UserEvent::HideDashboard);
                 warp::reply::json(&serde_json::json!({ "status": "ok" }))
             });
-        // Route: POST /api/window/drag -> Drag window
+
         let proxy_drag = proxy_for_web.clone();
         let drag_route = warp::path!("api" / "window" / "drag")
             .and(warp::post())
@@ -314,46 +376,49 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 let _ = proxy_drag.send_event(UserEvent::DragWindow);
                 warp::reply::json(&serde_json::json!({ "status": "ok" }))
             });
-        // Route: GET /api/config -> Read config.json (or config-example.json in read-only mode)
+
+        // Route: GET /api/config -> Syncs external disk edits first and returns live config
         let config_get_route = warp::path!("api" / "config")
             .and(warp::get())
-            .map(|| {
+            .and(sup_filter.clone())
+            .map(|sup: Supervisor| {
+                sup.sync_config_from_disk_if_changed();
                 let save_path = resolve_config_save_path();
                 let current_cfg = load_config(&save_path.to_string_lossy());
                 warp::reply::json(&current_cfg)
             });
-        // Route: POST /api/config -> Save config.json (never overwriting versioned database.properties)
+
+        // Route: POST /api/config -> Persists Config/config.json AND hot-reloads Supervisor & DB pools immediately!
         let config_post_route = warp::path!("api" / "config")
             .and(warp::post())
             .and(warp::body::json::<crate::config::RootConfig>())
-            .map(|new_cfg: crate::config::RootConfig| {
+            .and(sup_filter.clone())
+            .map(|new_cfg: crate::config::RootConfig, sup: Supervisor| {
                 let save_path = resolve_config_save_path();
                 match crate::config::save_config(&save_path.to_string_lossy(), &new_cfg) {
                     Ok(_) => {
+                        sup.reload_config(new_cfg, true);
                         warp::reply::json(&serde_json::json!({
                             "status": "ok",
-                            "message": "Configurações salvas em Config/config.json com sucesso! (database.properties preservado intacto)"
+                            "message": "Configurações salvas e aplicadas em tempo real em Config/config.json!"
                         }))
                     }
-                    Err(e) => {
-                        warp::reply::json(&serde_json::json!({
-                            "status": "error",
-                            "message": format!("Erro ao salvar Config/config.json: {}", e)
-                        }))
-                    }
+                    Err(e) => warp::reply::json(&serde_json::json!({
+                        "status": "error",
+                        "message": format!("Erro ao salvar Config/config.json: {}", e)
+                    })),
                 }
             });
-        // Database Studio Endpoints (MySQL)
-        let db_filter = {
-            let db = db_for_routes.clone();
-            warp::any().map(move || db.clone())
-        };
-        // GET /api/db/schema
+
+        // --- Database Studio Endpoints (offloaded via spawn_blocking to never stall Warp async workers) ---
         let db_schema_route = warp::path!("api" / "db" / "schema")
             .and(warp::get())
             .and(db_filter.clone())
-            .map(|db: DbManagerMulti| {
-                match db.get_all_databases_schema() {
+            .and_then(|db: DbManagerMulti| async move {
+                let res = tokio::task::spawn_blocking(move || db.get_all_databases_schema())
+                    .await
+                    .unwrap_or_else(|e| Err(e.to_string()));
+                let reply = match res {
                     Ok(databases) => {
                         let total_tables: usize = databases.iter().map(|d| d.table_count).sum();
                         warp::reply::json(&serde_json::json!({
@@ -363,96 +428,135 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                         }))
                     }
                     Err(e) => warp::reply::json(&serde_json::json!({ "status": "error", "message": e })),
-                }
+                };
+                Ok::<_, Infallible>(reply)
             });
-        // GET /api/db/table/:table/rows
+
         let db_rows_route = warp::path!("api" / "db" / "table" / String / "rows")
             .and(warp::get())
-            .and(warp::query::<std::collections::HashMap<String, String>>())
+            .and(warp::query::<HashMap<String, String>>())
             .and(db_filter.clone())
-            .map(|table: String, params: std::collections::HashMap<String, String>, db: DbManagerMulti| {
-                let db_id = params.get("db").map(|s| s.as_str());
-                let page = params.get("page").and_then(|p| p.parse::<usize>().ok()).unwrap_or(1);
-                let limit = params.get("limit").and_then(|l| l.parse::<usize>().ok()).unwrap_or(50);
-                let search = params.get("search").map(|s| s.as_str());
-                let sort_col = params.get("sort").map(|s| s.as_str());
-                let sort_order = params.get("order").map(|s| s.as_str());
-                match db.get_table_data(db_id, &table, page, limit, search, sort_col, sort_order) {
+            .and_then(|table: String, params: HashMap<String, String>, db: DbManagerMulti| async move {
+                let res = tokio::task::spawn_blocking(move || {
+                    let db_id = params.get("db").map(|s| s.as_str());
+                    let page = params.get("page").and_then(|p| p.parse::<usize>().ok()).unwrap_or(1);
+                    let limit = params.get("limit").and_then(|l| l.parse::<usize>().ok()).unwrap_or(50);
+                    let search = params.get("search").map(|s| s.as_str());
+                    let sort_col = params.get("sort").map(|s| s.as_str());
+                    let sort_order = params.get("order").map(|s| s.as_str());
+                    db.get_table_data(db_id, &table, page, limit, search, sort_col, sort_order)
+                })
+                .await
+                .unwrap_or_else(|e| Err(e.to_string()));
+
+                let reply = match res {
                     Ok(data) => warp::reply::json(&serde_json::json!({ "status": "ok", "data": data })),
                     Err(e) => warp::reply::json(&serde_json::json!({ "status": "error", "message": e })),
-                }
+                };
+                Ok::<_, Infallible>(reply)
             });
-        // POST /api/db/table/:table/row (Insert)
+
         let db_insert_route = warp::path!("api" / "db" / "table" / String / "row")
             .and(warp::post())
-            .and(warp::query::<std::collections::HashMap<String, String>>())
-            .and(warp::body::json::<std::collections::HashMap<String, serde_json::Value>>())
+            .and(warp::query::<HashMap<String, String>>())
+            .and(warp::body::json::<HashMap<String, serde_json::Value>>())
             .and(db_filter.clone())
-            .map(|table: String, params: std::collections::HashMap<String, String>, body: std::collections::HashMap<String, serde_json::Value>, db: DbManagerMulti| {
-                let db_id = params.get("db").map(|s| s.as_str());
-                match db.insert_row(db_id, &table, &body) {
+            .and_then(|table: String, params: HashMap<String, String>, body: HashMap<String, serde_json::Value>, db: DbManagerMulti| async move {
+                let res = tokio::task::spawn_blocking(move || {
+                    let db_id = params.get("db").map(|s| s.as_str());
+                    db.insert_row(db_id, &table, &body)
+                })
+                .await
+                .unwrap_or_else(|e| Err(e.to_string()));
+                let reply = match res {
                     Ok(id) => warp::reply::json(&serde_json::json!({ "status": "ok", "inserted_id": id })),
                     Err(e) => warp::reply::json(&serde_json::json!({ "status": "error", "message": e })),
-                }
+                };
+                Ok::<_, Infallible>(reply)
             });
-        // PUT /api/db/table/:table/row (Update)
+
         #[derive(serde::Deserialize)]
         struct UpdateRowPayload {
             db: Option<String>,
-            pk: std::collections::HashMap<String, serde_json::Value>,
-            updates: std::collections::HashMap<String, serde_json::Value>,
+            pk: HashMap<String, serde_json::Value>,
+            updates: HashMap<String, serde_json::Value>,
         }
         let db_update_route = warp::path!("api" / "db" / "table" / String / "row")
             .and(warp::put())
             .and(warp::body::json::<UpdateRowPayload>())
             .and(db_filter.clone())
-            .map(|table: String, payload: UpdateRowPayload, db: DbManagerMulti| {
-                match db.update_row(payload.db.as_deref(), &table, &payload.pk, &payload.updates) {
+            .and_then(|table: String, payload: UpdateRowPayload, db: DbManagerMulti| async move {
+                let res = tokio::task::spawn_blocking(move || {
+                    db.update_row(payload.db.as_deref(), &table, &payload.pk, &payload.updates)
+                })
+                .await
+                .unwrap_or_else(|e| Err(e.to_string()));
+                let reply = match res {
                     Ok(count) => warp::reply::json(&serde_json::json!({ "status": "ok", "rows_affected": count })),
                     Err(e) => warp::reply::json(&serde_json::json!({ "status": "error", "message": e })),
-                }
+                };
+                Ok::<_, Infallible>(reply)
             });
-        // DELETE /api/db/table/:table/row (Delete)
+
         #[derive(serde::Deserialize)]
         struct DeleteRowPayload {
             db: Option<String>,
-            pk: std::collections::HashMap<String, serde_json::Value>,
+            pk: HashMap<String, serde_json::Value>,
         }
         let db_delete_route = warp::path!("api" / "db" / "table" / String / "row")
             .and(warp::delete())
             .and(warp::body::json::<DeleteRowPayload>())
             .and(db_filter.clone())
-            .map(|table: String, payload: DeleteRowPayload, db: DbManagerMulti| {
-                match db.delete_row(payload.db.as_deref(), &table, &payload.pk) {
+            .and_then(|table: String, payload: DeleteRowPayload, db: DbManagerMulti| async move {
+                let res = tokio::task::spawn_blocking(move || {
+                    db.delete_row(payload.db.as_deref(), &table, &payload.pk)
+                })
+                .await
+                .unwrap_or_else(|e| Err(e.to_string()));
+                let reply = match res {
                     Ok(count) => warp::reply::json(&serde_json::json!({ "status": "ok", "rows_affected": count })),
                     Err(e) => warp::reply::json(&serde_json::json!({ "status": "error", "message": e })),
-                }
+                };
+                Ok::<_, Infallible>(reply)
             });
-        // POST /api/db/table/:table/truncate
+
         let db_truncate_table_route = warp::path!("api" / "db" / "table" / String / "truncate")
             .and(warp::post())
-            .and(warp::query::<std::collections::HashMap<String, String>>())
+            .and(warp::query::<HashMap<String, String>>())
             .and(db_filter.clone())
-            .map(|table: String, params: std::collections::HashMap<String, String>, db: DbManagerMulti| {
-                let db_id = params.get("db").map(|s| s.as_str());
-                match db.truncate_table(db_id, &table) {
-                    Ok(_) => warp::reply::json(&serde_json::json!({ "status": "ok", "message": format!("Tabela '{}' limpa.", table) })),
+            .and_then(|table: String, params: HashMap<String, String>, db: DbManagerMulti| async move {
+                let tbl_name = table.clone();
+                let res = tokio::task::spawn_blocking(move || {
+                    let db_id = params.get("db").map(|s| s.as_str());
+                    db.truncate_table(db_id, &table)
+                })
+                .await
+                .unwrap_or_else(|e| Err(e.to_string()));
+                let reply = match res {
+                    Ok(_) => warp::reply::json(&serde_json::json!({ "status": "ok", "message": format!("Tabela '{}' limpa.", tbl_name) })),
                     Err(e) => warp::reply::json(&serde_json::json!({ "status": "error", "message": e })),
-                }
+                };
+                Ok::<_, Infallible>(reply)
             });
-        // POST /api/db/clean_all
+
         let db_clean_all_route = warp::path!("api" / "db" / "clean_all")
             .and(warp::post())
-            .and(warp::query::<std::collections::HashMap<String, String>>())
+            .and(warp::query::<HashMap<String, String>>())
             .and(db_filter.clone())
-            .map(|params: std::collections::HashMap<String, String>, db: DbManagerMulti| {
-                let db_id = params.get("db").map(|s| s.as_str());
-                match db.clean_all_tables(db_id) {
+            .and_then(|params: HashMap<String, String>, db: DbManagerMulti| async move {
+                let res = tokio::task::spawn_blocking(move || {
+                    let db_id = params.get("db").map(|s| s.as_str());
+                    db.clean_all_tables(db_id)
+                })
+                .await
+                .unwrap_or_else(|e| Err(e.to_string()));
+                let reply = match res {
                     Ok(tables) => warp::reply::json(&serde_json::json!({ "status": "ok", "cleaned_tables": tables })),
                     Err(e) => warp::reply::json(&serde_json::json!({ "status": "error", "message": e })),
-                }
+                };
+                Ok::<_, Infallible>(reply)
             });
-        // POST /api/db/query
+
         #[derive(serde::Deserialize)]
         struct RawSqlPayload {
             db: Option<String>,
@@ -462,31 +566,43 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             .and(warp::post())
             .and(warp::body::json::<RawSqlPayload>())
             .and(db_filter.clone())
-            .map(|payload: RawSqlPayload, db: DbManagerMulti| {
-                match db.execute_query(payload.db.as_deref(), &payload.sql) {
+            .and_then(|payload: RawSqlPayload, db: DbManagerMulti| async move {
+                let res = tokio::task::spawn_blocking(move || {
+                    db.execute_query(payload.db.as_deref(), &payload.sql)
+                })
+                .await
+                .unwrap_or_else(|e| Err(e.to_string()));
+                let reply = match res {
                     Ok(result) => warp::reply::json(&serde_json::json!({ "status": "ok", "result": result })),
                     Err(e) => warp::reply::json(&serde_json::json!({ "status": "error", "message": e })),
-                }
+                };
+                Ok::<_, Infallible>(reply)
             });
-        // GET /api/db/check?db=cs
+
         let db_check_route = warp::path!("api" / "db" / "check")
             .and(warp::get())
-            .and(warp::query::<std::collections::HashMap<String, String>>())
+            .and(warp::query::<HashMap<String, String>>())
             .and(db_filter.clone())
-            .map(|params: std::collections::HashMap<String, String>, db: DbManagerMulti| {
-                let db_id = params.get("db").map(|s| s.as_str()).unwrap_or("cs");
-                let res = db.check_database(db_id);
-                warp::reply::json(&serde_json::json!({ "status": "ok", "data": res }))
+            .and_then(|params: HashMap<String, String>, db: DbManagerMulti| async move {
+                let res = tokio::task::spawn_blocking(move || {
+                    let db_id = params.get("db").map(|s| s.as_str()).unwrap_or("cs");
+                    db.check_database(db_id)
+                })
+                .await
+                .unwrap();
+                Ok::<_, Infallible>(warp::reply::json(&serde_json::json!({ "status": "ok", "data": res })))
             });
-        // GET /api/db/check_all
+
         let db_check_all_route = warp::path!("api" / "db" / "check_all")
             .and(warp::get())
             .and(db_filter.clone())
-            .map(|db: DbManagerMulti| {
-                let list = db.check_all_databases();
-                warp::reply::json(&serde_json::json!({ "status": "ok", "databases": list }))
+            .and_then(|db: DbManagerMulti| async move {
+                let list = tokio::task::spawn_blocking(move || db.check_all_databases())
+                    .await
+                    .unwrap_or_default();
+                Ok::<_, Infallible>(warp::reply::json(&serde_json::json!({ "status": "ok", "databases": list })))
             });
-        // POST /api/db/create
+
         #[derive(serde::Deserialize)]
         struct CreateDbPayload {
             db: String,
@@ -495,34 +611,35 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             .and(warp::post())
             .and(warp::body::json::<CreateDbPayload>())
             .and(db_filter.clone())
-            .map(|payload: CreateDbPayload, db: DbManagerMulti| {
-                match db.create_database(&payload.db) {
+            .and_then(|payload: CreateDbPayload, db: DbManagerMulti| async move {
+                let res = tokio::task::spawn_blocking(move || db.create_database(&payload.db))
+                    .await
+                    .unwrap_or_else(|e| Err(e.to_string()));
+                let reply = match res {
                     Ok(count) => warp::reply::json(&serde_json::json!({
                         "status": "ok",
                         "tables_created": count,
                         "message": format!("Banco de dados e {} tabelas criados com sucesso!", count)
                     })),
                     Err(e) => warp::reply::json(&serde_json::json!({ "status": "error", "message": e })),
-                }
+                };
+                Ok::<_, Infallible>(reply)
             });
-        // --- Properties Manager Endpoints ---
-        let cfg_prop_filter = {
-            let c = cfg_clone.clone();
-            warp::any().map(move || c.clone())
-        };
-        // GET /api/properties/list
+
+        // --- Properties Manager Endpoints (reads live Supervisor config!) ---
         let prop_list_route = warp::path!("api" / "properties" / "list")
             .and(warp::get())
-            .and(cfg_prop_filter.clone())
-            .map(|cfg: crate::config::RootConfig| {
-                let files = PropertiesManager::list_files(&cfg.servers);
+            .and(sup_filter.clone())
+            .map(|sup: Supervisor| {
+                let live_cfg = sup.get_config();
+                let files = PropertiesManager::list_files(&live_cfg.servers);
                 warp::reply::json(&serde_json::json!({ "status": "ok", "files": files }))
             });
-        // GET /api/properties/file?path=...&server=...
+
         let prop_file_route = warp::path!("api" / "properties" / "file")
             .and(warp::get())
-            .and(warp::query::<std::collections::HashMap<String, String>>())
-            .map(|params: std::collections::HashMap<String, String>| {
+            .and(warp::query::<HashMap<String, String>>())
+            .map(|params: HashMap<String, String>| {
                 let path = params.get("path").map(|s| s.as_str()).unwrap_or("");
                 let server_id = params.get("server").map(|s| s.as_str());
                 match PropertiesManager::read_file(path, server_id) {
@@ -530,11 +647,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                     Err(e) => warp::reply::json(&serde_json::json!({ "status": "error", "message": e })),
                 }
             });
-        // POST /api/properties/save
+
         #[derive(serde::Deserialize)]
         struct SavePropertyPayload {
             path: String,
-            updates: std::collections::HashMap<String, String>,
+            updates: HashMap<String, String>,
         }
         let prop_save_route = warp::path!("api" / "properties" / "save")
             .and(warp::post())
@@ -550,25 +667,35 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                     Err(e) => warp::reply::json(&serde_json::json!({ "status": "error", "message": e })),
                 }
             });
-        // POST /api/db/orchestrate
-        let sup_db_orch = sup_clone.clone();
-        let cfg_db_orch = cfg_clone.clone();
+
+        // POST /api/db/orchestrate (reads live Supervisor config & runs offloaded)
         let log_db_orch = log_center_clone.clone();
         let db_orchestrate_route = warp::path!("api" / "db" / "orchestrate")
             .and(warp::post())
-            .map(move || {
-                let sup = sup_db_orch.clone();
-                let cfg = cfg_db_orch.clone();
+            .and(sup_filter.clone())
+            .and_then(move |sup: Supervisor| {
                 let log = log_db_orch.clone();
-                match sup.db_manager().prepare_databases_orchestration(&cfg, &log) {
-                    Ok(_) => warp::reply::json(&serde_json::json!({
-                        "status": "ok",
-                        "message": "Preparação e migração automática de todos os bancos concluída com sucesso!"
-                    })),
-                    Err(e) => warp::reply::json(&serde_json::json!({ "status": "error", "message": e })),
+                async move {
+                    sup.sync_config_from_disk_if_changed();
+                    let cfg = sup.get_config();
+                    let db = sup.db_manager().clone();
+                    let res = tokio::task::spawn_blocking(move || {
+                        db.prepare_databases_orchestration(&cfg, &log)
+                    })
+                    .await
+                    .unwrap_or_else(|e| Err(e.to_string()));
+                    let reply = match res {
+                        Ok(_) => warp::reply::json(&serde_json::json!({
+                            "status": "ok",
+                            "message": "Preparação e migração automática de todos os bancos concluída com sucesso!"
+                        })),
+                        Err(e) => warp::reply::json(&serde_json::json!({ "status": "error", "message": e })),
+                    };
+                    Ok::<_, Infallible>(reply)
                 }
             });
-                let core_routes = index_route
+
+        let core_routes = index_route
             .or(compact_route)
             .or(hide_route)
             .or(drag_route)
@@ -599,52 +726,57 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             .or(db_orchestrate_route)
             .boxed();
 
-        let cfg_routes = config_get_route
-            .or(config_post_route)
-            .boxed();
+        let cfg_routes = config_get_route.or(config_post_route).boxed();
 
-        let routes = core_routes
-            .or(prop_routes)
-            .or(db_routes)
-            .or(cfg_routes);
+        let routes = core_routes.or(prop_routes).or(db_routes).or(cfg_routes);
 
         let port = cfg_clone.gui.http_port;
-        let server_fut = warp::serve(routes).bind(([127, 0, 0, 1], port));
-        println!("[OK] Servidor web Warp ativo em http://127.0.0.1:{}/", port);
+        let (bound_addr, server_fut) = warp::serve(routes).bind_ephemeral(([127, 0, 0, 1], port));
+        let actual_bound_port = bound_addr.port();
+        println!(
+            "[OK] Servidor web Warp ativo em http://127.0.0.1:{}/",
+            actual_bound_port
+        );
+        let _ = ready_tx.send(actual_bound_port);
         server_fut.await;
     });
-    // 6. Wait until local web server is bound and accepting connections
-    let dashboard_url = format!("http://127.0.0.1:{}/", cfg.gui.http_port);
-    let target_addr = format!("127.0.0.1:{}", cfg.gui.http_port);
-    let mut _bound = false;
-    for _ in 0..100 {
-        if std::net::TcpStream::connect(&target_addr).is_ok() {
-            _bound = true;
-            break;
-        }
-        std::thread::sleep(Duration::from_millis(50));
-    }
+
+    // Zero-sleep instant readiness signal from Warp bind
+    let bound_port = ready_rx
+        .recv_timeout(Duration::from_secs(3))
+        .unwrap_or(cfg.gui.http_port);
+    let dashboard_url = format!("http://127.0.0.1:{}/", bound_port);
+
     let sup_for_cleanup = supervisor.clone();
-    webview_app.run(dashboard_url, move || {
+    let rt_handle_cleanup = rt_handle.clone();
+    webview_app.run(dashboard_url, win_width, win_height, move || {
         let s = sup_for_cleanup.clone();
-        tokio::runtime::Runtime::new().unwrap().block_on(async {
+        rt_handle_cleanup.block_on(async {
             s.graceful_shutdown().await;
         });
     });
+
     Ok(())
 }
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
     #[test]
     fn test_dynamic_port_allocation() {
         let initial_port = find_available_http_port(18080, 50);
-        // Bind the port with a dummy listener to simulate another process (like Florensia) taking it
-        let dummy = std::net::TcpListener::bind(("127.0.0.1", initial_port)).expect("Should bind free port");
-        // Now finding the next available port must skip initial_port and return next port
+        let dummy = std::net::TcpListener::bind(("127.0.0.1", initial_port))
+            .expect("Should bind free port");
         let next_port = find_available_http_port(initial_port, 50);
-        assert_ne!(next_port, initial_port, "Must find the next free port when preferred is in use");
-        assert!(next_port > initial_port, "Allocated port must be greater than or equal to preferred + 1");
+        assert_ne!(
+            next_port, initial_port,
+            "Must find the next free port when preferred is in use"
+        );
+        assert!(
+            next_port > initial_port,
+            "Allocated port must be greater than or equal to preferred + 1"
+        );
         drop(dummy);
     }
 }
