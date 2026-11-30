@@ -19,7 +19,7 @@ impl JobObjectGuard {
     pub fn init() -> Option<Self> {
         unsafe {
             let handle = CreateJobObjectW(std::ptr::null(), std::ptr::null());
-            if handle == 0 {
+            if handle.is_null() {
                 eprintln!("WARN: [JobObject] Failed to create Windows Job Object");
                 return None;
             }
@@ -54,7 +54,7 @@ impl JobObjectGuard {
 
 impl Drop for JobObjectGuard {
     fn drop(&mut self) {
-        if self.handle != 0 {
+        if !self.handle.is_null() {
             unsafe {
                 CloseHandle(self.handle);
             }

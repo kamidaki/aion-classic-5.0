@@ -25,7 +25,7 @@ use std::sync::Arc;
 use std::time::Duration;
 use supervisor::Supervisor;
 use tray::{TrayAction, TrayManager};
-use warp::Filter;
+use warp::{Filter, Reply};
 use webview::{UserEvent, WebViewApp};
 
 fn is_port_available(port: u16) -> bool {
@@ -242,7 +242,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         };
 
         // Route: GET / -> Dashboard HTML
-        let index_route = warp::path::end().map(|| warp::reply::html(ui::HTML_DASHBOARD));
+        let index_route = warp::path::end().map(|| warp::reply::html(ui::HTML_DASHBOARD).into_response());
 
         // Route: GET /api/metrics -> Instant lock-free/in-memory JSON state (<0.1ms)
         let metrics_route = warp::path!("api" / "metrics")
@@ -731,14 +731,20 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         let routes = core_routes.or(prop_routes).or(db_routes).or(cfg_routes);
 
         let port = cfg_clone.gui.http_port;
-        let (bound_addr, server_fut) = warp::serve(routes).bind_ephemeral(([127, 0, 0, 1], port));
-        let actual_bound_port = bound_addr.port();
+        let listener =
+            match tokio::net::TcpListener::bind((std::net::Ipv4Addr::LOCALHOST, port)).await {
+                Ok(l) => l,
+                Err(_) => tokio::net::TcpListener::bind((std::net::Ipv4Addr::LOCALHOST, 0))
+                    .await
+                    .expect("failed to bind Warp HTTP listener"),
+            };
+        let actual_bound_port = listener.local_addr().map(|a| a.port()).unwrap_or(port);
         println!(
             "[OK] Servidor web Warp ativo em http://127.0.0.1:{}/",
             actual_bound_port
         );
         let _ = ready_tx.send(actual_bound_port);
-        server_fut.await;
+        warp::serve(routes).incoming(listener).run().await;
     });
 
     // Zero-sleep instant readiness signal from Warp bind

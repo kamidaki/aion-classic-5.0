@@ -10,7 +10,9 @@ use std::process::Stdio;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
 use std::time::{Duration, Instant, SystemTime};
-use sysinfo::{Pid, ProcessRefreshKind, RefreshKind, System, UpdateKind};
+use sysinfo::{
+    MemoryRefreshKind, Pid, ProcessRefreshKind, ProcessesToUpdate, RefreshKind, System, UpdateKind,
+};
 use tokio::io::{AsyncBufReadExt, BufReader};
 use tokio::process::{Child, Command};
 
@@ -301,12 +303,18 @@ impl Supervisor {
     /// Minimal-overhead orphaned Java process scanner (runs in background after window opens,
     /// NEVER blocking window creation!).
     pub fn purge_orphaned_java_processes(log_center: &LogCenter) {
-        let mut sys = System::new_with_specifics(RefreshKind::new().with_processes(
-            ProcessRefreshKind::new().with_cmd(UpdateKind::OnlyIfNotSet),
-        ));
-        sys.refresh_processes_specifics(
-            ProcessRefreshKind::new().with_cmd(UpdateKind::OnlyIfNotSet),
-        );
+        let sys = match System::new_with_specifics(RefreshKind::nothing().with_processes(
+            ProcessRefreshKind::nothing().with_cmd(UpdateKind::OnlyIfNotSet),
+        )) {
+            Ok(s) => s,
+            Err(e) => {
+                log_center.push(
+                    "launcher",
+                    &format!("[Supervisor] Aviso: falha ao consultar processos do sistema: {}", e),
+                );
+                return;
+            }
+        };
 
         let my_pid = std::process::id();
         let targets = [
@@ -325,13 +333,19 @@ impl Supervisor {
             if pid.as_u32() == my_pid {
                 continue;
             }
-            let name = proc.name().to_lowercase();
+            let name = proc.name().to_string_lossy().to_lowercase();
             let is_java = name == "java.exe" || name == "javaw.exe" || name == "java";
             if !is_java {
                 continue;
             }
 
-            let cmdline = proc.cmd().join(" ").to_lowercase();
+            let cmdline = proc
+                .cmd()
+                .iter()
+                .map(|arg| arg.to_string_lossy())
+                .collect::<Vec<_>>()
+                .join(" ")
+                .to_lowercase();
             if targets.iter().any(|t| cmdline.contains(t)) {
                 log_center.push(
                     "launcher",
@@ -366,8 +380,8 @@ impl Supervisor {
             servers.insert(id.clone(), build_managed_server(id, sc, &config));
         }
 
-        let mut system = System::new();
-        system.refresh_memory_specifics(sysinfo::MemoryRefreshKind::new().with_ram());
+        let mut system = System::new().expect("Failed to initialize sysinfo::System");
+        system.refresh_memory_specifics(MemoryRefreshKind::nothing().with_ram());
 
         let mtime = std::fs::metadata(&config_path)
             .ok()
@@ -1208,11 +1222,10 @@ impl Supervisor {
 
         let (total_cpu, total_mem, login_cpu, login_mem, game_cpu, game_mem, chat_cpu, chat_mem, launcher_cpu, launcher_mem) = {
             let mut sys = self.system.lock();
-            let proc_kind = ProcessRefreshKind::new().with_cpu().with_memory();
-            for &pid_u32 in &pids_to_refresh {
-                sys.refresh_process_specifics(Pid::from_u32(pid_u32), proc_kind);
-            }
-            sys.refresh_memory_specifics(sysinfo::MemoryRefreshKind::new().with_ram());
+            let proc_kind = ProcessRefreshKind::nothing().with_cpu().with_memory();
+            let pids: Vec<Pid> = pids_to_refresh.iter().map(|&p| Pid::from_u32(p)).collect();
+            sys.refresh_processes_specifics(ProcessesToUpdate::Some(&pids), true, proc_kind);
+            sys.refresh_memory_specifics(MemoryRefreshKind::nothing().with_ram());
 
             let mut srvs = self.servers.lock();
             let mut total_cpu = 0.0f32;

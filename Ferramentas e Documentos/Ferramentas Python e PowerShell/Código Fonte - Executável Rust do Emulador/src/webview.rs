@@ -97,8 +97,8 @@ impl WebViewApp {
                     big_h,
                     LR_SHARED,
                 );
-                if hicon_big == 0 {
-                    hicon_big = LoadIconW(hinstance, 1 as *const u16) as isize;
+                if hicon_big.is_null() {
+                    hicon_big = LoadIconW(hinstance, 1 as *const u16);
                 }
 
                 let mut hicon_small = LoadImageW(
@@ -109,20 +109,20 @@ impl WebViewApp {
                     small_h,
                     LR_SHARED,
                 );
-                if hicon_small == 0 {
+                if hicon_small.is_null() {
                     hicon_small = hicon_big;
                 }
 
-                if hicon_big != 0 {
-                    SendMessageW(hwnd, WM_SETICON, ICON_BIG as usize, hicon_big);
+                if !hicon_big.is_null() {
+                    SendMessageW(hwnd, WM_SETICON, ICON_BIG as usize, hicon_big as isize);
                 }
-                if hicon_small != 0 {
-                    SendMessageW(hwnd, WM_SETICON, ICON_SMALL as usize, hicon_small);
+                if !hicon_small.is_null() {
+                    SendMessageW(hwnd, WM_SETICON, ICON_SMALL as usize, hicon_small as isize);
                 }
             }
         }
 
-        let webview = match WebViewBuilder::with_web_context(&mut web_context)
+        let webview = match WebViewBuilder::new_with_web_context(&mut web_context)
             .with_url(&url)
             .build(&window)
         {

@@ -120,11 +120,11 @@ impl TrayManager {
                 small_h,
                 LR_SHARED,
             ) as HICON;
-            if hicon == 0 {
+            if hicon.is_null() {
                 hicon = LoadIconW(hinstance, 1 as *const u16);
             }
-            if hicon == 0 {
-                hicon = LoadIconW(0, 32512 as *const u16); // IDI_APPLICATION
+            if hicon.is_null() {
+                hicon = LoadIconW(std::ptr::null_mut(), 32512 as *const u16); // IDI_APPLICATION
             }
 
             let wnd_class = WNDCLASSW {
@@ -134,8 +134,8 @@ impl TrayManager {
                 cbWndExtra: 0,
                 hInstance: hinstance,
                 hIcon: hicon,
-                hCursor: 0,
-                hbrBackground: 0,
+                hCursor: std::ptr::null_mut(),
+                hbrBackground: std::ptr::null_mut(),
                 lpszMenuName: std::ptr::null(),
                 lpszClassName: class_name.as_ptr(),
             };
@@ -151,13 +151,13 @@ impl TrayManager {
                 0,
                 0,
                 0,
-                0,
-                0,
+                std::ptr::null_mut(),
+                std::ptr::null_mut(),
                 hinstance,
                 std::ptr::null(),
             );
 
-            if hwnd == 0 {
+            if hwnd.is_null() {
                 return Err("Failed to create tray helper window");
             }
 
@@ -165,7 +165,7 @@ impl TrayManager {
             nid.cbSize = std::mem::size_of::<NOTIFYICONDATAW>() as u32;
             nid.hWnd = hwnd;
             nid.uID = 101;
-            nid.uFlags = NIF_MESSAGE | NIF_TIP | (if hicon != 0 { NIF_ICON } else { 0 });
+            nid.uFlags = NIF_MESSAGE | NIF_TIP | (if !hicon.is_null() { NIF_ICON } else { 0 });
             nid.uCallbackMessage = WM_TRAYICON;
             nid.hIcon = hicon;
 
@@ -213,9 +213,9 @@ impl TrayManager {
             if IS_TRAY_REGISTERED.swap(false, Ordering::SeqCst) {
                 Shell_NotifyIconW(NIM_DELETE, &self.nid);
             }
-            if self.hwnd != 0 {
+            if !self.hwnd.is_null() {
                 DestroyWindow(self.hwnd);
-                self.hwnd = 0;
+                self.hwnd = std::ptr::null_mut();
             }
         }
     }

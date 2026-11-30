@@ -36,7 +36,7 @@ impl SingleInstanceGuard {
 
             unsafe {
                 let handle = CreateMutexW(std::ptr::null(), 1, wide_name.as_ptr());
-                if handle != 0 {
+                if !handle.is_null() {
                     if GetLastError() == ERROR_ALREADY_EXISTS {
                         CloseHandle(handle);
                         mutex_conflict = true;
@@ -50,14 +50,14 @@ impl SingleInstanceGuard {
 
         if mutex_conflict {
             for h in acquired_handles {
-                if h != 0 {
+                if !h.is_null() {
                     unsafe { CloseHandle(h) };
                 }
             }
 
             unsafe {
                 let hwnd = FindWindowW(std::ptr::null(), wide_title.as_ptr());
-                if hwnd != 0 {
+                if !hwnd.is_null() {
                     ShowWindow(hwnd, SW_RESTORE);
                     SetForegroundWindow(hwnd);
                 }
@@ -69,7 +69,12 @@ impl SingleInstanceGuard {
                 .chain(std::iter::once(0))
                 .collect();
 
-                MessageBoxW(0, wide_msg.as_ptr(), wide_title.as_ptr(), MB_OK | MB_ICONWARNING);
+                MessageBoxW(
+                    std::ptr::null_mut(),
+                    wide_msg.as_ptr(),
+                    wide_title.as_ptr(),
+                    MB_OK | MB_ICONWARNING,
+                );
             }
 
             return None;
@@ -88,7 +93,7 @@ impl SingleInstanceGuard {
 impl Drop for SingleInstanceGuard {
     fn drop(&mut self) {
         for h in self.handles.drain(..) {
-            if h != 0 {
+            if !h.is_null() {
                 unsafe {
                     CloseHandle(h);
                 }
