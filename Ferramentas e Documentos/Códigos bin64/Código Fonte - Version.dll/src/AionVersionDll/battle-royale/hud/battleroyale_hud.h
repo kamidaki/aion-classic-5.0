@@ -27,8 +27,15 @@ struct Vertex2D {
     DWORD color;
 };
 
-static constexpr DWORD BR_FVF = D3DFVF_XYZRHW | D3DFVF_DIFFUSE;
-static constexpr float BR_PI = 3.14159265358979323846f;
+struct Vertex2DTex {
+    float x, y, z, rhw;
+    DWORD color;
+    float u, v;
+};
+
+static constexpr DWORD BR_FVF     = D3DFVF_XYZRHW | D3DFVF_DIFFUSE;
+static constexpr DWORD BR_FVF_TEX = D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1;
+static constexpr float BR_PI      = 3.14159265358979323846f;
 
 struct TelemetryState {
     bool active = false;
@@ -552,81 +559,387 @@ static void DrawHudTextShadow(IDirect3DDevice9* dev, float x, float y, float sca
 }
 
 // -------------------------------------------------------------------------
-// Battle Royale Lobby HUD (Transparent, Borderless Right-Center Queue Panel
-// + Bottom-Center Live Ping & Online Players Bar)
+// Battle Royale Lobby HUD — Native Game Font (CryFont GDI-registered TTF)
+// Cached Anti-Aliased D3D9 Texture + Integrated Ping/Online Footer
+// Rendered strictly BEFORE UI dialogs & tooltips (HookUiBegin2DRender)!
 // -------------------------------------------------------------------------
-static void RenderLobbyHudOverlay(IDirect3DDevice9* dev, const LobbyHudState& lb, float W, float H) {
-    // 1. Right-center transparent, borderless queue status panel
-    const float panelW = 246.0f;
-    const float panelH = 122.0f;
-    const float panelX = W - panelW - 14.0f;
-    const float panelY = (H - panelH) * 0.5f;
+static constexpr int kLobbyPanelW = 264;
+static constexpr int kLobbyPanelH = 156;
 
-    // Subtle translucent backdrop with ZERO borders
-    DrawFilledRect(dev, panelX, panelY, panelW, panelH, D3DCOLOR_ARGB(72, 6, 10, 20));
+static IDirect3DTexture9* s_lobbyDefTex = nullptr;
+static IDirect3DTexture9* s_lobbySysTex = nullptr;
+static IDirect3DDevice9*  s_lobbyTexDev = nullptr;
+static LobbyHudState      s_cachedLobby = {};
+static bool               s_hasCachedLobby = false;
+static wchar_t            s_gameFontFace[64] = { 0 };
+static bool               s_fontResolved = false;
 
-    const char* title = lb.isPtBr ? "FILAS BATTLE ROYALE" : "BATTLE ROYALE QUEUES";
-    DrawHudTextShadow(dev, panelX + 10.0f, panelY + 9.0f, 1.45f, D3DCOLOR_ARGB(255, 110, 225, 255), title);
+static int CALLBACK EnumFontCheckProc(const LOGFONTW*, const TEXTMETRICW*, DWORD, LPARAM lParam) {
+    *(bool*)lParam = true;
+    return 0;
+}
 
-    static const char* const kModeEn[4] = { "SOLO", "DUO",    "TRIO", "SQUAD" };
-    static const char* const kModePt[4] = { "SOLO", "DUPLAS", "TRIO", "GRUPO" };
-    static const char* const kStatEn[4] = { "EMPTY", "OPEN",   "SOON",      "FULL"  };
-    static const char* const kStatPt[4] = { "VAZIA", "ABERTA", "INICIANDO", "CHEIA" };
-    static const DWORD       kStatCol[4] = {
-        D3DCOLOR_ARGB(220, 175, 185, 202), // EMPTY
-        D3DCOLOR_ARGB(250, 100, 225, 255), // WAITING
-        D3DCOLOR_ARGB(255, 255, 215,  85), // STARTING
-        D3DCOLOR_ARGB(255, 115, 250, 145)  // FULL
+static bool IsFontAvailableInProcess(HDC hdc, const wchar_t* faceName) {
+    if (!hdc || !faceName || !*faceName) return false;
+    LOGFONTW lf = {};
+    lf.lfCharSet = DEFAULT_CHARSET;
+    wcsncpy_s(lf.lfFaceName, faceName, _TRUNCATE);
+    bool found = false;
+    EnumFontFamiliesExW(hdc, &lf, EnumFontCheckProc, (LPARAM)&found, 0);
+    return found;
+}
+
+static void ResolveNativeGameFont(HDC hdc) {
+    if (s_fontResolved) return;
+    // CryFont.dll registers Aion Classic's exact TTF fonts via AddFontResourceExW(FR_PRIVATE) at startup!
+    static const wchar_t* const kCandidates[] = {
+        L"Noto Sans KR Medium",
+        L"AsiaFontNHH-Unicode-NC14",
+        L"AsiaFontNHH-AllHinting",
+        L"Noto Sans",
+        L"Segoe UI",
+        L"Tahoma",
+        L"Arial"
     };
+    for (size_t i = 0; i < sizeof(kCandidates) / sizeof(kCandidates[0]); ++i) {
+        if (IsFontAvailableInProcess(hdc, kCandidates[i])) {
+            wcsncpy_s(s_gameFontFace, kCandidates[i], _TRUNCATE);
+            s_fontResolved = true;
+            return;
+        }
+    }
+    wcsncpy_s(s_gameFontFace, L"Segoe UI", _TRUNCATE);
+    s_fontResolved = true;
+}
 
+static inline void BlendPixelOver(uint32_t& dst, uint8_t sr, uint8_t sg, uint8_t sb, uint8_t sa) {
+    if (sa == 0) return;
+    uint32_t da = (dst >> 24) & 0xFF;
+    uint32_t dr = (dst >> 16) & 0xFF;
+    uint32_t dg = (dst >> 8)  & 0xFF;
+    uint32_t db = (dst)       & 0xFF;
+    uint32_t invA = 255 - sa;
+    uint32_t outA = sa + ((da * invA + 127) / 255);
+    if (outA == 0) {
+        dst = 0;
+        return;
+    }
+    // Straight alpha over (clean & accurate for GDI anti-aliased text over translucent dark glass)
+    uint32_t outR = (sr * sa + dr * ((da * invA + 127) / 255)) / outA;
+    uint32_t outG = (sg * sa + dg * ((da * invA + 127) / 255)) / outA;
+    uint32_t outB = (sb * sa + db * ((da * invA + 127) / 255)) / outA;
+    if (outR > 255) outR = 255;
+    if (outG > 255) outG = 255;
+    if (outB > 255) outB = 255;
+    dst = (outA << 24) | (outR << 16) | (outG << 8) | outB;
+}
+
+static void FillPanelRectPx(uint32_t* buf, int W, int H, int rx, int ry, int rw, int rh,
+                            uint8_t a, uint8_t r, uint8_t g, uint8_t b, bool overwrite) {
+    int x0 = rx < 0 ? 0 : rx;
+    int y0 = ry < 0 ? 0 : ry;
+    int x1 = (rx + rw) > W ? W : (rx + rw);
+    int y1 = (ry + rh) > H ? H : (ry + rh);
+    uint32_t px = ((uint32_t)a << 24) | ((uint32_t)r << 16) | ((uint32_t)g << 8) | b;
+    for (int y = y0; y < y1; ++y) {
+        uint32_t* row = buf + y * W;
+        if (overwrite) {
+            for (int x = x0; x < x1; ++x) row[x] = px;
+        } else {
+            for (int x = x0; x < x1; ++x) BlendPixelOver(row[x], r, g, b, a);
+        }
+    }
+}
+
+static void DrawGdiTextToBuffer(
+    uint32_t* dstBuf, int W, int H,
+    HDC memDc, uint32_t* scratchBits, HFONT hFont,
+    int x, int y, int w, int h, UINT drawFlags,
+    uint8_t a, uint8_t r, uint8_t g, uint8_t b,
+    const wchar_t* text
+) {
+    if (!dstBuf || !memDc || !scratchBits || !hFont || !text || !*text) return;
+    memset(scratchBits, 0, (size_t)W * (size_t)H * 4);
+    HGDIOBJ oldFont = SelectObject(memDc, hFont);
+    SetBkMode(memDc, TRANSPARENT);
+    SetTextColor(memDc, RGB(255, 255, 255));
+    RECT rc = { x, y, x + w, y + h };
+    DrawTextW(memDc, text, -1, &rc, drawFlags | DT_SINGLELINE | DT_NOPREFIX);
+    SelectObject(memDc, oldFont);
+    GdiFlush();
+
+    int x0 = (x - 1) < 0 ? 0 : (x - 1);
+    int y0 = (y - 1) < 0 ? 0 : (y - 1);
+    int x1 = (x + w + 2) > W ? W : (x + w + 2);
+    int y1 = (y + h + 2) > H ? H : (y + h + 2);
+
+    // 1. Soft crisp 1px drop shadow at (+1, +1)
+    for (int py = y0; py < y1; ++py) {
+        int sy = py + 1;
+        if (sy >= H) continue;
+        const uint32_t* sRow = scratchBits + py * W;
+        uint32_t* dRow = dstBuf + sy * W;
+        for (int px = x0; px < x1; ++px) {
+            int sx = px + 1;
+            if (sx >= W) continue;
+            uint8_t cov = (uint8_t)((sRow[px] >> 8) & 0xFF);
+            if (cov > 8) {
+                uint8_t shA = (uint8_t)((cov * 205u) / 255u);
+                BlendPixelOver(dRow[sx], 0, 0, 0, shA);
+            }
+        }
+    }
+    // 2. Smooth anti-aliased foreground glyph
+    for (int py = y0; py < y1; ++py) {
+        const uint32_t* sRow = scratchBits + py * W;
+        uint32_t* dRow = dstBuf + py * W;
+        for (int px = x0; px < x1; ++px) {
+            uint8_t cov = (uint8_t)((sRow[px] >> 8) & 0xFF);
+            if (cov > 4) {
+                uint8_t fgA = (uint8_t)((cov * (uint32_t)a) / 255u);
+                BlendPixelOver(dRow[px], r, g, b, fgA);
+            }
+        }
+    }
+}
+
+static bool LobbyStateChanged(const LobbyHudState& a, const LobbyHudState& b) {
+    if (a.isPtBr != b.isPtBr || a.onlinePlayers != b.onlinePlayers ||
+        a.pingMs != b.pingMs || a.queuedModeIdx != b.queuedModeIdx) {
+        return true;
+    }
     for (int i = 0; i < 4; ++i) {
-        float rowY = panelY + 30.0f + (float)i * 22.0f;
-        bool isMyQueue = (lb.queuedModeIdx == (i + 1));
-        if (isMyQueue) {
-            DrawFilledRect(dev, panelX + 4.0f, rowY - 3.0f, panelW - 8.0f, 18.0f, D3DCOLOR_ARGB(64, 48, 190, 255));
+        if (a.counts[i] != b.counts[i] || a.targets[i] != b.targets[i] || a.statuses[i] != b.statuses[i]) {
+            return true;
+        }
+    }
+    return false;
+}
+
+static inline void OnDeviceReset() {
+    if (s_lobbyDefTex) { s_lobbyDefTex->Release(); s_lobbyDefTex = nullptr; }
+    if (s_lobbySysTex) { s_lobbySysTex->Release(); s_lobbySysTex = nullptr; }
+    s_lobbyTexDev = nullptr;
+    s_hasCachedLobby = false;
+}
+
+static bool RebuildLobbyPanelTexture(IDirect3DDevice9* dev, const LobbyHudState& lb) {
+    if (!dev) return false;
+    if (s_lobbyTexDev && s_lobbyTexDev != dev) {
+        OnDeviceReset();
+    }
+    if (!s_lobbyDefTex) {
+        if (FAILED(dev->CreateTexture(kLobbyPanelW, kLobbyPanelH, 1, 0, D3DFMT_A8R8G8B8, D3DPOOL_DEFAULT, &s_lobbyDefTex, nullptr))) {
+            return false;
+        }
+        s_lobbyTexDev = dev;
+    }
+    if (!s_lobbySysTex) {
+        if (FAILED(dev->CreateTexture(kLobbyPanelW, kLobbyPanelH, 1, 0, D3DFMT_A8R8G8B8, D3DPOOL_SYSTEMMEM, &s_lobbySysTex, nullptr))) {
+            return false;
+        }
+    }
+
+    static uint32_t s_panelPixels[kLobbyPanelW * kLobbyPanelH];
+    // Translucent dark-glass borderless backdrop (zero frame borders)
+    FillPanelRectPx(s_panelPixels, kLobbyPanelW, kLobbyPanelH, 0, 0, kLobbyPanelW, kLobbyPanelH, 118, 8, 13, 24, true);
+    // Subtle 1px top cyan accent line
+    FillPanelRectPx(s_panelPixels, kLobbyPanelW, kLobbyPanelH, 0, 0, kLobbyPanelW, 1, 175, 80, 210, 255, false);
+
+    // Highlight active queued row behind text
+    for (int i = 0; i < 4; ++i) {
+        if (lb.queuedModeIdx == (i + 1)) {
+            int rowY = 30 + i * 23;
+            FillPanelRectPx(s_panelPixels, kLobbyPanelW, kLobbyPanelH, 6, rowY - 1, kLobbyPanelW - 12, 20, 72, 42, 180, 250, false);
+        }
+    }
+
+    // Thin subtle horizontal divider above integrated Ping & Online footer
+    FillPanelRectPx(s_panelPixels, kLobbyPanelW, kLobbyPanelH, 10, 125, kLobbyPanelW - 20, 1, 70, 165, 215, 255, false);
+
+    // Create offscreen 32-bit DIB for crisp anti-aliased native game font rendering
+    HDC screenDc = GetDC(nullptr);
+    HDC memDc = CreateCompatibleDC(screenDc);
+    if (screenDc) ReleaseDC(nullptr, screenDc);
+    if (!memDc) return false;
+
+    BITMAPINFO bmi = {};
+    bmi.bmiHeader.biSize        = sizeof(BITMAPINFOHEADER);
+    bmi.bmiHeader.biWidth       = kLobbyPanelW;
+    bmi.bmiHeader.biHeight      = -kLobbyPanelH; // top-down
+    bmi.bmiHeader.biPlanes      = 1;
+    bmi.bmiHeader.biBitCount    = 32;
+    bmi.bmiHeader.biCompression = BI_RGB;
+
+    uint32_t* scratchBits = nullptr;
+    HBITMAP hBmp = CreateDIBSection(memDc, &bmi, DIB_RGB_COLORS, (void**)&scratchBits, nullptr, 0);
+    if (hBmp && scratchBits) {
+        HGDIOBJ oldBmp = SelectObject(memDc, hBmp);
+        ResolveNativeGameFont(memDc);
+
+        HFONT titleFont = CreateFontW(-13, 0, 0, 0, FW_SEMIBOLD, FALSE, FALSE, FALSE,
+            DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, ANTIALIASED_QUALITY,
+            DEFAULT_PITCH | FF_SWISS, s_gameFontFace);
+        HFONT bodyFont = CreateFontW(-12, 0, 0, 0, FW_NORMAL, FALSE, FALSE, FALSE,
+            DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, ANTIALIASED_QUALITY,
+            DEFAULT_PITCH | FF_SWISS, s_gameFontFace);
+        HFONT footerFont = CreateFontW(-12, 0, 0, 0, FW_SEMIBOLD, FALSE, FALSE, FALSE,
+            DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, ANTIALIASED_QUALITY,
+            DEFAULT_PITCH | FF_SWISS, s_gameFontFace);
+
+        const wchar_t* title = lb.isPtBr ? L"Filas Battle Royale" : L"Battle Royale Queues";
+        DrawGdiTextToBuffer(s_panelPixels, kLobbyPanelW, kLobbyPanelH, memDc, scratchBits, titleFont,
+            12, 7, kLobbyPanelW - 24, 18, DT_LEFT | DT_VCENTER, 255, 118, 226, 255, title);
+
+        static const wchar_t* const kModeEn[4] = { L"Solo", L"Duo",    L"Trio", L"Squad" };
+        static const wchar_t* const kModePt[4] = { L"Solo", L"Duplas", L"Trio", L"Grupo" };
+        static const wchar_t* const kStatEn[4] = { L"Empty", L"Open",   L"Starting",  L"Full"  };
+        static const wchar_t* const kStatPt[4] = { L"Vazia", L"Aberta", L"Iniciando", L"Cheia" };
+        static const uint8_t kStatRgb[4][3] = {
+            { 175, 186, 204 }, // EMPTY
+            { 104, 226, 255 }, // WAITING / OPEN
+            { 255, 214,  88 }, // STARTING
+            { 118, 250, 148 }  // FULL
+        };
+
+        for (int i = 0; i < 4; ++i) {
+            int rowY = 30 + i * 23;
+            bool isMyQueue = (lb.queuedModeIdx == (i + 1));
+            const wchar_t* modeLabel = lb.isPtBr ? kModePt[i] : kModeEn[i];
+            int stIdx = lb.statuses[i];
+            if (stIdx < 0 || stIdx > 3) stIdx = 0;
+            const wchar_t* stLabel = lb.isPtBr ? kStatPt[stIdx] : kStatEn[stIdx];
+
+            wchar_t modeBuf[32] = {};
+            swprintf_s(modeBuf, 32, L"%ls%ls", isMyQueue ? L"\x25B8 " : L"", modeLabel);
+            wchar_t countBuf[32] = {};
+            swprintf_s(countBuf, 32, L"%d / %d", lb.counts[i], lb.targets[i]);
+
+            uint8_t lr = isMyQueue ? 255 : 236;
+            uint8_t lg = isMyQueue ? 244 : 242;
+            uint8_t lbC = isMyQueue ? 156 : 252;
+
+            DrawGdiTextToBuffer(s_panelPixels, kLobbyPanelW, kLobbyPanelH, memDc, scratchBits,
+                isMyQueue ? footerFont : bodyFont,
+                12, rowY, 92, 18, DT_LEFT | DT_VCENTER, 255, lr, lg, lbC, modeBuf);
+            DrawGdiTextToBuffer(s_panelPixels, kLobbyPanelW, kLobbyPanelH, memDc, scratchBits,
+                bodyFont,
+                98, rowY, 72, 18, DT_CENTER | DT_VCENTER, 245, 222, 232, 245, countBuf);
+            DrawGdiTextToBuffer(s_panelPixels, kLobbyPanelW, kLobbyPanelH, memDc, scratchBits,
+                bodyFont,
+                172, rowY, 80, 18, DT_RIGHT | DT_VCENTER, 255,
+                kStatRgb[stIdx][0], kStatRgb[stIdx][1], kStatRgb[stIdx][2], stLabel);
         }
 
-        const char* modeLabel = lb.isPtBr ? kModePt[i] : kModeEn[i];
-        int stIdx = lb.statuses[i];
-        if (stIdx < 0 || stIdx > 3) stIdx = 0;
-        const char* stLabel = lb.isPtBr ? kStatPt[stIdx] : kStatEn[stIdx];
+        // Integrated Ping & Online inside the bottom footer of the exact same panel!
+        wchar_t pingBuf[32] = {};
+        if (lb.pingMs > 0) {
+            swprintf_s(pingBuf, 32, L"Ping: %d ms", lb.pingMs);
+        } else {
+            swprintf_s(pingBuf, 32, L"Ping: -- ms");
+        }
+        wchar_t onlineBuf[32] = {};
+        swprintf_s(onlineBuf, 32, L"Online: %d", lb.onlinePlayers);
 
-        char leftBuf[32];
-        _snprintf_s(leftBuf, sizeof(leftBuf), _TRUNCATE, "%s%-6s %d/%d",
-            isMyQueue ? "> " : "  ", modeLabel, lb.counts[i], lb.targets[i]);
+        uint8_t pr = 115, pg = 248, pb = 148; // Green < 70ms
+        if (lb.pingMs >= 140)      { pr = 255; pg = 108; pb = 108; }
+        else if (lb.pingMs >= 70)  { pr = 255; pg = 215; pb = 96;  }
 
-        DWORD leftCol = isMyQueue ? D3DCOLOR_ARGB(255, 255, 245, 150) : D3DCOLOR_ARGB(245, 235, 242, 252);
-        DrawHudTextShadow(dev, panelX + 8.0f, rowY, 1.3f, leftCol, leftBuf);
+        DrawGdiTextToBuffer(s_panelPixels, kLobbyPanelW, kLobbyPanelH, memDc, scratchBits, footerFont,
+            12, 131, 128, 18, DT_LEFT | DT_VCENTER, 255, pr, pg, pb, pingBuf);
+        DrawGdiTextToBuffer(s_panelPixels, kLobbyPanelW, kLobbyPanelH, memDc, scratchBits, footerFont,
+            134, 131, 118, 18, DT_RIGHT | DT_VCENTER, 250, 232, 242, 255, onlineBuf);
 
-        float stW = (float)strlen(stLabel) * 6.0f * 1.2f;
-        DrawHudTextShadow(dev, panelX + panelW - stW - 10.0f, rowY + 0.5f, 1.2f, kStatCol[stIdx], stLabel);
+        if (titleFont)  DeleteObject(titleFont);
+        if (bodyFont)   DeleteObject(bodyFont);
+        if (footerFont) DeleteObject(footerFont);
+        SelectObject(memDc, oldBmp);
+    }
+    if (hBmp) DeleteObject(hBmp);
+    DeleteDC(memDc);
+
+    D3DLOCKED_RECT lr = {};
+    if (SUCCEEDED(s_lobbySysTex->LockRect(0, &lr, nullptr, 0))) {
+        for (int y = 0; y < kLobbyPanelH; ++y) {
+            memcpy((BYTE*)lr.pBits + y * lr.Pitch, s_panelPixels + y * kLobbyPanelW, kLobbyPanelW * 4);
+        }
+        s_lobbySysTex->UnlockRect(0);
+        dev->UpdateTexture(s_lobbySysTex, s_lobbyDefTex);
+        s_cachedLobby = lb;
+        s_hasCachedLobby = true;
+        return true;
+    }
+    return false;
+}
+
+static void RenderLobbyHudOverlay(IDirect3DDevice9* dev, const LobbyHudState& lb, float W, float H) {
+    if (!s_hasCachedLobby || !s_lobbyDefTex || s_lobbyTexDev != dev || LobbyStateChanged(s_cachedLobby, lb)) {
+        if (!RebuildLobbyPanelTexture(dev, lb)) {
+            return;
+        }
     }
 
-    // 2. Bottom-center transparent, borderless Ping & Online count bar (cleanly above quickbar center)
-    char pingPart[32];
-    if (lb.pingMs > 0) {
-        _snprintf_s(pingPart, sizeof(pingPart), _TRUNCATE, "PING: %d MS", lb.pingMs);
-    } else {
-        _snprintf_s(pingPart, sizeof(pingPart), _TRUNCATE, "PING: -- MS");
-    }
-    char onlinePart[32];
-    _snprintf_s(onlinePart, sizeof(onlinePart), _TRUNCATE, " | ONLINE: %d", lb.onlinePlayers);
+    const float panelW = (float)kLobbyPanelW;
+    const float panelH = (float)kLobbyPanelH;
+    const float panelX = floorf(W - panelW - 14.0f) - 0.5f;
+    const float panelY = floorf((H - panelH) * 0.5f) - 0.5f;
 
-    const float infoScale = 1.45f;
-    float pingW   = (float)strlen(pingPart) * 6.0f * infoScale;
-    float onlineW = (float)strlen(onlinePart) * 6.0f * infoScale;
-    float totalW  = pingW + onlineW;
-    float barX    = (W - totalW) * 0.5f;
-    float barY    = H - 118.0f;
+    dev->SetTexture(0, s_lobbyDefTex);
+    dev->SetTextureStageState(0, D3DTSS_COLOROP,   D3DTOP_SELECTARG1);
+    dev->SetTextureStageState(0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
+    dev->SetTextureStageState(0, D3DTSS_ALPHAOP,   D3DTOP_SELECTARG1);
+    dev->SetTextureStageState(0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
+    dev->SetSamplerState(0, D3DSAMP_MINFILTER, D3DTEXF_POINT);
+    dev->SetSamplerState(0, D3DSAMP_MAGFILTER, D3DTEXF_POINT);
+    dev->SetSamplerState(0, D3DSAMP_MIPFILTER, D3DTEXF_NONE);
+    dev->SetFVF(BR_FVF_TEX);
 
-    DrawFilledRect(dev, barX - 10.0f, barY - 4.0f, totalW + 20.0f, 18.0f, D3DCOLOR_ARGB(68, 6, 10, 20));
+    Vertex2DTex v[4] = {
+        { panelX,          panelY,          0.0f, 1.0f, 0xFFFFFFFF, 0.0f, 0.0f },
+        { panelX + panelW, panelY,          0.0f, 1.0f, 0xFFFFFFFF, 1.0f, 0.0f },
+        { panelX,          panelY + panelH, 0.0f, 1.0f, 0xFFFFFFFF, 0.0f, 1.0f },
+        { panelX + panelW, panelY + panelH, 0.0f, 1.0f, 0xFFFFFFFF, 1.0f, 1.0f }
+    };
+    dev->DrawPrimitiveUP(D3DPT_TRIANGLESTRIP, 2, v, sizeof(Vertex2DTex));
+    dev->SetTexture(0, nullptr);
+}
 
-    DWORD pingCol = D3DCOLOR_ARGB(255, 115, 250, 145); // Green < 70ms
-    if (lb.pingMs >= 140)      pingCol = D3DCOLOR_ARGB(255, 255, 105, 105);
-    else if (lb.pingMs >= 70)  pingCol = D3DCOLOR_ARGB(255, 255, 215, 95);
+// Called strictly BEFORE UI dialogs & tooltips inside CUIGraphic::Begin2D hook
+// so EVERY opened game window & tooltip always renders ABOVE the Queue HUD!
+static inline void RenderLobbyHudPreUi(IDirect3DDevice9* dev) {
+    if (!dev) return;
+    if (InterlockedCompareExchange(&s_activeFlag, 0, 0) != 0) return; // In active match
+    if (InterlockedCompareExchange(&s_lobbyActiveFlag, 0, 0) == 0) return;
 
-    DrawHudTextShadow(dev, barX, barY, infoScale, pingCol, pingPart);
-    DrawHudTextShadow(dev, barX + pingW, barY, infoScale, D3DCOLOR_ARGB(245, 232, 244, 255), onlinePart);
+    LobbyHudState lb;
+    EnterCriticalSection(&s_lock);
+    lb = s_lobby;
+    LeaveCriticalSection(&s_lock);
+
+    DWORD now = GetTickCount();
+    if (!lb.inLobby || (now - lb.lastUpdateTick) > 15000) return;
+
+    D3DVIEWPORT9 vp = {};
+    if (FAILED(dev->GetViewport(&vp)) || vp.Width < 320 || vp.Height < 240) return;
+
+    IDirect3DStateBlock9* stateBlock = nullptr;
+    if (FAILED(dev->CreateStateBlock(D3DSBT_ALL, &stateBlock)) || !stateBlock) return;
+    stateBlock->Capture();
+
+    dev->SetPixelShader(nullptr);
+    dev->SetVertexShader(nullptr);
+    dev->SetRenderState(D3DRS_ZENABLE, FALSE);
+    dev->SetRenderState(D3DRS_LIGHTING, FALSE);
+    dev->SetRenderState(D3DRS_CULLMODE, D3DCULL_NONE);
+    dev->SetRenderState(D3DRS_ALPHABLENDENABLE, TRUE);
+    dev->SetRenderState(D3DRS_SRCBLEND, D3DBLEND_SRCALPHA);
+    dev->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA);
+    dev->SetRenderState(D3DRS_SCISSORTESTENABLE, FALSE);
+
+    RenderLobbyHudOverlay(dev, lb, (float)vp.Width, (float)vp.Height);
+
+    stateBlock->Apply();
+    stateBlock->Release();
 }
 
 // -------------------------------------------------------------------------
@@ -704,9 +1017,9 @@ static void DrawSafeZoneAndBusOnMapRect(
     dev->SetRenderState(D3DRS_SCISSORTESTENABLE, FALSE);
 }
 
-static inline void RenderBattleRoyaleOverlay(IDirect3DDevice9* dev) {
+static inline void RenderBattleRoyaleOverlay(IDirect3DDevice9* dev, bool allowLobbyFallback = false) {
     const bool matchActive = InterlockedCompareExchange(&s_activeFlag, 0, 0) != 0;
-    const bool lobbyActive = InterlockedCompareExchange(&s_lobbyActiveFlag, 0, 0) != 0;
+    const bool lobbyActive = allowLobbyFallback && (InterlockedCompareExchange(&s_lobbyActiveFlag, 0, 0) != 0);
     // Fast-path: 100% zero overhead outside Battle Royale (GameForge, Remake, Login)
     if (!dev || (!matchActive && !lobbyActive)) {
         return;
@@ -721,7 +1034,7 @@ static inline void RenderBattleRoyaleOverlay(IDirect3DDevice9* dev) {
 
     DWORD now = GetTickCount();
     const bool showMatch = st.active && (now - st.lastUpdateTick) <= 10000;
-    const bool showLobby = !showMatch && lb.inLobby && (now - lb.lastUpdateTick) <= 15000;
+    const bool showLobby = allowLobbyFallback && !showMatch && lb.inLobby && (now - lb.lastUpdateTick) <= 15000;
     if (!showMatch && !showLobby) {
         return;
     }

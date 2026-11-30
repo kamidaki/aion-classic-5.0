@@ -89,27 +89,35 @@ struct AionLookGoodsPtrVec {
     const AionLookGoodsEntryRaw** cap;
 };
 
-static SRWLOCK                s_shopDataLock    = SRWLOCK_INIT;
-static SRWLOCK                s_shopInitLock    = SRWLOCK_INIT;
-static bool                   s_shopHooksReady  = false;
-static volatile LONG          s_shopActive      = 0;
-static AionLookGoodsEntryRaw* s_shopEntries     = nullptr;
-static AionLookSubItemRaw*    s_shopSubItems    = nullptr;
+static SRWLOCK                s_shopDataLock       = SRWLOCK_INIT;
+static SRWLOCK                s_shopInitLock       = SRWLOCK_INIT;
+static bool                   s_shopHooksReady     = false;
+static volatile LONG          s_shopActive         = 0;
+static volatile LONG64        s_shopRotationEndSec = 0;
+static AionLookGoodsEntryRaw* s_shopEntries        = nullptr;
+static AionLookSubItemRaw*    s_shopSubItems       = nullptr;
 static uint8_t                s_shopCategories[kAionLookMaxItems] = {};
 static uint8_t                s_shopLabels[kAionLookMaxItems]     = {};
-static int                    s_shopCount       = 0;
+static int                    s_shopCount          = 0;
 
 // Live DlgAionLook & 5-tab / top-filter state
-static BYTE* s_aionLookDialogPtr   = nullptr;
-static BYTE* s_aionLookShopPagePtr = nullptr;
-static void* s_brFoodsTabBtn       = nullptr; // 5th tab button ("buy_foods_btn") inside sub_tab
-static void* s_brStigmaFilterBtns[3] = {};    // br_stigma_all, br_stigma_normal, br_stigma_greater
-static void* s_brFsFilterBtns[3]     = {};    // br_fs_all, br_fs_food, br_fs_scroll
-static void* s_brFsFilterContainer   = nullptr;
-static void* s_brPetsFilterContainer = nullptr;
-static int   s_brActivePage3Cat      = 4;     // 4 = Pets (buy_actionCard_btn), 5 = Foods & Scrolls (buy_foods_btn)
-static int   s_brStigmaFilter        = 0;     // 0=All, 1=Normal (label==0), 2=Greater (label==1)
-static int   s_brFsFilter            = 0;     // 0=All, 1=Food (label==0), 2=Scroll (label==1)
+static BYTE* s_aionLookDialogPtr      = nullptr;
+static BYTE* s_aionLookShopPagePtr    = nullptr;
+static BYTE* s_aionLookPopupPtr       = nullptr;
+static void* s_brFoodsTabBtn          = nullptr; // 5th tab button ("buy_foods_btn") inside sub_tab
+static void* s_brStigmaFilterBtns[3]  = {};      // br_stigma_all, br_stigma_normal, br_stigma_greater
+static void* s_brFsFilterBtns[3]      = {};      // br_fs_all, br_fs_food, br_fs_scroll
+static void* s_brFsFilterContainer    = nullptr;
+static void* s_brPetsFilterContainer  = nullptr;
+static int   s_brActivePage3Cat       = 4;       // 4 = Pets (buy_actionCard_btn), 5 = Foods & Scrolls (buy_foods_btn)
+static int   s_brStigmaFilter         = 0;       // 0=All, 1=Normal (label==0), 2=Greater (label==1)
+static int   s_brFsFilter             = 0;       // 0=All, 1=Food (label==0), 2=Scroll (label==1)
+
+// 300ms identical-purchase dedup state
+static ULONGLONG s_lastBuyTickMs      = 0;
+static uint32_t  s_lastBuyFirstId     = 0;
+static uint16_t  s_lastBuyFirstQty    = 0;
+static uint16_t  s_lastBuyLineCount   = 0;
 
 using AionLookBuildTabsFn      = void (__fastcall*)(BYTE*);
 using AionLookSlot7Fn          = void (__fastcall*)(BYTE*, AionLookGoodsPtrVec*);
@@ -119,6 +127,10 @@ using AionLookSwitchMainTabFn  = void (__fastcall*)(BYTE*, int*);
 using AionLookUpdateMoneyFn    = void (__fastcall*)(BYTE*);
 using AionLookOnTabSelectedFn  = void (__fastcall*)(BYTE*, int*);
 using AionLookOnWidgetEventFn  = int (__fastcall*)(BYTE*, void**);
+using AionLookDlgOnShowFn      = void (__fastcall*)(BYTE*);
+using AionLookTopBarLayoutFn   = void (__fastcall*)(BYTE*);
+using AionLookTileSetItemFn    = void (__fastcall*)(BYTE*, void*, uint8_t);
+using AionLookPopupSetItemFn   = void (__fastcall*)(BYTE*, void*, void*);
 
 using AionLookClearMapFn       = void (__fastcall*)(BYTE*);
 using AionLookAllocNodeFn      = void* (__fastcall*)(BYTE*, const int*, const uint16_t*);
@@ -134,13 +146,18 @@ static AionLookSwitchMainTabFn s_origSwitchMainTab  = nullptr;
 static AionLookUpdateMoneyFn   s_origUpdateMoney    = nullptr;
 static AionLookOnTabSelectedFn s_origOnTabSelected  = nullptr;
 static AionLookOnWidgetEventFn s_origOnWidgetEvent  = nullptr;
+static AionLookDlgOnShowFn     s_origDlgOnShow      = nullptr;
+static AionLookTopBarLayoutFn  s_origTopBarLayout   = nullptr;
+static AionLookTileSetItemFn   s_origTile1SetItem   = nullptr;
+static AionLookTileSetItemFn   s_origTile2SetItem   = nullptr;
+static AionLookPopupSetItemFn  s_origPopupSetItem   = nullptr;
 
 static AionLookClearMapFn      s_fnClearTabMap      = nullptr;
 static AionLookAllocNodeFn     s_fnAllocTabNode     = nullptr;
 static AionLookInsertNodeFn    s_fnInsertTabNode    = nullptr;
 static AionLookVecPushFn       s_fnVecPushBack      = nullptr;
 
-// Helper UI vtable calls (verified from Game.dll DlgAionLook & InventoryFitGrid)
+// Helper UI vtable calls (verified from Game.dll DlgAionLook & UIWidget)
 static inline void AionLookWidgetShow(void* w, bool show) {
     if (!w) return;
     __try {
@@ -154,8 +171,8 @@ static inline void AionLookWidgetEnable(void* w, bool enable) {
     if (!w) return;
     __try {
         void** vt = *(void***)w;
-        using EnableFn = void (__fastcall*)(void*, int);
-        ((EnableFn)vt[0xF0 / 8])(w, enable ? 1 : 0);
+        using EnableFn = void (__fastcall*)(void*, int, int);
+        ((EnableFn)vt[(enable ? 0xD8 : 0xE0) / 8])(w, 2, 0);
     } __except (EXCEPTION_EXECUTE_HANDLER) {}
 }
 
@@ -245,22 +262,115 @@ static inline bool AionLookIsUnifiedShopActive() {
     return InterlockedCompareExchange(&s_shopActive, 0, 0) != 0;
 }
 
+static int64_t AionLookNowEpochSec() {
+    FILETIME ft = {};
+    GetSystemTimeAsFileTime(&ft);
+    ULARGE_INTEGER u = {};
+    u.LowPart = ft.dwLowDateTime;
+    u.HighPart = ft.dwHighDateTime;
+    constexpr uint64_t kEpochDiff100ns = 116444736000000000ULL;
+    if (u.QuadPart <= kEpochDiff100ns) return 0;
+    return (int64_t)((u.QuadPart - kEpochDiff100ns) / 10000000ULL);
+}
+
+static void AionLookFormatCountdown(wchar_t* outBuf, size_t outCap) {
+    if (!outBuf || outCap < 32) return;
+    int64_t rotEnd = InterlockedCompareExchange64(&s_shopRotationEndSec, 0, 0);
+    int64_t rem = 0;
+    if (rotEnd > 0) {
+        int64_t now = AionLookNowEpochSec();
+        rem = (rotEnd > now) ? (rotEnd - now) : 0;
+    }
+    uint32_t hours = (uint32_t)(rem / 3600);
+    uint32_t mins  = (uint32_t)((rem % 3600) / 60);
+    uint32_t secs  = (uint32_t)(rem % 60);
+    if (BrIsClientLanguagePtBr()) {
+        swprintf_s(outBuf, outCap, L"%u %ls %02u %ls e %02u %ls",
+            hours, (hours == 1 ? L"hora" : L"horas"),
+            mins,  (mins  == 1 ? L"minuto" : L"minutos"),
+            secs,  (secs  == 1 ? L"segundo" : L"segundos"));
+    } else {
+        swprintf_s(outBuf, outCap, L"%u %ls %02u %ls and %02u %ls",
+            hours, (hours == 1 ? L"hour" : L"hours"),
+            mins,  (mins  == 1 ? L"minute" : L"minutes"),
+            secs,  (secs  == 1 ? L"second" : L"seconds"));
+    }
+}
+
+static void AionLookRefreshDateTxtRecursive(void* widget, const wchar_t* text, int depth) {
+    if (!widget || !text || depth > 8) return;
+    __try {
+        const char* nm = BrUiGetName(widget);
+        if (nm && strcmp(nm, "date_txt") == 0) {
+            AionLookWidgetShow(widget, true);
+            AionLookWidgetSetText(widget, text);
+            return;
+        }
+        void** vt = *(void***)widget;
+        using GetChildrenFn = void* (__fastcall*)(void*);
+        void* listObj = ((GetChildrenFn)vt[0x2F8 / 8])(widget);
+        if (!listObj) return;
+        void* head = *(void**)listObj;
+        if (!head) return;
+        void* node = *(void**)head;
+        int guard = 0;
+        while (node && node != head && guard < 256) {
+            void* child = *(void**)((BYTE*)node + 0x10);
+            if (child) {
+                AionLookRefreshDateTxtRecursive(child, text, depth + 1);
+            }
+            node = *(void**)node;
+            ++guard;
+        }
+    } __except (EXCEPTION_EXECUTE_HANDLER) {}
+}
+
+// Called safely on the main UI render thread (from HookUiBegin2DRender) to tick countdown live once/second
+extern "C" void AionLookTickLiveCountdown() {
+    if (!AionLookIsUnifiedShopActive()) return;
+    static ULONGLONG s_lastTickMs = 0;
+    ULONGLONG nowMs = GetTickCount64();
+    if (nowMs - s_lastTickMs < 1000ULL) return;
+    s_lastTickMs = nowMs;
+
+    BYTE* dlg = s_aionLookDialogPtr;
+    if (!dlg || !BrUiIsVisible(dlg)) return;
+
+    wchar_t countdown[128] = {};
+    AionLookFormatCountdown(countdown, 128);
+    AionLookRefreshDateTxtRecursive(dlg, countdown, 0);
+
+    BYTE* popup = s_aionLookPopupPtr;
+    if (popup && BrUiIsVisible(popup)) {
+        void* dt = AionLookFindChild(popup, "date_txt");
+        if (dt) {
+            AionLookWidgetShow(dt, true);
+            AionLookWidgetSetText(dt, countdown);
+        }
+    }
+}
+
 static void AionLookApplyBrDialogCleanup(BYTE* dlg) {
     if (!dlg) return;
     // GLOBAL across ALL 3 GameServers (GameForge, Remake & Battle Royale):
     // Hide Home tab, AION Shop button, and purple '+' Buy Quna button; shift Shop & Wardrobe cleanly left.
     AionLookWidgetShow(*(void**)(dlg + 0x508), false); // home_btn
+    AionLookWidgetEnable(*(void**)(dlg + 0x508), false);
     AionLookWidgetShow(*(void**)(dlg + 0x550), false); // web_shop_btn
+    AionLookWidgetEnable(*(void**)(dlg + 0x550), false);
     AionLookWidgetShow(*(void**)(dlg + 0x560), false); // charge_btn (purple '+')
+    AionLookWidgetEnable(*(void**)(dlg + 0x560), false);
     AionLookWidgetSetX(*(void**)(dlg + 0x510), -3.0);  // shop_btn
     AionLookWidgetSetX(*(void**)(dlg + 0x518), 156.0); // wardrobe_btn
-    // Keep Modify Appearance & Change Gender visible and enabled (free, 5h DB cooldown on all 3 servers!)
+    // Keep Modify Appearance & Change Gender visible and enabled everywhere (all 3 GameServers!)
     AionLookWidgetShow(*(void**)(dlg + 0x538), true);  // change_beauty_btn
     AionLookWidgetEnable(*(void**)(dlg + 0x538), true);
     AionLookWidgetShow(*(void**)(dlg + 0x540), true);  // change_gender_btn
     AionLookWidgetEnable(*(void**)(dlg + 0x540), true);
     // Class/Faction Change: hidden strictly on Battle Royale, kept visible on GameForge & Remake
-    AionLookWidgetShow(*(void**)(dlg + 0x530), !BrIsServerActive()); // character_change_btn
+    const bool showCharChange = !BrIsServerActive();
+    AionLookWidgetShow(*(void**)(dlg + 0x530), showCharChange); // character_change_btn
+    AionLookWidgetEnable(*(void**)(dlg + 0x530), showCharChange);
 }
 
 static void AionLookDiscoverCustomWidgets(BYTE* shopPage) {
@@ -321,6 +431,7 @@ static bool AionLookOnServerPacket(const BYTE* body, int length) {
     const uint16_t count       = *(const uint16_t*)(p + 7);
     p += 9;
     (void)totalChunks;
+    InterlockedExchange64(&s_shopRotationEndSec, (LONG64)rotEndSec);
 
     // ONLY activate full Battle Royale restrictions when bit 0x08 (BR full restrictions) is set!
     // GameForge & Remake send capFlags = 0x31 (FreeFly 0x01 | Unified AionLook 0x10 | L10n Sync 0x20).
@@ -424,6 +535,70 @@ static void __fastcall HookDlgAionLookUpdateMoney(BYTE* dlg) {
     if (s_origUpdateMoney) s_origUpdateMoney(dlg);
 }
 
+static void __fastcall HookDlgAionLookOnShow(BYTE* dlg) {
+    s_aionLookDialogPtr = dlg;
+    if (s_origDlgOnShow) s_origDlgOnShow(dlg);
+    AionLookApplyBrDialogCleanup(dlg);
+    // Never stay on removed HOME tab (0): jump straight to SHOP (1) immediately on open!
+    if (dlg && *(int*)(dlg + 0x580) == 0 && s_origSwitchMainTab) {
+        int forcedShop = 1;
+        s_origSwitchMainTab(dlg, &forcedShop);
+        AionLookApplyBrDialogCleanup(dlg);
+    }
+    if (s_origUpdateMoney) {
+        s_origUpdateMoney(dlg);
+    }
+}
+
+static void __fastcall HookDlgAionLookTopBarLayout(BYTE* dlg) {
+    s_aionLookDialogPtr = dlg;
+    if (s_origTopBarLayout) s_origTopBarLayout(dlg);
+    AionLookApplyBrDialogCleanup(dlg);
+}
+
+static void __fastcall HookAionLookTile1SetItem(BYTE* tile, void* itemInfo, uint8_t flag) {
+    if (s_origTile1SetItem) s_origTile1SetItem(tile, itemInfo, flag);
+    if (!AionLookIsUnifiedShopActive() || !tile) return;
+    __try {
+        void* dateTxt = *(void**)(tile + 0x38);
+        if (dateTxt) {
+            wchar_t countdown[128] = {};
+            AionLookFormatCountdown(countdown, 128);
+            AionLookWidgetShow(dateTxt, true);
+            AionLookWidgetSetText(dateTxt, countdown);
+        }
+    } __except (EXCEPTION_EXECUTE_HANDLER) {}
+}
+
+static void __fastcall HookAionLookTile2SetItem(BYTE* tile, void* itemInfo, uint8_t flag) {
+    if (s_origTile2SetItem) s_origTile2SetItem(tile, itemInfo, flag);
+    if (!AionLookIsUnifiedShopActive() || !tile) return;
+    __try {
+        void* dateTxt = *(void**)(tile + 0x20);
+        if (dateTxt) {
+            wchar_t countdown[128] = {};
+            AionLookFormatCountdown(countdown, 128);
+            AionLookWidgetShow(dateTxt, true);
+            AionLookWidgetSetText(dateTxt, countdown);
+        }
+    } __except (EXCEPTION_EXECUTE_HANDLER) {}
+}
+
+static void __fastcall HookAionLookPopupSetItem(BYTE* popup, void* a2, void* a3) {
+    s_aionLookPopupPtr = popup;
+    if (s_origPopupSetItem) s_origPopupSetItem(popup, a2, a3);
+    if (!AionLookIsUnifiedShopActive() || !popup) return;
+    __try {
+        void* dateTxt = AionLookFindChild(popup, "date_txt");
+        if (dateTxt) {
+            wchar_t countdown[128] = {};
+            AionLookFormatCountdown(countdown, 128);
+            AionLookWidgetShow(dateTxt, true);
+            AionLookWidgetSetText(dateTxt, countdown);
+        }
+    } __except (EXCEPTION_EXECUTE_HANDLER) {}
+}
+
 static void __fastcall HookDlgAionLookSwitchMainTab(BYTE* dlg, int* pTabIndex) {
     s_aionLookDialogPtr = dlg;
     AionLookApplyBrDialogCleanup(dlg);
@@ -433,6 +608,7 @@ static void __fastcall HookDlgAionLookSwitchMainTab(BYTE* dlg, int* pTabIndex) {
         pTabIndex = &forcedShop;
     }
     if (s_origSwitchMainTab) s_origSwitchMainTab(dlg, pTabIndex);
+    AionLookApplyBrDialogCleanup(dlg);
     if (s_origUpdateMoney) {
         s_origUpdateMoney(dlg);
     }
@@ -684,6 +860,21 @@ static int __fastcall HookAionLookNpPurchase(void* npClient, const AionLookPurch
         size_t count = (size_t)(req->end - req->begin);
         if (count > 32) count = 32;
 
+        // 300ms dedup guard: prevent accidental double-fire of identical purchase packets
+        const uint32_t firstId  = req->begin[0].goodsId;
+        const uint16_t firstQty = (uint16_t)(req->begin[0].quantity > 100 ? 100 : (req->begin[0].quantity == 0 ? 1 : req->begin[0].quantity));
+        const ULONGLONG nowTick = GetTickCount64();
+        if (nowTick - s_lastBuyTickMs < 300ULL &&
+            s_lastBuyLineCount == (uint16_t)count &&
+            s_lastBuyFirstId == firstId &&
+            s_lastBuyFirstQty == firstQty) {
+            return 0;
+        }
+        s_lastBuyTickMs    = nowTick;
+        s_lastBuyLineCount = (uint16_t)count;
+        s_lastBuyFirstId   = firstId;
+        s_lastBuyFirstQty  = firstQty;
+
         // Packet: [H len][H wire][C 0x6F][H ~wire][H count] + count * ([D goodsId][H quantity])
         BYTE buf[7 + 2 + 32 * 6];
         const WORD totalLen = (WORD)(7 + 2 + count * 6);
@@ -808,6 +999,80 @@ static void InstallAionLookShopFix(HMODULE hGame) {
         static const char kEvtMask[] = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx";
         static_assert(sizeof(kEvtMask) - 1 == sizeof(kEvtPat), "kEvtPat mask");
 
+        // 10. DlgAionLook::OnShow (0x3146D0 — instant hide of Home/Shop/BR ClassChange on open!)
+        static const BYTE kDlgShowPat[] = {
+            0x48, 0x8B, 0xC4, 0x48, 0x81, 0xEC, 0x48, 0x04, 0x00, 0x00,
+            0x48, 0x89, 0x58, 0x18, 0x48, 0x89, 0x70, 0x20, 0x33, 0xF6,
+            0x48, 0x89, 0x78, 0xF8, 0x48, 0x8B, 0xF9,
+            0x48, 0x8B, 0x89, 0x20, 0x05, 0x00, 0x00, 0x48, 0x85
+        };
+        static const char kDlgShowMask[] = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx";
+        static_assert(sizeof(kDlgShowMask) - 1 == sizeof(kDlgShowPat), "kDlgShowPat mask");
+
+        // 11. DlgAionLook::UpdateTopBarLayout (0x314F80 — prevents re-showing Home/Shop!)
+        static const BYTE kTopBarPat[] = {
+            0x48, 0x83, 0xEC, 0x48, 0x48, 0x89, 0x5C, 0x24, 0x50,
+            0xBA, 0x4A, 0x00, 0x00, 0x00, 0x48, 0x8B, 0xD9,
+            0x48, 0x89, 0x7C, 0x24, 0x40,
+            0x48, 0x8D, 0x0D, 0,0,0,0, 0xE8, 0,0,0,0, 0x84, 0xC0
+        };
+        static const char kTopBarMask[] = "xxxxxxxxxxxxxxxxxxxxxxxxx????x????xx";
+        static_assert(sizeof(kTopBarMask) - 1 == sizeof(kTopBarPat), "kTopBarPat mask");
+
+        // 12. DlgAionLook::OnShow Sanctum/Pandaemonium city check (0x31493C — unlock Modify Appearance & Change Gender EVERYWHERE!)
+        static const BYTE kCityCheckPat[] = {
+            0x8B, 0x05, 0,0,0,0,
+            0x3D, 0x90, 0x9E, 0x8E, 0x06,
+            0x0F, 0x84, 0,0,0,0,
+            0x3D, 0x10, 0x35, 0x27, 0x07,
+            0x0F, 0x84, 0,0,0,0
+        };
+        static const char kCityCheckMask[] = "xx????xxxxxxx????xxxxxxx????";
+        static_assert(sizeof(kCityCheckMask) - 1 == sizeof(kCityCheckPat), "kCityCheckPat mask");
+
+        // 13. AionLookTile1::SetItem (0x311BD0 — Skins 3D-preview tile date_txt @ +0x38)
+        static const BYTE kTile1Pat[] = {
+            0x48, 0x8B, 0xC4, 0x44, 0x88, 0x40, 0x18, 0x55, 0x56, 0x41, 0x55, 0x41, 0x57,
+            0x48, 0x8D, 0xA8, 0xA8, 0xF5, 0xFF, 0xFF, 0x48, 0x81, 0xEC, 0x38, 0x0B, 0x00, 0x00,
+            0x48, 0x89, 0x58, 0x10, 0x45, 0x33, 0xED, 0x48, 0x89, 0x78, 0xD8, 0x48, 0x8B, 0xF1,
+            0x4C, 0x89, 0x60, 0xD0, 0x49, 0xBC, 0x6F, 0xF1, 0x3F, 0x93, 0x07, 0x00, 0x00, 0x00,
+            0x4C, 0x89, 0x70, 0xC8, 0x4C, 0x8B, 0xF2, 0x0F, 0x29, 0x78, 0xA8,
+            0x48, 0x8B, 0x42, 0x50, 0x48, 0x85, 0xC0, 0x79, 0x09,
+            0x4C, 0x89, 0xAD, 0x60, 0x0A, 0x00, 0x00, 0xEB, 0x0E,
+            0x49, 0x3B, 0xC4, 0x49, 0x0F, 0x4F, 0xC4, 0x48, 0x89, 0x85, 0x60, 0x0A, 0x00, 0x00,
+            0x48, 0x8D, 0x8D, 0x60, 0x0A, 0x00, 0x00, 0xE8, 0,0,0,0, 0x90,
+            0x48, 0x8B, 0x4E, 0x58, 0x48, 0x8B, 0xD8
+        };
+        static const char kTile1Mask[] = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx????xxxxxxxx";
+        static_assert(sizeof(kTile1Mask) - 1 == sizeof(kTile1Pat), "kTile1Pat mask");
+
+        // 14. AionLookTile2::SetItem (0x68F690 — 4-col Stigmas/Candies/Pets/Foods tile date_txt @ +0x20)
+        static const BYTE kTile2Pat[] = {
+            0x48, 0x8B, 0xC4, 0x44, 0x88, 0x40, 0x18, 0x55, 0x56, 0x41, 0x55, 0x41, 0x57,
+            0x48, 0x8D, 0xA8, 0xA8, 0xF5, 0xFF, 0xFF, 0x48, 0x81, 0xEC, 0x38, 0x0B, 0x00, 0x00,
+            0x48, 0x89, 0x58, 0x10, 0x45, 0x33, 0xED, 0x48, 0x89, 0x78, 0xD8, 0x48, 0x8B, 0xF1,
+            0x4C, 0x89, 0x60, 0xD0, 0x49, 0xBC, 0x6F, 0xF1, 0x3F, 0x93, 0x07, 0x00, 0x00, 0x00,
+            0x4C, 0x89, 0x70, 0xC8, 0x4C, 0x8B, 0xF2, 0x0F, 0x29, 0x78, 0xA8,
+            0x48, 0x8B, 0x42, 0x50, 0x48, 0x85, 0xC0, 0x79, 0x09,
+            0x4C, 0x89, 0xAD, 0x60, 0x0A, 0x00, 0x00, 0xEB, 0x0E,
+            0x49, 0x3B, 0xC4, 0x49, 0x0F, 0x4F, 0xC4, 0x48, 0x89, 0x85, 0x60, 0x0A, 0x00, 0x00,
+            0x48, 0x8D, 0x8D, 0x60, 0x0A, 0x00, 0x00, 0xE8, 0,0,0,0, 0x90,
+            0x48, 0x8B, 0x4E, 0x40, 0x48, 0x8B, 0xD8
+        };
+        static const char kTile2Mask[] = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx????xxxxxxxx";
+        static_assert(sizeof(kTile2Mask) - 1 == sizeof(kTile2Pat), "kTile2Pat mask");
+
+        // 15. AionLookPurchasePopup::SetItem (0x692650 — popup confirmation date_txt)
+        static const BYTE kPopupPat[] = {
+            0x4D, 0x85, 0xC0, 0x0F, 0x84, 0x46, 0x05, 0x00, 0x00,
+            0x55, 0x56, 0x57, 0x41, 0x57,
+            0x48, 0x8D, 0xAC, 0x24, 0xD8, 0xF1, 0xFF, 0xFF,
+            0x48, 0x81, 0xEC, 0x28, 0x0F, 0x00, 0x00,
+            0x48, 0x8B, 0xF9, 0x48, 0x89, 0x9C, 0x24
+        };
+        static const char kPopupMask[] = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx";
+        static_assert(sizeof(kPopupMask) - 1 == sizeof(kPopupPat), "kPopupPat mask");
+
         BYTE* buildTabsFn = QunaFindUnique(base, nt, kBuildTabsPat, kBuildTabsMask, sizeof(kBuildTabsPat));
         BYTE* apparelFn   = QunaFindUnique(base, nt, kApparelPat,   kApparelMask,   sizeof(kApparelPat));
         BYTE* otherFn     = QunaFindUnique(base, nt, kOtherPat,     kOtherMask,     sizeof(kOtherPat));
@@ -817,6 +1082,28 @@ static void InstallAionLookShopFix(HMODULE hGame) {
         BYTE* moneyFn     = QunaFindUnique(base, nt, kMoneyPat,     kMoneyMask,     sizeof(kMoneyPat));
         BYTE* tabSelFn    = QunaFindUnique(base, nt, kTabSelPat,    kTabSelMask,    sizeof(kTabSelPat));
         BYTE* evtFn       = QunaFindUnique(base, nt, kEvtPat,       kEvtMask,       sizeof(kEvtPat));
+        BYTE* dlgShowFn   = QunaFindUnique(base, nt, kDlgShowPat,   kDlgShowMask,   sizeof(kDlgShowPat));
+        BYTE* topBarFn    = QunaFindUnique(base, nt, kTopBarPat,    kTopBarMask,    sizeof(kTopBarPat));
+        BYTE* cityCheck   = QunaFindUnique(base, nt, kCityCheckPat, kCityCheckMask, sizeof(kCityCheckPat));
+        BYTE* tile1Fn     = QunaFindUnique(base, nt, kTile1Pat,     kTile1Mask,     sizeof(kTile1Pat));
+        BYTE* tile2Fn     = QunaFindUnique(base, nt, kTile2Pat,     kTile2Mask,     sizeof(kTile2Pat));
+        BYTE* popupFn     = QunaFindUnique(base, nt, kPopupPat,     kPopupMask,     sizeof(kPopupPat));
+
+        // Patch Sanctum/Pandaemonium city restriction globally across ALL 3 GameServers
+        // Converts: je +rel32 (0F 84 xx xx xx xx) -> jmp +(rel32+1); nop (E9 xx xx xx xx 90)
+        if (cityCheck && cityCheck[11] == 0x0F && cityCheck[12] == 0x84) {
+            DWORD oldProt = 0;
+            if (VirtualProtect(cityCheck + 11, 6, PAGE_EXECUTE_READWRITE, &oldProt)) {
+                int32_t origRel = *(int32_t*)(cityCheck + 13);
+                int32_t jmpRel  = origRel + 1;
+                cityCheck[11] = 0xE9;
+                *(int32_t*)(cityCheck + 12) = jmpRel;
+                cityCheck[16] = 0x90;
+                VirtualProtect(cityCheck + 11, 6, oldProt, &oldProt);
+                FlushInstructionCache(GetCurrentProcess(), cityCheck + 11, 6);
+                OutputDebugStringA("[AionLookShop] Patched Sanctum/Pandaemonium restriction: Modify Appearance & Change Gender enabled everywhere.\n");
+            }
+        }
 
         s_shopHooksReady = true;
         s_qunaServerPacketObserver2 = &AionLookOnServerPacket;
@@ -846,6 +1133,11 @@ static void InstallAionLookShopFix(HMODULE hGame) {
         s_origUpdateMoney   = (AionLookUpdateMoneyFn)moneyFn;
         s_origOnTabSelected = (AionLookOnTabSelectedFn)tabSelFn;
         s_origOnWidgetEvent = (AionLookOnWidgetEventFn)evtFn;
+        s_origDlgOnShow     = (AionLookDlgOnShowFn)dlgShowFn;
+        s_origTopBarLayout  = (AionLookTopBarLayoutFn)topBarFn;
+        s_origTile1SetItem  = (AionLookTileSetItemFn)tile1Fn;
+        s_origTile2SetItem  = (AionLookTileSetItemFn)tile2Fn;
+        s_origPopupSetItem  = (AionLookPopupSetItemFn)popupFn;
 
         LONG err = DetourTransactionBegin();
         if (err == NO_ERROR) {
@@ -859,17 +1151,23 @@ static void InstallAionLookShopFix(HMODULE hGame) {
             if (err == NO_ERROR && s_origUpdateMoney)   err = DetourAttach(&(PVOID&)s_origUpdateMoney,   HookDlgAionLookUpdateMoney);
             if (err == NO_ERROR && s_origOnTabSelected) err = DetourAttach(&(PVOID&)s_origOnTabSelected, HookAionLookOnTabSelected);
             if (err == NO_ERROR && s_origOnWidgetEvent) err = DetourAttach(&(PVOID&)s_origOnWidgetEvent, HookDlgAionLookOnWidgetEvent);
+            if (err == NO_ERROR && s_origDlgOnShow)     err = DetourAttach(&(PVOID&)s_origDlgOnShow,     HookDlgAionLookOnShow);
+            if (err == NO_ERROR && s_origTopBarLayout)  err = DetourAttach(&(PVOID&)s_origTopBarLayout,  HookDlgAionLookTopBarLayout);
+            if (err == NO_ERROR && s_origTile1SetItem)  err = DetourAttach(&(PVOID&)s_origTile1SetItem,  HookAionLookTile1SetItem);
+            if (err == NO_ERROR && s_origTile2SetItem)  err = DetourAttach(&(PVOID&)s_origTile2SetItem,  HookAionLookTile2SetItem);
+            if (err == NO_ERROR && s_origPopupSetItem)  err = DetourAttach(&(PVOID&)s_origPopupSetItem,  HookAionLookPopupSetItem);
             if (err == NO_ERROR) err = DetourTransactionCommit();
             else DetourTransactionAbort();
         } else {
             s_shopHooksReady = false;
         }
-        OutputDebugStringA(err == NO_ERROR ? "[AionLookShop] 5-tab DB shop + Quna refresh + UI cleanup installed.\n"
+        OutputDebugStringA(err == NO_ERROR ? "[AionLookShop] 5-tab DB shop + city unlock + live countdown + instant tab cleanup installed.\n"
                                            : "[AionLookShop] Detour installation failed.\n");
     } __finally {
         ReleaseSRWLockExclusive(&s_shopInitLock);
     }
 }
 #else
+extern "C" void AionLookTickLiveCountdown() {}
 static void InstallAionLookShopFix(HMODULE) {}
 #endif

@@ -43,23 +43,57 @@ static BYTE*   s_brUiMgrPtr       = nullptr;
 static SRWLOCK s_brUiCleanupLock  = SRWLOCK_INIT;
 static bool    s_brUiCleanupReady = false;
 
-using BrChatInputOnInitFn  = void  (__fastcall*)(BYTE*);
-using GlobalDlgInitHookFn  = void* (__fastcall*)(BYTE*, void*, void*, void*);
+using BrChatInputOnInitFn       = void  (__fastcall*)(BYTE*);
+using GlobalDlgInitHookFn       = void* (__fastcall*)(BYTE*, void*, void*, void*);
+using StartBarUpdateBtnsFn      = void  (__fastcall*)(BYTE*, int);
+using SysMenuRebuildBtnsFn      = void  (__fastcall*)(BYTE*);
+using InvCoinOnShowFn           = void  (__fastcall*)(BYTE*);
+using PlayerInfoUpdateAccTabFn  = void  (__fastcall*)(BYTE*);
 
-static BrChatInputOnInitFn s_origChatInputOnInit  = nullptr;
-static GlobalDlgInitHookFn s_origInventoryOnInit  = nullptr;
-static GlobalDlgInitHookFn s_origPlayerInfoOnInit = nullptr;
-static BYTE*               s_brChatInputDlgPtr    = nullptr;
-static BYTE*               s_globalInvDlgPtr      = nullptr;
-static BYTE*               s_globalPlayerInfoPtr  = nullptr;
+static BrChatInputOnInitFn      s_origChatInputOnInit       = nullptr;
+static GlobalDlgInitHookFn      s_origInventoryOnInit       = nullptr;
+static GlobalDlgInitHookFn      s_origPlayerInfoOnInit      = nullptr;
+static StartBarUpdateBtnsFn     s_origStartBarUpdateBtns    = nullptr;
+static SysMenuRebuildBtnsFn     s_origSysMenuRebuildBtns    = nullptr;
+static InvCoinOnShowFn          s_origInvCoinOnShow         = nullptr;
+static PlayerInfoUpdateAccTabFn s_origPlayerInfoUpdateAcc   = nullptr;
+static BYTE*                    s_brChatInputDlgPtr         = nullptr;
+static BYTE*                    s_globalInvDlgPtr           = nullptr;
+static BYTE*                    s_globalPlayerInfoPtr       = nullptr;
+static BYTE*                    s_dlgStartBarPtr            = nullptr;
+static BYTE*                    s_dlgSysMenuPtr             = nullptr;
 
-// Helper UI calls (ASCII FindChild at vtable +0x370, Show +0xD8, Hide +0xE0, Enable +0xF0)
+struct BrUiRectD {
+    double x, y, w, h;
+};
+
+// Native Aion UIWidget vtable helpers (verified via Game.dll disassembly):
+//  +0x0B0: const char* GetName()
+//  +0x0D8: SetFlags(flagMask, 0)   — bit 1 = VISIBLE, bit 2 = ENABLED
+//  +0x0E0: ClearFlags(flagMask, 0) — bit 1 = VISIBLE, bit 2 = ENABLED
+//  +0x100: bool IsVisible()        — (flags & 1) != 0
+//  +0x178: SetFrame(const BrUiRectD*)
+//  +0x198: const BrUiRectD* GetFrame()
+//  +0x288: SetText(const wchar_t*)
+//  +0x2F8: std::list<UIWidget*>* GetChildren()
+//  +0x370: UIWidget* FindChild(const char*)
 static inline void* BrUiFindChild(void* parent, const char* asciiName) {
     if (!parent || !asciiName) return nullptr;
     __try {
         void** vt = *(void***)parent;
         using FindFn = void* (__fastcall*)(void*, const char*);
         return ((FindFn)vt[0x370 / 8])(parent, asciiName);
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+        return nullptr;
+    }
+}
+
+static inline const char* BrUiGetName(void* widget) {
+    if (!widget) return nullptr;
+    __try {
+        void** vt = *(void***)widget;
+        using NameFn = const char* (__fastcall*)(void*);
+        return ((NameFn)vt[0xB0 / 8])(widget);
     } __except (EXCEPTION_EXECUTE_HANDLER) {
         return nullptr;
     }
@@ -78,8 +112,51 @@ static inline void BrUiSetEnabled(void* widget, bool enabled) {
     if (!widget) return;
     __try {
         void** vt = *(void***)widget;
-        using EnableFn = void (__fastcall*)(void*, int);
-        ((EnableFn)vt[0xF0 / 8])(widget, enabled ? 1 : 0);
+        using EnableFn = void (__fastcall*)(void*, int, int);
+        ((EnableFn)vt[(enabled ? 0xD8 : 0xE0) / 8])(widget, 2, 0);
+    } __except (EXCEPTION_EXECUTE_HANDLER) {}
+}
+
+static inline bool BrUiIsVisible(void* widget) {
+    if (!widget) return false;
+    __try {
+        void** vt = *(void***)widget;
+        using IsVisFn = int (__fastcall*)(void*);
+        return ((IsVisFn)vt[0x100 / 8])(widget) != 0;
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+        return false;
+    }
+}
+
+static inline bool BrUiGetFrame(void* widget, BrUiRectD* outRect) {
+    if (!widget || !outRect) return false;
+    __try {
+        void** vt = *(void***)widget;
+        using GetFrameFn = const BrUiRectD* (__fastcall*)(void*);
+        const BrUiRectD* r = ((GetFrameFn)vt[0x198 / 8])(widget);
+        if (!r) return false;
+        *outRect = *r;
+        return true;
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+        return false;
+    }
+}
+
+static inline void BrUiSetFrame(void* widget, const BrUiRectD* rect) {
+    if (!widget || !rect) return;
+    __try {
+        void** vt = *(void***)widget;
+        using SetFrameFn = void (__fastcall*)(void*, const BrUiRectD*);
+        ((SetFrameFn)vt[0x178 / 8])(widget, rect);
+    } __except (EXCEPTION_EXECUTE_HANDLER) {}
+}
+
+static inline void BrUiSetTextW(void* widget, const wchar_t* text) {
+    if (!widget || !text) return;
+    __try {
+        void** vt = *(void***)widget;
+        using SetTextFn = void (__fastcall*)(void*, const wchar_t*);
+        ((SetTextFn)vt[0x288 / 8])(widget, text);
     } __except (EXCEPTION_EXECUTE_HANDLER) {}
 }
 
@@ -199,6 +276,14 @@ static void GlobalHideInventoryChargeBtn(void* invDlg) {
             BrUiSetVisible(chargeBtn, false);
             BrUiSetEnabled(chargeBtn, false);
         }
+        // Extra Cube (inv_to_coin @ [invDlg+0x530]): hidden strictly on Battle Royale, visible on GF/Remake
+        void* extraCubeBtn = *(void**)((BYTE*)invDlg + 0x530);
+        if (!extraCubeBtn) extraCubeBtn = BrUiFindChild(invDlg, "inv_to_coin");
+        if (extraCubeBtn) {
+            bool showExtraCube = !BrIsServerActive();
+            BrUiSetVisible(extraCubeBtn, showExtraCube);
+            BrUiSetEnabled(extraCubeBtn, showExtraCube);
+        }
     } __except (EXCEPTION_EXECUTE_HANDLER) {}
 }
 
@@ -211,25 +296,240 @@ static void GlobalHidePlayerInfoShopBtn(void* infoDlg) {
             BrUiSetVisible(webShopBtn, false);
             BrUiSetEnabled(webShopBtn, false);
         }
+        // Account Information tab: removed strictly on Battle Royale!
+        if (BrIsServerActive()) {
+            void* accTabBtn = BrUiFindChild(infoDlg, "tabbtn_account_info");
+            if (accTabBtn) {
+                BrUiSetVisible(accTabBtn, false);
+                BrUiSetEnabled(accTabBtn, false);
+            }
+            void* accTabPage = BrUiFindChild(infoDlg, "tabpage_account_info");
+            if (accTabPage) {
+                BrUiSetVisible(accTabPage, false);
+                BrUiSetEnabled(accTabPage, false);
+            }
+        }
     } __except (EXCEPTION_EXECUTE_HANDLER) {}
+}
+
+// =========================================================================
+//  Zero-Gap Dynamic Layout Reflow for Start Bar (0x17C) & Game Menu (0x1E)
+// =========================================================================
+static void BrReflowStartBar(void* dlg) {
+    if (!dlg) return;
+    const bool isBr = BrIsServerActive();
+
+    // Always hide Aion Shop globally across all 3 GameServers
+    void* qunaBtn = BrUiFindChild(dlg, "default_quna");
+    if (qunaBtn) { BrUiSetVisible(qunaBtn, false); BrUiSetEnabled(qunaBtn, false); }
+
+    if (isBr) {
+        // Battle Royale: strictly ONLY 3 bottom-right icons (Game Menu, Aion Look, Daeva Pass)!
+        static const char* const kBrHiddenStart[] = {
+            "default_quna",
+            "default_exchange",
+            "default_highcraft",
+            "user_01",
+            "user_02",
+            "user_03",
+            "etc_indun",
+            "etc_indun_reg",
+            "etc_indun_wait",
+            "etc_gatha",
+            "etc_poll",
+            "etc_dice",
+            "etc_party_search",
+            "etc_dailyquest",
+            "etc_missionAchv",
+            "etc_attendance",
+            "prophet_button"
+        };
+        BrSetChildListVisibility(dlg, kBrHiddenStart, sizeof(kBrHiddenStart) / sizeof(kBrHiddenStart[0]), false);
+
+        static const char* const kBrKeptOrder[] = {
+            "default_game_menu",
+            "default_aionlook",
+            "default_devapass"
+        };
+        double curX = 478.0;
+        for (size_t i = 0; i < sizeof(kBrKeptOrder) / sizeof(kBrKeptOrder[0]); ++i) {
+            void* btn = BrUiFindChild(dlg, kBrKeptOrder[i]);
+            if (!btn) continue;
+            BrUiSetVisible(btn, true);
+            BrUiSetEnabled(btn, true);
+            BrUiRectD r;
+            if (BrUiGetFrame(btn, &r)) {
+                r.x = curX;
+                r.y = 56.0;
+                BrUiSetFrame(btn, &r);
+            }
+            curX -= 51.0;
+        }
+    } else {
+        // GameForge / Remake: keep all normal icons except Aion Shop (default_quna), packed right-to-left with zero gaps!
+        static const char* const kStdOrder[] = {
+            "default_game_menu",
+            "default_aionlook",
+            "default_devapass",
+            "default_exchange",
+            "default_highcraft",
+            "user_01",
+            "user_02",
+            "user_03"
+        };
+        double curX = 478.0;
+        for (size_t i = 0; i < sizeof(kStdOrder) / sizeof(kStdOrder[0]); ++i) {
+            void* btn = BrUiFindChild(dlg, kStdOrder[i]);
+            if (!btn) continue;
+            if (!BrUiIsVisible(btn)) continue;
+            BrUiRectD r;
+            if (BrUiGetFrame(btn, &r)) {
+                r.x = curX;
+                r.y = 56.0;
+                BrUiSetFrame(btn, &r);
+            }
+            curX -= 51.0;
+        }
+    }
+}
+
+static void BrReflowSystemMenu(void* dlg) {
+    if (!dlg) return;
+    const bool isBr = BrIsServerActive();
+
+    // 1. Global removals (all 3 GameServers)
+    static const char* const kGlobalSysMenuHidden[] = {
+        "menu_schedule",       // Aion Today
+        "menu_gamegrade",      // Use Level
+        "menu_channel_change", // Change Channel
+        "menu_quna"            // Aion Shop
+    };
+    BrSetChildListVisibility(dlg, kGlobalSysMenuHidden, sizeof(kGlobalSysMenuHidden) / sizeof(kGlobalSysMenuHidden[0]), false);
+
+    // 2. BR-only removals (restored cleanly on GF/Remake)
+    static const char* const kBrOnlySysMenu[] = {
+        "menu_highcraft",        // Siel's Anvil
+        "menu_exchange",         // Global Auction House
+        "menu_macro",            // Macro
+        "menu_party",            // LFG
+        "menu_friend",           // Friends
+        "menu_personal_channel", // Manage Own Channel
+        "menu_region",           // Legion
+        "menu_region_search",    // Find Legion
+        "menu_force",            // Alliance
+        "menu_force_union",      // League
+        "menu_item_compose",     // Altar of Transcendence
+        "menu_indun",            // Instance Queue Info
+        "menu_option_clear",     // Relic Appraiser
+        "menu_storybook",        // Book of Legends
+        "menu_moros",            // Moreth
+        "menu_mission",          // Quests
+        "item_skill_enchant",    // Reassign
+        "menu_artifact_cal",     // Influence Ratio / Artifact
+        "menu_ratio",            // Influence Ratio
+        "menu_reward",           // Login Reward Event
+        "menu_personal_shop",    // Private Store
+        "menu_aionhome",         // Aion Home
+        "menu_customer_support", // Customer Support
+        "menu_restoration",      // Restoration
+        "menu_probability"       // Probability Info
+    };
+    BrSetChildListVisibility(dlg, kBrOnlySysMenu, sizeof(kBrOnlySysMenu) / sizeof(kBrOnlySysMenu[0]), !isBr);
+
+    // Always keep Daeva Pass visible & enabled on ALL 3 GameServers (including BR!)
+    void* dpBtn = BrUiFindChild(dlg, "menu_devapass");
+    if (dpBtn) {
+        BrUiSetVisible(dpBtn, true);
+        BrUiSetEnabled(dpBtn, true);
+    }
+
+    // Re-enforce global removals in case anything re-showed them
+    BrSetChildListVisibility(dlg, kGlobalSysMenuHidden, sizeof(kGlobalSysMenuHidden) / sizeof(kGlobalSysMenuHidden[0]), false);
+
+    // 3. Compact buttons inside each of the 5 XML containers (zero horizontal gaps!)
+    //    and collapse empty containers vertically (zero vertical holes!).
+    struct MenuSectionDef {
+        const char* containerName;
+        const char* const* buttons;
+        size_t buttonCount;
+    };
+    static const char* const kSecCharacter[] = {
+        "cha_info", "cha_title", "cha_rank", "cha_inven", "cha_skill",
+        "cha_stigma", "cha_pet", "cha_motion", "item_skill_enchant"
+    };
+    static const char* const kSecContents[] = {
+        "menu_mission", "menu_moros", "menu_map", "menu_storybook", "menu_artifact_cal",
+        "menu_personal_shop", "menu_indun", "menu_highcraft", "menu_option_clear", "menu_item_compose"
+    };
+    static const char* const kSecCommunity[] = {
+        "menu_party", "menu_friend", "menu_personal_channel", "menu_ranking01", "menu_ranking02",
+        "menu_ranking03", "menu_region", "menu_region_search", "menu_force", "menu_force_union"
+    };
+    static const char* const kSecService[] = {
+        "menu_macro", "menu_memo", "menu_customer_support", "menu_restoration", "menu_channel_change",
+        "menu_schedule", "menu_aionhome", "menu_reward", "menu_gamegrade", "menu_probability"
+    };
+    static const char* const kSecQuickMenu[] = {
+        "menu_devapass", "menu_aionlook", "menu_quna", "menu_exchange", "menu_hud",
+        "menu_ratio", "menu_setting", "menu_cha_select", "menu_logout"
+    };
+    static const MenuSectionDef kSections[] = {
+        { "character",  kSecCharacter, sizeof(kSecCharacter) / sizeof(kSecCharacter[0]) },
+        { "contents",   kSecContents,  sizeof(kSecContents)  / sizeof(kSecContents[0])  },
+        { "community",  kSecCommunity, sizeof(kSecCommunity) / sizeof(kSecCommunity[0]) },
+        { "service",    kSecService,   sizeof(kSecService)   / sizeof(kSecService[0])   },
+        { "quick_menu", kSecQuickMenu, sizeof(kSecQuickMenu) / sizeof(kSecQuickMenu[0]) }
+    };
+
+    int visibleSectionRow = 0;
+    for (size_t s = 0; s < sizeof(kSections) / sizeof(kSections[0]); ++s) {
+        void* container = BrUiFindChild(dlg, kSections[s].containerName);
+        if (!container) continue;
+
+        int col = 0;
+        for (size_t b = 0; b < kSections[s].buttonCount; ++b) {
+            void* btn = BrUiFindChild(container, kSections[s].buttons[b]);
+            if (!btn) continue;
+            if (!BrUiIsVisible(btn)) continue;
+            BrUiRectD br;
+            if (BrUiGetFrame(btn, &br)) {
+                br.x = 6.0 + (double)col * 118.0;
+                br.y = 37.0;
+                BrUiSetFrame(btn, &br);
+            }
+            ++col;
+        }
+
+        if (col == 0) {
+            BrUiSetVisible(container, false);
+        } else {
+            BrUiSetVisible(container, true);
+            BrUiRectD cr;
+            if (BrUiGetFrame(container, &cr)) {
+                cr.y = 43.0 + (double)visibleSectionRow * 150.0;
+                BrUiSetFrame(container, &cr);
+            }
+            ++visibleSectionRow;
+        }
+    }
+
+    // Resize system_menu_dialog height cleanly to fit visible sections (5 rows -> 828px exact original)
+    if (visibleSectionRow > 0) {
+        BrUiRectD dr;
+        if (BrUiGetFrame(dlg, &dr)) {
+            dr.h = 43.0 + (double)visibleSectionRow * 150.0 + 35.0;
+            BrUiSetFrame(dlg, &dr);
+        }
+    }
 }
 
 // Applies global UI removals across ALL 3 GameServers (Aion Shop, Quna '+', Aion Today, Use Level, Change Channel)
 static void GlobalApplyCleanupOnDialog(int dialogId, void* dlg) {
     if (!dlg) return;
     if (dialogId == kDlgIdSystemMenu) {
-        static const char* const kGlobalSysMenuHidden[] = {
-            "menu_schedule",       // Aion Today
-            "menu_gamegrade",      // Use Level
-            "menu_channel_change", // Change Channel
-            "menu_quna"            // Aion Shop
-        };
-        BrSetChildListVisibility(dlg, kGlobalSysMenuHidden, sizeof(kGlobalSysMenuHidden) / sizeof(kGlobalSysMenuHidden[0]), false);
+        BrReflowSystemMenu(dlg);
     } else if (dialogId == kDlgIdStartBar) {
-        static const char* const kGlobalStartBarHidden[] = {
-            "default_quna"         // Aion Shop
-        };
-        BrSetChildListVisibility(dlg, kGlobalStartBarHidden, sizeof(kGlobalStartBarHidden) / sizeof(kGlobalStartBarHidden[0]), false);
+        BrReflowStartBar(dlg);
     } else if (dialogId == kDlgIdRadar) {
         static const char* const kGlobalRadarHidden[] = {
             "item_shop",
@@ -248,9 +548,13 @@ static void GlobalApplyCleanupOnDialog(int dialogId, void* dlg) {
 }
 
 static void GlobalApplyUiCleanupNow() {
-    GlobalApplyCleanupOnDialog(kDlgIdSystemMenu, BrUiGetDialog(kDlgIdSystemMenu));
-    GlobalApplyCleanupOnDialog(kDlgIdStartBar,   BrUiGetDialog(kDlgIdStartBar));
-    GlobalApplyCleanupOnDialog(kDlgIdRadar,      BrUiGetDialog(kDlgIdRadar));
+    void* sm = BrUiGetDialog(kDlgIdSystemMenu);
+    if (!sm) sm = s_dlgSysMenuPtr;
+    GlobalApplyCleanupOnDialog(kDlgIdSystemMenu, sm);
+    void* sb = BrUiGetDialog(kDlgIdStartBar);
+    if (!sb) sb = s_dlgStartBarPtr;
+    GlobalApplyCleanupOnDialog(kDlgIdStartBar, sb);
+    GlobalApplyCleanupOnDialog(kDlgIdRadar, BrUiGetDialog(kDlgIdRadar));
     void* inv = BrUiGetDialog(kDlgIdInventory);
     if (!inv) inv = s_globalInvDlgPtr;
     GlobalHideInventoryChargeBtn(inv);
@@ -292,57 +596,9 @@ static void BrApplyCleanupOnDialog(int dialogId, void* dlg, bool hideForBr) {
     const bool show = !hideForBr;
 
     if (dialogId == kDlgIdSystemMenu) {
-        static const char* const kBrOnlySysMenu[] = {
-            "menu_highcraft",        // Siel's Anvil
-            "menu_exchange",         // Global Auction House
-            "menu_macro",            // Macro
-            "menu_party",            // LFG
-            "menu_friend",           // Friends
-            "menu_personal_channel", // Manage Own Channel
-            "menu_region",           // Legion
-            "menu_region_search",    // Find Legion
-            "menu_force",            // Alliance
-            "menu_force_union",      // League
-            "menu_item_compose",     // Altar of Transcendence
-            "menu_indun",            // Instance Queue Info
-            "menu_option_clear",     // Relic Appraiser
-            "menu_storybook",        // Book of Legends
-            "menu_moros",            // Moreth
-            "menu_mission",          // Quests
-            "item_skill_enchant",    // Reassign
-            "menu_artifact_cal",     // Influence Ratio / Artifact
-            "menu_ratio",            // Influence Ratio
-            "menu_reward",           // Login Reward Event
-            "menu_personal_shop",    // Private Store
-            "menu_aionhome",         // Aion Home
-            "menu_customer_support", // Customer Support
-            "menu_restoration",      // Restoration
-            "menu_probability"       // Probability Info
-        };
-        BrSetChildListVisibility(dlg, kBrOnlySysMenu, sizeof(kBrOnlySysMenu) / sizeof(kBrOnlySysMenu[0]), show);
-        // Always ensure Daeva Pass icon is visible & Global removals stay hidden!
-        void* dpBtn = BrUiFindChild(dlg, "menu_devapass");
-        if (dpBtn) { BrUiSetVisible(dpBtn, true); BrUiSetEnabled(dpBtn, true); }
-        GlobalApplyCleanupOnDialog(dialogId, dlg);
+        BrReflowSystemMenu(dlg);
     } else if (dialogId == kDlgIdStartBar) {
-        static const char* const kBrOnlyStartBar[] = {
-            "default_highcraft",
-            "default_exchange",
-            "etc_indun",
-            "etc_indun_reg",
-            "etc_gatha",
-            "etc_poll",
-            "etc_dice",
-            "etc_party_search",
-            "etc_dailyquest",
-            "etc_missionAchv",
-            "etc_attendance",
-            "prophet_button"
-        };
-        BrSetChildListVisibility(dlg, kBrOnlyStartBar, sizeof(kBrOnlyStartBar) / sizeof(kBrOnlyStartBar[0]), show);
-        void* dpBtn = BrUiFindChild(dlg, "default_devapass");
-        if (dpBtn) { BrUiSetVisible(dpBtn, true); BrUiSetEnabled(dpBtn, true); }
-        GlobalApplyCleanupOnDialog(dialogId, dlg);
+        BrReflowStartBar(dlg);
     } else if (dialogId == kDlgIdRadar) {
         void* bpBtn = BrUiFindChild(dlg, "btn_battlepass");
         if (bpBtn) { BrUiSetVisible(bpBtn, true); BrUiSetEnabled(bpBtn, true); }
@@ -360,16 +616,24 @@ static void BrApplyCleanupOnDialog(int dialogId, void* dlg, bool hideForBr) {
         BrSetChildListVisibility(dlg, kMapRemoved, sizeof(kMapRemoved) / sizeof(kMapRemoved[0]), show);
     } else if (dialogId == kDlgIdChatInput) {
         BrApplyChatInputLock(hideForBr && InterlockedCompareExchange(&s_brDisableChatInput, 0, 0) != 0);
+    } else if (dialogId == kDlgIdInventory) {
+        GlobalHideInventoryChargeBtn(dlg);
+    } else if (dialogId == kDlgIdPlayerInfo) {
+        GlobalHidePlayerInfoShopBtn(dlg);
     }
 }
 
 static void BrApplyUiCleanupNow() {
     GlobalApplyUiCleanupNow();
     if (!BrIsServerActive()) return;
-    BrApplyCleanupOnDialog(kDlgIdSystemMenu, BrUiGetDialog(kDlgIdSystemMenu), true);
-    BrApplyCleanupOnDialog(kDlgIdStartBar,   BrUiGetDialog(kDlgIdStartBar),   true);
-    BrApplyCleanupOnDialog(kDlgIdRadar,      BrUiGetDialog(kDlgIdRadar),      true);
-    BrApplyCleanupOnDialog(kDlgIdNewMap,     BrUiGetDialog(kDlgIdNewMap),     true);
+    void* sm = BrUiGetDialog(kDlgIdSystemMenu);
+    if (!sm) sm = s_dlgSysMenuPtr;
+    BrApplyCleanupOnDialog(kDlgIdSystemMenu, sm, true);
+    void* sb = BrUiGetDialog(kDlgIdStartBar);
+    if (!sb) sb = s_dlgStartBarPtr;
+    BrApplyCleanupOnDialog(kDlgIdStartBar, sb, true);
+    BrApplyCleanupOnDialog(kDlgIdRadar,   BrUiGetDialog(kDlgIdRadar),   true);
+    BrApplyCleanupOnDialog(kDlgIdNewMap,  BrUiGetDialog(kDlgIdNewMap),  true);
     BrApplyChatInputLock(InterlockedCompareExchange(&s_brDisableChatInput, 0, 0) != 0);
     // Close any already-open BR-blocked dialogs (Daeva Pass 0x146 is intentionally NOT closed!)
     static const int kBrAutoClose[] = { 0x095, 0x093, 0x0D1 };
@@ -380,10 +644,14 @@ static void BrApplyUiCleanupNow() {
 }
 
 static void BrRestoreUiCleanupNow() {
-    BrApplyCleanupOnDialog(kDlgIdSystemMenu, BrUiGetDialog(kDlgIdSystemMenu), false);
-    BrApplyCleanupOnDialog(kDlgIdStartBar,   BrUiGetDialog(kDlgIdStartBar),   false);
-    BrApplyCleanupOnDialog(kDlgIdRadar,      BrUiGetDialog(kDlgIdRadar),      false);
-    BrApplyCleanupOnDialog(kDlgIdNewMap,     BrUiGetDialog(kDlgIdNewMap),     false);
+    void* sm = BrUiGetDialog(kDlgIdSystemMenu);
+    if (!sm) sm = s_dlgSysMenuPtr;
+    BrApplyCleanupOnDialog(kDlgIdSystemMenu, sm, false);
+    void* sb = BrUiGetDialog(kDlgIdStartBar);
+    if (!sb) sb = s_dlgStartBarPtr;
+    BrApplyCleanupOnDialog(kDlgIdStartBar, sb, false);
+    BrApplyCleanupOnDialog(kDlgIdRadar,   BrUiGetDialog(kDlgIdRadar),   false);
+    BrApplyCleanupOnDialog(kDlgIdNewMap,  BrUiGetDialog(kDlgIdNewMap),  false);
     BrApplyChatInputLock(false);
     // Keep Global removals hidden on GameForge & Remake too!
     GlobalApplyUiCleanupNow();
@@ -411,6 +679,32 @@ static void* __fastcall HookGlobalPlayerInfoOnInit(BYTE* dlg, void* a2, void* a3
     return ret;
 }
 
+static void __fastcall HookStartBarUpdateBtns(BYTE* dlg, int mode) {
+    s_dlgStartBarPtr = dlg;
+    if (s_origStartBarUpdateBtns) s_origStartBarUpdateBtns(dlg, mode);
+    BrReflowStartBar(dlg);
+}
+
+static void __fastcall HookSysMenuRebuildBtns(BYTE* dlg) {
+    s_dlgSysMenuPtr = dlg;
+    if (s_origSysMenuRebuildBtns) s_origSysMenuRebuildBtns(dlg);
+    BrReflowSystemMenu(dlg);
+}
+
+static void __fastcall HookBrInvCoinOnShow(BYTE* dlg) {
+    if (BrIsServerActive()) {
+        BrUiSetVisible(dlg, false);
+        return;
+    }
+    if (s_origInvCoinOnShow) s_origInvCoinOnShow(dlg);
+}
+
+static void __fastcall HookBrPlayerInfoUpdateAcc(BYTE* dlg) {
+    s_globalPlayerInfoPtr = dlg;
+    if (s_origPlayerInfoUpdateAcc) s_origPlayerInfoUpdateAcc(dlg);
+    GlobalHidePlayerInfoShopBtn(dlg);
+}
+
 // Invoked by aion_today_fix.h's OpenDialog hook (0x716170)
 static bool BrUiCleanupBeforeOpenDialog(void* uiMgr, int dialogId) {
     if (uiMgr) s_brUiMgrPtr = (BYTE*)uiMgr;
@@ -425,7 +719,8 @@ static void BrUiCleanupAfterOpenDialog(void* uiMgr, int dialogId) {
     GlobalApplyCleanupOnDialog(dialogId, BrUiGetDialog(dialogId));
     if (BrIsServerActive()) {
         if (dialogId == kDlgIdSystemMenu || dialogId == kDlgIdStartBar ||
-            dialogId == kDlgIdRadar || dialogId == kDlgIdNewMap || dialogId == kDlgIdChatInput) {
+            dialogId == kDlgIdRadar || dialogId == kDlgIdNewMap || dialogId == kDlgIdChatInput ||
+            dialogId == kDlgIdInventory || dialogId == kDlgIdPlayerInfo) {
             BrApplyCleanupOnDialog(dialogId, BrUiGetDialog(dialogId), true);
         }
     }
@@ -475,7 +770,7 @@ static void InstallBrUiCleanup(HMODULE hGame) {
         static_assert(sizeof(kChatInitMask) - 1 == sizeof(kChatInitPat), "kChatInitPat mask");
         BYTE* chatInitFn = QunaFindUnique(base, nt, kChatInitPat, kChatInitMask, sizeof(kChatInitPat));
 
-        // 3. DlgInventory::OnInit (0x56D1A0 — hides charge_btn purple '+' across ALL 3 GameServers)
+        // 3. DlgInventory::OnInit (0x56D1A0 — hides charge_btn globally + inv_to_coin Extra Cube on BR)
         static const BYTE kInvInitPat[] = {
             0x48, 0x8B, 0xC4, 0x56, 0x41, 0x54,
             0x48, 0x81, 0xEC, 0x58, 0x01, 0x00, 0x00,
@@ -490,7 +785,7 @@ static void InstallBrUiCleanup(HMODULE hGame) {
         static_assert(sizeof(kInvInitMask) - 1 == sizeof(kInvInitPat), "kInvInitPat mask");
         BYTE* invInitFn = QunaFindUnique(base, nt, kInvInitPat, kInvInitMask, sizeof(kInvInitPat));
 
-        // 4. DlgPlayerInfo::OnInit (0x6055E0 — hides btn_web_shop across ALL 3 GameServers)
+        // 4. DlgPlayerInfo::OnInit (0x6055E0 — hides btn_web_shop globally + Account Info tab on BR)
         static const BYTE kPInfoInitPat[] = {
             0x48, 0x89, 0x5C, 0x24, 0x18,
             0x48, 0x89, 0x74, 0x24, 0x20,
@@ -505,9 +800,67 @@ static void InstallBrUiCleanup(HMODULE hGame) {
         static_assert(sizeof(kPInfoInitMask) - 1 == sizeof(kPInfoInitPat), "kPInfoInitPat mask");
         BYTE* pinfoInitFn = QunaFindUnique(base, nt, kPInfoInitPat, kPInfoInitMask, sizeof(kPInfoInitPat));
 
+        // 5. DlgGameMenuBookmark::UpdateButtons (0x3209A0 — zero-gap bottom-right HUD reflow)
+        static const BYTE kStartBarUpdPat[] = {
+            0x40, 0x57, 0x48, 0x83, 0xEC, 0x50,
+            0x48, 0x89, 0x6C, 0x24, 0x68,
+            0x48, 0x8B, 0xF9,
+            0x48, 0x89, 0x74, 0x24, 0x70,
+            0x8B, 0xF2,
+            0x48, 0x8D, 0x00, 0x00, 0x00, 0x00, 0xFF,
+            0xF6, 0xC2, 0x02,
+            0x0F, 0x00, 0x00, 0x00, 0x00
+        };
+        static const char kStartBarUpdMask[] = "xxxxxxxxxxxxxxxxxxxxxxx????xxxxx????";
+        static_assert(sizeof(kStartBarUpdMask) - 1 == sizeof(kStartBarUpdPat), "kStartBarUpdPat mask");
+        BYTE* startBarUpdFn = QunaFindUnique(base, nt, kStartBarUpdPat, kStartBarUpdMask, sizeof(kStartBarUpdPat));
+
+        // 6. DlgGameMenu::RebuildButtons (0x698BA0 — zero-gap Game Menu reflow + Daeva Pass restore)
+        static const BYTE kSysMenuRebuildPat[] = {
+            0x40, 0x53, 0x55, 0x57, 0x41, 0x56,
+            0x48, 0x81, 0xEC, 0x88, 0x00, 0x00, 0x00,
+            0x4C, 0x8D, 0xB1, 0x38, 0x05, 0x00, 0x00,
+            0x48, 0x8B, 0xF9,
+            0x49, 0x8B, 0x06,
+            0x49, 0x89, 0x46, 0x08,
+            0x49, 0x8B, 0x56, 0x10,
+            0x48, 0x2B
+        };
+        static const char kSysMenuRebuildMask[] = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx";
+        static_assert(sizeof(kSysMenuRebuildMask) - 1 == sizeof(kSysMenuRebuildPat), "kSysMenuRebuildPat mask");
+        BYTE* sysMenuRebuildFn = QunaFindUnique(base, nt, kSysMenuRebuildPat, kSysMenuRebuildMask, sizeof(kSysMenuRebuildPat));
+
+        // 7. DlgInventoryCoin::OnShow (0x36B630 — blocks Extra Cube window on BR)
+        static const BYTE kInvCoinShowPat[] = {
+            0x48, 0x89, 0x5C, 0x24, 0x18, 0x57,
+            0x48, 0x83, 0xEC, 0x20,
+            0x48, 0x8B, 0xD9,
+            0xE8, 0x00, 0x00, 0x00, 0x00,
+            0x48, 0x8B, 0x8B, 0xF8, 0x04, 0x00, 0x00,
+            0x33, 0xFF,
+            0x48, 0x89, 0xBB, 0x18, 0x05
+        };
+        static const char kInvCoinShowMask[] = "xxxxxxxxxxxxxx????xxxxxxxxxxxxxx";
+        static_assert(sizeof(kInvCoinShowMask) - 1 == sizeof(kInvCoinShowPat), "kInvCoinShowPat mask");
+        BYTE* invCoinShowFn = QunaFindUnique(base, nt, kInvCoinShowPat, kInvCoinShowMask, sizeof(kInvCoinShowPat));
+
+        // 8. DlgPlayerInfo::UpdateAccountTab (0x6057F0 — hides tabbtn_account_info on BR)
+        static const BYTE kPInfoAccPat[] = {
+            0x48, 0x89, 0x5C, 0x24, 0x10,
+            0x48, 0x89, 0x74, 0x24, 0x18,
+            0x57, 0x48, 0x83, 0xEC, 0x20,
+            0x48, 0x8B, 0xF9,
+            0xC7, 0x44, 0x24, 0x30, 0x68, 0x00, 0x00, 0x00,
+            0xE8, 0x00, 0x00, 0x00, 0x00,
+            0x48, 0x8D, 0x54, 0x24, 0x30
+        };
+        static const char kPInfoAccMask[] = "xxxxxxxxxxxxxxxxxxxxxxxxxxx????xxxxx";
+        static_assert(sizeof(kPInfoAccMask) - 1 == sizeof(kPInfoAccPat), "kPInfoAccPat mask");
+        BYTE* pinfoAccFn = QunaFindUnique(base, nt, kPInfoAccPat, kPInfoAccMask, sizeof(kPInfoAccPat));
+
         s_brUiCleanupReady = true;
 
-        if (chatInitFn || invInitFn || pinfoInitFn) {
+        if (chatInitFn || invInitFn || pinfoInitFn || startBarUpdFn || sysMenuRebuildFn || invCoinShowFn || pinfoAccFn) {
             LONG err = DetourTransactionBegin();
             if (err == NO_ERROR) {
                 err = DetourUpdateThread(GetCurrentThread());
@@ -523,13 +876,29 @@ static void InstallBrUiCleanup(HMODULE hGame) {
                     s_origPlayerInfoOnInit = (GlobalDlgInitHookFn)pinfoInitFn;
                     err = DetourAttach(&(PVOID&)s_origPlayerInfoOnInit, HookGlobalPlayerInfoOnInit);
                 }
+                if (err == NO_ERROR && startBarUpdFn) {
+                    s_origStartBarUpdateBtns = (StartBarUpdateBtnsFn)startBarUpdFn;
+                    err = DetourAttach(&(PVOID&)s_origStartBarUpdateBtns, HookStartBarUpdateBtns);
+                }
+                if (err == NO_ERROR && sysMenuRebuildFn) {
+                    s_origSysMenuRebuildBtns = (SysMenuRebuildBtnsFn)sysMenuRebuildFn;
+                    err = DetourAttach(&(PVOID&)s_origSysMenuRebuildBtns, HookSysMenuRebuildBtns);
+                }
+                if (err == NO_ERROR && invCoinShowFn) {
+                    s_origInvCoinOnShow = (InvCoinOnShowFn)invCoinShowFn;
+                    err = DetourAttach(&(PVOID&)s_origInvCoinOnShow, HookBrInvCoinOnShow);
+                }
+                if (err == NO_ERROR && pinfoAccFn) {
+                    s_origPlayerInfoUpdateAcc = (PlayerInfoUpdateAccTabFn)pinfoAccFn;
+                    err = DetourAttach(&(PVOID&)s_origPlayerInfoUpdateAcc, HookBrPlayerInfoUpdateAcc);
+                }
                 if (err == NO_ERROR) err = DetourTransactionCommit();
                 else DetourTransactionAbort();
             } else {
                 s_brUiCleanupReady = false;
             }
         }
-        OutputDebugStringA("[UI-Cleanup] Global + BR UI cleanup, dialog blocker & chat lock installed.\n");
+        OutputDebugStringA("[UI-Cleanup] Global + BR UI cleanup, zero-gap reflow, Extra Cube/Account Tab & chat lock installed.\n");
     } __finally {
         ReleaseSRWLockExclusive(&s_brUiCleanupLock);
     }

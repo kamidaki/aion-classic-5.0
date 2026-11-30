@@ -326,9 +326,9 @@ public class CustomConfig {
 	@Property(key = "gameserver.aionlook.shop.skins_per_rotation", defaultValue = "15")
 	public static int AIONLOOK_SHOP_SKINS_PER_ROTATION;
 
-	@Property(key = "gameserver.aionlook.shop.candies_per_rotation", defaultValue = "5")
+	@Property(key = "gameserver.aionlook.shop.candies_per_rotation", defaultValue = "15")
 	public static int AIONLOOK_SHOP_CANDIES_PER_ROTATION;
 
-	@Property(key = "gameserver.aionlook.shop.pets_per_rotation", defaultValue = "5")
+	@Property(key = "gameserver.aionlook.shop.pets_per_rotation", defaultValue = "15")
 	public static int AIONLOOK_SHOP_PETS_PER_ROTATION;
 }

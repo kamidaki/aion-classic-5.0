@@ -106,9 +106,118 @@ typedef HRESULT (WINAPI* PFN_Present)(
     HWND hDestWindowOverride,
     const RGNDATA* pDirtyRegion
 );
-static PFN_Present real_Present = nullptr;
+typedef HRESULT (WINAPI* PFN_Reset)(
+    IDirect3DDevice9* pThis,
+    D3DPRESENT_PARAMETERS* pPresentationParameters
+);
+static PFN_Present       real_Present   = nullptr;
+static PFN_Reset         real_Reset     = nullptr;
+static IDirect3DDevice9* s_pD3D9Device  = nullptr;
 
 extern "C" bool WINAPI IsWebPortClient();
+extern "C" void AionLookTickLiveCountdown();
+
+#if defined(_M_AMD64)
+using UiBegin2DFn = void (__fastcall*)(void*);
+static UiBegin2DFn   s_origUiBegin2D    = nullptr;
+static volatile LONG s_brPreUiDrawn     = 0;
+static volatile LONG s_uiBegin2DChecked = 0;
+static bool          s_uiBegin2DHooked  = false;
+
+static BYTE* FindUniqueInGameDll(HMODULE hMod, const BYTE* pat, const char* mask, size_t len) {
+    if (!hMod || !pat || !mask || len == 0) return nullptr;
+    BYTE* base = (BYTE*)hMod;
+    auto dos = (PIMAGE_DOS_HEADER)base;
+    if (dos->e_magic != IMAGE_DOS_SIGNATURE || dos->e_lfanew <= 0 || dos->e_lfanew > 0x10000000) return nullptr;
+    auto nt = (PIMAGE_NT_HEADERS)(base + dos->e_lfanew);
+    if (nt->Signature != IMAGE_NT_SIGNATURE || nt->FileHeader.Machine != IMAGE_FILE_MACHINE_AMD64) return nullptr;
+    auto sec = IMAGE_FIRST_SECTION(nt);
+    BYTE* hit = nullptr;
+    for (WORD i = 0; i < nt->FileHeader.NumberOfSections; ++i) {
+        if (!(sec[i].Characteristics & IMAGE_SCN_MEM_EXECUTE)) continue;
+        BYTE* start = base + sec[i].VirtualAddress;
+        size_t sz = sec[i].Misc.VirtualSize ? sec[i].Misc.VirtualSize : sec[i].SizeOfRawData;
+        if (sz < len) continue;
+        for (size_t off = 0; off + len <= sz; ++off) {
+            bool ok = true;
+            for (size_t j = 0; j < len; ++j) {
+                if (mask[j] == 'x' && start[off + j] != pat[j]) { ok = false; break; }
+            }
+            if (ok) {
+                if (hit) return nullptr; // Must be 100% unique
+                hit = start + off;
+            }
+        }
+    }
+    return hit;
+}
+
+static void __fastcall HookUiBegin2D(void* self) {
+    if (s_origUiBegin2D) {
+        s_origUiBegin2D(self);
+    }
+    // Execute ONCE per frame on the very first 2D UI pass, right AFTER 3D world &
+    // strictly BEFORE any UI dialog, window, popup, or tooltip is drawn!
+    if (InterlockedCompareExchange(&s_brPreUiDrawn, 1, 0) == 0) {
+        AionLookTickLiveCountdown();
+        IDirect3DDevice9* dev = s_pD3D9Device;
+        if (dev) {
+            BrHud::RenderLobbyHudPreUi(dev);
+        }
+    }
+}
+
+static void TryInstallUiBegin2DHook() {
+    if (s_uiBegin2DHooked) return;
+    HMODULE hGame = GetModuleHandleW(L"Game.dll");
+    if (!hGame) return;
+    if (InterlockedCompareExchange(&s_uiBegin2DChecked, 1, 0) != 0) return;
+
+    // CUIGraphic::Begin2D (0xB5E1D0 — verified unique in Game.dll x64)
+    static const BYTE kBegin2DPat[] = {
+        0x48, 0x83, 0xEC, 0x28,
+        0x48, 0x8B, 0x0D, 0,0,0,0,
+        0x48, 0x85, 0xC9, 0x74, 0x1C,
+        0x48, 0x8B, 0x01, 0xFF, 0x90, 0x40, 0x01, 0x00, 0x00,
+        0x48, 0x8B, 0xC8, 0xB2, 0x01,
+        0x48, 0x8B, 0x00, 0x48, 0x83, 0xC4, 0x28,
+        0x48, 0xFF, 0xA0, 0xD8, 0x01, 0x00, 0x00
+    };
+    static const char kBegin2DMask[] = "xxxxxxx????xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx";
+    static_assert(sizeof(kBegin2DMask) - 1 == sizeof(kBegin2DPat), "kBegin2DPat mask");
+
+    BYTE* fn = FindUniqueInGameDll(hGame, kBegin2DPat, kBegin2DMask, sizeof(kBegin2DPat));
+    if (fn) {
+        s_origUiBegin2D = (UiBegin2DFn)fn;
+        if (DetourTransactionBegin() == NO_ERROR) {
+            DetourUpdateThread(GetCurrentThread());
+            if (DetourAttach(&(PVOID&)s_origUiBegin2D, HookUiBegin2D) == NO_ERROR &&
+                DetourTransactionCommit() == NO_ERROR) {
+                s_uiBegin2DHooked = true;
+                OutputDebugStringA("[BR-HUD] Hooked CUIGraphic::Begin2D (0xB5E1D0) — Queue HUD renders strictly below all windows & tooltips.\n");
+            } else {
+                DetourTransactionAbort();
+            }
+        }
+    }
+}
+#else
+static bool s_uiBegin2DHooked = false;
+static volatile LONG s_brPreUiDrawn = 0;
+static void TryInstallUiBegin2DHook() {}
+#endif
+
+static HRESULT WINAPI zzReset(
+    IDirect3DDevice9* pThis,
+    D3DPRESENT_PARAMETERS* pPresentationParameters
+) {
+    BrHud::OnDeviceReset();
+    if (s_pOffscreenSurface) {
+        s_pOffscreenSurface->Release();
+        s_pOffscreenSurface = nullptr;
+    }
+    return real_Reset ? real_Reset(pThis, pPresentationParameters) : D3DERR_INVALIDCALL;
+}
 
 static HRESULT WINAPI zzPresent(
     IDirect3DDevice9* pThis,
@@ -117,9 +226,14 @@ static HRESULT WINAPI zzPresent(
     HWND hDestWindowOverride,
     const RGNDATA* pDirtyRegion
 ) {
-    // Battle Royale D3D9 Minimap, Full Map (M) & HUD Overlay (strictly dormant outside active BR matches)
     if (pThis) {
-        BrHud::RenderBattleRoyaleOverlay(pThis);
+        s_pD3D9Device = pThis;
+        if (!s_uiBegin2DHooked) {
+            TryInstallUiBegin2DHook();
+        }
+        bool drawnPreUi = (InterlockedExchange(&s_brPreUiDrawn, 0) != 0);
+        // Active-match Safe Zone minimap/M-map/banner overlay (+ lobby fallback ONLY if Begin2D hook inactive)
+        BrHud::RenderBattleRoyaleOverlay(pThis, !drawnPreUi && !s_uiBegin2DHooked);
     }
 
     DWORD now = GetTickCount();
@@ -223,17 +337,21 @@ static HRESULT WINAPI zzCreateDevice(
     HRESULT hr = real_CreateDevice(pThis, Adapter, DeviceType, hFocusWindow, BehaviorFlags, pPresentationParameters, ppReturnedDeviceInterface);
     if (SUCCEEDED(hr) && ppReturnedDeviceInterface && *ppReturnedDeviceInterface) {
         IDirect3DDevice9* pDev = *ppReturnedDeviceInterface;
+        s_pD3D9Device = pDev;
         static bool s_presentHooked = false;
         if (!s_presentHooked) {
             void** devVtbl = *(void***)pDev;
+            real_Reset   = (PFN_Reset)devVtbl[16];
             real_Present = (PFN_Present)devVtbl[17];
             DetourTransactionBegin();
             DetourUpdateThread(GetCurrentThread());
-            DetourAttach(&(PVOID&)real_Present, zzPresent);
+            if (real_Reset)   DetourAttach(&(PVOID&)real_Reset,   zzReset);
+            if (real_Present) DetourAttach(&(PVOID&)real_Present, zzPresent);
             DetourTransactionCommit();
             s_presentHooked = true;
             // Safe to start background BR LostSocket telemetry thread outside DllMain loader lock
             BrHud::InstallBattleRoyaleHud();
+            TryInstallUiBegin2DHook();
         }
     }
     return hr;

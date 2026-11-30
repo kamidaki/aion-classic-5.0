@@ -50,7 +50,8 @@ Este diretório contém o código-fonte Java 25 LTS do **GameServer Remake**, re
 - `SpawnsData`: correção definitiva da pasta `spawns/Npcs/New/` gravando sempre nomes canônicos ASCII em inglês (`WorldMap.getNameEn()`), com fallback por prefixo `<mapId>_*.xml` e ordenação determinística na carga.
 
 ### 3.5. AION Look DB Shop Unificado & Remoção do AION Today
-- `AionLookShopService` (`sql/aionlook_shop.sql`, **2.139 itens** verificados no catálogo do cliente em 5 abas: Skins, Stigmas, Candies, Pets, Foods & Scrolls) com rotação automática a cada **12h** (`15` skins, `5` candies, `5` pets por ciclo).
+- `AionLookShopService` (`sql/aionlook_shop.sql`, **1.640 itens** limpos e 100% verificados contra `Data/Items/items.pak` em 5 abas: Skins, Stigmas, Candies, Pets, Foods & Scrolls) com rotação automática a cada **12h** (`15` skins, `15` candies, `15` pets por ciclo), entrega unitária (`item_count = 1`), filtragem estrita de raça/gênero (`race_permitted` + `gender_permitted` do cliente) e exclusão total de itens contendo `test`, `teste`, `event`, `evento`, `special`, `especial` ou restrições de legião/NPC.
+- Botões **Modify Appearance** e **Change Gender** liberados em qualquer mapa/local (sem exigência de estar em Sanctum/Pandaemonium), aba `HOME` e botão `AION Shop` ocultos imediatamente na abertura, e contagem regressiva ao vivo da rotação de 12h exibida por extenso (ENG/BRA).
 - `LocalWebServer` retorna **HTTP 204** para `/today` (AION Today removido permanentemente no cliente e servidor).
 
 ### 3.6. Daeva Pass 100% Orientado a Banco de Dados (Desbloqueado desde o Nível 1)

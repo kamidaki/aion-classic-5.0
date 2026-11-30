@@ -128,6 +128,13 @@ public final class AionLookShopService {
 		}
 	}
 
+	private static final java.util.regex.Pattern EXCLUDED_KEYWORDS = java.util.regex.Pattern.compile(
+		"(test|teste|event|evento|special|especial)", java.util.regex.Pattern.CASE_INSENSITIVE);
+
+	private static boolean hasExcludedKeyword(String text) {
+		return text != null && !text.isEmpty() && EXCLUDED_KEYWORDS.matcher(text).find();
+	}
+
 	public synchronized void applyCatalog(List<AionLookGoods> rawGoods, long seed) {
 		List<AionLookGoods> validated = new ArrayList<>();
 		Map<Integer, AionLookGoods> byId = new HashMap<>();
@@ -136,9 +143,15 @@ public final class AionLookShopService {
 			if (!g.isVisible() || g.getItemId() <= 0 || g.getPrice() <= 0) {
 				continue;
 			}
+			if (hasExcludedKeyword(g.getDisplayName())) {
+				continue;
+			}
 			if (DataManager.ITEM_DATA != null) {
 				ItemTemplate tpl = DataManager.ITEM_DATA.getItemTemplate(g.getItemId());
 				if (tpl == null) {
+					continue;
+				}
+				if (hasExcludedKeyword(tpl.getName(true)) || hasExcludedKeyword(tpl.getName(false))) {
 					continue;
 				}
 			}
@@ -182,13 +195,14 @@ public final class AionLookShopService {
 		}
 
 		long seed = this.currentSeed;
+		long rgHash = bucketKey(race, gender).hashCode();
 		long rgcHash = (bucketKey(race, gender) + ":" + (playerClass == null ? "ALL" : playerClass.name())).hashCode();
 
 		List<AionLookGoods> active = new ArrayList<>();
 		active.addAll(selectRotated(byType.get(ShopSubType.SKIN), CustomConfig.AIONLOOK_SHOP_SKINS_PER_ROTATION, seed ^ rgcHash ^ 0x1111L));
 		active.addAll(byType.get(ShopSubType.STIGMA));
-		active.addAll(selectRotated(byType.get(ShopSubType.CANDY), CustomConfig.AIONLOOK_SHOP_CANDIES_PER_ROTATION, seed ^ rgcHash ^ 0x3333L));
-		active.addAll(selectRotated(byType.get(ShopSubType.PET), CustomConfig.AIONLOOK_SHOP_PETS_PER_ROTATION, seed ^ rgcHash ^ 0x5555L));
+		active.addAll(selectRotated(byType.get(ShopSubType.CANDY), CustomConfig.AIONLOOK_SHOP_CANDIES_PER_ROTATION, seed ^ rgHash ^ 0x3333L));
+		active.addAll(selectRotated(byType.get(ShopSubType.PET), CustomConfig.AIONLOOK_SHOP_PETS_PER_ROTATION, seed ^ rgHash ^ 0x5555L));
 		active.addAll(byType.get(ShopSubType.FOOD));
 		active.addAll(byType.get(ShopSubType.SCROLL));
 		return active;
