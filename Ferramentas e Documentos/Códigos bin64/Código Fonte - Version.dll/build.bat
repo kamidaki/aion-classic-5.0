@@ -12,8 +12,8 @@ set "SLN_PATH=src\AionVersionDll.sln"
 if not defined CLIENT_DIR (
     if defined AION_CLIENT_DIR (
         set "CLIENT_DIR=%AION_CLIENT_DIR%"
-    ) else if exist "..\..\..\..\GameForge\aionclassic" (
-        set "CLIENT_DIR=..\..\..\..\GameForge\aionclassic"
+    ) else if exist "..\..\..\..\GameForge\Aion Classic 5.0" (
+        set "CLIENT_DIR=..\..\..\..\GameForge\Aion Classic 5.0"
     ) else (
         set "CLIENT_DIR="
     )
