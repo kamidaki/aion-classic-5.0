@@ -155,7 +155,7 @@ O emulador opera com separação estrita de persistência em **3 schemas indepen
   - `chatlog`: Registro persistente de conversas de chat global, local, sussurros e canais para auditoria e moderação.
 
 ### 3. Banco do Game Server (`aion_gs`)
-- **Tabelas (`61` tabelas base em `sql/aion_gs.sql` após remoção de `14` tabelas exclusivas do Retail 4.8)**:
+- **Tabelas (`60` tabelas base em `sql/aion_gs.sql` após remoção de `15` tabelas exclusivas/obsoletas do Retail 4.8)**:
   - `players`: Dados de personagens (classe, gênero, nível, EXP, coordenadas mundiais X/Y/Z/H, HP, MP, DP, cubos).
   - `inventory`: Itens equipados e na mochila, slots, manastones, fusões e níveis de encantamento.
   - `player_skills`: Habilidades ativas e passivas, estigmas equipados e cooldowns.

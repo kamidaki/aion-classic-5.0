@@ -2986,13 +2986,6 @@
 			</gd_rule>
 		</event_drops>
 	</event>
-	<event name="Classic 5.0 Headhunting" start="2024-11-15T00:00:00" end="2024-12-01T23:59:59">
-		<config_properties>
-			<property>gameserver.event.headhunting.enable = true</property>
-			<property>gameserver.event.headhunting.maps = 210050000, 220070000, 301220000, 400020000, 600090000, 600100000</property>
-			<property>gameserver.event.headhunting.consolation_prize_kills = 99999</property>
-		</config_properties>
-	</event>
 	<event name="Classic 5.0 Halloween" start="2025-10-27T00:00:00" end="2025-11-02T23:59:59">
 		<event_drops>
 			<gd_rule rule_name="Small Pumpkin Loot" chance="100">

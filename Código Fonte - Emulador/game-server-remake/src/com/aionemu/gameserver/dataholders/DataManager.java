@@ -52,7 +52,6 @@ public final class DataManager {
 	public static GlobalNpcExclusionData GLOBAL_EXCLUSION_DATA;
 	public static GoodsListData GOODSLIST_DATA;
 	public static HotspotData HOTSPOT_DATA;
-	public static KillBountyData KILL_BOUNTY_DATA;
 	public static InstanceBuffData INSTANCE_BUFF_DATA;
 	public static InstanceCooltimeData INSTANCE_COOLTIME_DATA;
 	public static InstanceExitData INSTANCE_EXIT_DATA;
@@ -234,7 +233,6 @@ public final class DataManager {
 		MOROS_DATA = data.morosData;
 		STORYBOOK_DATA = data.storybookData;
 		WORLD_RAID_DATA = data.worldRaidData;
-		KILL_BOUNTY_DATA = data.killBountyData;
 		SKILL_ALIAS_LOCATION_DATA = data.skillAliasLocationData;
 		SIGNET_DATA_TEMPLATES = data.signetDataTemplates;
 		xmlValidationTask = data.getValidationTask();

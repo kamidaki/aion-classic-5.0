@@ -111,10 +111,10 @@ public class DatabaseFactory {
 		}
 
 		if (!primaryProfile.isComplete()) {
-			log.warn("[Database] Aviso: Tentativa 1 ({}) ignorada ({}). Acionando fallback para {}...",
+			log.info("[Database] Tentativa 1 ({}) ignorada ({}). Acionando fallback para {}...",
 				SOURCE_PROPERTIES, primaryFriendlyReason, SOURCE_CONFIG_JSON);
 		} else {
-			log.warn("[Database] Aviso: Tentativa 1 ({}) indisponível ({}). Acionando fallback para {}...",
+			log.info("[Database] Tentativa 1 ({}) indisponível ({}). Acionando fallback para {}...",
 				primaryProfile.describeSanitized(), primaryFriendlyReason, SOURCE_CONFIG_JSON);
 		}
 

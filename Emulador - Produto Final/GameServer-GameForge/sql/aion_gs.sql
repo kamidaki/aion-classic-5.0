@@ -266,17 +266,6 @@ CREATE TABLE `guides` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- ----------------------------
--- Table structure for `headhunting`
--- ----------------------------
-DROP TABLE IF EXISTS `headhunting`;
-CREATE TABLE `headhunting` (
-  `hunter_id` int NOT NULL,
-  `accumulated_kills` int NOT NULL,
-  `last_update` timestamp NULL DEFAULT NULL,
-  PRIMARY KEY (`hunter_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
--- ----------------------------
 -- Table structure for `inventory`
 -- ----------------------------
 DROP TABLE IF EXISTS `inventory`;

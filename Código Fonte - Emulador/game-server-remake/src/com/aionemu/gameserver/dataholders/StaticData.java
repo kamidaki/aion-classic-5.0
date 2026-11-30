@@ -307,9 +307,6 @@ public class StaticData {
 	@XmlElement(name = "world_raid_locations")
 	public WorldRaidData worldRaidData;
 
-	@XmlElement(name = "kill_bounties")
-	public KillBountyData killBountyData;
-
 	@XmlElement(name = "alias_locations")
 	public SkillAliasLocationData skillAliasLocationData;
 
@@ -405,7 +402,6 @@ public class StaticData {
 		log.info("Loaded " + itemPurificationData.size() + " item purifications entries");
 		log.info("Loaded " + optionClearData.size() + " option clear entries");
 		log.info("Loaded " + worldRaidData.size() + " world raid locations");
-		log.info("Loaded " + killBountyData.size() + " kill bounty templates");
 		log.info("Loaded " + legionSettingsData.size() + " legion levels");
 		log.info("Loaded " + legionDonationData.size() + " legion donation groups");
 		log.info("Loaded " + legionCraftData.size() + " legion craft recipes");

@@ -743,7 +743,7 @@
 			<spot x="2352.2334" y="1320.5325" z="490.93" h="100" />
 			<spot x="254.8269" y="354.561" z="238.54" h="0" />
 			<spot x="396.4162" y="328.4676" z="230.76" h="0" />
-			<spot x="2289.0994" y="1234.5642" z="465.72" h="0" walker_id="CA6373CED7BAE214C767FC52DF1A3CD67161F2E1" walker_index="2" />
+			<spot x="2289.91" y="1235.06" z="465.7" h="0" walker_id="CA6373CED7BAE214C767FC52DF1A3CD67161F2E1" walker_index="2" />
 			<spot x="335.062" y="310.0908" z="231.05" h="0" />
 			<spot x="560.9939" y="1934.079" z="260.8311" h="0" />
 			<spot x="394.0743" y="323.0201" z="230.76" h="0" />
@@ -3146,7 +3146,7 @@
 			<spot x="1952.08" y="916.18" z="343.75" h="78" walker_id="AE8E2A822B73F8D404BE247A97FC706909CD7BFC" walker_index="1" />
 			<spot x="1959.27" y="1086.96" z="344.6106" h="87" walker_id="40D907A055258657A11F55B38A218CA275747A9A" walker_index="1" />
 			<spot x="1963.83" y="651.94" z="358.5719" h="45" walker_id="F088E21A7521D729EEFDC2046F50FCA0EC01D0F4" />
-			<spot x="1968.75" y="1141.86" z="353.38" h="72" walker_id="40D907A055258657A11F55B38A218CA275747A9A" walker_index="2" />
+			<spot x="1959.27" y="1086.96" z="344.6106" h="72" walker_id="40D907A055258657A11F55B38A218CA275747A9A" walker_index="2" />
 			<spot x="1974.19" y="1210.36" z="364.4438" h="23" walker_id="D1B09C8C59664046D35EFBF2BCE0122C4504A6AF" />
 			<spot x="1974.19" y="1210.36" z="364.4438" h="23" walker_id="D1B09C8C59664046D35EFBF2BCE0122C4504A6AF" />
 			<spot x="1981.55" y="1038.34" z="343.6113" h="74" />
@@ -9340,7 +9340,7 @@
 		<spawn npc_id="213571" respawn_time="295">
 			<spot x="616.65" y="2775.13" z="127.1113" h="88" />
 			<spot x="624.17" y="2668.53" z="127.625" h="108" walker_id="55BE80CEF1B12D4C4BA27FBC03A43B13695C9766" />
-			<spot x="625.97" y="2718.09" z="127.485" h="5" walker_id="55BE80CEF1B12D4C4BA27FBC03A43B13695C9766" walker_index="2" />
+			<spot x="624.17" y="2668.53" z="127.625" h="5" walker_id="55BE80CEF1B12D4C4BA27FBC03A43B13695C9766" walker_index="2" />
 			<spot x="650.006" y="2735.86" z="137.5369" h="59" />
 			<!-- DESATIVADO (Alerta Walker: 4BF23FBBF9EE3A3C5E7163A023D8F1498E068D9A): <spot x="655" y="2658" z="126.375" h="75" walker_id="4BF23FBBF9EE3A3C5E7163A023D8F1498E068D9A" /> -->
 			<spot x="655.003" y="2741.86" z="135.625" h="35" />

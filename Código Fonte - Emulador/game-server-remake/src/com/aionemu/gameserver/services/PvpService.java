@@ -6,38 +6,24 @@ import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.aionemu.commons.utils.Rnd;
 import com.aionemu.gameserver.configs.main.CustomConfig;
-import com.aionemu.gameserver.configs.main.EventsConfig;
 import com.aionemu.gameserver.configs.main.GroupConfig;
 import com.aionemu.gameserver.configs.main.LoggingConfig;
 import com.aionemu.gameserver.controllers.attack.DamageInfo;
 import com.aionemu.gameserver.controllers.attack.DamageList;
 import com.aionemu.gameserver.controllers.attack.KillCounter;
-import com.aionemu.gameserver.dao.HeadhuntingDAO;
-import com.aionemu.gameserver.dataholders.DataManager;
-import com.aionemu.gameserver.model.Race;
-import com.aionemu.gameserver.model.event.Headhunter;
 import com.aionemu.gameserver.model.gameobjects.AionObject;
 import com.aionemu.gameserver.model.gameobjects.Creature;
-import com.aionemu.gameserver.model.gameobjects.Persistable.PersistentState;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.player.Rates;
 import com.aionemu.gameserver.model.team.TeamMember;
 import com.aionemu.gameserver.model.team.TemporaryPlayerTeam;
-import com.aionemu.gameserver.model.templates.bounty.BountyTemplate;
-import com.aionemu.gameserver.model.templates.bounty.BountyType;
-import com.aionemu.gameserver.model.templates.bounty.KillBountyTemplate;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.questEngine.QuestEngine;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.services.abyss.AbyssPointsService;
 import com.aionemu.gameserver.services.abyss.AbyssService;
 import com.aionemu.gameserver.services.event.EventService;
-import com.aionemu.gameserver.services.item.ItemPacketService.ItemAddType;
-import com.aionemu.gameserver.services.item.ItemPacketService.ItemUpdateType;
-import com.aionemu.gameserver.services.item.ItemService;
-import com.aionemu.gameserver.services.item.ItemService.ItemUpdatePredicate;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.PositionUtil;
 import com.aionemu.gameserver.utils.audit.AuditLogger;
@@ -52,47 +38,16 @@ import com.aionemu.gameserver.dataholders.LegionMissionData;
 public class PvpService {
 
 	private static final Logger log = LoggerFactory.getLogger("KILL_LOG");
-	private final List<KillBountyTemplate> killBounties;
-	private final Map<Integer, Headhunter> headhunters;
 
 	private PvpService() {
-		killBounties = DataManager.KILL_BOUNTY_DATA.getKillBounties();
-		headhunters = HeadhuntingDAO.loadHeadhunters();
 	}
 
 	public static PvpService getInstance() {
 		return SingletonHolder.INSTANCE;
 	}
 
-	private void sendBountyReward(Player player, BountyType type, int killScore) {
-		for (KillBountyTemplate template : killBounties) {
-			if (template.getBountyType() != type || template.getKillCount() != killScore)
-				continue;
-			if (template.getRaceCondition() != Race.PC_ALL && template.getRaceCondition() != player.getRace())
-				continue;
-			List<BountyTemplate> bounties = new ArrayList<>();
-			if (template.isRandomReward())
-				bounties.add(Rnd.get(template.getBounties()));
-			else
-				bounties.addAll(template.getBounties());
-
-			for (BountyTemplate bounty : bounties)
-				ItemService.addItem(player, bounty.getItemId(), bounty.getCount(), true,
-					new ItemUpdatePredicate(ItemAddType.ITEM_COLLECT, ItemUpdateType.INC_CASH_ITEM));
-		}
-	}
-
-	public void finalizeHeadhuntingSeason() {
-		headhunters.clear();
-	}
-
 	public void doReward(Player victim) {
 		doReward(victim, 1);
-	}
-
-	public synchronized Headhunter getHeadhunterById(final int objId) {
-		Headhunter headhunter = headhunters.putIfAbsent(objId, new Headhunter(objId, 0, System.currentTimeMillis(), PersistentState.UPDATE_REQUIRED));
-		return headhunter != null ? headhunter : headhunters.get(objId);
 	}
 
 	public void doReward(Player victim, float apWinMulti) {
@@ -111,7 +66,6 @@ public class PvpService {
 		if (!killers.isEmpty()) {
 			for (Player killer : killers) {
 				killer.getAbyssRank().incrementAllKills();
-// Kill bounties and Headhunting removed in Classic 5.0
 			}
 			updateKillQuests(killers, victim);
 			if (killers.contains(winner)) { // rewards for winner only (group members are ignored)
@@ -254,14 +208,6 @@ public class PvpService {
 			QuestEngine.getInstance().onKillRanked(new QuestEnv(victim, p, 0), victim.getAbyssRank().getRank());
 			LegionMissionService.getInstance().onEvent(p, LegionMissionData.ActionType.PVP, victim.getWorldId(), 1, 0);
 		}
-	}
-
-	public Map<Integer, Headhunter> getAllHeadhunters() {
-		return headhunters;
-	}
-
-	public Headhunter getHeadhunter(final int hunterId) {
-		return headhunters.get(hunterId);
 	}
 
 	private static final class SingletonHolder {

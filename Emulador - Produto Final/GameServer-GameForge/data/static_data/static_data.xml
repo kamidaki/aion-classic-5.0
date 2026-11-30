@@ -87,7 +87,6 @@
 	<import file="auto_group/auto_group.xml" />
 	<import file="base/base_locations.xml" />
 	<import file="bind_points/bind_points.xml" />
-	<import file="bounties/kill_bounties.xml" />
 	<import file="chests/chest_templates.xml" />
 	<import file="cosmetic_items/cosmetic_items.xml" />
 	<import file="curing_objects/curing_objects.xml" />

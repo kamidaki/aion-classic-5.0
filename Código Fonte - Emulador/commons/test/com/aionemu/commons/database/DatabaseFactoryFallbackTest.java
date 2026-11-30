@@ -396,7 +396,7 @@ class DatabaseFactoryFallbackTest {
 	}
 
 	@Test
-	void scenario11_expectedFallbackEmitsWarnAndZeroErrorsEvenOnRealPoolProbe() throws Exception {
+	void scenario11_expectedFallbackEmitsInfoAndZeroErrorsOrWarnsEvenOnRealPoolProbe() throws Exception {
 		ch.qos.logback.classic.Logger dbLogger = (ch.qos.logback.classic.Logger) org.slf4j.LoggerFactory.getLogger(DatabaseFactory.class);
 		ch.qos.logback.classic.Logger hikariLogger = (ch.qos.logback.classic.Logger) org.slf4j.LoggerFactory.getLogger("com.zaxxer.hikari");
 		ch.qos.logback.core.read.ListAppender<ch.qos.logback.classic.spi.ILoggingEvent> appender = new ch.qos.logback.core.read.ListAppender<>();
@@ -427,10 +427,15 @@ class DatabaseFactoryFallbackTest {
 			long warnCount = appender.list.stream()
 				.filter(e -> e.getLevel() == ch.qos.logback.classic.Level.WARN)
 				.count();
+			long fallbackInfoCount = appender.list.stream()
+				.filter(e -> e.getLevel() == ch.qos.logback.classic.Level.INFO
+					&& e.getFormattedMessage().contains("Config/config.json"))
+				.count();
 			assertEquals(0, errorCount, "Fallback bem-sucedido não deve emitir nenhum log ERROR (inclusive do HikariPool)");
-			assertTrue(warnCount >= 1, "Fallback acionado deve emitir log WARN claro");
+			assertEquals(0, warnCount, "Fallback esperado bem-sucedido não deve emitir log WARN");
+			assertTrue(fallbackInfoCount >= 1, "Fallback acionado deve registrar log INFO claro");
 			assertTrue(appender.list.stream().noneMatch(e -> e.getFormattedMessage().contains("wrong_primary_password")),
-				"Senha não pode vazar em logs WARN");
+				"Senha não pode vazar nos logs");
 		} finally {
 			dbLogger.detachAppender(appender);
 			hikariLogger.detachAppender(appender);

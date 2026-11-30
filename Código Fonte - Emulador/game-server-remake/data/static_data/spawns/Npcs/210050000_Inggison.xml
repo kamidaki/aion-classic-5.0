@@ -239,7 +239,7 @@
 			<spot x="2682.91" y="1430.53" z="370.6119" h="42" />
 			<spot x="2700.86" y="1462.08" z="380.14" h="67" />
 			<spot x="2773.63" y="1460.92" z="388.71" h="59" />
-			<spot x="2663.3577" y="1451.9166" z="367.6936" h="0" walker_id="06B3E31A8920CEEE4010FAC8B81C024C7C63F4BE" walker_index="2" />
+			<spot x="2652.31" y="1441.77" z="361.0638" h="0" walker_id="06B3E31A8920CEEE4010FAC8B81C024C7C63F4BE" walker_index="2" />
 			<spot x="2721.6985" y="928.4092" z="393.0402" h="50" />
 		</spawn>
 		
@@ -315,7 +315,7 @@
 		</spawn>
 		
 		<spawn npc_id="209062" respawn_time="295">
-			<spot x="2763.4841" y="1446.0221" z="384.72" h="0" walker_id="23CCFA4700CD4B11472BDBF0FEFF182BB7B4F290" walker_index="2" />
+			<spot x="2747.91" y="1453.0" z="384.91" h="0" walker_id="23CCFA4700CD4B11472BDBF0FEFF182BB7B4F290" walker_index="2" />
 		</spawn>
 		
 		<spawn npc_id="209063" respawn_time="295">

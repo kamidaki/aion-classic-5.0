@@ -11,7 +11,7 @@ Este diretório contém o código-fonte Java 25 LTS do **GameServer Remake**, re
 | **Identificador (GSID)** | `2` |
 | **Porta de Jogo (TCP)** | `7778` |
 | **Porta de Telemetria / Gestão** | `2131` |
-| **Schema de Banco de Dados** | `aionclassic_gs2` (`61` tabelas base em `sql/aion_gs.sql` + tabelas auxiliares de `daeva_pass.sql`, `aionlook_shop.sql` e `DatabaseSchemaService`) |
+| **Schema de Banco de Dados** | `aionclassic_gs2` (`60` tabelas base em `sql/aion_gs.sql` + tabelas auxiliares de `daeva_pass.sql`, `aionlook_shop.sql` e `DatabaseSchemaService`) |
 | **Diretório de Distribuição** | `Emulador - Produto Final/GameServer-Remake` |
 | **Alocação de Memória JVM** | `-Xms1G -Xmx4G` (Servidor padrão ativo no supervisor) |
 
@@ -70,6 +70,7 @@ Este diretório contém o código-fonte Java 25 LTS do **GameServer Remake**, re
 - **Shugo Arcade (`UpgradeArcadeService`)**: remoção integral de `UpgradeArcadeService`, `UpgradeArcadeData`, `ArcadeProgress`, `CM_UPGRADE_ARCADE`, `SM_UPGRADE_ARCADE`, `arcadelist.xml`/`xsd` e `gameserver.event.arcade.*`.
 - **Legion Dominion & Challenge Tasks**: remoção de `LegionDominionService`, `ChallengeTaskService`, `StonespearReach` (`301500000`), packets/DAOs/configs exclusivos e tabelas/colunas SQL (`legion_dominion_locations`, `legion_dominion_participants`, `challenge_tasks`, `legions.*_legion_dominion`, `legion_members.challenge_score`), preservando integralmente Legiões Clássicas e sistemas 5.0 (`LegionApplicant`, `LegionDonation`, `LegionCraft`, `LegionMission`, `LegionGrowth`, `S_GUILD_OPENED_BUFF_TREE_INFO`, `S_RANKING_BADGE_LIST`).
 - **Serviços Obrigatórios Removidos**: remoção integral de `AntiHackService` (mantendo leitura de `CM_GAMEGUARD`), pacote `services/reward` (`AdventService`, `StarterKitService`, `VeteranRewardService`, `WebRewardService`), `BonusPackService` e `FactionPackService`, incluindo DAOs, configs (`gameserver.web_rewards.enable`, `security.properties`, `custom.properties`, `logback.xml`) e tabelas SQL (`advent`, `bonus_packs`, `faction_packs`, `player_veteran_rewards`, `player_web_rewards`).
+- **KillBountyData / Headhunting & Runtime Zero-WARN**: remoção integral de `KillBountyData`, `model/templates/bounty/*`, `HeadhuntingDAO`, `Headhunter`, `bounties/kill_bounties.{xml,xsd}`, `HTML/headhunting.xhtml`, evento em `custom_events.xml`, comando `headhunting`, referências em `PvpService` e tabela SQL `headhunting`; correção de 29 rotas de patrulha desalinhadas/com `pool` divergente em `spawns/Npcs/*.xml` e `npc_walker.xml` e ajuste do nível de log `INFO` no fallback esperado de `DatabaseFactory`, garantindo inicialização ao vivo com **0 `ERROR` e 0 `WARN`**.
 
 
 
