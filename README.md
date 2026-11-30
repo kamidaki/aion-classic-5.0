@@ -34,7 +34,7 @@ Os indicadores abaixo refletem o estágio atual conhecido do emulador em relaç�
 > Esses percentuais representam **indicadores gerais do estado atual do projeto** e **não constituem garantia** de que todas as funcionalidades individuais estejam livres de bugs ou divergências.
 
 
-**INTERFACE GRÁFICA DO GERENCIADOR E MONITOR (Só algumas):**
+**Imagens do jogo em execução pelo emulador:**
 
 
 <p align="center">
