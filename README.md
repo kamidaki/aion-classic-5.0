@@ -33,6 +33,35 @@ Os indicadores abaixo refletem o estágio atual conhecido do emulador em relaç�
 > [!WARNING]
 > Esses percentuais representam **indicadores gerais do estado atual do projeto** e **não constituem garantia** de que todas as funcionalidades individuais estejam livres de bugs ou divergências.
 
+
+**INTERFACE GRÁFICA DO GERENCIADOR E MONITOR (Só algumas):**
+
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/17be89b1-0cbe-4f20-840b-b765b522f3c9" width="49%" />
+  <img src="https://github.com/user-attachments/assets/c05a49d7-052e-478f-b140-2fea698a9ac1" width="49%" />
+</p>
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/e25ff55b-37f0-4b07-bce7-1d73c431a2d7" width="49%" />
+  <img src="https://github.com/user-attachments/assets/101a6157-17c4-496b-9ce2-0a6d721ff0ae" width="49%" />
+</p>
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/33f79ad0-62a5-43f6-9e73-6b42f9c5538e" width="49%" />
+  <img src="https://github.com/user-attachments/assets/027e7779-5a44-4e9c-9563-34994f51a38c" width="49%" />
+</p>
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/7cd5d746-b083-463c-8874-7f475065fd16" width="49%" />
+  <img src="https://github.com/user-attachments/assets/3abd1cd7-3eaa-4b89-8a52-0da6f210821f" width="49%" />
+</p>
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/686ba66c-54a8-43d2-a3c3-2284153a60c9" width="49%" />
+  <img src="https://github.com/user-attachments/assets/4b859cac-d4db-4f65-b46c-5aaf6010b188" width="49%" />
+</p>
+
 ---
 
 ## Objetivo Principal
