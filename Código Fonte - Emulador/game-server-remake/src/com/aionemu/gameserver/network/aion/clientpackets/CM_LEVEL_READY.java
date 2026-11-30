@@ -3,7 +3,6 @@ package com.aionemu.gameserver.network.aion.clientpackets;
 import java.util.Set;
 
 import com.aionemu.gameserver.configs.administration.AdminConfig;
-import com.aionemu.gameserver.configs.main.EventsConfig;
 import com.aionemu.gameserver.configs.main.GeoDataConfig;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.templates.world.WorldMapTemplate;
@@ -24,7 +23,6 @@ import com.aionemu.gameserver.network.aion.serverpackets.*;
 import com.aionemu.gameserver.questEngine.QuestEngine;
 import com.aionemu.gameserver.services.CampWarService;
 import com.aionemu.gameserver.services.SiegeService;
-import com.aionemu.gameserver.services.TownService;
 import com.aionemu.gameserver.services.WeatherService;
 import com.aionemu.gameserver.services.event.EventService;
 import com.aionemu.gameserver.services.instance.InstanceService;
@@ -119,10 +117,6 @@ public class CM_LEVEL_READY extends AionClientPacket {
 		// SM_RIFT_ANNOUNCE
 		RiftInformer.sendRiftsInfo(activePlayer);
 
-		// SM_UPGRADE_ARCADE
-		if (EventsConfig.ENABLE_EVENT_ARCADE)
-			sendPacket(new SM_UPGRADE_ARCADE(true));
-
 		// SM_NEARBY_QUESTS
 		activePlayer.getController().updateNearbyQuests();
 
@@ -163,7 +157,6 @@ public class CM_LEVEL_READY extends AionClientPacket {
 		// Transition from loading to active in 5.0 (unfreezes player character)
 		sendPacket(new SM_FRIEND_STATUS(2));
 
-		TownService.getInstance().onEnterWorld(activePlayer);
 		EventService.getInstance().onEnterMap(activePlayer);
 
 		var team = activePlayer.getCurrentTeam();

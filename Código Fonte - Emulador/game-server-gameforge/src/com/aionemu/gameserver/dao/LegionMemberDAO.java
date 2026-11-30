@@ -27,7 +27,7 @@ public class LegionMemberDAO {
 	private static final Logger log = LoggerFactory.getLogger(LegionMemberDAO.class);
 	/** LegionMember Queries */
 	private static final String INSERT_LEGIONMEMBER_QUERY = "INSERT INTO legion_members(`legion_id`, `player_id`, `rank`) VALUES (?, ?, ?)";
-	private static final String UPDATE_LEGIONMEMBER_QUERY = "UPDATE legion_members SET nickname=?, `rank`=?, selfintro=?, challenge_score=? WHERE player_id=?";
+	private static final String UPDATE_LEGIONMEMBER_QUERY = "UPDATE legion_members SET nickname=?, `rank`=?, selfintro=? WHERE player_id=?";
 	private static final String UPDATE_RANK_QUERY = "UPDATE legion_members SET `rank`=? WHERE player_id=?";
 	private static final String SELECT_LEGIONMEMBER_QUERY = "SELECT * FROM legion_members WHERE player_id = ?";
 	private static final String DELETE_LEGIONMEMBER_QUERY = "DELETE FROM legion_members WHERE player_id = ?";
@@ -70,8 +70,7 @@ public class LegionMemberDAO {
 				stmt.setString(1, legionMember.getNickname());
 				stmt.setString(2, legionMember.getRank().toString());
 				stmt.setString(3, legionMember.getSelfIntro());
-				stmt.setInt(4, legionMember.getChallengeScore());
-				stmt.setInt(5, legionMember.getObjectId());
+				stmt.setInt(4, legionMember.getObjectId());
 				stmt.execute();
 			}
 		});
@@ -91,7 +90,6 @@ public class LegionMemberDAO {
 			legionMember.setRank(LegionRank.valueOf(resultSet.getString("rank")));
 			legionMember.setNickname(resultSet.getString("nickname"));
 			legionMember.setSelfIntro(resultSet.getString("selfintro"));
-			legionMember.setChallengeScore(resultSet.getInt("challenge_score"));
 			return legionMember;
 		} catch (SQLException e) {
 			log.error("Could not load legion member " + playerObjId, e);

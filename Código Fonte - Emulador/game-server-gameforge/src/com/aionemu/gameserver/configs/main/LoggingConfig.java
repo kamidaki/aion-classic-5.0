@@ -45,7 +45,4 @@ public class LoggingConfig {
 
 	@Property(key = "gameserver.log.sysmail", defaultValue = "false")
 	public static boolean LOG_SYSMAIL;
-
-	@Property(key = "gameserver.log.auction", defaultValue = "true")
-	public static boolean LOG_HOUSE_AUCTION;
 }

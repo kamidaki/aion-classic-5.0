@@ -22,7 +22,6 @@ public final class DataManager {
 	private static final Logger log = LoggerFactory.getLogger(DataManager.class);
 	public static AbsoluteStatsData ABSOLUTE_STATS_DATA;
 	public static AIData AI_DATA;
-	public static UpgradeArcadeData UPGRADE_ARCADE_DATA;
 	public static AssembledNpcsData ASSEMBLED_NPC_DATA;
 	public static AssemblyItemsData ASSEMBLY_ITEM_DATA;
 	public static AutoGroupData AUTO_GROUP;
@@ -32,7 +31,6 @@ public final class DataManager {
 	public static BattlePassRewardData BATTLE_PASS_REWARD_DATA;
 	public static BattlePassActionData BATTLE_PASS_ACTION_DATA;
 	public static BindPointData BIND_POINT_DATA;
-	public static ChallengeData CHALLENGE_DATA;
 	public static ChestData CHEST_DATA;
 	public static CosmeticItemsData COSMETIC_ITEMS_DATA;
 	public static CubeExpandData CUBEEXPANDER_DATA;
@@ -54,11 +52,6 @@ public final class DataManager {
 	public static GlobalNpcExclusionData GLOBAL_EXCLUSION_DATA;
 	public static GoodsListData GOODSLIST_DATA;
 	public static HotspotData HOTSPOT_DATA;
-	public static HouseData HOUSE_DATA;
-	public static HouseBuildingData HOUSE_BUILDING_DATA;
-	public static HouseNpcsData HOUSE_NPCS_DATA;
-	public static HousePartsData HOUSE_PARTS_DATA;
-	public static HousingObjectData HOUSING_OBJECT_DATA;
 	public static KillBountyData KILL_BOUNTY_DATA;
 	public static InstanceBuffData INSTANCE_BUFF_DATA;
 	public static InstanceCooltimeData INSTANCE_COOLTIME_DATA;
@@ -116,7 +109,6 @@ public final class DataManager {
 	public static TeleLocationData TELELOCATION_DATA;
 	public static TeleporterData TELEPORTER_DATA;
 	public static TitleData TITLE_DATA;
-	public static TownSpawnsData TOWN_SPAWNS_DATA;
 	public static TradeListData TRADE_LIST_DATA;
 	public static TribeRelationsData TRIBE_RELATIONS_DATA;
 	public static VortexData VORTEX_DATA;
@@ -128,7 +120,6 @@ public final class DataManager {
 	public static WorldRaidData WORLD_RAID_DATA;
 	public static XMLQuests XML_QUESTS;
 	public static ZoneData ZONE_DATA;
-	public static LegionDominionData LEGION_DOMINION_DATA;
 	public static SkillAliasLocationData SKILL_ALIAS_LOCATION_DATA;
 	public static SignetDataTemplates SIGNET_DATA_TEMPLATES;
 	private static Future<?> xmlValidationTask;
@@ -214,18 +205,11 @@ public final class DataManager {
 		EVENT_DATA = data.eventData;
 		PANEL_SKILL_DATA = data.panelSkillsData;
 		INSTANCE_BUFF_DATA = data.instanceBuffData;
-		HOUSING_OBJECT_DATA = data.housingObjectData;
 		INSTANCE_EXIT_DATA = data.instanceExitData;
 		PORTAL_LOC_DATA = data.portalLocData;
 		PORTAL2_DATA = data.portalTemplate2;
-		HOUSE_DATA = data.houseData;
-		HOUSE_BUILDING_DATA = data.houseBuildingData;
-		HOUSE_PARTS_DATA = data.housePartsData;
 		CURING_OBJECTS_DATA = data.curingObjectsData;
-		HOUSE_NPCS_DATA = data.houseNpcsData;
 		SYSTEM_MAIL_TEMPLATES = data.systemMailTemplates;
-		CHALLENGE_DATA = data.challengeData;
-		TOWN_SPAWNS_DATA = data.townSpawnsData;
 		ENCHANT_DATA = data.enchantData;
 		GLOBAL_DROP_DATA = data.globalDropData;
 		GLOBAL_EXCLUSION_DATA = data.globalExclusionData;
@@ -249,10 +233,8 @@ public final class DataManager {
 		LEGION_GROWTH_DATA = data.legionGrowthData;
 		MOROS_DATA = data.morosData;
 		STORYBOOK_DATA = data.storybookData;
-		UPGRADE_ARCADE_DATA = data.upgradeArcadeData;
 		WORLD_RAID_DATA = data.worldRaidData;
 		KILL_BOUNTY_DATA = data.killBountyData;
-		LEGION_DOMINION_DATA = data.legionDominionData;
 		SKILL_ALIAS_LOCATION_DATA = data.skillAliasLocationData;
 		SIGNET_DATA_TEMPLATES = data.signetDataTemplates;
 		xmlValidationTask = data.getValidationTask();

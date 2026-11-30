@@ -369,8 +369,6 @@ public class GoTo extends AdminCommand {
 		/*
 		 * 3.0 Maps
 		 */
-		addLocation(PERNON, 1069, 1539, 98, "Pernon");
-		addLocation(ORIEL, 1261, 1845, 98, "Oriel", "Elian");
 		addLocation(RENTUS_BASE, 557, 593, 154, "Rentus", "Rentus Base", "Rentus Basis");
 
 		/*
@@ -406,7 +404,6 @@ public class GoTo extends AdminCommand {
 		addLocation(DRAKENSPIRE_DEPHTS, 322, 183, 1688, "Drakenspire Depths", "Makarna");
 		addLocation(RAKSANG_RUINS, 830, 942, 1207, (byte) 73, "Raksang Ruins", "Mantor");
 		addLocation(INFERNAL_DANUAR_RELIQUARY, 256.60f, 257.99f, 241.78f, "Infernal Danuar Reliquary", "IDR", "Ruhnadium Heroisch");
-		addLocation(STONESPEAR_REACH, 231.14f, 264.399f, 98, "Stonespear Reach", "Plaza of Challenge", "Platz der Herausforderung");
 
 		// New maps 4.8
 		addLocation(GRIFFOEN, 263, 127, 501, "Griffoen", "Ellegef");

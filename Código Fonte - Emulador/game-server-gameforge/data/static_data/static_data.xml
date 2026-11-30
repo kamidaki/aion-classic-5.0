@@ -95,7 +95,6 @@
 	<import file="custom_drop/fly_loot.xml" />
 	<import file="decomposable_items/decomposable_items.xml" />
 	<import file="enchants/enchant_templates.xml" />
-	<import file="events/arcadelist.xml" />
 	<import file="events/timed_events" singleRootTag="true" />
 	<import file="fly_rings/fly_rings.xml" />
 	<import file="flypath_template.xml" />
@@ -105,15 +104,9 @@
 	<import file="goodslists/goodslists.xml" />
 	<import file="guides/guide.xml" />
 	<import file="hotspot_template.xml" />
-	<import file="housing/house_buildings.xml" />
-	<import file="housing/house_npcs.xml" />
-	<import file="housing/house_parts.xml" />
-	<import file="housing/houses.xml" />
-	<import file="housing/housing_objects.xml" />
 	<import file="instance_bonusattr/instance_bonusattr.xml" />
 	<import file="instance_cooltimes/instance_cooltimes.xml" />
 	<import file="instance_exit/instance_exit.xml" />
-	<import file="legion_dominion_template.xml" />
 	<import file="mail_templates.xml" />
 	<import file="mesh_materials/material_templates.xml" />
 	<import file="npc_factions/npc_factions.xml" />
@@ -134,7 +127,6 @@
 	<import file="polymorph_panels/polymorph_panels.xml" />
 	<import file="portals/portal_loc.xml" />
 	<import file="portals/portal_template2.xml" />
-	<import file="quest_data/challenge_tasks.xml" />
 	<import file="quest_data/quest_data.xml" />
 	<import file="quest_script_data" singleRootTag="true" />
 	<import file="recipe/recipe_templates.xml" />
@@ -153,7 +145,6 @@
 	<import file="storage_expander/cube_expander.xml" />
 	<import file="storage_expander/warehouse_expander.xml" />
 	<import file="teleport_location.xml" />
-	<import file="town_spawns" singleRootTag="true" />
 	<import file="tribe/tribe_relations.xml" />
 	<import file="vortex/dimensional_vortex.xml" />
 	<import file="walker_versions.xml" />

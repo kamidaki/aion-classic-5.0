@@ -12,7 +12,6 @@ import com.aionemu.gameserver.services.PunishmentService;
  */
 public class AutoBan {
 
-	// TODO merge with AntiHackService punishment system / rework
 	protected static void punishment(Player player) {
 		String reason = "You have been punished due to illegal actions";
 		String accountIp = player.getClientConnection().getIP();

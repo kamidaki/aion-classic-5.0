@@ -34,7 +34,7 @@ public class StanceObserver extends ActionObserver {
 	@Override
 	public void itemused(Item item) {
 		ItemActions actions = item.getItemTemplate().getActions();
-		if (actions != null && actions.getSkillUseAction() == null) // skill actions are checked in startSkillCast, here we stop on RideAction etc.
+		if (actions != null && actions.getSkillUseAction() == null) // skill actions are checked in startSkillCast, here we stop on other item actions
 			player.getController().stopStance();
 	}
 

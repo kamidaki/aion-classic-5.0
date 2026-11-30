@@ -1030,12 +1030,6 @@ public class LegionService {
 				PacketSendUtility.sendPacket(activePlayer, SM_SYSTEM_MESSAGE.STR_GUILD_CHANGE_LEVEL_CANT_LEVEL_UP());
 				return false;
 			}
-			if (LegionConfig.ENABLE_GUILD_TASK_REQ && legion.getLegionLevel() >= 5) {
-				if (!ChallengeTaskService.getInstance().canRaiseLegionLevel(legion, activePlayer)) {
-					PacketSendUtility.sendPacket(activePlayer, SM_SYSTEM_MESSAGE.STR_GUILD_LEVEL_UP_CHALLENGE_TASK(legion.getLegionLevel()));
-					return false;
-				}
-			}
 			if (activePlayer.getInventory().getKinah() < legion.getKinahPrice()) {
 				PacketSendUtility.sendPacket(activePlayer, SM_SYSTEM_MESSAGE.STR_GUILD_CHANGE_LEVEL_NOT_ENOUGH_MONEY());
 				return false;
@@ -1255,22 +1249,6 @@ public class LegionService {
 		addHistory(legion, oldName, LegionHistoryAction.LEGION_RENAME, name);
 		PacketSendUtility.broadcastToWorld(new SM_RENAME(legion, oldName)); // broadcast to world to update all keeps, member's tags, etc.
 		return true;
-	}
-
-	public void joinLegionDominion(Player player, int locId) {
-		LegionMember legionMember = player.getLegionMember();
-		if (!legionMember.isBrigadeGeneral() && legionMember.getRank() != LegionRank.DEPUTY)
-			return;
-		Legion legion = legionMember.getLegion();
-		if (legion.getCurrentLegionDominion() > 0) // already selected
-			return;
-		if (LegionDominionService.getInstance().join(legion.getLegionId(), locId)) {
-			legion.setCurrentLegionDominion(locId);
-			storeLegion(legion);
-			String locL10n = LegionDominionService.getInstance().getLegionDominionLoc(locId).getL10n();
-			PacketSendUtility.broadcastToLegion(legion, SM_SYSTEM_MESSAGE.STR_MSG_GUILD_APPLY_DOMINION(locL10n));
-			PacketSendUtility.broadcastToLegion(legion, new SM_LEGION_INFO(legion));
-		}
 	}
 
 }

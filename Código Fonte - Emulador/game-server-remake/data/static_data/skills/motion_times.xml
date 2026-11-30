@@ -61,7 +61,6 @@
     <elyos_male weapon="1gun" id="1" min="0.8666667" max="0.8666667" animation_length="1.0666667" />
     <elyos_male weapon="keyblade" id="1" min="0.8666667" max="0.8666667" animation_length="1.0666667" />
     <elyos_male weapon="orb" id="1" min="0.8666667" max="0.8666667" animation_length="1.0666667" />
-    <robot weapon="keyblade" id="1" min="0.5" max="0.5" animation_length="1.2" />
   </motion_time>
   <motion_time name="20ebuff2">
     <asmodian_female weapon="dagger" id="1" min="0.7" max="0.7" animation_length="1.6666667" />
@@ -124,7 +123,6 @@
     <elyos_male weapon="1gun" id="1" min="0.7" max="0.7" animation_length="1.6666667" />
     <elyos_male weapon="keyblade" id="1" min="0.7" max="0.7" animation_length="1.6666667" />
     <elyos_male weapon="orb" id="1" min="0.7" max="0.7" animation_length="1.6666667" />
-    <robot weapon="keyblade" id="1" min="0.4" max="0.4" animation_length="1.23333" />
   </motion_time>
   <motion_time name="20edispel">
     <asmodian_female weapon="dagger" id="1" min="0.8666667" max="0.8666667" animation_length="1.3333334" />
@@ -187,7 +185,6 @@
     <elyos_male weapon="1gun" id="1" min="0.8666667" max="0.8666667" animation_length="1.3333334" />
     <elyos_male weapon="keyblade" id="1" min="0.8666667" max="0.8666667" animation_length="1.3333334" />
     <elyos_male weapon="orb" id="1" min="0.8666667" max="0.8666667" animation_length="1.3333334" />
-    <robot weapon="keyblade" id="1" min="0.933333" max="0.933333" animation_length="1.33333" />
   </motion_time>
   <motion_time name="20edrainatk">
     <asmodian_female weapon="dagger" id="1" min="0.66" max="0.66" animation_length="1.6666667" />
@@ -250,7 +247,6 @@
     <elyos_male weapon="1gun" id="1" min="0.66" max="0.66" animation_length="1.6666667" />
     <elyos_male weapon="keyblade" id="1" min="0.66" max="0.66" animation_length="1.6666667" />
     <elyos_male weapon="orb" id="1" min="0.66" max="0.66" animation_length="1.6666667" />
-    <robot weapon="keyblade" id="1" min="0.4" max="0.4" animation_length="1.8" />
   </motion_time>
   <motion_time name="20eheal">
     <asmodian_female weapon="dagger" id="1" min="0.5" max="0.5" animation_length="1.3333334" />
@@ -375,7 +371,6 @@
     <elyos_male weapon="1gun" id="1" min="0.7" max="0.7" animation_length="1.8000001" />
     <elyos_male weapon="keyblade" id="1" min="0.7" max="0.7" animation_length="1.8000001" />
     <elyos_male weapon="orb" id="1" min="0.7" max="0.7" animation_length="1.8000001" />
-    <robot weapon="keyblade" id="1" min="0.5" max="0.5" animation_length="1.33333" />
   </motion_time>
   <motion_time name="20eresist">
     <asmodian_female weapon="dagger" id="1" min="0.4" max="0.4" animation_length="1.6666667" />
@@ -438,7 +433,6 @@
     <elyos_male weapon="1gun" id="1" min="0.4" max="0.4" animation_length="1.6666667" />
     <elyos_male weapon="keyblade" id="1" min="0.4" max="0.4" animation_length="1.6666667" />
     <elyos_male weapon="orb" id="1" min="0.4" max="0.4" animation_length="1.6666667" />
-    <robot weapon="keyblade" id="1" min="0.866667" max="0.866667" animation_length="1.9" />
   </motion_time>
   <motion_time name="20eselfdispel">
     <asmodian_female weapon="dagger" id="1" min="0.6666666" max="0.6666666" animation_length="1.7333335" />
@@ -501,7 +495,6 @@
     <elyos_male weapon="1gun" id="1" min="0.6666666" max="0.6666666" animation_length="1.7333335" />
     <elyos_male weapon="keyblade" id="1" min="0.6666666" max="0.6666666" animation_length="1.7333335" />
     <elyos_male weapon="orb" id="1" min="0.6666666" max="0.6666666" animation_length="1.7333335" />
-    <robot weapon="keyblade" id="1" min="0.5" max="0.5" animation_length="1.0" />
   </motion_time>
   <motion_time name="20eshield">
     <asmodian_female weapon="dagger" id="1" min="0.8" max="0.8" animation_length="1.6666667" />
@@ -564,7 +557,6 @@
     <elyos_male weapon="1gun" id="1" min="0.8" max="0.8" animation_length="1.6666667" />
     <elyos_male weapon="keyblade" id="1" min="0.8" max="0.8" animation_length="1.6666667" />
     <elyos_male weapon="orb" id="1" min="0.8" max="0.8" animation_length="1.6666667" />
-    <robot weapon="keyblade" id="1" min="0.533" max="0.533" animation_length="1.0" />
   </motion_time>
   <motion_time name="20estunatk">
     <asmodian_female weapon="dagger" id="1" min="0.96666664" max="0.96666664" animation_length="1.8000001" />
@@ -627,7 +619,6 @@
     <elyos_male weapon="1gun" id="1" min="0.96666664" max="0.96666664" animation_length="1.8000001" />
     <elyos_male weapon="keyblade" id="1" min="0.96666664" max="0.96666664" animation_length="1.8000001" />
     <elyos_male weapon="orb" id="1" min="0.96666664" max="0.96666664" animation_length="1.8000001" />
-    <robot weapon="keyblade" id="1" min="1.0" max="1.0" animation_length="2.0" />
   </motion_time>
   <motion_time name="aimshot1">
     <asmodian_female weapon="cannon" id="1" min="0.8991" max="0.8991" animation_length="1.6666667" />
@@ -648,7 +639,6 @@
     <elyos_male weapon="2gun" id="1" min="1.5651" max="1.5651" animation_length="1.9666668" />
   </motion_time>
   <motion_time name="airfire2">
-    <robot weapon="keyblade" id="1" min="0.4" max="0.75" animation_length="1.2" />
   </motion_time>
   <motion_time name="alterfire">
     <asmodian_female weapon="dagger" id="1" min="0.7" max="0.7" animation_length="1.6666667" />
@@ -715,7 +705,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.7" max="0.7" animation_length="1.6666667" />
     <elyos_male weapon="orb" id="1" min="0.7" max="0.7" animation_length="1.6666667" />
     <elyos_male weapon="noweapon" id="1" min="0.7" max="0.7" animation_length="1.6666667" />
-    <robot weapon="keyblade" id="1" min="0.7" max="0.7" animation_length="1.6666667" />
   </motion_time>
   <motion_time name="angleshot">
     <asmodian_female weapon="bow" id="1" min="0.93333334" max="0.93333334" animation_length="1.3333334" />
@@ -982,7 +971,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.7" max="0.7" animation_length="1.3333334" />
     <elyos_male weapon="orb" id="1" min="0.7" max="0.7" animation_length="1.3333334" />
     <elyos_male weapon="noweapon" id="1" min="0.7" max="0.7" animation_length="1.3333334" />
-    <robot weapon="keyblade" id="1" min="1.06667" max="1.06667" animation_length="1.5" />
   </motion_time>
   <motion_time name="backblow">
     <asmodian_female weapon="2hand" id="1" min="0.3" max="1.5" animation_length="2.0" />
@@ -1117,7 +1105,6 @@
     <elyos_male weapon="cannon" id="1" min="0.2" max="0.2" animation_length="1.2" />
   </motion_time>
   <motion_time name="backdash_rider">
-    <robot weapon="keyblade" id="1" min="0.666" max="0.666" animation_length="0.666" />
   </motion_time>
   <motion_time name="backslash">
     <asmodian_female weapon="2hand" id="1" min="0.433" max="0.433" animation_length="1.0" />
@@ -1392,7 +1379,6 @@
     <elyos_male weapon="2weapon" id="1" min="0.8333333" max="0.8333333" animation_length="1.8000001" />
   </motion_time>
   <motion_time name="brokenarm">
-    <robot weapon="keyblade" id="1" min="0.66" max="0.7" animation_length="1.6" />
   </motion_time>
   <motion_time name="buff">
     <asmodian_female weapon="dagger" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
@@ -1459,7 +1445,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
     <elyos_male weapon="orb" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
     <elyos_male weapon="noweapon" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
-    <robot weapon="keyblade" id="1" min="0.866667" max="0.866667" animation_length="1.1" />
   </motion_time>
   <motion_time name="buff01">
     <asmodian_female weapon="harp" id="1" min="0.76666666" max="0.76666666" animation_length="1.5000001" />
@@ -1872,19 +1857,14 @@
     <elyos_male weapon="2weapon" id="1" min="0.9333334" max="1.0666666" animation_length="1.6666667" />
   </motion_time>
   <motion_time name="chainatkr1">
-    <robot weapon="keyblade" id="1" min="0.9" max="0.9" animation_length="1.63333" />
   </motion_time>
   <motion_time name="chainatkr2">
-    <robot weapon="keyblade" id="1" min="0.528" max="0.9" animation_length="1.53333" />
   </motion_time>
   <motion_time name="chainatkr3">
-    <robot weapon="keyblade" id="1" min="1.287" max="1.287" animation_length="1.9" />
   </motion_time>
   <motion_time name="chainbind1">
-    <robot weapon="keyblade" id="1" min="0.6" max="0.627" animation_length="1.33333" />
   </motion_time>
   <motion_time name="chainbind2">
-    <robot weapon="keyblade" id="1" min="0.561" max="0.7" animation_length="1.8" />
   </motion_time>
   <motion_time name="chainburn">
     <asmodian_female weapon="dagger" id="1" min="0.7" max="0.7" animation_length="1.8000001" />
@@ -1949,14 +1929,10 @@
     <elyos_male weapon="noweapon" id="1" min="0.7" max="0.7" animation_length="1.8000001" />
   </motion_time>
   <motion_time name="chaindrain1">
-    <robot weapon="keyblade" id="1" min="0.561" max="0.561" animation_length="1.0" />
   </motion_time>
   <motion_time name="chainfirer1">
-    <robot weapon="keyblade" id="1" min="0.5" max="0.5" animation_length="1.33333" />
   </motion_time>
   <motion_time name="chainfirer2">
-    <robot weapon="keyblade" id="1" min="0.4" max="0.75" animation_length="1.2" />
-    <robot weapon="keyblade" id="2" min="0.3" max="0.75" animation_length="1.13333" />
   </motion_time>
   <motion_time name="chainshot1">
     <asmodian_female weapon="2gun" id="1" min="0.49" max="0.9658" animation_length="1.6666667" />
@@ -1993,10 +1969,8 @@
     <elyos_male weapon="2gun" id="1" min="0.4662" max="0.726" animation_length="1.5333333" />
   </motion_time>
   <motion_time name="chainwave1">
-    <robot weapon="keyblade" id="1" min="0.65" max="0.65" animation_length="1.2" />
   </motion_time>
   <motion_time name="chainwave2">
-    <robot weapon="keyblade" id="1" min="0.55" max="0.55" animation_length="1.8" />
   </motion_time>
   <motion_time name="chant">
     <asmodian_female weapon="2hand" id="1" min="1.4666667" max="1.4666667" animation_length="1.5666667" />
@@ -2045,14 +2019,8 @@
     <elyos_male weapon="noweapon" id="1" min="0.73333335" max="0.73333335" animation_length="1.5666667" />
   </motion_time>
   <motion_time name="chargedrill">
-    <robot weapon="keyblade" id="1" min="0.5" max="0.5" animation_length="1.8" />
-    <robot weapon="keyblade" id="2" min="0.5" max="0.5" animation_length="1.8" />
-    <robot weapon="keyblade" id="3" min="0.5" max="0.5" animation_length="1.8" />
   </motion_time>
   <motion_time name="chargefire">
-    <robot weapon="keyblade" id="1" min="1.0" max="1.0" animation_length="1.66667" />
-    <robot weapon="keyblade" id="2" min="1.0" max="1.0" animation_length="1.66667" />
-    <robot weapon="keyblade" id="3" min="1.0" max="1.0" animation_length="1.66667" />
   </motion_time>
   <motion_time name="chargeshot1">
     <asmodian_female weapon="cannon" id="1" min="0.165" max="0.165" animation_length="1.6666667" />
@@ -2863,7 +2831,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.76666665" max="0.76666665" animation_length="1.3333334" />
     <elyos_male weapon="orb" id="1" min="0.8666667" max="0.8666667" animation_length="1.3333334" />
     <elyos_male weapon="noweapon" id="1" min="0.8666667" max="0.8666667" animation_length="1.3333334" />
-    <robot weapon="keyblade" id="1" min="0.933333" max="0.933333" animation_length="1.33333" />
   </motion_time>
   <motion_time name="debuff2">
     <asmodian_female weapon="2hand" id="1" min="0.76666665" max="0.76666665" animation_length="1.0666667" />
@@ -3098,7 +3065,6 @@
     <elyos_male weapon="harp" id="1" min="0.4662" max="0.4662" animation_length="1.5000001" />
   </motion_time>
   <motion_time name="destroyatk">
-    <robot weapon="keyblade" id="1" min="0.66" max="0.66" animation_length="1.7" />
   </motion_time>
   <motion_time name="divineatk">
     <asmodian_female weapon="2hand" id="1" min="1.1666666" max="1.1666666" animation_length="1.8000001" />
@@ -3135,7 +3101,6 @@
     <elyos_male weapon="mace" id="1" min="0.5" max="0.5" animation_length="1.4666667" />
     <elyos_male weapon="staff" id="1" min="0.4583333" max="0.4583333" animation_length="1.3666668" />
     <elyos_male weapon="2weapon" id="1" min="0.4" max="0.6666667" animation_length="1.5666667" />
-    <robot weapon="keyblade" id="1" min="0.726" max="0.726" animation_length="0.726" />
   </motion_time>
   <motion_time name="downatk2">
     <asmodian_female weapon="dagger" id="1" min="0.75" max="0.75" animation_length="1.4333334" />
@@ -3202,7 +3167,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.75" max="0.75" animation_length="1.8000001" />
     <elyos_male weapon="orb" id="1" min="0.75" max="0.75" animation_length="1.8000001" />
     <elyos_male weapon="noweapon" id="1" min="0.75" max="0.75" animation_length="1.8000001" />
-    <robot weapon="keyblade" id="1" min="1.06667" max="1.06667" animation_length="1.5" />
   </motion_time>
   <motion_time name="downatk3">
     <asmodian_female weapon="dagger" id="1" min="1.05" max="1.05" animation_length="1.8000001" />
@@ -3265,7 +3229,6 @@
     <elyos_male weapon="1gun" id="1" min="1.05" max="1.05" animation_length="1.8000001" />
     <elyos_male weapon="orb" id="1" min="1.05" max="1.05" animation_length="1.8000001" />
     <elyos_male weapon="noweapon" id="1" min="1.05" max="1.05" animation_length="1.8000001" />
-    <robot weapon="keyblade" id="1" min="1.06667" max="1.06667" animation_length="1.5" />
   </motion_time>
   <motion_time name="downshot">
     <asmodian_female weapon="bow" id="1" min="1.5166633" max="1.5166633" animation_length="2.0" />
@@ -3338,7 +3301,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.33333334" max="0.33333334" animation_length="2.066667" />
     <elyos_male weapon="orb" id="1" min="0.33333334" max="0.33333334" animation_length="2.066667" />
     <elyos_male weapon="noweapon" id="1" min="0.33333334" max="0.33333334" animation_length="2.066667" />
-    <robot weapon="keyblade" id="1" min="0.6" max="0.6" animation_length="1.66667" />
   </motion_time>
   <motion_time name="dragonslash">
     <asmodian_female weapon="2hand" id="1" min="0.3" max="1.533" animation_length="1.9666669" />
@@ -3383,7 +3345,6 @@
     <elyos_female weapon="cannon" id="1" min="0.66" max="0.66" animation_length="1.6666667" />
     <elyos_male weapon="2gun" id="1" min="0.66" max="0.66" animation_length="1.6666667" />
     <elyos_male weapon="cannon" id="1" min="0.66" max="0.66" animation_length="1.6666667" />
-    <robot weapon="keyblade" id="1" min="1.0" max="1.0" animation_length="1.2" />
   </motion_time>
   <motion_time name="drainshot">
     <asmodian_female weapon="bow" id="1" min="0.8" max="0.8" animation_length="1.8000001" />
@@ -3392,12 +3353,10 @@
     <elyos_male weapon="bow" id="1" min="0.8" max="0.8" animation_length="1.8000001" />
   </motion_time>
   <motion_time name="drainwide">
-    <robot weapon="keyblade" id="1" min="0.58888" max="0.58888" animation_length="1.33333" />
   </motion_time>
   <motion_time name="eatfire">
     <asmodian_female weapon="book" id="1" min="0.3" max="0.3" animation_length="2.6666667" />
     <asmodian_male weapon="2weapon" id="1" min="0.3" max="0.3" animation_length="1.0" />
-    <robot weapon="keyblade" id="1" min="0.466667" max="0.466667" animation_length="2.0" />
   </motion_time>
   <motion_time name="elementalshield">
     <asmodian_female weapon="2hand" id="1" min="1.2" max="1.2" animation_length="1.8000001" />
@@ -3702,22 +3661,12 @@
     <elyos_male weapon="cannon" id="1" min="0.3" max="0.3" animation_length="0.40000004" />
   </motion_time>
   <motion_time name="etubeam">
-    <robot weapon="keyblade" id="1" min="0.4" max="0.4" animation_length="1.93333" />
-    <robot weapon="keyblade" id="2" min="0.4" max="0.4" animation_length="1.93333" />
-    <robot weapon="keyblade" id="3" min="0.4" max="0.4" animation_length="1.93333" />
   </motion_time>
   <motion_time name="etublast">
-    <robot weapon="keyblade" id="1" min="0.33" max="0.331" animation_length="2.0" />
-    <robot weapon="keyblade" id="2" min="0.33" max="0.331" animation_length="2.0" />
-    <robot weapon="keyblade" id="3" min="0.33" max="0.331" animation_length="2.0" />
   </motion_time>
   <motion_time name="etunet">
-    <robot weapon="keyblade" id="1" min="0.9" max="0.9" animation_length="1.66667" />
   </motion_time>
   <motion_time name="etureact">
-    <robot weapon="keyblade" id="1" min="0.2" max="0.2" animation_length="1.16667" />
-    <robot weapon="keyblade" id="2" min="0.2" max="0.2" animation_length="1.16667" />
-    <robot weapon="keyblade" id="3" min="0.2" max="0.2" animation_length="1.16667" />
   </motion_time>
   <motion_time name="fallshot">
     <asmodian_female weapon="cannon" id="1" min="0.85" max="0.85" animation_length="1.6666667" />
@@ -3856,7 +3805,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.53333336" max="0.8666667" animation_length="1.6000001" />
     <elyos_male weapon="orb" id="1" min="0.53333336" max="0.8666667" animation_length="1.6000001" />
     <elyos_male weapon="noweapon" id="1" min="0.53333336" max="0.8666667" animation_length="1.6000001" />
-    <robot weapon="keyblade" id="1" min="0.533333" max="0.9" animation_length="1.53333" />
   </motion_time>
   <motion_time name="fibuff">
     <asmodian_female weapon="2hand" id="1" min="0.46666667" max="0.46666667" animation_length="1.5000001" />
@@ -3955,10 +3903,8 @@
     <elyos_male weapon="bow" id="1" min="0.9" max="0.9" animation_length="1.9333334" />
   </motion_time>
   <motion_time name="flamefire">
-    <robot weapon="keyblade" id="1" min="0.9" max="0.9" animation_length="2.0" />
   </motion_time>
   <motion_time name="flamepunch">
-    <robot weapon="keyblade" id="1" min="0.5888" max="0.9888" animation_length="1.8" />
   </motion_time>
   <motion_time name="flameshot">
     <asmodian_female weapon="cannon" id="1" min="0.23" max="0.23" animation_length="1.6666667" />
@@ -4073,13 +4019,10 @@
     <elyos_male weapon="noweapon" id="1" min="0.4666" max="0.4666" animation_length="1.4666665" />
   </motion_time>
   <motion_time name="frontdash_rider1">
-    <robot weapon="keyblade" id="1" min="0.4" max="0.4" animation_length="0.466667" />
   </motion_time>
   <motion_time name="frontdash_rider2">
-    <robot weapon="keyblade" id="1" min="0.16" max="0.16" animation_length="1.03333" />
   </motion_time>
   <motion_time name="furyatk">
-    <robot weapon="keyblade" id="1" min="1.0" max="1.0" animation_length="2.0" />
   </motion_time>
   <motion_time name="gdareaatk">
     <asmodian_female weapon="dagger" id="1" min="0.35999998" max="1.1666666" animation_length="2.266667" />
@@ -4146,7 +4089,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.35999998" max="1.1666666" animation_length="2.266667" />
     <elyos_male weapon="orb" id="1" min="0.35999998" max="1.1666666" animation_length="2.266667" />
     <elyos_male weapon="noweapon" id="1" min="0.35999998" max="1.1666666" animation_length="2.266667" />
-    <robot weapon="keyblade" id="1" min="1.33333" max="1.33333" animation_length="2.33333" />
   </motion_time>
   <motion_time name="gdnormalfire">
     <asmodian_female weapon="dagger" id="1" min="0.8333333" max="0.8333333" animation_length="1.6666667" />
@@ -4213,7 +4155,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.8333333" max="0.8333333" animation_length="1.6666667" />
     <elyos_male weapon="orb" id="1" min="0.8333333" max="0.8333333" animation_length="1.6666667" />
     <elyos_male weapon="noweapon" id="1" min="0.8333333" max="0.8333333" animation_length="1.6666667" />
-    <robot weapon="keyblade" id="1" min="0.7" max="0.7" animation_length="1.0" />
   </motion_time>
   <motion_time name="genocidalsword">
     <asmodian_female weapon="2hand" id="1" min="1.0" max="1.0" animation_length="1.8000002" />
@@ -4495,7 +4436,6 @@
     <elyos_male weapon="noweapon" id="3" min="1.1" max="1.1" animation_length="1.8333333" />
   </motion_time>
   <motion_time name="hboost">
-    <robot weapon="keyblade" id="1" min="0.666" max="0.666" animation_length="0.733333" />
   </motion_time>
   <motion_time name="heal">
     <asmodian_female weapon="dagger" id="1" min="0.5" max="0.5" animation_length="1.3333334" />
@@ -4562,7 +4502,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.5" max="0.5" animation_length="1.3333334" />
     <elyos_male weapon="orb" id="1" min="0.5" max="0.5" animation_length="1.3333334" />
     <elyos_male weapon="noweapon" id="1" min="0.5" max="0.5" animation_length="1.3333334" />
-    <robot weapon="keyblade" id="1" min="0.866667" max="0.866667" animation_length="1.1" />
   </motion_time>
   <motion_time name="heal2">
     <asmodian_female weapon="2hand" id="1" min="0.666667" max="0.666667" animation_length="1.5" />
@@ -4721,7 +4660,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.33333334" max="0.33333334" animation_length="1.0999999" />
     <elyos_male weapon="orb" id="1" min="0.33333334" max="0.33333334" animation_length="1.0999999" />
     <elyos_male weapon="noweapon" id="1" min="0.33333334" max="0.33333334" animation_length="1.0999999" />
-    <robot weapon="keyblade" id="1" min="0.9" max="0.9" animation_length="1.33333" />
   </motion_time>
   <motion_time name="hellpain">
     <asmodian_female weapon="2hand" id="1" min="0.3" max="0.3" animation_length="1.3333333" />
@@ -5128,7 +5066,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.46666667" max="0.76666665" animation_length="1.7333335" />
     <elyos_male weapon="orb" id="1" min="0.46666667" max="0.76666665" animation_length="1.7333335" />
     <elyos_male weapon="noweapon" id="1" min="0.46666667" max="0.76666665" animation_length="1.7333335" />
-    <robot weapon="keyblade" id="1" min="0.533333" max="0.866667" animation_length="1.53333" />
   </motion_time>
   <motion_time name="hurtatk2">
     <asmodian_female weapon="2hand" id="1" min="0.26666665" max="0.63333327" animation_length="1.4666667" />
@@ -5521,7 +5458,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.76666665" max="0.76666665" animation_length="1.3666668" />
     <elyos_male weapon="orb" id="1" min="0.76666665" max="0.76666665" animation_length="1.3666668" />
     <elyos_male weapon="noweapon" id="1" min="0.76666665" max="0.76666665" animation_length="1.3666668" />
-    <robot weapon="keyblade" id="1" min="0.533333" max="0.533333" animation_length="1.33333" />
   </motion_time>
   <motion_time name="mending">
     <asmodian_female weapon="dagger" id="1" min="0.0" max="0.0" animation_length="0.40000004" />
@@ -5588,7 +5524,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.0" max="0.0" animation_length="0.40000004" />
     <elyos_male weapon="orb" id="1" min="0.0" max="0.0" animation_length="0.40000004" />
     <elyos_male weapon="noweapon" id="1" min="0.0" max="0.0" animation_length="0.40000004" />
-    <robot weapon="keyblade" id="1" min="0.0" max="0.0" animation_length="1.33333" />
   </motion_time>
   <motion_time name="mending2">
     <asmodian_female weapon="dagger" id="1" min="0.0" max="0.0" animation_length="0.33333334" />
@@ -5655,7 +5590,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.0" max="0.0" animation_length="0.16666667" />
     <elyos_male weapon="orb" id="1" min="0.0" max="0.0" animation_length="0.16666667" />
     <elyos_male weapon="noweapon" id="1" min="0.0" max="0.0" animation_length="0.16666667" />
-    <robot weapon="keyblade" id="1" min="0.0" max="0.0" animation_length="0.16666667" />
   </motion_time>
   <motion_time name="mentalicshock01">
     <asmodian_female weapon="harp" id="1" min="0.594" max="0.594" animation_length="1.5000001" />
@@ -5810,7 +5744,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.66666" max="0.66666" animation_length="1.3333334" />
     <elyos_male weapon="orb" id="1" min="0.66666" max="0.66666" animation_length="1.3333334" />
     <elyos_male weapon="noweapon" id="1" min="0.66666" max="0.66666" animation_length="1.3333334" />
-    <robot weapon="keyblade" id="1" min="0.6" max="0.6" animation_length="1.66667" />
   </motion_time>
   <motion_time name="normalfire2">
     <asmodian_female weapon="dagger" id="1" min="0.4" max="0.4" animation_length="1.6666667" />
@@ -5903,7 +5836,6 @@
     <elyos_male weapon="2weapon" id="1" min="0.8" max="0.8666667" animation_length="2.0" />
   </motion_time>
   <motion_time name="pboost">
-    <robot weapon="keyblade" id="1" min="0.666" max="0.666" animation_length="0.733333" />
   </motion_time>
   <motion_time name="phbuff">
     <asmodian_female weapon="dagger" id="1" min="0.56666666" max="0.56666666" animation_length="1.6666667" />
@@ -5958,7 +5890,6 @@
     <elyos_male weapon="2gun" id="1" min="1.089" max="1.089" animation_length="1.6666667" />
     <elyos_male weapon="orb" id="1" min="0.8666667" max="0.8666667" animation_length="1.6666667" />
     <elyos_male weapon="noweapon" id="1" min="0.56666666" max="0.56666666" animation_length="1.6666667" />
-    <robot weapon="keyblade" id="1" min="0.0" max="0.0" animation_length="1.0" />
   </motion_time>
   <motion_time name="phburst">
     <asmodian_female weapon="dagger" id="1" min="0.8666667" max="0.8666667" animation_length="1.6666667" />
@@ -6025,7 +5956,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.8333333" max="0.8333333" animation_length="1.1666667" />
     <elyos_male weapon="orb" id="1" min="0.8666667" max="0.8666667" animation_length="1.6666667" />
     <elyos_male weapon="noweapon" id="1" min="0.8666667" max="0.8666667" animation_length="1.6666667" />
-    <robot weapon="keyblade" id="1" min="0.866667" max="0.866667" animation_length="1.9" />
   </motion_time>
   <motion_time name="phburst2">
     <asmodian_female weapon="2hand" id="1" min="0.8333333" max="0.8333333" animation_length="1.6666667" />
@@ -6138,7 +6068,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.4" max="0.4" animation_length="1.0" />
     <elyos_male weapon="orb" id="1" min="0.4" max="0.4" animation_length="1.0" />
     <elyos_male weapon="noweapon" id="1" min="0.4" max="0.4" animation_length="1.0" />
-    <robot weapon="keyblade" id="1" min="0.4" max="0.4" animation_length="1.8" />
   </motion_time>
   <motion_time name="pointfire1">
     <asmodian_female weapon="2gun" id="1" min="0.627" max="0.627" animation_length="1.6666667" />
@@ -6281,7 +6210,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.9" max="0.9" animation_length="1.3000001" />
     <elyos_male weapon="orb" id="1" min="0.9" max="0.9" animation_length="1.3000001" />
     <elyos_male weapon="noweapon" id="1" min="0.9" max="0.9" animation_length="1.3000001" />
-    <robot weapon="keyblade" id="1" min="0.733333" max="0.733333" animation_length="1.83333" />
   </motion_time>
   <motion_time name="pointfire4">
     <asmodian_female weapon="dagger" id="1" min="0.46666" max="0.46666" animation_length="1.3333334" />
@@ -6348,7 +6276,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.46666" max="0.46666" animation_length="1.1666667" />
     <elyos_male weapon="orb" id="1" min="0.46666" max="0.46666" animation_length="1.1666667" />
     <elyos_male weapon="noweapon" id="1" min="0.46666" max="0.46666" animation_length="1.1666667" />
-    <robot weapon="keyblade" id="1" min="0.866667" max="0.866667" animation_length="1.1" />
   </motion_time>
   <motion_time name="pointfire5">
     <asmodian_female weapon="2hand" id="1" min="0.8" max="0.8" animation_length="1.5000001" />
@@ -6625,10 +6552,8 @@
     <elyos_male weapon="keyblade" id="1" min="0.8" max="0.8" animation_length="1.3666668" />
     <elyos_male weapon="orb" id="1" min="0.7" max="0.7" animation_length="1.3333334" />
     <elyos_male weapon="noweapon" id="1" min="0.49666667" max="0.8333333" animation_length="1.3333334" />
-    <robot weapon="keyblade" id="1" min="0.666" max="0.666" animation_length="0.666" />
   </motion_time>
   <motion_time name="powerfire">
-    <robot weapon="keyblade" id="1" min="1.05" max="1.05" animation_length="2.16667" />
   </motion_time>
   <motion_time name="powerkick">
     <asmodian_female weapon="2hand" id="1" min="0.433333" max="0.433333" animation_length="1.1666667" />
@@ -6845,7 +6770,6 @@
     <elyos_male weapon="noweapon" id="1" min="0.9" max="0.9" animation_length="1.1333334" />
   </motion_time>
   <motion_time name="rageatk">
-    <robot weapon="keyblade" id="1" min="0.6" max="0.6" animation_length="1.8" />
   </motion_time>
   <motion_time name="raiseatk">
     <asmodian_female weapon="2hand" id="1" min="0.25000003" max="1.15" animation_length="2.0" />
@@ -6924,7 +6848,6 @@
     <elyos_male weapon="noweapon" id="1" min="0.3" max="0.3" animation_length="0.70000005" />
   </motion_time>
   <motion_time name="rapidpunch1">
-    <robot weapon="keyblade" id="1" min="0.3" max="0.825" animation_length="1.2" />
   </motion_time>
   <motion_time name="rapidshot">
     <asmodian_female weapon="bow" id="1" min="0.3" max="0.3" animation_length="0.9333334" />
@@ -6985,22 +6908,16 @@
     <elyos_male weapon="2gun" id="3" min="0.0333" max="0.96" animation_length="1.5999999" />
   </motion_time>
   <motion_time name="rbuff1">
-    <robot weapon="keyblade" id="1" min="0.5" max="0.5" animation_length="1.0" />
   </motion_time>
   <motion_time name="rbuff2">
-    <robot weapon="keyblade" id="1" min="0.5" max="0.5" animation_length="1.4" />
   </motion_time>
   <motion_time name="rbuff3">
-    <robot weapon="keyblade" id="1" min="0.533" max="0.533" animation_length="1.0" />
   </motion_time>
   <motion_time name="rbuff4">
-    <robot weapon="keyblade" id="1" min="0.3" max="0.3" animation_length="1.16667" />
   </motion_time>
   <motion_time name="rbuff5">
-    <robot weapon="keyblade" id="1" min="0.5" max="0.5" animation_length="1.2" />
   </motion_time>
   <motion_time name="rbuff6">
-    <robot weapon="keyblade" id="1" min="0.4" max="0.4" animation_length="1.23333" />
   </motion_time>
   <motion_time name="reload">
     <asmodian_female weapon="2gun" id="1" min="0.726" max="0.726" animation_length="1.6666667" />
@@ -7099,7 +7016,6 @@
     <elyos_male weapon="2weapon" id="1" min="1.6666666" max="1.7333333" animation_length="2.1666667" />
   </motion_time>
   <motion_time name="sboost">
-    <robot weapon="keyblade" id="1" min="0.666" max="0.666" animation_length="0.733333" />
   </motion_time>
   <motion_time name="sealingarrow">
     <asmodian_female weapon="bow" id="1" min="1.13" max="1.13" animation_length="1.8333334" />
@@ -7270,7 +7186,6 @@
     <elyos_male weapon="noweapon" id="1" min="0.8" max="0.8" animation_length="1.6666667" />
   </motion_time>
   <motion_time name="shockatk">
-    <robot weapon="keyblade" id="1" min="0.5" max="0.5" animation_length="1.46667" />
   </motion_time>
   <motion_time name="shockattack01">
     <asmodian_female weapon="harp" id="1" min="0.528" max="0.528" animation_length="1.5000001" />
@@ -7889,7 +7804,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.3666" max="0.3666" animation_length="0.6" />
     <elyos_male weapon="orb" id="1" min="0.3666" max="0.3666" animation_length="0.6" />
     <elyos_male weapon="noweapon" id="1" min="0.3666" max="0.3666" animation_length="0.6" />
-    <robot weapon="keyblade" id="1" min="0.5" max="0.5" animation_length="1.4" />
   </motion_time>
   <motion_time name="sweepfi2">
     <asmodian_female weapon="dagger" id="1" min="0.53333336" max="0.8666667" animation_length="1.6000001" />
@@ -7956,7 +7870,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.53333336" max="0.8666667" animation_length="1.6000001" />
     <elyos_male weapon="orb" id="1" min="0.53333336" max="0.8666667" animation_length="1.6000001" />
     <elyos_male weapon="noweapon" id="1" min="0.53333336" max="0.8666667" animation_length="1.6000001" />
-    <robot weapon="keyblade" id="1" min="0.528" max="0.9" animation_length="1.53333" />
   </motion_time>
   <motion_time name="sweepfi3">
     <asmodian_female weapon="dagger" id="1" min="0.3" max="1.533" animation_length="1.9666669" />
@@ -8023,7 +7936,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.3" max="1.533" animation_length="1.9666669" />
     <elyos_male weapon="orb" id="1" min="0.3" max="1.533" animation_length="1.9666669" />
     <elyos_male weapon="noweapon" id="1" min="0.3" max="1.533" animation_length="1.9666669" />
-    <robot weapon="keyblade" id="1" min="1.0" max="1.0" animation_length="1.2" />
   </motion_time>
   <motion_time name="sweepfi4">
     <asmodian_female weapon="dagger" id="1" min="1.05" max="1.05" animation_length="1.8000001" />
@@ -8090,7 +8002,6 @@
     <elyos_male weapon="keyblade" id="1" min="1.05" max="1.05" animation_length="1.8000001" />
     <elyos_male weapon="orb" id="1" min="1.05" max="1.05" animation_length="1.8000001" />
     <elyos_male weapon="noweapon" id="1" min="1.05" max="1.05" animation_length="1.8000001" />
-    <robot weapon="keyblade" id="1" min="0.6" max="0.6" animation_length="1.66667" />
   </motion_time>
   <motion_time name="sweepfi5">
     <asmodian_female weapon="dagger" id="1" min="0.5" max="0.5" animation_length="1.4666667" />
@@ -8157,7 +8068,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.5" max="0.5" animation_length="1.4666667" />
     <elyos_male weapon="orb" id="1" min="0.5" max="0.5" animation_length="1.4666667" />
     <elyos_male weapon="noweapon" id="1" min="0.5" max="0.5" animation_length="1.4666667" />
-    <robot weapon="keyblade" id="1" min="1.0" max="1.0" animation_length="2.0" />
   </motion_time>
   <motion_time name="sweepkn1">
     <asmodian_female weapon="dagger" id="1" min="0.433" max="0.433" animation_length="0.9333334" />
@@ -8224,7 +8134,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.433" max="0.433" animation_length="0.9333334" />
     <elyos_male weapon="orb" id="1" min="0.433" max="0.433" animation_length="0.9333334" />
     <elyos_male weapon="noweapon" id="1" min="0.433" max="0.433" animation_length="0.9333334" />
-    <robot weapon="keyblade" id="1" min="0.9" max="0.9" animation_length="1.63333" />
   </motion_time>
   <motion_time name="sweepkn2">
     <asmodian_female weapon="dagger" id="1" min="0.8666667" max="0.8666667" animation_length="1.6666667" />
@@ -8291,7 +8200,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.8666667" max="0.8666667" animation_length="1.6666667" />
     <elyos_male weapon="orb" id="1" min="0.8666667" max="0.8666667" animation_length="1.6666667" />
     <elyos_male weapon="noweapon" id="1" min="0.8666667" max="0.8666667" animation_length="1.6666667" />
-    <robot weapon="keyblade" id="1" min="0.933333" max="0.933333" animation_length="1.33333" />
   </motion_time>
   <motion_time name="sweepkn3">
     <asmodian_female weapon="dagger" id="1" min="0.56666666" max="0.56666666" animation_length="1.6666667" />
@@ -8358,7 +8266,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.56666666" max="0.56666666" animation_length="1.6666667" />
     <elyos_male weapon="orb" id="1" min="0.56666666" max="0.56666666" animation_length="1.6666667" />
     <elyos_male weapon="noweapon" id="1" min="0.56666666" max="0.56666666" animation_length="1.6666667" />
-    <robot weapon="keyblade" id="1" min="0.4" max="0.4" animation_length="1.8" />
   </motion_time>
   <motion_time name="sweepkn4">
     <asmodian_female weapon="dagger" id="1" min="0.7" max="0.7" animation_length="1.6666667" />
@@ -8425,7 +8332,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.7" max="0.7" animation_length="1.6666667" />
     <elyos_male weapon="orb" id="1" min="0.7" max="0.7" animation_length="1.6666667" />
     <elyos_male weapon="noweapon" id="1" min="0.7" max="0.7" animation_length="1.6666667" />
-    <robot weapon="keyblade" id="1" min="0.4" max="0.4" animation_length="1.23333" />
   </motion_time>
   <motion_time name="sweepkn5">
     <asmodian_female weapon="dagger" id="1" min="0.6" max="0.6" animation_length="1.7999997" />
@@ -8492,7 +8398,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.6" max="0.6" animation_length="1.7999997" />
     <elyos_male weapon="orb" id="1" min="0.6" max="0.6" animation_length="1.7999997" />
     <elyos_male weapon="noweapon" id="1" min="0.6" max="0.6" animation_length="1.7999997" />
-    <robot weapon="keyblade" id="1" min="1.0" max="1.0" animation_length="2.0" />
   </motion_time>
   <motion_time name="sweepwi1">
     <asmodian_female weapon="dagger" id="1" min="0.46666" max="0.46666" animation_length="1.1666667" />
@@ -8623,10 +8528,8 @@
     <elyos_male weapon="orb" id="1" min="0.46666" max="0.46666" animation_length="1.1666667" />
     <elyos_male weapon="noweapon" id="1" min="0.46666" max="0.46666" animation_length="1.1666667" />
     <elyos_male weapon="noweapon" id="1" min="0.46666" max="0.46666" animation_length="1.1666667" />
-    <robot weapon="keyblade" id="1" min="0.5" max="0.5" animation_length="1.0" />
   </motion_time>
   <motion_time name="sweepwi2">
-    <robot weapon="keyblade" id="1" min="0.933333" max="0.933333" animation_length="1.33333" />
   </motion_time>
   <motion_time name="sweepwi3">
     <asmodian_female weapon="dagger" id="1" min="0.73333335" max="0.73333335" animation_length="1.5000001" />
@@ -8693,7 +8596,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.73333335" max="0.73333335" animation_length="1.5000001" />
     <elyos_male weapon="orb" id="1" min="0.73333335" max="0.73333335" animation_length="1.5000001" />
     <elyos_male weapon="noweapon" id="1" min="0.73333335" max="0.73333335" animation_length="1.5000001" />
-    <robot weapon="keyblade" id="1" min="0.4" max="0.4" animation_length="1.8" />
   </motion_time>
   <motion_time name="sweepwi4">
     <asmodian_female weapon="dagger" id="1" min="0.4" max="0.4" animation_length="1.0666666" />
@@ -8760,7 +8662,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.4" max="0.4" animation_length="1.0666666" />
     <elyos_male weapon="orb" id="1" min="0.4" max="0.4" animation_length="1.0666666" />
     <elyos_male weapon="noweapon" id="1" min="0.4" max="0.4" animation_length="1.0666666" />
-    <robot weapon="keyblade" id="1" min="0.5" max="0.5" animation_length="1.2" />
   </motion_time>
   <motion_time name="sweepwi5">
     <asmodian_female weapon="dagger" id="1" min="0.36" max="0.36" animation_length="1.5000005" />
@@ -8827,10 +8728,8 @@
     <elyos_male weapon="keyblade" id="1" min="0.36" max="0.36" animation_length="1.5000005" />
     <elyos_male weapon="orb" id="1" min="0.36" max="0.36" animation_length="1.5000005" />
     <elyos_male weapon="noweapon" id="1" min="0.36" max="0.36" animation_length="1.5000005" />
-    <robot weapon="keyblade" id="1" min="0.33" max="0.331" animation_length="2.0" />
   </motion_time>
   <motion_time name="tauntatk">
-    <robot weapon="keyblade" id="1" min="0.66" max="0.66" animation_length="1.0" />
   </motion_time>
   <motion_time name="tearingstrike">
     <asmodian_female weapon="2hand" id="1" min="0.7666" max="0.7666" animation_length="1.5000001" />
@@ -8937,7 +8836,6 @@
     <elyos_male weapon="keyblade" id="1" min="1.1" max="1.1" animation_length="2.3333335" />
     <elyos_male weapon="orb" id="1" min="1.1" max="1.1" animation_length="2.3333335" />
     <elyos_male weapon="noweapon" id="1" min="1.1" max="1.1" animation_length="2.3333335" />
-    <robot weapon="keyblade" id="1" min="1.1" max="1.1" animation_length="2.33333" />
   </motion_time>
   <motion_time name="throwtrap">
     <asmodian_female weapon="2hand" id="1" min="0.5666666" max="0.5666666" animation_length="1.1333333" />
@@ -9422,7 +9320,6 @@
     <elyos_male weapon="1gun" id="1" min="0.76666665" max="1.05" animation_length="1.6666667" />
     <elyos_male weapon="orb" id="1" min="0.76666665" max="1.05" animation_length="1.6666667" />
     <elyos_male weapon="noweapon" id="1" min="0.76666665" max="1.05" animation_length="1.6666667" />
-    <robot weapon="keyblade" id="1" min="1.06667" max="1.06667" animation_length="1.5" />
   </motion_time>
   <motion_time name="twistatk2">
     <asmodian_female weapon="2hand" id="1" min="0.5" max="0.90000001" animation_length="1.6666667" />
@@ -9519,10 +9416,8 @@
     <elyos_male weapon="keyblade" id="1" min="0.26666668" max="0.9666666" animation_length="2.3333335" />
     <elyos_male weapon="orb" id="1" min="0.26666668" max="0.9666666" animation_length="1.6000001" />
     <elyos_male weapon="noweapon" id="1" min="0.26666668" max="0.9666666" animation_length="1.6000001" />
-    <robot weapon="keyblade" id="1" min="0.3" max="0.825" animation_length="1.2" />
   </motion_time>
   <motion_time name="uppercut">
-    <robot weapon="keyblade" id="1" min="0.666" max="0.666" animation_length="1.7" />
   </motion_time>
   <motion_time name="vacuumexplosion">
     <asmodian_female weapon="dagger" id="1" min="0.23333335" max="0.23333335" animation_length="0.9333334" />
@@ -9589,7 +9484,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.23333335" max="0.23333335" animation_length="0.9333334" />
     <elyos_male weapon="orb" id="1" min="0.23333335" max="0.23333335" animation_length="0.9333334" />
     <elyos_male weapon="noweapon" id="1" min="0.23333335" max="0.23333335" animation_length="0.9333334" />
-    <robot weapon="keyblade" id="1" min="0.966667" max="0.966667" animation_length="1.33333" />
   </motion_time>
   <motion_time name="vitalitydrain">
     <asmodian_female weapon="2hand" id="1" min="0.16666667" max="0.16666667" animation_length="1.3" />
@@ -9958,7 +9852,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
     <elyos_male weapon="orb" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
     <elyos_male weapon="noweapon" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
-    <robot weapon="keyblade" id="1" min="0.866667" max="0.866667" animation_length="1.1" />
   </motion_time>
   <motion_time name="quest_drinkpoint">
     <asmodian_female weapon="dagger" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
@@ -10025,7 +9918,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
     <elyos_male weapon="orb" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
     <elyos_male weapon="noweapon" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
-    <robot weapon="keyblade" id="1" min="0.866667" max="0.866667" animation_length="1.1" />
   </motion_time>
   <motion_time name="pr_root_g3">
     <asmodian_female weapon="dagger" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
@@ -10092,7 +9984,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
     <elyos_male weapon="orb" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
     <elyos_male weapon="noweapon" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
-    <robot weapon="keyblade" id="1" min="0.866667" max="0.866667" animation_length="1.1" />
   </motion_time>
   <motion_time name="cash_social_diving">
     <asmodian_female weapon="dagger" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
@@ -10159,7 +10050,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
     <elyos_male weapon="orb" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
     <elyos_male weapon="noweapon" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
-    <robot weapon="keyblade" id="1" min="0.866667" max="0.866667" animation_length="1.1" />
   </motion_time>
   <motion_time name="sanctuaryfire">
     <asmodian_female weapon="dagger" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
@@ -10226,7 +10116,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
     <elyos_male weapon="orb" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
     <elyos_male weapon="noweapon" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
-    <robot weapon="keyblade" id="1" min="0.866667" max="0.866667" animation_length="1.1" />
   </motion_time>
   <motion_time name="sanctin">
     <asmodian_female weapon="dagger" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
@@ -10293,7 +10182,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
     <elyos_male weapon="orb" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
     <elyos_male weapon="noweapon" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
-    <robot weapon="keyblade" id="1" min="0.866667" max="0.866667" animation_length="1.1" />
   </motion_time>
   <motion_time name="sanctout">
     <asmodian_female weapon="dagger" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
@@ -10360,7 +10248,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
     <elyos_male weapon="orb" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
     <elyos_male weapon="noweapon" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
-    <robot weapon="keyblade" id="1" min="0.866667" max="0.866667" animation_length="1.1" />
   </motion_time>
   <motion_time name="sanctuary">
     <asmodian_female weapon="dagger" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
@@ -10427,7 +10314,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
     <elyos_male weapon="orb" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
     <elyos_male weapon="noweapon" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
-    <robot weapon="keyblade" id="1" min="0.866667" max="0.866667" animation_length="1.1" />
   </motion_time>
   <motion_time name="talk">
     <asmodian_female weapon="dagger" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
@@ -10494,7 +10380,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
     <elyos_male weapon="orb" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
     <elyos_male weapon="noweapon" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
-    <robot weapon="keyblade" id="1" min="0.866667" max="0.866667" animation_length="1.1" />
   </motion_time>
   <motion_time name="say">
     <asmodian_female weapon="dagger" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
@@ -10561,7 +10446,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
     <elyos_male weapon="orb" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
     <elyos_male weapon="noweapon" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
-    <robot weapon="keyblade" id="1" min="0.866667" max="0.866667" animation_length="1.1" />
   </motion_time>
   <motion_time name="transform">
     <asmodian_female weapon="dagger" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
@@ -10628,7 +10512,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
     <elyos_male weapon="orb" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
     <elyos_male weapon="noweapon" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
-    <robot weapon="keyblade" id="1" min="0.866667" max="0.866667" animation_length="1.1" />
   </motion_time>
   <motion_time name="shapechange">
     <asmodian_female weapon="dagger" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
@@ -10695,7 +10578,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
     <elyos_male weapon="orb" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
     <elyos_male weapon="noweapon" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
-    <robot weapon="keyblade" id="1" min="0.866667" max="0.866667" animation_length="1.1" />
   </motion_time>
   <motion_time name="summon1">
     <asmodian_female weapon="dagger" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
@@ -10762,7 +10644,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
     <elyos_male weapon="orb" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
     <elyos_male weapon="noweapon" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
-    <robot weapon="keyblade" id="1" min="0.866667" max="0.866667" animation_length="1.1" />
   </motion_time>
   <motion_time name="teleport">
     <asmodian_female weapon="dagger" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
@@ -10829,7 +10710,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
     <elyos_male weapon="orb" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
     <elyos_male weapon="noweapon" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
-    <robot weapon="keyblade" id="1" min="0.866667" max="0.866667" animation_length="1.1" />
   </motion_time>
   <motion_time name="open">
     <asmodian_female weapon="dagger" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
@@ -10896,7 +10776,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
     <elyos_male weapon="orb" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
     <elyos_male weapon="noweapon" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
-    <robot weapon="keyblade" id="1" min="0.866667" max="0.866667" animation_length="1.1" />
   </motion_time>
   <motion_time name="openariel">
     <asmodian_female weapon="dagger" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
@@ -10963,7 +10842,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
     <elyos_male weapon="orb" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
     <elyos_male weapon="noweapon" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
-    <robot weapon="keyblade" id="1" min="0.866667" max="0.866667" animation_length="1.1" />
   </motion_time>
   <motion_time name="closeariel">
     <asmodian_female weapon="dagger" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
@@ -11030,7 +10908,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
     <elyos_male weapon="orb" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
     <elyos_male weapon="noweapon" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
-    <robot weapon="keyblade" id="1" min="0.866667" max="0.866667" animation_length="1.1" />
   </motion_time>
   <motion_time name="cidle">
     <asmodian_female weapon="dagger" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
@@ -11097,7 +10974,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
     <elyos_male weapon="orb" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
     <elyos_male weapon="noweapon" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
-    <robot weapon="keyblade" id="1" min="0.866667" max="0.866667" animation_length="1.1" />
   </motion_time>
   <motion_time name="herb">
     <asmodian_female weapon="dagger" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
@@ -11164,7 +11040,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
     <elyos_male weapon="orb" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
     <elyos_male weapon="noweapon" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
-    <robot weapon="keyblade" id="1" min="0.866667" max="0.866667" animation_length="1.1" />
   </motion_time>
   <motion_time name="axe">
     <asmodian_female weapon="dagger" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
@@ -11231,7 +11106,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
     <elyos_male weapon="orb" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
     <elyos_male weapon="noweapon" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
-    <robot weapon="keyblade" id="1" min="0.866667" max="0.866667" animation_length="1.1" />
   </motion_time>
   <motion_time name="mine">
     <asmodian_female weapon="dagger" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
@@ -11298,7 +11172,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
     <elyos_male weapon="orb" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
     <elyos_male weapon="noweapon" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
-    <robot weapon="keyblade" id="1" min="0.866667" max="0.866667" animation_length="1.1" />
   </motion_time>
   <motion_time name="areaatklf">
     <asmodian_female weapon="2hand" id="1" min="0.46666667" max="1.3666667" animation_length="2.266667" />
@@ -12571,7 +12444,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.8" max="0.8" animation_length="1.3666668" />
     <elyos_male weapon="orb" id="1" min="0.7" max="0.7" animation_length="1.3333334" />
     <elyos_male weapon="noweapon" id="1" min="0.49666667" max="0.8333333" animation_length="1.3333334" />
-    <robot weapon="keyblade" id="1" min="0.666" max="0.666" animation_length="0.666" />
   </motion_time>
   <motion_time name="poweratk2">
     <asmodian_female weapon="dagger" id="1" min="0.63333344" max="0.63333344" animation_length="1.3666668" />
@@ -12638,7 +12510,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.8" max="0.8" animation_length="1.3666668" />
     <elyos_male weapon="orb" id="1" min="0.7" max="0.7" animation_length="1.3333334" />
     <elyos_male weapon="noweapon" id="1" min="0.49666667" max="0.8333333" animation_length="1.3333334" />
-    <robot weapon="keyblade" id="1" min="0.666" max="0.666" animation_length="0.666" />
   </motion_time>
   <motion_time name="poweratk3">
     <asmodian_female weapon="dagger" id="1" min="0.63333344" max="0.63333344" animation_length="1.3666668" />
@@ -12705,7 +12576,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.8" max="0.8" animation_length="1.3666668" />
     <elyos_male weapon="orb" id="1" min="0.7" max="0.7" animation_length="1.3333334" />
     <elyos_male weapon="noweapon" id="1" min="0.49666667" max="0.8333333" animation_length="1.3333334" />
-    <robot weapon="keyblade" id="1" min="0.666" max="0.666" animation_length="0.666" />
   </motion_time>
   <motion_time name="movingatk">
     <asmodian_female weapon="dagger" id="1" min="0.63333344" max="0.63333344" animation_length="1.3666668" />
@@ -12772,7 +12642,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.8" max="0.8" animation_length="1.3666668" />
     <elyos_male weapon="orb" id="1" min="0.7" max="0.7" animation_length="1.3333334" />
     <elyos_male weapon="noweapon" id="1" min="0.49666667" max="0.8333333" animation_length="1.3333334" />
-    <robot weapon="keyblade" id="1" min="0.666" max="0.666" animation_length="0.666" />
   </motion_time>
   <motion_time name="backatk">
     <asmodian_female weapon="dagger" id="1" min="0.63333344" max="0.63333344" animation_length="1.3666668" />
@@ -12839,7 +12708,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.8" max="0.8" animation_length="1.3666668" />
     <elyos_male weapon="orb" id="1" min="0.7" max="0.7" animation_length="1.3333334" />
     <elyos_male weapon="noweapon" id="1" min="0.49666667" max="0.8333333" animation_length="1.3333334" />
-    <robot weapon="keyblade" id="1" min="0.666" max="0.666" animation_length="0.666" />
   </motion_time>
   <motion_time name="rangeatk">
     <asmodian_female weapon="dagger" id="1" min="0.63333344" max="0.63333344" animation_length="1.3666668" />
@@ -12906,7 +12774,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.8" max="0.8" animation_length="1.3666668" />
     <elyos_male weapon="orb" id="1" min="0.7" max="0.7" animation_length="1.3333334" />
     <elyos_male weapon="noweapon" id="1" min="0.49666667" max="0.8333333" animation_length="1.3333334" />
-    <robot weapon="keyblade" id="1" min="0.666" max="0.666" animation_length="0.666" />
   </motion_time>
   <motion_time name="deadlyatk">
     <asmodian_female weapon="dagger" id="1" min="0.63333344" max="0.63333344" animation_length="1.3666668" />
@@ -12973,7 +12840,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.8" max="0.8" animation_length="1.3666668" />
     <elyos_male weapon="orb" id="1" min="0.7" max="0.7" animation_length="1.3333334" />
     <elyos_male weapon="noweapon" id="1" min="0.49666667" max="0.8333333" animation_length="1.3333334" />
-    <robot weapon="keyblade" id="1" min="0.666" max="0.666" animation_length="0.666" />
   </motion_time>
   <motion_time name="biteatk">
     <asmodian_female weapon="dagger" id="1" min="0.63333344" max="0.63333344" animation_length="1.3666668" />
@@ -13040,7 +12906,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.8" max="0.8" animation_length="1.3666668" />
     <elyos_male weapon="orb" id="1" min="0.7" max="0.7" animation_length="1.3333334" />
     <elyos_male weapon="noweapon" id="1" min="0.49666667" max="0.8333333" animation_length="1.3333334" />
-    <robot weapon="keyblade" id="1" min="0.666" max="0.666" animation_length="0.666" />
   </motion_time>
   <motion_time name="chainatk">
     <asmodian_female weapon="dagger" id="1" min="0.63333344" max="0.63333344" animation_length="1.3666668" />
@@ -13107,7 +12972,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.8" max="0.8" animation_length="1.3666668" />
     <elyos_male weapon="orb" id="1" min="0.7" max="0.7" animation_length="1.3333334" />
     <elyos_male weapon="noweapon" id="1" min="0.49666667" max="0.8333333" animation_length="1.3333334" />
-    <robot weapon="keyblade" id="1" min="0.666" max="0.666" animation_length="0.666" />
   </motion_time>
 <motion_time name="elecatk1">
     <asmodian_female weapon="dagger" id="1" min="0.63333344" max="0.63333344" animation_length="1.3666668" />
@@ -13174,7 +13038,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.8" max="0.8" animation_length="1.3666668" />
     <elyos_male weapon="orb" id="1" min="0.7" max="0.7" animation_length="1.3333334" />
     <elyos_male weapon="noweapon" id="1" min="0.49666667" max="0.8333333" animation_length="1.3333334" />
-    <robot weapon="keyblade" id="1" min="0.666" max="0.666" animation_length="0.666" />
   </motion_time>
   <motion_time name="elecatk2">
     <asmodian_female weapon="dagger" id="1" min="0.63333344" max="0.63333344" animation_length="1.3666668" />
@@ -13241,7 +13104,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.8" max="0.8" animation_length="1.3666668" />
     <elyos_male weapon="orb" id="1" min="0.7" max="0.7" animation_length="1.3333334" />
     <elyos_male weapon="noweapon" id="1" min="0.49666667" max="0.8333333" animation_length="1.3333334" />
-    <robot weapon="keyblade" id="1" min="0.666" max="0.666" animation_length="0.666" />
   </motion_time>
   <motion_time name="elecatk3">
     <asmodian_female weapon="dagger" id="1" min="0.63333344" max="0.63333344" animation_length="1.3666668" />
@@ -13308,7 +13170,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.8" max="0.8" animation_length="1.3666668" />
     <elyos_male weapon="orb" id="1" min="0.7" max="0.7" animation_length="1.3333334" />
     <elyos_male weapon="noweapon" id="1" min="0.49666667" max="0.8333333" animation_length="1.3333334" />
-    <robot weapon="keyblade" id="1" min="0.666" max="0.666" animation_length="0.666" />
   </motion_time>
   <motion_time name="eleccharge">
     <asmodian_female weapon="2hand" id="1" min="0.8" max="0.8" animation_length="2.0" />
@@ -13473,7 +13334,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.8" max="0.8" animation_length="1.3666668" />
     <elyos_male weapon="orb" id="1" min="0.7" max="0.7" animation_length="1.3333334" />
     <elyos_male weapon="noweapon" id="1" min="0.49666667" max="0.8333333" animation_length="1.3333334" />
-    <robot weapon="keyblade" id="1" min="0.666" max="0.666" animation_length="0.666" />
   </motion_time>
   <motion_time name="eleccut2">
     <asmodian_female weapon="dagger" id="1" min="0.63333344" max="0.63333344" animation_length="1.3666668" />
@@ -13540,7 +13400,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.8" max="0.8" animation_length="1.3666668" />
     <elyos_male weapon="orb" id="1" min="0.7" max="0.7" animation_length="1.3333334" />
     <elyos_male weapon="noweapon" id="1" min="0.49666667" max="0.8333333" animation_length="1.3333334" />
-    <robot weapon="keyblade" id="1" min="0.666" max="0.666" animation_length="0.666" />
   </motion_time>
   <motion_time name="elecstag1">
     <asmodian_female weapon="dagger" id="1" min="0.63333344" max="0.63333344" animation_length="1.3666668" />
@@ -13607,10 +13466,8 @@
     <elyos_male weapon="keyblade" id="1" min="0.8" max="0.8" animation_length="1.3666668" />
     <elyos_male weapon="orb" id="1" min="0.7" max="0.7" animation_length="1.3333334" />
     <elyos_male weapon="noweapon" id="1" min="0.49666667" max="0.8333333" animation_length="1.3333334" />
-    <robot weapon="keyblade" id="1" min="0.666" max="0.666" animation_length="0.666" />
   </motion_time>
   <motion_time name="frontshock">
-    <robot weapon="keyblade" id="1" min="0.5" max="0.5" animation_length="1.46667" />
   </motion_time>
   <motion_time name="groundslash">
     <asmodian_female weapon="2hand" id="1" min="0.3" max="1.533" animation_length="1.9666669" />
@@ -13707,16 +13564,12 @@
     <elyos_male weapon="2weapon" id="1" min="0.79999995" max="0.79999995" animation_length="2.0" />
   </motion_time>
   <motion_time name="pointshock">
-    <robot weapon="keyblade" id="1" min="0.5" max="0.5" animation_length="1.46667" />
   </motion_time>
   <motion_time name="pointshock2">
-    <robot weapon="keyblade" id="1" min="0.5" max="0.5" animation_length="1.46667" />
   </motion_time>
   <motion_time name="pointshock_npc">
-    <robot weapon="keyblade" id="1" min="0.5" max="0.5" animation_length="1.46667" />
   </motion_time>
   <motion_time name="pointshock2_npc">
-    <robot weapon="keyblade" id="1" min="0.5" max="0.5" animation_length="1.46667" />
   </motion_time>
   <motion_time name="slashatk1">
     <asmodian_female weapon="2hand" id="1" min="0.3" max="1.533" animation_length="1.9666669" />
@@ -13917,7 +13770,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
     <elyos_male weapon="orb" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
     <elyos_male weapon="noweapon" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
-    <robot weapon="keyblade" id="1" min="0.866667" max="0.866667" animation_length="1.1" />
   </motion_time>
   <motion_time name="thburst">
     <asmodian_female weapon="dagger" id="1" min="0.8666667" max="0.8666667" animation_length="1.6666667" />
@@ -13984,7 +13836,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.8333333" max="0.8333333" animation_length="1.1666667" />
     <elyos_male weapon="orb" id="1" min="0.8666667" max="0.8666667" animation_length="1.6666667" />
     <elyos_male weapon="noweapon" id="1" min="0.8666667" max="0.8666667" animation_length="1.6666667" />
-    <robot weapon="keyblade" id="1" min="0.866667" max="0.866667" animation_length="1.9" />
   </motion_time>
   <motion_time name="thburst2">
     <asmodian_female weapon="2hand" id="1" min="0.8333333" max="0.8333333" animation_length="1.6666667" />
@@ -14105,7 +13956,6 @@
     <elyos_male weapon="noweapon" id="1" min="0.0" max="0.0" animation_length="0.86666673" />
   </motion_time>
   <motion_time name="uppershock">
-    <robot weapon="keyblade" id="1" min="0.666" max="0.666" animation_length="1.7" />
   </motion_time>
   <motion_time name="xareaatk">
     <asmodian_female weapon="2hand" id="1" min="0.46666667" max="1.3666667" animation_length="2.266667" />
@@ -14198,7 +14048,6 @@
     <elyos_female weapon="cannon" id="1" min="0.66" max="0.66" animation_length="1.6666667" />
     <elyos_male weapon="2gun" id="1" min="0.66" max="0.66" animation_length="1.6666667" />
     <elyos_male weapon="cannon" id="1" min="0.66" max="0.66" animation_length="1.6666667" />
-    <robot weapon="keyblade" id="1" min="1.0" max="1.0" animation_length="1.2" />
   </motion_time>
   <motion_time name="kndpatk">
     <asmodian_female weapon="2hand" id="1" min="0.46666667" max="0.46666667" animation_length="1.5000001" />
@@ -14310,7 +14159,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.8" max="0.8" animation_length="1.3666668" />
     <elyos_male weapon="orb" id="1" min="0.7" max="0.7" animation_length="1.3333334" />
     <elyos_male weapon="noweapon" id="1" min="0.49666667" max="0.8333333" animation_length="1.3333334" />
-    <robot weapon="keyblade" id="1" min="0.666" max="0.666" animation_length="0.666" />
   </motion_time>
   <motion_time name="pushatk3">
     <asmodian_female weapon="dagger" id="1" min="0.63333344" max="0.63333344" animation_length="1.3666668" />
@@ -14377,7 +14225,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.8" max="0.8" animation_length="1.3666668" />
     <elyos_male weapon="orb" id="1" min="0.7" max="0.7" animation_length="1.3333334" />
     <elyos_male weapon="noweapon" id="1" min="0.49666667" max="0.8333333" animation_length="1.3333334" />
-    <robot weapon="keyblade" id="1" min="0.666" max="0.666" animation_length="0.666" />
   </motion_time>
   <motion_time name="rasummon">
     <asmodian_female weapon="dagger" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
@@ -14444,7 +14291,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
     <elyos_male weapon="orb" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
     <elyos_male weapon="noweapon" id="1" min="0.666666" max="0.666666" animation_length="1.3333334" />
-    <robot weapon="keyblade" id="1" min="0.866667" max="0.866667" animation_length="1.1" />
   </motion_time>
   <motion_time name="shieldatk">
     <asmodian_female weapon="dagger" id="1" min="0.56666666" max="0.56666666" animation_length="1.2666664" />
@@ -14719,7 +14565,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.0" max="0.0" animation_length="0.40000004" />
     <elyos_male weapon="orb" id="1" min="0.0" max="0.0" animation_length="0.40000004" />
     <elyos_male weapon="noweapon" id="1" min="0.0" max="0.0" animation_length="0.40000004" />
-    <robot weapon="keyblade" id="1" min="0.0" max="0.0" animation_length="1.33333" />
   </motion_time>
   <motion_time name="mendingt2">
     <asmodian_female weapon="dagger" id="1" min="0.0" max="0.0" animation_length="0.40000004" />
@@ -14786,7 +14631,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.0" max="0.0" animation_length="0.40000004" />
     <elyos_male weapon="orb" id="1" min="0.0" max="0.0" animation_length="0.40000004" />
     <elyos_male weapon="noweapon" id="1" min="0.0" max="0.0" animation_length="0.40000004" />
-    <robot weapon="keyblade" id="1" min="0.0" max="0.0" animation_length="1.33333" />
   </motion_time>
   <motion_time name="mendingt3">
     <asmodian_female weapon="dagger" id="1" min="0.0" max="0.0" animation_length="0.40000004" />
@@ -14853,7 +14697,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.0" max="0.0" animation_length="0.40000004" />
     <elyos_male weapon="orb" id="1" min="0.0" max="0.0" animation_length="0.40000004" />
     <elyos_male weapon="noweapon" id="1" min="0.0" max="0.0" animation_length="0.40000004" />
-    <robot weapon="keyblade" id="1" min="0.0" max="0.0" animation_length="1.33333" />
   </motion_time>
   <motion_time name="mendingt4">
     <asmodian_female weapon="dagger" id="1" min="0.0" max="0.0" animation_length="0.40000004" />
@@ -14920,7 +14763,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.0" max="0.0" animation_length="0.40000004" />
     <elyos_male weapon="orb" id="1" min="0.0" max="0.0" animation_length="0.40000004" />
     <elyos_male weapon="noweapon" id="1" min="0.0" max="0.0" animation_length="0.40000004" />
-    <robot weapon="keyblade" id="1" min="0.0" max="0.0" animation_length="1.33333" />
   </motion_time>
   <motion_time name="mendingt5">
     <asmodian_female weapon="dagger" id="1" min="0.0" max="0.0" animation_length="0.40000004" />
@@ -14987,7 +14829,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.0" max="0.0" animation_length="0.40000004" />
     <elyos_male weapon="orb" id="1" min="0.0" max="0.0" animation_length="0.40000004" />
     <elyos_male weapon="noweapon" id="1" min="0.0" max="0.0" animation_length="0.40000004" />
-    <robot weapon="keyblade" id="1" min="0.0" max="0.0" animation_length="1.33333" />
   </motion_time>
   <motion_time name="mendingt6">
     <asmodian_female weapon="dagger" id="1" min="0.0" max="0.0" animation_length="0.40000004" />
@@ -15054,7 +14895,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.0" max="0.0" animation_length="0.40000004" />
     <elyos_male weapon="orb" id="1" min="0.0" max="0.0" animation_length="0.40000004" />
     <elyos_male weapon="noweapon" id="1" min="0.0" max="0.0" animation_length="0.40000004" />
-    <robot weapon="keyblade" id="1" min="0.0" max="0.0" animation_length="1.33333" />
   </motion_time>
   <motion_time name="mendingt7">
     <asmodian_female weapon="dagger" id="1" min="0.0" max="0.0" animation_length="0.40000004" />
@@ -15121,7 +14961,6 @@
     <elyos_male weapon="keyblade" id="1" min="0.0" max="0.0" animation_length="0.40000004" />
     <elyos_male weapon="orb" id="1" min="0.0" max="0.0" animation_length="0.40000004" />
     <elyos_male weapon="noweapon" id="1" min="0.0" max="0.0" animation_length="0.40000004" />
-    <robot weapon="keyblade" id="1" min="0.0" max="0.0" animation_length="1.33333" />
   </motion_time>
   <motion_time name="mendingt8">
     <asmodian_female weapon="dagger" id="1" min="0.0" max="0.0" animation_length="0.40000004" />
@@ -15188,6 +15027,5 @@
     <elyos_male weapon="keyblade" id="1" min="0.0" max="0.0" animation_length="0.40000004" />
     <elyos_male weapon="orb" id="1" min="0.0" max="0.0" animation_length="0.40000004" />
     <elyos_male weapon="noweapon" id="1" min="0.0" max="0.0" animation_length="0.40000004" />
-    <robot weapon="keyblade" id="1" min="0.0" max="0.0" animation_length="1.33333" />
   </motion_time>
   </motion_times>

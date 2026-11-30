@@ -52,10 +52,6 @@ public class AdminConfig {
 	public static byte INSTANCE_OPEN_DOORS;
 	@Property(key = "gameserver.administration.instance.door_info", defaultValue = "9")
 	public static byte INSTANCE_DOOR_INFO;
-	@Property(key = "gameserver.administration.house.enter_all", defaultValue = "9")
-	public static byte HOUSE_ENTER_ALL;
-	@Property(key = "gameserver.administration.house.show_address", defaultValue = "9")
-	public static byte HOUSE_SHOW_ADDRESS;
 	@Property(key = "gameserver.administration.dialog_info", defaultValue = "9")
 	public static byte DIALOG_INFO;
 	@Property(key = "gameserver.administration.enchant_info", defaultValue = "9")

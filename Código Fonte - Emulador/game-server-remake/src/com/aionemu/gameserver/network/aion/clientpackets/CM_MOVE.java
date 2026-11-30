@@ -13,7 +13,6 @@ import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_FORCED_MOVE;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_MOVE;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_POSITION;
-import com.aionemu.gameserver.services.antihack.AntiHackService;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.PositionUtil;
 import com.aionemu.gameserver.world.World;
@@ -126,11 +125,6 @@ public class CM_MOVE extends AionClientPacket {
 				m.vehicleY = vehicleY;
 				m.vehicleZ = vehicleZ;
 			}
-		}
-
-		if (!AntiHackService.canMove(player, x, y, z, type)) {
-			player.getMoveController().setIsJumping(false);
-			return;
 		}
 
 		if (!player.isSpawned()) // should be checked as late as possible, to prevent false warnings from World.updatePosition

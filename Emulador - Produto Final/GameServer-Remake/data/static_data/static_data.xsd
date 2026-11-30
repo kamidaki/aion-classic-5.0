@@ -13,7 +13,6 @@
 	<xs:include schemaLocation="custom_drop/fly_loot.xsd" />
 	<xs:include schemaLocation="decomposable_items/decomposable_items.xsd" />
 	<xs:include schemaLocation="enchants/enchant_templates.xsd" />
-	<xs:include schemaLocation="events/arcadelist.xsd" />
 	<xs:include schemaLocation="events/timed_events/timed_events.xsd" />
 	<xs:include schemaLocation="fly_rings/fly_rings.xsd" />
 	<xs:include schemaLocation="flypath_template.xsd" />
@@ -24,11 +23,6 @@
 	<xs:include schemaLocation="goodslists/goodslists.xsd" />
 	<xs:include schemaLocation="guides/guide.xsd" />
 	<xs:include schemaLocation="hotspot_template.xsd" />
-	<xs:include schemaLocation="housing/house_buildings.xsd" />
-	<xs:include schemaLocation="housing/house_npcs.xsd" />
-	<xs:include schemaLocation="housing/house_parts.xsd" />
-	<xs:include schemaLocation="housing/houses.xsd" />
-	<xs:include schemaLocation="housing/housing_objects.xsd" />
 	<xs:include schemaLocation="import.xsd" />
 	<xs:include schemaLocation="instance_bonusattr/instance_bonusattr.xsd" />
 	<xs:include schemaLocation="instance_cooltimes/instance_cooltimes.xsd" />
@@ -58,7 +52,6 @@
 	<xs:include schemaLocation="legion/legion_growth.xsd" />
 	<xs:include schemaLocation="moros/moros.xsd" />
 	<xs:include schemaLocation="storybook/storybook.xsd" />
-	<xs:include schemaLocation="legion_dominion_template.xsd" />
 	<xs:include schemaLocation="mail_templates.xsd" />
 	<xs:include schemaLocation="mesh_materials/material_templates.xsd" />
 	<xs:include schemaLocation="npc_factions/npc_factions.xsd" />
@@ -79,7 +72,6 @@
 	<xs:include schemaLocation="polymorph_panels/polymorph_panels.xsd" />
 	<xs:include schemaLocation="portals/portal_loc.xsd" />
 	<xs:include schemaLocation="portals/portal_template2.xsd" />
-	<xs:include schemaLocation="quest_data/challenge_tasks.xsd" />
 	<xs:include schemaLocation="quest_data/quest_data.xsd" />
 	<xs:include schemaLocation="quest_script_data/quest_script_data.xsd" />
 	<xs:include schemaLocation="recipe/recipe_templates.xsd" />
@@ -97,7 +89,6 @@
 	<xs:include schemaLocation="stats/absolute_stats.xsd" />
 	<xs:include schemaLocation="stats/stats.xsd" />
 	<xs:include schemaLocation="teleport_location.xsd" />
-	<xs:include schemaLocation="town_spawns/town_spawns.xsd" />
 	<xs:include schemaLocation="tribe/tribe_relations.xsd" />
 	<xs:include schemaLocation="vortex/dimensional_vortex.xsd" />
 	<xs:include schemaLocation="walker_versions.xsd" />
@@ -124,14 +115,11 @@
 					<xs:element ref="battlepass_actions" minOccurs="0" />
 					<xs:element ref="absolute_stats" minOccurs="0" />
 					<xs:element ref="ai_templates" minOccurs="0" />
-					<xs:element ref="arcadelist" minOccurs="0" />
 					<xs:element ref="assembled_npcs" minOccurs="0" />
 					<xs:element ref="assembly_items" minOccurs="0" />
 					<xs:element ref="auto_groups" minOccurs="0" />
 					<xs:element ref="base_locations" minOccurs="0" />
 					<xs:element ref="bind_points" minOccurs="0" />
-					<xs:element ref="buildings" minOccurs="0" />
-					<xs:element ref="challenge_tasks" minOccurs="0" />
 					<xs:element ref="chest_templates" minOccurs="0" />
 					<xs:element ref="cosmetic_items" minOccurs="0" />
 					<xs:element ref="cube_expander" minOccurs="0" />
@@ -151,10 +139,6 @@
 					<xs:element ref="goodslists" minOccurs="0" />
 					<xs:element ref="guides" minOccurs="0" />
 					<xs:element ref="hotspot_template" minOccurs="0" />
-					<xs:element ref="house_lands" minOccurs="0" />
-					<xs:element ref="house_npcs" minOccurs="0" />
-					<xs:element ref="house_parts" minOccurs="0" />
-					<xs:element ref="housing_objects" minOccurs="0" />
 					<xs:element ref="instance_bonusattrs" minOccurs="0" />
 					<xs:element ref="instance_cooltimes" minOccurs="0" />
 					<xs:element ref="instance_exits" minOccurs="0" />
@@ -164,7 +148,6 @@
 					<xs:element ref="item_sets" minOccurs="0" />
 					<xs:element ref="item_templates" minOccurs="0" />
 					<xs:element ref="kill_bounties" minOccurs="0" />
-					<xs:element ref="legion_dominion_template" minOccurs="0" />
 					<xs:element ref="mails" minOccurs="0" />
 					<xs:element ref="material_templates" minOccurs="0" />
 					<xs:element ref="motion_times" minOccurs="0" />
@@ -218,7 +201,6 @@
 					<xs:element ref="spawns" minOccurs="0" />
 					<xs:element ref="staticdoor_templates" minOccurs="0" />
 					<xs:element ref="teleport_location" minOccurs="0" />
-					<xs:element ref="town_spawns_data" minOccurs="0" />
 					<xs:element ref="tribe_relations" minOccurs="0" />
 					<xs:element ref="walker_versions" minOccurs="0" />
 					<xs:element ref="warehouse_expander" minOccurs="0" />

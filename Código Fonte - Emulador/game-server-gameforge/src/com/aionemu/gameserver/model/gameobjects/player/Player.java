@@ -40,7 +40,6 @@ import com.aionemu.gameserver.model.gameobjects.player.title.TitleList;
 import com.aionemu.gameserver.model.gameobjects.state.CreatureState;
 import com.aionemu.gameserver.model.gameobjects.state.CreatureVisualState;
 import com.aionemu.gameserver.model.gameobjects.state.FlyState;
-import com.aionemu.gameserver.model.house.House;
 import com.aionemu.gameserver.model.items.ItemCooldown;
 import com.aionemu.gameserver.model.items.storage.*;
 import com.aionemu.gameserver.model.skill.PlayerSkillList;
@@ -66,7 +65,6 @@ import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
 import com.aionemu.gameserver.services.DuelService;
 import com.aionemu.gameserver.services.ExchangeService;
-import com.aionemu.gameserver.services.HousingService;
 import com.aionemu.gameserver.skillengine.condition.ChainCondition;
 import com.aionemu.gameserver.skillengine.effect.RebirthEffect;
 import com.aionemu.gameserver.skillengine.model.ChainSkills;
@@ -99,7 +97,6 @@ public class Player extends Creature {
 	private PlayerStorybook storybook;
 	private QuestStateList questStateList;
 	private RecipeList recipeList;
-	private List<House> houses;
 
 	public enum DirtyFlag {
 		INVENTORY,
@@ -128,7 +125,6 @@ public class Player extends Creature {
 	private final Storage inventory;
 	private final Storage regularWarehouse;
 	private final Storage[] petBags = new Storage[StorageType.PET_BAG_MAX - StorageType.PET_BAG_MIN + 1];
-	private final Storage[] cabinets = new Storage[StorageType.HOUSE_WH_MAX - StorageType.HOUSE_WH_MIN + 1];
 
 	private PlayerSettings playerSettings;
 
@@ -161,7 +157,6 @@ public class Player extends Creature {
 	private final Map<Integer, ItemCooldown> itemCoolDowns = new ConcurrentHashMap<>();
 	private final PortalCooldownList portalCooldownList;
 	private final Cooldowns craftCooldowns;
-	private final Cooldowns houseObjectCooldowns;
 	private long nextSkillUse;
 	private SkillTemplate lastSkill;
 	private long hitTimeBoostExpireTimeMillis;
@@ -207,11 +202,9 @@ public class Player extends Creature {
 	private int subtractedSupplementsCount;
 	private int subtractedSupplementId;
 	private byte portAnimation;
-	private boolean isInSprintMode;
 
 	private int battleReturnMap;
 	private float[] battleReturnCoords;
-	private int robotId;
 	private boolean isInFfaTeamMode;
 	private int customStates;
 	private Map<Integer, WardrobeEntry> playerWardrobe;
@@ -236,11 +229,8 @@ public class Player extends Creature {
 		this.regularWarehouse = new PlayerStorage(this, StorageType.REGULAR_WAREHOUSE);
 		for (int i = 0; i < petBags.length; i++)
 			petBags[i] = new PlayerStorage(this, StorageType.getStorageTypeById(StorageType.PET_BAG_MIN + i));
-		for (int i = 0; i < cabinets.length; i++)
-			cabinets[i] = new PlayerStorage(this, StorageType.getStorageTypeById(StorageType.HOUSE_WH_MIN + i));
 		this.portalCooldownList = new PortalCooldownList(this);
 		this.craftCooldowns = new Cooldowns();
-		this.houseObjectCooldowns = new Cooldowns();
 		this.toyPetList = new PetList(this);
 		this.playerBattlePass = new PlayerBattlePass();
 		getController().setOwner(this);
@@ -606,18 +596,11 @@ public class Player extends Creature {
 		if (storageType >= StorageType.PET_BAG_MIN && storageType <= StorageType.PET_BAG_MAX)
 			return petBags[storageType - StorageType.PET_BAG_MIN];
 
-		if (storageType >= StorageType.HOUSE_WH_MIN && storageType <= StorageType.HOUSE_WH_MAX)
-			return cabinets[storageType - StorageType.HOUSE_WH_MIN];
-
 		return null;
 	}
 
 	public Storage[] getPetBags() {
 		return petBags;
-	}
-
-	public Storage[] getCabinets() {
-		return cabinets;
 	}
 
 	/**
@@ -652,8 +635,6 @@ public class Player extends Creature {
 		items.addAll(playerAccount.getAccountWarehouse().getItemsWithKinah());
 		for (Storage petBag : petBags)
 			items.addAll(petBag.getItemsWithKinah());
-		for (Storage cabinet : cabinets)
-			items.addAll(cabinet.getItemsWithKinah());
 		items.addAll(getEquipment().getEquippedItems());
 		return items;
 	}
@@ -1245,10 +1226,6 @@ public class Player extends Creature {
 		return craftCooldowns;
 	}
 
-	public Cooldowns getHouseObjectCooldowns() {
-		return houseObjectCooldowns;
-	}
-
 	public Npc getPostman() {
 		return postman;
 	}
@@ -1439,9 +1416,6 @@ public class Player extends Creature {
 	public void setBindPoint(BindPointPosition bindPoint) {
 		this.bindPoint = bindPoint;
 	}
-
-	public int speedHackCounter;
-	public int abnormalHackCounter;
 
 	@Override
 	public ItemAttackType getAttackType() {
@@ -1662,24 +1636,6 @@ public class Player extends Creature {
 		return false;
 	}
 
-	public List<House> getHouses() {
-		if (houses == null)
-			resetHouses();
-		return houses;
-	}
-
-	public void resetHouses() {
-		houses = HousingService.getInstance().findPlayerHouses(getObjectId());
-	}
-
-	public House getActiveHouse() {
-		for (House house : getHouses())
-			if (!house.isInactive())
-				return house;
-
-		return null;
-	}
-
 	public float[] getBattleReturnCoords() {
 		return battleReturnCoords;
 	}
@@ -1693,14 +1649,6 @@ public class Player extends Creature {
 		return battleReturnMap;
 	}
 
-	public boolean isInSprintMode() {
-		return isInSprintMode;
-	}
-
-	public void setSprintMode(boolean isInSprintMode) {
-		this.isInSprintMode = isInSprintMode;
-	}
-
 	@Override
 	public void setPosition(WorldPosition position) {
 		super.setPosition(position);
@@ -1711,18 +1659,6 @@ public class Player extends Creature {
 		getCommonData().setZ(position.getZ());
 		getCommonData().setHeading(position.getHeading());
 		getCommonData().setWorldOwnerId(position.getMapRegion() == null ? 0 : position.getWorldMapInstance().getOwnerId());
-	}
-
-	public int getRobotId() {
-		return robotId;
-	}
-
-	public void setRobotId(int robotId) {
-		this.robotId = robotId;
-	}
-
-	public boolean isInRobotMode() {
-		return robotId != 0;
 	}
 
 	@Override

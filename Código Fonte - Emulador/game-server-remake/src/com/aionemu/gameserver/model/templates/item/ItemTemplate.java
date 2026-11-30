@@ -141,8 +141,6 @@ public class ItemTemplate extends VisibleObjectTemplate {
 	private boolean activateCombat;
 	@XmlAttribute(name = "self_resurrect")
 	private boolean selfResurrect;
-	@XmlAttribute(name = "robot")
-	private Integer robotId;
 	@XmlElement(name = "tradein_list")
 	private TradeinList tradeinList;
 	@XmlElement(name = "acquisition")
@@ -657,12 +655,6 @@ public class ItemTemplate extends VisibleObjectTemplate {
 	 */
 	public boolean isSelfResurrect() {
 		return selfResurrect;
-	}
-
-	public Integer getRobotId() {
-		if (robotId == null)
-			return 0;
-		return robotId;
 	}
 
 	public int getPackCount() {

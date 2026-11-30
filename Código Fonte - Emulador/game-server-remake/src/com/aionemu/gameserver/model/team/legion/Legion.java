@@ -39,9 +39,6 @@ public class Legion extends AionObject {
 	private final LegionWarehouse legionWarehouse;
 	private final Map<Type, List<LegionHistoryEntry>> legionHistoryByType = new EnumMap<>(Type.class);
 	private final AtomicBoolean hasBonus = new AtomicBoolean(false);
-	private int occupiedLegionDominion = 0;
-	private int currentLegionDominion = 0;
-	private int lastLegionDominion = 0;
 	// Crescimento (legion_growth.xml, do client_guild_growth.xml): a Legion recém-criada chega com nível 1 e exp 0 no S_GUILD_INFO (Lost Academy
 	// 22/09) e ganha exp, essência e fragmentos com as missões (S 0x164 e S 0x163); a Org Asmo estava no nível 44 com 88500.
 	private int growthLevel = 1;
@@ -413,30 +410,6 @@ public class Legion extends AionObject {
 	public synchronized void addEssence(int essence, int essencePiece) {
 		this.essence += essence;
 		this.essencePiece += essencePiece;
-	}
-
-	public int getOccupiedLegionDominion() {
-		return occupiedLegionDominion;
-	}
-
-	public int getCurrentLegionDominion() {
-		return currentLegionDominion;
-	}
-
-	public int getLastLegionDominion() {
-		return lastLegionDominion;
-	}
-
-	public void setOccupiedLegionDominion(int occupiedLegionDominion) {
-		this.occupiedLegionDominion = occupiedLegionDominion;
-	}
-
-	public void setCurrentLegionDominion(int currentLegionDominion) {
-		this.currentLegionDominion = currentLegionDominion;
-	}
-
-	public void setLastLegionDominion(int lastLegionDominion) {
-		this.lastLegionDominion = lastLegionDominion;
 	}
 
 	@Override

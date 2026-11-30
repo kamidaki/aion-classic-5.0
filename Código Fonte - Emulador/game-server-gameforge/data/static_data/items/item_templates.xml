@@ -454528,25 +454528,25 @@ Clique duas vezes para converter 1 pedaço de região autónoma da madeira pakir
 		<actions>
 			<skilluse level="1" skillid="9911"/>
 		</actions>
-		<uselimits usedelay="24000" usedelayid="13" ride_usable="true"/>
+		<uselimits usedelay="24000" usedelayid="13"/>
 	</item_template>
 	<item_template id="162000025" name_en="Wind Serum" name_pt="Soro eólico" level="20" cName="potion_flytime_30A" mask="24702" max_stack_count="1000" quality="RARE" price="1200" desc="702617" activate_target="STANDALONE" activate_count="1" item_group="PACK_SCROLL" client_mask="25406">
 		<actions>
 			<skilluse level="2" skillid="9911"/>
 		</actions>
-		<uselimits usedelay="42000" usedelayid="13" ride_usable="true"/>
+		<uselimits usedelay="42000" usedelayid="13"/>
 	</item_template>
 	<item_template id="162000026" name_en="Greater Wind Serum" name_pt="Maior soro de vento" level="30" cName="potion_flytime_40A" mask="24702" max_stack_count="1000" quality="RARE" price="2000" desc="705089" activate_target="STANDALONE" activate_count="1" item_group="PACK_SCROLL" client_mask="25406">
 		<actions>
 			<skilluse level="3" skillid="9911"/>
 		</actions>
-		<uselimits usedelay="54000" usedelayid="13" ride_usable="true"/>
+		<uselimits usedelay="54000" usedelayid="13"/>
 	</item_template>
 	<item_template id="162000027" name_en="Major Wind Serum" name_pt="Grande soro eólico" level="40" cName="potion_flytime_50A" mask="24702" max_stack_count="1000" quality="RARE" price="3000" desc="717381" activate_target="STANDALONE" activate_count="1" item_group="PACK_SCROLL" client_mask="25406">
 		<actions>
 			<skilluse level="4" skillid="9911"/>
 		</actions>
-		<uselimits usedelay="60000" usedelayid="13" ride_usable="true"/>
+		<uselimits usedelay="60000" usedelayid="13"/>
 	</item_template>
 	<item_template id="162000028" name_en="All Altered State Dispelling Potion" name_pt="Toda a poção de dissipação do estado alterado" level="1" cName="potion_dispel_all" mask="24702" max_stack_count="1000" quality="COMMON" price="1" desc="700418" activate_target="STANDALONE" activate_count="1" item_group="PACK_SCROLL" client_mask="25406">
 		<actions>
@@ -454619,21 +454619,21 @@ Clique duas vezes para converter 1 pedaço de região autónoma da madeira pakir
 			<skilluse level="1" skillid="10201"/>
 		</actions>
 		<acquisition type="AP" ap="100"/>
-		<uselimits usedelay="52500" usedelayid="15" ride_usable="true"/>
+		<uselimits usedelay="52500" usedelayid="15"/>
 	</item_template>
 	<item_template id="162000039" name_en="Normal Divine Wind Serum" name_pt="Soro Divino do Vento" level="40" cName="potion_a_flytime_02a" mask="24648" max_stack_count="1000" item_type="ABYSS" quality="RARE" price="5" desc="717216" activate_target="STANDALONE" activate_count="1" item_group="PACK_SCROLL" client_mask="24872">
 		<actions>
 			<skilluse level="2" skillid="10201"/>
 		</actions>
 		<acquisition type="AP" ap="150"/>
-		<uselimits usedelay="67500" usedelayid="15" ride_usable="true"/>
+		<uselimits usedelay="67500" usedelayid="15"/>
 	</item_template>
 	<item_template id="162000040" name_en="Greater Divine Wind Serum" name_pt="Maior Divino Vento soro" level="50" cName="potion_a_flytime_03a" mask="24648" max_stack_count="1000" item_type="ABYSS" quality="RARE" price="5" desc="717217" activate_target="STANDALONE" activate_count="1" item_group="PACK_SCROLL" client_mask="24872">
 		<actions>
 			<skilluse level="3" skillid="10201"/>
 		</actions>
 		<acquisition type="AP" ap="200"/>
-		<uselimits usedelay="75000" usedelayid="15" ride_usable="true"/>
+		<uselimits usedelay="75000" usedelayid="15"/>
 	</item_template>
 	<item_template id="162000041" name_en="Minor Recovery Potion" name_pt="Poção de recuperação menor" level="10" cName="remedy_hp_mp_10a" mask="24702" max_stack_count="1000" quality="RARE" price="250" desc="729394" activate_target="STANDALONE" activate_count="1" item_group="PACK_SCROLL" client_mask="25406">
 		<actions>
@@ -454771,7 +454771,7 @@ Clique duas vezes para converter 1 pedaço de região autónoma da madeira pakir
 		<actions>
 			<skilluse level="1" skillid="10229"/>
 		</actions>
-		<uselimits usedelay="30000" usedelayid="15" ride_usable="true"/>
+		<uselimits usedelay="30000" usedelayid="15"/>
 	</item_template>
 	<item_template id="162000064" name_en="Life Crystal" name_pt="Cristal da vida" level="50" cName="harvest_potion_hp_50a" mask="24702" max_stack_count="1000" item_group="GATHERABLE_BONUS" quality="LEGEND" price="100" desc="744457" activate_target="STANDALONE" activate_count="1" client_mask="25406">
 		<actions>
@@ -454822,7 +454822,7 @@ Clique duas vezes para converter 1 pedaço de região autónoma da madeira pakir
 			<skilluse level="12" skillid="10257"/>
 		</actions>
 		<acquisition type="AP" ap="1000"/>
-		<uselimits usedelay="70000" usedelayid="15" ride_usable="true"/>
+		<uselimits usedelay="70000" usedelayid="15"/>
 	</item_template>
 	<item_template id="162000072" name_en="Concentrated Cellatu Sap" name_pt="SEIVA Cellatu concentrado" level="60" cName="potion_cure_hp_60a" mask="24652" max_stack_count="1000" quality="RARE" price="400" desc="763898" activate_target="STANDALONE" activate_count="1" item_group="PACK_SCROLL" client_mask="24876">
 		<actions>
@@ -454870,7 +454870,7 @@ Clique duas vezes para converter 1 pedaço de região autónoma da madeira pakir
 		<actions>
 			<skilluse level="5" skillid="9911"/>
 		</actions>
-		<uselimits usedelay="64000" usedelayid="13" ride_usable="true"/>
+		<uselimits usedelay="64000" usedelayid="13"/>
 	</item_template>
 	<item_template id="162000080" name_en="Fine Recovery Serum" name_pt="Soro de recuperação fina" level="60" cName="potion_hp_mp_60a" mask="24702" max_stack_count="1000" quality="LEGEND" price="4200" restrict="50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50" desc="759932" activate_target="STANDALONE" activate_count="1" item_group="PACK_SCROLL" client_mask="25406">
 		<actions>
@@ -455430,7 +455430,7 @@ Clique duas vezes para converter 1 pedaço de região autónoma da madeira pakir
 		<actions>
 			<skilluse level="1" skillid="9911"/>
 		</actions>
-		<uselimits usedelay="24000" usedelayid="13" ride_usable="true"/>
+		<uselimits usedelay="24000" usedelayid="13"/>
 	</item_template>
 	<item_template id="162002023" name_en="[Event] Normal Wind Serum" name_pt="[Evento] normal" level="20" cName="Event_potion_flytime_30A" mask="24648" item_group="PACK_SCROLL" quality="RARE" price="5" desc="780958" max_stack_count="1000" activate_target="STANDALONE" activate_count="1" client_mask="24872">
 		<actions>

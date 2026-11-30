@@ -73,13 +73,11 @@ public class CM_EMOTION extends AionClientPacket {
 			case ATTACKMODE_IN_STANDING: // get equip weapon
 			case NEUTRALMODE_IN_MOVE: // remove equip weapon
 			case NEUTRALMODE_IN_STANDING: // remove equip weapon
-			case END_SPRINT:
 			case FLY_SPRINT_END:
 				break;
 			case WINDSTREAM_STRAFE:
 				readC(); // unk 2
 				break;
-			case START_SPRINT:
 			case FLY_SPRINT:
 				readD(); // unk 1
 				break;
@@ -202,10 +200,6 @@ public class CM_EMOTION extends AionClientPacket {
 				PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_WEAPON_BOOST_BOOST_MODE_ENDED());
 				player.unsetState(CreatureState.POWERSHARD);
 				break;
-			case START_SPRINT:
-				return;
-			case END_SPRINT:
-				return;
 			case FLY_SPRINT: // o FlyController responde com CHANGE_SPEED + FLY_SPRINT, nessa ordem
 				player.getFlyController().startFlySprint();
 				return;

@@ -34,7 +34,6 @@ public class Reload extends AdminCommand {
 			"<quests> - Reloads quest templates and handlers.",
 			"<skills|npcskills> - Reloads the specified skill templates.",
 			"<events> - Reloads event templates and (re)starts events.",
-			"<arcade> - Reloads the Upgrade Arcade reward item list.",
 			"<decomposables> - Reloads content of item bundles",
 			"<items|customdrops> - Reloads the specified data." 
 		);
@@ -93,11 +92,6 @@ public class Reload extends AdminCommand {
 			DataManager.EVENT_DATA.setEvents(templates);
 			EventService.getInstance().start();
 			sendInfo(admin, DataManager.EVENT_DATA.size() + " events loaded.");
-		} else if (params[0].equalsIgnoreCase("arcade")) {
-			File xml = new File("./data/static_data/events/arcadelist.xml");
-			DataManager.UPGRADE_ARCADE_DATA = JAXBUtil.deserialize(xml, UpgradeArcadeData.class, "./data/static_data/static_data.xsd");
-			long rewards = DataManager.UPGRADE_ARCADE_DATA.getRewards().stream().mapToLong(l -> l.getArcadeRewardItems().size()).sum();
-			sendInfo(admin, rewards + " upgrade arcade rewards loaded.");
 		} else if (params[0].equalsIgnoreCase("decomposables")) {
 			File xml = new File("./data/static_data/decomposable_items/decomposable_items.xml");
 			DataManager.DECOMPOSABLE_ITEMS_DATA = JAXBUtil.deserialize(xml, DecomposableItemsData.class, "./data/static_data/decomposable_items/decomposable_items.xsd");

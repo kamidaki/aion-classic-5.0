@@ -87,14 +87,6 @@ public class WorldMap implements Iterable<WorldMapInstance> {
 		return (worldOptions & ZoneAttributes.RECALL.getId()) != 0;
 	}
 
-	public boolean canRide() {
-		return (worldOptions & ZoneAttributes.RIDE.getId()) != 0;
-	}
-
-	public boolean canFlyRide() {
-		return true;
-	}
-
 	public boolean isPvpAllowed() {
 		return (worldOptions & ZoneAttributes.PVP_ENABLED.getId()) != 0;
 	}

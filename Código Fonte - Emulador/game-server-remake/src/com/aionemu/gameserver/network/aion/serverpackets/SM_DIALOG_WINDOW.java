@@ -4,7 +4,6 @@ import com.aionemu.gameserver.model.DialogPage;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.AionServerPacket;
-import com.aionemu.gameserver.services.TownService;
 
 /**
  * @author Lost Academy Team & Durak
@@ -34,8 +33,6 @@ public class SM_DIALOG_WINDOW extends AionServerPacket {
 		writeH(0);
 		if (dialogPageId == DialogPage.MAIL.id()) {
 			writeH(player.getMailbox().mailBoxState);
-		} else if (dialogPageId == DialogPage.TOWN_CHALLENGE_TASK.id()) {
-			writeH(TownService.getInstance().getTownIdByPosition(player));
 		} else
 			writeH(0);
 	}

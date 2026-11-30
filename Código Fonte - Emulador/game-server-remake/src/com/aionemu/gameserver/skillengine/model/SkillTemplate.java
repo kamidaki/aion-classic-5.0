@@ -470,16 +470,6 @@ public class SkillTemplate implements L10n {
 		return null;
 	}
 
-	public RideRobotCondition getRideRobotCondition() {
-		if (useconditions != null) {
-			for (Condition cond : useconditions.getConditions()) {
-				if (cond instanceof RideRobotCondition)
-					return (RideRobotCondition) cond;
-			}
-		}
-		return null;
-	}
-
 	public SkillChargeCondition getSkillChargeCondition() {
 		if (startconditions != null) {
 			for (Condition cond : startconditions.getConditions()) {

@@ -39,7 +39,6 @@ public class QuestSpawnAnalyzer {
 		Set<Integer> factionIds = new HashSet<>();
 		Set<Integer> allSpawns = loadNpcIdsSpawnedByHandlers();
 		DataManager.SPAWNS_DATA.addAllNpcIdsToSet(allSpawns);
-		DataManager.TOWN_SPAWNS_DATA.addAllNpcIdsToSet(allSpawns);
 		DataManager.EVENT_DATA.addAllNpcIdsToSet(allSpawns);
 		for (NpcFactionTemplate nft : DataManager.NPC_FACTIONS_DATA.getNpcFactionsData()) {
 			if (nft.getNpcIds() == null || nft.getNpcIds().stream().anyMatch(allSpawns::contains))

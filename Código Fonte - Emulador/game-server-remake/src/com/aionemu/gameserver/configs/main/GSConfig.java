@@ -74,9 +74,6 @@ public class GSConfig {
 	@Property(key = "gameserver.item_wrap_limit", defaultValue = "0")
 	public static int ITEM_WRAP_LIMIT;
 
-	@Property(key = "gameserver.web_rewards.enable", defaultValue = "false")
-	public static boolean ENABLE_WEB_REWARDS;
-
 	@Property(key = "gameserver.analysis.quest_handlers", defaultValue = "true")
 	public static boolean ANALYZE_QUESTHANDLERS;
 

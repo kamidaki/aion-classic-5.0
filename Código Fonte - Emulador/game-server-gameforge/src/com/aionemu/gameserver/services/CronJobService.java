@@ -18,7 +18,6 @@ public class CronJobService {
 
 	private CronJobService() {
 		scheduleMoltenusSpawn();
-		scheduleLegionDominionCalculation();
 		scheduleBattlePassReset();
 	}
 
@@ -51,10 +50,6 @@ public class CronJobService {
 				}, 3600 * 1000);
 			}
 		}, SiegeConfig.MOLTENUS_SPAWN_SCHEDULE);
-	}
-
-	private void scheduleLegionDominionCalculation() {
-		CronService.getInstance().schedule(() -> LegionDominionService.getInstance().startWeeklyCalculation(), "0 0 9 ? * WED *");
 	}
 
 	private void scheduleBattlePassReset() {

@@ -218,7 +218,6 @@
 				<xs:element name="nodeathpenalty" type="NoDeathPenaltyEffect" />
 				<xs:element name="caseheal" type="CaseHealEffect" />
 				<xs:element name="procvphealinstant" type="ProcVPHealInstantEffect" />
-				<xs:element name="summonhousegate" type="SummonHouseGateEffect" />
 				<xs:element name="summonbindinggroupgate" type="SummonBindingGroupGateEffect" />
 				<xs:element name="convertheal" type="ConvertHealEffect" />
 				<xs:element name="sanctuary" type="SanctuaryEffect" />
@@ -239,7 +238,6 @@
 				<xs:element name="radarangle" type="RadarAngleEffect" />
 				<xs:element name="escape" type="EscapeEffect" />
 				<xs:element name="skillcooltimereset" type="SkillCooltimeResetEffect" />
-				<xs:element name="riderobot" type="RideRobotEffect" />
 				<xs:element name="absstatbuff" type="AbsoluteStatToPCBuff" />
 				<xs:element name="absstatdebuff" type="AbsoluteStatToPCDebuff" />
 				<xs:element name="mpshield" type="MPShieldEffect" />
@@ -1544,12 +1542,6 @@
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
-	<xs:complexType name="SummonHouseGateEffect">
-		<xs:complexContent>
-			<xs:extension base="SummonGroupGateEffect">
-			</xs:extension>
-		</xs:complexContent>
-	</xs:complexType>
 	<xs:complexType name="SummonBindingGroupGateEffect">
 		<xs:complexContent>
 			<xs:extension base="SummonGroupGateEffect">
@@ -1584,12 +1576,6 @@
 						<xs:list itemType="xs:int" />
 					</xs:simpleType>
 				</xs:attribute>
-			</xs:extension>
-		</xs:complexContent>
-	</xs:complexType>
-	<xs:complexType name="RideRobotEffect">
-		<xs:complexContent>
-			<xs:extension base="Effect">
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
@@ -2123,7 +2109,6 @@
 			<xs:enumeration value="RESURRECTPOSITIONAL" />
 			<xs:enumeration value="RETURN" />
 			<xs:enumeration value="RETURNPOINT" />
-			<xs:enumeration value="RIDEROBOT" />
 			<xs:enumeration value="ROOT" />
 			<xs:enumeration value="SANCTUARY" />
 			<xs:enumeration value="SEARCH" />
@@ -2162,7 +2147,6 @@
 			<xs:enumeration value="SUMMONFUNCTIONALNPC" />
 			<xs:enumeration value="SUMMONGROUPGATE" />
 			<xs:enumeration value="SUMMONHOMING" />
-			<xs:enumeration value="SUMMONHOUSEGATE" />
 			<xs:enumeration value="SUMMONSERVANT" />
 			<xs:enumeration value="SUMMONSKILLAREA" />
 			<xs:enumeration value="SUMMONTOTEM" />

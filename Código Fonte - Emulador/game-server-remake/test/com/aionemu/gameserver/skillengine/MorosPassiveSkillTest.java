@@ -28,7 +28,7 @@ import com.aionemu.gameserver.skillengine.model.SkillTemplate;
 class MorosPassiveSkillTest {
 
 	private static final Path SKILLS = Path.of("data", "static_data", "skills", "skill_templates.xml");
-	private static final Path PRODUCT_SKILLS = Path.of("..", "..", "Emulador - Produto Final", "GameServer", "data", "static_data", "skills",
+	private static final Path PRODUCT_SKILLS = Path.of("..", "..", "Emulador - Produto Final", "GameServer-Remake", "data", "static_data", "skills",
 		"skill_templates.xml");
 	private static final Path CLIENT_SKILLS = resolveClientData().resolve(Path.of("data", "skills", "client_skills.xml"));
 	/** passiva -> proc que ela dispara (effect1_reserved17 do cliente) */

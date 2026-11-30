@@ -14,7 +14,6 @@ public class LegionMember {
 	private LegionRank rank = LegionRank.VOLUNTEER;
 	private String nickname = "";
 	private String selfIntro = "";
-	private int challengeScore;
 	// --- below are cached player fields (not in legion_members table) ---
 	private String name;
 	private PlayerClass playerClass;
@@ -62,18 +61,6 @@ public class LegionMember {
 
 	public String getSelfIntro() {
 		return selfIntro;
-	}
-
-	public int getChallengeScore() {
-		return challengeScore;
-	}
-
-	public void setChallengeScore(int challengeScore) {
-		this.challengeScore = challengeScore;
-	}
-
-	public void increaseChallengeScore(int amount) {
-		this.challengeScore += amount;
 	}
 
 	public void setPlayerData(Player player) {

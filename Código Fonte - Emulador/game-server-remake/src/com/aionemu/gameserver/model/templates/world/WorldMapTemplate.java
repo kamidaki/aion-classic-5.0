@@ -201,14 +201,6 @@ public class WorldMapTemplate {
 		return (flags & ZoneAttributes.RECALL.getId()) != 0;
 	}
 
-	public boolean canRide() {
-		return (flags & ZoneAttributes.RIDE.getId()) != 0;
-	}
-
-	public boolean canFlyRide() {
-		return (flags & ZoneAttributes.FLY_RIDE.getId()) != 0;
-	}
-
 	public boolean isPvpAllowed() {
 		return (flags & ZoneAttributes.PVP_ENABLED.getId()) != 0;
 	}

@@ -201,7 +201,8 @@ class ClassicItemSystemsTest {
 
 	@Test void everyGameplayMaskUsesOnlyFlagsBackedByClassicClientData() {
 		int unsupportedLegacyFlags = ItemMask.CAN_AP_EXTRACT | ItemMask.CAN_POLISH | ItemMask.LEGION_TRADEABLE;
-		assertEquals(79664, DataManager.ITEM_DATA.size());
+		// 79664 base Classic + 7 templates Songweaver (100599901, 110199549, 111199417, 112199376, 113199435, 114199465, 125101451)
+		assertEquals(79671, DataManager.ITEM_DATA.size());
 		for (var template : DataManager.ITEM_DATA.getItemTemplates())
 			assertEquals(0, template.getMask() & unsupportedLegacyFlags, template.getTemplateId() + " " + template.getName());
 

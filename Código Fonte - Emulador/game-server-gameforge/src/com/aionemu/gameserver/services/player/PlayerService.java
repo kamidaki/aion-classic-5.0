@@ -24,7 +24,6 @@ import com.aionemu.gameserver.model.gameobjects.Persistable.PersistentState;
 import com.aionemu.gameserver.model.gameobjects.player.Mailbox;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.player.PlayerCommonData;
-import com.aionemu.gameserver.model.house.House;
 import com.aionemu.gameserver.model.items.ItemSlot;
 import com.aionemu.gameserver.model.items.storage.Storage;
 import com.aionemu.gameserver.model.skill.PlayerSkillList;
@@ -38,7 +37,6 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_DELETE_CHARACTER;
 import com.aionemu.gameserver.services.AccountService;
 import com.aionemu.gameserver.services.BrokerService;
 import com.aionemu.gameserver.services.globaltrade.GlobalTradeService;
-import com.aionemu.gameserver.services.HousingService;
 import com.aionemu.gameserver.services.LegionService;
 import com.aionemu.gameserver.services.PunishmentService.PunishmentType;
 import com.aionemu.gameserver.services.SkillLearnService;
@@ -129,20 +127,12 @@ public class PlayerService {
 		if (player.getInventory() != null) {
 			safeStore(player, "InventoryDAO", () -> InventoryDAO.store(player));
 		}
-		if (player.getHouses() != null) {
-			for (House house : player.getHouses()) {
-				if (house != null) {
-					safeStore(player, "House(" + house.getObjectId() + ")", house::save);
-				}
-			}
-		}
 		safeStore(player, "ItemStoneListDAO", () -> ItemStoneListDAO.save(player));
 		if (player.getMailbox() != null) {
 			safeStore(player, "MailDAO", () -> MailDAO.storeMailbox(player));
 		}
 		safeStore(player, "PortalCooldownsDAO", () -> PortalCooldownsDAO.storePortalCooldowns(player));
 		safeStore(player, "CraftCooldownsDAO", () -> CraftCooldownsDAO.storeCraftCooldowns(player));
-		safeStore(player, "HouseObjectCooldownsDAO", () -> HouseObjectCooldownsDAO.storeHouseObjectCooldowns(player));
 		if (player.getNpcFactions() != null) {
 			safeStore(player, "PlayerNpcFactionsDAO", () -> PlayerNpcFactionsDAO.storeNpcFactions(player));
 		}
@@ -198,7 +188,6 @@ public class PlayerService {
 		var playerCooldownsFuture = CompletableFuture.runAsync(() -> PlayerCooldownsDAO.loadPlayerCooldowns(player));
 		var itemCooldownsFuture = CompletableFuture.runAsync(() -> ItemCooldownsDAO.loadItemCooldowns(player));
 		var portalCooldownsFuture = CompletableFuture.runAsync(() -> PortalCooldownsDAO.loadPortalCooldowns(player));
-		var houseCooldownsFuture = CompletableFuture.runAsync(() -> HouseObjectCooldownsDAO.loadHouseObjectCooldowns(player));
 		var bindPointFuture = CompletableFuture.runAsync(() -> PlayerBindPointDAO.loadBindPoint(player));
 		var craftCooldownsFuture = CompletableFuture.runAsync(() -> CraftCooldownsDAO.loadCraftCooldowns(player));
 		var lifeStatsFuture = CompletableFuture.runAsync(() -> PlayerLifeStatsDAO.loadPlayerLifeStat(player));
@@ -208,7 +197,7 @@ public class PlayerService {
 		var storybookFuture = CompletableFuture.runAsync(() -> StorybookService.onLoad(player));
 		var wardrobeFuture = CompletableFuture.runAsync(() -> PlayerWardrobeService.getInstance().onLoad(player));
 
-		// Single batched query for all player storages (cube, warehouse, pet bags, cabinets)
+		// Single batched query for all player storages (cube, warehouse, pet bags)
 		List<Item> loadedItems = InventoryDAO.loadAllPlayerStorages(playerObjId, player);
 		List<Item> allNonStigmaItems = new java.util.ArrayList<>(loadedItems);
 		allNonStigmaItems.addAll(player.getEquipment().getEquippedItemsWithoutStigma());
@@ -237,7 +226,6 @@ public class PlayerService {
 		playerCooldownsFuture.join();
 		itemCooldownsFuture.join();
 		portalCooldownsFuture.join();
-		houseCooldownsFuture.join();
 		bindPointFuture.join();
 		craftCooldownsFuture.join();
 		lifeStatsFuture.join();
@@ -430,7 +418,6 @@ public class PlayerService {
 		InventoryDAO.deletePlayerOrLegionItems(playerId);
 		PlayerDAO.deletePlayer(playerId);
 		if (notifyServices) {
-			HousingService.getInstance().onPlayerDeleted(playerId);
 			BrokerService.getInstance().onPlayerDeleted(playerId);
 			GlobalTradeService.getInstance().onPlayerDeleted(playerId);
 		}

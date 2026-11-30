@@ -221,9 +221,6 @@ public class StaticData {
 	@XmlElement(name = "instance_bonusattrs")
 	public InstanceBuffData instanceBuffData;
 
-	@XmlElement(name = "housing_objects")
-	public HousingObjectData housingObjectData;
-
 	@XmlElement(name = "instance_exits")
 	public InstanceExitData instanceExitData;
 
@@ -233,20 +230,8 @@ public class StaticData {
 	@XmlElement(name = "portal_templates2")
 	public Portal2Data portalTemplate2;
 
-	@XmlElement(name = "house_lands")
-	public HouseData houseData;
-
-	@XmlElement(name = "buildings")
-	public HouseBuildingData houseBuildingData;
-
-	@XmlElement(name = "house_parts")
-	public HousePartsData housePartsData;
-
 	@XmlElement(name = "curing_objects")
 	public CuringObjectsData curingObjectsData;
-
-	@XmlElement(name = "house_npcs")
-	public HouseNpcsData houseNpcsData;
 
 	@XmlElement(name = "assembly_items")
 	public AssemblyItemsData assemblyItemData;
@@ -256,12 +241,6 @@ public class StaticData {
 
 	@XmlElement(name = "material_templates")
 	public MaterialData materiaData;
-
-	@XmlElement(name = "challenge_tasks")
-	public ChallengeData challengeData;
-
-	@XmlElement(name = "town_spawns_data")
-	public TownSpawnsData townSpawnsData;
 
 	@XmlElement(name = "skill_charge")
 	public SkillChargeData skillChargeData;
@@ -325,17 +304,11 @@ public class StaticData {
 	@XmlElement(name = "storybooks")
 	public StorybookData storybookData;
 
-	@XmlElement(name = "arcadelist")
-	public UpgradeArcadeData upgradeArcadeData;
-
 	@XmlElement(name = "world_raid_locations")
 	public WorldRaidData worldRaidData;
 
 	@XmlElement(name = "kill_bounties")
 	public KillBountyData killBountyData;
-
-	@XmlElement(name = "legion_dominion_template")
-	public LegionDominionData legionDominionData;
 
 	@XmlElement(name = "alias_locations")
 	public SkillAliasLocationData skillAliasLocationData;
@@ -420,28 +393,19 @@ public class StaticData {
 		log.info("Loaded " + eventData.size() + " events");
 		log.info("Loaded " + panelSkillsData.size() + " skill panel entries");
 		log.info("Loaded " + instanceBuffData.size() + " instance Buffs entries");
-		log.info("Loaded " + housingObjectData.size() + " housing object entries");
 		log.info("Loaded " + instanceExitData.size() + " instance exit entries");
 		log.info("Loaded " + portalLocData.size() + " portal loc entries");
 		log.info("Loaded " + portalTemplate2.size() + " portal templates2 entries");
-		log.info("Loaded " + houseData.size() + " housing lands");
-		log.info("Loaded " + houseBuildingData.size() + " house building styles");
-		log.info("Loaded " + housePartsData.size() + " house parts");
-		log.info("Loaded " + houseNpcsData.size() + " house spawns");
 		log.info("Loaded " + curingObjectsData.size() + " curing object entries");
 		log.info("Loaded " + assemblyItemData.size() + " assembly items entries");
-		log.info("Loaded " + challengeData.size() + " challenge tasks entries");
-		log.info("Loaded " + townSpawnsData.getSpawnsCount() + " town spawns");
 		log.info("Loaded " + enchantData.size() + " enchants");
 		log.info("Loaded " + globalDropData.size() + " global drop rules" + (globalExclusionData.isEmpty() ? "" : " with global drop npc exclusions"));
 		log.info("Loaded " + multiReturnItem.size() + " multi return item entries");
 		log.info("Loaded " + hotspotData.size() + " hotspot entries");
 		log.info("Loaded " + itemPurificationData.size() + " item purifications entries");
 		log.info("Loaded " + optionClearData.size() + " option clear entries");
-		log.info("Loaded " + upgradeArcadeData.size() + " upgrade arcade entries");
 		log.info("Loaded " + worldRaidData.size() + " world raid locations");
 		log.info("Loaded " + killBountyData.size() + " kill bounty templates");
-		log.info("Loaded " + legionDominionData.size() + " legion dominion locations");
 		log.info("Loaded " + legionSettingsData.size() + " legion levels");
 		log.info("Loaded " + legionDonationData.size() + " legion donation groups");
 		log.info("Loaded " + legionCraftData.size() + " legion craft recipes");

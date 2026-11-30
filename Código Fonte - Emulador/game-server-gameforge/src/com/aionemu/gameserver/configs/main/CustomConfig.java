@@ -9,12 +9,6 @@ import com.aionemu.commons.configuration.Property;
 public class CustomConfig {
 
 	/**
-	 * Enables challenge tasks
-	 */
-	@Property(key = "gameserver.challenge.tasks.enabled", defaultValue = "false")
-	public static boolean CHALLENGE_TASKS_ENABLED;
-
-	/**
 	 * Announce when a player successfully enchants an item to +15 or +20
 	 */
 	@Property(key = "gameserver.enchant.announce.enable", defaultValue = "true")

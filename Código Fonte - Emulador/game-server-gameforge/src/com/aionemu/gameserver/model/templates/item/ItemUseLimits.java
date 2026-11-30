@@ -34,9 +34,6 @@ public class ItemUseLimits {
 	@XmlAttribute(name = "gender")
 	private Gender genderPermitted;
 
-	@XmlAttribute(name = "ride_usable")
-	private Boolean rideUsable;
-
 	@XmlAttribute(name = "rank_min")
 	private int minRank = AbyssRankEnum.GRADE9_SOLDIER.getId();
 
@@ -81,12 +78,6 @@ public class ItemUseLimits {
 
 	public Gender getGenderPermitted() {
 		return genderPermitted;
-	}
-
-	public boolean isRideUsable() {
-		if (rideUsable == null)
-			return false;
-		return rideUsable;
 	}
 
 	public int getMinRank() {

@@ -196,7 +196,7 @@ public class ServerPacketsOpcodes {
 		addPacketOpcode(223, SM_BLOCK_RESPONSE.class); // [S_BLOCK_RESULT] (0xDF)
 		addPacketOpcode(224, SM_BLOCK_LIST.class); // [S_BLOCK_LIST] (0xE0)
 		addPacketOpcode(225, SM_FRIEND_NOTIFY.class); // [S_NOTIFY_BUDDY] (0xE1)
-		addPacketOpcode(226, SM_TOWNS_LIST.class); // [S_TOWN_INFO_LIST] (0xE2)
+		// 226 was SM_TOWNS_LIST (removed - retail 4.8 housing)
 		addPacketOpcode(227, SM_FRIEND_STATUS.class); // [S_CUR_STATUS] (0xE3)
 		addPacketOpcode(229, SM_CHANNEL_INFO.class); // [S_CHANGE_CHANNEL] (0xE5)
 		addPacketOpcode(230, SM_CHAT_INIT.class); // [S_SIGN_CLIENT] (0xE6)
@@ -221,10 +221,10 @@ public class ServerPacketsOpcodes {
 		addPacketOpcode(253, SM_TRADELIST.class); // [S_STORE_SALE_INFO] (0xFD)
 		addPacketOpcode(254, SM_INVINCIBLE_TIME.class); // [S_INVINCIBLE_TIME] (0xFE)
 		addPacketOpcode(255, SM_RECONNECT_KEY.class); // [S_RECONNECT_KEY] (0xFF)
-		addPacketOpcode(256, SM_HOUSE_BIDS.class); // [S_AUCTION_LIST] (0x100)
+		// 256 was SM_HOUSE_BIDS (removed - retail 4.8 housing)
 		addPacketOpcode(257, SM_PACKAGE_INFO_NOTIFY.class); // [S_BM_PACK_LIST] (0x101)
 		addPacketOpcode(258, SM_SECURITY_TOKEN.class); // [S_REP_WEB_SESSIONKEY] (0x102)
-		addPacketOpcode(259, SM_RECEIVE_BIDS.class); // [S_AUCTION_BET] (0x103)
+		// 259 was SM_RECEIVE_BIDS (removed - retail 4.8 housing)
 		addPacketOpcode(262, SM_REPLY_NP_LOGIN_GAMESVR.class); // [S_REPLY_NP_LOGIN_GAMESVR] (0x106)
 		addPacketOpcode(264, SM_REPLY_NP_AUTH_TOKEN.class); // [S_REPLY_NP_AUTH_TOKEN] (0x108)
 		addPacketOpcode(266, SM_NPSHOP_GOODS_COUNT.class); // [S_NPSHOP_GOODS_COUNT] (0x10A)
@@ -248,9 +248,9 @@ public class ServerPacketsOpcodes {
 		addPacketOpcode(292, SM_USER_CLASSIC_WARDROBE_DATA_UPDATED.class); // [S_USER_CLASSIC_WARDROBE_DATA_UPDATED] (0x124): 5 de 5; 0x125 na 2.4
 		addPacketOpcode(293, SM_AFTER_SIEGE_LOCINFO_475.class); // [S_ABYSS_INFO_GAB1_SPEC]
 		addPacketOpcode(296, SM_CHANNEL_CHATTING_PERMISSION.class); // [S_CHANNEL_CHATTING_PERMISSION] (0x128, tabela do Game.dll; estava com o SM_BIND_POINT_TELEPORT)
-		addPacketOpcode(298, SM_UPGRADE_ARCADE.class); // [S_GOTCHA_NOTIFY]
+		// 298 was SM_UPGRADE_ARCADE (removed - retail 4.8)
 		// 299 SM_ATREIAN_PASSPORT removed: 4.8 retail residue not present in Classic 5.0
-		addPacketOpcode(302, SM_LEGION_DOMINION_RANK.class); // [S_LEGION_DOMINION_RANKING]
+		// 302 was SM_LEGION_DOMINION_RANK (removed - retail 4.8)
 		addPacketOpcode(303, SM_LOAD_EQUIPMENT_CHANGE.class); // [S_LOAD_EQUIPMENT_CHANGE] (0x12F)
 		addPacketOpcode(289, SM_CHAT_ACCUSE.class); // [S_CHAT_ACCUSE] (0x121)
 		addPacketOpcode(294, SM_SPAM_FILTER_FLAG.class); // [S_SPAM_FILTER_FLAG] (0x126)

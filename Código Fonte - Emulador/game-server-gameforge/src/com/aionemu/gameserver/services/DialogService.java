@@ -110,15 +110,9 @@ public class DialogService {
 				case INSTANCE_ENTRY: // (2.5)
 				case COMPOUND_WEAPON: // armsfusion (2.5)
 				case DECOMPOUND_WEAPON: // armsbreaking (2.5)
-				case HOUSING_BUILD: // housing build
-				case HOUSING_DESTRUCT: // housing destruct
-				case HOUSING_PERSONAL_AUCTION: // housing auction
 				case CHARGE_ITEM_SINGLE: // condition an individual item
 				case CHARGE_ITEM_SINGLE2: // augmenting an individual item
 					ItemChargeService.sendChargePoints(player, dialogActionId == CHARGE_ITEM_SINGLE ? 1 : 2);
-					sendDialogWindow(dialogActionId, player, npc);
-					break;
-				case TOWN_CHALLENGE: // town improvement
 					sendDialogWindow(dialogActionId, player, npc);
 					break;
 				case DISPERSE_LEGION: // disband legion
@@ -277,9 +271,6 @@ public class DialogService {
 				case CHARGE_ITEM_MULTI2: // augmenting all equipped items
 					ItemChargeService.startChargingEquippedItems(player, targetObjectId, 2);
 					break;
-				case HOUSING_RECREATE_PERSONAL_INS: // recreate personal house instance (studio)
-					HousingService.getInstance().recreatePlayerStudio(player);
-					break;
 				default:
 					handleQuestDialogueOrSendNextPage(dialogActionId, player, npc, questId, extendedRewardIndex);
 					break;
@@ -362,18 +353,6 @@ public class DialogService {
 				return player.getAbyssRank().getRank().getId() < talkInfo.getSubDialogValue();
 			case ABYSSRANKING:
 				return AbyssRankingCache.getInstance().getRankingListPosition(player) > talkInfo.getSubDialogValue();
-			case TARGET_LEGION_DOMINION:
-				if (LegionDominionService.getInstance().isInCalculationTime())
-					return true;
-				if (player.getLegion() != null) {
-					return player.getLegion().getCurrentLegionDominion() != talkInfo.getSubDialogValue();
-				}
-				return true;
-			case LEGION_DOMINION_NPC:
-				if (player.getLegion() != null) {
-					return player.getLegion().getOccupiedLegionDominion() != talkInfo.getSubDialogValue();
-				}
-				return true;
 			case LEVEL:
 				return player.getLevel() != talkInfo.getSubDialogValue();
 			case LEVEL_LOW:

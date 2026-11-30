@@ -122,18 +122,6 @@ public class ZoneInstance {
 		return World.getInstance().getWorldMap(mapId).canReturnToBattle();
 	}
 
-	public boolean canRide() {
-		if (template.getZoneTemplate().getFlags() == -1 || template.getZoneTemplate().getFlags() == 0
-			|| World.getInstance().getWorldMap(mapId).hasOverridenOption(ZoneAttributes.RIDE)) {
-			return World.getInstance().getWorldMap(mapId).canRide();
-		}
-		return (template.getZoneTemplate().getFlags() & ZoneAttributes.RIDE.getId()) != 0;
-	}
-
-	public boolean canFlyRide() {
-		return true;
-	}
-
 	public boolean isPvpAllowed() {
 		if (template.getZoneTemplate().getZoneType() != ZoneClassName.PVP)
 			return World.getInstance().getWorldMap(mapId).isPvpAllowed();

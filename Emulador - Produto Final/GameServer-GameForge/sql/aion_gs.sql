@@ -61,16 +61,6 @@ CREATE TABLE `account_quna` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- ----------------------------
--- Table structure for `advent`
--- ----------------------------
-DROP TABLE IF EXISTS `advent`;
-CREATE TABLE `advent` (
-  `account_id` int NOT NULL,
-  `last_day_received` date NOT NULL,
-  PRIMARY KEY (`account_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
--- ----------------------------
 -- Table structure for `announcements`
 -- ----------------------------
 DROP TABLE IF EXISTS `announcements`;
@@ -95,16 +85,6 @@ CREATE TABLE `blocks` (
   KEY `blocked_player` (`blocked_player`),
   CONSTRAINT `blocks_ibfk_1` FOREIGN KEY (`player`) REFERENCES `players` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
   CONSTRAINT `blocks_ibfk_2` FOREIGN KEY (`blocked_player`) REFERENCES `players` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
--- ----------------------------
--- Table structure for `bonus_packs`
--- ----------------------------
-DROP TABLE IF EXISTS `bonus_packs`;
-CREATE TABLE `bonus_packs` (
-  `account_id` int NOT NULL,
-  `receiving_player` int NOT NULL,
-  PRIMARY KEY (`account_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- ----------------------------
@@ -143,20 +123,6 @@ CREATE TABLE `broker` (
   PRIMARY KEY (`id`),
   KEY `seller_id` (`seller_id`),
   CONSTRAINT `broker_ibfk_1` FOREIGN KEY (`seller_id`) REFERENCES `players` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
--- ----------------------------
--- Table structure for `challenge_tasks`
--- ----------------------------
-DROP TABLE IF EXISTS `challenge_tasks`;
-CREATE TABLE `challenge_tasks` (
-  `task_id` int NOT NULL,
-  `quest_id` int NOT NULL,
-  `owner_id` int NOT NULL,
-  `owner_type` enum('LEGION','TOWN') NOT NULL,
-  `complete_count` int unsigned NOT NULL DEFAULT '0',
-  `complete_time` timestamp NULL DEFAULT NULL,
-  PRIMARY KEY (`task_id`,`quest_id`,`owner_id`,`owner_type`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- ----------------------------
@@ -246,16 +212,6 @@ CREATE TABLE `event` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- ----------------------------
--- Table structure for `faction_packs`
--- ----------------------------
-DROP TABLE IF EXISTS `faction_packs`;
-CREATE TABLE `faction_packs` (
-  `account_id` int NOT NULL,
-  `receiving_player` int NOT NULL,
-  PRIMARY KEY (`account_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
--- ----------------------------
 -- Table structure for `friends`
 -- ----------------------------
 DROP TABLE IF EXISTS `friends`;
@@ -318,63 +274,6 @@ CREATE TABLE `headhunting` (
   `accumulated_kills` int NOT NULL,
   `last_update` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`hunter_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
--- ----------------------------
--- Table structure for `house_bids`
--- ----------------------------
-DROP TABLE IF EXISTS `house_bids`;
-CREATE TABLE `house_bids` (
-  `player_id` int NOT NULL,
-  `house_id` int NOT NULL,
-  `bid` bigint NOT NULL,
-  `bid_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY (`player_id`,`house_id`,`bid`),
-  KEY `house_id_ibfk_1` (`house_id`),
-  CONSTRAINT `house_id_ibfk_1` FOREIGN KEY (`house_id`) REFERENCES `houses` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
--- ----------------------------
--- Table structure for `house_object_cooldowns`
--- ----------------------------
-DROP TABLE IF EXISTS `house_object_cooldowns`;
-CREATE TABLE `house_object_cooldowns` (
-  `player_id` int NOT NULL,
-  `object_id` int NOT NULL,
-  `reuse_time` bigint NOT NULL,
-  PRIMARY KEY (`player_id`,`object_id`),
-  CONSTRAINT `house_object_cooldowns_ibfk_1` FOREIGN KEY (`player_id`) REFERENCES `players` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
-  CONSTRAINT `house_object_cooldowns_ibfk_2` FOREIGN KEY (`object_id`) REFERENCES `player_registered_items` (`item_unique_id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
--- ----------------------------
--- Table structure for `house_scripts`
--- ----------------------------
-DROP TABLE IF EXISTS `house_scripts`;
-CREATE TABLE `house_scripts` (
-  `house_id` int NOT NULL,
-  `script_id` tinyint NOT NULL,
-  `script` mediumtext NOT NULL,
-  `date_added` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY (`house_id`,`script_id`),
-  CONSTRAINT `houses_id_ibfk_1` FOREIGN KEY (`house_id`) REFERENCES `houses` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 ROW_FORMAT=COMPRESSED KEY_BLOCK_SIZE=16;
-
--- ----------------------------
--- Table structure for `houses`
--- ----------------------------
-DROP TABLE IF EXISTS `houses`;
-CREATE TABLE `houses` (
-  `id` int NOT NULL,
-  `player_id` int NOT NULL DEFAULT '0',
-  `building_id` int NOT NULL,
-  `address` int NOT NULL,
-  `acquire_time` timestamp NULL DEFAULT NULL,
-  `settings` int NOT NULL DEFAULT '0',
-  `next_pay` timestamp NULL DEFAULT NULL,
-  `sign_notice` varchar(100) DEFAULT NULL,
-  PRIMARY KEY (`id`),
-  KEY `address` (`address`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- ----------------------------
@@ -518,30 +417,6 @@ CREATE TABLE `legion_mission` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- ----------------------------
--- Table structure for `legion_dominion_locations`
--- ----------------------------
-DROP TABLE IF EXISTS `legion_dominion_locations`;
-CREATE TABLE `legion_dominion_locations` (
-  `id` int NOT NULL DEFAULT '0',
-  `legion_id` int NOT NULL DEFAULT '0',
-  `occupied_date` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
--- ----------------------------
--- Table structure for `legion_dominion_participants`
--- ----------------------------
-DROP TABLE IF EXISTS `legion_dominion_participants`;
-CREATE TABLE `legion_dominion_participants` (
-  `legion_dominion_id` int NOT NULL DEFAULT '0',
-  `legion_id` int NOT NULL DEFAULT '0',
-  `points` int NOT NULL DEFAULT '0',
-  `survived_time` int NOT NULL DEFAULT '0',
-  `participated_date` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  PRIMARY KEY (`legion_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
--- ----------------------------
 -- Table structure for `legion_emblems`
 -- ----------------------------
 DROP TABLE IF EXISTS `legion_emblems`;
@@ -604,7 +479,6 @@ CREATE TABLE `legion_members` (
   `nickname` varchar(10) NOT NULL DEFAULT '',
   `rank` enum('BRIGADE_GENERAL','CENTURION','LEGIONARY','DEPUTY','VOLUNTEER') NOT NULL DEFAULT 'VOLUNTEER',
   `selfintro` varchar(32) DEFAULT '',
-  `challenge_score` int NOT NULL DEFAULT '0',
   PRIMARY KEY (`player_id`),
   KEY `player_id` (`player_id`),
   KEY `legion_id` (`legion_id`),
@@ -628,9 +502,6 @@ CREATE TABLE `legions` (
   `disband_time` int NOT NULL DEFAULT '0',
   `rank_pos` smallint NOT NULL DEFAULT '0',
   `old_rank_pos` smallint NOT NULL DEFAULT '0',
-  `occupied_legion_dominion` int NOT NULL DEFAULT '0',
-  `last_legion_dominion` int NOT NULL DEFAULT '0',
-  `current_legion_dominion` int NOT NULL DEFAULT '0',
   `join_type` tinyint NOT NULL DEFAULT '0',
   `join_min_level` smallint NOT NULL DEFAULT '0',
   `join_intro` varchar(64) NOT NULL DEFAULT '',
@@ -931,30 +802,6 @@ CREATE TABLE `player_recipes` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- ----------------------------
--- Table structure for `player_registered_items`
--- ----------------------------
-DROP TABLE IF EXISTS `player_registered_items`;
-CREATE TABLE `player_registered_items` (
-  `player_id` int NOT NULL,
-  `item_unique_id` int NOT NULL,
-  `item_id` int NOT NULL,
-  `expire_time` int DEFAULT NULL,
-  `color` int DEFAULT NULL,
-  `color_expires` int NOT NULL DEFAULT '0',
-  `owner_use_count` int NOT NULL DEFAULT '0',
-  `visitor_use_count` int NOT NULL DEFAULT '0',
-  `x` float NOT NULL DEFAULT '0',
-  `y` float NOT NULL DEFAULT '0',
-  `z` float NOT NULL DEFAULT '0',
-  `h` smallint DEFAULT NULL,
-  `area` enum('NONE','INTERIOR','EXTERIOR','ALL','DECOR') NOT NULL DEFAULT 'NONE',
-  `room` tinyint NOT NULL DEFAULT '0',
-  PRIMARY KEY (`player_id`,`item_unique_id`,`item_id`),
-  UNIQUE KEY `item_unique_id` (`item_unique_id`),
-  CONSTRAINT `player_regitems_ibfk_1` FOREIGN KEY (`player_id`) REFERENCES `players` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
--- ----------------------------
 -- Table structure for `player_settings`
 -- ----------------------------
 DROP TABLE IF EXISTS `player_settings`;
@@ -999,35 +846,6 @@ CREATE TABLE `player_combat_talent_rewards` (
   `claimed_mask` int unsigned NOT NULL DEFAULT '0',
   PRIMARY KEY (`player_id`),
   CONSTRAINT `player_combat_talent_rewards_ibfk_1` FOREIGN KEY (`player_id`) REFERENCES `players` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
--- ----------------------------
--- Table structure for `player_veteran_rewards`
--- ----------------------------
-DROP TABLE IF EXISTS `player_veteran_rewards`;
-CREATE TABLE `player_veteran_rewards` (
-  `player_id` int NOT NULL,
-  `received_months` tinyint unsigned NOT NULL DEFAULT '0',
-  PRIMARY KEY (`player_id`),
-  CONSTRAINT `player_veteran_rewards_ibfk_1` FOREIGN KEY (`player_id`) REFERENCES `players` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
--- ----------------------------
--- Table structure for `player_web_rewards`
--- ----------------------------
-DROP TABLE IF EXISTS `player_web_rewards`;
-CREATE TABLE `player_web_rewards` (
-  `entry_id` int NOT NULL AUTO_INCREMENT,
-  `player_id` int NOT NULL,
-  `item_id` int NOT NULL,
-  `item_count` bigint NOT NULL DEFAULT '1',
-  `added` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `received` timestamp NULL DEFAULT NULL,
-  `order_id` varchar(10) NULL DEFAULT NULL,
-  PRIMARY KEY (`entry_id`),
-  KEY `item_owner` (`player_id`),
-  UNIQUE (`order_id`),
-  CONSTRAINT `player_web_rewards_ibfk_1` FOREIGN KEY (`player_id`) REFERENCES `players` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- ----------------------------
@@ -1127,19 +945,6 @@ CREATE TABLE `surveys` (
   PRIMARY KEY (`unique_id`),
   KEY `owner_id` (`owner_id`),
   CONSTRAINT `surveys_ibfk_1` FOREIGN KEY (`owner_id`) REFERENCES `players` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
--- ----------------------------
--- Table structure for `towns`
--- ----------------------------
-DROP TABLE IF EXISTS `towns`;
-CREATE TABLE `towns` (
-  `id` int NOT NULL,
-  `level` int NOT NULL DEFAULT '1',
-  `points` int NOT NULL DEFAULT '0',
-  `race` enum('ELYOS','ASMODIANS') NOT NULL,
-  `level_up_date` timestamp NOT NULL DEFAULT '1970-01-01 07:00:01',
-  PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- ----------------------------

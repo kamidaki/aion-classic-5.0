@@ -6,27 +6,6 @@ import com.aionemu.commons.configuration.Property;
 
 public class SecurityConfig {
 
-	@Property(key = "gameserver.security.aion.bin.check", defaultValue = "false")
-	public static boolean AION_BIN_CHECK;
-
-	@Property(key = "gameserver.security.antihack.teleportation", defaultValue = "false")
-	public static boolean TELEPORTATION;
-
-	@Property(key = "gameserver.security.antihack.speedhack", defaultValue = "false")
-	public static boolean SPEEDHACK;
-
-	@Property(key = "gameserver.security.antihack.speedhack.counter", defaultValue = "1")
-	public static int SPEEDHACK_COUNTER;
-
-	@Property(key = "gameserver.security.antihack.abnormal", defaultValue = "false")
-	public static boolean ABNORMAL;
-
-	@Property(key = "gameserver.security.antihack.abnormal.counter", defaultValue = "1")
-	public static int ABNORMAL_COUNTER;
-
-	@Property(key = "gameserver.security.antihack.punish", defaultValue = "0")
-	public static int PUNISH;
-
 	/**
 	 * Check for no-animation hacks (prevents premature skill executions and logs suspicious players to audit log)
 	 */

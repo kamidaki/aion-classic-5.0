@@ -21,7 +21,7 @@ public class Conditions {
 		@XmlElement(name = "mp", type = MpCondition.class), @XmlElement(name = "hp", type = HpCondition.class),
 		@XmlElement(name = "dp", type = DpCondition.class), @XmlElement(name = "sp", type = SpCondition.class),
 		@XmlElement(name = "move_casting", type = PlayerMovedCondition.class), @XmlElement(name = "playermove", type = PlayerMovedCondition.class),
-		@XmlElement(name = "ride_robot", type = RideRobotCondition.class), @XmlElement(name = "onfly", type = OnFlyCondition.class),
+		@XmlElement(name = "onfly", type = OnFlyCondition.class),
 		@XmlElement(name = "weapon", type = WeaponCondition.class), @XmlElement(name = "noflying", type = NoFlyingCondition.class),
 		@XmlElement(name = "lefthandweapon", type = LeftHandCondition.class), @XmlElement(name = "charge", type = ItemChargeCondition.class),
 		@XmlElement(name = "chargeweapon", type = ChargeWeaponCondition.class), @XmlElement(name = "chargearmor", type = ChargeArmorCondition.class),

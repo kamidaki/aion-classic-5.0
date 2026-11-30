@@ -50,7 +50,6 @@ public class Zone extends AdminCommand {
 			for (ZoneInstance zone : zones) {
 				sendInfo(admin, zone.getAreaTemplate().getZoneName().name());
 				sendInfo(admin, "Fly: " + zone.canFly() + "; Glide: " + zone.canGlide());
-				sendInfo(admin, "Ride: " + zone.canRide() + "; Fly-ride: " + zone.canFlyRide());
 				sendInfo(admin, "Kisk: " + zone.canPutKisk() + "; Recall: " + zone.canRecall());
 				sendInfo(admin, "Same race duels: " + zone.isSameRaceDuelsAllowed() + "; Other race duels: " + zone.isOtherRaceDuelsAllowed());
 				sendInfo(admin, "PvP: " + zone.isPvpAllowed());

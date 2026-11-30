@@ -18,7 +18,6 @@ import com.aionemu.gameserver.model.stats.container.PlayerGameStats;
 import com.aionemu.gameserver.model.stats.container.StatEnum;
 import com.aionemu.gameserver.restrictions.PlayerRestrictions;
 import com.aionemu.gameserver.services.SiegeService;
-import com.aionemu.gameserver.services.TownService;
 import com.aionemu.gameserver.spawnengine.ClusteredNpc;
 import com.aionemu.gameserver.utils.PositionUtil;
 import com.aionemu.gameserver.utils.chathandlers.AdminCommand;
@@ -46,8 +45,9 @@ public class Info extends AdminCommand {
 		if (target instanceof Creature creature) {
 			if (creature instanceof Player player) {
 				Pet pet = player.getPet();
-				sendInfo(admin, (pet != null ? "Pet Id: " + pet.getObjectTemplate().getTemplateId() + ", ObjectId: " + pet.getObjectId() + "\n\t" : "")
-					+ "Town ID: " + TownService.getInstance().getTownResidence(player));
+				if (pet != null) {
+					sendInfo(admin, "Pet Id: " + pet.getObjectTemplate().getTemplateId() + ", ObjectId: " + pet.getObjectId());
+				}
 				PlayerGameStats pgs = player.getGameStats();
 				sendInfo(admin,
 					"[Stats]"
@@ -160,11 +160,9 @@ public class Info extends AdminCommand {
 
 	private String createZoneInfo(Creature creature) {
 		FortressLocation fortress = SiegeService.getInstance().findFortress(creature.getWorldId(), creature.getX(), creature.getY(), creature.getZ());
-		int townId = TownService.getInstance().getTownIdByPosition(creature);
 		StringBuilder sb = new StringBuilder("[Current zone]");
 		sb.append("\n\t" + creature.getPosition().toCoordString());
 		sb.append("\n\tFortress Location ID: " + (fortress == null ? "-" : fortress.getLocationId()));
-		sb.append("\n\tTown ID: " + (townId == 0 ? "-" : townId));
 		sb.append("\n\tPvP: " + creature.isInsidePvPZone());
 		return sb.toString();
 	}

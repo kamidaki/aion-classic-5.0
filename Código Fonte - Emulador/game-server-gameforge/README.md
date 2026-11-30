@@ -11,7 +11,7 @@ Este diretório contém o código-fonte Java 25 LTS do **GameServer GameForge**,
 | **Identificador (GSID)** | `1` |
 | **Porta de Jogo (TCP)** | `7777` |
 | **Porta de Telemetria / Gestão** | `2130` |
-| **Schema de Banco de Dados** | `aionclassic_gs` (86 tabelas) |
+| **Schema de Banco de Dados** | `aionclassic_gs` (`61` tabelas base em `sql/aion_gs.sql` + tabelas auxiliares de `daeva_pass.sql`, `aionlook_shop.sql` e `DatabaseSchemaService`) |
 | **Diretório de Distribuição** | `Emulador - Produto Final/GameServer-GameForge` |
 | **Alocação de Memória JVM** | `-Xms1G -Xmx4G` |
 
@@ -63,5 +63,13 @@ Este diretório contém o código-fonte Java 25 LTS do **GameServer GameForge**,
 - Remoção total do sistema legado 4.8 `AccountPassport` / `AtreianPassport` (`AccountPassportsDAO`, `AtreianPassportService`, `AtreianPassportData`, `Passport`, `PassportsList`, `AttendType`, `CM_ATREIAN_PASSPORT`, `SM_ATREIAN_PASSPORT`, `login_events.xml`/`xsd` e tabelas `account_passports`/`account_stamps`).
 - **Proteção de Tamanho de Pacote Pré-Criptografia (`AionServerPacket.writeSafe` + `AionConnection.writeData`)**: descarta com segurança qualquer pacote que ultrapasse `MAX_CLIENT_SUPPORTED_PACKET_SIZE` (8192 bytes) antes de avançar a chave de criptografia, além de limites reduzidos em `SM_DAEVAPASS_SYNC`, `S_CREATE_ACHIEVEMENT_EVENT`, `SM_AIONLOOK_SHOP_LIST` e `SM_BR_TEMPLATE_SYNC`.
 - **Ciclo de Vida Thread-Safe e Null-Safe**: lock por `objectId` compartilhado entre `PlayerEnterWorldService` e `PlayerLeaveWorldService`, idempotência atômica (`Player.markLeaveWorldStarted()`), campo `clientConnection` `volatile`, inicialização de controladores antes das cargas paralelas em `PlayerService.getPlayer()` e isolamento por etapa em `PlayerService.storePlayer()` e `PlayerLeaveWorldService.leaveWorld()`.
+
+### 3.8. Auditoria e Remoção Integral de Sistemas Legados Exclusivos do Retail 4.8
+- **Housing e Vilas (Oriel/Pernon)**: remoção integral de serviços, DAOs, modelos, controladores, packets, handlers, templates XML/XSD, configurações (`housing.properties`), comandos (`house`, `auction`), mapas (`ORIEL`, `PERNON`, `HOUSING_*`), armários (`StorageType.HOUSE_STORAGE_*` / `Player.cabinets`) e tabelas SQL (`houses`, `house_bids`, `house_scripts`, `house_object_cooldowns`, `player_registered_items`, `towns`).
+- **Montarias e Resíduos de RideRobot**: remoção de `RideController`, `MountAction`, `RideInfo`, `SM_RIDE`, `SM_RIDE_ROBOT`, `RideRobotEffect`, `RideRobotCondition`, `START_SPRINT`/`END_SPRINT`, atributo XML `ride_usable`, flag de mapa `RIDE` e zona `RIDE`/`FLY_RIDE` (preservando integralmente **Toy Pets**, `MovementMask.VEHICLE` e `FLY_SPRINT`/`FLY_SPRINT_END` do Quick Glide 5.0).
+- **Shugo Arcade (`UpgradeArcadeService`)**: remoção integral de `UpgradeArcadeService`, `UpgradeArcadeData`, `ArcadeProgress`, `CM_UPGRADE_ARCADE`, `SM_UPGRADE_ARCADE`, `arcadelist.xml`/`xsd` e `gameserver.event.arcade.*`.
+- **Legion Dominion & Challenge Tasks**: remoção de `LegionDominionService`, `ChallengeTaskService`, `StonespearReach` (`301500000`), packets/DAOs/configs exclusivos e tabelas/colunas SQL (`legion_dominion_locations`, `legion_dominion_participants`, `challenge_tasks`, `legions.*_legion_dominion`, `legion_members.challenge_score`), preservando integralmente Legiões Clássicas e sistemas 5.0 (`LegionApplicant`, `LegionDonation`, `LegionCraft`, `LegionMission`, `LegionGrowth`, `S_GUILD_OPENED_BUFF_TREE_INFO`, `S_RANKING_BADGE_LIST`).
+- **Serviços Obrigatórios Removidos**: remoção integral de `AntiHackService` (mantendo leitura de `CM_GAMEGUARD`), pacote `services/reward` (`AdventService`, `StarterKitService`, `VeteranRewardService`, `WebRewardService`), `BonusPackService` e `FactionPackService`, incluindo DAOs, configs (`gameserver.web_rewards.enable`, `security.properties`, `custom.properties`, `logback.xml`) e tabelas SQL (`advent`, `bonus_packs`, `faction_packs`, `player_veteran_rewards`, `player_web_rewards`).
+
 
 

@@ -48,7 +48,7 @@ public class InventoryDAO {
 	}
 
 	/**
-	 * Fast-login optimization: loads cube, warehouse, pet bags and cabinets for a player
+	 * Fast-login optimization: loads cube, warehouse and pet bags for a player
 	 * in a single SQL round-trip instead of 30+ sequential per-storage queries.
 	 */
 	public static List<Item> loadAllPlayerStorages(int ownerId, Player player) {

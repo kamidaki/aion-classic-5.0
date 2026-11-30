@@ -101,8 +101,6 @@ public final class QuestService {
 			ItemService.addItem(player, qi.getItemId(), qi.getCount(), true);
 		giveReward(env, rewards);
 		giveReward(env, extendedRewards);
-		if (template.getCategory() == QuestCategory.CHALLENGE_TASK)
-			ChallengeTaskService.getInstance().onChallengeQuestFinish(player, id);
 		removeQuestWorkItems(player, qs); // remove all worker list item if finished
 		qs.setStatus(QuestStatus.COMPLETE);
 		qs.setQuestVar(0);
@@ -425,8 +423,6 @@ public final class QuestService {
 		if (template.getNpcFactionId() != 0 && !template.isTimeBased()) {
 			player.getNpcFactions().startQuest(template);
 		}
-		if (template.getCategory() == QuestCategory.CHALLENGE_TASK)
-			ChallengeTaskService.getInstance().onAcceptTask(player, id);
 
 		PacketSendUtility.sendPacket(player, new SM_QUEST_ACTION(actionType, qs));
 		player.getController().updateNearbyQuests();

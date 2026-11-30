@@ -152,15 +152,6 @@ public class SM_EMOTION extends AionServerPacket {
 				writeD(emotion); // teleport Id
 				writeD(targetObjectId); // distance
 				break;
-			case RIDE:
-			case RIDE_END:
-				if (targetObjectId != 0) {
-					writeD(targetObjectId);// rideId
-				}
-				writeF(0x3F);// unk
-				writeF(0x3F);// unk
-				writeF(0x40);// unk
-				break;
 			case RESURRECT:
 				// resurrect
 				writeD(0);

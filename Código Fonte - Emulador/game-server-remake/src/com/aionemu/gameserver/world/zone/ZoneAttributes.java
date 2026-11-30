@@ -16,8 +16,6 @@ public enum ZoneAttributes {
 	RECALL(1 << 1),
 	GLIDE(1 << 2),
 	FLY(1 << 3),
-	RIDE(1 << 4),
-	FLY_RIDE(1 << 5),
 
 	@XmlEnumValue("PVP")
 	PVP_ENABLED(1 << 6), // Only for PvP type zones

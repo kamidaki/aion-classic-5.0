@@ -22,8 +22,6 @@ public class MotionTime {
 	private List<Times> elyosFemale;
 	@XmlElement(name = "elyos_male")
 	private List<Times> elyosMale;
-	@XmlElement(name = "robot")
-	private List<Times> robot;
 
 	@XmlAttribute(required = true)
 	private String name;
@@ -43,9 +41,6 @@ public class MotionTime {
 
 	@XmlTransient
 	private HashMap<WeaponTypeWrapper, HashMap<Integer, Times>> elyosMaleTimeForWeaponType = new HashMap<>();
-
-	@XmlTransient
-	HashMap<Integer, Times> robotTimes = new HashMap<>();
 
 	public Times getTimesFor(Player player, int id) {
 		WeaponTypeWrapper weapons = new WeaponTypeWrapper(player.getEquipment().getMainHandWeaponType(), player.getEquipment().getOffHandWeaponType());
@@ -79,17 +74,11 @@ public class MotionTime {
 		parseTimesFrom(asmodianMale, asmodianMaleTimeForWeaponType);
 		parseTimesFrom(elyosFemale, elyosFemaleTimeForWeaponType);
 		parseTimesFrom(elyosMale, elyosMaleTimeForWeaponType);
-		if (robot != null) {
-			for (Times time : robot) {
-				robotTimes.put(time.getId(), time);
-			}
-		}
 
 		asmodianFemale = null;
 		asmodianMale = null;
 		elyosFemale = null;
 		elyosMale = null;
-		robot = null;
 	}
 
 	private void parseTimesFrom(List<Times> times, HashMap<WeaponTypeWrapper, HashMap<Integer, Times>> map) {

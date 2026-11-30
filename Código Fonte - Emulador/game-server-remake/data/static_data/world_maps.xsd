@@ -68,8 +68,6 @@
       <xs:enumeration value="RECALL" />
       <xs:enumeration value="GLIDE" />
       <xs:enumeration value="FLY" />
-      <xs:enumeration value="RIDE" />
-      <xs:enumeration value="FLY_RIDE" />
       <xs:enumeration value="PVP" />
       <xs:enumeration value="DUEL_SAME_RACE" />
       <xs:enumeration value="DUEL_OTHER_RACE" />

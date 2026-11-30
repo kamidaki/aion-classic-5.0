@@ -164,7 +164,6 @@ public class EmbeddedWebPages {
 					<div class="categories">
 						<button class="cat-btn active" onclick="filterCat('all')">Todos</button>
 						<button class="cat-btn" onclick="filterCat('wings')">Asas Lendárias</button>
-						<button class="cat-btn" onclick="filterCat('mounts')">Montarias</button>
 						<button class="cat-btn" onclick="filterCat('costumes')">Trajes & Cosméticos</button>
 						<button class="cat-btn" onclick="filterCat('consumables')">Consumíveis</button>
 					</div>
@@ -185,8 +184,6 @@ public class EmbeddedWebPages {
 					const items = [
 						{ id: 1, cat: 'wings', name: 'Asas da Luz Sagrada', desc: 'Asas míticas com rastro dourado e bônus de voo de +30%.', price: 950, badge: 'Mítico', badgeCls: 'badge-mythic', icon: '🪶' },
 						{ id: 2, cat: 'wings', name: 'Asas de Tempestade Tiamat', desc: 'Asas esculpidas em éter sombrio com velocidade de planeio acelerada.', price: 800, badge: 'Eterno', badgeCls: 'badge-eternal', icon: '🦅' },
-						{ id: 3, cat: 'mounts', name: 'Crocante Dourado Veloz', desc: 'Montaria veloz de 12.0m/s com aceleração e salto estendido.', price: 1200, badge: 'Mítico', badgeCls: 'badge-mythic', icon: '🐆' },
-						{ id: 4, cat: 'mounts', name: 'Leão Astral Alado', desc: 'Montaria nobre que permite correr e planar suavemente sobre os mapas.', price: 1100, badge: 'Eterno', badgeCls: 'badge-eternal', icon: '🦁' },
 						{ id: 5, cat: 'costumes', name: 'Uniforme Militar Lost Academy', desc: 'Traje de gala exclusivo com ombreiras douradas e capa bordada.', price: 650, badge: 'Fabled', badgeCls: 'badge-fabled', icon: '🥋' },
 						{ id: 6, cat: 'costumes', name: 'Armadura Cerimonial de Atreia', desc: 'Vestimenta cerimonial de alta patente para Elyos e Asmodianos.', price: 600, badge: 'Fabled', badgeCls: 'badge-fabled', icon: '🛡️' },
 						{ id: 7, cat: 'consumables', name: 'Poção Maior de Recuperação x100', desc: 'Restaura instantaneamente 3.500 HP e MP sem tempo de recarga elevado.', price: 80, badge: 'Fabled', badgeCls: 'badge-fabled', icon: '🧪' },
