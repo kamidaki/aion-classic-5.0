@@ -367,6 +367,9 @@ public class ServerPacketsOpcodes {
 		addPacketOpcode(0x1A2, SM_SIEL_HAMMER_RESULT.class);
 		addPacketOpcode(363, SM_ALTER_INFO.class); // [S_ALTER_INFO] (0x016B)
 		addPacketOpcode(382, SM_MEMO_TOKEN.class); // [S_MEMO_TOKEN / S_MEMOPAD_AUTH] (0x017E / Wire 0x0296)
+		addPacketOpcode(0x1E2, SM_AIONLOOK_SHOP_LIST.class); // [Unified AION Look DB Shop + Client Capabilities] (0x01E2 / Wire 0x0272)
+		addPacketOpcode(0x1E3, SM_BR_TEMPLATE_SYNC.class); // [Server-Authoritative Item/NPC L10n & Stats Sync] (0x01E3 / Wire 0x0273)
+		addPacketOpcode(0x1E5, SM_DAEVAPASS_SYNC.class); // [Unified Daeva Pass DB Tables & Bilingual L10n Sync] (0x01E5 / Wire 0x027D)
 	}
 
 	static int getOpcode(Class<? extends AionServerPacket> packetClass) {

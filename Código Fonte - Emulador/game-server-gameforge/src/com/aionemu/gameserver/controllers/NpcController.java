@@ -221,6 +221,11 @@ public class NpcController extends CreatureController<Npc> {
 			float percentage = info.getDamage() / (float) finalList.getTotalDamage();
 			if (attacker instanceof TemporaryPlayerTeam<?> tmpPlayerTeam) {
 				PlayerTeamDistributionService.doReward(tmpPlayerTeam, percentage, getOwner(), winner, finalList);
+				for (Player member : tmpPlayerTeam.getOnlineMembers()) {
+					if (member != null && !member.isDead() && member.getWorldId() == getOwner().getWorldId()) {
+						com.aionemu.gameserver.services.player.BattlePassService.getInstance().onKillNpc(member, getOwner());
+					}
+				}
 			} else if (attacker instanceof Player player) {
 				if (!player.isDead()) {
 					// Reward init
@@ -237,6 +242,7 @@ public class NpcController extends CreatureController<Npc> {
 					QuestEngine.getInstance().onKill(new QuestEnv(getOwner(), player, 0));
 					LegionMissionService.getInstance().onEvent(player, LegionMissionData.ActionType.HUNT, getOwner().getNpcId(), 1, getOwner().getLevel());
 					EventService.getInstance().onPveKill(player, getOwner());
+					com.aionemu.gameserver.services.player.BattlePassService.getInstance().onKillNpc(player, getOwner());
 					player.getCommonData().addExp(rewardXp, Rates.XP_HUNTING, getOwner().getObjectTemplate().getL10n());
 					player.getCommonData().addDp(rewardDp);
 					if (getOwner().getAi().ask(AIQuestion.REWARD_AP)) {

@@ -28,3 +28,34 @@ Este diretório contém o código-fonte Java 25 LTS do **GameServer Remake**, re
 > 5. **Auditoria de Conclusão:** Ao finalizar uma tarefa, confirme se não alterou ou excluiu arquivos de outros GameServers sem autorização.
 > 6. **Fidelidade de Protocolo e Evidências:** Toda mecânica deste servidor deve ser testada em execução real com imagens comprobatórias, respeitando os padrões de rede oficiais (Ghidra e Wireshark) na camada de comunicação.
 
+---
+
+## 3. Sistemas Implementados e Atualizações Recentes
+
+### 3.1. Fast Login (~30s Freeze Fix)
+- Carregamento paralelo dos DAOs em `PlayerService.getPlayer()` e consulta única em lote (`InventoryDAO.loadAllPlayerStorages`) para todos os storages do personagem.
+- Inicialização e persistência em lote do Daeva Pass (`PlayerBattlePassDAO` batch JDBC, `<15 ms`), eliminando o congelamento de ~30s ao clicar em **Start**.
+
+### 3.2. Limpeza Automática de Contas Inativas & Proteção Anti-Abuso
+- `InactiveAccountCleaner`: agenda diariamente a remoção automática de contas inativas há mais de **30 dias** (`config/main/cleaning.properties`: `gameserver.cleaning.min_account_inactivity = 30`, `max_level = 80`).
+- `AccountCreationGuard` + `HardwareTelemetryServer` no `LoginServer` compartilhado: limita o auto-create a **3 contas/dia** por IP, MAC, serial de disco e MachineID.
+
+### 3.3. FreeFly Global, Saldo Inicial & Edição de Aparência/Gênero
+- **FreeFly** habilitado globalmente (`config/main/custom.properties`: `gameserver.freefly.enable = true`).
+- **Saldo Inicial** em `data/static_data/player_initial_data.xml`: **10.000.000 Kinah** (`182400001`) + **1.000 Quna** (`<initial_quna>1000</initial_quna>`).
+- **Edição Gratuita de Aparência e Gênero** com cooldown persistido em banco de dados de **5 horas** (`AppearanceCooldownDAO`, `gameserver.appearance.free_edit.enable = true`, `gameserver.appearance.cooldown_hours = 5`).
+
+### 3.4. Localização Dinâmica (`-lang:ENG` / `-lang:BRA`) & Correção de `SpawnsData`
+- `ClientL10n` + `ClientTemplateSyncService` (`CM_BR_CLIENT_INFO` / `SM_BR_TEMPLATE_SYNC`): respeita automaticamente o idioma ativo no cliente (`ENG` ou `BRA`) para exibição de nomes de itens e NPCs.
+- `SpawnsData`: correção definitiva da pasta `spawns/Npcs/New/` gravando sempre nomes canônicos ASCII em inglês (`WorldMap.getNameEn()`), com fallback por prefixo `<mapId>_*.xml` e ordenação determinística na carga.
+
+### 3.5. AION Look DB Shop Unificado & Remoção do AION Today
+- `AionLookShopService` (`sql/aionlook_shop.sql`, **2.139 itens** verificados no catálogo do cliente em 5 abas: Skins, Stigmas, Candies, Pets, Foods & Scrolls) com rotação automática a cada **12h** (`15` skins, `5` candies, `5` pets por ciclo).
+- `LocalWebServer` retorna **HTTP 204** para `/today` (AION Today removido permanentemente no cliente e servidor).
+
+### 3.6. Daeva Pass 100% Orientado a Banco de Dados (Desbloqueado desde o Nível 1)
+- Esquema completo em `sql/daeva_pass.sql` (`daeva_pass_seasons`, `daeva_pass_missions`, `daeva_pass_rewards`): **3 passes ativos** (`2027` 40 níveis, `42004` 35 níveis, `32002` 45 níveis), **45 missões** (**5 Diárias + 5 Semanais + 5 Mensais/Temporada** por passe, incluindo objetivos em Reshanta, Tiamaranta Mesa, Silentera, Inggison, Gelkmaros, Apheta Beluslan e Teva) e **120 níveis de recompensa** escalonadas em **Kinah + Quna**.
+- Registro definitivo de `CM_BATTLE_PASS_REWARD` (`0x018F`) em `AionPacketHandlerFactory` e sincronização bilíngue de tabelas/textos via `SM_DAEVAPASS_SYNC` (`0x1E5` / wire `0x27D`).
+- Rastreamento ao vivo integrado a `NpcController` (abate de monstros e fast-kills), `PlayerController` (abate de jogadores, kill streaks e janelas de tempo), `Storage` (gasto de Kinah), `QunaService` (gasto de Quna) e ticker de tempo online (`ONLINE_MINUTES`).
+
+

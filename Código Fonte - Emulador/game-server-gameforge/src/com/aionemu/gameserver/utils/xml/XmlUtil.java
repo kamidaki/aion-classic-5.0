@@ -111,10 +111,32 @@ public abstract class XmlUtil {
 	 * @return List of .xml files inside the root directory.
 	 */
 	public static Collection<File> listFiles(File root, boolean recursive) {
-		try (var paths = Files.find(root.toPath(), recursive ? Integer.MAX_VALUE : 1, (path, attrs) -> attrs.isRegularFile() && path.toString().toLowerCase().endsWith(".xml"))) {
-			return paths.map(Path::toFile).toList();
+		Path rootPath = root.toPath();
+		try (var paths = Files.find(rootPath, recursive ? Integer.MAX_VALUE : 1, (path, attrs) -> attrs.isRegularFile() && path.toString().toLowerCase().endsWith(".xml"))) {
+			// Deterministic ordering: base folder files load BEFORE /New/ custom override files
+			return paths
+				.sorted((a, b) -> {
+					boolean aNew = isInsideNewDir(rootPath, a);
+					boolean bNew = isInsideNewDir(rootPath, b);
+					if (aNew != bNew) {
+						return aNew ? 1 : -1;
+					}
+					return a.toString().compareToIgnoreCase(b.toString());
+				})
+				.map(Path::toFile)
+				.toList();
 		} catch (IOException e) {
 			throw new RuntimeException(e);
 		}
+	}
+
+	private static boolean isInsideNewDir(Path root, Path file) {
+		Path rel = root.relativize(file);
+		for (int i = 0; i < rel.getNameCount() - 1; i++) {
+			if ("new".equalsIgnoreCase(rel.getName(i).toString())) {
+				return true;
+			}
+		}
+		return false;
 	}
 }

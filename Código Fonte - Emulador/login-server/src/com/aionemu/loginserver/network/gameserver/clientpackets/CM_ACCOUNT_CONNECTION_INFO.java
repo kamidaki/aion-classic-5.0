@@ -33,6 +33,7 @@ public class CM_ACCOUNT_CONNECTION_INFO extends GsClientPacket {
 			log.warn("Couldn't update account_data.last_mac for accountId " + accountId);
 		if (!AccountDAO.updateLastHDDSerial(accountId, hddSerial))
 			log.warn("Couldn't update account_data.last_hdd_serial for accountId " + accountId);
+		com.aionemu.loginserver.dao.AccountCreationLogDAO.enrichTrackers(accountId, mac, hddSerial);
 		if (Config.LOG_LOGINS)
 			AccountsLogDAO.addRecord(accountId, getConnection().getGameServerInfo().getId(), time, ip, mac, hddSerial);
 	}

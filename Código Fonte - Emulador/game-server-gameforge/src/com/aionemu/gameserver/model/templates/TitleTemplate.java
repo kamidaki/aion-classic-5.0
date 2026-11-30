@@ -82,8 +82,20 @@ public class TitleTemplate implements StatOwner, L10n {
 		return getDesc();
 	}
 
+	public String getNamePt() {
+		return getDesc();
+	}
+
 	public String getNameEn() {
 		return getDescEn();
+	}
+
+	public String getName(boolean english) {
+		return english ? getNameEn() : getNamePt();
+	}
+
+	public String getName(com.aionemu.gameserver.model.gameobjects.player.Player viewer) {
+		return getName(viewer == null || viewer.isEnglishClient());
 	}
 
 	/** Whether this title exists in the current client catalog. */

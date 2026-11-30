@@ -182,8 +182,13 @@ public class GameServer {
 		// Telemetry WebSocket Server (port 2130, disabled by default)
 		com.lostacademy.lostsocket.core.WebSocketServer.getInstance().start();
 
-		// Local Web Server para Aion Shop e Aion Today (porta 8080)
+		// Local Web Server (porta 8080)
 		com.aionemu.gameserver.web.LocalWebServer.getInstance().start(8080);
+
+		// Unified Aion Look DB Shop (12h rotation) & 30-day Inactive Account Cleaner
+		com.aionemu.gameserver.services.shop.AionLookShopService.getInstance().start();
+		com.aionemu.gameserver.services.InactiveAccountCleaner.getInstance().start(
+			CleaningConfig.CLEANING_ENABLE, CleaningConfig.MIN_ACCOUNT_INACTIVITY_DAYS);
 
 		nioServer = initNioServer();
 		Runtime.getRuntime().addShutdownHook(ShutdownHook.getInstance());

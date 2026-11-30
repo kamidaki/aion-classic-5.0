@@ -331,6 +331,13 @@ public class AionPacketHandlerFactory {
 		addPacket(CM_COMBAT_POWER_RANK_BUFF.class, 0x01F6, State.IN_GAME); // 0x00FC buff do 1º lugar do ranking
 		addPacket(CM_RANKING_PLAYER_DETAIL.class, 0x01C1, State.IN_GAME); // 0x0133 lupa do ranking (S 0x02 + S 0x40)
 		addPacket(CM_RANKING_BADGE_DISPLAY.class, 0x01BA, State.IN_GAME); // 0x00C8 opção "mostrar ranking badge" (S 0x138 + S 0x139)
+
+		// Unified Aion Look DB Shop, Daeva Pass & Template L10n Sync (version.dll)
+		addPacket(CM_BATTLE_PASS_REWARD.class, 0x018F, State.IN_GAME);    // Classic 5.0 Daeva Pass reward claim (Game.dll 0x895290)
+		addPacket(CM_AIONLOOK_SHOP_REQUEST.class, 0x0493, State.IN_GAME); // dec 0x3E1
+		addPacket(CM_AIONLOOK_SHOP_BUY.class, 0x0490, State.IN_GAME);     // dec 0x3E2
+		addPacket(CM_BR_CLIENT_INFO.class, 0x0491, State.AUTHED, State.IN_GAME); // dec 0x3E3
+		addPacket(CM_BR_ITEM_QUERY.class, 0x049E, State.IN_GAME);         // dec 0x3E4
 	}
 
 	public AionPacketHandler getPacketHandler() {

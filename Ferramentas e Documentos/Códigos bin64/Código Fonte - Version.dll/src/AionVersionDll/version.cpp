@@ -20,6 +20,7 @@
 #include "globaltrade_fix.h"
 #include "hair_color_fix.h"
 #include "multiserver_fix.h"
+#include "battle-royale/br_module.h"
 
 // =========================================================================
 //  Version.dll - Mod & Compatibility Hook for Aion Classic 5.0
@@ -282,6 +283,7 @@ static void PatchAllLoadedLanguageModules() {
                 InstallGlobalTradeFix(h);
                 InstallHairColorFix(h);
                 InstallMultiServerFix(h);
+                InstallBattleRoyaleModules(h);
             }
             PatchLanguageTableInModule(h);
             BypassCountryCheckInCryEngineModule(h);

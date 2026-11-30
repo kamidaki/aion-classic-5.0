@@ -6,19 +6,29 @@ import com.aionemu.gameserver.model.templates.battle_pass.BattlePassRewardTempla
 public class BattlePassReward {
 
 	private final int id;
+	private final int level;
 	private boolean rewarded;
 	private boolean unlockReward;
-	private BattlePassRewardTemplate template;
+	private final BattlePassRewardTemplate template;
 
 	public BattlePassReward(int id, boolean rewarded, boolean unlockReward) {
+		this(id, 0, rewarded, unlockReward);
+	}
+
+	public BattlePassReward(int id, int level, boolean rewarded, boolean unlockReward) {
 		this.id = id;
 		this.rewarded = rewarded;
 		this.unlockReward = unlockReward;
-		this.template = DataManager.BATTLE_PASS_REWARD_DATA.getRewardById(this.id);
+		this.template = DataManager.BATTLE_PASS_REWARD_DATA != null ? DataManager.BATTLE_PASS_REWARD_DATA.getRewardById(this.id) : null;
+		this.level = level > 0 ? level : (this.template != null ? this.template.getLevel() : 0);
 	}
 
 	public int getId() {
 		return id;
+	}
+
+	public int getLevel() {
+		return level;
 	}
 
 	public BattlePassRewardTemplate getTemplate() {

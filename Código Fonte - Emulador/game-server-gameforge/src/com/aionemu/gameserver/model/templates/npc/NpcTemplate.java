@@ -175,7 +175,7 @@ public class NpcTemplate extends CreatureTemplate {
 	}
 
 	@Override
-	public String getName() {
+	public String getNamePt() {
 		if (namePt != null && !namePt.isEmpty()) {
 			return namePt;
 		}
@@ -183,6 +183,11 @@ public class NpcTemplate extends CreatureTemplate {
 			return name;
 		}
 		return nameEn == null ? "" : nameEn;
+	}
+
+	@Override
+	public String getName() {
+		return getNamePt();
 	}
 
 	@Override

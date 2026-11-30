@@ -264,7 +264,7 @@ public class PlayerLifeStats extends CreatureLifeStats<Player> {
 	}
 
 	public void triggerFpReduce() {
-		if (owner.hasAccess(AdminConfig.UNLIMITED_FLIGHT_TIME) || isDead())
+		if (com.aionemu.gameserver.configs.main.CustomConfig.FREE_FLY_EVERYWHERE || owner.hasAccess(AdminConfig.UNLIMITED_FLIGHT_TIME) || isDead())
 			return;
 		synchronized (restoreLock) {
 			if (owner.isFlying()) {

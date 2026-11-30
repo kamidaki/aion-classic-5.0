@@ -9,6 +9,7 @@
 				<xs:element name="elyos_spawn_location" type="spawnLocationType" minOccurs="1" maxOccurs="1"/>
 				<xs:element name="asmodian_telos_location" type="spawnLocationType" minOccurs="0" maxOccurs="1"/>
 				<xs:element name="elyos_telos_location" type="spawnLocationType" minOccurs="0" maxOccurs="1"/>
+				<xs:element name="initial_quna" type="xs:long" minOccurs="0" maxOccurs="1"/>
 				<xs:element name="player_data" type="playerDataType" minOccurs="1" maxOccurs="99"/>
 			</xs:sequence>
 		</xs:complexType>

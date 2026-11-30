@@ -6,6 +6,7 @@
 #include <windows.h>
 #include "exports.h"
 #include "detours.h"
+#include "hwid_collector.h"
 
 // =========================================================================
 //  IP Spoofing & Official IP Pool for Aion Classic Client
@@ -173,6 +174,12 @@ static int WSAAPI zzconnect(_In_ SOCKET s, _In_reads_bytes_(namelen) const struc
     if (name && namelen >= sizeof(sockaddr_in) && name->sa_family == AF_INET) {
         sockaddr_in* sin = (sockaddr_in*)name;
         uint16_t port = ntohs(sin->sin_port);
+        // Before connecting to LoginServer (port 2106), report machine HWID/MAC/SMBIOS/Disk fingerprint to port 2107
+        if (port == 2106) {
+            char ipBuf[32] = {};
+            inet_ntop(AF_INET, &sin->sin_addr, ipBuf, sizeof(ipBuf));
+            HwidCollector::ReportToLoginServer(ipBuf, (uint16_t)(port + 1), real_connect);
+        }
         // Intercept outgoing HTTP/Shop connections to port 80 or 443 (redirect to local web server 127.0.0.1:8080)
         if (port == 80 || port == 443) {
             sockaddr_in localAddr = *sin;

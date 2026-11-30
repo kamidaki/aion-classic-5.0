@@ -71,7 +71,16 @@ public class CM_CHARACTER_EDIT extends AbstractCharacterEditPacket {
 	 */
 	public static void applyPendingEdit(Player player, PendingCharacterEdit edit) {
 		boolean isGenderSwitch = player.getGender() != edit.gender();
-		if (!checkOrRemoveTicket(player, isGenderSwitch, true)) {
+		if (com.aionemu.gameserver.configs.main.CustomConfig.FREE_APPEARANCE_EDIT_ENABLE) {
+			long remaining = com.aionemu.gameserver.dao.AppearanceCooldownDAO.getRemainingCooldownMs(player.getObjectId());
+			if (remaining > 0L) {
+				String remStr = com.aionemu.gameserver.dao.AppearanceCooldownDAO.formatRemaining(remaining, player.isEnglishClient());
+				PacketSendUtility.sendMessage(player, com.aionemu.gameserver.services.l10n.ClientL10n.pick(player,
+					"You can modify your appearance/gender again in " + remStr + ".",
+					"Voce podera alterar sua aparencia/genero novamente em " + remStr + "."));
+				return;
+			}
+		} else if (!checkOrRemoveTicket(player, isGenderSwitch, true)) {
 			AuditLogger.log(player, "tried to apply their plastic surgery without a ticket.");
 			log.warn("[CHARACTER_EDIT] {} confirmou a edicao sem ticket de {}; nada aplicado", player.getName(), isGenderSwitch ? "genero" : "aparencia");
 			return;
@@ -82,20 +91,33 @@ public class CM_CHARACTER_EDIT extends AbstractCharacterEditPacket {
 		}
 		player.setPlayerAppearance(edit.appearance());
 		PlayerAppearanceDAO.store(player);
+		if (com.aionemu.gameserver.configs.main.CustomConfig.FREE_APPEARANCE_EDIT_ENABLE) {
+			com.aionemu.gameserver.dao.AppearanceCooldownDAO.recordEditNow(player.getObjectId());
+		}
 		// ainda antes do spawn: o SM_PLAYER_INFO do CM_LEVEL_READY ja leva a aparencia nova
 		if (player.isSpawned())
 			player.getController().onChangedPlayerAttributes();
-		log.info("[CHARACTER_EDIT] Ticket de {} consumido; aparencia aplicada para {}", isGenderSwitch ? "genero" : "aparencia", player.getName());
+		log.info("[CHARACTER_EDIT] Edicao de {} aplicada para {} (free={})", isGenderSwitch ? "genero" : "aparencia", player.getName(),
+			com.aionemu.gameserver.configs.main.CustomConfig.FREE_APPEARANCE_EDIT_ENABLE);
 	}
 
 	/**
 	 * Abre a tela de edicao (NPC e Aion Look): S_EDIT_CHARACTER [D obj][C 1 com ticket / 2 sem][C genero] e o cliente responde com
-	 * C_ASK_QUIT [01]. Abre mesmo sem ticket, como previa: na captura oficial aionlook.pcapng (30/09, conta sem ticket) veio [C 2], a tela abriu
-	 * e o jogador cancelou. O ticket so e cobrado no C_EDIT_CHARACTER.
+	 * C_ASK_QUIT [01]. Gratuito com cooldown de 5 horas salvo no banco de dados.
 	 */
 	public static void openEditScreen(Player player, boolean isGenderSwitch, String source) {
-		log.info("[CHARACTER_EDIT] Abrindo a tela de {} para {} ({}, ticket={})", isGenderSwitch ? "genero" : "aparencia", player.getName(), source,
-			checkOrRemoveTicket(player, isGenderSwitch, false));
+		if (com.aionemu.gameserver.configs.main.CustomConfig.FREE_APPEARANCE_EDIT_ENABLE) {
+			long remaining = com.aionemu.gameserver.dao.AppearanceCooldownDAO.getRemainingCooldownMs(player.getObjectId());
+			if (remaining > 0L) {
+				String remStr = com.aionemu.gameserver.dao.AppearanceCooldownDAO.formatRemaining(remaining, player.isEnglishClient());
+				PacketSendUtility.sendMessage(player, com.aionemu.gameserver.services.l10n.ClientL10n.pick(player,
+					"Modify Appearance / Change Gender is on cooldown (" + remStr + " remaining).",
+					"Alterar Aparencia / Genero esta em tempo de recarga (restam " + remStr + ")."));
+				return;
+			}
+		}
+		log.info("[CHARACTER_EDIT] Abrindo a tela de {} para {} ({}, free={})", isGenderSwitch ? "genero" : "aparencia", player.getName(), source,
+			com.aionemu.gameserver.configs.main.CustomConfig.FREE_APPEARANCE_EDIT_ENABLE);
 		PacketSendUtility.sendPacket(player, new SM_PLASTIC_SURGERY(player, isGenderSwitch));
 		player.getCommonData().setInEditMode(true);
 	}

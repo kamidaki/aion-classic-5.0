@@ -709,6 +709,29 @@ static void HarpSetButtonOn(void* button, bool on) {
 
 static void HarpSetBardMode(bool on, bool build = true);
 
+// Bard (class_14) is hidden & disabled strictly on Battle Royale (GameServer ID == 3),
+// while remaining 100% visible & playable on GameForge (1) and Remake (2).
+static inline bool HarpIsBardDisabledOnCurrentServer() {
+    return InterlockedCompareExchange(&s_currentGameServerId, 0, 0) == 3;
+}
+
+static void HarpUpdateBardVisibility() {
+    BYTE* btn = s_harpBardButton;
+    if (!btn) return;
+    const bool hide = HarpIsBardDisabledOnCurrentServer();
+    if (hide && s_harpBardMode) {
+        HarpSetBardMode(false, false);
+    }
+    __try {
+        void** vt = *(void***)btn;
+        using VisFn    = void (__fastcall*)(void*, int, int);
+        using EnableFn = void (__fastcall*)(void*, int);
+        ((VisFn)vt[(hide ? 0xE0 : 0xD8) / 8])(btn, 1, 0);
+        ((EnableFn)vt[0xF0 / 8])(btn, hide ? 0 : 1);
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+    }
+}
+
 static void* __fastcall HarpCreateInitHook(BYTE* window, void* a2, void* a3, void* a4) {
     void* result = s_harpCreateInit(window, a2, a3, a4);
     HarpSetBardMode(false, false); // the game builds the missing previews when the screen shows
@@ -723,6 +746,7 @@ static void* __fastcall HarpCreateInitHook(BYTE* window, void* a2, void* a3, voi
             (*(void (__fastcall**)(void*, int))(*(BYTE**)button + 0x5d0))(button, 0);
             s_harpBardButton = button;
             s_harpCreateWindow = window;
+            HarpUpdateBardVisibility();
         }
     }
     __except (EXCEPTION_EXECUTE_HANDLER) {
@@ -927,6 +951,10 @@ static void __fastcall HarpCreateSelectHook(BYTE* window, int slot, int gender, 
 static int __fastcall HarpCreateClickHook(BYTE* window, void** event) {
     void* sender = event ? *event : nullptr;
     if (sender && window == s_harpCreateWindow && sender == s_harpBardButton) {
+        if (HarpIsBardDisabledOnCurrentServer()) {
+            HarpUpdateBardVisibility();
+            return 1; // Blocked on Battle Royale
+        }
         HarpSetBardMode(true);
         // Through the hook: s_harpCreateSelect is the trampoline, and the original turns the button
         // of position 10 (Lumines) on -- the hook moves that to the Bard button.
@@ -942,10 +970,14 @@ static int __fastcall HarpCreateClickHook(BYTE* window, void** event) {
 }
 
 static void __fastcall HarpCreateSelectHook(BYTE* window, int slot, int gender, char flag) {
+    if (HarpIsBardDisabledOnCurrentServer()) {
+        HarpSetBardMode(false, false);
+    }
     s_harpCreateSelect(window, slot, gender, flag);
     if (window != s_harpCreateWindow || !s_harpBardButton || slot < 0) return;
+    HarpUpdateBardVisibility();
     __try {
-        const bool bard = s_harpBardMode && slot == kBardButtonSlot;
+        const bool bard = !HarpIsBardDisabledOnCurrentServer() && s_harpBardMode && slot == kBardButtonSlot;
         HarpSetButtonOn(s_harpBardButton, bard);
         if (bard) HarpSetButtonOn(((void**)(window + kCreateButtons))[kBardButtonSlot], false);
     }
@@ -954,7 +986,7 @@ static void __fastcall HarpCreateSelectHook(BYTE* window, int slot, int gender, 
 }
 
 static int __fastcall HarpSlotToClassHook(int slot) {
-    if (s_harpBardMode && slot == kBardButtonSlot) return kBardClass;
+    if (!HarpIsBardDisabledOnCurrentServer() && s_harpBardMode && slot == kBardButtonSlot) return kBardClass;
     return s_harpSlotToClass(slot);
 }
 
@@ -1539,4 +1571,5 @@ static void InstallHarpFix(HMODULE module) {
 #else
 static void InstallHarpFix(HMODULE) {}
 static void HarpOnModuleLoaded(HMODULE) {}
+static void HarpUpdateBardVisibility() {}
 #endif

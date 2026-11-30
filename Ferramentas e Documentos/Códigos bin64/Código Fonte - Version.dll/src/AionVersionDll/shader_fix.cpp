@@ -1,3 +1,4 @@
+#include "battle-royale/hud/battleroyale_hud.h"
 #include <algorithm>
 #include <cstring>
 #include <string>
@@ -116,6 +117,11 @@ static HRESULT WINAPI zzPresent(
     HWND hDestWindowOverride,
     const RGNDATA* pDirtyRegion
 ) {
+    // Battle Royale D3D9 Minimap, Full Map (M) & HUD Overlay (strictly dormant outside active BR matches)
+    if (pThis) {
+        BrHud::RenderBattleRoyaleOverlay(pThis);
+    }
+
     DWORD now = GetTickCount();
     DWORD minInterval = IsWebPortClient() ? 8 : 33; // 8ms = ~120 FPS target for web port
     if (pThis && (now - s_lastCaptureTick >= minInterval)) {
@@ -226,6 +232,8 @@ static HRESULT WINAPI zzCreateDevice(
             DetourAttach(&(PVOID&)real_Present, zzPresent);
             DetourTransactionCommit();
             s_presentHooked = true;
+            // Safe to start background BR LostSocket telemetry thread outside DllMain loader lock
+            BrHud::InstallBattleRoyaleHud();
         }
     }
     return hr;

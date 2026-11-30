@@ -27,9 +27,15 @@ public class PlayerInitialData {
 	private LocationData elyosTelosSpawnLocation;
 	@XmlElement(name = "asmodian_telos_location", required = false)
 	private LocationData asmodianTelosSpawnLocation;
+	@XmlElement(name = "initial_quna", required = false)
+	private long initialQuna = 1000L;
 
 	@XmlTransient
 	private final Map<PlayerClass, PlayerCreationData> data = new HashMap<>();
+
+	public long getInitialQuna() {
+		return Math.max(0L, initialQuna);
+	}
 
 	void afterUnmarshal(Unmarshaller u, Object parent) {
 		for (PlayerCreationData pt : dataList) {

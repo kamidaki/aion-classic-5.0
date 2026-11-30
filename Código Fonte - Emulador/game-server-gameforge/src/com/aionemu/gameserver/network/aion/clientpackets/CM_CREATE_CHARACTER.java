@@ -72,6 +72,13 @@ public class CM_CREATE_CHARACTER extends AbstractCharacterEditPacket {
 		} else {
 			accPlData.setVisibleItems(player.getEquipment().getEquippedForAppearance());
 			account.addPlayerAccountData(accPlData);
+			try {
+				long initQuna = com.aionemu.gameserver.dataholders.DataManager.PLAYER_INITIAL_DATA.getInitialQuna();
+				if (initQuna > 0) {
+					com.aionemu.gameserver.dao.AccountQunaDAO.initIfAbsent(account.getId(), initQuna);
+				}
+			} catch (Exception ignored) {
+			}
 			sendPacket(new SM_CREATE_CHARACTER(accPlData, SM_CREATE_CHARACTER.RESPONSE_OK));
 		}
 	}

@@ -62,6 +62,24 @@ public class Config {
 	public static boolean ACCOUNT_AUTO_CREATION;
 
 	/**
+	 * Maximum number of auto-created accounts allowed per 24 hours per IP / MAC / HDD / Machine ID.
+	 */
+	@Property(key = "loginserver.accounts.autocreate.max_per_day", defaultValue = "3")
+	public static int AUTO_CREATE_MAX_PER_DAY;
+
+	/**
+	 * Enable version.dll hardware fingerprint telemetry endpoint (MachineGuid, MAC, Disk, SMBIOS, CPU).
+	 */
+	@Property(key = "loginserver.security.hwid.enable", defaultValue = "true")
+	public static boolean HWID_TELEMETRY_ENABLE;
+
+	/**
+	 * TCP port for version.dll HWID fingerprint reporting (default 2107 = login port + 1).
+	 */
+	@Property(key = "loginserver.security.hwid.port", defaultValue = "2107")
+	public static int HWID_TELEMETRY_PORT;
+
+	/**
 	 * URL for external authentication, that is used to receive an JSON encoded string, holding the auth status
 	 */
 	@Property(key = "loginserver.accounts.external_auth.url", defaultValue = "")

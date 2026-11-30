@@ -91,7 +91,7 @@ public class WorldMapTemplate {
 	@XmlTransient
 	private int flags;
 
-	public String getName() {
+	public String getNamePt() {
 		if (namePt != null && !namePt.isEmpty()) {
 			return namePt;
 		}
@@ -99,6 +99,10 @@ public class WorldMapTemplate {
 			return name;
 		}
 		return nameEn != null ? nameEn : "";
+	}
+
+	public String getName() {
+		return getNamePt();
 	}
 
 	public String getNameEn() {
@@ -109,6 +113,14 @@ public class WorldMapTemplate {
 			return name;
 		}
 		return namePt != null ? namePt : "";
+	}
+
+	public String getName(boolean english) {
+		return english ? getNameEn() : getNamePt();
+	}
+
+	public String getName(com.aionemu.gameserver.model.gameobjects.player.Player viewer) {
+		return getName(viewer == null || viewer.isEnglishClient());
 	}
 
 	public String getCName() {
@@ -168,10 +180,16 @@ public class WorldMapTemplate {
 	/* Default zone attributes for the map */
 
 	public boolean isFly() {
+		if (com.aionemu.gameserver.configs.main.CustomConfig.FREE_FLY_EVERYWHERE) {
+			return true;
+		}
 		return (flags & ZoneAttributes.FLY.getId()) != 0;
 	}
 
 	public boolean canGlide() {
+		if (com.aionemu.gameserver.configs.main.CustomConfig.FREE_FLY_EVERYWHERE) {
+			return true;
+		}
 		return (flags & ZoneAttributes.GLIDE.getId()) != 0;
 	}
 

@@ -29,6 +29,29 @@ public abstract class VisibleObjectTemplate implements L10n {
 	}
 
 	/**
+	 * For Npcs and items it will return Portuguese (BRA) name from templates xml
+	 * 
+	 * @return Portuguese name of object
+	 */
+	public String getNamePt() {
+		return getName();
+	}
+
+	/**
+	 * Returns strictly localized name according to client language (ENG vs BRA).
+	 */
+	public String getName(boolean english) {
+		return english ? getNameEn() : getNamePt();
+	}
+
+	/**
+	 * Returns strictly localized name for the given viewing player.
+	 */
+	public String getName(com.aionemu.gameserver.model.gameobjects.player.Player viewer) {
+		return getName(viewer == null || viewer.isEnglishClient());
+	}
+
+	/**
 	 * @return
 	 */
 	public BoundRadius getBoundRadius() {

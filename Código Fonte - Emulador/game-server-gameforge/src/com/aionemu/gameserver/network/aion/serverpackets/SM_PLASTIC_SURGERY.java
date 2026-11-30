@@ -22,7 +22,11 @@ public class SM_PLASTIC_SURGERY extends AionServerPacket {
 	private final boolean isGenderSwitch;
 
 	public SM_PLASTIC_SURGERY(Player player, boolean isGenderSwitch) {
-		this(player.getObjectId(), CM_CHARACTER_EDIT.checkOrRemoveTicket(player, isGenderSwitch, false) ? OPEN_WITH_TICKET : OPEN_PREVIEW, isGenderSwitch);
+		this(player.getObjectId(),
+			(com.aionemu.gameserver.configs.main.CustomConfig.FREE_APPEARANCE_EDIT_ENABLE
+				|| CM_CHARACTER_EDIT.checkOrRemoveTicket(player, isGenderSwitch, false))
+				? OPEN_WITH_TICKET : OPEN_PREVIEW,
+			isGenderSwitch);
 	}
 
 	private SM_PLASTIC_SURGERY(int playerObjId, int mode, boolean isGenderSwitch) {

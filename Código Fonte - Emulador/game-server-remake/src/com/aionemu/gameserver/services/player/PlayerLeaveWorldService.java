@@ -70,6 +70,7 @@ public class PlayerLeaveWorldService {
 
 		com.lostacademy.Dps_Meter.DpsService.sendPlayerState(player, false, false);
 		com.lostacademy.lostsocket.combat.ComboService.getInstance().onPlayerLogout(player);
+		BattlePassService.getInstance().onLeaveWorld(player);
 
 		AionConnection con = player.getClientConnection();
 		player.setClientConnection(null); // this sets the player semi-offline, PacketSendUtility will not send packets anymore

@@ -171,5 +171,7 @@ public class CM_LEVEL_READY extends AionClientPacket {
 
 		com.lostacademy.lostsocket.core.WebSocketServer.getInstance().bindIfSingleOrLocal(activePlayer);
 		com.lostacademy.Dps_Meter.DpsService.sendPlayerState(activePlayer, true, false);
+		com.aionemu.gameserver.services.shop.AionLookShopService.getInstance().sendShopCatalog(activePlayer);
+		com.aionemu.gameserver.services.sync.ClientTemplateSyncService.getInstance().syncInitialTemplates(activePlayer, false);
 	}
 }

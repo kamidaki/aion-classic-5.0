@@ -137,6 +137,7 @@ public final class PlayerEnterWorldService {
 	}
 
 	private static void enterWorld(AionConnection client, int objectId, PlayerAccountData playerAccData) {
+		long enterStartMs = System.currentTimeMillis();
 		Account account = client.getAccount();
 		final Player player = PlayerService.getPlayer(objectId, account);
 
@@ -148,10 +149,14 @@ public final class PlayerEnterWorldService {
 
 			client.resetPingFailCount();
 			pcd.setOnline(true);
+			player.setClientLanguage(client.getClientLanguage());
 			player.getFriendList().setStatus(Status.ONLINE, pcd);
-			PlayerDAO.onlinePlayer(player, true);
-			PlayerDAO.storeLastOnlineTime(player.getObjectId(), new Timestamp(System.currentTimeMillis()));
 			pcd.setInEditMode(false);
+			final Timestamp loginNow = new Timestamp(System.currentTimeMillis());
+			ThreadPoolManager.getInstance().execute(() -> {
+				PlayerDAO.onlinePlayer(player, true);
+				PlayerDAO.storeLastOnlineTime(player.getObjectId(), loginNow);
+			});
 
 			World.getInstance().storeObject(player);
 			NavData.getInstance().onPlayerEnterMap(player.getWorldId());
@@ -346,6 +351,8 @@ public final class PlayerEnterWorldService {
 			client.sendPacket(new SM_SPAM_FILTER_FLAG(player));
 			client.sendPacket(new SM_CHANNEL_CHATTING_BLACKLIST_SETTING());
 			client.sendPacket(new SM_CHANNEL_CHATTING_PERMISSION()); // logo depois do 0x12C, como no oficial; sem ela o cliente nao entra no chat
+			log.info("[ENTER_WORLD] Entrada no mundo concluida para {} em {}ms", player.getName(),
+				System.currentTimeMillis() - enterStartMs);
 		} else {
 			log.warn("[ENTER_WORLD] Falha ao ativar player. objectId={}, player={}, setActivePlayer_ok={}",
 				objectId, player, player != null);
@@ -433,8 +440,6 @@ public final class PlayerEnterWorldService {
 	private static void playerLoggedIn(Player player) {
 		log.info("Player Logged In: {} Account: {}", player.getName(), player.getClientConnection().getAccount().getName());
 		player.getCommonData().setOnline(true);
-		PlayerDAO.onlinePlayer(player, true);
-		NavData.getInstance().onPlayerEnterMap(player.getWorldId());
 	}
 
 	@SuppressWarnings("lossy-conversions")

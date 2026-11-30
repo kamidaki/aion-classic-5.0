@@ -32,6 +32,7 @@ public class InventoryDAO {
 	private static final Logger log = LoggerFactory.getLogger(InventoryDAO.class);
 
 	public static final String SELECT_QUERY = "SELECT * FROM `inventory` WHERE `item_owner`=? AND `item_location`=?";
+	public static final String SELECT_PLAYER_STORAGES_QUERY = "SELECT * FROM `inventory` WHERE `item_owner`=? AND `item_location` != 2";
 	public static final String SELECT_ALL_QUERY = "SELECT * FROM `inventory` WHERE `item_location`=?";
 	public static final String SELECT_EQUIPPED_QUERY = "SELECT i.item_skin, i.slot, i.item_color, s.item_id godstone_item_id FROM inventory i LEFT JOIN item_stones s ON s.item_unique_id = i.item_unique_id AND s.slot = 0 AND s.category = ? WHERE i.item_owner = ? AND i.item_location = ? AND i.is_equipped = 1";
 	public static final String INSERT_QUERY = "INSERT INTO `inventory` (`item_unique_id`, `item_id`, `item_count`, `item_color`, `color_expires`, `item_creator`, `expire_time`, `activation_count`, `item_owner`, `is_equipped`, is_soul_bound, `slot`, `item_location`, `enchant`, `enchant_bonus`, `item_skin`, `fusioned_item`, `optional_socket`, `optional_fusion_socket`, `charge`, `tune_count`, `rnd_bonus`, `fusion_rnd_bonus`, `fusion_enchant`, `tempering`, `pack_count`, `is_amplified`, `buff_skill`, `rnd_plume_bonus`, `wardrobe_skin`) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
@@ -44,6 +45,35 @@ public class InventoryDAO {
 
 	public static void loadStorage(int ownerId, Storage storage) {
 		loadItems(ownerId, storage.getStorageType(), storage::onLoadHandler);
+	}
+
+	/**
+	 * Fast-login optimization: loads cube, warehouse, pet bags and cabinets for a player
+	 * in a single SQL round-trip instead of 30+ sequential per-storage queries.
+	 */
+	public static List<Item> loadAllPlayerStorages(int ownerId, Player player) {
+		List<Item> loaded = new ArrayList<>();
+		try (Connection con = DatabaseFactory.getConnection(); PreparedStatement stmt = con.prepareStatement(SELECT_PLAYER_STORAGES_QUERY)) {
+			stmt.setInt(1, ownerId);
+			try (ResultSet rs = stmt.executeQuery()) {
+				while (rs.next()) {
+					int loc = rs.getInt("item_location");
+					Storage target = player.getStorage(loc);
+					if (target == null) {
+						continue;
+					}
+					Item item = constructItem(loc, rs);
+					item.setPersistentState(PersistentState.UPDATED);
+					target.onLoadHandler(item);
+					if (!item.getItemTemplate().isKinah()) {
+						loaded.add(item);
+					}
+				}
+			}
+		} catch (Exception e) {
+			log.error("Could not batch-load storages for owner " + ownerId, e);
+		}
+		return loaded;
 	}
 
 	public static List<Item> loadItems(int ownerId, StorageType storageType) {

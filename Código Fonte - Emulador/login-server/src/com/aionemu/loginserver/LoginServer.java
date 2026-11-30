@@ -35,6 +35,8 @@ class LoginServer {
 		BannedIpController.start();
 		BannedMacDAO.cleanExpiredBans();
 		BannedHddDAO.cleanExpiredBans();
+		com.aionemu.loginserver.dao.AccountCreationLogDAO.ensureTable();
+		com.aionemu.loginserver.service.HardwareTelemetryServer.getInstance().start();
 
 		PlayerTransferService.getInstance();
 
@@ -49,6 +51,7 @@ class LoginServer {
 
 		@Override
 		public void run() {
+			com.aionemu.loginserver.service.HardwareTelemetryServer.getInstance().stop();
 			PlayerTransferService.getInstance().shutdown();
 			NetConnector.shutdown();
 			// shut down logger factory to flush all pending log messages

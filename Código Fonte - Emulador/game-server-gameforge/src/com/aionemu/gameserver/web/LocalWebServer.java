@@ -200,16 +200,9 @@ public class LocalWebServer {
 	private static class TodayHandler implements HttpHandler {
 		@Override
 		public void handle(HttpExchange exchange) throws IOException {
-			File file = new File("data/web/today/index.html");
-			byte[] content;
-			if (file.exists() && file.isFile()) {
-				try (FileInputStream fis = new FileInputStream(file)) {
-					content = fis.readAllBytes();
-				}
-			} else {
-				content = EmbeddedWebPages.getTodayHtml().getBytes(StandardCharsets.UTF_8);
-			}
-			sendResponse(exchange, 200, "text/html", content);
+			// AION Today foi removido permanentemente em todos os servidores
+			exchange.sendResponseHeaders(204, -1);
+			exchange.close();
 		}
 	}
 

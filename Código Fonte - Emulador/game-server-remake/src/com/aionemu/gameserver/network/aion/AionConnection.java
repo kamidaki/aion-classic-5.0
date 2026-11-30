@@ -98,6 +98,7 @@ public class AionConnection extends AConnection<AionServerPacket> {
 	private String macAddress;
 	private String hddSerial;
 	private volatile boolean webPortClient = false;
+	private volatile String clientLanguage = "ENG";
 
 	public boolean isWebPortClient() {
 		return webPortClient;
@@ -105,6 +106,23 @@ public class AionConnection extends AConnection<AionServerPacket> {
 
 	public void setWebPortClient(boolean webPortClient) {
 		this.webPortClient = webPortClient;
+	}
+
+	public String getClientLanguage() {
+		return clientLanguage;
+	}
+
+	public boolean isEnglishClient() {
+		return !"BRA".equalsIgnoreCase(clientLanguage);
+	}
+
+	public void setClientLanguage(String lang) {
+		String normalized = ("BRA".equalsIgnoreCase(lang) || "PT".equalsIgnoreCase(lang) || "PTB".equalsIgnoreCase(lang)) ? "BRA" : "ENG";
+		this.clientLanguage = normalized;
+		Player p = activePlayer.get();
+		if (p != null) {
+			p.setClientLanguage(normalized);
+		}
 	}
 
 	private ConnectionAliveChecker connectionAliveChecker;

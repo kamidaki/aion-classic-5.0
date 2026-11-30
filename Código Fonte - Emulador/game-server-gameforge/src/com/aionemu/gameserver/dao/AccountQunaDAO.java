@@ -19,8 +19,21 @@ public class AccountQunaDAO {
 		"  PRIMARY KEY (`account_id`)" +
 		") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;";
 	private static final String SELECT_QUERY = "SELECT `quna` FROM `account_quna` WHERE `account_id`=?";
+	private static final String INIT_IF_ABSENT_QUERY = "INSERT IGNORE INTO `account_quna` (`account_id`, `quna`) VALUES (?, ?)";
 	private static final String ADD_QUERY = "INSERT INTO `account_quna` (`account_id`, `quna`) VALUES (?, ?) ON DUPLICATE KEY UPDATE `quna` = `quna` + VALUES(`quna`)";
 	private static final String DECREASE_QUERY = "UPDATE `account_quna` SET `quna` = `quna` - ? WHERE `account_id`=? AND `quna` >= ?";
+
+	/**
+	 * Initializes the account's Quna balance once (if no row exists yet).
+	 */
+	public static void initIfAbsent(int accountId, long initialAmount) throws SQLException {
+		if (accountId <= 0 || initialAmount < 0) return;
+		try (Connection con = DatabaseFactory.getConnection(); PreparedStatement stmt = con.prepareStatement(INIT_IF_ABSENT_QUERY)) {
+			stmt.setInt(1, accountId);
+			stmt.setLong(2, initialAmount);
+			stmt.executeUpdate();
+		}
+	}
 
 	/**
 	 * @return o saldo, 0 para conta sem linha

@@ -37,8 +37,16 @@ DLL nativa (`version.dll`) desenvolvida como proxy DLL de sistema para o cliente
 * Normaliza argumentos de linha de comando (`-lang:BRA`, `-cc:2`, `-classic`, `-probability`, etc.).
 
 ### 5. Correções de Gameplay no Cliente 5.0 (Customs Homologadas)
-* **Quna Balance Fix (`quna_fix.h`)**: Intercepta pacotes de saldo de Quna recebidos do emulador e atualiza os ponteiros em memória do `game.dll` para exibição correta no inventário, armazém e Quna Market.
+* **Quna Balance Fix & Detecção Antecipada de GSID (`quna_fix.h`)**: Intercepta pacotes de saldo de Quna recebidos do emulador e detecta antecipadamente o `GSID` em `SM_VERSION_CHECK` (`wire 0x0010`) para habilitar regras específicas por servidor já na tela de criação de personagem.
 * **Siel Hammer Fix (`siel_hammer_fix.h`)**: Evita o travamento do diálogo de desmonte e cancelamento de progresso de quebra de itens (`DlgItemCrushResult`).
+* **Telemetria HWID Anti-Abuso (`hwid_collector.h`)**: Envia identificadores de hardware (MAC, serial de volume, MachineGuid) ao `HardwareTelemetryServer` (`LoginServer:2107`) para suportar o limite diário de criação automática de contas.
+* **FreeFly Global (`g_freefly = 1`)**: Habilita voo irrestrito em conjunto com a autorização server-side nos 3 GameServers.
+* **AION Look DB Shop Unificado (`battle-royale/shop/aionlook_shop_fix.h`)**: Substitui o catálogo web externo pelo catálogo SQL unificado de 5 abas (`Skins`, `Stigmas`, `Candies`, `Pets`, `Foods & Scrolls`) via `SM_AIONLOOK_SHOP_LIST` (`0x1E2`), removendo os botões `HOME`, `AION Shop`, `+` (comprar Quna) e `Bulk Purchase` em todos os servidores (`Class/Faction Change` oculto apenas no Battle Royale).
+* **Sincronização de Daeva Pass (`battle-royale/sync/daevapass_sync.h`)**: Intercepta `SM_DAEVAPASS_SYNC` (`0x1E5` / wire `0x27D`), atualiza dinamicamente em memória as tabelas `BattlePassSeason`, `BattlePassReward`, `ScheduledMissionEvent` e `ScheduledMissionAction` com textos localizados ENG/BRA e oculta os botões de monetização na `DlgBattlePass` em todos os 3 GameServers.
+* **Sincronização de Templates e L10n (`battle-royale/sync/br_template_sync.h`)**: Aplica nomes de itens/NPCs coerentes com o idioma do cliente (`-lang:ENG` / `-lang:BRA`) em todos os servidores, restringindo o override de nível mínimo Lv1 exclusivamente ao Battle Royale.
+* **Limpeza Global de UI/HUD & Supressão de Pacotes (`battle-royale/hud/br_ui_cleanup.h`, `battle-royale/hud/aion_today_fix.h`, `battle-royale/restrictions/br_packet_suppress.h`)**:
+  * **Global (todos os 3 GameServers):** remove `AION Today` (`0x17F` + bloqueio de `NavigateUrl`), `Use Level` (`0x17E`), `Change Channel` (`0x0EB`), `AION Shop` (`0x107`/`0x090`/`0x088`, `btn_web_shop`, `menu_quna`, `item_shop`), botão `+` de comprar Quna (`DlgInventory`, `DlgAionLook`, `DlgBattlePass`) e suprime os respectivos pacotes `CM_*` (`0x0146`, `0x0147`, `0x01B0`, `0x018C`, `0x018D`, `0x0192`).
+  * **Exclusivo Battle Royale (`GSID == 3`):** oculta e desabilita a classe **Bard** (`class_14`) em `harp_fix.h` na criação de personagem (preservada 100% visível e jogável no GameForge e Remake), bloqueia chat/HUD removidos e suprime todos os pacotes `CM_*` removidos do servidor BR.
 
 ### 6. Modo Dual e Interoperabilidade WebPort (`-webPort`)
 * **Detecção Automática de Modo**: O hook em `GetCommandLineA/W` detecta a presença da flag `-webPort` e expõe a função exportada `IsWebPortClient()` (ordinal 17).

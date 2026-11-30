@@ -121,7 +121,7 @@ public class FlyController {
 	public boolean startFly(boolean broadcastPacket, boolean ignoreFlightCooldown) {
 		if (!canFly(player))
 			return false;
-		if (!ignoreFlightCooldown) {
+		if (!ignoreFlightCooldown && !com.aionemu.gameserver.configs.main.CustomConfig.FREE_FLY_EVERYWHERE) {
 			if (player.getFlyReuseTime() > System.currentTimeMillis()) {
 				AuditLogger.log(player, "possibly using fly cooldown hack. Left cooldown time: " + ((player.getFlyReuseTime() - System.currentTimeMillis()) / 1000) + "s");
 				return false;
@@ -140,6 +140,9 @@ public class FlyController {
 	}
 
 	private static boolean canFly(Player player) {
+		if (com.aionemu.gameserver.configs.main.CustomConfig.FREE_FLY_EVERYWHERE) {
+			return !player.isDead() && player.getStore() == null;
+		}
 		if (player.getEffectController().isAbnormalSet(AbnormalState.NOFLY)) {
 			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_CANT_FLY_NOW_DUE_TO_NOFLY());
 			return false;
@@ -161,7 +164,7 @@ public class FlyController {
 
 		if (!canGlide(player))
 			return false;
-		if (player.getFlyState() == 0) {
+		if (player.getFlyState() == 0 && !com.aionemu.gameserver.configs.main.CustomConfig.FREE_FLY_EVERYWHERE) {
 			// fly reuse time only if gliding from walking
 			if (player.getFlyReuseTime() > System.currentTimeMillis()) {
 				return false;

@@ -1004,6 +1004,37 @@ public class Player extends Creature {
 		return isInFfaTeamMode;
 	}
 
+	private volatile String clientLanguage = "ENG";
+
+	public String getClientLanguage() {
+		return clientLanguage;
+	}
+
+	public void setClientLanguage(String lang) {
+		if ("BRA".equalsIgnoreCase(lang) || "PT".equalsIgnoreCase(lang) || "PT-BR".equalsIgnoreCase(lang) || "PTB".equalsIgnoreCase(lang)) {
+			this.clientLanguage = "BRA";
+		} else {
+			this.clientLanguage = "ENG";
+		}
+	}
+
+	public boolean isEnglishClient() {
+		return !"BRA".equalsIgnoreCase(this.clientLanguage);
+	}
+
+	@Override
+	public boolean isInsideZoneType(ZoneType zoneType) {
+		if (com.aionemu.gameserver.configs.main.CustomConfig.FREE_FLY_EVERYWHERE) {
+			if (zoneType == ZoneType.FLY) {
+				return true;
+			}
+			if (zoneType == ZoneType.NO_FLY) {
+				return false;
+			}
+		}
+		return super.isInsideZoneType(zoneType);
+	}
+
 	private boolean canPvP(Player enemy) {
 		int worldId = enemy.getWorldId();
 		if (enemy.getRace() != getRace()) {

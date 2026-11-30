@@ -38,6 +38,10 @@ public class WorldMap implements Iterable<WorldMapInstance> {
 		return worldMapTemplate.getName();
 	}
 
+	public String getNameEn() {
+		return worldMapTemplate.getNameEn();
+	}
+
 	public int getWaterLevel() {
 		return worldMapTemplate.getWaterLevel();
 	}

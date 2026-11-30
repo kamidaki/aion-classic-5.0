@@ -136,7 +136,7 @@ public class PlayerService {
 			player.setLegionMember(legionMember);
 		}
 
-		// Parallelize independent database loads to eliminate sequential network latency
+		// Parallelize independent database loads to eliminate sequential network latency (instant enter-world)
 		var macrosFuture = CompletableFuture.supplyAsync(() -> PlayerMacrosDAO.loadMacros(playerObjId));
 		var skillFuture = CompletableFuture.supplyAsync(() -> PlayerSkillListDAO.loadSkillList(playerObjId));
 		var friendFuture = CompletableFuture.supplyAsync(() -> FriendListDAO.load(player));
@@ -149,30 +149,36 @@ public class PlayerService {
 		var factionsFuture = CompletableFuture.runAsync(() -> PlayerNpcFactionsDAO.loadNpcFactions(player));
 		var motionFuture = CompletableFuture.runAsync(() -> MotionDAO.loadMotionList(player));
 		var passportFuture = CompletableFuture.runAsync(() -> AccountPassportsDAO.loadPassport(player.getAccount()));
+		var punishmentsFuture = CompletableFuture.runAsync(() -> PlayerPunishmentsDAO.loadPlayerPunishments(player));
+		var effectsFuture = CompletableFuture.runAsync(() -> PlayerEffectsDAO.loadPlayerEffects(player));
+		var playerCooldownsFuture = CompletableFuture.runAsync(() -> PlayerCooldownsDAO.loadPlayerCooldowns(player));
+		var itemCooldownsFuture = CompletableFuture.runAsync(() -> ItemCooldownsDAO.loadItemCooldowns(player));
+		var portalCooldownsFuture = CompletableFuture.runAsync(() -> PortalCooldownsDAO.loadPortalCooldowns(player));
+		var houseCooldownsFuture = CompletableFuture.runAsync(() -> HouseObjectCooldownsDAO.loadHouseObjectCooldowns(player));
+		var bindPointFuture = CompletableFuture.runAsync(() -> PlayerBindPointDAO.loadBindPoint(player));
+		var craftCooldownsFuture = CompletableFuture.runAsync(() -> CraftCooldownsDAO.loadCraftCooldowns(player));
+		var lifeStatsFuture = CompletableFuture.runAsync(() -> PlayerLifeStatsDAO.loadPlayerLifeStat(player));
+		var emotionsFuture = CompletableFuture.runAsync(() -> PlayerEmotionListDAO.loadEmotions(player));
+		var equipSettingFuture = CompletableFuture.runAsync(() -> PlayerEquipmentSettingDAO.loadEquipmentSetting(player));
+		var morosFuture = CompletableFuture.runAsync(() -> MorosService.onLoad(player));
+		var storybookFuture = CompletableFuture.runAsync(() -> StorybookService.onLoad(player));
+		var wardrobeFuture = CompletableFuture.runAsync(() -> PlayerWardrobeService.getInstance().onLoad(player));
 
 		player.setKnownlist(new KnownList(player));
 		player.setEffectController(new PlayerEffectController(player));
 		player.setFlyController(new FlyController(player));
 		PlayerStatFunctions.addPredefinedStatFunctions(player);
 
-		player.setSkillList(skillFuture.join());
 		account.getAccountWarehouse().setOwner(player);
-		InventoryDAO.loadStorage(playerObjId, player.getInventory());
-		ItemStoneListDAO.load(player.getInventory().getItems());
-		ItemStoneListDAO.load(player.getEquipment().getEquippedItemsWithoutStigma());
-
-		InventoryDAO.loadStorage(playerObjId, player.getWarehouse());
-		ItemStoneListDAO.load(player.getWarehouse().getItems());
-
-		for (Storage petBag : player.getPetBags()) {
-			InventoryDAO.loadStorage(playerObjId, petBag);
-			ItemStoneListDAO.load(petBag.getItems());
-		}
-		for (Storage cabinet : player.getCabinets()) {
-			InventoryDAO.loadStorage(playerObjId, cabinet);
-			ItemStoneListDAO.load(cabinet.getItems());
+		// Single batched query for all player storages (cube, warehouse, pet bags, cabinets)
+		List<Item> loadedItems = InventoryDAO.loadAllPlayerStorages(playerObjId, player);
+		List<Item> allNonStigmaItems = new java.util.ArrayList<>(loadedItems);
+		allNonStigmaItems.addAll(player.getEquipment().getEquippedItemsWithoutStigma());
+		if (!allNonStigmaItems.isEmpty()) {
+			ItemStoneListDAO.load(allNonStigmaItems);
 		}
 
+		player.setSkillList(skillFuture.join());
 		player.setMacros(macrosFuture.join());
 		player.setFriendList(friendFuture.join());
 		player.setBlockList(blockFuture.join());
@@ -189,17 +195,6 @@ public class PlayerService {
 		player.getEquipment().onLoadApplyEquipmentStats();
 		player.getTitleList().applyBonusTitleStats();
 
-		var punishmentsFuture = CompletableFuture.runAsync(() -> PlayerPunishmentsDAO.loadPlayerPunishments(player));
-		var effectsFuture = CompletableFuture.runAsync(() -> PlayerEffectsDAO.loadPlayerEffects(player));
-		var playerCooldownsFuture = CompletableFuture.runAsync(() -> PlayerCooldownsDAO.loadPlayerCooldowns(player));
-		var itemCooldownsFuture = CompletableFuture.runAsync(() -> ItemCooldownsDAO.loadItemCooldowns(player));
-		var portalCooldownsFuture = CompletableFuture.runAsync(() -> PortalCooldownsDAO.loadPortalCooldowns(player));
-		var houseCooldownsFuture = CompletableFuture.runAsync(() -> HouseObjectCooldownsDAO.loadHouseObjectCooldowns(player));
-		var bindPointFuture = CompletableFuture.runAsync(() -> PlayerBindPointDAO.loadBindPoint(player));
-		var craftCooldownsFuture = CompletableFuture.runAsync(() -> CraftCooldownsDAO.loadCraftCooldowns(player));
-		var lifeStatsFuture = CompletableFuture.runAsync(() -> PlayerLifeStatsDAO.loadPlayerLifeStat(player));
-		var emotionsFuture = CompletableFuture.runAsync(() -> PlayerEmotionListDAO.loadEmotions(player));
-
 		punishmentsFuture.join();
 		effectsFuture.join();
 		playerCooldownsFuture.join();
@@ -210,15 +205,14 @@ public class PlayerService {
 		craftCooldownsFuture.join();
 		lifeStatsFuture.join();
 		emotionsFuture.join();
+		equipSettingFuture.join();
+		morosFuture.join();
+		storybookFuture.join();
+		wardrobeFuture.join();
 		if (player.hasPermission(MembershipConfig.EMOTIONS_ALL)) {
 			for (int emotionId : EmotionLearnAction.getLearnableEmotionIds())
 				player.getEmotions().add(emotionId, 0, false);
 		}
-
-		PlayerEquipmentSettingDAO.loadEquipmentSetting(player);
-		MorosService.onLoad(player);
-		StorybookService.onLoad(player);
-		PlayerWardrobeService.getInstance().onLoad(player);
 
 		return player;
 	}

@@ -400,7 +400,7 @@ public class ItemTemplate extends VisibleObjectTemplate {
 	}
 
 	@Override
-	public String getName() {
+	public String getNamePt() {
 		if (namePt != null && !namePt.isEmpty()) {
 			return namePt;
 		}
@@ -408,6 +408,11 @@ public class ItemTemplate extends VisibleObjectTemplate {
 			return name;
 		}
 		return nameEn == null ? "" : nameEn;
+	}
+
+	@Override
+	public String getName() {
+		return getNamePt();
 	}
 
 	@Override
@@ -419,6 +424,10 @@ public class ItemTemplate extends VisibleObjectTemplate {
 			return name;
 		}
 		return namePt == null ? "" : namePt;
+	}
+
+	public byte[] getLevelRestrictions() {
+		return levelRestrictions;
 	}
 
 	@Override

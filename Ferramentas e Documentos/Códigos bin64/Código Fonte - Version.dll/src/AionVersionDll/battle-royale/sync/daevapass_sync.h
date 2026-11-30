@@ -1,0 +1,350 @@
+#pragma once
+// =========================================================================
+//  Aion Classic 5.0 (x64) — Unified Daeva Pass Memory Sync & Monetization Cleanup
+// =========================================================================
+//  Active across ALL 3 GameServers (GameForge, Remake, Battle Royale):
+//  1. Intercepts SM_DAEVAPASS_SYNC (dec 0x1E5, wire 0x27D) and patches live
+//     CDataTable entries in Game.dll memory:
+//     - BattlePassSeasonTable        (stride 0x78): Pass_Type=0, Start_Limit_Lv=0,
+//       costs=0, active live Unix timestamps (+0x28..+0x40).
+//     - BattlePassRewardTable        (stride 0x54): Kinah + Quna rewards on BOTH
+//       Basic and Unlocked tracks for BOTH Elyos & Asmodian races.
+//     - ScheduledMissionEventTable   (stride 0x210): active=1, event_period,
+//       minlevel=1, maxlevel=80, completepoint.
+//     - ScheduledMissionActionTable  (stride 0x430): maxprogress + localized
+//       ENG/BRA mission title, desc & indicator_desc via StringTable hook!
+//  2. Hooks DlgBattlePass::Refresh (0x48B5A0) to ALWAYS hide & disable ALL
+//     monetization / VIP buttons (buy_level_popup_btn, buy_personalpass_popup_btn,
+//     btn_open_advanced, bp_charge).
+//
+//  Zero C++ exceptions (_HAS_EXCEPTIONS=0).
+// =========================================================================
+
+#if defined(_M_AMD64)
+
+static constexpr WORD kDaevaPassSyncWire = 0x027D; // (0x1E5 + 0xC4) ^ 0xD4
+
+static BYTE*   s_dpActionTablePtr   = nullptr; // stride 0x430
+static BYTE*   s_dpEventTablePtr    = nullptr; // stride 0x210
+static BYTE*   s_dpSeasonTablePtr   = nullptr; // stride 0x78
+static BYTE*   s_dpRewardTablePtr   = nullptr; // stride 0x54
+static BYTE*** s_dpDataPoolBaseAddr = nullptr; // g_DataPoolBase (0x1674FA0)
+
+using DpRefreshFn = void (__fastcall*)(BYTE*);
+static DpRefreshFn s_origDpRefresh = nullptr;
+static SRWLOCK     s_dpInitLock    = SRWLOCK_INIT;
+static bool        s_dpInstalled   = false;
+
+static BYTE* DpResolveTableData(BYTE* tbl, uint32_t* outCount) {
+    if (!tbl || !s_dpDataPoolBaseAddr) return nullptr;
+    __try {
+        const uint32_t count  = *(const uint32_t*)(tbl + 0x08);
+        const uint32_t handle = *(const uint32_t*)(tbl + 0x18);
+        if (count == 0 || count > 200000u || handle < 0x10000000u) return nullptr;
+        BYTE** pool = *s_dpDataPoolBaseAddr;
+        if (!pool) return nullptr;
+        const uint32_t poolIdx = (handle >> 28) - 1u;
+        BYTE* chunkBase = pool[poolIdx * 3u];
+        if (!chunkBase) return nullptr;
+        if (outCount) *outCount = count;
+        return chunkBase + (handle & 0x0FFFFFFFu);
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+        return nullptr;
+    }
+}
+
+static BYTE* DpFindRecordById(BYTE* tbl, size_t stride, uint32_t targetId) {
+    uint32_t count = 0;
+    BYTE* base = DpResolveTableData(tbl, &count);
+    if (!base || count == 0) return nullptr;
+    __try {
+        for (uint32_t i = 0; i < count; ++i) {
+            BYTE* row = base + (size_t)i * stride;
+            if (*(const uint32_t*)(row + 0x00) == targetId) {
+                return row;
+            }
+        }
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+    }
+    return nullptr;
+}
+
+static bool DpReadUtf16String(const BYTE*& p, const BYTE* end, wchar_t* outBuf, size_t maxChars) {
+    if (!outBuf || maxChars == 0) return false;
+    outBuf[0] = L'\0';
+    size_t n = 0;
+    while (p + 2 <= end) {
+        wchar_t ch = (wchar_t)(*(const uint16_t*)p);
+        p += 2;
+        if (ch == 0) {
+            outBuf[n] = L'\0';
+            return true;
+        }
+        if (n + 1 < maxChars) {
+            outBuf[n++] = ch;
+        }
+    }
+    outBuf[n] = L'\0';
+    return false;
+}
+
+static void DpHideMonetizationWidgets(void* dlg) {
+    if (!dlg) return;
+    __try {
+        static const char* const kHideNames[] = {
+            "buy_level_popup_btn",
+            "buy_personalpass_popup_btn",
+            "btn_open_advanced",
+            "bp_charge"
+        };
+        BrSetChildListVisibility(dlg, kHideNames, sizeof(kHideNames) / sizeof(kHideNames[0]), false);
+
+        // Also hide bp_charge inside popup_container / popup_buyexp / popup_advanced if instantiated
+        void* popCon = BrUiFindChild(dlg, "popup_container");
+        if (popCon) {
+            void* popExp = BrUiFindChild(popCon, "popup_buyexp");
+            if (popExp) {
+                void* b = BrUiFindChild(popExp, "bp_charge");
+                if (b) { BrUiSetVisible(b, false); BrUiSetEnabled(b, false); }
+            }
+            void* popAdv = BrUiFindChild(popCon, "popup_advanced");
+            if (popAdv) {
+                void* b = BrUiFindChild(popAdv, "bp_charge");
+                if (b) { BrUiSetVisible(b, false); BrUiSetEnabled(b, false); }
+            }
+        }
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+    }
+}
+
+static void __fastcall HookDlgBattlePassRefresh(BYTE* dlg) {
+    if (s_origDpRefresh) s_origDpRefresh(dlg);
+    DpHideMonetizationWidgets(dlg);
+}
+
+static bool DaevaPassOnServerPacket(const BYTE* body, int length) {
+    if (!body || length < 8) return false;
+    const WORD wire = *(const WORD*)body;
+    if (wire != kDaevaPassSyncWire || *(const WORD*)(body + 3) != (WORD)~wire) return false;
+
+    const BYTE* p = body + 5;
+    const BYTE* end = body + length;
+    if (p + 3 > end) return true;
+
+    const uint8_t protoVer = p[0];
+    if (protoVer != 1) return true;
+    p += 1;
+
+    __try {
+        // 1. Patch BattlePassSeasonTable (stride 0x78)
+        if (p + 2 > end) return true;
+        const uint16_t seasonCount = *(const uint16_t*)p;
+        p += 2;
+        for (uint16_t i = 0; i < seasonCount; ++i) {
+            if (p + 40 > end) break;
+            const uint32_t seasonId      = *(const uint32_t*)(p + 0);
+            const uint32_t maxLv         = *(const uint32_t*)(p + 4);
+            const int64_t  passStartSec  = *(const int64_t*) (p + 8);
+            const int64_t  missionEndSec = *(const int64_t*) (p + 16);
+            const int64_t  rewardTimeSec = *(const int64_t*) (p + 24);
+            const int64_t  passEndSec    = *(const int64_t*) (p + 32);
+            p += 40;
+
+            BYTE* row = DpFindRecordById(s_dpSeasonTablePtr, 0x78, seasonId);
+            if (row) {
+                *(int32_t*)(row + 0x0C) = 0; // Pass_Type = 0 (unlocked normal tab, zero personal-pass gate)
+                *(int32_t*)(row + 0x10) = 0; // pass_type_new_return_user = 0 (visible to ALL players!)
+                *(int32_t*)(row + 0x14) = (int32_t)maxLv;
+                *(int32_t*)(row + 0x18) = 0; // Start_Limit_Lv = 0 (Level 1!)
+                *(int32_t*)(row + 0x1C) = 0; // Buy_Unlockpass_Quna = 0
+                *(int32_t*)(row + 0x20) = 0; // Buy_Exp_Quna = 0
+                *(int64_t*)(row + 0x28) = passStartSec;
+                *(int64_t*)(row + 0x30) = missionEndSec;
+                *(int64_t*)(row + 0x38) = rewardTimeSec;
+                *(int64_t*)(row + 0x40) = passEndSec;
+                *(int32_t*)(row + 0x60) = 0; // Kina_Cost = 0
+                *(int32_t*)(row + 0x64) = 0; // Quna_Cost = 0
+            }
+        }
+
+        // 2. Patch BattlePassRewardTable (stride 0x54)
+        if (p + 2 > end) return true;
+        const uint16_t rewardCount = *(const uint16_t*)p;
+        p += 2;
+        for (uint16_t i = 0; i < rewardCount; ++i) {
+            if (p + 44 > end) break;
+            const uint32_t rewardId     = *(const uint32_t*)(p + 0);
+            const uint32_t seasonId     = *(const uint32_t*)(p + 4);
+            const uint32_t passLevel    = *(const uint32_t*)(p + 8);
+            const uint32_t basicItem1   = *(const uint32_t*)(p + 12);
+            const uint32_t basicCount1  = *(const uint32_t*)(p + 16);
+            const uint32_t basicItem2   = *(const uint32_t*)(p + 20);
+            const uint32_t basicCount2  = *(const uint32_t*)(p + 24);
+            const uint32_t unlockItem1  = *(const uint32_t*)(p + 28);
+            const uint32_t unlockCount1 = *(const uint32_t*)(p + 32);
+            const uint32_t unlockItem2  = *(const uint32_t*)(p + 36);
+            const uint32_t unlockCount2 = *(const uint32_t*)(p + 40);
+            p += 44;
+
+            BYTE* row = DpFindRecordById(s_dpRewardTablePtr, 0x54, rewardId);
+            if (row) {
+                *(uint32_t*)(row + 0x08) = seasonId;
+                *(uint32_t*)(row + 0x0C) = passLevel;
+                // Layout verified @ Game.dll 0x4357DA: +0x14 + (race*4 + track*2 + slot)*8
+                for (int race = 0; race < 2; ++race) {
+                    const size_t baseOff = 0x14 + (size_t)(race * 4) * 8;
+                    *(uint32_t*)(row + baseOff + 0x00) = basicItem1;
+                    *(uint32_t*)(row + baseOff + 0x04) = basicCount1;
+                    *(uint32_t*)(row + baseOff + 0x08) = basicItem2;
+                    *(uint32_t*)(row + baseOff + 0x0C) = basicCount2;
+                    *(uint32_t*)(row + baseOff + 0x10) = unlockItem1;
+                    *(uint32_t*)(row + baseOff + 0x14) = unlockCount1;
+                    *(uint32_t*)(row + baseOff + 0x18) = unlockItem2;
+                    *(uint32_t*)(row + baseOff + 0x1C) = unlockCount2;
+                }
+            }
+        }
+
+        // 3. Patch ScheduledMissionEventTable (stride 0x210), ScheduledMissionActionTable (stride 0x430) & StringTable overrides
+        if (p + 2 > end) return true;
+        const uint16_t missionCount = *(const uint16_t*)p;
+        p += 2;
+
+        AcquireSRWLockExclusive(&s_brSyncDataLock);
+        BrSyncEnsureTables();
+        for (uint16_t i = 0; i < missionCount; ++i) {
+            if (p + 17 > end) break;
+            const uint32_t eventId     = *(const uint32_t*)(p + 0);
+            const uint32_t seasonId    = *(const uint32_t*)(p + 4);
+            const uint8_t  period      = p[8];
+            const uint32_t targetCount = *(const uint32_t*)(p + 9);
+            const uint32_t completeExp = *(const uint32_t*)(p + 13);
+            p += 17;
+
+            wchar_t titleW[160];
+            wchar_t descW[160];
+            if (!DpReadUtf16String(p, end, titleW, 160)) break;
+            if (!DpReadUtf16String(p, end, descW, 160)) break;
+
+            uint32_t missionActionId = eventId;
+            BYTE* evRow = DpFindRecordById(s_dpEventTablePtr, 0x210, eventId);
+            if (evRow) {
+                *(uint32_t*)(evRow + 0x10) = seasonId;
+                *(uint32_t*)(evRow + 0x14) = 1; // active = 1
+                *(uint32_t*)(evRow + 0x38) = (uint32_t)period;
+                *(uint32_t*)(evRow + 0x3C) = 1;  // minlevel = 1
+                *(uint32_t*)(evRow + 0x40) = 80; // maxlevel = 80
+                *(uint32_t*)(evRow + 0x48) = completeExp;
+                const uint32_t mid = *(const uint32_t*)(evRow + 0x20);
+                if (mid != 0) missionActionId = mid;
+            }
+
+            BYTE* actRow = DpFindRecordById(s_dpActionTablePtr, 0x430, missionActionId);
+            if (actRow) {
+                *(uint32_t*)(actRow + 0x18) = targetCount; // maxprogress
+                const uint32_t titleStrId = *(const uint32_t*)(actRow + 0x08);
+                const uint32_t descStrId  = *(const uint32_t*)(actRow + 0x0C);
+                const uint32_t indStrId   = *(const uint32_t*)(actRow + 0x10);
+                if (titleStrId != 0 && titleW[0] != 0) BrPutStringOverrideWLocked(titleStrId, titleW);
+                if (descStrId  != 0 && descW[0]  != 0) BrPutStringOverrideWLocked(descStrId,  descW);
+                if (indStrId   != 0 && descW[0]  != 0) BrPutStringOverrideWLocked(indStrId,   descW);
+            }
+        }
+        ReleaseSRWLockExclusive(&s_brSyncDataLock);
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+    }
+    return true; // Consumed custom SM_DAEVAPASS_SYNC packet
+}
+
+static void InstallDaevaPassSync(HMODULE hGame) {
+    if (!hGame) return;
+    if (!TryAcquireSRWLockExclusive(&s_dpInitLock)) return;
+    __try {
+        if (s_dpInstalled) __leave;
+        BYTE* base = (BYTE*)hGame;
+        auto dos = (PIMAGE_DOS_HEADER)base;
+        if (dos->e_magic != IMAGE_DOS_SIGNATURE || dos->e_lfanew <= 0 || dos->e_lfanew > 0x10000000) __leave;
+        auto nt = (PIMAGE_NT_HEADERS)(base + dos->e_lfanew);
+        if (nt->Signature != IMAGE_NT_SIGNATURE || nt->FileHeader.Machine != IMAGE_FILE_MACHINE_AMD64) __leave;
+
+        // 1. All 4 Daeva Pass CDataTable singletons in one unique registration block @ 0xA681A4
+        static const BYTE kTablesPat[] = {
+            0x48, 0x8D, 0x05, 0,0,0,0,  0x48, 0x89, 0x85, 0x08, 0x07, 0x00, 0x00,
+            0x48, 0x8D, 0x05, 0,0,0,0,  0x48, 0x89, 0x85, 0x28, 0x07, 0x00, 0x00,
+            0x48, 0x8D, 0x05, 0,0,0,0,  0x48, 0x89, 0x85, 0x48, 0x07, 0x00, 0x00,
+            0x48, 0x8D, 0x05, 0,0,0,0,  0x48, 0x89, 0x85, 0x68, 0x07, 0x00, 0x00
+        };
+        static const char kTablesMask[] =
+            "xxx????xxxxxxx"
+            "xxx????xxxxxxx"
+            "xxx????xxxxxxx"
+            "xxx????xxxxxxx";
+        static_assert(sizeof(kTablesMask) - 1 == sizeof(kTablesPat), "kTablesPat mask");
+        BYTE* tblSite = QunaFindUnique(base, nt, kTablesPat, kTablesMask, sizeof(kTablesPat));
+        if (tblSite) {
+            s_dpActionTablePtr = tblSite + 0  + 7 + *(int32_t*)(tblSite + 0  + 3);
+            s_dpEventTablePtr  = tblSite + 14 + 7 + *(int32_t*)(tblSite + 14 + 3);
+            s_dpSeasonTablePtr = tblSite + 28 + 7 + *(int32_t*)(tblSite + 28 + 3);
+            s_dpRewardTablePtr = tblSite + 42 + 7 + *(int32_t*)(tblSite + 42 + 3);
+        }
+
+        // 2. g_DataPoolBase @ 0x436B19
+        static const BYTE kPoolPat[] = {
+            0xFF, 0xC8, 0x41, 0x8B, 0xC8,
+            0x81, 0xE1, 0xFF, 0xFF, 0xFF, 0x0F,
+            0x48, 0x8D, 0x14, 0x40,
+            0x48, 0x8B, 0x05, 0,0,0,0,
+            0x48, 0x03, 0x0C, 0xD0,
+            0x8B, 0x46, 0x08,
+            0x4C, 0x6B, 0xC8, 0x78
+        };
+        static const char kPoolMask[] = "xxxxxxxxxxxxxxxxxx????xxxxxxxxxxx";
+        static_assert(sizeof(kPoolMask) - 1 == sizeof(kPoolPat), "kPoolPat mask");
+        BYTE* poolSite = QunaFindUnique(base, nt, kPoolPat, kPoolMask, sizeof(kPoolPat));
+        if (poolSite) {
+            s_dpDataPoolBaseAddr = (BYTE***)(poolSite + 15 + 7 + *(int32_t*)(poolSite + 15 + 3));
+        }
+
+        // 3. DlgBattlePass::Refresh @ 0x48B5A0
+        static const BYTE kRefreshPat[] = {
+            0x48, 0x89, 0x5C, 0x24, 0x10,
+            0x48, 0x89, 0x6C, 0x24, 0x18,
+            0x48, 0x89, 0x74, 0x24, 0x20,
+            0x57, 0x41, 0x56, 0x41, 0x57,
+            0x48, 0x83, 0xEC, 0x40,
+            0x48, 0x8B, 0x3D, 0,0,0,0,
+            0x45, 0x33, 0xFF,
+            0x48, 0x8B, 0xF1,
+            0x48, 0x8B, 0x1F,
+            0x48, 0x3B, 0xDF
+        };
+        static const char kRefreshMask[] = "xxxxxxxxxxxxxxxxxxxxxxxxxxx????xxxxxxxxxxxx";
+        static_assert(sizeof(kRefreshMask) - 1 == sizeof(kRefreshPat), "kRefreshPat mask");
+        BYTE* refreshFn = QunaFindUnique(base, nt, kRefreshPat, kRefreshMask, sizeof(kRefreshPat));
+
+        s_dpInstalled = true;
+        s_qunaServerPacketObserver4 = &DaevaPassOnServerPacket;
+
+        if (refreshFn) {
+            LONG err = DetourTransactionBegin();
+            if (err == NO_ERROR) {
+                err = DetourUpdateThread(GetCurrentThread());
+                if (err == NO_ERROR) {
+                    s_origDpRefresh = (DpRefreshFn)refreshFn;
+                    err = DetourAttach(&(PVOID&)s_origDpRefresh, HookDlgBattlePassRefresh);
+                }
+                if (err == NO_ERROR) err = DetourTransactionCommit();
+                else DetourTransactionAbort();
+            } else {
+                s_dpInstalled = false;
+            }
+        }
+        OutputDebugStringA("[DaevaPass] Live DB table sync + monetization cleanup installed.\n");
+    } __finally {
+        ReleaseSRWLockExclusive(&s_dpInitLock);
+    }
+}
+
+#else
+static void InstallDaevaPassSync(HMODULE) {}
+#endif

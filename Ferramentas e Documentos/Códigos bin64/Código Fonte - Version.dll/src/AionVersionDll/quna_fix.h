@@ -15,8 +15,28 @@ static volatile LONG64* s_qunaFree = nullptr;
 
 // Decrypted body: [H opcode][C][H checksum = ~opcode][payload]. S 0x11B travels as
 // ((0x11B + 0xC4) ^ 0xD4) = 0x10B; the payload is [H code][Q balance].
-static constexpr WORD kQunaBalanceOpcode = 0x10B;
-static constexpr int kQunaBalanceLength = 5 + 2 + 8;
+static constexpr WORD kQunaBalanceOpcode   = 0x10B;
+static constexpr int  kQunaBalanceLength   = 5 + 2 + 8;
+// S 0x0000 SM_VERSION_CHECK travels as ((0x00 + 0xC4) ^ 0xD4) = 0x0010; body[5]=status, body[6]=serverId.
+static constexpr WORD kVersionCheckOpcode  = 0x0010;
+
+// Connected GameServer ID detected early from SM_VERSION_CHECK (1=GameForge, 2=Remake, 3=BattleRoyale)
+static volatile LONG s_currentGameServerId = 0;
+static void (*s_onGameServerIdDetected)(int) = nullptr;
+
+// Callback fired whenever Quna balance is updated from S 0x11B so open UI dialogs (e.g., Aion Look) refresh immediately.
+static void (*s_qunaOnBalanceUpdated)(LONG64) = nullptr;
+
+static void QunaDetectGameServerId(const BYTE* body, int length) {
+    if (!body || length < 7) return;
+    const WORD opcode = *(const WORD*)body;
+    if (opcode != kVersionCheckOpcode || *(const WORD*)(body + 3) != (WORD)~opcode) return;
+    const int serverId = (int)body[6];
+    if (serverId > 0) {
+        InterlockedExchange(&s_currentGameServerId, serverId);
+        if (s_onGameServerIdDetected) s_onGameServerIdDetected(serverId);
+    }
+}
 
 static void QunaApplyBalance(const BYTE* body, int length) {
     if (!body || length < kQunaBalanceLength || !s_qunaPaid || !s_qunaFree) return;
@@ -27,18 +47,29 @@ static void QunaApplyBalance(const BYTE* body, int length) {
     // The emulator keeps a single balance, so all of it is shown as paid Quna.
     InterlockedExchange64(s_qunaPaid, balance);
     InterlockedExchange64(s_qunaFree, 0);
+    if (s_qunaOnBalanceUpdated) s_qunaOnBalanceUpdated(balance);
 }
 
-// Other fixes that need to see decrypted server packets (charge_fix.h) set this observer.
+// Other fixes that need to see decrypted server packets (charge_fix.h, battle-royale, daeva pass) set these observers.
+// Observers 2..4 return true if they consumed a custom server packet (so Game.dll does not dispatch it as unknown).
 static void (*s_qunaServerPacketObserver)(const BYTE*, int) = nullptr;
+static bool (*s_qunaServerPacketObserver2)(const BYTE*, int) = nullptr;
+static bool (*s_qunaServerPacketObserver3)(const BYTE*, int) = nullptr;
+static bool (*s_qunaServerPacketObserver4)(const BYTE*, int) = nullptr;
 
 static INT_PTR __fastcall QunaDispatchPacket(void* connection, int state, BYTE* body, int length) {
+    bool consumed = false;
     __try {
+        QunaDetectGameServerId(body, length);
         QunaApplyBalance(body, length);
         if (s_qunaServerPacketObserver) s_qunaServerPacketObserver(body, length);
+        if (s_qunaServerPacketObserver2) consumed = s_qunaServerPacketObserver2(body, length);
+        if (!consumed && s_qunaServerPacketObserver3) consumed = s_qunaServerPacketObserver3(body, length);
+        if (!consumed && s_qunaServerPacketObserver4) consumed = s_qunaServerPacketObserver4(body, length);
     }
     __except (EXCEPTION_EXECUTE_HANDLER) {
     }
+    if (consumed) return 0;
     return s_qunaDispatch(connection, state, body, length);
 }
 

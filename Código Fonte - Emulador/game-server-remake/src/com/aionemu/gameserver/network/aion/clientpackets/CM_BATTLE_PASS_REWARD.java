@@ -7,10 +7,17 @@ import com.aionemu.gameserver.network.aion.AionClientPacket;
 import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.services.player.BattlePassService;
 
+/**
+ * CM_BATTLE_PASS_REWARD (wire 0x018F, Game.dll 0x895290):
+ * [D seasonId][C getAllFlag][D level][D track]
+ */
 public class CM_BATTLE_PASS_REWARD extends AionClientPacket {
 
 	private int seasonId;
-	private int unk;
+	private int getAll;
+	private int targetLevel;
+	@SuppressWarnings("unused")
+	private int track;
 
 	public CM_BATTLE_PASS_REWARD(int opcode, State state, State... restStates) {
 		super(opcode, state, restStates);
@@ -23,9 +30,9 @@ public class CM_BATTLE_PASS_REWARD extends AionClientPacket {
 	@Override
 	protected void readImpl() {
 		this.seasonId = readD();
-		this.unk = readC();
-		readD();
-		readD();
+		this.getAll = readUC();
+		this.targetLevel = readD();
+		this.track = readD();
 	}
 
 	@Override
@@ -34,6 +41,6 @@ public class CM_BATTLE_PASS_REWARD extends AionClientPacket {
 		if (player == null || !player.isSpawned()) {
 			return;
 		}
-		BattlePassService.getInstance().onGetReward(player, this.seasonId);
+		BattlePassService.getInstance().onGetReward(player, this.seasonId, this.getAll != 0, this.targetLevel);
 	}
 }

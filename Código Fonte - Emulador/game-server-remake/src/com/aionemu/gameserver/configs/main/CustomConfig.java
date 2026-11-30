@@ -301,4 +301,34 @@ public class CustomConfig {
 	 */
 	@Property(key = "gameserver.securearea.ui.enable", defaultValue = "false")
 	public static boolean SECURE_AREA_UI_ENABLE;
+
+	/**
+	 * Allow free flight everywhere (removes fly zone / cooldown / FP consumption limits).
+	 */
+	@Property(key = "gameserver.freefly.enable", defaultValue = "true")
+	public static boolean FREE_FLY_EVERYWHERE;
+
+	/**
+	 * Free Modify Appearance & Change Gender edits with per-character DB cooldown.
+	 */
+	@Property(key = "gameserver.appearance.free_edit.enable", defaultValue = "true")
+	public static boolean FREE_APPEARANCE_EDIT_ENABLE;
+
+	@Property(key = "gameserver.appearance.cooldown_hours", defaultValue = "5")
+	public static int APPEARANCE_EDIT_COOLDOWN_HOURS;
+
+	/**
+	 * Database-backed Aion Look [SHIFT+R -> SHOP] rotation parameters (identical across all GameServers).
+	 */
+	@Property(key = "gameserver.aionlook.shop.rotation_hours", defaultValue = "12")
+	public static int AIONLOOK_SHOP_ROTATION_HOURS;
+
+	@Property(key = "gameserver.aionlook.shop.skins_per_rotation", defaultValue = "15")
+	public static int AIONLOOK_SHOP_SKINS_PER_ROTATION;
+
+	@Property(key = "gameserver.aionlook.shop.candies_per_rotation", defaultValue = "5")
+	public static int AIONLOOK_SHOP_CANDIES_PER_ROTATION;
+
+	@Property(key = "gameserver.aionlook.shop.pets_per_rotation", defaultValue = "5")
+	public static int AIONLOOK_SHOP_PETS_PER_ROTATION;
 }

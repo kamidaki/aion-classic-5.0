@@ -174,9 +174,15 @@ public class AccountController {
 
 		Account account = loadAccount(accountName);
 
-		// Try to create new account
+		// Try to create new account (rate-limited to max 3/day per IP, MAC, HDD serial & Machine ID)
 		if (account == null && Config.ACCOUNT_AUTO_CREATION && accountName != null && !accountName.isEmpty()) {
+			if (!AccountCreationGuard.canAutoCreate(connection.getIP(), accountName)) {
+				return AionAuthResponse.STR_L2AUTH_S_ACCOUNT_LOAD_FAIL;
+			}
 			account = createAccount(accountName, password);
+			if (account != null) {
+				AccountCreationGuard.recordCreated(account.getId(), account.getName(), connection.getIP());
+			}
 		}
 
 		// if account not found and not created

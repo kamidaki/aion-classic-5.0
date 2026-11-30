@@ -1,5 +1,7 @@
 package com.aionemu.gameserver.network.aion.serverpackets;
 
+import java.util.Map;
+
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.player.battlePass.BattlePassReward;
 import com.aionemu.gameserver.model.gameobjects.player.battlePass.BattlePassSeason;
@@ -9,15 +11,15 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 
 /**
  * S_BATTLEPASS_LIST (0x0117) - 2 bytes count + 232 bytes per season (wire verified).
+ * Always sends passType = 2 (100% unlocked for all players — zero VIP/Premium distinction)
+ * and writes reward claim flags in strict level order (1..100).
  */
 public class S_BATTLEPASS_LIST extends AionServerPacket {
 
-	private final Player player;
 	private final PlayerBattlePass pass;
 
 	public S_BATTLEPASS_LIST(Player player) {
-		this.player = player;
-		this.pass = player.getPlayerBattlePass();
+		this.pass = player != null ? player.getPlayerBattlePass() : null;
 	}
 
 	@Override
@@ -28,11 +30,11 @@ public class S_BATTLEPASS_LIST extends AionServerPacket {
 		}
 
 		writeH(this.pass.getBattlePassSeason().size());
-		int passType = (this.player.getAccount() != null && this.player.getAccount().getMembership() == 2) ? 2 : 1;
+		final int passType = 2; // 100% unlocked for EVERY player
 
 		for (BattlePassSeason season : this.pass.getBattlePassSeason().values()) {
 			writeD(season != null ? season.getId() : 0);
-			writeD(1);
+			writeD(1); // active
 			writeD(passType);
 			writeD(season != null ? season.getLevel() : 1);
 			writeD(season != null ? (int) season.getExp() : 0);
@@ -40,20 +42,12 @@ public class S_BATTLEPASS_LIST extends AionServerPacket {
 			writeD(0);
 			writeD(0);
 
-			int writtenRewardBytes = 0;
-			if (season != null && season.getRewards() != null) {
-				for (BattlePassReward reward : season.getRewards().values()) {
-					if (writtenRewardBytes + 2 > 200)
-						break;
-					writeC(reward.isRewarded() ? 1 : 0);
-					writeC(reward.isUnlockReward() ? 1 : 0);
-					writtenRewardBytes += 2;
-				}
-			}
-			if (writtenRewardBytes < 200) {
-				writeB(new byte[200 - writtenRewardBytes]);
+			Map<Integer, BattlePassReward> rewards = season != null ? season.getRewards() : null;
+			for (int lv = 1; lv <= 100; lv++) {
+				BattlePassReward r = rewards != null ? rewards.get(lv) : null;
+				writeC(r != null && r.isRewarded() ? 1 : 0);
+				writeC(r != null && r.isUnlockReward() ? 1 : 0);
 			}
 		}
 	}
 }
-

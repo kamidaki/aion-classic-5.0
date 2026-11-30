@@ -90,6 +90,7 @@ public final class QunaService {
 			PacketSendUtility.sendPacket(player, new SM_QUNA(code, balance));
 			if (usedMessage)
 				PacketSendUtility.sendPacket(player, new SM_SYSTEM_MESSAGE(MSG_USED_QUNA, String.valueOf(amount)));
+			BattlePassService.getInstance().onSpendQuna(player, amount);
 			log.info("Quna: {} (conta {}) gastou {}, saldo {}", player.getName(), accountId, amount, balance);
 			return true;
 		} catch (Exception e) {

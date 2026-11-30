@@ -1,23 +1,30 @@
 package com.aionemu.gameserver.model.gameobjects.player.battlePass;
 
-import com.aionemu.gameserver.dataholders.DataManager;
-import com.aionemu.gameserver.model.templates.battle_pass.BattlePassSeasonTemplate;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
+import com.aionemu.gameserver.dataholders.DataManager;
+import com.aionemu.gameserver.model.templates.battle_pass.BattlePassSeasonTemplate;
+
 public class BattlePassSeason {
 
-	private int id;
+	private final int id;
 	private int level;
 	private long exp;
-	private BattlePassSeasonTemplate template;
+	private final int maxLevel;
+	private final BattlePassSeasonTemplate template;
 	Map<Integer, BattlePassReward> rewards = new ConcurrentHashMap<>();
 
 	public BattlePassSeason(int id, int level, long exp) {
+		this(id, level, exp, 0);
+	}
+
+	public BattlePassSeason(int id, int level, long exp, int maxLevel) {
 		this.id = id;
 		this.level = level;
 		this.exp = exp;
-		this.template = DataManager.BATTLE_PASS_DATA.getSeasonById(this.id);
+		this.template = DataManager.BATTLE_PASS_DATA != null ? DataManager.BATTLE_PASS_DATA.getSeasonById(this.id) : null;
+		this.maxLevel = maxLevel > 0 ? maxLevel : (this.template != null ? this.template.getMaxLevel() : 40);
 	}
 
 	public int getId() {
@@ -30,6 +37,10 @@ public class BattlePassSeason {
 
 	public long getExp() {
 		return exp;
+	}
+
+	public int getMaxLevel() {
+		return maxLevel;
 	}
 
 	public void setLevel(int level) {

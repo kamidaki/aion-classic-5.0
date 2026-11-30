@@ -226,6 +226,9 @@ public class PlayerController extends CreatureController<Player> {
 	 * Called when leaving a fly zone (like citadel of verteron) or a fly map (like the abyss).
 	 */
 	public void onLeaveFlyArea() {
+		if (com.aionemu.gameserver.configs.main.CustomConfig.FREE_FLY_EVERYWHERE) {
+			return;
+		}
 		Player player = getOwner();
 		if (!player.hasAccess(AdminConfig.FREE_FLIGHT)) {
 			if (player.isInFlyingState()) {
@@ -299,6 +302,10 @@ public class PlayerController extends CreatureController<Player> {
 		}
 
 		// Release summon
+		com.aionemu.gameserver.services.player.BattlePassService.getInstance().onPlayerDeath(player);
+		if (master instanceof Player killer && !killer.equals(player)) {
+			com.aionemu.gameserver.services.player.BattlePassService.getInstance().onKillPlayer(killer, player);
+		}
 		Summon summon = player.getSummon();
 		if (summon != null)
 			SummonsService.release(summon, UnsummonType.MASTER_DEATH);

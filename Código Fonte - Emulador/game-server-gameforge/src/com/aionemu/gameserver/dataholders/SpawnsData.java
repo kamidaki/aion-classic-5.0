@@ -64,7 +64,26 @@ public class SpawnsData {
 
 	void afterUnmarshal(Unmarshaller u, Object parent) {
 		if (templates != null) {
+			// Process non-custom base spawn maps first, then custom/New overrides so New/ deletions always win
+			List<SpawnMap> baseMaps = new ArrayList<>();
+			List<SpawnMap> customMaps = new ArrayList<>();
 			for (SpawnMap map : templates) {
+				boolean hasCustom = map.getSpawns() != null && map.getSpawns().stream().anyMatch(s -> s.isCustom() && s.getEventTemplate() == null);
+				if (hasCustom) {
+					customMaps.add(map);
+				} else {
+					baseMaps.add(map);
+				}
+			}
+			for (SpawnMap map : baseMaps) {
+				addRegularSpawns(map);
+				addBaseSpawns(map);
+				addRiftSpawns(map);
+				addSiegeSpawns(map);
+				addVortexSpawns(map);
+				addMercenarySpawns(map);
+			}
+			for (SpawnMap map : customMaps) {
 				addRegularSpawns(map);
 				addBaseSpawns(map);
 				addRiftSpawns(map);
@@ -221,6 +240,44 @@ public class SpawnsData {
 		return mercenarySpawns.get(id);
 	}
 
+	/**
+	 * Builds the canonical ASCII English filename matching the main spawns/Npcs/ folder
+	 * (e.g. {@code 800040000_Tiamaranta_Mesa.xml}) instead of localized/accented Portuguese names.
+	 */
+	public static String buildCanonicalSpawnFileName(int worldId, String englishMapName) {
+		String clean = englishMapName == null ? "" : java.text.Normalizer.normalize(englishMapName, java.text.Normalizer.Form.NFD)
+			.replaceAll("\\p{M}+", "")
+			.trim()
+			.replaceAll("[^A-Za-z0-9]+", "_")
+			.replaceAll("^_+|_+$", "");
+		return clean.isEmpty() ? (worldId + ".xml") : (worldId + "_" + clean + ".xml");
+	}
+
+	/**
+	 * Resolves an existing spawn file in {@code newDir} using canonical English name first,
+	 * then falling back to any {@code <worldId>_*.xml} or {@code <worldId>.xml} prefix match.
+	 */
+	public static File findExistingNewSpawnFile(File newDir, int worldId, String canonicalName) {
+		File canonical = new File(newDir, canonicalName);
+		if (canonical.isFile()) {
+			return canonical;
+		}
+		if (newDir == null || !newDir.isDirectory()) {
+			return null;
+		}
+		String prefix = worldId + "_";
+		String exact = worldId + ".xml";
+		File[] matches = newDir.listFiles((dir, name) -> {
+			String lower = name.toLowerCase(Locale.ROOT);
+			return lower.endsWith(".xml") && (lower.startsWith(prefix) || lower.equals(exact));
+		});
+		if (matches != null && matches.length > 0) {
+			Arrays.sort(matches, Comparator.comparing(File::getName, String.CASE_INSENSITIVE_ORDER));
+			return matches[0];
+		}
+		return null;
+	}
+
 	public synchronized boolean saveSpawn(VisibleObject visibleObject, boolean delete) {
 		SpawnTemplate spawn = visibleObject.getSpawn();
 		if (spawn == null) // some objects like house objects have no spawn template
@@ -232,15 +289,20 @@ public class SpawnsData {
 		if (spawn.isTemporarySpawn()) // spawn start and end times of temporary world spawns (shugos, agrints, ...) would get lost
 			return false;
 
+		int worldId = visibleObject.getWorldId();
 		String folder = "./data/static_data/spawns/" + getRelativePath(visibleObject);
-		String fileName = visibleObject.getWorldId() + "_" + visibleObject.getPosition().getWorldMapInstance().getParent().getName().replace(' ', '_')
-			+ ".xml";
-		File xml = new File(folder + "/New/" + fileName);
+		String englishName = visibleObject.getPosition().getWorldMapInstance().getParent().getNameEn();
+		String fileName = buildCanonicalSpawnFileName(worldId, englishName);
+		File newDir = new File(folder + "/New");
+		File xml = new File(newDir, fileName);
+		File existingFile = findExistingNewSpawnFile(newDir, worldId, fileName);
 		String schema = "./data/static_data/spawns/spawns.xsd";
-		SpawnsData data = xml.isFile() ? JAXBUtil.deserialize(xml, SpawnsData.class, schema) : new SpawnsData();
-		SpawnMap spawnMap = data.getTemplates().stream().filter(m -> m.getMapId() == visibleObject.getWorldId()).findFirst().orElse(null);
+		SpawnsData data = (existingFile != null && existingFile.isFile())
+			? JAXBUtil.deserialize(existingFile, SpawnsData.class, schema)
+			: new SpawnsData();
+		SpawnMap spawnMap = data.getTemplates().stream().filter(m -> m.getMapId() == worldId).findFirst().orElse(null);
 		if (spawnMap == null) {
-			spawnMap = new SpawnMap(visibleObject.getWorldId());
+			spawnMap = new SpawnMap(worldId);
 			data.getTemplates().add(spawnMap);
 		}
 		Spawn oldGroup = findSpawnTemplate(spawnMap, spawn, delete); // find in new file
@@ -279,6 +341,13 @@ public class SpawnsData {
 		}
 		try {
 			Files.writeString(xml.toPath(), JAXBUtil.serialize(data, schema));
+			// If we migrated from a legacy/localized filename, remove the stale duplicate
+			if (existingFile != null && !existingFile.getName().equals(xml.getName()) && existingFile.isFile()) {
+				try {
+					Files.deleteIfExists(existingFile.toPath());
+				} catch (IOException ignored) {
+				}
+			}
 		} catch (Exception e) {
 			log.error("Could not save XML file!", e);
 			return false;
@@ -293,11 +362,14 @@ public class SpawnsData {
 	}
 
 	private Spawn loadSpawnsFromTemplateFiles(String folder, String schema, SpawnTemplate spawn, boolean exactMatch) {
-		AtomicReference<Spawn> match = new AtomicReference<>();
 		Path folderPath = Paths.get(folder);
 		if (!Files.exists(folderPath)) {
 			return null;
 		}
+		String worldPrefix = spawn.getWorldId() + "_";
+		String worldExact = spawn.getWorldId() + ".xml";
+		List<Path> prefixMatches = new ArrayList<>();
+		List<Path> otherMatches = new ArrayList<>();
 		try {
 			Files.walkFileTree(folderPath, new SimpleFileVisitor<>() {
 
@@ -311,20 +383,14 @@ public class SpawnsData {
 
 				@Override
 				public FileVisitResult visitFile(Path file, BasicFileAttributes attrs) {
-					if (attrs.isRegularFile() && file.toString().toLowerCase().endsWith(".xml")) {
-						try {
-							SpawnsData fileData = JAXBUtil.deserialize(file.toFile(), SpawnsData.class, schema);
-							if (fileData != null && fileData.getTemplates() != null) {
-								for (SpawnMap spawnMap : fileData.getTemplates()) {
-									Spawn s = findSpawnTemplate(spawnMap, spawn, exactMatch);
-									if (s != null) {
-										match.set(s);
-										return FileVisitResult.TERMINATE;
-									}
-								}
+					if (attrs.isRegularFile()) {
+						String name = file.getFileName().toString().toLowerCase(Locale.ROOT);
+						if (name.endsWith(".xml")) {
+							if (name.startsWith(worldPrefix) || name.equals(worldExact)) {
+								prefixMatches.add(file);
+							} else {
+								otherMatches.add(file);
 							}
-						} catch (Exception e) {
-							log.warn("Could not deserialize spawn template file: " + file, e);
 						}
 					}
 					return FileVisitResult.CONTINUE;
@@ -333,7 +399,24 @@ public class SpawnsData {
 		} catch (IOException e) {
 			log.error("Error reading spawn template files from folder: " + folder, e);
 		}
-		return match.get();
+		for (List<Path> batch : List.of(prefixMatches, otherMatches)) {
+			for (Path file : batch) {
+				try {
+					SpawnsData fileData = JAXBUtil.deserialize(file.toFile(), SpawnsData.class, schema);
+					if (fileData != null && fileData.getTemplates() != null) {
+						for (SpawnMap spawnMap : fileData.getTemplates()) {
+							Spawn s = findSpawnTemplate(spawnMap, spawn, exactMatch);
+							if (s != null) {
+								return s;
+							}
+						}
+					}
+				} catch (Exception e) {
+					log.warn("Could not deserialize spawn template file: " + file, e);
+				}
+			}
+		}
+		return null;
 	}
 
 	private Spawn findSpawnTemplate(SpawnMap spawnMap, SpawnTemplate spawn, boolean exactMatch) {

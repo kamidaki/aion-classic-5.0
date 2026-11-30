@@ -35,8 +35,8 @@ public class DatabaseCleaningService {
 			log.warn("DatabaseCleaningService: running from thread [{}] (id: {})", Thread.currentThread().getName(), Thread.currentThread().threadId());
 		}
 
-		if (CleaningConfig.MIN_ACCOUNT_INACTIVITY_DAYS <= 30)
-			throw new IllegalArgumentException("The configured days for database cleaning is too low. For safety reasons the service will only execute with periods over 30 days");
+		if (CleaningConfig.MIN_ACCOUNT_INACTIVITY_DAYS < 30)
+			throw new IllegalArgumentException("The configured days for database cleaning is too low. For safety reasons the service requires at least 30 days");
 
 		List<PlayerDAO.PlayerAndLegionInfo> players = PlayerDAO.getPlayersOnInactiveAccounts(toMaxExp(CleaningConfig.MAX_DELETABLE_CHAR_LEVEL), CleaningConfig.MIN_ACCOUNT_INACTIVITY_DAYS);
 		if (players.isEmpty()) {
@@ -54,6 +54,9 @@ public class DatabaseCleaningService {
 	private static long toMaxExp(int charLevel) {
 		File xml = new File("./data/static_data/player_experience_table.xml"); // fast unmarshal to avoid loading whole static data before
 		PlayerExperienceTable pxt = JAXBUtil.deserialize(xml, PlayerExperienceTable.class, "./data/static_data/static_data.xsd");
+		if (charLevel <= 0 || charLevel + 1 > pxt.getMaxLevel()) {
+			return Long.MAX_VALUE;
+		}
 		return pxt.getStartExpForLevel(charLevel + 1) - 1;
 	}
 

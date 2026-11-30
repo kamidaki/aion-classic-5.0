@@ -37,6 +37,8 @@ static ChargeSendPacket s_chargeSend = nullptr;
 // Other fixes that rewrite outgoing packets (globaltrade_fix.h) set this filter: it returns true when it
 // handled the packet itself, with the result of the send in *result.
 static bool (*s_chargeSendFilter)(void*, BYTE*, int, INT_PTR*) = nullptr;
+// Battle Royale outgoing packet filter (runs first when connected to Battle Royale GameServer).
+static bool (*s_chargeSendFilterBr)(void*, BYTE*, int, INT_PTR*) = nullptr;
 
 static constexpr WORD kChargeUseSkillWire = (0x21 + 0xC4) ^ 0x36;
 // The Live 5.8 opcode of C_FIRE_CHARGE_SKILL (234, wire 0x198) is, in the 5.0 client, the hair slot
@@ -173,6 +175,7 @@ static void __fastcall ChargeRequestActionHook(void* player, int action, int id,
 
 static INT_PTR __fastcall ChargeSendPacketHook(void* connection, BYTE* body, int length) {
     __try {
+        if (connection) s_chargeConnection = connection;
         if (body && length >= 9 && *(const WORD*)(body + 2) == kChargeUseSkillWire) {
             if (!s_chargeTableRead) ChargeReadTable();
             s_chargeConnection = connection;
@@ -188,6 +191,10 @@ static INT_PTR __fastcall ChargeSendPacketHook(void* connection, BYTE* body, int
         }
     }
     __except (EXCEPTION_EXECUTE_HANDLER) {
+    }
+    if (s_chargeSendFilterBr) {
+        INT_PTR result = 0;
+        if (s_chargeSendFilterBr(connection, body, length, &result)) return result;
     }
     if (s_chargeSendFilter) {
         INT_PTR result = 0;
