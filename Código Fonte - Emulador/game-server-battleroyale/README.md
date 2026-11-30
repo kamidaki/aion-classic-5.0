@@ -1,7 +1,10 @@
 # Aion Classic 5.0 — GameServer Battle Royale (Código-Fonte)
 
-> **Status Atual:** Reestruturação arquitetural concluída e validada em inicialização real (`Aion Classic - EMULADOR.exe`).  
-> **Escopo:** Infraestrutura enxuta, isolada e preparada exclusivamente para o desenvolvimento futuro do modo **Battle Royale** com o mapa inicial **Tiamaranta Mesa (`800040000` / `LDF4b`)**. Nenhuma mecânica de gameplay Battle Royale foi implementada nesta etapa.
+> [!IMPORTANT]
+> **Aviso de Desenvolvimento Privado:** A partir deste ponto, **todo o desenvolvimento do modo Battle Royale seguirá de forma privada**. Tanto o diretório de código-fonte (`Código Fonte - Emulador/game-server-battleroyale/`) quanto o diretório do produto final (`Emulador - Produto Final/GameServer-BattleRoyale/`) foram adicionados ao `.gitignore` do repositório público e removidos do rastreamento ativo no GitHub, mantendo apenas este `README.md` público. Nenhuma nova alteração, recurso ou atualização deste servidor será enviada ao repositório público no GitHub (a base arquitetural inicial reestruturada permanece apenas no histórico de commits anteriores).
+
+> **Status Atual:** Reestruturação arquitetural concluída e validada em inicialização real (`Aion Classic - EMULADOR.exe`). Desenvolvimento contínuo do modo **Battle Royale** em andamento de forma **privada**.  
+> **Escopo da Base Estrutural:** Infraestrutura enxuta, isolada e preparada exclusivamente para o desenvolvimento do modo **Battle Royale** com o mapa inicial **Tiamaranta Mesa (`800040000` / `LDF4b`)**.
 
 ---
 

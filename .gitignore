@@ -121,3 +121,9 @@ Ferramentas e Documentos/Patch final - Client 5.0/bin32/
 Ferramentas e Documentos/Patch final - Client 5.0/bin64/Aion.bin
 Ferramentas e Documentos/Patch final - Client 5.0/data/dump/
 *.dmp
+
+# 10. GameServer Battle Royale (Desenvolvimento Privado — apenas README.md público)
+/Código Fonte - Emulador/game-server-battleroyale/*
+!/Código Fonte - Emulador/game-server-battleroyale/README.md
+/Emulador - Produto Final/GameServer-BattleRoyale/*
+!/Emulador - Produto Final/GameServer-BattleRoyale/README.md
