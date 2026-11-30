@@ -14,10 +14,10 @@ Este diretório contém a versão compilada, enxuta e pronta para execução do 
 
 ## 2. Diferenças em Relação ao GameServer Convencional do Aion
 
-- **Modo dedicado:** não executa sistemas de progressão MMO convencionais (quests, instâncias PvE, sieges, crafting, gather, legiões, lojas de NPCs, teleporters convencionais, world raids, auto-group).
+- **Modo dedicado:** não executa sistemas de progressão MMO convencionais (quests, instâncias PvE, sieges, crafting, gather, legiões, housing/vilas Oriel-Pernon, lojas de NPCs, teleporters convencionais, world raids, auto-group).
 - **Mapa único ativo por padrão:** carrega exclusivamente os mapas definidos em `config/main/world.properties` (`gameserver.world.enabled_maps = tiamaranta_mesa`), em vez dos 151 mapas do mundo completo.
-- **Volume drasticamente reduzido:** todos os arquivos físicos (`.geo`, `.png`, `.nav`, `*-path.dat`) e XMLs de spawn dos 150 mapas desativados foram removidos fisicamente do produto final (~887 MB economizados em ativos de mapas; diretório publicado limpo com **514 arquivos / ~247 MB** antes do cache em tempo de execução).
-- **Boot rápido e baixo uso de memória:** inicialização a frio completa em **17 segundos** (incluindo merge e validação XSD do `static_data.xml`), consumindo apenas **276 MiB** de heap dentro da alocação configurada de **1 GB mínimo / 6 GB máximo**.
+- **Volume drasticamente reduzido:** todos os arquivos físicos (`.geo`, `.png`, `.nav`, `*-path.dat`) e XMLs de spawn dos 150 mapas desativados foram removidos fisicamente do produto final (~887 MB economizados em ativos de mapas; diretório publicado limpo com ~500 arquivos / ~247 MB antes do cache em tempo de execução).
+- **Boot rápido e baixo uso de memória:** inicialização a frio completa em **15 segundos** (incluindo merge e validação XSD do `static_data.xml`), consumindo apenas **276 MiB** de heap dentro da alocação configurada de **1 GB mínimo / 6 GB máximo**.
 - **Isolamento operacional:** no arquivo `../Config/config.json`, apenas `chat`, `login` e `battleroyale` ficam habilitados; `gameforge` e `remake` permanecem desativados e intocados.
 
 ---
@@ -63,7 +63,7 @@ GameServer-BattleRoyale/
 │   │   └── 800040000.nav                  # NavMesh Recast/Detour de Tiamaranta Mesa
 │   ├── native-path/
 │   │   └── 800040000_ldf4b/ldf4b-path.dat # Dados nativos CryEngine de Tiamaranta Mesa
-│   ├── handlers/                          # 198 handlers Java dinâmicos preservados
+│   ├── handlers/                          # 193 handlers Java dinâmicos preservados
 │   └── static_data/
 │       ├── world_maps.xml                 # Catálogo completo dos 151 mapas (para validação e ativação futura)
 │       ├── spawns/Npcs/                   # Apenas 800040000_Tiamaranta_Mesa.xml e 800040000_Tiamaranta_Mesa_Baus.xml
@@ -82,6 +82,7 @@ GameServer-BattleRoyale/
 
 Foram removidos permanentemente do código, dos handlers e dos dados estáticos publicados:
 
+- Sistema completo de Housing e Vilas Oriel/Pernon (casas, estúdios, construção, decoração, móveis/objetos, scripts, leilão de casas, aluguel/manutenção, `ButlerAI`/`HouseSignAI`/`HouseGateAI`/`StudioPortalAI`/`FriendPortalAI`, `TownService`, `data/static_data/housing`, `data/static_data/town_spawns`, `config/main/housing.properties`, appender `HOUSE_AUCTION_LOG`);
 - Instâncias convencionais (`data/handlers/instance`, `data/handlers/ai/instance`, `instance_cooltimes`, `instance_exits`, `instance_bonusattrs`, `instance_buffs`);
 - Quests/missões (`data/handlers/quest`, `data/handlers/ai/quests`, `quest_data`, `quest_script`);
 - Auto Group (`auto_group`), Arena/Harmony/Dredgion legados;
@@ -100,7 +101,7 @@ Foram removidos permanentemente do código, dos handlers e dos dados estáticos 
 - Rede Aion Classic 5.0 (`NioServer`, porta `7779`), autenticação via `LoginServer`, integração com `ChatServer`, `GeoIPFilterService`, Cloud Control API (`127.0.0.1:17779`);
 - Infraestrutura genérica de instâncias de mapas (`World`, `WorldMap`, `WorldMapInstance`, `WorldMapInstanceFactory`, `InstanceService`, `InstanceEngine`, `GeneralInstanceHandler`) e `TeleportService.teleportTo(...)`;
 - Entidades, jogadores, combate, habilidades (`12.532` skills, `37.985` skill learn, `409` motion times), itens (`79.671` templates), NPCs (`39.019` templates), drop rules, efeitos e animações;
-- Física e movimentação: `GeoService`/`GeoWorldLoader` (`19.337` meshes e `18.152` entidades carregadas em Tiamaranta Mesa), `NavService` (Recast/Detour sob demanda), `PathDatService` (`ldf4b-path.dat`), `SpawnEngine`, `AIEngine` (`89` handlers), `ChatProcessor` (`107` comandos).
+- Física e movimentação: `GeoService`/`GeoWorldLoader` (`19.337` meshes e `18.152` entidades carregadas em Tiamaranta Mesa), `NavService` (Recast/Detour sob demanda), `PathDatService` (`ldf4b-path.dat`), `SpawnEngine`, `AIEngine` (`84` handlers), `ChatProcessor` (`107` comandos).
 
 ---
 

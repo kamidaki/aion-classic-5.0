@@ -19,7 +19,6 @@ import com.aionemu.gameserver.geoEngine.scene.DespawnableNode.DespawnableType;
 import com.aionemu.gameserver.geoEngine.scene.Geometry;
 import com.aionemu.gameserver.geoEngine.scene.Node;
 import com.aionemu.gameserver.geoEngine.scene.Spatial;
-import com.aionemu.gameserver.model.house.HouseDoorState;
 import com.aionemu.gameserver.geoEngine.utils.TempVars;
 import com.aionemu.gameserver.world.RegionUtil;
 import com.aionemu.gameserver.world.WorldMapType;
@@ -383,21 +382,6 @@ public class GeoMap extends Node {
 		if (node != null) {
 			node.setActive(instanceId, false);
 		}
-	}
-
-	public void updateTownToLevel(int townId, int level) {
-		if (despawnableTownObjects.containsKey(townId) && !despawnableTownObjects.get(townId).isEmpty()) {
-			for (DespawnableNode despawnableNode : despawnableTownObjects.get(townId)) {
-				int levelBitMask = 1 << (level - 1);
-				despawnableNode.setActive(1, (despawnableNode.levelBitMask & levelBitMask) != 0);
-			}
-		}
-	}
-
-	public void setHouseDoorState(int instanceId, int houseAddress, HouseDoorState state) {
-		DespawnableNode houseDoor = despawnableHouseDoors.get(houseAddress);
-		if (houseDoor != null)
-			houseDoor.setActive(instanceId, state != HouseDoorState.OPEN);
 	}
 
 	public void setDoorState(int instanceId, int doorId, boolean open) {

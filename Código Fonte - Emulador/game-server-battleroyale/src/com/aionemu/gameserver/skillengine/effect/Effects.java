@@ -26,7 +26,7 @@ public class Effects {
 		PROCSPHEALINSTANT, RANDOMMOVELOC, REBIRTH, RECALLINSTANT, REFLECTOR, RESURRECT, RESURRECTBASE, RESURRECTPOSITIONAL, RETURN, RETURNPOINT, RIDEROBOT,
 		SANCTUARY, SEARCH, SHAPECHANGE, SHIELD, SHIELDMASTERY, SIGNET, SKILLLAUNCHER, SPHEALINSTANT, STATBOOST, STATSYNERGY, STATUP, SUBTYPEBOOSTRESIST,
 		SUBTYPEEXTENDDURATION, SUMMON,
-		SUMMONBINDINGGROUPGATE, SUMMONFUNCTIONALNPC, SUMMONGROUPGATE, SUMMONHOMING, SUMMONHOUSEGATE, SUMMONSERVANT, SUMMONSKILLAREA, SUMMONTOTEM,
+		SUMMONBINDINGGROUPGATE, SUMMONFUNCTIONALNPC, SUMMONGROUPGATE, SUMMONHOMING, SUMMONSERVANT, SUMMONSKILLAREA, SUMMONTOTEM,
 		SUMMONTRAP, SUPPORTEVENT, SWITCHHOSTILE, SWITCHHPMP, WEAPONSTATBOOST, WEAPONSTATUP, WEAPONDUAL, WEAPONMASTERY, XPBOOST);
 
 	@XmlElements({ @XmlElement(name = "root", type = RootEffect.class), @XmlElement(name = "buf", type = BufEffect.class),
@@ -111,7 +111,6 @@ public class Effects {
 		@XmlElement(name = "disease", type = DiseaseEffect.class), @XmlElement(name = "boostspellattack", type = BoostSpellAttackEffect.class),
 		@XmlElement(name = "noresurrectpenalty", type = NoResurrectPenaltyEffect.class), @XmlElement(name = "hipass", type = HiPassEffect.class),
 		@XmlElement(name = "nodeathpenalty", type = NoDeathPenaltyEffect.class), @XmlElement(name = "caseheal", type = CaseHealEffect.class),
-		@XmlElement(name = "summonhousegate", type = SummonHouseGateEffect.class),
 		@XmlElement(name = "summonbindinggroupgate", type = SummonBindingGroupGateEffect.class),
 		@XmlElement(name = "procvphealinstant", type = ProcVPHealInstantEffect.class), @XmlElement(name = "convertheal", type = ConvertHealEffect.class),
 		@XmlElement(name = "sanctuary", type = SanctuaryEffect.class), @XmlElement(name = "subtypeboostresist", type = SubTypeBoostResistEffect.class),

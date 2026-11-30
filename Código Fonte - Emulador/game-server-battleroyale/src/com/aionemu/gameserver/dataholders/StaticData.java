@@ -176,29 +176,14 @@ public class StaticData {
 	@XmlElement(name = "polymorph_panels")
 	public PanelSkillsData panelSkillsData;
 
-	@XmlElement(name = "housing_objects")
-	public HousingObjectData housingObjectData;
-
 	@XmlElement(name = "portal_locs")
 	public PortalLocData portalLocData;
 
 	@XmlElement(name = "portal_templates2")
 	public Portal2Data portalTemplate2;
 
-	@XmlElement(name = "house_lands")
-	public HouseData houseData;
-
-	@XmlElement(name = "buildings")
-	public HouseBuildingData houseBuildingData;
-
-	@XmlElement(name = "house_parts")
-	public HousePartsData housePartsData;
-
 	@XmlElement(name = "curing_objects")
 	public CuringObjectsData curingObjectsData;
-
-	@XmlElement(name = "house_npcs")
-	public HouseNpcsData houseNpcsData;
 
 	@XmlElement(name = "assembly_items")
 	public AssemblyItemsData assemblyItemData;
@@ -208,9 +193,6 @@ public class StaticData {
 
 	@XmlElement(name = "material_templates")
 	public MaterialData materiaData;
-
-	@XmlElement(name = "town_spawns_data")
-	public TownSpawnsData townSpawnsData;
 
 	@XmlElement(name = "skill_charge")
 	public SkillChargeData skillChargeData;
@@ -296,15 +278,9 @@ public class StaticData {
 		if (roadData == null) roadData = new RoadData();
 		if (flyPath == null) flyPath = new FlyPathData();
 		if (windstreamsData == null) windstreamsData = new WindstreamData();
-		if (housingObjectData == null) housingObjectData = new HousingObjectData();
 		if (portalLocData == null) portalLocData = new PortalLocData();
 		if (portalTemplate2 == null) portalTemplate2 = new Portal2Data();
-		if (houseData == null) houseData = new HouseData();
-		if (houseBuildingData == null) houseBuildingData = new HouseBuildingData();
-		if (housePartsData == null) housePartsData = new HousePartsData();
-		if (houseNpcsData == null) houseNpcsData = new HouseNpcsData();
 		if (curingObjectsData == null) curingObjectsData = new CuringObjectsData();
-		if (townSpawnsData == null) townSpawnsData = new TownSpawnsData();
 		if (hotspotData == null) hotspotData = new HotspotData();
 		if (spawnsData == null) spawnsData = new SpawnsData();
 		if (npcSkillData == null) npcSkillData = new NpcSkillData();

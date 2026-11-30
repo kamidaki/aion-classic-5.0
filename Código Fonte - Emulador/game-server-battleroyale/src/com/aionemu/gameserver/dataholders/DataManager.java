@@ -50,11 +50,6 @@ public final class DataManager {
 	public static GlobalDropData GLOBAL_DROP_DATA;
 	public static GlobalNpcExclusionData GLOBAL_EXCLUSION_DATA;
 	public static HotspotData HOTSPOT_DATA;
-	public static HouseData HOUSE_DATA;
-	public static HouseBuildingData HOUSE_BUILDING_DATA;
-	public static HouseNpcsData HOUSE_NPCS_DATA;
-	public static HousePartsData HOUSE_PARTS_DATA;
-	public static HousingObjectData HOUSING_OBJECT_DATA;
 	public static KillBountyData KILL_BOUNTY_DATA;
 	public static ItemGroupsData ITEM_GROUPS_DATA;
 	public static ItemPurificationData ITEM_PURIFICATION_DATA;
@@ -95,7 +90,6 @@ public final class DataManager {
 	public static SpawnsData SPAWNS_DATA;
 	public static StaticDoorData STATICDOOR_DATA;
 	public static TitleData TITLE_DATA;
-	public static TownSpawnsData TOWN_SPAWNS_DATA;
 	public static TribeRelationsData TRIBE_RELATIONS_DATA;
 	public static VortexData VORTEX_DATA;
 	public static WalkerData WALKER_DATA;
@@ -174,16 +168,10 @@ public final class DataManager {
 		ASSEMBLY_ITEM_DATA = data.assemblyItemData;
 		EVENT_DATA = data.eventData;
 		PANEL_SKILL_DATA = data.panelSkillsData;
-		HOUSING_OBJECT_DATA = data.housingObjectData;
 		PORTAL_LOC_DATA = data.portalLocData;
 		PORTAL2_DATA = data.portalTemplate2;
-		HOUSE_DATA = data.houseData;
-		HOUSE_BUILDING_DATA = data.houseBuildingData;
-		HOUSE_PARTS_DATA = data.housePartsData;
 		CURING_OBJECTS_DATA = data.curingObjectsData;
-		HOUSE_NPCS_DATA = data.houseNpcsData;
 		SYSTEM_MAIL_TEMPLATES = data.systemMailTemplates;
-		TOWN_SPAWNS_DATA = data.townSpawnsData;
 		ENCHANT_DATA = data.enchantData;
 		GLOBAL_DROP_DATA = data.globalDropData;
 		GLOBAL_EXCLUSION_DATA = data.globalExclusionData;

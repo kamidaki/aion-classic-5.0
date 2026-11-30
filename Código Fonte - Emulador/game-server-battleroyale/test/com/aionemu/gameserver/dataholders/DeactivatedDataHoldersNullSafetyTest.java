@@ -2,11 +2,7 @@ package com.aionemu.gameserver.dataholders;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import java.util.HashSet;
-
 import org.junit.jupiter.api.Test;
-
-import com.aionemu.gameserver.model.Race;
 
 /**
  * Verifies that every deactivated or optional StaticData holder instantiated via its default constructor
@@ -21,14 +17,6 @@ class DeactivatedDataHoldersNullSafetyTest {
 		assertTrue(staticDoorData.getStaticDoors(800040000).isEmpty());
 		assertNull(staticDoorData.getStaticDoor(800040000, 1));
 		staticDoorData.afterUnmarshal(null, null);
-
-		HouseData houseData = new HouseData();
-		assertEquals(0, houseData.size());
-		assertTrue(houseData.getLands().isEmpty());
-		assertTrue(houseData.getAddresses(800040000).isEmpty());
-		assertNull(houseData.getAddress(2001));
-		assertNull(houseData.getStudioAddress(Race.ELYOS));
-		houseData.afterUnmarshal(null, null);
 
 		HotspotData hotspotData = new HotspotData();
 		assertEquals(0, hotspotData.size());
@@ -69,11 +57,6 @@ class DeactivatedDataHoldersNullSafetyTest {
 		assertNull(windstreamData.getStreamTemplate(800040000));
 		windstreamData.afterUnmarshal(null, null);
 
-		HousingObjectData housingObjectData = new HousingObjectData();
-		assertEquals(0, housingObjectData.size());
-		assertNull(housingObjectData.getTemplateById(1));
-		housingObjectData.afterUnmarshal(null, null);
-
 		PortalLocData portalLocData = new PortalLocData();
 		assertEquals(0, portalLocData.size());
 		assertNull(portalLocData.getPortalLoc(1));
@@ -85,32 +68,10 @@ class DeactivatedDataHoldersNullSafetyTest {
 		assertNull(portal2Data.getPortalScroll("none"));
 		portal2Data.afterUnmarshal(null, null);
 
-		HouseBuildingData houseBuildingData = new HouseBuildingData();
-		assertEquals(0, houseBuildingData.size());
-		assertNull(houseBuildingData.getBuilding(1));
-		houseBuildingData.afterUnmarshal(null, null);
-
-		HousePartsData housePartsData = new HousePartsData();
-		assertEquals(0, housePartsData.size());
-		assertNull(housePartsData.getPartById(1));
-		housePartsData.afterUnmarshal(null, null);
-
-		HouseNpcsData houseNpcsData = new HouseNpcsData();
-		assertEquals(0, houseNpcsData.size());
-		assertNull(houseNpcsData.getSpawnsByAddress(1));
-		houseNpcsData.afterUnmarshal(null, null);
-
 		CuringObjectsData curingObjectsData = new CuringObjectsData();
 		assertEquals(0, curingObjectsData.size());
 		assertTrue(curingObjectsData.getCuringObject().isEmpty());
 		curingObjectsData.afterUnmarshal(null, null);
-
-		TownSpawnsData townSpawnsData = new TownSpawnsData();
-		assertEquals(0, townSpawnsData.getSpawnsCount());
-		assertTrue(townSpawnsData.getSpawns(1, 1).isEmpty());
-		assertEquals(0, townSpawnsData.getWorldIdForTown(1));
-		townSpawnsData.addAllNpcIdsToSet(new HashSet<>());
-		townSpawnsData.afterUnmarshal(null, null);
 
 		WalkerData walkerData = new WalkerData();
 		assertEquals(0, walkerData.size());

@@ -218,7 +218,6 @@
 				<xs:element name="nodeathpenalty" type="NoDeathPenaltyEffect" />
 				<xs:element name="caseheal" type="CaseHealEffect" />
 				<xs:element name="procvphealinstant" type="ProcVPHealInstantEffect" />
-				<xs:element name="summonhousegate" type="SummonHouseGateEffect" />
 				<xs:element name="summonbindinggroupgate" type="SummonBindingGroupGateEffect" />
 				<xs:element name="convertheal" type="ConvertHealEffect" />
 				<xs:element name="sanctuary" type="SanctuaryEffect" />
@@ -1544,12 +1543,6 @@
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
-	<xs:complexType name="SummonHouseGateEffect">
-		<xs:complexContent>
-			<xs:extension base="SummonGroupGateEffect">
-			</xs:extension>
-		</xs:complexContent>
-	</xs:complexType>
 	<xs:complexType name="SummonBindingGroupGateEffect">
 		<xs:complexContent>
 			<xs:extension base="SummonGroupGateEffect">
@@ -2162,7 +2155,6 @@
 			<xs:enumeration value="SUMMONFUNCTIONALNPC" />
 			<xs:enumeration value="SUMMONGROUPGATE" />
 			<xs:enumeration value="SUMMONHOMING" />
-			<xs:enumeration value="SUMMONHOUSEGATE" />
 			<xs:enumeration value="SUMMONSERVANT" />
 			<xs:enumeration value="SUMMONSKILLAREA" />
 			<xs:enumeration value="SUMMONTOTEM" />

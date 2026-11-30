@@ -28,7 +28,7 @@ Seu objetivo nesta etapa fundacional é fornecer um servidor:
 | **Quests e Instâncias PvE** | Carregadas (`data/handlers/quest`, `data/handlers/instance`) | Permanentemente removidas |
 | **Siege, Legião, Crafting, Gather, Lojas NPC** | Ativos e acoplados ao ciclo de vida | Permanentemente removidos (código, XMLs, handlers e inicializadores) |
 | **Filtragem de XMLs de mapas** | Carrega todo `static_data` | `XmlMerger` filtra arquivos de mapas desativados **antes** de abrir, ler, calcular hash ou fazer parse |
-| **Consumo de Heap no boot** | Elevado (múltiplos GB) | **276 MiB** usados no boot a frio (`-Xms1G -Xmx6G`), inicialização completa em **17 s** |
+| **Consumo de Heap no boot** | Elevado (múltiplos GB) | **276 MiB** usados no boot a frio (`-Xms1G -Xmx6G`), inicialização completa em **15 s** |
 | **Desenvolvimento futuro** | Misturado em pacotes genéricos | Isolado no namespace dedicado `com.lostacademy.battle-royale` |
 
 ---
@@ -46,7 +46,7 @@ O servidor mantém o núcleo essencial do motor Java 25 (`commons` + núcleo do 
    - Registra no log todos os mapas habilitados e o resumo dos mapas ignorados.
 3. **Filtragem Pré-Leitura no `XmlMerger` e Isolamento dos DataHolders**:
    - `XmlMerger` consulta `EnabledMapsManager.shouldLoadXmlFile(File)` antes de abrir, ler, calcular hash ou unificar XMLs específicos de mapas (`spawns`, `zones`, `npc_walker`, `npc_skills`), além de gravar a assinatura `__enabled_maps_signature__` em `cache/static_data.xml.properties` para invalidar automaticamente o cache quando `world.properties` muda;
-   - DataHolders opcionais/desativados (como `StaticDoorData`, `HouseData`, `HotspotData`, `Portal2Data`, `RiftData`, `VortexData`, `WindstreamData`, `FlyRingData`, `RoadData`, `TownSpawnsData`, `CuringObjectsData`, `ChestData`) são inicializados em `StaticData.afterUnmarshal()` como instâncias vazias *null-safe*.
+   - DataHolders opcionais/desativados (como `StaticDoorData`, `HotspotData`, `Portal2Data`, `RiftData`, `VortexData`, `WindstreamData`, `FlyRingData`, `RoadData`, `CuringObjectsData`, `ChestData`) são inicializados em `StaticData.afterUnmarshal()` como instâncias vazias *null-safe*.
 
 ---
 
@@ -58,7 +58,7 @@ game-server-battleroyale/
 ├── assembly.xml                           # Empacotamento de distribuição (game-server-battleroyale.zip)
 ├── README.md                              # Esta documentação (código-fonte)
 ├── config/
-│   ├── logback.xml                        # Configuração de logs (sem appenders mortos de craft/siege)
+│   ├── logback.xml                        # Configuração de logs (sem appenders mortos de craft/siege/auction)
 │   ├── administration/                    # Permissões e comandos administrativos
 │   ├── main/
 │   │   ├── world.properties               # Propriedade centralizada gameserver.world.enabled_maps
@@ -68,7 +68,7 @@ game-server-battleroyale/
 │   ├── geo/                               # models.mesh + 800040000.geo + 800040000.png
 │   ├── nav/                               # 800040000.nav (Recast/Detour)
 │   ├── native-path/                       # 800040000_ldf4b/ldf4b-path.dat
-│   ├── handlers/                          # 198 handlers preservados (admincommands, ai, chat, console, player, zone)
+│   ├── handlers/                          # 193 handlers preservados (admincommands, ai, chat, console, player, zone)
 │   └── static_data/                       # Catálogo de dados estáticos enxuto (apenas spawns de Tiamaranta Mesa)
 ├── sql/                                   # Scripts SQL e migrações do banco aionclassic_gs3
 ├── src/
@@ -87,6 +87,7 @@ game-server-battleroyale/
 
 Os seguintes sistemas convencionais foram **removidos permanentemente** (classes Java, pacotes, registradores, listeners, handlers dinâmicos, arquivos XML/XSD, configurações exclusivas e referências):
 
+- **Sistema completo de Housing e Vilas Oriel/Pernon** (casas, estúdios, construção, decoração, móveis/objetos de casa, scripts de casa, leilão de casas, aluguel/manutenção, mordomo/placas/portais de estúdio e vilas `TownService`/`TownDAO`/`town_spawns`, `data/static_data/housing/`, `config/main/housing.properties`, pacotes `CM_HOUSE_*`/`SM_HOUSE_*`/`CM_PLACE_BID`/`SM_TOWNS_LIST`, appender `HOUSE_AUCTION_LOG`);
 - **Handlers de instâncias convencionais** (`data/handlers/instance/` e `data/handlers/ai/instance/` — 304 handlers de AI de instâncias removidos);
 - **Handlers de missões/quests** (`data/handlers/quest/`, `data/handlers/ai/quests/` e comandos exclusivos de quest);
 - **Sistema de Quests** (`quest_data`, `quest_script`, `QuestEngine`, `QuestService`, `QuestState`, `PlayerQuestList`, `PlayerQuestListDAO`, pacotes exclusivos);
@@ -105,9 +106,8 @@ Os seguintes sistemas convencionais foram **removidos permanentemente** (classes
 
 Permanecem no código-fonte para compatibilidade estrutural e eventual reutilização futura, mas **não são carregadas** pelo `static_data.xml`:
 
-- `housing_objects`, `house_lands`, `buildings`, `house_parts`, `house_npcs`;
 - `portal_locs`, `portal_templates2`, `windstreams`, `fly_rings`, `roads`, `flypath_template`, `hotspot_template`;
-- `rift_locations`, `dimensional_vortex`, `town_spawns_data`, `staticdoor_templates`, `curing_objects`, `chest_templates`.
+- `rift_locations`, `dimensional_vortex`, `staticdoor_templates`, `curing_objects`, `chest_templates`.
 
 ---
 
@@ -118,7 +118,7 @@ Foram mantidos integralmente os subsistemas fundamentais para o funcionamento do
 - **Rede e Autenticação:** `NioServer`, protocolo Aion (`GameConnectionFactoryImpl`, `AionConnection`, `CM_*`/`SM_*`), conexão com `LoginServer` e `ChatServer`, `GeoIPFilterService`, `LocalWebServer` (Cloud Control API na porta `17779`);
 - **Infraestrutura Genérica de Mapas e Instâncias:** `World`, `WorldMap`, `WorldMapInstance`, `WorldMapInstanceFactory`, `InstanceService`, `InstanceEngine`, `InstanceHandler`, `GeneralInstanceHandler`, `TeleportService.teleportTo(...)` — **essenciais** para a futura criação dinâmica de arenas/partidas Battle Royale;
 - **Entidades, Jogadores e Combate:** `Player`, `Npc`, `VisibleObject`, `KnownList`, `PlayerController`, `CreatureController`, `AttackUtil`, `SkillEngine`, `EffectController`, `MotionData`, `PlayerInitialData`, `ItemData`, `NpcData`, `SkillData`, `SkillTreeData`, `TribeRelationsData`;
-- **Movimento, Colisão e Pathfinding:** `GeoService`, `GeoWorldLoader`, `NavService` (Recast/Detour sob demanda), `PathDatService` / `NativePathData` (CryEngine `path.dat`), `ZoneService`, `SpawnEngine`, `AIEngine` (89 handlers genéricos preservados);
+- **Movimento, Colisão e Pathfinding:** `GeoService`, `GeoWorldLoader`, `NavService` (Recast/Detour sob demanda), `PathDatService` / `NativePathData` (CryEngine `path.dat`), `ZoneService`, `SpawnEngine`, `AIEngine` (84 handlers genéricos preservados);
 - **Infraestrutura de Administração e Utilitários:** `ChatProcessor` (107 comandos preservados), `ThreadPoolManager`, `IDFactory`, `CronService`, `DatabaseFactory` (no módulo `commons`), `DatabaseSchemaService`, `HTMLCache`, `GameTimeService`, `ShutdownHook`.
 
 ---

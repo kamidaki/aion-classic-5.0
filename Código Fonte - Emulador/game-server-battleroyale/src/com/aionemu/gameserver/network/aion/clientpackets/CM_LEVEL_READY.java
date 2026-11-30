@@ -21,7 +21,6 @@ import com.aionemu.gameserver.model.templates.windstreams.WindstreamTemplate;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
 import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.network.aion.serverpackets.*;
-import com.aionemu.gameserver.services.TownService;
 import com.aionemu.gameserver.services.WeatherService;
 import com.aionemu.gameserver.services.event.EventService;
 import com.aionemu.gameserver.services.instance.InstanceService;
@@ -140,7 +139,6 @@ public class CM_LEVEL_READY extends AionClientPacket {
 		// Transition from loading to active in 5.0 (unfreezes player character)
 		sendPacket(new SM_FRIEND_STATUS(2));
 
-		TownService.getInstance().onEnterWorld(activePlayer);
 		EventService.getInstance().onEnterMap(activePlayer);
 
 		var team = activePlayer.getCurrentTeam();

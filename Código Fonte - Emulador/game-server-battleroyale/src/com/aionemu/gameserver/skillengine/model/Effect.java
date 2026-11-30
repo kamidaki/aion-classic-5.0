@@ -1097,7 +1097,7 @@ public class Effect implements StatOwner {
 
 	public boolean isSummoning() {
 		return getSkillTemplate().hasAnyEffect(EffectType.SUMMON, EffectType.SUMMONBINDINGGROUPGATE, EffectType.SUMMONFUNCTIONALNPC,
-			EffectType.SUMMONGROUPGATE, EffectType.SUMMONHOMING, EffectType.SUMMONHOUSEGATE, EffectType.SUMMONSERVANT, EffectType.SUMMONSKILLAREA,
+			EffectType.SUMMONGROUPGATE, EffectType.SUMMONHOMING, EffectType.SUMMONSERVANT, EffectType.SUMMONSKILLAREA,
 			EffectType.SUMMONTOTEM, EffectType.SUMMONTRAP);
 	}
 
