@@ -89,14 +89,18 @@ void Install64BitStackFix();
 static void PatchLanguageTableInModule(HMODULE hMod) {
     if (!hMod) return;
 
+    const bool isMainModule = (hMod == GetModuleHandleW(nullptr));
     AcquireSRWLockExclusive(&s_patchLock);
     if (s_scannedLangModules.find(hMod) != s_scannedLangModules.end()) {
         ReleaseSRWLockExclusive(&s_patchLock);
         return;
     }
-    s_scannedLangModules.insert(hMod);
+    if (!isMainModule) {
+        s_scannedLangModules.insert(hMod);
+    }
     ReleaseSRWLockExclusive(&s_patchLock);
 
+    bool patchedAny = false;
     __try {
         PIMAGE_DOS_HEADER dos = (PIMAGE_DOS_HEADER)hMod;
         if (dos->e_magic != IMAGE_DOS_SIGNATURE) return;
@@ -116,74 +120,90 @@ static void PatchLanguageTableInModule(HMODULE hMod) {
             if (!(sec->Characteristics & (IMAGE_SCN_MEM_READ | IMAGE_SCN_CNT_INITIALIZED_DATA | IMAGE_SCN_CNT_CODE)))
                 continue;
 
-            BYTE* s = base + sec->VirtualAddress;
-            DWORD sz = sec->Misc.VirtualSize;
-            if (sz < patternLen) continue;
+            BYTE* secStart = base + sec->VirtualAddress;
+            DWORD secSz = sec->Misc.VirtualSize;
+            if (secSz < patternLen) continue;
+            BYTE* secEnd = secStart + secSz;
 
-            // Clamp scanning range to valid committed memory pages via VirtualQuery
-            MEMORY_BASIC_INFORMATION mbi = { 0 };
-            if (VirtualQuery(s, &mbi, sizeof(mbi)) && mbi.State == MEM_COMMIT) {
-                size_t committedBytes = (BYTE*)mbi.BaseAddress + mbi.RegionSize - s;
-                if (sz > (DWORD)committedBytes) {
-                    sz = (DWORD)committedBytes;
+            // Walk all committed sub-regions of this section (handles split page protections cleanly)
+            BYTE* cur = secStart;
+            while (cur < secEnd) {
+                MEMORY_BASIC_INFORMATION mbi = { 0 };
+                if (!VirtualQuery(cur, &mbi, sizeof(mbi)) || mbi.RegionSize == 0) {
+                    break;
                 }
-            } else {
-                continue;
-            }
-            if (sz < patternLen) continue;
-            BYTE* s_end = s + sz - patternLen;
-
-            for (BYTE* p = s; p <= s_end; p++) {
-                // Check Classic pattern: PLK\0 + ESN\0ITA\0FRA\0DEU\0ENG\0ENU\0KOR\0
-                if (p[0] == 'P' && memcmp(p, "PLK\0", 4) == 0 && memcmp(p + 4, p2_suffix, 28) == 0) {
-                    DWORD oldProtect = 0;
-                    if (VirtualProtect(p, 4, PAGE_EXECUTE_READWRITE, &oldProtect)) {
-                        memcpy(p, "BRA\0", 4);
-                        VirtualProtect(p, 4, oldProtect, &oldProtect);
+                BYTE* regEnd = (BYTE*)mbi.BaseAddress + mbi.RegionSize;
+                if (regEnd > secEnd) regEnd = secEnd;
+                const bool readable = (mbi.State == MEM_COMMIT) &&
+                    !(mbi.Protect & (PAGE_NOACCESS | PAGE_GUARD));
+                if (readable && (size_t)(regEnd - cur) >= patternLen) {
+                    BYTE* s_end = regEnd - patternLen;
+                    for (BYTE* p = cur; p <= s_end; p++) {
+                        // Check Classic pattern: PLK\0 + ESN\0ITA\0FRA\0DEU\0ENG\0ENU\0KOR\0
+                        if (p[0] == 'P' && memcmp(p, "PLK\0", 4) == 0 && memcmp(p + 4, p2_suffix, 28) == 0) {
+                            DWORD oldProtect = 0;
+                            if (VirtualProtect(p, 4, PAGE_EXECUTE_READWRITE, &oldProtect)) {
+                                memcpy(p, "BRA\0", 4);
+                                VirtualProtect(p, 4, oldProtect, &oldProtect);
+                                patchedAny = true;
+                            }
+                            p += 31;
+                            continue;
+                        }
+                        // Check 5.0+ pattern: KOR\0ENU\0ENG\0DEU\0FRA\0ITA\0ESN\0 + PLK\0
+                        if (p[0] == 'K' && memcmp(p, p1_prefix, 28) == 0 && memcmp(p + 28, "PLK\0", 4) == 0) {
+                            BYTE* plk = p + 28;
+                            DWORD oldProtect = 0;
+                            if (VirtualProtect(plk, 4, PAGE_EXECUTE_READWRITE, &oldProtect)) {
+                                memcpy(plk, "BRA\0", 4);
+                                VirtualProtect(plk, 4, oldProtect, &oldProtect);
+                                patchedAny = true;
+                            }
+                            p += 31;
+                            continue;
+                        }
+                        // Check CryMovie pattern: KOR\0TRK\0PLK\0ITA\0ESN\0FRA\0DEU\0ENU\0
+                        if (p[0] == 'K' && memcmp(p, p_movie, 32) == 0) {
+                            BYTE* plk = p + 8;
+                            DWORD oldProtect = 0;
+                            if (VirtualProtect(plk, 4, PAGE_EXECUTE_READWRITE, &oldProtect)) {
+                                memcpy(plk, "BRA\0", 4);
+                                VirtualProtect(plk, 4, oldProtect, &oldProtect);
+                                patchedAny = true;
+                            }
+                            p += 31;
+                            continue;
+                        }
                     }
-                    p += 31;
-                    continue;
                 }
-                // Check 5.0+ pattern: KOR\0ENU\0ENG\0DEU\0FRA\0ITA\0ESN\0 + PLK\0
-                if (p[0] == 'K' && memcmp(p, p1_prefix, 28) == 0 && memcmp(p + 28, "PLK\0", 4) == 0) {
-                    BYTE* plk = p + 28;
-                    DWORD oldProtect = 0;
-                    if (VirtualProtect(plk, 4, PAGE_EXECUTE_READWRITE, &oldProtect)) {
-                        memcpy(plk, "BRA\0", 4);
-                        VirtualProtect(plk, 4, oldProtect, &oldProtect);
-                    }
-                    p += 31;
-                    continue;
-                }
-                // Check CryMovie pattern: KOR\0TRK\0PLK\0ITA\0ESN\0FRA\0DEU\0ENU\0
-                if (p[0] == 'K' && memcmp(p, p_movie, 32) == 0) {
-                    BYTE* plk = p + 8;
-                    DWORD oldProtect = 0;
-                    if (VirtualProtect(plk, 4, PAGE_EXECUTE_READWRITE, &oldProtect)) {
-                        memcpy(plk, "BRA\0", 4);
-                        VirtualProtect(plk, 4, oldProtect, &oldProtect);
-                    }
-                    p += 31;
-                    continue;
-                }
+                cur = regEnd;
             }
         }
     }
     __except (EXCEPTION_EXECUTE_HANDLER) {
+    }
+    if (isMainModule && patchedAny) {
+        AcquireSRWLockExclusive(&s_patchLock);
+        s_scannedLangModules.insert(hMod);
+        ReleaseSRWLockExclusive(&s_patchLock);
     }
 }
 
 static void BypassCountryCheckInCryEngineModule(HMODULE hMod) {
     if (!hMod) return;
 
+    const bool isMainModule = (hMod == GetModuleHandleW(nullptr));
     AcquireSRWLockExclusive(&s_patchLock);
     if (s_scannedCountryModules.find(hMod) != s_scannedCountryModules.end()) {
         ReleaseSRWLockExclusive(&s_patchLock);
         return;
     }
-    s_scannedCountryModules.insert(hMod);
+    if (!isMainModule) {
+        s_scannedCountryModules.insert(hMod);
+    }
     ReleaseSRWLockExclusive(&s_patchLock);
 
+    bool patchedAny = false;
     __try {
         PIMAGE_DOS_HEADER dos = (PIMAGE_DOS_HEADER)hMod;
         if (dos->e_magic != IMAGE_DOS_SIGNATURE) return;
@@ -198,47 +218,77 @@ static void BypassCountryCheckInCryEngineModule(HMODULE hMod) {
             if (!(sec->Characteristics & IMAGE_SCN_MEM_EXECUTE))
                 continue;
 
-            BYTE* s = base + sec->VirtualAddress;
-            DWORD sz = sec->Misc.VirtualSize;
-            if (sz < 32) continue;
+            BYTE* secStart = base + sec->VirtualAddress;
+            DWORD secSz = sec->Misc.VirtualSize;
+            if (secSz < 32) continue;
+            BYTE* secEnd = secStart + secSz;
 
-            // Clamp scanning range to valid committed memory pages via VirtualQuery
-            MEMORY_BASIC_INFORMATION mbi = { 0 };
-            if (VirtualQuery(s, &mbi, sizeof(mbi)) && mbi.State == MEM_COMMIT) {
-                size_t committedBytes = (BYTE*)mbi.BaseAddress + mbi.RegionSize - s;
-                if (sz > (DWORD)committedBytes) {
-                    sz = (DWORD)committedBytes;
+            BYTE* cur = secStart;
+            while (cur < secEnd) {
+                MEMORY_BASIC_INFORMATION mbi = { 0 };
+                if (!VirtualQuery(cur, &mbi, sizeof(mbi)) || mbi.RegionSize == 0) {
+                    break;
                 }
-            } else {
-                continue;
-            }
-            if (sz < 32) continue;
-            BYTE* s_end = s + sz - 18;
-
-            for (BYTE* p = s; p <= s_end; p++) {
-                // Strict 17-byte pattern: 3B C1 0F 85 [disp1] 83 FB FF 0F 84 [disp2]
-                if (p[0] == 0x3B && p[1] == 0xC1 && p[2] == 0x0F && p[3] == 0x85 &&
-                    p[8] == 0x83 && p[9] == 0xFB && p[10] == 0xFF && p[11] == 0x0F && p[12] == 0x84) {
-                    
-                    int32_t disp1 = *(int32_t*)(p + 4);
-                    int32_t disp2 = *(int32_t*)(p + 13);
-                    BYTE* target1 = p + 8 + disp1;
-                    BYTE* target2 = p + 17 + disp2;
-
-                    if (target1 == target2 && target1 >= base && target1 < base + nt->OptionalHeader.SizeOfImage) {
-                        DWORD oldProtect = 0;
-                        if (VirtualProtect(p + 2, 15, PAGE_EXECUTE_READWRITE, &oldProtect)) {
-                            memset(p + 2, 0x90, 6);   // NOP jne error
-                            memset(p + 11, 0x90, 6);  // NOP je error
-                            VirtualProtect(p + 2, 15, oldProtect, &oldProtect);
+                BYTE* regEnd = (BYTE*)mbi.BaseAddress + mbi.RegionSize;
+                if (regEnd > secEnd) regEnd = secEnd;
+                const bool readable = (mbi.State == MEM_COMMIT) &&
+                    !(mbi.Protect & (PAGE_NOACCESS | PAGE_GUARD));
+                if (readable && (size_t)(regEnd - cur) >= 19) {
+                    BYTE* s_end = regEnd - 19;
+                    for (BYTE* p = cur; p <= s_end; p++) {
+                        // Pattern A (32-bit/classic): 3B C1 0F 85 [disp1] 83 FB FF 0F 84 [disp2] (17 bytes)
+                        if (p[0] == 0x3B && p[1] == 0xC1 && p[2] == 0x0F && p[3] == 0x85 &&
+                            p[8] == 0x83 && p[9] == 0xFB && p[10] == 0xFF && p[11] == 0x0F && p[12] == 0x84) {
+                            int32_t disp1 = *(int32_t*)(p + 4);
+                            int32_t disp2 = *(int32_t*)(p + 13);
+                            BYTE* target1 = p + 8 + disp1;
+                            BYTE* target2 = p + 17 + disp2;
+                            if (target1 == target2 && target1 >= base && target1 < base + nt->OptionalHeader.SizeOfImage) {
+                                DWORD oldProtect = 0;
+                                if (VirtualProtect(p + 2, 15, PAGE_EXECUTE_READWRITE, &oldProtect)) {
+                                    memset(p + 2, 0x90, 6);   // NOP jne error
+                                    memset(p + 11, 0x90, 6);  // NOP je error
+                                    VirtualProtect(p + 2, 15, oldProtect, &oldProtect);
+                                    FlushInstructionCache(GetCurrentProcess(), p + 2, 15);
+                                    patchedAny = true;
+                                }
+                                p += 16;
+                                continue;
+                            }
                         }
-                        return;
+                        // Pattern B (64-bit Classic 5.0 CryFont/CrySystem): 3B C1 0F 85 [disp1] 41 83 FE FF 0F 84 [disp2] (18 bytes)
+                        if (p[0] == 0x3B && p[1] == 0xC1 && p[2] == 0x0F && p[3] == 0x85 &&
+                            p[8] == 0x41 && p[9] == 0x83 && p[10] == 0xFE && p[11] == 0xFF &&
+                            p[12] == 0x0F && p[13] == 0x84) {
+                            int32_t disp1 = *(int32_t*)(p + 4);
+                            int32_t disp2 = *(int32_t*)(p + 14);
+                            BYTE* target1 = p + 8 + disp1;
+                            BYTE* target2 = p + 18 + disp2;
+                            if (target1 == target2 && target1 >= base && target1 < base + nt->OptionalHeader.SizeOfImage) {
+                                DWORD oldProtect = 0;
+                                if (VirtualProtect(p + 2, 16, PAGE_EXECUTE_READWRITE, &oldProtect)) {
+                                    memset(p + 2, 0x90, 6);   // NOP jne error
+                                    memset(p + 12, 0x90, 6);  // NOP je error
+                                    VirtualProtect(p + 2, 16, oldProtect, &oldProtect);
+                                    FlushInstructionCache(GetCurrentProcess(), p + 2, 16);
+                                    patchedAny = true;
+                                }
+                                p += 17;
+                                continue;
+                            }
+                        }
                     }
                 }
+                cur = regEnd;
             }
         }
     }
     __except (EXCEPTION_EXECUTE_HANDLER) {
+    }
+    if (isMainModule && patchedAny) {
+        AcquireSRWLockExclusive(&s_patchLock);
+        s_scannedCountryModules.insert(hMod);
+        ReleaseSRWLockExclusive(&s_patchLock);
     }
 }
 
@@ -251,6 +301,7 @@ static void PatchAllLoadedLanguageModules() {
 
     static const wchar_t* const moduleNames[] = {
         L"crysystem.dll",
+        L"xrenderd3d9.dll",
         L"cryfont.dll",
         L"crymovie.dll",
         L"crysoundsystem.dll",
@@ -1105,6 +1156,23 @@ static void WINAPI zzExitProcess(UINT uExitCode) {
     char dbg[256];
     sprintf_s(dbg, "[AION_HOOK_CALL] zzExitProcess: uExitCode=%u (0x%08X), TID=%lu, mainTID=%lu, isWebPort=%d\n", uExitCode, uExitCode, GetCurrentThreadId(), s_mainThreadId, (int)s_isWebPort);
     OutputDebugStringA(dbg);
+    if (uExitCode != 0) {
+        PVOID frames[16];
+        USHORT count = CaptureStackBackTrace(0, 16, frames, NULL);
+        for (USHORT i = 0; i < count; i++) {
+            HMODULE fMod = NULL;
+            GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS, (LPCSTR)frames[i], &fMod);
+            char fName[MAX_PATH] = "Unknown";
+            uintptr_t fRva = 0;
+            if (fMod) {
+                GetModuleFileNameA(fMod, fName, MAX_PATH);
+                fRva = (uintptr_t)frames[i] - (uintptr_t)fMod;
+            }
+            char frameBuf[512];
+            sprintf_s(frameBuf, "  [ExitFrame %u] %p (%s + 0x%zX)\n", i, frames[i], fName, fRva);
+            OutputDebugStringA(frameBuf);
+        }
+    }
     if (s_isWebPort && !s_adminShutdownRequested.load(std::memory_order_relaxed)) {
         // Forward only truly fatal system exceptions / crash codes (STATUS_ACCESS_VIOLATION, etc.)
         if (uExitCode >= 0xC0000000 || uExitCode == 0x40000015) {
@@ -1346,9 +1414,6 @@ static void InstallPatch() {
     DetourUpdateThread(GetCurrentThread());
     InstallIpFix();
     InstallShaderFix();
-#if defined(_M_AMD64)
-    Install64BitStackFix();
-#endif
     if (real_DirectInput8Create) {
         DetourAttach(&(PVOID&)real_DirectInput8Create, zzDirectInput8Create);
     }
@@ -1398,7 +1463,27 @@ static void InstallPatch() {
     DetourAttach(&(PVOID&)real_DestroyWindow, zzDestroyWindow);
     DetourAttach(&(PVOID&)real_ExitProcess, zzExitProcess);
     DetourAttach(&(PVOID&)real_TerminateProcess, zzTerminateProcess);
-    DetourTransactionCommit();
+    LONG err1 = DetourTransactionCommit();
+    if (err1 != NO_ERROR) {
+        char buf[128];
+        sprintf_s(buf, "[AION_VERSION_DLL] DetourTransactionCommit #1 returned %ld\n", err1);
+        OutputDebugStringA(buf);
+    }
+
+#if defined(_M_AMD64)
+    // Commit 64-bit Themida stack alignment hooks in a SECOND Detours transaction AFTER version.cpp's hooks!
+    // That puts asmfix64's stack-aligning zzLoadLibraryA outermost (so misaligned Themida calls get RSP aligned
+    // FIRST, then jump cleanly into version.cpp's C++ zzLoadLibraryA with a 16-byte-aligned stack).
+    DetourTransactionBegin();
+    DetourUpdateThread(GetCurrentThread());
+    Install64BitStackFix();
+    LONG err2 = DetourTransactionCommit();
+    if (err2 != NO_ERROR) {
+        char buf[128];
+        sprintf_s(buf, "[AION_VERSION_DLL] DetourTransactionCommit #2 (StackFix) returned %ld\n", err2);
+        OutputDebugStringA(buf);
+    }
+#endif
 
     FixClientStartupWithHighCoreCountCpus();
 }

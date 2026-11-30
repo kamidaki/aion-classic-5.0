@@ -51,35 +51,12 @@ CREATE TABLE `account_blackcloud_goods` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- ----------------------------
--- Table structure for `account_passports`
--- ----------------------------
-DROP TABLE IF EXISTS `account_passports`;
-CREATE TABLE `account_passports` (
-  `account_id` int NOT NULL,
-  `passport_id` int NOT NULL,
-  `rewarded` int NOT NULL,
-  `arrive_date` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY (`account_id`,`passport_id`,`arrive_date`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
--- ----------------------------
 -- Table structure for `account_quna`
 -- ----------------------------
 DROP TABLE IF EXISTS `account_quna`;
 CREATE TABLE `account_quna` (
   `account_id` int NOT NULL,
   `quna` bigint NOT NULL DEFAULT '0',
-  PRIMARY KEY (`account_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
--- ----------------------------
--- Table structure for `account_stamps`
--- ----------------------------
-DROP TABLE IF EXISTS `account_stamps`;
-CREATE TABLE `account_stamps` (
-  `account_id` int NOT NULL,
-  `stamps` tinyint NOT NULL DEFAULT '0',
-  `last_stamp` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`account_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 

@@ -25,7 +25,6 @@ public final class DataManager {
 	public static UpgradeArcadeData UPGRADE_ARCADE_DATA;
 	public static AssembledNpcsData ASSEMBLED_NPC_DATA;
 	public static AssemblyItemsData ASSEMBLY_ITEM_DATA;
-	public static AtreianPassportData ATREIAN_PASSPORT_DATA;
 	public static AutoGroupData AUTO_GROUP;
 	public static BaseData BASE_DATA;
 	public static BattlePassSeasonData BATTLE_PASS_DATA;
@@ -251,7 +250,6 @@ public final class DataManager {
 		MOROS_DATA = data.morosData;
 		STORYBOOK_DATA = data.storybookData;
 		UPGRADE_ARCADE_DATA = data.upgradeArcadeData;
-		ATREIAN_PASSPORT_DATA = data.atreianPassportData;
 		WORLD_RAID_DATA = data.worldRaidData;
 		KILL_BOUNTY_DATA = data.killBountyData;
 		LEGION_DOMINION_DATA = data.legionDominionData;

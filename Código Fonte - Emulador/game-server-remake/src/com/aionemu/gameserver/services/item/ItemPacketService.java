@@ -69,7 +69,6 @@ public class ItemPacketService {
 		INC_CASH_ITEM(0x50, true, false), // event items, for exchange
 		INC_ITEM_REPURCHASE(0x51, true, false),
 		DEC_PET_FOOD(0x5E, true, false),
-		INC_PASSPORT_ADD(0x8A, true, false),
 		INC_COMBAT_TALENT_REWARD(0xEB, true, false), // cabeçalho do S_ADD_INVENTORY da recompensa; 0x1D não capturado
 		INC_CRUSH_RESULT(0x112, true, false), // cabeçalho do S_ADD_INVENTORY do hammer; 0x1D não capturado
 		INC_ITEM_COMPOSE(0x11E, true, false), // cabeçalho do S_ADD_INVENTORY do Altar; resultado somado a pilha (0x1D) não capturado

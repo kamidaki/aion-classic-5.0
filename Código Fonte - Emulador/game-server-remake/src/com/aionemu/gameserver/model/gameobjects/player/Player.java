@@ -177,7 +177,16 @@ public class Player extends Creature {
 	/**
 	 * Connection of this Player.
 	 */
-	private AionConnection clientConnection;
+	private volatile AionConnection clientConnection;
+	private final java.util.concurrent.atomic.AtomicBoolean leaveWorldStarted = new java.util.concurrent.atomic.AtomicBoolean(false);
+
+	public boolean markLeaveWorldStarted() {
+		return leaveWorldStarted.compareAndSet(false, true);
+	}
+
+	public boolean hasLeftWorld() {
+		return leaveWorldStarted.get();
+	}
 	private FlyPathEntry flyLocationId;
 	private long flyStartTime;
 

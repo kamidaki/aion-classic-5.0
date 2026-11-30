@@ -96,7 +96,6 @@
 	<import file="decomposable_items/decomposable_items.xml" />
 	<import file="enchants/enchant_templates.xml" />
 	<import file="events/arcadelist.xml" />
-	<import file="events/login_events.xml" />
 	<import file="events/timed_events" singleRootTag="true" />
 	<import file="fly_rings/fly_rings.xml" />
 	<import file="flypath_template.xml" />

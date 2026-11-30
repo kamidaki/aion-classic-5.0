@@ -56,7 +56,12 @@ Este diretório contém o código-fonte Java 25 LTS do **GameServer GameForge**,
 
 ### 3.6. Daeva Pass 100% Orientado a Banco de Dados (Desbloqueado desde o Nível 1)
 - Esquema completo em `sql/daeva_pass.sql` (`daeva_pass_seasons`, `daeva_pass_missions`, `daeva_pass_rewards`): **3 passes ativos** (`2027` 40 níveis, `42004` 35 níveis, `32002` 45 níveis), **45 missões** (**5 Diárias + 5 Semanais + 5 Mensais/Temporada** por passe, incluindo objetivos em Reshanta, Tiamaranta Mesa, Silentera, Inggison, Gelkmaros, Apheta Beluslan e Teva) e **120 níveis de recompensa** escalonadas em **Kinah + Quna**.
-- Registro definitivo de `CM_BATTLE_PASS_REWARD` (`0x018F`) em `AionPacketHandlerFactory` e sincronização bilíngue de tabelas/textos via `SM_DAEVAPASS_SYNC` (`0x1E5` / wire `0x27D`).
+- Registro definitivo de `CM_BATTLE_PASS_REWARD` (`0x018F`) em `AionPacketHandlerFactory` e sincronização bilíngue particionada abaixo de **6 KB/pacote** via `SM_DAEVAPASS_SYNC` (`0x1E5` / wire `0x27D`) e `S_CREATE_ACHIEVEMENT_EVENT` (evitando estouro do buffer de 8192 bytes do cliente).
 - Rastreamento ao vivo integrado a `NpcController` (abate de monstros e fast-kills), `PlayerController` (abate de jogadores, kill streaks e janelas de tempo), `Storage` (gasto de Kinah), `QunaService` (gasto de Quna) e ticker de tempo online (`ONLINE_MINUTES`).
+
+### 3.7. Remoção Completa de `AccountPassport` & Hardening de `onEnterWorld` / `onLeaveWorld`
+- Remoção total do sistema legado 4.8 `AccountPassport` / `AtreianPassport` (`AccountPassportsDAO`, `AtreianPassportService`, `AtreianPassportData`, `Passport`, `PassportsList`, `AttendType`, `CM_ATREIAN_PASSPORT`, `SM_ATREIAN_PASSPORT`, `login_events.xml`/`xsd` e tabelas `account_passports`/`account_stamps`).
+- **Proteção de Tamanho de Pacote Pré-Criptografia (`AionServerPacket.writeSafe` + `AionConnection.writeData`)**: descarta com segurança qualquer pacote que ultrapasse `MAX_CLIENT_SUPPORTED_PACKET_SIZE` (8192 bytes) antes de avançar a chave de criptografia, além de limites reduzidos em `SM_DAEVAPASS_SYNC`, `S_CREATE_ACHIEVEMENT_EVENT`, `SM_AIONLOOK_SHOP_LIST` e `SM_BR_TEMPLATE_SYNC`.
+- **Ciclo de Vida Thread-Safe e Null-Safe**: lock por `objectId` compartilhado entre `PlayerEnterWorldService` e `PlayerLeaveWorldService`, idempotência atômica (`Player.markLeaveWorldStarted()`), campo `clientConnection` `volatile`, inicialização de controladores antes das cargas paralelas em `PlayerService.getPlayer()` e isolamento por etapa em `PlayerService.storePlayer()` e `PlayerLeaveWorldService.leaveWorld()`.
 
 

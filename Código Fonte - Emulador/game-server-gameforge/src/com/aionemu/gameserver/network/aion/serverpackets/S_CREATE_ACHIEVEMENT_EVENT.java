@@ -1,10 +1,13 @@
 package com.aionemu.gameserver.network.aion.serverpackets;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.List;
 
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.player.battlePass.BattlePassQuest;
+import com.aionemu.gameserver.model.gameobjects.player.battlePass.BattleQuestState;
 import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.AionServerPacket;
 
@@ -14,12 +17,26 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  */
 public class S_CREATE_ACHIEVEMENT_EVENT extends AionServerPacket {
 
-	private final Collection<BattlePassQuest> quests;
+	private final List<BattlePassQuest> quests;
 
 	public S_CREATE_ACHIEVEMENT_EVENT(Player player) {
-		this.quests = (player != null && player.getPlayerBattlePass() != null && player.getPlayerBattlePass().getBattlePassQuest() != null)
+		this((player != null && player.getPlayerBattlePass() != null && player.getPlayerBattlePass().getBattlePassQuest() != null)
 			? player.getPlayerBattlePass().getBattlePassQuest().values()
-			: Collections.emptyList();
+			: Collections.emptyList());
+	}
+
+	public S_CREATE_ACHIEVEMENT_EVENT(Collection<BattlePassQuest> quests) {
+		if (quests == null || quests.isEmpty()) {
+			this.quests = Collections.emptyList();
+		} else {
+			List<BattlePassQuest> copy = new ArrayList<>(quests.size());
+			for (BattlePassQuest q : quests) {
+				if (q != null) {
+					copy.add(q);
+				}
+			}
+			this.quests = copy;
+		}
 	}
 
 	@Override
@@ -33,7 +50,8 @@ public class S_CREATE_ACHIEVEMENT_EVENT extends AionServerPacket {
 			writeD(0);
 			writeC(6); // type (Daeva Pass scheduled mission)
 			writeC(0);
-			writeC(quest.getState().getValue()); // state (1=START, 2=REWARD, 3=COMPLETE)
+			BattleQuestState state = quest.getState();
+			writeC(state != null ? state.getValue() : BattleQuestState.START.getValue()); // state (1=START, 2=REWARD, 3=COMPLETE)
 			writeD(quest.getStep()); // step/progress
 			writeC(0);
 			writeD(0);

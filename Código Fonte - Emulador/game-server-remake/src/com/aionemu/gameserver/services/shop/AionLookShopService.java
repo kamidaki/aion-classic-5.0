@@ -42,7 +42,7 @@ public final class AionLookShopService {
 	private static final AionLookShopService INSTANCE = new AionLookShopService();
 
 	private static final int MSG_NOT_ENOUGH_QUNA = 1401788;
-	private static final int MAX_CHUNK_ITEMS = 60;
+	private static final int MAX_CHUNK_ITEMS = 40;
 	private static final long TICK_INTERVAL_MS = 60_000L;
 
 	public record PurchaseOrder(int goodsId, int quantity) {}

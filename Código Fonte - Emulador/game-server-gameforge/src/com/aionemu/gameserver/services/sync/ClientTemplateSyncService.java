@@ -33,8 +33,8 @@ public final class ClientTemplateSyncService {
 
 	private static final ClientTemplateSyncService INSTANCE = new ClientTemplateSyncService();
 
-	private static final int MAX_ITEMS_PER_PACKET = 40;
-	private static final int MAX_STRINGS_PER_PACKET = 80;
+	private static final int MAX_ITEMS_PER_PACKET = 24;
+	private static final int MAX_STRINGS_PER_PACKET = 30;
 
 	public record BonusAttrEntry(int clientStatId, int encodedValue) {}
 

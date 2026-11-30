@@ -94,29 +94,58 @@ public class PlayerService {
 		}
 	}
 
+	private static void safeStore(Player player, String label, Runnable action) {
+		try {
+			action.run();
+		} catch (Throwable t) {
+			log.error("Failed to store {} for player {}", label, player != null ? player.getName() : "null", t);
+		}
+	}
+
 	/**
 	 * Stores player data into db
 	 *
 	 * @param player
 	 */
 	public static void storePlayer(Player player) {
-		PlayerDAO.storePlayer(player);
-		PlayerSkillListDAO.storeSkills(player);
-		PlayerSettingsDAO.saveSettings(player);
-		PlayerQuestListDAO.store(player);
-		AbyssRankDAO.storeAbyssRank(player);
-		PlayerPunishmentsDAO.storePlayerPunishment(player, PunishmentType.PRISON);
-		PlayerPunishmentsDAO.storePlayerPunishment(player, PunishmentType.GATHER);
-		InventoryDAO.store(player);
-		for (House house : player.getHouses())
-			house.save();
-		ItemStoneListDAO.save(player);
-		MailDAO.storeMailbox(player);
-		PortalCooldownsDAO.storePortalCooldowns(player);
-		CraftCooldownsDAO.storeCraftCooldowns(player);
-		HouseObjectCooldownsDAO.storeHouseObjectCooldowns(player);
-		PlayerNpcFactionsDAO.storeNpcFactions(player);
-		AccountPassportsDAO.storePassport(player.getAccount());
+		if (player == null) {
+			return;
+		}
+		safeStore(player, "PlayerDAO", () -> PlayerDAO.storePlayer(player));
+		if (player.getSkillList() != null) {
+			safeStore(player, "PlayerSkillListDAO", () -> PlayerSkillListDAO.storeSkills(player));
+		}
+		if (player.getPlayerSettings() != null) {
+			safeStore(player, "PlayerSettingsDAO", () -> PlayerSettingsDAO.saveSettings(player));
+		}
+		if (player.getQuestStateList() != null) {
+			safeStore(player, "PlayerQuestListDAO", () -> PlayerQuestListDAO.store(player));
+		}
+		if (player.getAbyssRank() != null) {
+			safeStore(player, "AbyssRankDAO", () -> AbyssRankDAO.storeAbyssRank(player));
+		}
+		safeStore(player, "PlayerPunishmentsDAO(PRISON)", () -> PlayerPunishmentsDAO.storePlayerPunishment(player, PunishmentType.PRISON));
+		safeStore(player, "PlayerPunishmentsDAO(GATHER)", () -> PlayerPunishmentsDAO.storePlayerPunishment(player, PunishmentType.GATHER));
+		if (player.getInventory() != null) {
+			safeStore(player, "InventoryDAO", () -> InventoryDAO.store(player));
+		}
+		if (player.getHouses() != null) {
+			for (House house : player.getHouses()) {
+				if (house != null) {
+					safeStore(player, "House(" + house.getObjectId() + ")", house::save);
+				}
+			}
+		}
+		safeStore(player, "ItemStoneListDAO", () -> ItemStoneListDAO.save(player));
+		if (player.getMailbox() != null) {
+			safeStore(player, "MailDAO", () -> MailDAO.storeMailbox(player));
+		}
+		safeStore(player, "PortalCooldownsDAO", () -> PortalCooldownsDAO.storePortalCooldowns(player));
+		safeStore(player, "CraftCooldownsDAO", () -> CraftCooldownsDAO.storeCraftCooldowns(player));
+		safeStore(player, "HouseObjectCooldownsDAO", () -> HouseObjectCooldownsDAO.storeHouseObjectCooldowns(player));
+		if (player.getNpcFactions() != null) {
+			safeStore(player, "PlayerNpcFactionsDAO", () -> PlayerNpcFactionsDAO.storeNpcFactions(player));
+		}
 		player.clearDirty(Player.DirtyFlag.ABYSS_RANK);
 		player.clearDirty(Player.DirtyFlag.SKILLS);
 		player.clearDirty(Player.DirtyFlag.QUESTS);
@@ -124,8 +153,14 @@ public class PlayerService {
 	}
 
 	public static Player getPlayer(int playerObjId, Account account) {
+		if (account == null) {
+			return null;
+		}
 		// Player common data and appearance should be already loaded in account
 		PlayerAccountData playerAccountData = account.getPlayerAccountData(playerObjId);
+		if (playerAccountData == null || playerAccountData.getPlayerCommonData() == null) {
+			return null;
+		}
 		PlayerCommonData pcd = playerAccountData.getPlayerCommonData();
 		Player player = new Player(playerAccountData, account);
 		int oldOwnerId = pcd.getWorldOwnerId();
@@ -134,6 +169,16 @@ public class PlayerService {
 		LegionMember legionMember = LegionService.getInstance().getLegionMember(pcd);
 		if (legionMember != null) {
 			player.setLegionMember(legionMember);
+		}
+
+		// Initialize core controllers & predefined stat functions BEFORE launching parallel DAO tasks
+		// to prevent data races in PlayerEffectsDAO / PlayerLifeStatsDAO / AbyssRankDAO.
+		player.setKnownlist(new KnownList(player));
+		player.setEffectController(new PlayerEffectController(player));
+		player.setFlyController(new FlyController(player));
+		PlayerStatFunctions.addPredefinedStatFunctions(player);
+		if (account.getAccountWarehouse() != null) {
+			account.getAccountWarehouse().setOwner(player);
 		}
 
 		// Parallelize independent database loads to eliminate sequential network latency (instant enter-world)
@@ -148,7 +193,6 @@ public class PlayerService {
 		var abyssFuture = CompletableFuture.runAsync(() -> AbyssRankDAO.loadAbyssRank(player));
 		var factionsFuture = CompletableFuture.runAsync(() -> PlayerNpcFactionsDAO.loadNpcFactions(player));
 		var motionFuture = CompletableFuture.runAsync(() -> MotionDAO.loadMotionList(player));
-		var passportFuture = CompletableFuture.runAsync(() -> AccountPassportsDAO.loadPassport(player.getAccount()));
 		var punishmentsFuture = CompletableFuture.runAsync(() -> PlayerPunishmentsDAO.loadPlayerPunishments(player));
 		var effectsFuture = CompletableFuture.runAsync(() -> PlayerEffectsDAO.loadPlayerEffects(player));
 		var playerCooldownsFuture = CompletableFuture.runAsync(() -> PlayerCooldownsDAO.loadPlayerCooldowns(player));
@@ -164,12 +208,6 @@ public class PlayerService {
 		var storybookFuture = CompletableFuture.runAsync(() -> StorybookService.onLoad(player));
 		var wardrobeFuture = CompletableFuture.runAsync(() -> PlayerWardrobeService.getInstance().onLoad(player));
 
-		player.setKnownlist(new KnownList(player));
-		player.setEffectController(new PlayerEffectController(player));
-		player.setFlyController(new FlyController(player));
-		PlayerStatFunctions.addPredefinedStatFunctions(player);
-
-		account.getAccountWarehouse().setOwner(player);
 		// Single batched query for all player storages (cube, warehouse, pet bags, cabinets)
 		List<Item> loadedItems = InventoryDAO.loadAllPlayerStorages(playerObjId, player);
 		List<Item> allNonStigmaItems = new java.util.ArrayList<>(loadedItems);
@@ -189,7 +227,6 @@ public class PlayerService {
 		abyssFuture.join();
 		factionsFuture.join();
 		motionFuture.join();
-		passportFuture.join();
 
 		// Apply equipment stats (items and manastones were loaded in account)
 		player.getEquipment().onLoadApplyEquipmentStats();

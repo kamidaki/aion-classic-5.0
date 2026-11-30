@@ -28,12 +28,12 @@ DLL nativa (`version.dll`) desenvolvida como proxy DLL de sistema para o cliente
 * `shader_fix`: Corrige flickering e artefatos de renderização com placas NVIDIA e AMD sob DirectX 9 / DXVK.
 
 ### 3. Estabilidade e Compatibilidade Windows 10/11 (x64)
-* **Fix de Stack 64-bit e VEH**: Estabiliza a execução do binário de 64 bits (`Aion.bin`) sob proteção Themida no Windows 11 (24H2+) através de hooks em `CloseHandle`, `RtlAddVectoredExceptionHandler`, `CreateFileA` e `LoadLibraryA`.
+* **Fix de Stack 64-bit e VEH**: Estabiliza a execução do binário de 64 bits (`Aion.bin`) sob proteção Themida no Windows 11 (24H2+) através de hooks em `CloseHandle`, `RtlAddVectoredExceptionHandler`, `CreateFileA` e `LoadLibraryA`. O `Install64BitStackFix()` é aplicado em uma segunda transação Detours separada, mantendo o stub assembly `asmfix64::zzLoadLibraryA` na camada externa (alinhando `RSP` antes de encadear para o `zzLoadLibraryA` da `version.cpp` sem colisão na mesma transação).
 * **Afinidade de CPUs de Alto Desempenho (32+ Threads)**: Limita de forma segura a máscara de afinidade em processadores com 32 ou mais núcleos lógicos, prevenindo travamentos conhecidos da CryEngine legada.
 
 ### 4. Injeção Dinâmica de Idioma (PT-BR) e Bypass de Região
-* Varre dinamicamente a tabela de idiomas nos módulos carregados (`crysystem`, `cryfont`, `crymovie`, `game.dll`, etc.) e injeta o suporte ao idioma `BRA`.
-* Suprime caixas de diálogo de bloqueio de país (`"unavailable in your country"`).
+* Varre dinamicamente todas as sub-regiões de memória comitadas das seções PE (`VirtualQuery` iterativo) nos módulos carregados (`Aion.bin` pós-unpack, `CrySystem.dll`, `XRenderD3D9.dll`, `CryFont.dll`, `CryMovie.dll`, `CrySoundSystem.dll`, `Game.dll`, etc.) e injeta o suporte ao idioma `BRA` de forma síncrona logo no carregamento via `LoadLibraryA/W/Ex`.
+* Contorna as verificações de país 32-bit e 64-bit (`3B C1 0F 85 ... 83 FB FF 0F 84` e `3B C1 0F 85 ... 41 83 FE FF 0F 84`) e suprime caixas de diálogo de bloqueio de país (`"unavailable in your country"`).
 * Normaliza argumentos de linha de comando (`-lang:BRA`, `-cc:2`, `-classic`, `-probability`, etc.).
 
 ### 5. Correções de Gameplay no Cliente 5.0 (Customs Homologadas)

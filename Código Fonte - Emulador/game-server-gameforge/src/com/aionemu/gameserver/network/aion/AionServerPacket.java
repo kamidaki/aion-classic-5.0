@@ -68,6 +68,29 @@ public abstract class AionServerPacket extends BaseServerPacket {
 	}
 
 	/**
+	 * Writes this packet into {@code buffer} and only encrypts it if its total wire size fits
+	 * within {@link #MAX_CLIENT_SUPPORTED_PACKET_SIZE} (8192 bytes). Prevents client buffer
+	 * overflows/crashes while keeping the stream cipher key 100% synchronized.
+	 *
+	 * @return {@code true} if written and encrypted; {@code false} if rejected as oversized.
+	 */
+	final boolean writeSafe(AionConnection con, ByteBuffer buffer) {
+		setBuf(buffer);
+		buf.putShort((short) 0);
+		writeOP();
+		writeImpl(con);
+		buf.flip();
+		if (buf.limit() > MAX_CLIENT_SUPPORTED_PACKET_SIZE) {
+			return false;
+		}
+		buf.putShort((short) buf.limit());
+		ByteBuffer b = buf.slice();
+		buf.position(0);
+		con.encrypt(b);
+		return true;
+	}
+
+	/**
 	 * Write data that this packet represents to given byte buffer.
 	 * 
 	 * @param con

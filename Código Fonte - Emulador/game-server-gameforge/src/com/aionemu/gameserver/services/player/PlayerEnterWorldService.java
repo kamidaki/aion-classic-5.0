@@ -74,24 +74,48 @@ public final class PlayerEnterWorldService {
 
 	private static final Logger log = LoggerFactory.getLogger("GAMECONNECTION_LOG");
 	private static final Set<Integer> enteringWorld = ConcurrentHashMap.newKeySet();
+	private static final ConcurrentHashMap<Integer, Object> lifecycleLocks = new ConcurrentHashMap<>();
+
+	/**
+	 * Returns the canonical per-player lifecycle lock shared between {@link PlayerEnterWorldService}
+	 * and {@link PlayerLeaveWorldService}, serializing enter/leave transitions for the same objectId
+	 * so a mid-login disconnect or shutdown can never race with partial player initialization.
+	 */
+	static Object getLifecycleLock(int playerObjId) {
+		return lifecycleLocks.computeIfAbsent(playerObjId, k -> new Object());
+	}
+
+	static void releaseLifecycleLockIfIdle(int playerObjId, Object expectedLock) {
+		if (!enteringWorld.contains(playerObjId) && World.getInstance().getPlayer(playerObjId) == null) {
+			lifecycleLocks.remove(playerObjId, expectedLock);
+		}
+	}
 
 	public static void startEnterWorld(final int objectId, final AionConnection client) {
+		if (client == null || !client.isClientConnected()) {
+			return;
+		}
 		log.info("[ENTER_WORLD] Solicitacao de entrada no mundo para objectId={}", objectId);
 		validateAndEnterWorld(objectId, client);
 	}
 
 	private static void validateAndEnterWorld(final int objectId, final AionConnection client) {
+		if (client == null || !client.isClientConnected()) {
+			return;
+		}
 		Account account = client.getAccount();
+		if (account == null) {
+			client.sendPacket(new SM_ENTER_WORLD_CHECK(Msg.CONNECTION_ERROR));
+			return;
+		}
 		PlayerAccountData playerAccData = account.getPlayerAccountData(objectId);
-
-		if (playerAccData == null) {
+		if (playerAccData == null || playerAccData.getPlayerCommonData() == null) {
 			client.sendPacket(new SM_ENTER_WORLD_CHECK(Msg.CONNECTION_ERROR));
 			return;
 		}
 
 		Timestamp lastOnline = playerAccData.getPlayerCommonData().getLastOnline();
-		if (lastOnline != null && client.getAccount() != null
-				&& client.getAccount().getAccessLevel() < AdminConfig.GM_PANEL) {
+		if (lastOnline != null && account.getAccessLevel() < AdminConfig.GM_PANEL) {
 			if (System.currentTimeMillis() - lastOnline.getTime() < (GSConfig.CHARACTER_REENTRY_TIME * 1000L)) {
 				log.info("[ENTER_WORLD] Reentry delay ativo para objectId={}", objectId);
 				client.sendPacket(new SM_ENTER_WORLD_CHECK(Msg.REENTRY_TIME));
@@ -99,32 +123,13 @@ public final class PlayerEnterWorldService {
 			}
 		}
 
-		if (!enteringWorld.add(objectId)) {
-			log.warn("Skipping concurrent enter world for {}", objectId);
-			return;
-		}
-
-		try {
-			if (World.getInstance().getPlayer(objectId) != null) {
-				log.warn("Duplicate character in world on enter world: {}", objectId);
-				client.sendPacket(new SM_ENTER_WORLD_CHECK(Msg.REENTRY_TIME));
-				return;
-			}
-
-			enterWorld(client, objectId, playerAccData);
-		} catch (Throwable ex) {
-			log.error("Error during enter world {}", objectId, ex);
-			Player player = client.getActivePlayer();
-			if (player != null) {
-				cleanupFailedEnterWorld(client, player);
-			}
-			client.sendPacket(new SM_ENTER_WORLD_CHECK(Msg.CONNECTION_ERROR));
-		} finally {
-			enteringWorld.remove(objectId);
-		}
+		enterWorldSynchronized(client, objectId, playerAccData);
 	}
 
 	public static void enterWorld(AionConnection client, int objectId) {
+		if (client == null || !client.isClientConnected()) {
+			return;
+		}
 		Account account = client.getAccount();
 		if (account == null) {
 			log.warn("[ENTER_WORLD] enterWorld chamado sem account valida para objectId={}", objectId);
@@ -132,16 +137,69 @@ public final class PlayerEnterWorldService {
 			return;
 		}
 		PlayerAccountData playerAccData = account.getPlayerAccountData(objectId);
-		if (playerAccData == null) return;
-		enterWorld(client, objectId, playerAccData);
+		if (playerAccData == null || playerAccData.getPlayerCommonData() == null) {
+			client.sendPacket(new SM_ENTER_WORLD_CHECK(Msg.CONNECTION_ERROR));
+			return;
+		}
+		enterWorldSynchronized(client, objectId, playerAccData);
+	}
+
+	private static void enterWorldSynchronized(AionConnection client, int objectId, PlayerAccountData playerAccData) {
+		if (!enteringWorld.add(objectId)) {
+			log.warn("Skipping concurrent enter world for {}", objectId);
+			return;
+		}
+
+		final Object lock = getLifecycleLock(objectId);
+		synchronized (lock) {
+			try {
+				if (!client.isClientConnected()) {
+					log.info("[ENTER_WORLD] Cliente desconectou antes da entrada no mundo para objectId={}", objectId);
+					return;
+				}
+				if (World.getInstance().getPlayer(objectId) != null) {
+					log.warn("Duplicate character in world on enter world: {}", objectId);
+					client.sendPacket(new SM_ENTER_WORLD_CHECK(Msg.REENTRY_TIME));
+					return;
+				}
+
+				enterWorld(client, objectId, playerAccData);
+			} catch (Throwable ex) {
+				log.error("Error during enter world {}", objectId, ex);
+				Player player = client.getActivePlayer();
+				if (player != null) {
+					cleanupFailedEnterWorld(client, player);
+				}
+				if (client.isClientConnected()) {
+					client.sendPacket(new SM_ENTER_WORLD_CHECK(Msg.CONNECTION_ERROR));
+				}
+			} finally {
+				enteringWorld.remove(objectId);
+				releaseLifecycleLockIfIdle(objectId, lock);
+			}
+		}
 	}
 
 	private static void enterWorld(AionConnection client, int objectId, PlayerAccountData playerAccData) {
 		long enterStartMs = System.currentTimeMillis();
 		Account account = client.getAccount();
+		if (account == null || !client.isClientConnected()) {
+			return;
+		}
 		final Player player = PlayerService.getPlayer(objectId, account);
 
-		if (player != null && client.setActivePlayer(player)) {
+		if (player == null) {
+			log.warn("[ENTER_WORLD] Falha ao carregar player do banco. objectId={}", objectId);
+			client.sendPacket(new SM_ENTER_WORLD_CHECK(Msg.CONNECTION_ERROR));
+			return;
+		}
+		if (!client.isClientConnected()) {
+			log.info("[ENTER_WORLD] Cliente desconectou durante carregamento de {} (objectId={}); abortando entrada.", player.getName(), objectId);
+			cleanupFailedEnterWorld(client, player);
+			return;
+		}
+
+		if (client.setActivePlayer(player)) {
 			player.setClientConnection(client);
 			com.lostacademy.lostsocket.core.WebSocketServer.getInstance().bindIfSingleOrLocal(player);
 			log.info("[MAC_AUDIT] Player {} has entered world with {} MAC.", player.getName(), client.getMacAddress());
@@ -150,12 +208,18 @@ public final class PlayerEnterWorldService {
 			client.resetPingFailCount();
 			pcd.setOnline(true);
 			player.setClientLanguage(client.getClientLanguage());
-			player.getFriendList().setStatus(Status.ONLINE, pcd);
+			if (player.getFriendList() != null) {
+				player.getFriendList().setStatus(Status.ONLINE, pcd);
+			}
 			pcd.setInEditMode(false);
 			final Timestamp loginNow = new Timestamp(System.currentTimeMillis());
 			ThreadPoolManager.getInstance().execute(() -> {
-				PlayerDAO.onlinePlayer(player, true);
-				PlayerDAO.storeLastOnlineTime(player.getObjectId(), loginNow);
+				synchronized (getLifecycleLock(objectId)) {
+					if (player.isOnline() && !player.hasLeftWorld()) {
+						PlayerDAO.onlinePlayer(player, true);
+						PlayerDAO.storeLastOnlineTime(player.getObjectId(), loginNow);
+					}
+				}
 			});
 
 			World.getInstance().storeObject(player);
@@ -318,25 +382,33 @@ public final class PlayerEnterWorldService {
 				if (storage == null)
 					continue;
 				for (Item item : storage.getItemsWithKinah()) {
-					if (item.getExpireTime() > 0)
+					if (item != null && item.getExpireTime() > 0)
 						ExpireTimerTask.getInstance().registerExpirable(item, player);
 				}
 			}
-			for (Item item : player.getEquipment().getEquippedItems()) {
-				if (item.getExpireTime() > 0)
-					ExpireTimerTask.getInstance().registerExpirable(item, player);
+			if (player.getEquipment() != null) {
+				for (Item item : player.getEquipment().getEquippedItems()) {
+					if (item != null && item.getExpireTime() > 0)
+						ExpireTimerTask.getInstance().registerExpirable(item, player);
+				}
 			}
-			for (Motion motion : player.getMotions().getMotions().values()) {
-				if (motion.getExpireTime() != 0)
-					ExpireTimerTask.getInstance().registerExpirable(motion, player);
+			if (player.getMotions() != null) {
+				for (Motion motion : player.getMotions().getMotions().values()) {
+					if (motion != null && motion.getExpireTime() != 0)
+						ExpireTimerTask.getInstance().registerExpirable(motion, player);
+				}
 			}
-			for (Emotion emotion : player.getEmotions().getEmotions()) {
-				if (emotion.getExpireTime() != 0)
-					ExpireTimerTask.getInstance().registerExpirable(emotion, player);
+			if (player.getEmotions() != null) {
+				for (Emotion emotion : player.getEmotions().getEmotions()) {
+					if (emotion != null && emotion.getExpireTime() != 0)
+						ExpireTimerTask.getInstance().registerExpirable(emotion, player);
+				}
 			}
-			for (Title title : player.getTitleList().getTitles()) {
-				if (title.getExpireTime() != 0)
-					ExpireTimerTask.getInstance().registerExpirable(title, player);
+			if (player.getTitleList() != null) {
+				for (Title title : player.getTitleList().getTitles()) {
+					if (title != null && title.getExpireTime() != 0)
+						ExpireTimerTask.getInstance().registerExpirable(title, player);
+				}
 			}
 
 			player.getController().addTask(TaskId.PLAYER_UPDATE,
@@ -364,15 +436,40 @@ public final class PlayerEnterWorldService {
 	}
 
 	private static void cleanupFailedEnterWorld(AionConnection client, Player player) {
-		try {
-			player.getController().delete();
-			player.getCommonData().setOnline(false);
-			PlayerDAO.onlinePlayer(player, false);
-		} catch (Throwable t) {
-			log.error("Failed to cleanup player after enter world error", t);
+		if (player != null) {
+			try {
+				ExpireTimerTask.getInstance().unregisterExpirables(player);
+			} catch (Throwable ignored) {
+			}
+			try {
+				if (player.getController() != null) {
+					player.getController().delete();
+				}
+			} catch (Throwable t) {
+				log.error("Failed to delete player controller after enter world error", t);
+			}
+			try {
+				if (player.getCommonData() != null) {
+					player.getCommonData().setOnline(false);
+				}
+				if (player.getInventory() != null) {
+					player.getInventory().setOwner(null);
+				}
+				if (player.getWarehouse() != null) {
+					player.getWarehouse().setOwner(null);
+				}
+				if (player.getAccount() != null && player.getAccount().getAccountWarehouse() != null) {
+					player.getAccount().getAccountWarehouse().setOwner(null);
+				}
+				PlayerDAO.onlinePlayer(player, false);
+			} catch (Throwable t) {
+				log.error("Failed to cleanup player after enter world error", t);
+			}
+			player.setClientConnection(null);
 		}
-		player.setClientConnection(null);
-		client.setActivePlayer(null);
+		if (client != null) {
+			client.setActivePlayer(null);
+		}
 	}
 
 	private static void sendWarehouseItemInfos(AionConnection client, Player player) {
@@ -438,8 +535,12 @@ public final class PlayerEnterWorldService {
 	}
 
 	private static void playerLoggedIn(Player player) {
-		log.info("Player Logged In: {} Account: {}", player.getName(), player.getClientConnection().getAccount().getName());
-		player.getCommonData().setOnline(true);
+		AionConnection con = player.getClientConnection();
+		String accountName = (con != null && con.getAccount() != null) ? con.getAccount().getName() : "unknown";
+		log.info("Player Logged In: {} Account: {}", player.getName(), accountName);
+		if (player.getCommonData() != null) {
+			player.getCommonData().setOnline(true);
+		}
 	}
 
 	@SuppressWarnings("lossy-conversions")

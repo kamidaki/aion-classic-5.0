@@ -51,7 +51,8 @@ public class CM_LEVEL_READY extends AionClientPacket {
 	@Override
 	protected void runImpl() {
 		Player activePlayer = getConnection().getActivePlayer();
-		if (activePlayer == null) {
+		if (activePlayer == null || activePlayer.hasLeftWorld() || !activePlayer.isOnline()
+				|| activePlayer.getPosition() == null || activePlayer.getController() == null) {
 			return;
 		}
 		if (activePlayer.isSpawned()) {
@@ -167,7 +168,11 @@ public class CM_LEVEL_READY extends AionClientPacket {
 
 		var team = activePlayer.getCurrentTeam();
 		if (team != null)
-			ThreadPoolManager.getInstance().schedule(() -> team.sendBrands(activePlayer), 100); // delayed to fix brands when returning from studios/houses
+			ThreadPoolManager.getInstance().schedule(() -> {
+				if (activePlayer.isOnline() && !activePlayer.hasLeftWorld()) {
+					team.sendBrands(activePlayer);
+				}
+			}, 100); // delayed to fix brands when returning from studios/houses
 
 		com.lostacademy.lostsocket.core.WebSocketServer.getInstance().bindIfSingleOrLocal(activePlayer);
 		com.lostacademy.Dps_Meter.DpsService.sendPlayerState(activePlayer, true, false);

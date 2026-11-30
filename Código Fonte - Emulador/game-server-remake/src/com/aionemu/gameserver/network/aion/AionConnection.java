@@ -99,6 +99,11 @@ public class AionConnection extends AConnection<AionServerPacket> {
 	private String hddSerial;
 	private volatile boolean webPortClient = false;
 	private volatile String clientLanguage = "ENG";
+	private volatile boolean disconnected = false;
+
+	public boolean isClientConnected() {
+		return !disconnected;
+	}
 
 	public boolean isWebPortClient() {
 		return webPortClient;
@@ -232,32 +237,41 @@ public class AionConnection extends AConnection<AionServerPacket> {
 	@Override
 	protected final boolean writeData(ByteBuffer data) {
 		synchronized (guard) {
-			if (sendMsgQueue.isEmpty())
-				return false;
-			AionServerPacket packet = sendMsgQueue.removeFirst();
-			if (packet.getClass() != SM_MESSAGE.class)
-				sendPacketInfo(packet);
-			long begin = System.nanoTime();
-			try {
-				packet.write(this, data);
-			} catch (Throwable t) {
-				log.error("Error writing packet " + packet.getClass().getSimpleName() + " to " + this, t);
-				data.clear();
-				data.limit(0);
-				return false;
+			while (!sendMsgQueue.isEmpty()) {
+				AionServerPacket packet = sendMsgQueue.removeFirst();
+				if (packet == null)
+					continue;
+				if (packet.getClass() != SM_MESSAGE.class)
+					sendPacketInfo(packet);
+				long begin = System.nanoTime();
+				boolean written;
+				try {
+					written = packet.writeSafe(this, data);
+				} catch (Throwable t) {
+					log.error("Error writing packet " + packet.getClass().getSimpleName() + " to " + this, t);
+					data.clear();
+					continue;
+				}
+				if (CommonsConfig.RUNNABLESTATS_ENABLE) {
+					long duration = System.nanoTime() - begin;
+					RunnableStatsManager.handleStats(packet.getClass(), "runImpl()", duration);
+				}
+				if (!written) {
+					log.error(packet + " contains " + (data.limit() - AionServerPacket.MAX_CLIENT_SUPPORTED_PACKET_SIZE)
+						+ " more bytes than the game client of " + getActivePlayer()
+						+ " can read (limit=" + AionServerPacket.MAX_CLIENT_SUPPORTED_PACKET_SIZE + ") — dropped safely before encryption to prevent client crash");
+					data.clear();
+					continue;
+				}
+				return true;
 			}
-			if (CommonsConfig.RUNNABLESTATS_ENABLE) {
-				long duration = System.nanoTime() - begin;
-				RunnableStatsManager.handleStats(packet.getClass(), "runImpl()", duration);
-			}
-			if (data.limit() > AionServerPacket.MAX_CLIENT_SUPPORTED_PACKET_SIZE)
-				log.warn(packet + " contains " + (data.limit() - AionServerPacket.MAX_CLIENT_SUPPORTED_PACKET_SIZE) + " more bytes than the game client of " + getActivePlayer() + " can read");
-			return true;
+			return false;
 		}
 	}
 
 	private boolean canReceivePacketInfoInChat() {
-		return getState() == State.IN_GAME && getAccount().getMembership() == 10;
+		Account acc = getAccount();
+		return getState() == State.IN_GAME && acc != null && acc.getMembership() == 10;
 	}
 
 	private void sendPacketInfo(BasePacket packet) {
@@ -272,6 +286,7 @@ public class AionConnection extends AConnection<AionServerPacket> {
 
 	@Override
 	protected final void onDisconnect() {
+		disconnected = true;
 		connectionAliveChecker.stop();
 		if (GameServer.isShuttingDownSoon()) { // client crashing during last seconds of countdown
 			safeLogout(); // instant synchronized leaveWorld to ensure completion before onServerClose
@@ -282,9 +297,11 @@ public class AionConnection extends AConnection<AionServerPacket> {
 
 		String msg = getAccount() == null ? "" : " " + getAccount();
 		Player player = getActivePlayer();
-		if (player != null) {
+		if (player != null && !player.hasLeftWorld()) {
 			msg += " " + player + " (client crash or connection loss)";
-			player.getMoveController().resetToLastPositionFromClient(); // avoid mapkick and bugging through walls
+			if (player.getMoveController() != null) {
+				player.getMoveController().resetToLastPositionFromClient(); // avoid mapkick and bugging through walls
+			}
 			long millisSinceLastClientPacket = System.currentTimeMillis() - lastClientMessageTime;
 			long delayMs = Math.max(0, TimeUnit.SECONDS.toMillis(10) - millisSinceLastClientPacket);
 			PlayerLeaveWorldService.leaveWorldDelayed(player, delayMs); // delayed to prevent ctrl+alt+del / close window exploit
@@ -298,20 +315,21 @@ public class AionConnection extends AConnection<AionServerPacket> {
 
 	@Override
 	protected final void onServerClose() {
+		disconnected = true;
 		close();
 		safeLogout();
 	}
 
 	private void safeLogout() {
-		synchronized (this) {
-			Player player = getActivePlayer();
-			if (player == null) // player was already saved
-				return;
-			try {
-				PlayerLeaveWorldService.leaveWorld(player);
-			} catch (Exception e) {
-				log.error("Error saving " + player, e);
-			}
+		// Read activePlayer without holding AionConnection's monitor across leaveWorld(),
+		// eliminating any lock-order inversion with PlayerEnterWorldService's per-player lifecycle lock.
+		Player player = getActivePlayer();
+		if (player == null || player.hasLeftWorld())
+			return;
+		try {
+			PlayerLeaveWorldService.leaveWorld(player);
+		} catch (Exception e) {
+			log.error("Error saving " + player, e);
 		}
 	}
 

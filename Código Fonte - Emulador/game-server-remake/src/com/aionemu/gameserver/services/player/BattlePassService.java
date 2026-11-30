@@ -270,20 +270,91 @@ public class BattlePassService {
 		// Push client table & L10n sync BEFORE sending active quests & season list
 		sendClientSync(player);
 		PacketSendUtility.sendPacket(player, new S_CLEAR_ACHIEVEMENT_EVENT());
-		PacketSendUtility.sendPacket(player, new S_CREATE_ACHIEVEMENT_EVENT(player));
+		sendAchievementsChunked(player);
 		PacketSendUtility.sendPacket(player, new S_BATTLEPASS_LIST(player));
 	}
 
-	public void sendClientSync(Player player) {
-		if (player == null || seasons.isEmpty()) {
+	private static final int MAX_SYNC_SEASONS_PER_PACKET = 100;
+	private static final int MAX_SYNC_REWARDS_PER_PACKET = 100;
+	private static final int MAX_SYNC_MISSION_BYTES = 5200;
+	private static final int MAX_ACHIEVEMENTS_PER_PACKET = 80;
+
+	private void sendAchievementsChunked(Player player) {
+		if (player == null || player.getPlayerBattlePass() == null || player.getPlayerBattlePass().getBattlePassQuest() == null) {
 			return;
 		}
+		List<BattlePassQuest> allQuests = new ArrayList<>(player.getPlayerBattlePass().getBattlePassQuest().values());
+		if (allQuests.isEmpty()) {
+			PacketSendUtility.sendPacket(player, new S_CREATE_ACHIEVEMENT_EVENT(Collections.emptyList()));
+			return;
+		}
+		for (int i = 0; i < allQuests.size(); i += MAX_ACHIEVEMENTS_PER_PACKET) {
+			int to = Math.min(allQuests.size(), i + MAX_ACHIEVEMENTS_PER_PACKET);
+			PacketSendUtility.sendPacket(player, new S_CREATE_ACHIEVEMENT_EVENT(allQuests.subList(i, to)));
+		}
+	}
+
+	public void sendClientSync(Player player) {
+		if (player == null) {
+			return;
+		}
+		List<SeasonDef> seasonSnap;
+		List<RewardDef> rewardSnap;
+		List<MissionDef> missionSnap;
+		synchronized (this) {
+			if (seasons.isEmpty()) {
+				return;
+			}
+			seasonSnap = new ArrayList<>(seasons);
+			rewardSnap = new ArrayList<>(rewards);
+			missionSnap = new ArrayList<>(missions);
+		}
 		String lang = player.getClientLanguage();
-		PacketSendUtility.sendPacket(player, new SM_DAEVAPASS_SYNC(
-			seasons, rewards, missions,
-			passStartSec, missionEndSec, rewardTimeSec, passEndSec,
-			lang
-		));
+
+		// Chunk strictly under 6,000 bytes (client hard packet buffer limit = 8,192 bytes)
+		for (int i = 0; i < seasonSnap.size(); i += MAX_SYNC_SEASONS_PER_PACKET) {
+			int to = Math.min(seasonSnap.size(), i + MAX_SYNC_SEASONS_PER_PACKET);
+			PacketSendUtility.sendPacket(player, new SM_DAEVAPASS_SYNC(
+				seasonSnap.subList(i, to), Collections.emptyList(), Collections.emptyList(),
+				passStartSec, missionEndSec, rewardTimeSec, passEndSec,
+				lang
+			));
+		}
+
+		for (int i = 0; i < rewardSnap.size(); i += MAX_SYNC_REWARDS_PER_PACKET) {
+			int to = Math.min(rewardSnap.size(), i + MAX_SYNC_REWARDS_PER_PACKET);
+			PacketSendUtility.sendPacket(player, new SM_DAEVAPASS_SYNC(
+				Collections.emptyList(), rewardSnap.subList(i, to), Collections.emptyList(),
+				passStartSec, missionEndSec, rewardTimeSec, passEndSec,
+				lang
+			));
+		}
+
+		List<MissionDef> missionChunk = new ArrayList<>();
+		int chunkBytes = 16; // packet header + proto + 3 counts
+		for (MissionDef m : missionSnap) {
+			String t = m.titleFor(lang);
+			String d = m.descFor(lang);
+			int entryBytes = 17 + ((t != null ? t.length() : 0) + 1) * 2 + ((d != null ? d.length() : 0) + 1) * 2;
+			if (!missionChunk.isEmpty() && chunkBytes + entryBytes > MAX_SYNC_MISSION_BYTES) {
+				PacketSendUtility.sendPacket(player, new SM_DAEVAPASS_SYNC(
+					Collections.emptyList(), Collections.emptyList(), new ArrayList<>(missionChunk),
+					passStartSec, missionEndSec, rewardTimeSec, passEndSec,
+					lang
+				));
+				missionChunk.clear();
+				chunkBytes = 16;
+			}
+			missionChunk.add(m);
+			chunkBytes += entryBytes;
+		}
+		if (!missionChunk.isEmpty()) {
+			PacketSendUtility.sendPacket(player, new SM_DAEVAPASS_SYNC(
+				Collections.emptyList(), Collections.emptyList(), missionChunk,
+				passStartSec, missionEndSec, rewardTimeSec, passEndSec,
+				lang
+			));
+		}
 	}
 
 	public void onLeaveWorld(Player player) {

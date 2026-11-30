@@ -210,47 +210,49 @@ static bool DaevaPassOnServerPacket(const BYTE* body, int length) {
         const uint16_t missionCount = *(const uint16_t*)p;
         p += 2;
 
-        AcquireSRWLockExclusive(&s_brSyncDataLock);
-        BrSyncEnsureTables();
-        for (uint16_t i = 0; i < missionCount; ++i) {
-            if (p + 17 > end) break;
-            const uint32_t eventId     = *(const uint32_t*)(p + 0);
-            const uint32_t seasonId    = *(const uint32_t*)(p + 4);
-            const uint8_t  period      = p[8];
-            const uint32_t targetCount = *(const uint32_t*)(p + 9);
-            const uint32_t completeExp = *(const uint32_t*)(p + 13);
-            p += 17;
+        if (missionCount > 0) {
+            AcquireSRWLockExclusive(&s_brSyncDataLock);
+            BrSyncEnsureTables();
+            for (uint16_t i = 0; i < missionCount; ++i) {
+                if (p + 17 > end) break;
+                const uint32_t eventId     = *(const uint32_t*)(p + 0);
+                const uint32_t seasonId    = *(const uint32_t*)(p + 4);
+                const uint8_t  period      = p[8];
+                const uint32_t targetCount = *(const uint32_t*)(p + 9);
+                const uint32_t completeExp = *(const uint32_t*)(p + 13);
+                p += 17;
 
-            wchar_t titleW[160];
-            wchar_t descW[160];
-            if (!DpReadUtf16String(p, end, titleW, 160)) break;
-            if (!DpReadUtf16String(p, end, descW, 160)) break;
+                wchar_t titleW[160];
+                wchar_t descW[160];
+                if (!DpReadUtf16String(p, end, titleW, 160)) break;
+                if (!DpReadUtf16String(p, end, descW, 160)) break;
 
-            uint32_t missionActionId = eventId;
-            BYTE* evRow = DpFindRecordById(s_dpEventTablePtr, 0x210, eventId);
-            if (evRow) {
-                *(uint32_t*)(evRow + 0x10) = seasonId;
-                *(uint32_t*)(evRow + 0x14) = 1; // active = 1
-                *(uint32_t*)(evRow + 0x38) = (uint32_t)period;
-                *(uint32_t*)(evRow + 0x3C) = 1;  // minlevel = 1
-                *(uint32_t*)(evRow + 0x40) = 80; // maxlevel = 80
-                *(uint32_t*)(evRow + 0x48) = completeExp;
-                const uint32_t mid = *(const uint32_t*)(evRow + 0x20);
-                if (mid != 0) missionActionId = mid;
+                uint32_t missionActionId = eventId;
+                BYTE* evRow = DpFindRecordById(s_dpEventTablePtr, 0x210, eventId);
+                if (evRow) {
+                    *(uint32_t*)(evRow + 0x10) = seasonId;
+                    *(uint32_t*)(evRow + 0x14) = 1; // active = 1
+                    *(uint32_t*)(evRow + 0x38) = (uint32_t)period;
+                    *(uint32_t*)(evRow + 0x3C) = 1;  // minlevel = 1
+                    *(uint32_t*)(evRow + 0x40) = 80; // maxlevel = 80
+                    *(uint32_t*)(evRow + 0x48) = completeExp;
+                    const uint32_t mid = *(const uint32_t*)(evRow + 0x20);
+                    if (mid != 0) missionActionId = mid;
+                }
+
+                BYTE* actRow = DpFindRecordById(s_dpActionTablePtr, 0x430, missionActionId);
+                if (actRow) {
+                    *(uint32_t*)(actRow + 0x18) = targetCount; // maxprogress
+                    const uint32_t titleStrId = *(const uint32_t*)(actRow + 0x08);
+                    const uint32_t descStrId  = *(const uint32_t*)(actRow + 0x0C);
+                    const uint32_t indStrId   = *(const uint32_t*)(actRow + 0x10);
+                    if (titleStrId != 0 && titleW[0] != 0) BrPutStringOverrideWLocked(titleStrId, titleW);
+                    if (descStrId  != 0 && descW[0]  != 0) BrPutStringOverrideWLocked(descStrId,  descW);
+                    if (indStrId   != 0 && descW[0]  != 0) BrPutStringOverrideWLocked(indStrId,   descW);
+                }
             }
-
-            BYTE* actRow = DpFindRecordById(s_dpActionTablePtr, 0x430, missionActionId);
-            if (actRow) {
-                *(uint32_t*)(actRow + 0x18) = targetCount; // maxprogress
-                const uint32_t titleStrId = *(const uint32_t*)(actRow + 0x08);
-                const uint32_t descStrId  = *(const uint32_t*)(actRow + 0x0C);
-                const uint32_t indStrId   = *(const uint32_t*)(actRow + 0x10);
-                if (titleStrId != 0 && titleW[0] != 0) BrPutStringOverrideWLocked(titleStrId, titleW);
-                if (descStrId  != 0 && descW[0]  != 0) BrPutStringOverrideWLocked(descStrId,  descW);
-                if (indStrId   != 0 && descW[0]  != 0) BrPutStringOverrideWLocked(indStrId,   descW);
-            }
+            ReleaseSRWLockExclusive(&s_brSyncDataLock);
         }
-        ReleaseSRWLockExclusive(&s_brSyncDataLock);
     } __except (EXCEPTION_EXECUTE_HANDLER) {
     }
     return true; // Consumed custom SM_DAEVAPASS_SYNC packet

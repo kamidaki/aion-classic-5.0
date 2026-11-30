@@ -328,9 +328,6 @@ public class StaticData {
 	@XmlElement(name = "arcadelist")
 	public UpgradeArcadeData upgradeArcadeData;
 
-	@XmlElement(name = "login_events")
-	public AtreianPassportData atreianPassportData;
-
 	@XmlElement(name = "world_raid_locations")
 	public WorldRaidData worldRaidData;
 
@@ -442,7 +439,6 @@ public class StaticData {
 		log.info("Loaded " + itemPurificationData.size() + " item purifications entries");
 		log.info("Loaded " + optionClearData.size() + " option clear entries");
 		log.info("Loaded " + upgradeArcadeData.size() + " upgrade arcade entries");
-		log.info("Loaded " + atreianPassportData.size() + " atreian passports");
 		log.info("Loaded " + worldRaidData.size() + " world raid locations");
 		log.info("Loaded " + killBountyData.size() + " kill bounty templates");
 		log.info("Loaded " + legionDominionData.size() + " legion dominion locations");

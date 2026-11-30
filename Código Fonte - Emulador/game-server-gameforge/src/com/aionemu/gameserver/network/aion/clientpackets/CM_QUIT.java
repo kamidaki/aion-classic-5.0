@@ -44,11 +44,18 @@ public class CM_QUIT extends AionClientPacket {
 			if (con.getAccount() != null) {
 				con.getAccount().setLastPlayerObjectId(player.getObjectId());
 			}
-			charEditScreen = player.getCommonData().isInEditMode();
+			charEditScreen = player.getCommonData() != null && player.getCommonData().isInEditMode();
 			if (stayConnected) { // update char selection info
-				player.getAccountData().setVisibleItems(player.getEquipment().getEquippedForAppearance());
-				for (PlayerAccountData plAccData : con.getAccount().getPlayerAccDataList())
-					plAccData.setCharBanInfo(PlayerPunishmentsDAO.getCharBanInfo(plAccData.getPlayerCommonData().getPlayerObjId()));
+				if (player.getAccountData() != null && player.getEquipment() != null) {
+					player.getAccountData().setVisibleItems(player.getEquipment().getEquippedForAppearance());
+				}
+				if (con.getAccount() != null) {
+					for (PlayerAccountData plAccData : con.getAccount().getPlayerAccDataList()) {
+						if (plAccData != null && plAccData.getPlayerCommonData() != null) {
+							plAccData.setCharBanInfo(PlayerPunishmentsDAO.getCharBanInfo(plAccData.getPlayerCommonData().getPlayerObjId()));
+						}
+					}
+				}
 				// o oficial zera o S_ETC_STATUS e o alvo antes do S_ASK_QUIT_RESULT, para a selecao e para a tela de edicao
 				// (subida-1-60 e aionlook.pcapng); o emulador mandava so o S_ASK_QUIT_RESULT
 				sendPacket(SM_ABYSS_RANK_UPDATE.onLeaveWorld(player.getObjectId()));

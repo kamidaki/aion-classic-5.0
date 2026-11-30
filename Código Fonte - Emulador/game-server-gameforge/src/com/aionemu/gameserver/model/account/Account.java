@@ -44,9 +44,6 @@ public class Account implements Iterable<PlayerAccountData> {
 
 	private String allowedHddSerial;
 
-	private int stamps = 0;
-	private PassportsList playerPassports;
-	private Timestamp lastStamp;
 	private AccountSielEnergy accountSielEnergy;
 	private int lastPlayerObjectId = 0;
 
@@ -263,34 +260,6 @@ public class Account implements Iterable<PlayerAccountData> {
 	@Override
 	public String toString() {
 		return "Account [id=" + id + ", name=" + name + "]";
-	}
-
-	public int getPassportStamps() {
-		return stamps;
-	}
-
-	public void setPassportStamps(int value) {
-		this.stamps = value;
-	}
-
-	public void increasePassportStamps() {
-		this.stamps++;
-	}
-
-	public PassportsList getPassportsList() {
-		return playerPassports;
-	}
-
-	public void setPassportsList(PassportsList pp) {
-		playerPassports = pp;
-	}
-
-	public Timestamp getLastStamp() {
-		return lastStamp;
-	}
-
-	public void setLastStamp(Timestamp timestamp) {
-		this.lastStamp = timestamp;
 	}
 
 	public AccountSielEnergy getAccountSielEnergy() {
