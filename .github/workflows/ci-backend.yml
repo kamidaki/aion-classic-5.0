@@ -79,7 +79,7 @@ jobs:
 
       - name: Armazenar Artefatos JAR Compilados
         if: steps.scope.outputs.needs_java_build == 'true' && steps.maven_build.outcome == 'success'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: aion-emulator-jars-LostAcademyGroup
           path: |
