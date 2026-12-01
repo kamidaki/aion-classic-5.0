@@ -34,7 +34,7 @@ pub fn render(
     });
     ui.add_space(6.0);
 
-    let report_opt = engine.state.lock().ok().and_then(|s| s.diff_report.clone());
+    let report_opt = engine.state.read().ok().and_then(|s| s.diff_report.clone());
     let Some(rep) = report_opt else {
         theme::card_frame().show(ui, |ui| {
             ui.label("Execute a comparação para visualizar divergências em 10 níveis com evidências, severidade e geração de correções.");
@@ -168,28 +168,44 @@ pub fn render(
 
             ui.separator();
             ui.horizontal_wrapped(|ui| {
+                let _ = &on_navigate;
                 if ui.button("ACEITAR CORREÇÃO (Abrir Preview)").clicked() {
-                    match engine.build_correction_for_diff(item) {
-                        Ok(_) => {
-                            let _ = engine.set_diff_decision(&item.id, DiffDecision::Fix, &state.note_draft);
-                            *on_navigate = Some(crate::NavSection::CorrectionCenter);
-                        }
-                        Err(e) => {
-                            engine.logger.warn("CORRECTION", format!("{e}"));
-                            if let Ok(mut st) = engine.state.lock() {
-                                st.last_error = Some(format!("{e}"));
+                    let item_clone = item.clone();
+                    let note_clone = state.note_draft.clone();
+                    engine.spawn_background(
+                        "CORRECTION",
+                        format!("Preparando preview de correção: {}", item_clone.exact_location),
+                        move |eng, h| {
+                            h.update("Preview", 0, 1, 0, 0, "Gerando diff lado a lado em segundo plano...");
+                            let prop = eng.build_correction_for_diff(&item_clone)?;
+                            let _ = eng.set_diff_decision(&item_clone.id, DiffDecision::Fix, &note_clone);
+                            if let Ok(mut st) = eng.state.write() {
+                                st.open_correction_center_requested = true;
                             }
-                        }
-                    }
+                            Ok(format!("Proposta '{}' pronta para revisão no Correction Center", prop.title))
+                        },
+                    );
                 }
                 if ui.button("Ignorar").clicked() {
-                    let _ = engine.set_diff_decision(&item.id, DiffDecision::Ignore, &state.note_draft);
+                    let id = item.id.clone();
+                    let note = state.note_draft.clone();
+                    engine.spawn_silent(move |eng| {
+                        let _ = eng.set_diff_decision(&id, DiffDecision::Ignore, &note);
+                    });
                 }
                 if ui.button("Customização Intencional").clicked() {
-                    let _ = engine.set_diff_decision(&item.id, DiffDecision::IntentionalCustom, &state.note_draft);
+                    let id = item.id.clone();
+                    let note = state.note_draft.clone();
+                    engine.spawn_silent(move |eng| {
+                        let _ = eng.set_diff_decision(&id, DiffDecision::IntentionalCustom, &note);
+                    });
                 }
                 if ui.button("Investigar Depois").clicked() {
-                    let _ = engine.set_diff_decision(&item.id, DiffDecision::InvestigateLater, &state.note_draft);
+                    let id = item.id.clone();
+                    let note = state.note_draft.clone();
+                    engine.spawn_silent(move |eng| {
+                        let _ = eng.set_diff_decision(&id, DiffDecision::InvestigateLater, &note);
+                    });
                 }
             });
         });

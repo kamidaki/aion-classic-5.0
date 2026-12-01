@@ -14,7 +14,6 @@ mod integration_tests {
     use eg_integrations::run_maven_goal;
     use eg_reverse_engineering::scan_pe_for_aion_protocol;
     use std::path::Path;
-    use std::process::Command;
     use tempfile::tempdir;
 
     #[test]
@@ -45,7 +44,7 @@ mod integration_tests {
             proj_root.join("game-server/target/classes").display(),
             proj_root.join("game-server/target/test-classes").display()
         );
-        let run = Command::new(&java_exe)
+        let run = eg_core::hidden_command(&java_exe)
             .args(["-cp", &cp, "com.aionemu.gameserver.ProtocolSelfTest"])
             .output()
             .unwrap();

@@ -4,12 +4,13 @@ use chrono::{DateTime, Utc};
 use eg_client_parser::PeInspection;
 use eg_core::{
     AppLogger, AppPaths, EgError, EgResult, ReverseEngineeringSession, TaskCancellation,
-    TaskHandle, sha256_file, validate_existing_file,
+    TaskHandle, hidden_command, kill_process_tree, sha256_file, validate_existing_file,
 };
 use eg_database::{BinaryCacheEntry, Database};
 use serde::{Deserialize, Serialize};
+use std::io::Read;
 use std::path::{Path, PathBuf};
-use std::process::{Command, Stdio};
+use std::process::Stdio;
 use std::time::{Duration, Instant};
 use uuid::Uuid;
 
@@ -470,7 +471,7 @@ impl ReverseEngineeringEngine {
             .and_then(|n| n.to_str())
             .unwrap_or("binary");
 
-        let mut cmd = Command::new("cmd");
+        let mut cmd = hidden_command("cmd");
         cmd.arg("/C").arg(headless_bat);
         cmd.arg(&project_dir).arg(&project_name);
 
@@ -500,37 +501,48 @@ impl ReverseEngineeringEngine {
             EgError::ReverseEngineering(format!("Falha ao iniciar analyzeHeadless.bat: {e}"))
         })?;
 
+        // Drain stdout/stderr on dedicated threads to prevent OS pipe buffer deadlocks
+        let stdout_pipe = child.stdout.take();
+        let stderr_pipe = child.stderr.take();
+        let stdout_handle = std::thread::spawn(move || {
+            let mut buf = Vec::new();
+            if let Some(mut r) = stdout_pipe {
+                let _ = r.read_to_end(&mut buf);
+            }
+            buf
+        });
+        let stderr_handle = std::thread::spawn(move || {
+            let mut buf = Vec::new();
+            if let Some(mut r) = stderr_pipe {
+                let _ = r.read_to_end(&mut buf);
+            }
+            buf
+        });
+
         let deadline = Instant::now() + Duration::from_secs(options.analysis_timeout_seconds + 90);
-        loop {
+        let exit_status = loop {
             if cancel.map(|c| c.is_cancelled()).unwrap_or(false) {
+                kill_process_tree(child.id());
                 let _ = child.kill();
                 let _ = child.wait();
+                let _ = stdout_handle.join();
+                let _ = stderr_handle.join();
                 return Err(EgError::Cancelled);
             }
             match child.try_wait() {
-                Ok(Some(status)) => {
-                    if !export_json.is_file() {
-                        let out = child.wait_with_output().ok();
-                        let stderr = out
-                            .as_ref()
-                            .map(|o| String::from_utf8_lossy(&o.stderr).to_string())
-                            .unwrap_or_default();
-                        return Err(EgError::ReverseEngineering(format!(
-                            "Ghidra encerrou ({status}) sem gerar ghidra_export.json. Detalhe: {}",
-                            stderr.chars().take(500).collect::<String>()
-                        )));
-                    }
-                    break;
-                }
+                Ok(Some(status)) => break status,
                 Ok(None) => {
                     if Instant::now() > deadline {
+                        kill_process_tree(child.id());
                         let _ = child.kill();
                         let _ = child.wait();
+                        let _ = stdout_handle.join();
+                        let _ = stderr_handle.join();
                         return Err(EgError::ReverseEngineering(
                             "Timeout excedido durante análise headless do Ghidra".into(),
                         ));
                     }
-                    std::thread::sleep(Duration::from_millis(250));
+                    std::thread::sleep(Duration::from_millis(150));
                 }
                 Err(e) => {
                     return Err(EgError::ReverseEngineering(format!(
@@ -538,6 +550,16 @@ impl ReverseEngineeringEngine {
                     )));
                 }
             }
+        };
+
+        let _stdout_bytes = stdout_handle.join().unwrap_or_default();
+        let stderr_bytes = stderr_handle.join().unwrap_or_default();
+        if !export_json.is_file() {
+            let stderr = String::from_utf8_lossy(&stderr_bytes);
+            return Err(EgError::ReverseEngineering(format!(
+                "Ghidra encerrou ({exit_status}) sem gerar ghidra_export.json. Detalhe: {}",
+                stderr.chars().take(500).collect::<String>()
+            )));
         }
 
         let raw = std::fs::read_to_string(&export_json).map_err(|e| EgError::io(&export_json, e))?;

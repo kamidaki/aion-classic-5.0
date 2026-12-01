@@ -1,10 +1,13 @@
-use eg_core::{EgError, EgResult};
+use eg_core::{
+    EgError, EgResult, TaskCancellation, find_in_path, hidden_command, kill_process_tree,
+};
 use serde::{Deserialize, Serialize};
+use std::io::Read;
 use std::path::{Path, PathBuf};
-use std::process::{Command, Stdio};
+use std::process::Stdio;
 use std::time::{Duration, Instant};
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct JavaToolchainStatus {
     pub jdk25_home: Option<String>,
     pub javac_path: Option<String>,
@@ -27,7 +30,8 @@ pub struct BuildResult {
 }
 
 /// Discovers JDK 25 (prioritizing `jdk-25*` even when host `JAVA_HOME` points to JDK 21),
-/// Apache Maven, Git, and REA CLI.
+/// Apache Maven, Git, and REA CLI using pure-Rust PATH/filesystem lookup (ZERO subprocesses,
+/// ZERO CMD windows).
 pub fn detect_toolchain() -> JavaToolchainStatus {
     let jdk25_home = find_jdk25_home();
     let javac_path = jdk25_home
@@ -35,8 +39,8 @@ pub fn detect_toolchain() -> JavaToolchainStatus {
         .map(|h| h.join("bin").join("javac.exe"))
         .filter(|p| p.is_file());
     let maven_path = find_maven_executable();
-    let git_path = which_cmd("git");
-    let rea_path = which_cmd("rea");
+    let git_path = find_in_path("git").map(|p| p.display().to_string());
+    let rea_path = find_in_path("rea").map(|p| p.display().to_string());
 
     let ready = jdk25_home.is_some() && maven_path.is_some();
     JavaToolchainStatus {
@@ -87,27 +91,22 @@ pub fn find_maven_executable() -> Option<PathBuf> {
             return Some(k);
         }
     }
-    which_cmd("mvn.cmd")
-        .or_else(|| which_cmd("mvn"))
-        .map(PathBuf::from)
-}
-
-fn which_cmd(name: &str) -> Option<String> {
-    let out = Command::new("where").arg(name).output().ok()?;
-    if !out.status.success() {
-        return None;
-    }
-    let first = String::from_utf8_lossy(&out.stdout)
-        .lines()
-        .next()?
-        .trim()
-        .to_string();
-    if first.is_empty() { None } else { Some(first) }
+    find_in_path("mvn.cmd").or_else(|| find_in_path("mvn"))
 }
 
 /// Runs a Maven goal (e.g., `compile`, `test-compile`, `test`, `package -DskipTests`)
-/// forcing `JAVA_HOME` to the discovered JDK 25 installation without modifying global OS env.
+/// invisibly in the background (`CREATE_NO_WINDOW`) forcing `JAVA_HOME` to JDK 25.
 pub fn run_maven_goal(project_dir: &Path, goals: &[&str]) -> EgResult<BuildResult> {
+    run_maven_goal_cancellable(project_dir, goals, None)
+}
+
+/// Cancellable, hidden-window Maven runner. Drains stdout/stderr on dedicated reader threads
+/// so large Maven outputs never deadlock pipe buffers, and kills the entire process tree on cancel.
+pub fn run_maven_goal_cancellable(
+    project_dir: &Path,
+    goals: &[&str],
+    cancel: Option<&TaskCancellation>,
+) -> EgResult<BuildResult> {
     let jdk = find_jdk25_home().ok_or_else(|| EgError::Integration {
         tool: "JDK 25".into(),
         message: "JDK 25 não encontrado em C:\\Program Files\\Java".into(),
@@ -118,20 +117,62 @@ pub fn run_maven_goal(project_dir: &Path, goals: &[&str]) -> EgResult<BuildResul
     })?;
 
     let started = Instant::now();
-    let mut cmd = Command::new("cmd");
+    let mut cmd = hidden_command("cmd");
     cmd.arg("/C").arg(&mvn).args(goals);
     cmd.current_dir(project_dir)
         .env("JAVA_HOME", &jdk)
         .stdout(Stdio::piped())
         .stderr(Stdio::piped());
 
-    let output = cmd.output().map_err(|e| EgError::Integration {
+    let mut child = cmd.spawn().map_err(|e| EgError::Integration {
         tool: "Maven".into(),
         message: format!("Falha ao executar Maven: {e}"),
     })?;
 
-    let stdout = String::from_utf8_lossy(&output.stdout).to_string();
-    let stderr = String::from_utf8_lossy(&output.stderr).to_string();
+    let stdout_pipe = child.stdout.take();
+    let stderr_pipe = child.stderr.take();
+
+    let stdout_handle = std::thread::spawn(move || {
+        let mut buf = Vec::new();
+        if let Some(mut r) = stdout_pipe {
+            let _ = r.read_to_end(&mut buf);
+        }
+        buf
+    });
+    let stderr_handle = std::thread::spawn(move || {
+        let mut buf = Vec::new();
+        if let Some(mut r) = stderr_pipe {
+            let _ = r.read_to_end(&mut buf);
+        }
+        buf
+    });
+
+    let status = loop {
+        if cancel.map(|c| c.is_cancelled()).unwrap_or(false) {
+            let pid = child.id();
+            kill_process_tree(pid);
+            let _ = child.kill();
+            let _ = child.wait();
+            let _ = stdout_handle.join();
+            let _ = stderr_handle.join();
+            return Err(EgError::Cancelled);
+        }
+        match child.try_wait() {
+            Ok(Some(st)) => break st,
+            Ok(None) => std::thread::sleep(Duration::from_millis(40)),
+            Err(e) => {
+                return Err(EgError::Integration {
+                    tool: "Maven".into(),
+                    message: format!("Erro aguardando Maven: {e}"),
+                });
+            }
+        }
+    };
+
+    let stdout_bytes = stdout_handle.join().unwrap_or_default();
+    let stderr_bytes = stderr_handle.join().unwrap_or_default();
+    let stdout = String::from_utf8_lossy(&stdout_bytes).to_string();
+    let stderr = String::from_utf8_lossy(&stderr_bytes).to_string();
     let compiler_errors: Vec<String> = stdout
         .lines()
         .chain(stderr.lines())
@@ -141,8 +182,8 @@ pub fn run_maven_goal(project_dir: &Path, goals: &[&str]) -> EgResult<BuildResul
         .collect();
 
     Ok(BuildResult {
-        success: output.status.success(),
-        exit_code: output.status.code().unwrap_or(-1),
+        success: status.success(),
+        exit_code: status.code().unwrap_or(-1),
         command_summary: format!("mvn {} (dir={})", goals.join(" "), project_dir.display()),
         jdk_used: jdk.display().to_string(),
         duration_ms: started.elapsed().as_millis() as u64,
@@ -152,7 +193,8 @@ pub fn run_maven_goal(project_dir: &Path, goals: &[&str]) -> EgResult<BuildResul
     })
 }
 
-/// Runs an isolated external tool process with explicit JSON stdin/stdout contract and strict timeout.
+/// Runs an isolated external tool process invisibly in the background (`CREATE_NO_WINDOW`)
+/// with explicit JSON stdin/stdout contract and strict timeout.
 pub fn run_isolated_json_tool(
     executable: &Path,
     args: &[String],
@@ -165,16 +207,16 @@ pub fn run_isolated_json_tool(
             message: "Executável externo não encontrado".into(),
         });
     }
-    let mut child = Command::new(executable)
-        .args(args)
+    let mut cmd = hidden_command(executable);
+    cmd.args(args)
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
-        .stderr(Stdio::piped())
-        .spawn()
-        .map_err(|e| EgError::Integration {
-            tool: executable.display().to_string(),
-            message: format!("Falha ao iniciar processo isolado: {e}"),
-        })?;
+        .stderr(Stdio::piped());
+
+    let mut child = cmd.spawn().map_err(|e| EgError::Integration {
+        tool: executable.display().to_string(),
+        message: format!("Falha ao iniciar processo isolado: {e}"),
+    })?;
 
     if let Some(mut stdin) = child.stdin.take() {
         use std::io::Write;
@@ -182,14 +224,34 @@ pub fn run_isolated_json_tool(
         let _ = stdin.write_all(&payload);
     }
 
+    let stdout_pipe = child.stdout.take();
+    let stderr_pipe = child.stderr.take();
+    let stdout_handle = std::thread::spawn(move || {
+        let mut buf = Vec::new();
+        if let Some(mut r) = stdout_pipe {
+            let _ = r.read_to_end(&mut buf);
+        }
+        buf
+    });
+    let stderr_handle = std::thread::spawn(move || {
+        let mut buf = Vec::new();
+        if let Some(mut r) = stderr_pipe {
+            let _ = r.read_to_end(&mut buf);
+        }
+        buf
+    });
+
     let deadline = Instant::now() + timeout;
-    loop {
+    let status = loop {
         match child.try_wait() {
-            Ok(Some(_)) => break,
+            Ok(Some(st)) => break st,
             Ok(None) => {
                 if Instant::now() > deadline {
+                    kill_process_tree(child.id());
                     let _ = child.kill();
                     let _ = child.wait();
+                    let _ = stdout_handle.join();
+                    let _ = stderr_handle.join();
                     return Err(EgError::Integration {
                         tool: executable.display().to_string(),
                         message: "Timeout do processo externo isolado".into(),
@@ -204,16 +266,17 @@ pub fn run_isolated_json_tool(
                 });
             }
         }
-    }
+    };
 
-    let out = child.wait_with_output().map_err(EgError::IoPlain)?;
-    if !out.status.success() {
+    let stdout = stdout_handle.join().unwrap_or_default();
+    let stderr = stderr_handle.join().unwrap_or_default();
+    if !status.success() {
         return Err(EgError::Integration {
             tool: executable.display().to_string(),
-            message: String::from_utf8_lossy(&out.stderr).to_string(),
+            message: String::from_utf8_lossy(&stderr).to_string(),
         });
     }
-    let parsed: serde_json::Value = serde_json::from_slice(&out.stdout)?;
+    let parsed: serde_json::Value = serde_json::from_slice(&stdout)?;
     Ok(parsed)
 }
 

@@ -78,6 +78,16 @@ pub fn run_cli(cmd: CliCommand) -> anyhow::Result<()> {
                 tc.ready_for_java25_maven, tc.jdk25_home, tc.maven_path
             );
             println!(
+                "Env File        : {} ({} vars)",
+                engine
+                    .paths
+                    .env_file_path
+                    .as_ref()
+                    .map(|p| p.display().to_string())
+                    .unwrap_or_else(|| "(nenhum .env encontrado)".into()),
+                engine.paths.env_vars_loaded
+            );
+            println!(
                 "Gemini AI       : configured={} model={} key={}",
                 ai.configured, ai.model, ai.masked_key
             );
@@ -216,7 +226,7 @@ pub fn run_cli(cmd: CliCommand) -> anyhow::Result<()> {
                 rep.total_files_created, rep.modules_created, rep.project_root
             );
             if compile {
-                let b = engine.run_maven_build(Path::new(&rep.project_root), &["compile", "test-compile"])?;
+                let b = engine.run_maven_build(Path::new(&rep.project_root), &["compile", "test-compile"], None)?;
                 println!(
                     "Maven Java 25 Build | success={} | exit={} | {} ms | jdk={}",
                     b.success, b.exit_code, b.duration_ms, b.jdk_used

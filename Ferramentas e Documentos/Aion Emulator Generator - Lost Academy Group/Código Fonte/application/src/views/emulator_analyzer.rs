@@ -27,7 +27,7 @@ pub fn render(ui: &mut egui::Ui, engine: &PlatformEngine, state: &mut EmulatorAn
     });
     ui.add_space(8.0);
 
-    let report_opt = engine.state.lock().ok().and_then(|s| s.emulator_report.clone());
+    let report_opt = engine.state.read().ok().and_then(|s| s.emulator_report.clone());
     let Some(rep) = report_opt else {
         theme::card_frame().show(ui, |ui| {
             ui.label("Execute a auditoria do emulador para inspecionar pacotes Java 25, classes, métodos, handlers (AI/Quest/Instance), CM/SM e static_data.");

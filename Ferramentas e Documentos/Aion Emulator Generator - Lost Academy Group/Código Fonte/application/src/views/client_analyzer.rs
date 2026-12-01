@@ -40,7 +40,7 @@ pub fn render(ui: &mut egui::Ui, engine: &PlatformEngine, state: &mut ClientAnal
     });
     ui.add_space(8.0);
 
-    let report_opt = engine.state.lock().ok().and_then(|s| s.client_report.clone());
+    let report_opt = engine.state.read().ok().and_then(|s| s.client_report.clone());
     let Some(rep) = report_opt else {
         theme::card_frame().show(ui, |ui| {
             ui.label("Nenhuma análise de cliente em memória. Clique em 'Executar Análise do Cliente' para iniciar sob demanda (zero execução automática ao abrir).");

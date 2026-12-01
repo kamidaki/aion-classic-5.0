@@ -21,7 +21,7 @@ pub fn render(ui: &mut egui::Ui, engine: &PlatformEngine) {
     });
     ui.add_space(8.0);
 
-    let report_opt = engine.state.lock().ok().and_then(|s| s.static_data_report.clone());
+    let report_opt = engine.state.read().ok().and_then(|s| s.static_data_report.clone());
     let Some(rep) = report_opt else {
         theme::card_frame().show(ui, |ui| {
             ui.label("Clique em 'Auditar Static Data' para extrair IDs diretamente dos PAKs/BXMLs do cliente (com precedência regional data/europe/) e comparar contra data/static_data/ do servidor.");

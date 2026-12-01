@@ -97,10 +97,57 @@ impl GeminiClient {
     }
 
     pub fn api_key_from_env() -> Option<String> {
-        std::env::var("GEMINI_API_KEY")
-            .ok()
-            .map(|s| s.trim().to_string())
-            .filter(|s| !s.is_empty())
+        eg_core::get_env_var("GEMINI_API_KEY")
+    }
+
+    /// Lightweight live connectivity verification (`GET /models/{model}`) without spending tokens.
+    pub async fn test_connection(&self, cancel: Option<&TaskCancellation>) -> EgResult<String> {
+        if cancel.map(|c| c.is_cancelled()).unwrap_or(false) {
+            return Err(EgError::Cancelled);
+        }
+        let Some(api_key) = Self::api_key_from_env() else {
+            return Err(EgError::Ai(
+                "GEMINI_API_KEY não encontrada no .env nem nas variáveis do sistema (modo offline).".into(),
+            ));
+        };
+        let url = format!(
+            "{}/models/{}",
+            self.settings.api_base_url.trim_end_matches('/'),
+            self.settings.model
+        );
+        let client = reqwest::Client::builder()
+            .timeout(Duration::from_secs(self.settings.timeout_seconds.min(20)))
+            .build()
+            .map_err(|e| EgError::Ai(format!("Falha ao construir cliente HTTP: {e}")))?;
+
+        let resp = client
+            .get(&url)
+            .header("x-goog-api-key", &api_key)
+            .send()
+            .await
+            .map_err(|e| EgError::Ai(format!("Falha de rede ao consultar Gemini: {}", redact_secrets(&e.to_string()))))?;
+
+        let status = resp.status();
+        if status.is_success() {
+            let body: serde_json::Value = resp.json().await.unwrap_or_default();
+            let display = body["displayName"]
+                .as_str()
+                .unwrap_or(&self.settings.model);
+            let msg = format!(
+                "Conexão Gemini ONLINE verificada (HTTP 200 | modelo: {} | chave: {})",
+                display,
+                mask_secret(&api_key)
+            );
+            self.logger.info("AI", &msg);
+            Ok(msg)
+        } else {
+            let err_body = redact_secrets(&resp.text().await.unwrap_or_default());
+            Err(EgError::Ai(format!(
+                "Gemini respondeu HTTP {} — {}",
+                status.as_u16(),
+                err_body.chars().take(240).collect::<String>()
+            )))
+        }
     }
 
     pub fn health(&self) -> AiHealthStatus {

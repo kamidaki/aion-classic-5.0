@@ -6,29 +6,41 @@ use eg_engine::PlatformEngine;
 pub struct CorrectionCenterState {
     pub compile_after_apply: bool,
     pub confirm_explicit_write: bool,
-    pub feedback: Option<(bool, String)>,
 }
 
 pub fn render(ui: &mut egui::Ui, engine: &PlatformEngine, state: &mut CorrectionCenterState) {
     let cfg = engine.current_config();
+    let cache = engine.ui_cache_snapshot();
+
     ui.heading("Correction Center — Diff Visual Lado a Lado, Simulação & Rollback Transacional");
     ui.add_space(6.0);
 
-    if let Some((ok, ref msg)) = state.feedback {
+    let (proposal_opt, last_exec, feedback) = engine
+        .state
+        .read()
+        .map(|s| {
+            (
+                s.active_proposal.clone(),
+                s.last_correction.clone(),
+                s.last_correction_feedback.clone(),
+            )
+        })
+        .unwrap_or((None, None, None));
+
+    if let Some((ok, ref msg)) = feedback {
         theme::badge(ui, msg, if ok { theme::STATUS_OK } else { theme::STATUS_ERR });
         ui.add_space(6.0);
     }
 
-    let (proposal_opt, last_exec) = engine
-        .state
-        .lock()
-        .map(|s| (s.active_proposal.clone(), s.last_correction.clone()))
-        .unwrap_or((None, None));
-
     if let Some(prop) = proposal_opt {
         theme::card_frame().show(ui, |ui| {
             ui.horizontal_wrapped(|ui| {
-                ui.label(egui::RichText::new(&prop.title).strong().size(14.0).color(theme::ACCENT_CYAN));
+                ui.label(
+                    egui::RichText::new(&prop.title)
+                        .strong()
+                        .size(14.0)
+                        .color(theme::ACCENT_CYAN),
+                );
                 theme::badge(ui, &format!("+{}", prop.added_lines), theme::STATUS_OK);
                 theme::badge(ui, &format!("-{}", prop.removed_lines), theme::STATUS_ERR);
                 ui.monospace(&prop.target_relative_path);
@@ -37,25 +49,39 @@ pub fn render(ui: &mut egui::Ui, engine: &PlatformEngine, state: &mut Correction
             ui.add_space(6.0);
             ui.horizontal_wrapped(|ui| {
                 if !prop.imports_added.is_empty() {
-                    theme::badge(ui, &format!("Imports +{}", prop.imports_added.len()), theme::ACCENT_SKY);
+                    theme::badge(
+                        ui,
+                        &format!("Imports +{}", prop.imports_added.len()),
+                        theme::ACCENT_SKY,
+                    );
                 }
                 if !prop.classes_added.is_empty() {
-                    theme::badge(ui, &format!("Classes +{}", prop.classes_added.len()), theme::STATUS_OK);
+                    theme::badge(
+                        ui,
+                        &format!("Classes +{}", prop.classes_added.len()),
+                        theme::STATUS_OK,
+                    );
                 }
                 if !prop.methods_added.is_empty() {
-                    theme::badge(ui, &format!("Métodos +{}", prop.methods_added.len()), theme::STATUS_INFO);
+                    theme::badge(
+                        ui,
+                        &format!("Métodos +{}", prop.methods_added.len()),
+                        theme::STATUS_INFO,
+                    );
                 }
                 if !prop.side_effects.is_empty() {
                     ui.label(
-                        egui::RichText::new(format!("Efeitos colaterais: {}", prop.side_effects.join(" | ")))
-                            .size(11.0)
-                            .color(theme::STATUS_WARN),
+                        egui::RichText::new(format!(
+                            "Efeitos colaterais: {}",
+                            prop.side_effects.join(" | ")
+                        ))
+                        .size(11.0)
+                        .color(theme::STATUS_WARN),
                     );
                 }
             });
 
             ui.add_space(6.0);
-            // Side-by-side Split Diff Viewer (inspired by Publicador SplitDiffViewer.tsx)
             egui::Frame::new()
                 .fill(theme::BG_CODE)
                 .stroke(egui::Stroke::new(1.0, theme::BORDER_SUBTLE))
@@ -69,8 +95,14 @@ pub fn render(ui: &mut egui::Ui, engine: &PlatformEngine, state: &mut Correction
                                 SplitDiffTag::Delete => ("-", theme::STATUS_ERR),
                                 SplitDiffTag::Insert => ("+", theme::STATUS_OK),
                             };
-                            let lno = ln.old_line.map(|v| format!("{v:>4}")).unwrap_or_else(|| "    ".into());
-                            let rno = ln.new_line.map(|v| format!("{v:>4}")).unwrap_or_else(|| "    ".into());
+                            let lno = ln
+                                .old_line
+                                .map(|v| format!("{v:>4}"))
+                                .unwrap_or_else(|| "    ".into());
+                            let rno = ln
+                                .new_line
+                                .map(|v| format!("{v:>4}"))
+                                .unwrap_or_else(|| "    ".into());
                             ui.monospace(
                                 egui::RichText::new(format!("{lno} | {rno} {prefix} {}", ln.text))
                                     .size(11.0)
@@ -82,7 +114,10 @@ pub fn render(ui: &mut egui::Ui, engine: &PlatformEngine, state: &mut Correction
 
             ui.add_space(8.0);
             ui.horizontal_wrapped(|ui| {
-                ui.checkbox(&mut state.compile_after_apply, "Validar compilação Maven Java 25 após aplicar");
+                ui.checkbox(
+                    &mut state.compile_after_apply,
+                    "Validar compilação Maven Java 25 após aplicar",
+                );
                 ui.checkbox(
                     &mut state.confirm_explicit_write,
                     "Confirmo explicitamente criar backup e aplicar alteração",
@@ -90,20 +125,78 @@ pub fn render(ui: &mut egui::Ui, engine: &PlatformEngine, state: &mut Correction
             });
             ui.horizontal(|ui| {
                 if ui.button("Simular (Dry-Run — 0 alterações)").clicked() {
-                    match engine.apply_correction(&prop, true, false) {
-                        Ok(res) => state.feedback = Some((true, format!("Simulação OK ({}): {}", res.tx_id, res.summary))),
-                        Err(e) => state.feedback = Some((false, format!("Simulação falhou: {e}"))),
-                    }
+                    let prop_clone = prop.clone();
+                    engine.spawn_background(
+                        "CORRECTION",
+                        format!("Dry-Run: {}", prop_clone.target_relative_path),
+                        move |eng, h| {
+                            h.update("Dry-Run", 0, 1, 0, 0, "Validando correção em modo simulação...");
+                            match eng.apply_correction(&prop_clone, true, false) {
+                                Ok(res) => {
+                                    let msg = format!("Simulação OK ({}): {}", res.tx_id, res.summary);
+                                    if let Ok(mut st) = eng.state.write() {
+                                        st.last_correction_feedback = Some((true, msg.clone()));
+                                    }
+                                    Ok(msg)
+                                }
+                                Err(e) => {
+                                    if let Ok(mut st) = eng.state.write() {
+                                        st.last_correction_feedback =
+                                            Some((false, format!("Simulação falhou: {e}")));
+                                    }
+                                    Err(e)
+                                }
+                            }
+                        },
+                    );
                 }
                 let can_apply = state.confirm_explicit_write && !cfg.read_only_mode;
-                if ui.add_enabled(can_apply, egui::Button::new("Aplicar Transacionalmente (Com Backup)")).clicked() {
-                    match engine.apply_correction(&prop, false, state.compile_after_apply) {
-                        Ok(res) => state.feedback = Some((true, format!("Aplicado ({}): {}", res.tx_id, res.summary))),
-                        Err(e) => state.feedback = Some((false, format!("Erro na aplicação: {e}"))),
-                    }
+                if ui
+                    .add_enabled(
+                        can_apply,
+                        egui::Button::new("Aplicar Transacionalmente (Com Backup)"),
+                    )
+                    .clicked()
+                {
+                    let prop_clone = prop.clone();
+                    let compile_check = state.compile_after_apply;
+                    engine.spawn_background(
+                        "CORRECTION",
+                        format!("Aplicar: {}", prop_clone.target_relative_path),
+                        move |eng, h| {
+                            h.update(
+                                "Correction",
+                                0,
+                                1,
+                                0,
+                                0,
+                                "Executando pipeline transacional com backup SHA-256...",
+                            );
+                            match eng.apply_correction(&prop_clone, false, compile_check) {
+                                Ok(res) => {
+                                    let msg = format!("Aplicado ({}): {}", res.tx_id, res.summary);
+                                    if let Ok(mut st) = eng.state.write() {
+                                        st.last_correction_feedback = Some((true, msg.clone()));
+                                    }
+                                    Ok(msg)
+                                }
+                                Err(e) => {
+                                    if let Ok(mut st) = eng.state.write() {
+                                        st.last_correction_feedback =
+                                            Some((false, format!("Erro na aplicação: {e}")));
+                                    }
+                                    Err(e)
+                                }
+                            }
+                        },
+                    );
                 }
                 if cfg.read_only_mode {
-                    theme::badge(ui, "SOMENTE LEITURA ATIVO (desative em Configurações para aplicar)", theme::STATUS_WARN);
+                    theme::badge(
+                        ui,
+                        "SOMENTE LEITURA ATIVO (desative em Configurações para aplicar)",
+                        theme::STATUS_WARN,
+                    );
                 }
             });
         });
@@ -122,7 +215,11 @@ pub fn render(ui: &mut egui::Ui, engine: &PlatformEngine, state: &mut Correction
                     theme::badge(
                         ui,
                         &format!("{}. {}", st.step_number, st.name),
-                        if st.ok { theme::STATUS_OK } else { theme::STATUS_ERR },
+                        if st.ok {
+                            theme::STATUS_OK
+                        } else {
+                            theme::STATUS_ERR
+                        },
                     );
                 }
             });
@@ -132,13 +229,19 @@ pub fn render(ui: &mut egui::Ui, engine: &PlatformEngine, state: &mut Correction
     ui.add_space(10.0);
     theme::card_frame().show(ui, |ui| {
         ui.label(egui::RichText::new("Histórico de Correções & Rollback").strong().size(13.5));
-        let history = engine.recent_corrections(30);
+        let history = &cache.recent_corrections;
         if history.is_empty() {
-            ui.label(egui::RichText::new("Nenhuma transação registrada ainda.").color(theme::TEXT_MUTED));
+            ui.label(
+                egui::RichText::new("Nenhuma transação registrada ainda.").color(theme::TEXT_MUTED),
+            );
         } else {
             for rec in history {
                 ui.horizontal_wrapped(|ui| {
-                    ui.monospace(egui::RichText::new(&rec.tx_id).size(11.0).color(theme::ACCENT_CYAN));
+                    ui.monospace(
+                        egui::RichText::new(&rec.tx_id)
+                            .size(11.0)
+                            .color(theme::ACCENT_CYAN),
+                    );
                     theme::badge(
                         ui,
                         &rec.status,
@@ -151,11 +254,33 @@ pub fn render(ui: &mut egui::Ui, engine: &PlatformEngine, state: &mut Correction
                         },
                     );
                     ui.label(egui::RichText::new(&rec.summary).size(11.5));
-                    if !rec.simulated && !rec.rolled_back && ui.small_button("Rollback").clicked() {
-                        match engine.rollback_correction(&rec.tx_id) {
-                            Ok(m) => state.feedback = Some((true, m)),
-                            Err(e) => state.feedback = Some((false, format!("Erro no rollback: {e}"))),
-                        }
+                    if !rec.simulated
+                        && !rec.rolled_back
+                        && ui.small_button("Rollback").clicked()
+                    {
+                        let tx_id = rec.tx_id.clone();
+                        engine.spawn_background(
+                            "CORRECTION",
+                            format!("Rollback {tx_id}"),
+                            move |eng, h| {
+                                h.update("Rollback", 0, 1, 0, 0, "Restaurando backup SHA-256...");
+                                match eng.rollback_correction(&tx_id) {
+                                    Ok(m) => {
+                                        if let Ok(mut st) = eng.state.write() {
+                                            st.last_correction_feedback = Some((true, m.clone()));
+                                        }
+                                        Ok(m)
+                                    }
+                                    Err(e) => {
+                                        if let Ok(mut st) = eng.state.write() {
+                                            st.last_correction_feedback =
+                                                Some((false, format!("Erro no rollback: {e}")));
+                                        }
+                                        Err(e)
+                                    }
+                                }
+                            },
+                        );
                     }
                 });
             }

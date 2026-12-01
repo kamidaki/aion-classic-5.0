@@ -169,7 +169,7 @@ pub fn mask_secret(secret: &str) -> String {
 /// Strips any secret keys, Bearer tokens, or active GEMINI_API_KEY values from text before logging or display.
 pub fn redact_secrets(input: &str) -> String {
     let mut out = input.to_string();
-    if let Ok(active_key) = std::env::var("GEMINI_API_KEY") {
+    if let Some(active_key) = crate::get_env_var("GEMINI_API_KEY") {
         let k = active_key.trim();
         if k.len() >= 8 {
             out = out.replace(k, "[REDACTED_GEMINI_KEY]");

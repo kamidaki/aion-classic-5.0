@@ -6,7 +6,6 @@ mod views;
 
 use clap::Parser;
 use eg_engine::PlatformEngine;
-use std::path::Path;
 use std::sync::Arc;
 
 const BRAND_LOGO_PNG: &[u8] = include_bytes!("../assets/logo.png");
@@ -98,8 +97,8 @@ struct AionEmulatorGeneratorApp {
     generator_state: views::emulator_generator::EmulatorGeneratorViewState,
     ai_state: views::ai_assistant::AiAssistantViewState,
     build_state: views::build_and_history::BuildViewState,
+    doc_state: views::build_and_history::DocViewState,
     log_filter: String,
-    selected_doc: String,
 }
 
 impl AionEmulatorGeneratorApp {
@@ -119,7 +118,8 @@ impl AionEmulatorGeneratorApp {
         });
 
         let settings_state = views::settings::SettingsViewState::load(&engine);
-        let generator_state = views::emulator_generator::EmulatorGeneratorViewState::from_engine(&engine);
+        let generator_state =
+            views::emulator_generator::EmulatorGeneratorViewState::from_engine(&engine);
         let build_state = views::build_and_history::BuildViewState::from_engine(&engine);
 
         Self {
@@ -136,21 +136,27 @@ impl AionEmulatorGeneratorApp {
             generator_state,
             ai_state: Default::default(),
             build_state,
+            doc_state: views::build_and_history::DocViewState::default(),
             log_filter: String::new(),
-            selected_doc: "README.md".to_string(),
         }
     }
 
     fn section_badge(&self, sec: NavSection) -> Option<usize> {
-        let st = self.engine.state.lock().ok()?;
+        let st = self.engine.state.read().ok()?;
         match sec {
-            NavSection::CompatibilityDiff => st.diff_report.as_ref().map(|d| d.total_items).filter(|&n| n > 0),
+            NavSection::CompatibilityDiff => {
+                st.diff_report.as_ref().map(|d| d.total_items).filter(|&n| n > 0)
+            }
             NavSection::ProtocolAnalyzer => st
                 .protocol_report
                 .as_ref()
                 .map(|p| p.mismatch_count + p.missing_in_emulator_count)
                 .filter(|&n| n > 0),
-            NavSection::EmulatorAnalyzer => st.emulator_report.as_ref().map(|e| e.issues.len()).filter(|&n| n > 0),
+            NavSection::EmulatorAnalyzer => st
+                .emulator_report
+                .as_ref()
+                .map(|e| e.issues.len())
+                .filter(|&n| n > 0),
             NavSection::CorrectionCenter => st.active_proposal.as_ref().map(|_| 1),
             _ => None,
         }
@@ -233,7 +239,11 @@ impl AionEmulatorGeneratorApp {
                                             ui.with_layout(
                                                 egui::Layout::right_to_left(egui::Align::Center),
                                                 |ui| {
-                                                    theme::badge(ui, &cnt.to_string(), theme::STATUS_WARN);
+                                                    theme::badge(
+                                                        ui,
+                                                        &cnt.to_string(),
+                                                        theme::STATUS_WARN,
+                                                    );
                                                 },
                                             );
                                         }
@@ -276,10 +286,22 @@ impl AionEmulatorGeneratorApp {
                         .inner_margin(egui::Margin::symmetric(8, 5))
                         .show(ui, |ui| {
                             ui.horizontal(|ui| {
-                                ui.label(egui::RichText::new("Event-Driven UI").size(10.5).color(theme::STATUS_OK));
-                                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                                    ui.label(egui::RichText::new("0% CPU Idle").size(10.0).monospace().color(theme::TEXT_MUTED));
-                                });
+                                ui.label(
+                                    egui::RichText::new("Event-Driven UI")
+                                        .size(10.5)
+                                        .color(theme::STATUS_OK),
+                                );
+                                ui.with_layout(
+                                    egui::Layout::right_to_left(egui::Align::Center),
+                                    |ui| {
+                                        ui.label(
+                                            egui::RichText::new("0% CPU Idle")
+                                                .size(10.0)
+                                                .monospace()
+                                                .color(theme::TEXT_MUTED),
+                                        );
+                                    },
+                                );
                             });
                         });
                 });
@@ -287,11 +309,12 @@ impl AionEmulatorGeneratorApp {
     }
 
     fn render_topbar(&mut self, ctx: &egui::Context) {
-        let cfg = self.engine.current_config();
-        let client_ok = Path::new(&cfg.paths.client_path).is_dir();
-        let emu_ok = Path::new(&cfg.paths.emulator_path).is_dir();
-        let ghidra_ok = self.engine.ghidra_health().installed;
-        let ai_ok = self.engine.ai_health().configured;
+        // Strictly reads from in-memory RwLock cache — ZERO filesystem, SQLite, or process spawns!
+        let cache = self.engine.ui_cache_snapshot();
+        let client_ok = cache.client_path_exists;
+        let emu_ok = cache.emulator_path_exists;
+        let ghidra_ok = cache.ghidra_health.installed;
+        let ai_ok = cache.ai_health.configured;
 
         egui::TopBottomPanel::top("topbar")
             .exact_height(54.0)
@@ -303,25 +326,64 @@ impl AionEmulatorGeneratorApp {
             )
             .show(ctx, |ui| {
                 ui.horizontal_centered(|ui| {
-                    theme::status_pill(ui, "Cliente", client_ok, if client_ok { "OK" } else { "AUSENTE" });
-                    theme::status_pill(ui, "Emulador", emu_ok, if emu_ok { "OK" } else { "AUSENTE" });
-                    theme::status_pill(ui, "Ghidra", ghidra_ok, if ghidra_ok { "PRONTO" } else { "PENDENTE" });
-                    theme::status_pill(ui, "Gemini AI", ai_ok, if ai_ok { "ONLINE" } else { "OFFLINE" });
+                    theme::status_pill(
+                        ui,
+                        "Cliente",
+                        client_ok,
+                        if client_ok { "OK" } else { "AUSENTE" },
+                    );
+                    theme::status_pill(
+                        ui,
+                        "Emulador",
+                        emu_ok,
+                        if emu_ok { "OK" } else { "AUSENTE" },
+                    );
+                    theme::status_pill(
+                        ui,
+                        "Ghidra",
+                        ghidra_ok,
+                        if ghidra_ok { "PRONTO" } else { "PENDENTE" },
+                    );
+                    theme::status_pill(
+                        ui,
+                        "Gemini AI",
+                        ai_ok,
+                        if ai_ok { "ONLINE" } else { "OFFLINE" },
+                    );
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                         theme::badge(
                             ui,
-                            if self.engine.paths.standalone_mode { "STANDALONE" } else { "DEV WORKSPACE" },
+                            if self.engine.paths.standalone_mode {
+                                "STANDALONE"
+                            } else {
+                                "DEV WORKSPACE"
+                            },
                             theme::ACCENT_SKY,
                         );
+                        if ui
+                            .small_button(if cache.refreshing {
+                                "Atualizando..."
+                            } else {
+                                "Recarregar .env / Status"
+                            })
+                            .clicked()
+                        {
+                            self.engine.reload_env_and_refresh_async();
+                        }
                     });
                 });
             });
     }
 
     fn render_task_footer(&mut self, ctx: &egui::Context) {
-        let active = self.engine.tasks.active_task();
-        let last_err = self.engine.state.lock().ok().and_then(|s| s.last_error.clone());
-        if active.is_none() && last_err.is_none() {
+        let active_list = self.engine.tasks.active_tasks();
+        let last_err = self
+            .engine
+            .state
+            .read()
+            .ok()
+            .and_then(|s| s.last_error.clone());
+        if active_list.is_empty() && last_err.is_none() {
             return;
         }
         egui::TopBottomPanel::bottom("task_progress_bar")
@@ -332,38 +394,47 @@ impl AionEmulatorGeneratorApp {
                     .inner_margin(egui::Margin::symmetric(14, 8)),
             )
             .show(ctx, |ui| {
-                if let Some(rec) = active {
-                    let p = &rec.progress;
-                    ui.horizontal(|ui| {
-                        theme::badge(ui, &rec.category, theme::ACCENT_CYAN);
-                        ui.label(egui::RichText::new(&p.stage).strong().size(12.0));
-                        ui.label(egui::RichText::new(&p.message).size(11.5).color(theme::TEXT_SECONDARY));
-                        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                            if ui.button("Cancelar").clicked() {
-                                self.engine.tasks.cancel_task(&rec.id);
-                            }
-                            ui.monospace(
-                                egui::RichText::new(format!(
-                                    "proc={} pend={} err={} warn={} | {} ms",
-                                    p.processed,
-                                    p.pending(),
-                                    p.errors,
-                                    p.warnings,
-                                    p.elapsed_ms
-                                ))
-                                .size(11.0)
-                                .color(theme::TEXT_MUTED),
+                if !active_list.is_empty() {
+                    for rec in active_list.iter().take(3) {
+                        let p = &rec.progress;
+                        ui.horizontal(|ui| {
+                            theme::badge(ui, &rec.category, theme::ACCENT_CYAN);
+                            ui.label(egui::RichText::new(&p.stage).strong().size(12.0));
+                            ui.label(
+                                egui::RichText::new(&p.message)
+                                    .size(11.5)
+                                    .color(theme::TEXT_SECONDARY),
+                            );
+                            ui.with_layout(
+                                egui::Layout::right_to_left(egui::Align::Center),
+                                |ui| {
+                                    if ui.button("Cancelar").clicked() {
+                                        self.engine.tasks.cancel_task(&rec.id);
+                                    }
+                                    ui.monospace(
+                                        egui::RichText::new(format!(
+                                            "proc={} pend={} err={} warn={} | {} ms",
+                                            p.processed,
+                                            p.pending(),
+                                            p.errors,
+                                            p.warnings,
+                                            p.elapsed_ms
+                                        ))
+                                        .size(11.0)
+                                        .color(theme::TEXT_MUTED),
+                                    );
+                                },
                             );
                         });
-                    });
-                    ui.add(egui::ProgressBar::new(p.fraction()).desired_height(6.0));
+                        ui.add(egui::ProgressBar::new(p.fraction()).desired_height(6.0));
+                    }
                 } else if let Some(err) = last_err {
                     ui.horizontal(|ui| {
                         theme::badge(ui, "AVISO", theme::STATUS_ERR);
                         ui.label(egui::RichText::new(err).size(11.5).color(theme::STATUS_ERR));
                         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                             if ui.small_button("Fechar").clicked() {
-                                if let Ok(mut st) = self.engine.state.lock() {
+                                if let Ok(mut st) = self.engine.state.write() {
                                     st.last_error = None;
                                 }
                             }
@@ -376,8 +447,16 @@ impl AionEmulatorGeneratorApp {
 
 impl eframe::App for AionEmulatorGeneratorApp {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
-        // Strictly reactive event drain — ZERO polling loops -> 0% CPU in idle!
+        // Strictly reactive event drain — ZERO polling loops, ZERO blocking I/O -> 0% CPU in idle!
         let _ = self.engine.tasks.drain_events();
+
+        // Check if an async background action requested navigating to Correction Center
+        if let Ok(mut st) = self.engine.state.write() {
+            if st.open_correction_center_requested {
+                st.open_correction_center_requested = false;
+                self.active_section = NavSection::CorrectionCenter;
+            }
+        }
 
         self.render_sidebar(ctx);
         self.render_topbar(ctx);
@@ -392,8 +471,12 @@ impl eframe::App for AionEmulatorGeneratorApp {
             )
             .show(ctx, |ui| {
                 egui::ScrollArea::vertical().show(ui, |ui| match self.active_section {
-                    NavSection::Dashboard => views::dashboard::render(ui, &self.engine, &mut nav_target),
-                    NavSection::Settings => views::settings::render(ui, &self.engine, &mut self.settings_state),
+                    NavSection::Dashboard => {
+                        views::dashboard::render(ui, &self.engine, &mut nav_target)
+                    }
+                    NavSection::Settings => {
+                        views::settings::render(ui, &self.engine, &mut self.settings_state)
+                    }
                     NavSection::ClientAnalyzer => {
                         views::client_analyzer::render(ui, &self.engine, &mut self.client_state)
                     }
@@ -403,19 +486,26 @@ impl eframe::App for AionEmulatorGeneratorApp {
                     NavSection::ReverseEngineering => {
                         views::reverse_engineering::render(ui, &self.engine, &mut self.re_state)
                     }
-                    NavSection::CompatibilityDiff => {
-                        views::diff_view::render(ui, &self.engine, &mut self.diff_state, &mut nav_target)
-                    }
+                    NavSection::CompatibilityDiff => views::diff_view::render(
+                        ui,
+                        &self.engine,
+                        &mut self.diff_state,
+                        &mut nav_target,
+                    ),
                     NavSection::ProtocolAnalyzer => views::protocol_view::render(
                         ui,
                         &self.engine,
                         &mut self.protocol_state,
                         &mut nav_target,
                     ),
-                    NavSection::StaticDataAnalyzer => views::static_data_view::render(ui, &self.engine),
-                    NavSection::CorrectionCenter => {
-                        views::correction_center::render(ui, &self.engine, &mut self.correction_state)
+                    NavSection::StaticDataAnalyzer => {
+                        views::static_data_view::render(ui, &self.engine)
                     }
+                    NavSection::CorrectionCenter => views::correction_center::render(
+                        ui,
+                        &self.engine,
+                        &mut self.correction_state,
+                    ),
                     NavSection::EmulatorGenerator => views::emulator_generator::render(
                         ui,
                         &self.engine,
@@ -425,17 +515,23 @@ impl eframe::App for AionEmulatorGeneratorApp {
                     NavSection::AiAssistant => {
                         views::ai_assistant::render(ui, &self.engine, &mut self.ai_state)
                     }
-                    NavSection::BuildCompilation => {
-                        views::build_and_history::render_build(ui, &self.engine, &mut self.build_state)
+                    NavSection::BuildCompilation => views::build_and_history::render_build(
+                        ui,
+                        &self.engine,
+                        &mut self.build_state,
+                    ),
+                    NavSection::History => {
+                        views::build_and_history::render_history(ui, &self.engine)
                     }
-                    NavSection::History => views::build_and_history::render_history(ui, &self.engine),
-                    NavSection::Logs => {
-                        views::build_and_history::render_logs(ui, &self.engine, &mut self.log_filter)
-                    }
+                    NavSection::Logs => views::build_and_history::render_logs(
+                        ui,
+                        &self.engine,
+                        &mut self.log_filter,
+                    ),
                     NavSection::Documentation => views::build_and_history::render_documentation(
                         ui,
                         &self.engine,
-                        &mut self.selected_doc,
+                        &mut self.doc_state,
                     ),
                 });
             });

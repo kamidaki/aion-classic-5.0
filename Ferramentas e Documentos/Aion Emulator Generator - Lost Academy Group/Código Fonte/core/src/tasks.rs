@@ -159,6 +159,7 @@ pub struct TaskManager {
     tx: Sender<TaskEvent>,
     rx: Receiver<TaskEvent>,
     repaint_hook: Arc<Mutex<Option<Arc<dyn Fn() + Send + Sync>>>>,
+    last_progress_notify: Arc<Mutex<Option<Instant>>>,
 }
 
 struct TaskManagerInner {
@@ -185,6 +186,7 @@ impl TaskManager {
             tx,
             rx,
             repaint_hook: Arc::new(Mutex::new(None)),
+            last_progress_notify: Arc::new(Mutex::new(None)),
         }
     }
 
@@ -196,11 +198,31 @@ impl TaskManager {
         }
     }
 
-    fn notify_ui(&self) {
+    /// Immediately wakes up the GUI (event-driven repaint).
+    pub fn notify_ui(&self) {
         if let Ok(g) = self.repaint_hook.lock() {
             if let Some(ref f) = *g {
                 f();
             }
+        }
+    }
+
+    /// Throttled GUI wakeup (~20 Hz max) for high-frequency progress updates.
+    fn notify_ui_throttled(&self) {
+        let should_notify = if let Ok(mut last) = self.last_progress_notify.lock() {
+            let now = Instant::now();
+            match *last {
+                Some(prev) if now.duration_since(prev).as_millis() < 50 => false,
+                _ => {
+                    *last = Some(now);
+                    true
+                }
+            }
+        } else {
+            true
+        };
+        if should_notify {
+            self.notify_ui();
         }
     }
 
@@ -254,7 +276,7 @@ impl TaskManager {
             }
         }
         let _ = self.tx.send(TaskEvent::Progress(progress));
-        self.notify_ui();
+        self.notify_ui_throttled();
     }
 
     fn publish_finished(&self, task_id: &str, status: TaskStatus, message: String, elapsed_ms: u64) {
@@ -323,6 +345,13 @@ impl TaskManager {
         self.snapshot()
             .into_iter()
             .find(|r| r.status == TaskStatus::Running)
+    }
+
+    pub fn active_tasks(&self) -> Vec<TaskRecord> {
+        self.snapshot()
+            .into_iter()
+            .filter(|r| r.status == TaskStatus::Running)
+            .collect()
     }
 }
 

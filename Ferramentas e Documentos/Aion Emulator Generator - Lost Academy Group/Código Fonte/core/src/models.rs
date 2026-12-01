@@ -373,29 +373,18 @@ impl AppConfig {
         default_generator_out: String,
         default_tools_dir: String,
     ) -> Self {
-        let client_path = std::env::var("CLIENT_PATH")
-            .ok()
-            .filter(|s| !s.trim().is_empty())
+        let client_path = crate::get_env_var("CLIENT_PATH")
             .unwrap_or_else(|| DEFAULT_CLIENT_PATH.to_string());
-        let emulator_path = std::env::var("EMULATOR_PATH")
-            .ok()
-            .filter(|s| !s.trim().is_empty())
+        let emulator_path = crate::get_env_var("EMULATOR_PATH")
             .unwrap_or_else(|| DEFAULT_EMULATOR_PATH.to_string());
-        let analysis_output_path = std::env::var("ANALYSIS_OUTPUT_PATH")
-            .ok()
-            .filter(|s| !s.trim().is_empty())
+        let analysis_output_path = crate::get_env_var("ANALYSIS_OUTPUT_PATH")
             .unwrap_or(default_analysis_out);
-        let generator_output_path = std::env::var("GENERATOR_OUTPUT_PATH")
-            .ok()
-            .filter(|s| !s.trim().is_empty())
+        let generator_output_path = crate::get_env_var("GENERATOR_OUTPUT_PATH")
             .unwrap_or(default_generator_out);
-        let external_tools_path = std::env::var("EXTERNAL_TOOLS_PATH")
-            .ok()
-            .filter(|s| !s.trim().is_empty())
+        let external_tools_path = crate::get_env_var("EXTERNAL_TOOLS_PATH")
             .unwrap_or(default_tools_dir);
 
-        let env_threads = std::env::var("EG_MAX_WORKER_THREADS")
-            .ok()
+        let env_threads = crate::get_env_var("EG_MAX_WORKER_THREADS")
             .and_then(|v| v.parse::<usize>().ok())
             .unwrap_or(0);
         let auto_threads = std::thread::available_parallelism()
@@ -403,27 +392,23 @@ impl AppConfig {
             .unwrap_or(4);
 
         let mut gemini = GeminiSettings::default();
-        if let Ok(m) = std::env::var("GEMINI_MODEL") {
-            if !m.trim().is_empty() {
-                gemini.model = m;
-            }
+        if let Some(m) = crate::get_env_var("GEMINI_MODEL") {
+            gemini.model = m;
         }
-        if let Ok(u) = std::env::var("GEMINI_API_BASE_URL") {
-            if !u.trim().is_empty() {
-                gemini.api_base_url = u;
-            }
+        if let Some(u) = crate::get_env_var("GEMINI_API_BASE_URL") {
+            gemini.api_base_url = u;
         }
-        if let Ok(t) = std::env::var("GEMINI_TIMEOUT_SECONDS") {
+        if let Some(t) = crate::get_env_var("GEMINI_TIMEOUT_SECONDS") {
             if let Ok(v) = t.parse::<u64>() {
                 gemini.timeout_seconds = v.clamp(5, 300);
             }
         }
-        if let Ok(r) = std::env::var("GEMINI_MAX_RETRIES") {
+        if let Some(r) = crate::get_env_var("GEMINI_MAX_RETRIES") {
             if let Ok(v) = r.parse::<u32>() {
                 gemini.max_retries = v.clamp(0, 6);
             }
         }
-        if let Ok(c) = std::env::var("GEMINI_MAX_DAILY_COST_USD") {
+        if let Some(c) = crate::get_env_var("GEMINI_MAX_DAILY_COST_USD") {
             if let Ok(v) = c.parse::<f64>() {
                 gemini.max_daily_cost_usd = v.max(0.0);
             }

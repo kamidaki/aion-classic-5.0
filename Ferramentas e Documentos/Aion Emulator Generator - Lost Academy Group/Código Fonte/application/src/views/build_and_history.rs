@@ -1,31 +1,75 @@
 use crate::theme;
+use crate::views::AsyncFilePicker;
 use eg_core::LogLevel;
 use eg_engine::PlatformEngine;
+use std::collections::HashMap;
 use std::path::PathBuf;
+use std::sync::{Arc, RwLock};
 
 pub struct BuildViewState {
     pub target_dir: String,
+    pub picker: AsyncFilePicker,
 }
 
 impl BuildViewState {
     pub fn from_engine(engine: &PlatformEngine) -> Self {
         Self {
             target_dir: engine.current_config().paths.emulator_path,
+            picker: AsyncFilePicker::default(),
+        }
+    }
+}
+
+pub struct DocViewState {
+    pub selected_doc: String,
+    cache: Arc<RwLock<HashMap<String, String>>>,
+    loading_key: Arc<RwLock<Option<String>>>,
+}
+
+impl Default for DocViewState {
+    fn default() -> Self {
+        Self {
+            selected_doc: "README.md".to_string(),
+            cache: Arc::new(RwLock::new(HashMap::new())),
+            loading_key: Arc::new(RwLock::new(None)),
         }
     }
 }
 
 pub fn render_build(ui: &mut egui::Ui, engine: &PlatformEngine, state: &mut BuildViewState) {
-    let tc = engine.toolchain_status();
-    ui.heading("Build & Compilation — Toolchain Java 25 & Apache Maven");
+    if let Some((tag, picked)) = state.picker.poll() {
+        if tag == "build_target" {
+            state.target_dir = picked.display().to_string();
+        }
+    }
+
+    let cache = engine.ui_cache_snapshot();
+    let tc = &cache.toolchain;
+
+    ui.horizontal(|ui| {
+        ui.heading("Build & Compilation — Toolchain Java 25 & Apache Maven");
+        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            if ui.button("Revalidar Toolchain").clicked() {
+                engine.refresh_cache_async();
+            }
+        });
+    });
     ui.add_space(6.0);
 
     theme::card_frame().show(ui, |ui| {
         ui.horizontal_wrapped(|ui| {
             theme::badge(
                 ui,
-                if tc.ready_for_java25_maven { "JAVA 25 + MAVEN PRONTOS" } else { "TOOLCHAIN INCOMPLETA" },
-                if tc.ready_for_java25_maven { theme::STATUS_OK } else { theme::STATUS_ERR },
+                if tc.ready_for_java25_maven {
+                    "JAVA 25 + MAVEN PRONTOS"
+                } else {
+                    "TOOLCHAIN INCOMPLETA"
+                },
+                if tc.ready_for_java25_maven {
+                    theme::STATUS_OK
+                } else {
+                    theme::STATUS_ERR
+                },
             );
             ui.monospace(format!(
                 "JDK 25: {} | Maven: {}",
@@ -40,38 +84,65 @@ pub fn render_build(ui: &mut egui::Ui, engine: &PlatformEngine, state: &mut Buil
                 [(ui.available_width() - 280.0).max(200.0), 22.0],
                 egui::TextEdit::singleline(&mut state.target_dir).font(egui::TextStyle::Monospace),
             );
-            if ui.button("Selecionar...").clicked() {
-                if let Some(d) = rfd::FileDialog::new().pick_folder() {
-                    state.target_dir = d.display().to_string();
-                }
+            if ui
+                .add_enabled(!state.picker.is_busy(), egui::Button::new("Selecionar..."))
+                .clicked()
+            {
+                state.picker.pick_folder("build_target", ui.ctx().clone());
             }
             if ui.button("mvn compile").clicked() {
                 let p = PathBuf::from(state.target_dir.trim());
-                engine.spawn_background("BUILD", format!("mvn compile ({})", p.display()), move |eng, _| {
-                    let r = eng.run_maven_build(&p, &["compile"])?;
-                    Ok(format!("Maven exit={} em {} ms", r.exit_code, r.duration_ms))
-                });
+                engine.spawn_background(
+                    "BUILD",
+                    format!("mvn compile ({})", p.display()),
+                    move |eng, h| {
+                        h.update("Maven", 0, 1, 0, 0, "Executando mvn compile em segundo plano (sem CMD)...");
+                        let r = eng.run_maven_build(&p, &["compile"], Some(&h))?;
+                        Ok(format!("Maven exit={} em {} ms", r.exit_code, r.duration_ms))
+                    },
+                );
             }
             if ui.button("mvn test-compile").clicked() {
                 let p = PathBuf::from(state.target_dir.trim());
-                engine.spawn_background("BUILD", format!("mvn test-compile ({})", p.display()), move |eng, _| {
-                    let r = eng.run_maven_build(&p, &["test-compile"])?;
-                    Ok(format!("Maven exit={} em {} ms", r.exit_code, r.duration_ms))
-                });
+                engine.spawn_background(
+                    "BUILD",
+                    format!("mvn test-compile ({})", p.display()),
+                    move |eng, h| {
+                        h.update("Maven", 0, 1, 0, 0, "Executando mvn test-compile em segundo plano (sem CMD)...");
+                        let r = eng.run_maven_build(&p, &["test-compile"], Some(&h))?;
+                        Ok(format!("Maven exit={} em {} ms", r.exit_code, r.duration_ms))
+                    },
+                );
             }
         });
     });
 
-    if let Some(res) = engine.state.lock().ok().and_then(|s| s.last_build_result.clone()) {
+    if let Some(res) = engine
+        .state
+        .read()
+        .ok()
+        .and_then(|s| s.last_build_result.clone())
+    {
         ui.add_space(10.0);
         theme::card_frame().show(ui, |ui| {
             ui.horizontal_wrapped(|ui| {
                 theme::badge(
                     ui,
-                    if res.success { "COMPILAÇÃO OK" } else { "COMPILAÇÃO FALHOU" },
-                    if res.success { theme::STATUS_OK } else { theme::STATUS_ERR },
+                    if res.success {
+                        "COMPILAÇÃO OK"
+                    } else {
+                        "COMPILAÇÃO FALHOU"
+                    },
+                    if res.success {
+                        theme::STATUS_OK
+                    } else {
+                        theme::STATUS_ERR
+                    },
                 );
-                ui.monospace(format!("{} | {} ms | JDK={}", res.command_summary, res.duration_ms, res.jdk_used));
+                ui.monospace(format!(
+                    "{} | {} ms | JDK={}",
+                    res.command_summary, res.duration_ms, res.jdk_used
+                ));
             });
             if !res.compiler_errors.is_empty() {
                 ui.add_space(4.0);
@@ -88,20 +159,32 @@ pub fn render_build(ui: &mut egui::Ui, engine: &PlatformEngine, state: &mut Buil
 }
 
 pub fn render_history(ui: &mut egui::Ui, engine: &PlatformEngine) {
-    ui.heading("History — Sessões de Análise, Engenharia Reversa e Operações");
+    ui.horizontal(|ui| {
+        ui.heading("History — Sessões de Análise, Engenharia Reversa e Operações");
+        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            if ui.button("Atualizar Histórico").clicked() {
+                engine.refresh_cache_async();
+            }
+        });
+    });
     ui.add_space(8.0);
 
-    let sessions = engine.db.list_analysis_sessions(40).unwrap_or_default();
-    let re_sessions = engine.db.list_re_sessions(30).unwrap_or_default();
+    // 100% cache-backed — ZERO SQLite queries on the GUI render thread!
+    let cache = engine.ui_cache_snapshot();
 
     theme::card_frame().show(ui, |ui| {
         ui.label(egui::RichText::new("Sessões de Análise").strong());
-        if sessions.is_empty() {
-            ui.label(egui::RichText::new("Nenhuma sessão registrada.").color(theme::TEXT_MUTED));
+        if cache.analysis_sessions.is_empty() {
+            ui.label(
+                egui::RichText::new("Nenhuma sessão registrada.").color(theme::TEXT_MUTED),
+            );
         } else {
-            for s in sessions {
+            for s in &cache.analysis_sessions {
                 ui.horizontal_wrapped(|ui| {
-                    ui.monospace(egui::RichText::new(s.started_at.format("%Y-%m-%d %H:%M:%S").to_string()).size(11.0));
+                    ui.monospace(
+                        egui::RichText::new(s.started_at.format("%Y-%m-%d %H:%M:%S").to_string())
+                            .size(11.0),
+                    );
                     theme::badge(ui, &s.kind, theme::ACCENT_CYAN);
                     theme::badge(ui, &s.status, theme::STATUS_OK);
                     ui.label(format!(
@@ -119,10 +202,12 @@ pub fn render_history(ui: &mut egui::Ui, engine: &PlatformEngine) {
     ui.add_space(8.0);
     theme::card_frame().show(ui, |ui| {
         ui.label(egui::RichText::new("Sessões de Engenharia Reversa (Ghidra)").strong());
-        if re_sessions.is_empty() {
-            ui.label(egui::RichText::new("Nenhuma sessão RE registrada.").color(theme::TEXT_MUTED));
+        if cache.re_sessions.is_empty() {
+            ui.label(
+                egui::RichText::new("Nenhuma sessão RE registrada.").color(theme::TEXT_MUTED),
+            );
         } else {
-            for r in re_sessions {
+            for r in &cache.re_sessions {
                 ui.horizontal_wrapped(|ui| {
                     ui.monospace(egui::RichText::new(&r.binary_path).size(11.0));
                     theme::badge(ui, &r.architecture, theme::ACCENT_SKY);
@@ -182,7 +267,7 @@ pub fn render_logs(ui: &mut egui::Ui, engine: &PlatformEngine, filter: &mut Stri
     });
 }
 
-pub fn render_documentation(ui: &mut egui::Ui, engine: &PlatformEngine, selected_doc: &mut String) {
+pub fn render_documentation(ui: &mut egui::Ui, engine: &PlatformEngine, state: &mut DocViewState) {
     ui.heading("Documentation — Guias Técnicos Integrados");
     ui.add_space(6.0);
 
@@ -213,22 +298,65 @@ pub fn render_documentation(ui: &mut egui::Ui, engine: &PlatformEngine, selected
 
     ui.horizontal_wrapped(|ui| {
         for (label, _) in &docs {
-            if ui.selectable_label(selected_doc == label, *label).clicked() {
-                *selected_doc = (*label).to_string();
+            if ui
+                .selectable_label(state.selected_doc == *label, *label)
+                .clicked()
+            {
+                state.selected_doc = (*label).to_string();
             }
         }
     });
     ui.add_space(6.0);
 
-    let chosen = docs
-        .iter()
-        .find(|(l, _)| l == selected_doc)
-        .map(|(_, p)| p.clone())
-        .unwrap_or_else(|| project_root.join("README.md"));
+    let cached_content = state
+        .cache
+        .read()
+        .ok()
+        .and_then(|map| map.get(&state.selected_doc).cloned());
+
+    if cached_content.is_none() {
+        let already_loading = state
+            .loading_key
+            .read()
+            .ok()
+            .and_then(|k| k.clone())
+            .as_deref()
+            == Some(state.selected_doc.as_str());
+
+        if !already_loading {
+            if let Ok(mut lk) = state.loading_key.write() {
+                *lk = Some(state.selected_doc.clone());
+            }
+            let doc_key = state.selected_doc.clone();
+            let chosen = docs
+                .iter()
+                .find(|(l, _)| *l == doc_key)
+                .map(|(_, p)| p.clone())
+                .unwrap_or_else(|| project_root.join("README.md"));
+            let cache_arc = state.cache.clone();
+            let loading_arc = state.loading_key.clone();
+
+            // Load markdown asynchronously on background thread — ZERO disk I/O on UI thread!
+            engine.spawn_silent(move |_eng| {
+                let text = std::fs::read_to_string(&chosen).unwrap_or_else(|_| {
+                    format!(
+                        "Documento '{}' ainda não disponível em {}.",
+                        doc_key,
+                        chosen.display()
+                    )
+                });
+                if let Ok(mut map) = cache_arc.write() {
+                    map.insert(doc_key, text);
+                }
+                if let Ok(mut lk) = loading_arc.write() {
+                    *lk = None;
+                }
+            });
+        }
+    }
 
     theme::card_frame().show(ui, |ui| {
-        let content = std::fs::read_to_string(&chosen)
-            .unwrap_or_else(|_| format!("Documento '{}' ainda não disponível em {}.", selected_doc, chosen.display()));
+        let content = cached_content.unwrap_or_else(|| "Carregando documento...".to_string());
         egui::ScrollArea::vertical().max_height(480.0).show(ui, |ui| {
             ui.monospace(egui::RichText::new(content).size(11.5));
         });

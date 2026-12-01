@@ -21,7 +21,15 @@ impl Default for AiAssistantViewState {
 }
 
 pub fn render(ui: &mut egui::Ui, engine: &PlatformEngine, state: &mut AiAssistantViewState) {
-    let health = engine.ai_health();
+    // 100% cache-backed — ZERO SQLite queries per frame!
+    let cache = engine.ui_cache_snapshot();
+    let health = &cache.ai_health;
+    let test_status = engine
+        .state
+        .read()
+        .ok()
+        .and_then(|s| s.last_ai_test_status.clone());
+
     ui.heading("AI Assistant — Integração Gemini AI (Assistida por Evidências Reais)");
     ui.add_space(6.0);
 
@@ -29,14 +37,58 @@ pub fn render(ui: &mut egui::Ui, engine: &PlatformEngine, state: &mut AiAssistan
         ui.horizontal_wrapped(|ui| {
             theme::badge(
                 ui,
-                if health.configured { "GEMINI CONECTADO" } else { "MODO OFFLINE" },
-                if health.configured { theme::STATUS_OK } else { theme::STATUS_INFO },
+                if health.configured {
+                    "GEMINI ONLINE"
+                } else {
+                    "MODO OFFLINE"
+                },
+                if health.configured {
+                    theme::STATUS_OK
+                } else {
+                    theme::STATUS_INFO
+                },
             );
             ui.monospace(format!(
                 "Modelo: {} | Chave: {} | Custo hoje: ${:.4} / ${:.2}",
                 health.model, health.masked_key, health.daily_cost_usd, health.max_daily_cost_usd
             ));
+            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                if ui.button("Testar Conexão Gemini").clicked() {
+                    engine.spawn_background(
+                        "AI",
+                        "Verificando conectividade live com Gemini API".into(),
+                        |eng, h| {
+                            h.update("Gemini", 0, 1, 0, 0, "Consultando endpoint de modelo Gemini...");
+                            eng.test_gemini_connection(Some(&h))
+                        },
+                    );
+                }
+                if ui.button("Recarregar .env").clicked() {
+                    engine.reload_env_and_refresh_async();
+                }
+            });
         });
+        ui.label(
+            egui::RichText::new(format!(
+                "Arquivo .env carregado: {} ({} variáveis)",
+                cache
+                    .env_file_loaded
+                    .as_deref()
+                    .unwrap_or("(nenhum .env encontrado)"),
+                cache.env_vars_loaded
+            ))
+            .monospace()
+            .size(10.5)
+            .color(theme::TEXT_MUTED),
+        );
+        if let Some((ok, ref msg)) = test_status {
+            ui.add_space(4.0);
+            ui.label(
+                egui::RichText::new(msg)
+                    .size(11.5)
+                    .color(if ok { theme::STATUS_OK } else { theme::STATUS_ERR }),
+            );
+        }
     });
 
     ui.add_space(8.0);
@@ -63,7 +115,7 @@ pub fn render(ui: &mut egui::Ui, engine: &PlatformEngine, state: &mut AiAssistan
                     }
                 });
             if ui.button("Anexar Evidências Atuais (Diff/Protocolo)").clicked() {
-                if let Ok(st) = engine.state.lock() {
+                if let Ok(st) = engine.state.read() {
                     let mut ctx = String::new();
                     if let Some(ref p) = st.protocol_report {
                         ctx.push_str(&format!(
@@ -102,35 +154,57 @@ pub fn render(ui: &mut egui::Ui, engine: &PlatformEngine, state: &mut AiAssistan
         ui.label("Contexto de Evidências Reais:");
         ui.add_sized(
             [ui.available_width(), 80.0],
-            egui::TextEdit::multiline(&mut state.evidence_context).font(egui::TextStyle::Monospace),
+            egui::TextEdit::multiline(&mut state.evidence_context)
+                .font(egui::TextStyle::Monospace),
         );
         ui.add_space(6.0);
-        if ui.button("Executar Assistente Gemini (Com Validação Pós-Geração)").clicked() {
+        if ui
+            .button("Executar Assistente Gemini (Com Validação Pós-Geração)")
+            .clicked()
+        {
             let req = AiRequest {
                 task_kind: state.task_kind,
                 prompt: state.prompt.clone(),
                 evidence_context: state.evidence_context.clone(),
                 bypass_cache: state.bypass_cache,
             };
-            engine.spawn_background("AI", format!("Gemini: {}", req.task_kind.as_str()), move |eng, h| {
-                let res = eng.run_ai_request(&req, Some(&h))?;
-                Ok(format!(
-                    "Resposta concluída (offline={}, cache={}, valid={})",
-                    res.offline_fallback, res.cache_hit, res.validation.passed
-                ))
-            });
+            engine.spawn_background(
+                "AI",
+                format!("Gemini: {}", req.task_kind.as_str()),
+                move |eng, h| {
+                    h.update("Gemini", 0, 1, 0, 0, "Consultando Gemini API em segundo plano...");
+                    let res = eng.run_ai_request(&req, Some(&h))?;
+                    Ok(format!(
+                        "Resposta concluída (offline={}, cache={}, valid={})",
+                        res.offline_fallback, res.cache_hit, res.validation.passed
+                    ))
+                },
+            );
         }
     });
 
-    if let Some(resp) = engine.state.lock().ok().and_then(|s| s.last_ai_response.clone()) {
+    if let Some(resp) = engine
+        .state
+        .read()
+        .ok()
+        .and_then(|s| s.last_ai_response.clone())
+    {
         ui.add_space(10.0);
         theme::card_frame().show(ui, |ui| {
             ui.horizontal_wrapped(|ui| {
                 theme::badge(ui, &resp.model, theme::ACCENT_CYAN);
                 theme::badge(
                     ui,
-                    if resp.validation.passed { "VALIDAÇÃO OK" } else { "VALIDAÇÃO COM AVISOS" },
-                    if resp.validation.passed { theme::STATUS_OK } else { theme::STATUS_WARN },
+                    if resp.validation.passed {
+                        "VALIDAÇÃO OK"
+                    } else {
+                        "VALIDAÇÃO COM AVISOS"
+                    },
+                    if resp.validation.passed {
+                        theme::STATUS_OK
+                    } else {
+                        theme::STATUS_WARN
+                    },
                 );
                 if resp.cache_hit {
                     theme::badge(ui, "CACHE HIT", theme::STATUS_INFO);

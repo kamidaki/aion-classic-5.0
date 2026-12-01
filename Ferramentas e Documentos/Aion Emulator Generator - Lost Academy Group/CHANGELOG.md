@@ -2,6 +2,11 @@
 
 Todas as alterações verificadas do projeto são registradas neste arquivo.
 
+## [0.1.1] — Estabilidade da GUI, Execução Invisível em Segundo Plano e Correção Gemini `.env`
+- **Zero janelas CMD em primeiro plano (`CREATE_NO_WINDOW`)**: Criado `eg_core::process` com `hidden_command` (`0x08000000`), encerramento recursivo de árvore de processos (`kill_process_tree`) e resolução pura em Rust no `PATH` (`find_in_path`), eliminando completamente chamadas a `where.exe` e janelas CMD piscantes no Maven, Ghidra Headless e ferramentas externas.
+- **Interface 100% assíncrona e responsiva (`UiReadCache` + `AsyncFilePicker`)**: Eliminadas todas as chamadas síncronas por frame na thread da GUI (detecção de toolchain, health check do Ghidra, consultas SQLite, leitura de documentação Markdown e diálogos de seleção de pasta/arquivo). Ações de correção, rollback, validação, diff e geração de pacotes agora rodam integralmente em background thread-safe com atualização reativa via `RwLock` + throttle de repaint (~20 Hz).
+- **Correção da detecção de `GEMINI_API_KEY` no `.env`**: Substituído parser estrito `dotenvy` por parser tolerante compatível com caminhos Windows não citados contendo espaços e barras invertidas (`EMULATOR_PATH=D:\AION CLASSIC 5.0 - EMULADOR\...`) e UTF-8 BOM, impedindo que a leitura do `.env` fosse interrompida antes da linha `GEMINI_API_KEY`. Adicionados botões **Recarregar .env** e **Testar Conexão Gemini** (assíncronos).
+
 ## [0.1.0] — Release Inicial Completa (Fases 0 a 12)
 
 ### Fase 0 — Auditoria e Planejamento

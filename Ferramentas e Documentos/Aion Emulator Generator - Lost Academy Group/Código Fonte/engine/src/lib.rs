@@ -1,16 +1,18 @@
-use chrono::Utc;
+use chrono::{DateTime, Utc};
 use eg_ai_engine::{AiHealthStatus, AiRequest, AiResponse, GeminiClient};
 use eg_client_parser::{ClientAnalysisReport, ClientAnalyzer};
 use eg_core::{
     AnalysisSession, AppConfig, AppLogger, AppPaths, ClientProfile, DiffDecision, EgError,
-    EgResult, GameVersionProfile, TaskHandle, TaskManager, TaskStatus,
+    EgResult, GameVersionProfile, ReverseEngineeringSession, TaskHandle, TaskManager, TaskStatus,
 };
 use eg_correction_engine::{CorrectionEngine, CorrectionExecutionResult, CorrectionProposal};
 use eg_database::{CorrectionHistoryRecord, Database, OperationHistoryEntry};
 use eg_diff_engine::{DiffEngine, DiffItem, DiffReport};
 use eg_emulator_analyzer::{EmulatorAnalysisReport, EmulatorAnalyzer};
 use eg_emulator_generator::{EmulatorGenerator, GenerationReport, GeneratorRequest};
-use eg_integrations::{BuildResult, JavaToolchainStatus, detect_toolchain, run_maven_goal};
+use eg_integrations::{
+    BuildResult, JavaToolchainStatus, detect_toolchain, run_maven_goal_cancellable,
+};
 use eg_protocol_engine::{
     PacketGenerationOutcome, PacketSpecInput, ProtocolAuditReport, ProtocolEngine,
     generate_cm_packet, generate_sm_packet,
@@ -20,7 +22,28 @@ use eg_reverse_engineering::{
 };
 use eg_static_data_engine::{StaticDataAuditReport, StaticDataEngine};
 use std::path::{Path, PathBuf};
-use std::sync::{Arc, Mutex};
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Arc, RwLock};
+
+/// In-memory read-optimized snapshot used by the GUI render loop.
+/// Eliminates ALL per-frame filesystem checks, SQLite queries, and process spawns
+/// so the UI stays 100% responsive and 0% CPU when idle.
+#[derive(Debug, Clone)]
+pub struct UiReadCache {
+    pub client_path_exists: bool,
+    pub emulator_path_exists: bool,
+    pub ghidra_health: GhidraHealthStatus,
+    pub ai_health: AiHealthStatus,
+    pub toolchain: JavaToolchainStatus,
+    pub env_file_loaded: Option<String>,
+    pub env_vars_loaded: usize,
+    pub analysis_sessions: Vec<AnalysisSession>,
+    pub re_sessions: Vec<ReverseEngineeringSession>,
+    pub recent_operations: Vec<OperationHistoryEntry>,
+    pub recent_corrections: Vec<CorrectionHistoryRecord>,
+    pub last_refreshed_at: Option<DateTime<Utc>>,
+    pub refreshing: bool,
+}
 
 #[derive(Default)]
 pub struct EngineSnapshot {
@@ -32,6 +55,11 @@ pub struct EngineSnapshot {
     pub diff_report: Option<DiffReport>,
     pub active_proposal: Option<CorrectionProposal>,
     pub last_correction: Option<CorrectionExecutionResult>,
+    pub last_correction_feedback: Option<(bool, String)>,
+    pub last_protocol_feedback: Option<String>,
+    pub last_ai_test_status: Option<(bool, String)>,
+    pub last_settings_banner: Option<(bool, String)>,
+    pub open_correction_center_requested: bool,
     pub last_generation: Option<GenerationReport>,
     pub last_ai_response: Option<AiResponse>,
     pub last_build_result: Option<BuildResult>,
@@ -44,15 +72,20 @@ pub struct PlatformEngine {
     pub db: Database,
     pub logger: AppLogger,
     pub tasks: TaskManager,
-    pub config: Arc<Mutex<AppConfig>>,
-    pub state: Arc<Mutex<EngineSnapshot>>,
+    pub config: Arc<RwLock<AppConfig>>,
+    pub state: Arc<RwLock<EngineSnapshot>>,
+    ui_cache: Arc<RwLock<UiReadCache>>,
+    refresh_in_flight: Arc<AtomicBool>,
     runtime: Arc<tokio::runtime::Runtime>,
 }
 
 impl PlatformEngine {
     pub fn bootstrap() -> EgResult<Self> {
         let paths = AppPaths::discover()?;
-        let logger = AppLogger::new(Some(paths.logs_dir.join("aion_emulator_generator.jsonl")), 2500);
+        let logger = AppLogger::new(
+            Some(paths.logs_dir.join("aion_emulator_generator.jsonl")),
+            2500,
+        );
         let db = Database::open(&paths.database_path)?;
 
         let config = match db.load_config()? {
@@ -75,30 +108,171 @@ impl PlatformEngine {
             .build()
             .map_err(|e| EgError::Config(format!("Falha ao inicializar runtime Tokio: {e}")))?;
 
+        let env_desc = paths
+            .env_file_path
+            .as_ref()
+            .map(|p| p.display().to_string())
+            .unwrap_or_else(|| "(nenhum .env encontrado)".to_string());
         logger.info(
             "ENGINE",
             format!(
-                "PlatformEngine inicializada em {} (standalone={}, workers={})",
+                "PlatformEngine inicializada em {} (standalone={}, workers={}, env={}, env_vars={}, gemini_key={})",
                 paths.app_base_dir.display(),
                 paths.standalone_mode,
-                config.max_worker_threads
+                config.max_worker_threads,
+                env_desc,
+                paths.env_vars_loaded,
+                GeminiClient::api_key_from_env().is_some()
             ),
         );
+
+        let initial_cache = Self::build_ui_cache(&paths, &db, &logger, &config, paths.env_file_path.clone(), paths.env_vars_loaded);
 
         Ok(Self {
             paths,
             db,
             logger,
             tasks: TaskManager::new(),
-            config: Arc::new(Mutex::new(config)),
-            state: Arc::new(Mutex::new(EngineSnapshot::default())),
+            config: Arc::new(RwLock::new(config)),
+            state: Arc::new(RwLock::new(EngineSnapshot::default())),
+            ui_cache: Arc::new(RwLock::new(initial_cache)),
+            refresh_in_flight: Arc::new(AtomicBool::new(false)),
             runtime: Arc::new(runtime),
         })
     }
 
+    fn build_ui_cache(
+        paths: &AppPaths,
+        db: &Database,
+        logger: &AppLogger,
+        cfg: &AppConfig,
+        env_file: Option<PathBuf>,
+        env_vars_loaded: usize,
+    ) -> UiReadCache {
+        let client_path_exists = Path::new(&cfg.paths.client_path).is_dir();
+        let emulator_path_exists = Path::new(&cfg.paths.emulator_path).is_dir();
+        let ghidra_health =
+            ReverseEngineeringEngine::new(paths, db.clone(), logger.clone()).health();
+        let ai_health =
+            GeminiClient::new(cfg.gemini.clone(), db.clone(), logger.clone()).health();
+        let toolchain = detect_toolchain();
+        let analysis_sessions = db.list_analysis_sessions(40).unwrap_or_default();
+        let re_sessions = db.list_re_sessions(30).unwrap_or_default();
+        let recent_operations = db.list_operations(25).unwrap_or_default();
+        let recent_corrections = db.list_corrections(30).unwrap_or_default();
+
+        UiReadCache {
+            client_path_exists,
+            emulator_path_exists,
+            ghidra_health,
+            ai_health,
+            toolchain,
+            env_file_loaded: env_file.map(|p| p.display().to_string()),
+            env_vars_loaded,
+            analysis_sessions,
+            re_sessions,
+            recent_operations,
+            recent_corrections,
+            last_refreshed_at: Some(Utc::now()),
+            refreshing: false,
+        }
+    }
+
+    /// Instant, non-blocking read snapshot for the GUI thread (ZERO I/O, ZERO SQLite, ZERO processes).
+    pub fn ui_cache_snapshot(&self) -> UiReadCache {
+        self.ui_cache
+            .read()
+            .map(|g| g.clone())
+            .unwrap_or_else(|e| e.into_inner().clone())
+    }
+
+    /// Synchronously refreshes the cached environment and SQLite summaries (used by background workers and CLI).
+    pub fn refresh_cache_sync(&self) {
+        let cfg = self.current_config();
+        let (env_file, env_vars) = self
+            .ui_cache
+            .read()
+            .map(|c| (c.env_file_loaded.as_ref().map(PathBuf::from), c.env_vars_loaded))
+            .unwrap_or((self.paths.env_file_path.clone(), self.paths.env_vars_loaded));
+        let fresh = Self::build_ui_cache(&self.paths, &self.db, &self.logger, &cfg, env_file, env_vars);
+        if let Ok(mut g) = self.ui_cache.write() {
+            *g = fresh;
+        }
+        self.tasks.notify_ui();
+    }
+
+    /// Schedules a coalesced asynchronous cache refresh on the background Tokio worker pool.
+    /// Never blocks the GUI thread; wakes the UI automatically once updated.
+    pub fn refresh_cache_async(&self) {
+        if self
+            .refresh_in_flight
+            .compare_exchange(false, true, Ordering::SeqCst, Ordering::SeqCst)
+            .is_err()
+        {
+            return;
+        }
+        if let Ok(mut g) = self.ui_cache.write() {
+            g.refreshing = true;
+        }
+        let eng = self.clone();
+        self.runtime.spawn_blocking(move || {
+            eng.refresh_cache_sync();
+            eng.refresh_in_flight.store(false, Ordering::SeqCst);
+            eng.tasks.notify_ui();
+        });
+    }
+
+    /// Reloads `.env` files cleanly from disk on a background thread and updates the UI cache.
+    pub fn reload_env_and_refresh_async(&self) {
+        let eng = self.clone();
+        self.runtime.spawn_blocking(move || {
+            let summary = eng.paths.reload_env();
+            let cfg = eng.current_config();
+            let loaded_file = summary.loaded_files.first().cloned();
+            let fresh = Self::build_ui_cache(
+                &eng.paths,
+                &eng.db,
+                &eng.logger,
+                &cfg,
+                loaded_file.clone(),
+                summary.loaded_keys,
+            );
+            let gemini_ok = fresh.ai_health.configured;
+            if let Ok(mut g) = eng.ui_cache.write() {
+                *g = fresh;
+            }
+            eng.logger.info(
+                "ENV",
+                format!(
+                    ".env recarregado ({} variáveis ativas, arquivo={}, Gemini={})",
+                    summary.loaded_keys,
+                    loaded_file
+                        .as_ref()
+                        .map(|p| p.display().to_string())
+                        .unwrap_or_else(|| "nenhum".into()),
+                    if gemini_ok { "ONLINE" } else { "OFFLINE" }
+                ),
+            );
+            eng.tasks.notify_ui();
+        });
+    }
+
+    /// Executes an arbitrary lightweight closure on the Tokio blocking thread pool without
+    /// spawning a foreground task progress bar, then wakes the UI automatically.
+    pub fn spawn_silent<F>(&self, f: F)
+    where
+        F: FnOnce(PlatformEngine) + Send + 'static,
+    {
+        let eng = self.clone();
+        self.runtime.spawn_blocking(move || {
+            f(eng.clone());
+            eng.tasks.notify_ui();
+        });
+    }
+
     pub fn current_config(&self) -> AppConfig {
         self.config
-            .lock()
+            .read()
             .map(|c| c.clone())
             .unwrap_or_else(|_| {
                 AppConfig::default_with_dirs(
@@ -111,7 +285,7 @@ impl PlatformEngine {
 
     pub fn save_config(&self, cfg: AppConfig) -> EgResult<()> {
         self.db.save_config(&cfg)?;
-        if let Ok(mut g) = self.config.lock() {
+        if let Ok(mut g) = self.config.write() {
             *g = cfg;
         }
         let _ = self.db.record_operation(
@@ -121,6 +295,7 @@ impl PlatformEngine {
             "Configuração atualizada e persistida no SQLite",
         );
         self.logger.info("CONFIG", "Configuração salva no SQLite.");
+        self.refresh_cache_async();
         Ok(())
     }
 
@@ -172,7 +347,7 @@ impl PlatformEngine {
             let res = f(eng.clone(), worker_handle);
             match res {
                 Ok(msg) => {
-                    if let Ok(mut st) = eng.state.lock() {
+                    if let Ok(mut st) = eng.state.write() {
                         st.last_error = None;
                     }
                     handle.finish(TaskStatus::Completed, msg);
@@ -183,12 +358,13 @@ impl PlatformEngine {
                 Err(e) => {
                     let msg = format!("{e}");
                     eng.logger.error(category, &msg);
-                    if let Ok(mut st) = eng.state.lock() {
+                    if let Ok(mut st) = eng.state.write() {
                         st.last_error = Some(msg.clone());
                     }
                     handle.finish(TaskStatus::Failed, msg);
                 }
             }
+            eng.refresh_cache_async();
         });
     }
 
@@ -207,7 +383,10 @@ impl PlatformEngine {
             cancel,
         )?;
 
-        let out_file = self.paths.analysis_output_dir.join("latest_client_analysis.json");
+        let out_file = self
+            .paths
+            .analysis_output_dir
+            .join("latest_client_analysis.json");
         let _ = std::fs::write(&out_file, serde_json::to_string_pretty(&report)?);
 
         let mut sess = AnalysisSession::new(
@@ -238,7 +417,7 @@ impl PlatformEngine {
             ),
         );
 
-        if let Ok(mut st) = self.state.lock() {
+        if let Ok(mut st) = self.state.write() {
             st.client_report = Some(report.clone());
         }
         Ok(report)
@@ -253,7 +432,10 @@ impl PlatformEngine {
         let cancel = task.map(|t| &t.cancellation);
         let report = analyzer.analyze(Path::new(&cfg.paths.emulator_path), task, cancel)?;
 
-        let out_file = self.paths.analysis_output_dir.join("latest_emulator_analysis.json");
+        let out_file = self
+            .paths
+            .analysis_output_dir
+            .join("latest_emulator_analysis.json");
         let _ = std::fs::write(&out_file, serde_json::to_string_pretty(&report)?);
 
         let mut sess = AnalysisSession::new(
@@ -265,8 +447,9 @@ impl PlatformEngine {
             vec!["eg-emulator-analyzer".into(), "tree-sitter-java".into()],
         );
         sess.status = "COMPLETED".into();
-        sess.files_analyzed =
-            report.metrics.core_java_files + report.metrics.handler_java_files + report.static_data.total_xml_files;
+        sess.files_analyzed = report.metrics.core_java_files
+            + report.metrics.handler_java_files
+            + report.static_data.total_xml_files;
         sess.divergences_found = report.issues.len();
         sess.missing_files = report.static_data.missing_imports.len();
         sess.finished_at = Some(Utc::now());
@@ -285,7 +468,7 @@ impl PlatformEngine {
             ),
         );
 
-        if let Ok(mut st) = self.state.lock() {
+        if let Ok(mut st) = self.state.write() {
             st.emulator_report = Some(report.clone());
         }
         Ok(report)
@@ -308,7 +491,7 @@ impl PlatformEngine {
             task,
             cancel,
         )?;
-        if let Ok(mut st) = self.state.lock() {
+        if let Ok(mut st) = self.state.write() {
             st.re_reports.retain(|r| r.binary_path != report.binary_path);
             st.re_reports.push(report.clone());
         }
@@ -342,7 +525,7 @@ impl PlatformEngine {
                 report.total_server_only_custom
             ),
         );
-        if let Ok(mut st) = self.state.lock() {
+        if let Ok(mut st) = self.state.write() {
             st.static_data_report = Some(report.clone());
         }
         Ok(report)
@@ -350,7 +533,7 @@ impl PlatformEngine {
 
     pub fn run_protocol_audit(&self, task: Option<&TaskHandle>) -> EgResult<ProtocolAuditReport> {
         let emu = {
-            let existing = self.state.lock().ok().and_then(|s| s.emulator_report.clone());
+            let existing = self.state.read().ok().and_then(|s| s.emulator_report.clone());
             match existing {
                 Some(r) => r,
                 None => self.run_emulator_analysis(task)?,
@@ -358,7 +541,7 @@ impl PlatformEngine {
         };
         let re_reports = self
             .state
-            .lock()
+            .read()
             .ok()
             .map(|s| s.re_reports.clone())
             .unwrap_or_default();
@@ -383,7 +566,7 @@ impl PlatformEngine {
                 report.missing_in_emulator_count
             ),
         );
-        if let Ok(mut st) = self.state.lock() {
+        if let Ok(mut st) = self.state.write() {
             st.protocol_report = Some(report.clone());
         }
         Ok(report)
@@ -391,7 +574,7 @@ impl PlatformEngine {
 
     pub fn run_diff_comparison(&self, task: Option<&TaskHandle>) -> EgResult<DiffReport> {
         let (client_opt, emu_opt, proto_opt, sd_opt) = {
-            let st = self.state.lock().map_err(|e| EgError::Config(e.to_string()))?;
+            let st = self.state.read().map_err(|e| EgError::Config(e.to_string()))?;
             (
                 st.client_report.clone(),
                 st.emulator_report.clone(),
@@ -450,7 +633,7 @@ impl PlatformEngine {
             ),
         );
 
-        if let Ok(mut st) = self.state.lock() {
+        if let Ok(mut st) = self.state.write() {
             st.diff_report = Some(report.clone());
         }
         Ok(report)
@@ -462,15 +645,15 @@ impl PlatformEngine {
         decision: DiffDecision,
         note: &str,
     ) -> EgResult<()> {
-        self.db.set_diff_decision(diff_id, decision.clone(), note)?;
-        if let Ok(mut st) = self.state.lock() {
+        if let Ok(mut st) = self.state.write() {
             if let Some(ref mut rep) = st.diff_report {
                 if let Some(it) = rep.items.iter_mut().find(|i| i.id == diff_id) {
-                    it.decision = decision;
+                    it.decision = decision.clone();
                     it.operator_note = note.to_string();
                 }
             }
         }
+        self.db.set_diff_decision(diff_id, decision, note)?;
         Ok(())
     }
 
@@ -496,7 +679,6 @@ impl PlatformEngine {
         {
             let original =
                 std::fs::read_to_string(&target_abs).map_err(|e| EgError::io(&target_abs, e))?;
-            // Replace the matching full statement line containing `anchor`
             let mut replaced = false;
             let lines: Vec<String> = original
                 .lines()
@@ -539,7 +721,10 @@ impl PlatformEngine {
         let proposal = ce.build_proposal(
             &emu_root,
             &hint.target_relative_path,
-            format!("Correção: {} ({})", item.incompatibility_type, item.exact_location),
+            format!(
+                "Correção: {} ({})",
+                item.incompatibility_type, item.exact_location
+            ),
             proposed,
             vec![],
             vec![
@@ -549,7 +734,7 @@ impl PlatformEngine {
             item.recommended_fix.clone(),
         )?;
 
-        if let Ok(mut st) = self.state.lock() {
+        if let Ok(mut st) = self.state.write() {
             st.active_proposal = Some(proposal.clone());
         }
         Ok(proposal)
@@ -583,9 +768,12 @@ impl PlatformEngine {
                     bundle.registration_target_file,
                     bundle.registration_line.trim()
                 )],
-                format!("Nova classe funcional {} pronta para compilação Java 25", bundle.class_name),
+                format!(
+                    "Nova classe funcional {} pronta para compilação Java 25",
+                    bundle.class_name
+                ),
             ) {
-                if let Ok(mut st) = self.state.lock() {
+                if let Ok(mut st) = self.state.write() {
                     st.active_proposal = Some(prop);
                 }
             }
@@ -617,9 +805,10 @@ impl PlatformEngine {
             simulation_mode,
             run_compile_check,
         )?;
-        if let Ok(mut st) = self.state.lock() {
+        if let Ok(mut st) = self.state.write() {
             st.last_correction = Some(res.clone());
         }
+        self.refresh_cache_async();
         Ok(res)
     }
 
@@ -629,7 +818,9 @@ impl PlatformEngine {
             self.db.clone(),
             self.logger.clone(),
         );
-        ce.rollback(tx_id)
+        let msg = ce.rollback(tx_id)?;
+        self.refresh_cache_async();
+        Ok(msg)
     }
 
     pub fn generate_emulator(
@@ -638,7 +829,7 @@ impl PlatformEngine {
         task: Option<&TaskHandle>,
     ) -> EgResult<GenerationReport> {
         let (client_opt, proto_opt) = {
-            let st = self.state.lock().map_err(|e| EgError::Config(e.to_string()))?;
+            let st = self.state.read().map_err(|e| EgError::Config(e.to_string()))?;
             (st.client_report.clone(), st.protocol_report.clone())
         };
         let report =
@@ -667,7 +858,7 @@ impl PlatformEngine {
                 report.modules_created.join(", ")
             ),
         );
-        if let Ok(mut st) = self.state.lock() {
+        if let Ok(mut st) = self.state.write() {
             st.last_generation = Some(report.clone());
         }
         Ok(report)
@@ -682,21 +873,50 @@ impl PlatformEngine {
         let client = GeminiClient::new(cfg.gemini, self.db.clone(), self.logger.clone());
         let cancel = task.map(|t| &t.cancellation);
         let resp = self.runtime.block_on(client.execute(req, cancel))?;
-        if let Ok(mut st) = self.state.lock() {
+        if let Ok(mut st) = self.state.write() {
             st.last_ai_response = Some(resp.clone());
         }
         Ok(resp)
     }
 
-    pub fn run_maven_build(&self, project_dir: &Path, goals: &[&str]) -> EgResult<BuildResult> {
-        let res = run_maven_goal(project_dir, goals)?;
+    pub fn test_gemini_connection(&self, task: Option<&TaskHandle>) -> EgResult<String> {
+        let cfg = self.current_config();
+        let client = GeminiClient::new(cfg.gemini, self.db.clone(), self.logger.clone());
+        let cancel = task.map(|t| &t.cancellation);
+        let res = self.runtime.block_on(client.test_connection(cancel));
+        match &res {
+            Ok(msg) => {
+                if let Ok(mut st) = self.state.write() {
+                    st.last_ai_test_status = Some((true, msg.clone()));
+                }
+            }
+            Err(e) => {
+                if let Ok(mut st) = self.state.write() {
+                    st.last_ai_test_status = Some((false, format!("{e}")));
+                }
+            }
+        }
+        res
+    }
+
+    pub fn run_maven_build(
+        &self,
+        project_dir: &Path,
+        goals: &[&str],
+        task: Option<&TaskHandle>,
+    ) -> EgResult<BuildResult> {
+        let cancel = task.map(|t| &t.cancellation);
+        let res = run_maven_goal_cancellable(project_dir, goals, cancel)?;
         let _ = self.db.record_operation(
             "BUILD",
             &format!("mvn {}", goals.join(" ")),
             if res.success { "OK" } else { "ERROR" },
-            &format!("exit={}, {}ms, jdk={}", res.exit_code, res.duration_ms, res.jdk_used),
+            &format!(
+                "exit={}, {}ms, jdk={}",
+                res.exit_code, res.duration_ms, res.jdk_used
+            ),
         );
-        if let Ok(mut st) = self.state.lock() {
+        if let Ok(mut st) = self.state.write() {
             st.last_build_result = Some(res.clone());
         }
         Ok(res)

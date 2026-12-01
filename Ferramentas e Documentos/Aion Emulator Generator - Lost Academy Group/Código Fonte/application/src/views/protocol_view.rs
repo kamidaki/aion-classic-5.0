@@ -114,37 +114,65 @@ pub fn render(
                     evidences,
                     confidence: ConfidenceLevel::Observed,
                 };
-                match engine.build_packet_proposal(&spec, state.gen_is_cm) {
-                    Ok(PacketGenerationOutcome::Generated(bundle)) => {
-                        state.gen_feedback = Some(format!(
-                            "Gerado '{}' — registro: {}",
-                            bundle.relative_java_path,
-                            bundle.registration_line.trim()
-                        ));
-                        *on_navigate = Some(crate::NavSection::CorrectionCenter);
-                    }
-                    Ok(PacketGenerationOutcome::InsufficientEvidence {
-                        missing_evidences,
-                        investigation_steps,
-                        ..
-                    }) => {
-                        state.gen_feedback = Some(format!(
-                            "Geração recusada por falta de evidências (não fabricamos código): {} | Próximos passos: {}",
-                            missing_evidences.join("; "),
-                            investigation_steps.join("; ")
-                        ));
-                    }
-                    Err(e) => state.gen_feedback = Some(format!("Erro: {e}")),
-                }
+                let is_cm = state.gen_is_cm;
+                let _ = &on_navigate;
+                engine.spawn_background(
+                    "PROTOCOL",
+                    format!("Gerar pacote {} (0x{:04X})", spec.class_name, spec.opcode),
+                    move |eng, h| {
+                        h.update("PacketGen", 0, 1, 0, 0, "Gerando classe Java 25 a partir de evidências...");
+                        match eng.build_packet_proposal(&spec, is_cm) {
+                            Ok(PacketGenerationOutcome::Generated(bundle)) => {
+                                let msg = format!(
+                                    "Gerado '{}' — registro: {}",
+                                    bundle.relative_java_path,
+                                    bundle.registration_line.trim()
+                                );
+                                if let Ok(mut st) = eng.state.write() {
+                                    st.last_protocol_feedback = Some(msg.clone());
+                                    st.open_correction_center_requested = true;
+                                }
+                                Ok(msg)
+                            }
+                            Ok(PacketGenerationOutcome::InsufficientEvidence {
+                                missing_evidences,
+                                investigation_steps,
+                                ..
+                            }) => {
+                                let msg = format!(
+                                    "Geração recusada por falta de evidências (não fabricamos código): {} | Próximos passos: {}",
+                                    missing_evidences.join("; "),
+                                    investigation_steps.join("; ")
+                                );
+                                if let Ok(mut st) = eng.state.write() {
+                                    st.last_protocol_feedback = Some(msg.clone());
+                                }
+                                Ok(msg)
+                            }
+                            Err(e) => {
+                                if let Ok(mut st) = eng.state.write() {
+                                    st.last_protocol_feedback = Some(format!("Erro: {e}"));
+                                }
+                                Err(e)
+                            }
+                        }
+                    },
+                );
             }
         });
-        if let Some(ref fb) = state.gen_feedback {
+        let fb_opt = engine
+            .state
+            .read()
+            .ok()
+            .and_then(|s| s.last_protocol_feedback.clone())
+            .or_else(|| state.gen_feedback.clone());
+        if let Some(ref fb) = fb_opt {
             ui.label(egui::RichText::new(fb).size(11.5).color(theme::ACCENT_CYAN));
         }
     });
 
     ui.add_space(10.0);
-    let report_opt = engine.state.lock().ok().and_then(|s| s.protocol_report.clone());
+    let report_opt = engine.state.read().ok().and_then(|s| s.protocol_report.clone());
     let Some(rep) = report_opt else {
         theme::card_frame().show(ui, |ui| {
             ui.label("Clique em 'Auditar Protocolo' para cruzar Crypt.java, AionClientPacketFactory, ServerPacketsOpcodes, CSVs oficiais e Ghidra.");
