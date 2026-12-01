@@ -1,0 +1,6 @@
+﻿{
+  "distribution": "Aion Emulator Generator - Lost Academy Group",
+  "standalone": true,
+  "read_only_default": true,
+  "simulation_default": true
+}
