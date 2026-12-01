@@ -1513,9 +1513,12 @@ pub const HTML_DASHBOARD: &str = r##"<!DOCTYPE html>
 
             <!-- Tab 4: Banco de Dados (Database Studio & MySQL Workbench) -->
             <div id="tab-database" class="tab-content">
-                <div class="stage-header">
-                    <div class="stage-title">Database Studio & Workbench</div>
-                    <div class="stage-subtitle">Gerenciador completo de banco de dados: edição inline, inserção, exclusão e console SQL</div>
+                <div class="stage-header" style="flex-direction:row; justify-content:space-between; align-items:center;">
+                    <div>
+                        <div class="stage-title">Database Studio & Workbench</div>
+                        <div class="stage-subtitle">Gerenciador completo de banco de dados: edição inline, inserção, exclusão e console SQL (MySQL + Fallback SQLite HA)</div>
+                    </div>
+                    <span id="db-engine-badge" class="brand-tag" style="font-size:0.75rem; padding:5px 12px;">Motor: Verificando...</span>
                 </div>
                 <div class="db-studio-wrap">
                     <div class="db-srv-tabs" id="db-srv-tabs">
@@ -2489,6 +2492,14 @@ pub const HTML_DASHBOARD: &str = r##"<!DOCTYPE html>
                 if (data.status === 'ok') {
                     const dbObj = data.databases.find(d => d.id === activeStudioDb);
                     currentDbTables = dbObj ? dbObj.tables : [];
+                    const badge = document.getElementById('db-engine-badge');
+                    if (badge && dbObj) {
+                        const isSqlite = (dbObj.name || '').startsWith('SQLite HA');
+                        badge.textContent = isSqlite ? `Motor: SQLite (Fallback HA — ${dbObj.filename})` : `Motor: MySQL (${dbObj.name})`;
+                        badge.style.background = isSqlite ? 'rgba(245, 158, 11, 0.16)' : 'rgba(56, 189, 248, 0.12)';
+                        badge.style.color = isSqlite ? '#fbbf24' : '#38bdf8';
+                        badge.style.borderColor = isSqlite ? 'rgba(245, 158, 11, 0.45)' : 'rgba(56, 189, 248, 0.25)';
+                    }
                     renderDbTablesList();
                 }
             } catch (e) {}

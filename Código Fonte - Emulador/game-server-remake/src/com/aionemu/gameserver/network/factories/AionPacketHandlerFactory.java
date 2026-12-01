@@ -38,8 +38,7 @@ public class AionPacketHandlerFactory {
 		addPacket(CM_AUTH_SUCCESS.class, 0x193, State.AUTHED, State.IN_GAME); // Legacy fallback
 		addPacket(CM_LEGION_SEND_EMBLEM_INFO.class, 0x00E2, State.IN_GAME); // 0x00E2 C_REQUEST_GUILD_NAME (IN_GAME)
 		addPacket(CM_LEGION_SEND_EMBLEM_INFO.class, 0x10, State.IN_GAME); // Raw alias
-		addPacket(CM_MAC_ADDRESS.class, 0x1AC, State.CONNECTED, State.AUTHED, State.IN_GAME); // 0x00D6 MACHINE_INFO
-		addPacket(CM_MAC_ADDRESS.class, 0x174, State.CONNECTED, State.AUTHED, State.IN_GAME); // Legacy fallback
+		addPacket(CM_MAC_ADDRESS.class, 0x1AC, State.CONNECTED, State.AUTHED); // 0x00D6 MACHINE_INFO (5.0 Classic)
 
 		// ==========================================
 		// CHARACTER SELECTION & LOBBY (5.0 Classic)
@@ -259,7 +258,7 @@ public class AionPacketHandlerFactory {
 		addPacket(CM_GLOBAL_TRADE_AVG_PRICE.class, 0x1F1, State.IN_GAME); // 0x0103 C_GLOBAL_TRADE_AVG_PRICE [D objeto][D moeda]
 		addPacket(CM_GLOBAL_TRADE_STATE.class, 0x1E6, State.IN_GAME); // 0x010C C_GLOBAL_TRADE_STATE, sem corpo, ao abrir a janela
 		addPacket(CM_GLOBAL_TRADE_HISTORY.class, 0x1E7, State.IN_GAME); // 0x010D C_GLOBAL_TRADE_HISTORY [C][C][C moeda][C][H]
-		addPacket(CM_GLOBAL_TRADE_LIST.class, 0x1EE, State.IN_GAME); // 0x0114 C_GLOBAL_TRADE_LIST
+		addPacket(CM_GLOBAL_TRADE_LIST.class, 0x1EE, State.AUTHED, State.IN_GAME); // 0x0114 C_GLOBAL_TRADE_LIST
 		addPacket(CM_GLOBAL_TRADE_MYLIST.class, 0x1EF, State.IN_GAME); // 0x0115 C_GLOBAL_TRADE_MYLIST [D moeda]
 		addPacket(CM_GLOBAL_TRADE_BUY.class, 0x1EC, State.IN_GAME); // 0x0116 C_GLOBAL_TRADE_BUY [Q anúncio]
 		addPacket(CM_GLOBAL_TRADE_COMMIT.class, 0x1ED, State.IN_GAME); // 0x0117 C_GLOBAL_TRADE_COMMIT [D objeto][Q preço][Q qtd][D moeda]

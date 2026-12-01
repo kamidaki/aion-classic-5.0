@@ -190,7 +190,15 @@ static void CollectMac(char* out, size_t outSize) {
 static void CollectDiskSerial(char* out, size_t outSize) {
     out[0] = '\0';
     DWORD volSerial = 0;
-    GetVolumeInformationA("C:\\", nullptr, 0, &volSerial, nullptr, nullptr, nullptr, 0);
+    char sysDir[MAX_PATH] = { 0 };
+    char rootPath[4] = { 0 };
+    if (GetSystemDirectoryA(sysDir, MAX_PATH) >= 2 && sysDir[1] == ':') {
+        rootPath[0] = sysDir[0];
+        rootPath[1] = ':';
+        rootPath[2] = '\\';
+        rootPath[3] = '\0';
+        GetVolumeInformationA(rootPath, nullptr, 0, &volSerial, nullptr, nullptr, nullptr, 0);
+    }
 
     char physSerial[64] = { 0 };
     HANDLE hDrive = CreateFileA("\\\\.\\PhysicalDrive0", 0, FILE_SHARE_READ | FILE_SHARE_WRITE,

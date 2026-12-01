@@ -158,6 +158,7 @@ public class CM_LEVEL_READY extends AionClientPacket {
 		sendPacket(new SM_FRIEND_STATUS(2));
 
 		EventService.getInstance().onEnterMap(activePlayer);
+		com.aionemu.gameserver.services.player.BattlePassService.getInstance().onEnterMap(activePlayer, activePlayer.getWorldId());
 
 		var team = activePlayer.getCurrentTeam();
 		if (team != null)

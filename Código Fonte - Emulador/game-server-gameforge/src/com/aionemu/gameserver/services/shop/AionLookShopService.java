@@ -14,6 +14,7 @@ import org.slf4j.LoggerFactory;
 
 import com.aionemu.gameserver.configs.main.CustomConfig;
 import com.aionemu.gameserver.dataholders.DataManager;
+import com.aionemu.gameserver.model.ChatType;
 import com.aionemu.gameserver.model.Gender;
 import com.aionemu.gameserver.model.PlayerClass;
 import com.aionemu.gameserver.model.Race;
@@ -21,7 +22,7 @@ import com.aionemu.gameserver.model.gameobjects.LetterType;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.templates.item.ItemTemplate;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_AIONLOOK_SHOP_LIST;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_MESSAGE;
 import com.aionemu.gameserver.services.item.ItemService;
 import com.aionemu.gameserver.services.l10n.ClientL10n;
 import com.aionemu.gameserver.services.mail.SystemMailService;
@@ -41,7 +42,7 @@ public final class AionLookShopService {
 	private static final Logger log = LoggerFactory.getLogger(AionLookShopService.class);
 	private static final AionLookShopService INSTANCE = new AionLookShopService();
 
-	private static final int MSG_NOT_ENOUGH_QUNA = 1401788;
+	private static final String MSG_NOT_ENOUGH_QUNA_TEXT = "Você não possui Quna suficiente para esta compra.";
 	private static final int MAX_CHUNK_ITEMS = 40;
 	private static final long TICK_INTERVAL_MS = 60_000L;
 
@@ -298,43 +299,45 @@ public final class AionLookShopService {
 			return;
 		}
 
-		if (QunaService.getBalance(player) < totalQuna) {
-			PacketSendUtility.sendPacket(player, new SM_SYSTEM_MESSAGE(MSG_NOT_ENOUGH_QUNA));
-			return;
-		}
-
-		if (!QunaService.spend(player, totalQuna, QunaService.CODE_NONE, true)) {
-			PacketSendUtility.sendPacket(player, new SM_SYSTEM_MESSAGE(MSG_NOT_ENOUGH_QUNA));
-			return;
-		}
-
-		int delivered = 0;
-		for (int i = 0; i < resolvedGoods.size(); i++) {
-			AionLookGoods g = resolvedGoods.get(i);
-			int qty = resolvedQty.get(i);
-			long totalItemCount = (long) g.getItemCount() * qty;
-
-			long remaining = ItemService.addItem(player, g.getItemId(), totalItemCount);
-			if (remaining > 0) {
-				SystemMailService.sendMail(
-					"AION Look",
-					player.getName(),
-					ClientL10n.pick(player, "AION Look Purchase", "Compra AION Look"),
-					ClientL10n.pick(player,
-						"Your inventory was full. Your AION Look item has been delivered by express mail.",
-						"Seu inventario estava cheio. O item comprado no AION Look foi entregue por correio expresso."),
-					g.getItemId(),
-					remaining,
-					0,
-					LetterType.EXPRESS);
+		synchronized (player) {
+			if (QunaService.getBalance(player) < totalQuna) {
+				PacketSendUtility.sendPacket(player, new SM_MESSAGE(0, null, MSG_NOT_ENOUGH_QUNA_TEXT, ChatType.WHITE_CENTER));
+				return;
 			}
-			delivered++;
-			final int goodsId = g.getId();
-			final int soldQty = qty;
-			ThreadPoolManager.getInstance().execute(() -> AionLookShopDAO.incrementSold(goodsId, soldQty));
-		}
 
-		log.info("[AionLookShop] {} purchased {} line(s) for {} Quna", player.getName(), delivered, totalQuna);
+			if (!QunaService.spend(player, totalQuna, QunaService.CODE_NONE, true)) {
+				PacketSendUtility.sendPacket(player, new SM_MESSAGE(0, null, MSG_NOT_ENOUGH_QUNA_TEXT, ChatType.WHITE_CENTER));
+				return;
+			}
+
+			int delivered = 0;
+			for (int i = 0; i < resolvedGoods.size(); i++) {
+				AionLookGoods g = resolvedGoods.get(i);
+				int qty = resolvedQty.get(i);
+				long totalItemCount = (long) g.getItemCount() * qty;
+
+				long remaining = ItemService.addItem(player, g.getItemId(), totalItemCount);
+				if (remaining > 0) {
+					SystemMailService.sendMail(
+						"AION Look",
+						player.getName(),
+						ClientL10n.pick(player, "AION Look Purchase", "Compra AION Look"),
+						ClientL10n.pick(player,
+							"Your inventory was full. Your AION Look item has been delivered by express mail.",
+							"Seu inventario estava cheio. O item comprado no AION Look foi entregue por correio expresso."),
+						g.getItemId(),
+						remaining,
+						0,
+						LetterType.EXPRESS);
+				}
+				delivered++;
+				final int goodsId = g.getId();
+				final int soldQty = qty;
+				ThreadPoolManager.getInstance().execute(() -> AionLookShopDAO.incrementSold(goodsId, soldQty));
+			}
+
+			log.info("[AionLookShop] {} purchased {} line(s) for {} Quna", player.getName(), delivered, totalQuna);
+		}
 	}
 
 	public int getTotalCatalogSize() {

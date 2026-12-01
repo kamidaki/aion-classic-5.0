@@ -121,6 +121,16 @@ public class EffectController {
 	}
 
 	private void put(Map<String, Effect> mapToUpdate, Effect nextEffect) {
+		Effect existing;
+		long rStamp = lock.readLock();
+		try {
+			existing = mapToUpdate.get(nextEffect.getStack());
+		} finally {
+			lock.unlockRead(rStamp);
+		}
+		if (existing != null && existing != nextEffect) {
+			existing.endEffect(false);
+		}
 		long stamp = lock.writeLock();
 		try {
 			mapToUpdate.put(nextEffect.getStack(), nextEffect);
@@ -141,13 +151,13 @@ public class EffectController {
 	private boolean searchConflict(Map<String, Effect> mapToUpdate, Effect nextEffect) {
 		if (checkExtraEffect(mapToUpdate, nextEffect))
 			return false;
-		Effect effectToEnd = null;
+		List<Effect> effectsToEnd = null;
 		long stamp = lock.readLock();
 		try {
-			mainLoop:
 			for (Effect effect : mapToUpdate.values()) {
 				if (!canConflict(effect, nextEffect))
 					continue;
+				boolean conflicted = false;
 				for (EffectTemplate et : effect.getEffectTemplates()) {
 					if (et.getEffectId() == 0)
 						continue;
@@ -157,23 +167,28 @@ public class EffectController {
 						if ((et.getEffectId() == et2.getEffectId()) || (et instanceof SilenceEffect && et2 instanceof SilenceEffect)) {
 							if (et.getBasicLvl() > et2.getBasicLvl()) {
 								return true;
-							} else {
-								effectToEnd = effect;
-								break mainLoop;
 							}
+							conflicted = true;
 						}
 					}
+				}
+				if (conflicted) {
+					if (effectsToEnd == null)
+						effectsToEnd = new ArrayList<>(2);
+					effectsToEnd.add(effect);
 				}
 			}
 		} finally {
 			lock.unlockRead(stamp);
 		}
-		if (effectToEnd != null) {
-			if (isBlendingStack(nextEffect)) {
-				int nextStacks = Math.min(15, Math.max(nextEffect.getCarvedSignet(), effectToEnd.getCarvedSignet() + 1));
-				nextEffect.setCarvedSignet(nextStacks);
+		if (effectsToEnd != null) {
+			for (Effect effectToEnd : effectsToEnd) {
+				if (isBlendingStack(nextEffect)) {
+					int nextStacks = Math.min(15, Math.max(nextEffect.getCarvedSignet(), effectToEnd.getCarvedSignet() + 1));
+					nextEffect.setCarvedSignet(nextStacks);
+				}
+				effectToEnd.endEffect(effectToEnd.getTargetSlot() != nextEffect.getTargetSlot());
 			}
-			effectToEnd.endEffect(effectToEnd.getTargetSlot() != nextEffect.getTargetSlot());
 		}
 		return false;
 	}
@@ -329,8 +344,11 @@ public class EffectController {
 	}
 
 	public void broadCastEffects(Effect effect) {
-		int slot = (effect != null && effect.getTargetSlot() != null) ? effect.getTargetSlot().getId() : SkillTargetSlot.FULLSLOTS;
-		List<Effect> effects = getAbnormalEffects();
+		int slot = SkillTargetSlot.FULLSLOTS;
+		if (effect != null && effect.getTargetSlot() != null) {
+			slot = effect.getTargetSlot() == SkillTargetSlot.NONE ? SkillTargetSlot.NOSHOW.getId() : effect.getTargetSlot().getId();
+		}
+		List<Effect> effects = getAbnormalEffectsToTargetSlot(slot);
 		PacketSendUtility.broadcastPacket(getOwner(), new SM_ABNORMAL_EFFECT(getOwner(), abnormals, effects, slot, effect));
 	}
 
@@ -733,17 +751,25 @@ public class EffectController {
 	}
 
 	/**
-	 * @return list of effects to display as top icons
+	 * @return list of displayable effects matching the given slot bitmask
 	 */
 	public List<Effect> getAbnormalEffectsToTargetSlot(final int slot) {
-		return filterEffects(abnormalEffectMap, e -> !isNoShowToggle(e) && e.getTargetSlot().getId() == slot);
+		return filterEffects(abnormalEffectMap, e -> {
+			SkillTargetSlot ts = e.getTargetSlot();
+			if (ts == null || ts == SkillTargetSlot.NOSHOW || ts == SkillTargetSlot.NONE)
+				return false;
+			return slot == SkillTargetSlot.FULLSLOTS || (slot & ts.getId()) != 0;
+		});
 	}
 
 	/**
 	 * @return list of effects to display as top icons
 	 */
 	public List<Effect> getAbnormalEffectsToShow() {
-		return filterEffects(abnormalEffectMap, e -> e.getTargetSlot() != SkillTargetSlot.NOSHOW);
+		return filterEffects(abnormalEffectMap, e -> {
+			SkillTargetSlot ts = e.getTargetSlot();
+			return ts != null && ts != SkillTargetSlot.NOSHOW && ts != SkillTargetSlot.NONE;
+		});
 	}
 
 	public void setAbnormal(AbnormalState state) {

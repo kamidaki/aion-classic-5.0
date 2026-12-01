@@ -54,6 +54,9 @@ public final class AionLookShopDAO {
 	}
 
 	public static void ensureTables() {
+		if (DatabaseFactory.isDegraded()) {
+			return;
+		}
 		try (Connection con = DatabaseFactory.getConnection(); Statement st = con.createStatement()) {
 			st.execute(CREATE_SHOP_TABLE);
 			st.execute(CREATE_ROTATION_TABLE);

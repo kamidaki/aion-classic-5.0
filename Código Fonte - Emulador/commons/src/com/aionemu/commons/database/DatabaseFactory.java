@@ -4,6 +4,9 @@ import java.nio.file.Path;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
+import java.sql.SQLNonTransientConnectionException;
+import java.sql.SQLRecoverableException;
+import java.sql.SQLTransientConnectionException;
 import java.util.Properties;
 
 import javax.sql.DataSource;
@@ -12,20 +15,24 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.aionemu.commons.configs.DatabaseConfig;
+import com.lostacademy.ha.DbFailoverCoordinator;
+import com.lostacademy.ha.SqlAvailabilityMode;
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
 import com.zaxxer.hikari.pool.HikariPool;
 
 /**
- * Gerenciador centralizado do pool de conexões JDBC (HikariCP) compartilhado por todos os servidores
- * (ChatServer, LoginServer e GameServers).
+ * Gerenciador centralizado do pool de conexões JDBC (HikariCP) com failover automático para SQLite HA
+ * (arquitetura Lost Academy) compartilhado por ChatServer, LoginServer e os 3 GameServers.
  * <p>
  * Ordem de prioridade obrigatória na inicialização:
  * <ol>
- * <li><b>Tentativa 1 (Primária):</b> {@code database.properties} carregado em {@link DatabaseConfig}.</li>
- * <li><b>Tentativa 2 (Fallback):</b> {@code Emulador - Produto Final/Config/config.json}.</li>
+ * <li><b>Tentativa 1 (Primária MySQL):</b> {@code database.properties} carregado em {@link DatabaseConfig}.</li>
+ * <li><b>Tentativa 2 (Fallback MySQL):</b> {@code Emulador - Produto Final/Config/config.json}.</li>
+ * <li><b>Tentativa 3 (Failover Automático SQLite HA):</b> se o banco MySQL remoto/LAN estiver inacessível,
+ * ativa automaticamente o banco SQLite local (WAL + outbox transacional) e monitora o MySQL em segundo plano
+ * para reconciliar dados e retornar automaticamente assim que o MySQL se restabelecer.</li>
  * </ol>
- * As fontes nunca são mescladas e jamais há dois pools ativos simultaneamente.
  *
  * @author Lost Academy Team & Durak
  */
@@ -35,6 +42,7 @@ public class DatabaseFactory {
 
 	public static final String SOURCE_PROPERTIES = "database.properties";
 	public static final String SOURCE_CONFIG_JSON = "Config/config.json";
+	public static final String SOURCE_SQLITE_HA = "SQLite HA (Fallback)";
 
 	@FunctionalInterface
 	interface PoolConnector {
@@ -42,9 +50,8 @@ public class DatabaseFactory {
 		DataSource connect(DatabaseConnectionProfile profile) throws Exception;
 	}
 
-	/**
-	 * Connection Pool holds all connections - Idle or Active
-	 */
+	private static final PoolConnector HIKARI_CONNECTOR = DatabaseFactory::createAndVerifyHikariPool;
+
 	private static volatile DataSource dataSource;
 	private static volatile String activeSource;
 	private static volatile String activeTargetDescription;
@@ -55,12 +62,12 @@ public class DatabaseFactory {
 
 	/**
 	 * Inicializa o pool de conexões utilizando a ordem de prioridade:
-	 * {@code database.properties} -> fallback {@code Config/config.json}.
+	 * {@code database.properties} -> fallback {@code Config/config.json} -> failover automático SQLite HA.
 	 *
 	 * @param serverKey identificador da instância ({@code cs}, {@code ls}, {@code gameforge}, {@code remake}, {@code battleroyale})
 	 */
 	public synchronized static void init(String serverKey) {
-		initWithConnector(serverKey, null, DatabaseFactory::createAndVerifyHikariPool);
+		initWithConnector(serverKey, null, HIKARI_CONNECTOR);
 	}
 
 	static synchronized void initWithConnector(String serverKey, Path explicitConfigJsonPath, PoolConnector connector) {
@@ -78,10 +85,14 @@ public class DatabaseFactory {
 
 		String primaryFailure;
 		String primaryFriendlyReason;
+		DatabaseConnectionProfile preferredOfflineProfile = null;
+		boolean isRealHikariConnector = (connector == HIKARI_CONNECTOR);
+
 		if (!primaryProfile.isComplete()) {
 			primaryFailure = "arquivo ausente, vazio ou propriedades obrigatórias faltando (" + primaryProfile.missingFieldsDescription() + ")";
 			primaryFriendlyReason = primaryFailure;
 		} else {
+			preferredOfflineProfile = primaryProfile;
 			log.info("[Database] Tentativa 1 (primária): conectando via {}...", primaryProfile.describeSanitized());
 			try {
 				DataSource pool = connector.connect(primaryProfile);
@@ -89,6 +100,7 @@ public class DatabaseFactory {
 				activeSource = SOURCE_PROPERTIES;
 				activeTargetDescription = primaryProfile.describeSanitized();
 				log.info("[Database] Conexão estabelecida com sucesso usando a fonte primária: {}.", activeTargetDescription);
+				initFailoverCoordinatorIfEnabled(pool, serverKey, primaryProfile.url(), isRealHikariConnector);
 				return;
 			} catch (Throwable t) {
 				primaryFailure = formatRootCause(t, primaryProfile.password());
@@ -103,40 +115,90 @@ public class DatabaseFactory {
 			DatabaseConfig.DATABASE_URL
 		);
 
+		DatabaseConnectionProfile fallbackProfile = null;
+		String secondaryFailure;
 		if (!fallbackLoad.success()) {
-			String secondaryFailure = fallbackLoad.errorMessage();
-			String fullDiag = buildDualFailureMessage(primaryProfile, primaryFailure, null, secondaryFailure);
-			log.error("[Database] {}", fullDiag);
-			throw new IllegalStateException(fullDiag);
-		}
-
-		if (!primaryProfile.isComplete()) {
-			log.info("[Database] Tentativa 1 ({}) ignorada ({}). Acionando fallback para {}...",
-				SOURCE_PROPERTIES, primaryFriendlyReason, SOURCE_CONFIG_JSON);
+			secondaryFailure = fallbackLoad.errorMessage();
 		} else {
-			log.info("[Database] Tentativa 1 ({}) indisponível ({}). Acionando fallback para {}...",
-				primaryProfile.describeSanitized(), primaryFriendlyReason, SOURCE_CONFIG_JSON);
+			fallbackProfile = fallbackLoad.profile();
+			if (preferredOfflineProfile == null) {
+				preferredOfflineProfile = fallbackProfile;
+			}
+			if (!primaryProfile.isComplete()) {
+				log.info("[Database] Tentativa 1 ({}) ignorada ({}). Acionando fallback para {}...",
+					SOURCE_PROPERTIES, primaryFriendlyReason, SOURCE_CONFIG_JSON);
+			} else {
+				log.info("[Database] Tentativa 1 ({}) indisponível ({}). Acionando fallback para {}...",
+					primaryProfile.describeSanitized(), primaryFriendlyReason, SOURCE_CONFIG_JSON);
+			}
+
+			log.info("[Database] Tentativa 2 (fallback): conectando via {}...", fallbackProfile.describeSanitized());
+			try {
+				DataSource pool = connector.connect(fallbackProfile);
+				dataSource = pool;
+				activeSource = SOURCE_CONFIG_JSON;
+				activeTargetDescription = fallbackProfile.describeSanitized();
+				log.info("[Database] Conexão estabelecida com sucesso usando a fonte de fallback: {}.", activeTargetDescription);
+				initFailoverCoordinatorIfEnabled(pool, serverKey, fallbackProfile.url(), isRealHikariConnector);
+				return;
+			} catch (Throwable t) {
+				secondaryFailure = formatRootCause(t, fallbackProfile.password());
+			}
 		}
 
-		DatabaseConnectionProfile fallbackProfile = fallbackLoad.profile();
-		log.info("[Database] Tentativa 2 (fallback): conectando via {}...", fallbackProfile.describeSanitized());
-		try {
-			DataSource pool = connector.connect(fallbackProfile);
-			dataSource = pool;
-			activeSource = SOURCE_CONFIG_JSON;
-			activeTargetDescription = fallbackProfile.describeSanitized();
-			log.info("[Database] Conexão estabelecida com sucesso usando a fonte de fallback: {}.", activeTargetDescription);
-		} catch (Throwable t) {
-			String secondaryFailure = formatRootCause(t, fallbackProfile.password());
-			String fullDiag = buildDualFailureMessage(primaryProfile, primaryFailure, fallbackProfile, secondaryFailure);
-			log.error("[Database] {}", fullDiag);
-			throw new IllegalStateException(fullDiag, t);
+		// Tentativa 3 (Failover Automático SQLite HA): MySQL inacessível no boot -> iniciar em SQLite WAL + Outbox
+		if (isRealHikariConnector && DatabaseConfig.DATABASE_FAILOVER_ENABLED) {
+			DataSource lazyMysqlPool = preferredOfflineProfile != null
+				? createDeferredHikariPool(preferredOfflineProfile)
+				: null;
+			dataSource = lazyMysqlPool;
+			activeSource = SOURCE_SQLITE_HA;
+			activeTargetDescription = preferredOfflineProfile != null
+				? "SQLite HA (aguardando reconexão automática com " + preferredOfflineProfile.describeSanitized() + ")"
+				: "SQLite HA (local)";
+			String resolvedUrl = preferredOfflineProfile != null ? preferredOfflineProfile.url() : DatabaseConfig.DATABASE_URL;
+			log.info("[Database] Banco MySQL remoto/LAN indisponível ({}). Ativando automaticamente failover SQLite local com reconciliação automática...",
+				secondaryFailure);
+			initFailoverCoordinatorIfEnabled(lazyMysqlPool, serverKey, resolvedUrl, true);
+			if (DbFailoverCoordinator.getInstance().isInitialized()) {
+				return;
+			}
 		}
+
+		String fullDiag = buildDualFailureMessage(primaryProfile, primaryFailure, fallbackProfile, secondaryFailure);
+		log.error("[Database] {}", fullDiag);
+		throw new IllegalStateException(fullDiag);
+	}
+
+	private static void initFailoverCoordinatorIfEnabled(
+		DataSource mysqlPool,
+		String serverKey,
+		String resolvedMysqlUrl,
+		boolean allowFailover
+	) {
+		if (!allowFailover || !DatabaseConfig.DATABASE_FAILOVER_ENABLED) {
+			return;
+		}
+		int maxPoolSize = DatabaseConfig.DATABASE_CONNECTIONS_MAX > 0 ? DatabaseConfig.DATABASE_CONNECTIONS_MAX : 5;
+		int preferredMinIdle = DatabaseConfig.DATABASE_CONNECTIONS_MIN > 0
+			? Math.min(DatabaseConfig.DATABASE_CONNECTIONS_MIN, maxPoolSize)
+			: 1;
+		DbFailoverCoordinator coordinator = DbFailoverCoordinator.getInstance();
+		coordinator.setPreferredMysqlMinimumIdle(preferredMinIdle);
+		coordinator.init(
+			mysqlPool,
+			serverKey,
+			DatabaseConfig.DATABASE_SQLITE_DOMAIN,
+			DatabaseConfig.DATABASE_SQLITE_DIR,
+			resolvedMysqlUrl
+		);
 	}
 
 	static DataSource createAndVerifyHikariPool(DatabaseConnectionProfile profile) throws SQLException {
-		// Valida a conexão JDBC diretamente antes de instanciar o HikariDataSource para evitar
-		// que o HikariPool registre falso ERROR durante uma transição esperada de fallback.
+		// Fast TCP reachability probe before Hikari/JDBC to avoid slow hangs and noisy Hikari ERROR logs
+		if (!DbFailoverCoordinator.isJdbcEndpointTcpReachable(profile.url(), 1500)) {
+			throw new SQLTransientConnectionException("Endpoint MySQL inacessível via TCP (" + profile.describeSanitized() + ")");
+		}
 		probeDirectConnection(profile);
 
 		HikariConfig config = buildHikariConfig(profile);
@@ -155,6 +217,24 @@ public class DatabaseFactory {
 				throw sqlEx;
 			}
 			throw new SQLException(formatRootCause(t, profile.password()), t);
+		}
+	}
+
+	/**
+	 * Creates a non-blocking deferred HikariDataSource (minimumIdle=0, initializationFailTimeout=-1)
+	 * so when MySQL recovers later, DbFailoverCoordinator probes it, reconciles SQLite outbox rows,
+	 * and seamlessly restores the MySQL pool without requiring a server restart.
+	 */
+	private static DataSource createDeferredHikariPool(DatabaseConnectionProfile profile) {
+		try {
+			HikariConfig config = buildHikariConfig(profile);
+			config.setMinimumIdle(0);
+			config.setInitializationFailTimeout(-1L);
+			config.setConnectionTimeout(Math.min(Math.max(1000, DatabaseConfig.DATABASE_TIMEOUT), 5000));
+			return new HikariDataSource(config);
+		} catch (Throwable t) {
+			log.debug("[Database] Could not pre-allocate deferred Hikari pool: {}", formatRootCause(t, profile.password()));
+			return null;
 		}
 	}
 
@@ -216,6 +296,52 @@ public class DatabaseFactory {
 		return config;
 	}
 
+	public static boolean isConnectivityIssue(Throwable throwable) {
+		for (Throwable current = throwable; current != null; current = current.getCause()) {
+			if (current instanceof SQLTransientConnectionException
+				|| current instanceof SQLNonTransientConnectionException
+				|| current instanceof SQLRecoverableException
+				|| current instanceof java.net.NoRouteToHostException
+				|| current instanceof java.net.ConnectException) {
+				return true;
+			}
+			if (current instanceof SQLException sqlException) {
+				String sqlState = sqlException.getSQLState();
+				if (sqlState != null && sqlState.startsWith("08")) {
+					return true;
+				}
+			}
+			String message = current.getMessage();
+			if (message == null) {
+				continue;
+			}
+			String lower = message.toLowerCase();
+			if (lower.contains("communications link failure")
+				|| lower.contains("connection is not available")
+				|| lower.contains("no operations allowed after connection closed")
+				|| lower.contains("connect timed out")
+				|| lower.contains("connection refused")
+				|| lower.contains("no route to host")
+				|| lower.contains("não há rota para o host")
+				|| lower.contains("network is unreachable")
+				|| lower.contains("socketexception")
+				|| lower.contains("temporarily unavailable")) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	public static boolean isDegraded() {
+		DbFailoverCoordinator coordinator = DbFailoverCoordinator.getInstance();
+		return coordinator.isInitialized() && coordinator.isDegraded();
+	}
+
+	public static SqlAvailabilityMode getAvailabilityMode() {
+		DbFailoverCoordinator coordinator = DbFailoverCoordinator.getInstance();
+		return coordinator.isInitialized() ? coordinator.getMode() : SqlAvailabilityMode.ONLINE;
+	}
+
 	private static String buildDualFailureMessage(
 		DatabaseConnectionProfile primaryProfile,
 		String primaryFailure,
@@ -255,45 +381,48 @@ public class DatabaseFactory {
 			try {
 				closeable.close();
 			} catch (Exception ignored) {
-				// Ignora falha ao encerrar pool parcialmente inicializado
 			}
 		}
 	}
 
 	/**
-	 * Encerra o pool ativo com segurança (útil em shutdown e testes automatizados).
+	 * Encerra o coordenador HA SQLite e o pool MySQL ativo com segurança.
 	 */
 	public synchronized static void shutdown() {
+		DbFailoverCoordinator.getInstance().shutdown();
 		closeQuietly(dataSource);
 		dataSource = null;
 		activeSource = null;
 		activeTargetDescription = null;
 	}
 
-	/**
-	 * @return nome da fonte de configuração ativa ({@code database.properties} ou {@code Config/config.json}), ou {@code null} se não inicializado
-	 */
 	public static String getActiveSource() {
+		if (isDegraded()) {
+			return SOURCE_SQLITE_HA;
+		}
 		return activeSource;
 	}
 
-	/**
-	 * @return descrição sanitizada da conexão ativa (sem senha)
-	 */
 	public static String getActiveTargetDescription() {
 		return activeTargetDescription;
 	}
 
 	/**
-	 * @return An active connection from the {@link HikariPool connection pool}
+	 * @return An active failover-aware connection (MySQL when ONLINE, local SQLite WAL + Outbox when DEGRADED)
 	 * @see HikariDataSource#getConnection()
 	 */
 	public static Connection getConnection() throws SQLException {
-		DataSource current = dataSource;
-		if (current == null) {
-			throw new SQLException("DatabaseFactory não foi inicializado.");
+		DbFailoverCoordinator coordinator = DbFailoverCoordinator.getInstance();
+		Connection con;
+		if (DatabaseConfig.DATABASE_FAILOVER_ENABLED && coordinator.isInitialized()) {
+			con = coordinator.borrowConnection(dataSource);
+		} else {
+			DataSource current = dataSource;
+			if (current == null) {
+				throw new SQLException("DatabaseFactory não foi inicializado.");
+			}
+			con = current.getConnection();
 		}
-		Connection con = current.getConnection();
 
 		if (!con.getAutoCommit()) {
 			log.error("Connection was not in auto-commit mode.", new IllegalStateException());

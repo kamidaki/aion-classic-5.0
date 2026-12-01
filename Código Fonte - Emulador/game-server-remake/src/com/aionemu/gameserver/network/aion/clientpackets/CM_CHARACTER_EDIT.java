@@ -56,6 +56,11 @@ public class CM_CHARACTER_EDIT extends AbstractCharacterEditPacket {
 		// so o servidor abre a tela (NPC ou Aion Look); sem o modo edicao o pacote vem forjado
 		if (playerAccData == null || !playerAccData.getPlayerCommonData().isInEditMode())
 			return;
+		// seguranca: impede forjar troca de genero durante uma sessao de Modify Appearance
+		if (!playerAccData.getPlayerCommonData().isEditModeIsGender() && playerAccData.getPlayerCommonData().getGender() != gender) {
+			log.warn("[CHARACTER_EDIT] Tentativa de forjar alteracao de genero fora do modo Change Gender (objectId={})", objectId);
+			return;
+		}
 
 		// No cancelamento o cliente pede a volta ao mundo com C_ENTER_WORLD e depois volta a pedir a lista de personagens normalmente (30/09 22:51).
 		// Quando era o servidor que empurrava o mundo daqui, o cliente ficava preso na edicao e nunca mais pedia o C 0x5E, nem reconectando.
@@ -72,12 +77,16 @@ public class CM_CHARACTER_EDIT extends AbstractCharacterEditPacket {
 	public static void applyPendingEdit(Player player, PendingCharacterEdit edit) {
 		boolean isGenderSwitch = player.getGender() != edit.gender();
 		if (com.aionemu.gameserver.configs.main.CustomConfig.FREE_APPEARANCE_EDIT_ENABLE) {
-			long remaining = com.aionemu.gameserver.dao.AppearanceCooldownDAO.getRemainingCooldownMs(player.getObjectId());
+			long remaining = com.aionemu.gameserver.dao.AppearanceCooldownDAO.getRemainingCooldownMs(player.getObjectId(), isGenderSwitch);
 			if (remaining > 0L) {
 				String remStr = com.aionemu.gameserver.dao.AppearanceCooldownDAO.formatRemaining(remaining, player.isEnglishClient());
-				PacketSendUtility.sendMessage(player, com.aionemu.gameserver.services.l10n.ClientL10n.pick(player,
-					"You can modify your appearance/gender again in " + remStr + ".",
-					"Voce podera alterar sua aparencia/genero novamente em " + remStr + "."));
+				String enMsg = isGenderSwitch
+					? "You can change your gender again in " + remStr + "."
+					: "You can modify your appearance again in " + remStr + ".";
+				String ptMsg = isGenderSwitch
+					? "Voce podera alterar seu genero novamente em " + remStr + "."
+					: "Voce podera alterar sua aparencia novamente em " + remStr + ".";
+				PacketSendUtility.sendMessage(player, com.aionemu.gameserver.services.l10n.ClientL10n.pick(player, enMsg, ptMsg));
 				return;
 			}
 		} else if (!checkOrRemoveTicket(player, isGenderSwitch, true)) {
@@ -92,7 +101,7 @@ public class CM_CHARACTER_EDIT extends AbstractCharacterEditPacket {
 		player.setPlayerAppearance(edit.appearance());
 		PlayerAppearanceDAO.store(player);
 		if (com.aionemu.gameserver.configs.main.CustomConfig.FREE_APPEARANCE_EDIT_ENABLE) {
-			com.aionemu.gameserver.dao.AppearanceCooldownDAO.recordEditNow(player.getObjectId());
+			com.aionemu.gameserver.dao.AppearanceCooldownDAO.recordEditNow(player.getObjectId(), isGenderSwitch);
 		}
 		// ainda antes do spawn: o SM_PLAYER_INFO do CM_LEVEL_READY ja leva a aparencia nova
 		if (player.isSpawned())
@@ -103,16 +112,20 @@ public class CM_CHARACTER_EDIT extends AbstractCharacterEditPacket {
 
 	/**
 	 * Abre a tela de edicao (NPC e Aion Look): S_EDIT_CHARACTER [D obj][C 1 com ticket / 2 sem][C genero] e o cliente responde com
-	 * C_ASK_QUIT [01]. Gratuito com cooldown de 5 horas salvo no banco de dados.
+	 * C_ASK_QUIT [01]. Gratuito com cooldown individual de 5 horas para Modify Appearance e Change Gender salvo no banco de dados.
 	 */
 	public static void openEditScreen(Player player, boolean isGenderSwitch, String source) {
 		if (com.aionemu.gameserver.configs.main.CustomConfig.FREE_APPEARANCE_EDIT_ENABLE) {
-			long remaining = com.aionemu.gameserver.dao.AppearanceCooldownDAO.getRemainingCooldownMs(player.getObjectId());
+			long remaining = com.aionemu.gameserver.dao.AppearanceCooldownDAO.getRemainingCooldownMs(player.getObjectId(), isGenderSwitch);
 			if (remaining > 0L) {
 				String remStr = com.aionemu.gameserver.dao.AppearanceCooldownDAO.formatRemaining(remaining, player.isEnglishClient());
-				PacketSendUtility.sendMessage(player, com.aionemu.gameserver.services.l10n.ClientL10n.pick(player,
-					"Modify Appearance / Change Gender is on cooldown (" + remStr + " remaining).",
-					"Alterar Aparencia / Genero esta em tempo de recarga (restam " + remStr + ")."));
+				String enMsg = isGenderSwitch
+					? "Change Gender is on cooldown (" + remStr + " remaining)."
+					: "Modify Appearance is on cooldown (" + remStr + " remaining).";
+				String ptMsg = isGenderSwitch
+					? "Alterar Genero esta em tempo de recarga (restam " + remStr + ")."
+					: "Alterar Aparencia esta em tempo de recarga (restam " + remStr + ").";
+				PacketSendUtility.sendMessage(player, com.aionemu.gameserver.services.l10n.ClientL10n.pick(player, enMsg, ptMsg));
 				return;
 			}
 		}
@@ -120,6 +133,7 @@ public class CM_CHARACTER_EDIT extends AbstractCharacterEditPacket {
 			com.aionemu.gameserver.configs.main.CustomConfig.FREE_APPEARANCE_EDIT_ENABLE);
 		PacketSendUtility.sendPacket(player, new SM_PLASTIC_SURGERY(player, isGenderSwitch));
 		player.getCommonData().setInEditMode(true);
+		player.getCommonData().setEditModeIsGender(isGenderSwitch);
 	}
 
 	public static boolean checkOrRemoveTicket(Player player, boolean isGenderSwitch, boolean removeTicket) {

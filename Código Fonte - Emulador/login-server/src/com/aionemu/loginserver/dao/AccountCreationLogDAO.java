@@ -27,6 +27,9 @@ public final class AccountCreationLogDAO {
 	}
 
 	public static void ensureTable() {
+		if (DatabaseFactory.isDegraded()) {
+			return;
+		}
 		String ddl = """
 			CREATE TABLE IF NOT EXISTS `account_creation_log` (
 				`id` INT NOT NULL AUTO_INCREMENT,

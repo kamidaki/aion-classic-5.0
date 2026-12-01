@@ -38,7 +38,6 @@ public class AccountDAO {
 					account.setPasswordHash(rs.getString("password"));
 					account.setCreationDate(rs.getTimestamp("creation_date"));
 					account.setAccessLevel(rs.getByte("access_level"));
-					account.setMembership(rs.getByte("membership"));
 					account.setActivated(rs.getByte("activated"));
 					account.setLastServer(rs.getByte("last_server"));
 					account.setLastIp(rs.getString("last_ip"));
@@ -57,17 +56,16 @@ public class AccountDAO {
 	public static boolean insertAccount(Account account) {
 		try (Connection con = DatabaseFactory.getConnection();
 			PreparedStatement st = con.prepareStatement("INSERT INTO account_data(`" + MYSQL_TABLE_ACCOUNT_NAME
-				+ "`, `password`, access_level, membership, activated, last_server, last_ip, last_mac, ip_force) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+				+ "`, `password`, access_level, activated, last_server, last_ip, last_mac, ip_force) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
 				Statement.RETURN_GENERATED_KEYS)) {
 			st.setString(1, account.getName());
 			st.setString(2, account.getPasswordHash());
 			st.setByte(3, account.getAccessLevel());
-			st.setByte(4, account.getMembership());
-			st.setByte(5, account.getActivated());
-			st.setByte(6, account.getLastServer());
-			st.setString(7, account.getLastIp());
-			st.setString(8, account.getLastMac());
-			st.setString(9, account.getIpForce());
+			st.setByte(4, account.getActivated());
+			st.setByte(5, account.getLastServer());
+			st.setString(6, account.getLastIp());
+			st.setString(7, account.getLastMac());
+			st.setString(8, account.getIpForce());
 			if (st.executeUpdate() == 0)
 				throw new SQLException();
 			try (ResultSet rs = st.getGeneratedKeys()) {
@@ -87,16 +85,15 @@ public class AccountDAO {
 	public static boolean updateAccount(Account account) {
 		try (Connection con = DatabaseFactory.getConnection();
 			PreparedStatement st = con.prepareStatement("UPDATE account_data SET `" + MYSQL_TABLE_ACCOUNT_NAME
-				+ "` = ?, `password` = ?, access_level = ?, membership = ?, last_server = ?, last_ip = ?, last_mac = ?, ip_force = ? WHERE `id` = ?")) {
+				+ "` = ?, `password` = ?, access_level = ?, last_server = ?, last_ip = ?, last_mac = ?, ip_force = ? WHERE `id` = ?")) {
 			st.setString(1, account.getName());
 			st.setString(2, account.getPasswordHash());
 			st.setByte(3, account.getAccessLevel());
-			st.setByte(4, account.getMembership());
-			st.setByte(5, account.getLastServer());
-			st.setString(6, account.getLastIp());
-			st.setString(7, account.getLastMac());
-			st.setString(8, account.getIpForce());
-			st.setInt(9, account.getId());
+			st.setByte(4, account.getLastServer());
+			st.setString(5, account.getLastIp());
+			st.setString(6, account.getLastMac());
+			st.setString(7, account.getIpForce());
+			st.setInt(8, account.getId());
 			return st.executeUpdate() > 0;
 		} catch (SQLException e) {
 			log.error("Could not update account for: " + account.getName(), e);
@@ -148,13 +145,6 @@ public class AccountDAO {
 		return DB.insertUpdate("UPDATE `account_data` SET `last_hdd_serial` = ? WHERE `id` = ?", st -> {
 			st.setString(1, hddSerial);
 			st.setInt(2, accountId);
-			st.execute();
-		});
-	}
-
-	public static boolean updateMembership(int accountId) {
-		return DB.insertUpdate("UPDATE account_data SET membership = old_membership, expire = NULL WHERE id = ? and expire < CURRENT_TIMESTAMP", st -> {
-			st.setInt(1, accountId);
 			st.execute();
 		});
 	}

@@ -107,9 +107,6 @@ public abstract class Storage implements IStorage {
 	void decreaseKinah(long amount, ItemUpdateType updateType, Player actor) {
 		if (amount > 0) {
 			decreaseItemCount(kinahItem, amount, updateType, actor);
-			if (actor != null && updateType != ItemUpdateType.DEC_ITEM_SPLIT && updateType != ItemUpdateType.DEC_ITEM_SPLIT_MOVE && updateType != ItemUpdateType.PUT_TO_EXCHANGE) {
-				com.aionemu.gameserver.services.player.BattlePassService.getInstance().onSpendKinah(actor, amount);
-			}
 		}
 	}
 

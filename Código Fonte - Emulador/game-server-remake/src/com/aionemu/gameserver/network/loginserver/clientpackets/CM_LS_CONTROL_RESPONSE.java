@@ -42,7 +42,6 @@ public class CM_LS_CONTROL_RESPONSE extends LsClientPacket {
 		String targetAccount = player == null ? "Account " + accountId : "Account of " + player.getName();
 		switch (type) {
 			case 1 -> notifyAboutNewPermissions(admin, player, targetAccount, "access level");
-			case 2 -> notifyAboutNewPermissions(admin, player, targetAccount, "membership level");
 			default -> sendMessage(admin, targetAccount + " has been successfully updated.");
 		}
 	}

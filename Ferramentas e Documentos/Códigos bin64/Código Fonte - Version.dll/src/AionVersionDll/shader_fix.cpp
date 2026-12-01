@@ -110,9 +110,47 @@ typedef HRESULT (WINAPI* PFN_Reset)(
     IDirect3DDevice9* pThis,
     D3DPRESENT_PARAMETERS* pPresentationParameters
 );
-static PFN_Present       real_Present   = nullptr;
-static PFN_Reset         real_Reset     = nullptr;
-static IDirect3DDevice9* s_pD3D9Device  = nullptr;
+typedef HRESULT (WINAPI* PFN_SetTransform)(
+    IDirect3DDevice9* pThis,
+    D3DTRANSFORMSTATETYPE State,
+    const D3DMATRIX* pMatrix
+);
+static PFN_Present       real_Present      = nullptr;
+static PFN_Reset         real_Reset        = nullptr;
+static PFN_SetTransform  real_SetTransform = nullptr;
+static IDirect3DDevice9* s_pD3D9Device     = nullptr;
+
+// Live 3D camera matrices captured from CryEngine's 3D world SetTransform calls each frame
+static D3DMATRIX         s_worldViewMat    = {};
+static D3DMATRIX         s_worldProjMat    = {};
+static volatile LONG     s_hasWorldView    = 0;
+static volatile LONG     s_hasWorldProj    = 0;
+
+static HRESULT WINAPI zzSetTransform(
+    IDirect3DDevice9* pThis,
+    D3DTRANSFORMSTATETYPE State,
+    const D3DMATRIX* pMatrix
+) {
+    if (pMatrix && pThis == s_pD3D9Device) {
+        if (State == D3DTS_PROJECTION) {
+            // Capture genuine 3D perspective projection (reject ortho 2D UI projections where _44 == 1 or _34 == 0)
+            if (fabsf(pMatrix->_34) > 0.5f && fabsf(pMatrix->_44) < 0.1f &&
+                fabsf(pMatrix->_11) > 0.05f && fabsf(pMatrix->_22) > 0.05f) {
+                s_worldProjMat = *pMatrix;
+                InterlockedExchange(&s_hasWorldProj, 1);
+            }
+        } else if (State == D3DTS_VIEW) {
+            // Capture genuine 3D world camera view (orthonormal rotation, _44 ~= 1, non-zero world translation)
+            float tx = pMatrix->_41, ty = pMatrix->_42, tz = pMatrix->_43;
+            float tLenSq = tx * tx + ty * ty + tz * tz;
+            if (fabsf(pMatrix->_44 - 1.0f) < 0.02f && tLenSq > 1.0f) {
+                s_worldViewMat = *pMatrix;
+                InterlockedExchange(&s_hasWorldView, 1);
+            }
+        }
+    }
+    return real_SetTransform ? real_SetTransform(pThis, State, pMatrix) : D3DERR_INVALIDCALL;
+}
 
 extern "C" bool WINAPI IsWebPortClient();
 extern "C" void AionLookTickLiveCountdown();
@@ -156,13 +194,33 @@ static void __fastcall HookUiBegin2D(void* self) {
     if (s_origUiBegin2D) {
         s_origUiBegin2D(self);
     }
-    // Execute ONCE per frame on the very first 2D UI pass, right AFTER 3D world &
-    // strictly BEFORE any UI dialog, window, popup, or tooltip is drawn!
-    if (InterlockedCompareExchange(&s_brPreUiDrawn, 1, 0) == 0) {
-        AionLookTickLiveCountdown();
+    // Execute ONCE per frame strictly when rendering to the PRIMARY BackBuffer (never to
+    // offscreen render targets such as Daeva Pass / 3D portrait RTs!), right AFTER 3D world
+    // and strictly BEFORE UI dialogs, windows, popups, or tooltips!
+    if (InterlockedCompareExchange(&s_brPreUiDrawn, 0, 0) == 0) {
         IDirect3DDevice9* dev = s_pD3D9Device;
         if (dev) {
-            BrHud::RenderLobbyHudPreUi(dev);
+            bool isBackBuffer = false;
+            IDirect3DSurface9* pRt = nullptr;
+            IDirect3DSurface9* pBb = nullptr;
+            if (SUCCEEDED(dev->GetRenderTarget(0, &pRt)) && pRt) {
+                if (SUCCEEDED(dev->GetBackBuffer(0, 0, D3DBACKBUFFER_TYPE_MONO, &pBb)) && pBb) {
+                    isBackBuffer = (pRt == pBb);
+                    pBb->Release();
+                }
+                pRt->Release();
+            }
+            if (isBackBuffer) {
+                AionLookTickLiveCountdown();
+                // 1. Render true depth-occluded 3D volumetric gas/storm wall in world space BEFORE 2D UI!
+                bool hasMats = (InterlockedCompareExchange(&s_hasWorldView, 0, 0) != 0) &&
+                               (InterlockedCompareExchange(&s_hasWorldProj, 0, 0) != 0);
+                BrHud::RenderVolumetricStormWorld3D(dev, s_worldViewMat, s_worldProjMat, hasMats);
+                // 2. Render BR Lobby Queue HUD strictly below all opened windows & tooltips
+                if (BrHud::RenderLobbyHudPreUi(dev)) {
+                    InterlockedExchange(&s_brPreUiDrawn, 1);
+                }
+            }
         }
     }
 }
@@ -232,8 +290,10 @@ static HRESULT WINAPI zzPresent(
             TryInstallUiBegin2DHook();
         }
         bool drawnPreUi = (InterlockedExchange(&s_brPreUiDrawn, 0) != 0);
-        // Active-match Safe Zone minimap/M-map/banner overlay (+ lobby fallback ONLY if Begin2D hook inactive)
-        BrHud::RenderBattleRoyaleOverlay(pThis, !drawnPreUi && !s_uiBegin2DHooked);
+        // Active-match Safe Zone native M/N/Radar/HUD overlay (+ lobby fallback whenever Begin2D missed BackBuffer!)
+        BrHud::RenderBattleRoyaleOverlay(pThis, !drawnPreUi);
+        InterlockedExchange(&s_hasWorldView, 0);
+        InterlockedExchange(&s_hasWorldProj, 0);
     }
 
     DWORD now = GetTickCount();
@@ -341,12 +401,14 @@ static HRESULT WINAPI zzCreateDevice(
         static bool s_presentHooked = false;
         if (!s_presentHooked) {
             void** devVtbl = *(void***)pDev;
-            real_Reset   = (PFN_Reset)devVtbl[16];
-            real_Present = (PFN_Present)devVtbl[17];
+            real_Reset        = (PFN_Reset)devVtbl[16];
+            real_Present      = (PFN_Present)devVtbl[17];
+            real_SetTransform = (PFN_SetTransform)devVtbl[44];
             DetourTransactionBegin();
             DetourUpdateThread(GetCurrentThread());
-            if (real_Reset)   DetourAttach(&(PVOID&)real_Reset,   zzReset);
-            if (real_Present) DetourAttach(&(PVOID&)real_Present, zzPresent);
+            if (real_Reset)        DetourAttach(&(PVOID&)real_Reset,        zzReset);
+            if (real_Present)      DetourAttach(&(PVOID&)real_Present,      zzPresent);
+            if (real_SetTransform) DetourAttach(&(PVOID&)real_SetTransform, zzSetTransform);
             DetourTransactionCommit();
             s_presentHooked = true;
             // Safe to start background BR LostSocket telemetry thread outside DllMain loader lock

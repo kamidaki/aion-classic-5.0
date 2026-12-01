@@ -4,7 +4,6 @@ import java.sql.Timestamp;
 import java.util.Set;
 
 import com.aionemu.gameserver.configs.main.GSConfig;
-import com.aionemu.gameserver.configs.main.MembershipConfig;
 import com.aionemu.gameserver.model.PlayerClass;
 import com.aionemu.gameserver.model.account.Account;
 import com.aionemu.gameserver.model.account.PlayerAccountData;
@@ -84,8 +83,7 @@ public class CM_CREATE_CHARACTER extends AbstractCharacterEditPacket {
 	}
 
 	private int validateBasicInfo(Account account) {
-		int maxCharCount = account.getMembership() >= MembershipConfig.CHARACTER_ADDITIONAL_ENABLE ? MembershipConfig.CHARACTER_ADDITIONAL_COUNT
-			: GSConfig.CHARACTER_LIMIT_COUNT;
+		int maxCharCount = GSConfig.CHARACTER_LIMIT_COUNT;
 		if (account.size() > maxCharCount)
 			return SM_CREATE_CHARACTER.RESPONSE_SERVER_LIMIT_EXCEEDED;
 		if (playerClass == null) // should never happen (only with type == 1 to enter char creation screen, where we won't reach this validation)

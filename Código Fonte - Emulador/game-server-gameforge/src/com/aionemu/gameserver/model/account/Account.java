@@ -20,13 +20,14 @@ public class Account implements Iterable<PlayerAccountData> {
 	 */
 	private long creationDate;
 	/**
+	 * Fixed membership level granted uniformly to all accounts in code (no DB or VIP dependency).
+	 */
+	public static final byte DEFAULT_MEMBERSHIP = 5;
+
+	/**
 	 * Access level
 	 */
 	private byte accessLevel;
-	/**
-	 * Membership of this account
-	 */
-	private byte membership;
 
 	private AccountTime accountTime;
 
@@ -110,11 +111,7 @@ public class Account implements Iterable<PlayerAccountData> {
 	}
 
 	public byte getMembership() {
-		return membership;
-	}
-
-	public void setMembership(byte membership) {
-		this.membership = membership;
+		return DEFAULT_MEMBERSHIP;
 	}
 
 	@Override

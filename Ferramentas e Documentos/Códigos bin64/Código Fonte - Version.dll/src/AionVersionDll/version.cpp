@@ -86,33 +86,41 @@ void Install64BitStackFix();
 // Dynamic Language & Region Injection (Lost Academy canonical pattern)
 // =========================================================================
 
-static void PatchLanguageTableInModule(HMODULE hMod) {
-    if (!hMod) return;
+static std::atomic<bool> s_gameLangPatched{ false };
+
+static bool IsGameDllModule(HMODULE hMod) {
+    if (!hMod) return false;
+    HMODULE hGame = GetModuleHandleW(L"game.dll");
+    return hGame && hMod == hGame;
+}
+
+static bool PatchLanguageTableInModule(HMODULE hMod) {
+    if (!hMod) return false;
 
     const bool isMainModule = (hMod == GetModuleHandleW(nullptr));
+    const bool isGameDll = IsGameDllModule(hMod);
     AcquireSRWLockExclusive(&s_patchLock);
     if (s_scannedLangModules.find(hMod) != s_scannedLangModules.end()) {
         ReleaseSRWLockExclusive(&s_patchLock);
-        return;
-    }
-    if (!isMainModule) {
-        s_scannedLangModules.insert(hMod);
+        return true;
     }
     ReleaseSRWLockExclusive(&s_patchLock);
 
     bool patchedAny = false;
     __try {
         PIMAGE_DOS_HEADER dos = (PIMAGE_DOS_HEADER)hMod;
-        if (dos->e_magic != IMAGE_DOS_SIGNATURE) return;
-        if (dos->e_lfanew <= 0 || dos->e_lfanew > 0x10000000) return;
+        if (dos->e_magic != IMAGE_DOS_SIGNATURE) return false;
+        if (dos->e_lfanew <= 0 || dos->e_lfanew > 0x10000000) return false;
 
         PIMAGE_NT_HEADERS nt = (PIMAGE_NT_HEADERS)((BYTE*)hMod + dos->e_lfanew);
-        if (nt->Signature != IMAGE_NT_SIGNATURE) return;
+        if (nt->Signature != IMAGE_NT_SIGNATURE) return false;
 
-        const char p1_prefix[] = "KOR\0ENU\0ENG\0DEU\0FRA\0ITA\0ESN\0"; // 28 bytes
-        const char p2_suffix[] = "ESN\0ITA\0FRA\0DEU\0ENG\0ENU\0KOR\0"; // 28 bytes
-        const char p_movie[]   = "KOR\0TRK\0PLK\0ITA\0ESN\0FRA\0DEU\0ENU\0"; // 32 bytes
-        const size_t patternLen = 32;
+        const char p1_prefix[]   = "KOR\0ENU\0ENG\0DEU\0FRA\0ITA\0ESN\0"; // 28 bytes (+ "PLK\0" = 32)
+        const char p2_suffix[]   = "ESN\0ITA\0FRA\0DEU\0ENG\0ENU\0KOR\0"; // 28 bytes (after "PLK\0" = 32)
+        const char p_movie_rev[] = "KOR\0TRK\0PLK\0ITA\0ESN\0FRA\0DEU\0ENU\0"; // 32 bytes (PLK at +8)
+        const char p_movie_fwd[] = "ENU\0DEU\0FRA\0ESN\0ITA\0PLK\0TRK\0KOR\0"; // 32 bytes (CryMovie.dll, PLK at +20)
+        const char p_game_plk[]  = "PLK\0ESN\0CHT\0TRK\0CHS\0JPN\0";          // 24 bytes (Game.dll 5.0 Classic, PLK at +0)
+        const size_t minPatLen   = 24;
 
         BYTE* base = (BYTE*)hMod;
         PIMAGE_SECTION_HEADER sec = IMAGE_FIRST_SECTION(nt);
@@ -122,7 +130,7 @@ static void PatchLanguageTableInModule(HMODULE hMod) {
 
             BYTE* secStart = base + sec->VirtualAddress;
             DWORD secSz = sec->Misc.VirtualSize;
-            if (secSz < patternLen) continue;
+            if (secSz < minPatLen) continue;
             BYTE* secEnd = secStart + secSz;
 
             // Walk all committed sub-regions of this section (handles split page protections cleanly)
@@ -136,10 +144,24 @@ static void PatchLanguageTableInModule(HMODULE hMod) {
                 if (regEnd > secEnd) regEnd = secEnd;
                 const bool readable = (mbi.State == MEM_COMMIT) &&
                     !(mbi.Protect & (PAGE_NOACCESS | PAGE_GUARD));
-                if (readable && (size_t)(regEnd - cur) >= patternLen) {
-                    BYTE* s_end = regEnd - patternLen;
-                    for (BYTE* p = cur; p <= s_end; p++) {
-                        // Check Classic pattern: PLK\0 + ESN\0ITA\0FRA\0DEU\0ENG\0ENU\0KOR\0
+                if (readable && (size_t)(regEnd - cur) >= minPatLen) {
+                    BYTE* s_end24 = regEnd - 24;
+                    BYTE* s_end32 = ((size_t)(regEnd - cur) >= 32) ? (regEnd - 32) : nullptr;
+                    for (BYTE* p = cur; p <= s_end24; p++) {
+                        // 1. Game.dll 5.0 Classic pattern: PLK\0ESN\0CHT\0TRK\0CHS\0JPN\0 (24 bytes)
+                        if (p[0] == 'P' && memcmp(p, p_game_plk, 24) == 0) {
+                            DWORD oldProtect = 0;
+                            if (VirtualProtect(p, 4, PAGE_EXECUTE_READWRITE, &oldProtect)) {
+                                memcpy(p, "BRA\0", 4);
+                                VirtualProtect(p, 4, oldProtect, &oldProtect);
+                                patchedAny = true;
+                            }
+                            p += 23;
+                            continue;
+                        }
+                        if (!s_end32 || p > s_end32) continue;
+
+                        // 2. Classic reversed pattern: PLK\0 + ESN\0ITA\0FRA\0DEU\0ENG\0ENU\0KOR\0
                         if (p[0] == 'P' && memcmp(p, "PLK\0", 4) == 0 && memcmp(p + 4, p2_suffix, 28) == 0) {
                             DWORD oldProtect = 0;
                             if (VirtualProtect(p, 4, PAGE_EXECUTE_READWRITE, &oldProtect)) {
@@ -150,7 +172,8 @@ static void PatchLanguageTableInModule(HMODULE hMod) {
                             p += 31;
                             continue;
                         }
-                        // Check 5.0+ pattern: KOR\0ENU\0ENG\0DEU\0FRA\0ITA\0ESN\0 + PLK\0
+                        // 3. 5.0+ standard table (Aion.bin/CrySystem/CryFont/CrySoundSystem/XRenderD3D9):
+                        //    KOR\0ENU\0ENG\0DEU\0FRA\0ITA\0ESN\0 + PLK\0
                         if (p[0] == 'K' && memcmp(p, p1_prefix, 28) == 0 && memcmp(p + 28, "PLK\0", 4) == 0) {
                             BYTE* plk = p + 28;
                             DWORD oldProtect = 0;
@@ -162,8 +185,20 @@ static void PatchLanguageTableInModule(HMODULE hMod) {
                             p += 31;
                             continue;
                         }
-                        // Check CryMovie pattern: KOR\0TRK\0PLK\0ITA\0ESN\0FRA\0DEU\0ENU\0
-                        if (p[0] == 'K' && memcmp(p, p_movie, 32) == 0) {
+                        // 4. CryMovie.dll forward pattern: ENU\0DEU\0FRA\0ESN\0ITA\0PLK\0TRK\0KOR\0 (PLK at +20)
+                        if (p[0] == 'E' && memcmp(p, p_movie_fwd, 32) == 0) {
+                            BYTE* plk = p + 20;
+                            DWORD oldProtect = 0;
+                            if (VirtualProtect(plk, 4, PAGE_EXECUTE_READWRITE, &oldProtect)) {
+                                memcpy(plk, "BRA\0", 4);
+                                VirtualProtect(plk, 4, oldProtect, &oldProtect);
+                                patchedAny = true;
+                            }
+                            p += 31;
+                            continue;
+                        }
+                        // 5. CryMovie legacy reversed pattern: KOR\0TRK\0PLK\0ITA\0ESN\0FRA\0DEU\0ENU\0
+                        if (p[0] == 'K' && memcmp(p, p_movie_rev, 32) == 0) {
                             BYTE* plk = p + 8;
                             DWORD oldProtect = 0;
                             if (VirtualProtect(plk, 4, PAGE_EXECUTE_READWRITE, &oldProtect)) {
@@ -182,24 +217,27 @@ static void PatchLanguageTableInModule(HMODULE hMod) {
     }
     __except (EXCEPTION_EXECUTE_HANDLER) {
     }
-    if (isMainModule && patchedAny) {
+    if (patchedAny || (!isMainModule && !isGameDll)) {
         AcquireSRWLockExclusive(&s_patchLock);
         s_scannedLangModules.insert(hMod);
         ReleaseSRWLockExclusive(&s_patchLock);
     }
+    if (isGameDll && patchedAny) {
+        s_gameLangPatched.store(true, std::memory_order_release);
+        OutputDebugStringA("[AION_VERSION_DLL] Patched Game.dll PLK->BRA language table successfully.\n");
+    }
+    return patchedAny;
 }
 
 static void BypassCountryCheckInCryEngineModule(HMODULE hMod) {
     if (!hMod) return;
 
     const bool isMainModule = (hMod == GetModuleHandleW(nullptr));
+    const bool isGameDll = IsGameDllModule(hMod);
     AcquireSRWLockExclusive(&s_patchLock);
     if (s_scannedCountryModules.find(hMod) != s_scannedCountryModules.end()) {
         ReleaseSRWLockExclusive(&s_patchLock);
         return;
-    }
-    if (!isMainModule) {
-        s_scannedCountryModules.insert(hMod);
     }
     ReleaseSRWLockExclusive(&s_patchLock);
 
@@ -285,7 +323,7 @@ static void BypassCountryCheckInCryEngineModule(HMODULE hMod) {
     }
     __except (EXCEPTION_EXECUTE_HANDLER) {
     }
-    if (isMainModule && patchedAny) {
+    if (patchedAny || (!isMainModule && !isGameDll)) {
         AcquireSRWLockExclusive(&s_patchLock);
         s_scannedCountryModules.insert(hMod);
         ReleaseSRWLockExclusive(&s_patchLock);
@@ -325,6 +363,8 @@ static void PatchAllLoadedLanguageModules() {
         HMODULE h = GetModuleHandleW(name);
         if (h) {
             loadedTargetCount++;
+            PatchLanguageTableInModule(h);
+            BypassCountryCheckInCryEngineModule(h);
             if (_wcsicmp(name, L"game.dll") == 0) {
                 InstallSielHammerFix(h);
                 InstallQunaFix(h);
@@ -336,11 +376,9 @@ static void PatchAllLoadedLanguageModules() {
                 InstallMultiServerFix(h);
                 InstallBattleRoyaleModules(h);
             }
-            PatchLanguageTableInModule(h);
-            BypassCountryCheckInCryEngineModule(h);
         }
     }
-    if (hMain && loadedTargetCount == _countof(moduleNames)) {
+    if (hMain && loadedTargetCount == _countof(moduleNames) && s_gameLangPatched.load(std::memory_order_acquire)) {
         s_allTargetModulesPatched.store(true, std::memory_order_release);
     }
 }

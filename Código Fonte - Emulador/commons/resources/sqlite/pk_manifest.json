@@ -1,0 +1,292 @@
+{
+  "abyss_rank": [
+    "player_id"
+  ],
+  "account_blackcloud_goods": [
+    "id"
+  ],
+  "account_creation_log": [
+    "id"
+  ],
+  "account_data": [
+    "id"
+  ],
+  "account_login_history": [
+    "account_id",
+    "date"
+  ],
+  "account_quna": [
+    "account_id"
+  ],
+  "account_time": [
+    "account_id"
+  ],
+  "aionlook_shop": [
+    "id"
+  ],
+  "aionlook_shop_rotation": [
+    "id"
+  ],
+  "announcements": [
+    "id"
+  ],
+  "appearance_cooldown": [
+    "player_id"
+  ],
+  "br_appearance_cooldown": [
+    "player_id"
+  ],
+  "player_appearance_cooldown": [
+    "player_id"
+  ],
+  "banned_hdd": [
+    "id"
+  ],
+  "banned_ip": [
+    "id"
+  ],
+  "banned_mac": [
+    "uniId"
+  ],
+  "blocks": [
+    "player",
+    "blocked_player"
+  ],
+  "bookmark": [
+    "player_id",
+    "name"
+  ],
+  "broker": [
+    "id"
+  ],
+  "chatlog": [
+    "id"
+  ],
+  "commands_access": [
+    "player_id",
+    "command"
+  ],
+  "craft_cooldowns": [
+    "player_id",
+    "delay_id"
+  ],
+  "custom_instance": [
+    "player_id"
+  ],
+  "daeva_pass_missions": [
+    "event_id"
+  ],
+  "daeva_pass_rewards": [
+    "reward_id"
+  ],
+  "daeva_pass_season_state": [
+    "id"
+  ],
+  "daeva_pass_seasons": [
+    "season_id"
+  ],
+  "event": [
+    "event_name",
+    "buff_index"
+  ],
+  "friends": [
+    "player",
+    "friend"
+  ],
+  "gameservers": [
+    "id"
+  ],
+  "global_trade_listings": [
+    "id"
+  ],
+  "guides": [
+    "guide_id"
+  ],
+  "inventory": [
+    "item_unique_id"
+  ],
+  "item_cooldowns": [
+    "player_id",
+    "delay_id"
+  ],
+  "item_stones": [
+    "item_unique_id",
+    "slot",
+    "category"
+  ],
+  "legion_applicant": [
+    "player_id"
+  ],
+  "legion_craft": [
+    "legion_id",
+    "recipe_id"
+  ],
+  "legion_donation": [
+    "legion_id"
+  ],
+  "legion_emblems": [
+    "legion_id"
+  ],
+  "legion_growth": [
+    "legion_id"
+  ],
+  "legion_history": [
+    "id"
+  ],
+  "legion_members": [
+    "player_id"
+  ],
+  "legion_mission": [
+    "owner_type",
+    "owner_id",
+    "mission_id"
+  ],
+  "legions": [
+    "id"
+  ],
+  "mail": [
+    "mail_unique_id"
+  ],
+  "old_names": [
+    "id"
+  ],
+  "player_alter_stats": [
+    "player_id"
+  ],
+  "player_appearance": [
+    "player_id"
+  ],
+  "player_battle_pass": [
+    "id",
+    "player_id"
+  ],
+  "player_battle_pass_quest": [
+    "object_id"
+  ],
+  "player_battle_pass_reward": [
+    "id",
+    "player_id",
+    "season_id"
+  ],
+  "player_bind_point": [
+    "player_id"
+  ],
+  "player_combat_power": [
+    "player_id"
+  ],
+  "player_combat_talent_rewards": [
+    "player_id"
+  ],
+  "player_cooldowns": [
+    "player_id",
+    "cooldown_id"
+  ],
+  "player_effects": [
+    "player_id",
+    "skill_id"
+  ],
+  "player_emotions": [
+    "player_id",
+    "emotion"
+  ],
+  "player_equipment_setting": [
+    "player_id",
+    "macross_id"
+  ],
+  "player_hairstyle": [
+    "object_id"
+  ],
+  "player_hits": [
+    "account_id",
+    "player_id"
+  ],
+  "player_legion_donation": [
+    "player_id"
+  ],
+  "player_life_stats": [
+    "player_id"
+  ],
+  "player_moros": [
+    "player_id"
+  ],
+  "player_motions": [
+    "player_id",
+    "motion_id"
+  ],
+  "player_npc_factions": [
+    "player_id",
+    "faction_id"
+  ],
+  "player_participation_points": [
+    "account_id"
+  ],
+  "player_passkey": [
+    "account_id",
+    "passkey"
+  ],
+  "player_pets": [
+    "id"
+  ],
+  "player_punishments": [
+    "player_id",
+    "punishment_type"
+  ],
+  "player_quests": [
+    "player_id",
+    "quest_id"
+  ],
+  "player_recipes": [
+    "player_id",
+    "recipe_id"
+  ],
+  "player_secure_area_log": [
+    "id"
+  ],
+  "player_settings": [
+    "player_id",
+    "settings_type"
+  ],
+  "player_siel_anvil": [
+    "player_id",
+    "recipe_id"
+  ],
+  "player_skills": [
+    "player_id",
+    "skill_id"
+  ],
+  "player_storybook_finished": [
+    "player_id",
+    "storybook_id"
+  ],
+  "player_storybook_items": [
+    "player_id",
+    "storybook_id",
+    "item_id"
+  ],
+  "player_titles": [
+    "player_id",
+    "title_id"
+  ],
+  "player_transfers": [
+    "id"
+  ],
+  "player_wardrobe": [
+    "object_id"
+  ],
+  "players": [
+    "id"
+  ],
+  "portal_cooldowns": [
+    "player_id",
+    "world_id"
+  ],
+  "server_variables": [
+    "key"
+  ],
+  "siege_locations": [
+    "id"
+  ],
+  "surveys": [
+    "unique_id"
+  ]
+}

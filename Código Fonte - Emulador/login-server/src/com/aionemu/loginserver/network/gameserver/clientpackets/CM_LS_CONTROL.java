@@ -24,10 +24,11 @@ public class CM_LS_CONTROL extends GsClientPacket {
 	@Override
 	protected void runImpl() {
 		Account account = AccountDAO.getAccount(accountId);
-		switch (type) {
-			case 1 -> account.setAccessLevel(param);
-			case 2 -> account.setMembership(param);
+		if (account == null || type != 1) {
+			sendPacket(new SM_LS_CONTROL_RESPONSE(type, param, accountId, adminId, false));
+			return;
 		}
+		account.setAccessLevel(param);
 		boolean result = AccountDAO.updateAccount(account);
 		sendPacket(new SM_LS_CONTROL_RESPONSE(type, param, account.getId(), adminId, result));
 	}

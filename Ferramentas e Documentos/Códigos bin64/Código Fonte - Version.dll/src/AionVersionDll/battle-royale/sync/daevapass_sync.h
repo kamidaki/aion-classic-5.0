@@ -95,7 +95,12 @@ static void DpHideMonetizationWidgets(void* dlg) {
             "buy_level_popup_btn",
             "buy_personalpass_popup_btn",
             "btn_open_advanced",
-            "bp_charge"
+            "bp_charge",
+            "bp_tab_2",
+            "bp_tab_3",
+            "bp_tab_4",
+            "bp_tab_5",
+            "bp_tab_6"
         };
         BrSetChildListVisibility(dlg, kHideNames, sizeof(kHideNames) / sizeof(kHideNames[0]), false);
 
@@ -136,10 +141,33 @@ static bool DaevaPassOnServerPacket(const BYTE* body, int length) {
     p += 1;
 
     __try {
-        // 1. Patch BattlePassSeasonTable (stride 0x78)
+        // 1. Patch BattlePassSeasonTable (stride 0x78) — Standard Pass ONLY
         if (p + 2 > end) return true;
         const uint16_t seasonCount = *(const uint16_t*)p;
         p += 2;
+        if (seasonCount > 0) {
+            // Expire all static seasons first (eliminates Return Pass 42004 & Novice Pass 32002 in client memory)
+            uint32_t allSeasonsCount = 0;
+            BYTE* allSeasonsBase = DpResolveTableData(s_dpSeasonTablePtr, &allSeasonsCount);
+            if (allSeasonsBase && allSeasonsCount > 0) {
+                for (uint32_t idx = 0; idx < allSeasonsCount; ++idx) {
+                    BYTE* row = allSeasonsBase + (size_t)idx * 0x78;
+                    *(int64_t*)(row + 0x28) = 0;
+                    *(int64_t*)(row + 0x30) = 0;
+                    *(int64_t*)(row + 0x38) = 0;
+                    *(int64_t*)(row + 0x40) = 0;
+                }
+            }
+            // Deactivate all static ScheduledMissionEvent rows before the server re-enables only generated missions
+            uint32_t allEventsCount = 0;
+            BYTE* allEventsBase = DpResolveTableData(s_dpEventTablePtr, &allEventsCount);
+            if (allEventsBase && allEventsCount > 0) {
+                for (uint32_t idx = 0; idx < allEventsCount; ++idx) {
+                    BYTE* evRow = allEventsBase + (size_t)idx * 0x210;
+                    *(uint32_t*)(evRow + 0x14) = 0;
+                }
+            }
+        }
         for (uint16_t i = 0; i < seasonCount; ++i) {
             if (p + 40 > end) break;
             const uint32_t seasonId      = *(const uint32_t*)(p + 0);
@@ -152,7 +180,7 @@ static bool DaevaPassOnServerPacket(const BYTE* body, int length) {
 
             BYTE* row = DpFindRecordById(s_dpSeasonTablePtr, 0x78, seasonId);
             if (row) {
-                *(int32_t*)(row + 0x0C) = 0; // Pass_Type = 0 (unlocked normal tab, zero personal-pass gate)
+                *(int32_t*)(row + 0x0C) = 0; // Pass_Type = 0 (Standard Pass, zero personal-pass gate)
                 *(int32_t*)(row + 0x10) = 0; // pass_type_new_return_user = 0 (visible to ALL players!)
                 *(int32_t*)(row + 0x14) = (int32_t)maxLv;
                 *(int32_t*)(row + 0x18) = 0; // Start_Limit_Lv = 0 (Level 1!)
@@ -213,6 +241,7 @@ static bool DaevaPassOnServerPacket(const BYTE* body, int length) {
         if (missionCount > 0) {
             AcquireSRWLockExclusive(&s_brSyncDataLock);
             BrSyncEnsureTables();
+            DpClearStringOverridesLocked();
             for (uint16_t i = 0; i < missionCount; ++i) {
                 if (p + 17 > end) break;
                 const uint32_t eventId     = *(const uint32_t*)(p + 0);
@@ -246,9 +275,9 @@ static bool DaevaPassOnServerPacket(const BYTE* body, int length) {
                     const uint32_t titleStrId = *(const uint32_t*)(actRow + 0x08);
                     const uint32_t descStrId  = *(const uint32_t*)(actRow + 0x0C);
                     const uint32_t indStrId   = *(const uint32_t*)(actRow + 0x10);
-                    if (titleStrId != 0 && titleW[0] != 0) BrPutStringOverrideWLocked(titleStrId, titleW);
-                    if (descStrId  != 0 && descW[0]  != 0) BrPutStringOverrideWLocked(descStrId,  descW);
-                    if (indStrId   != 0 && descW[0]  != 0) BrPutStringOverrideWLocked(indStrId,   descW);
+                    if (titleStrId != 0 && titleW[0] != 0) DpPutStringOverrideWLocked(titleStrId, titleW);
+                    if (descStrId  != 0 && descW[0]  != 0) DpPutStringOverrideWLocked(descStrId,  descW);
+                    if (indStrId   != 0 && descW[0]  != 0) DpPutStringOverrideWLocked(indStrId,   descW);
                 }
             }
             ReleaseSRWLockExclusive(&s_brSyncDataLock);

@@ -24,9 +24,9 @@ public abstract class PlayerCommand extends ChatCommand {
 
 	@Override
 	public boolean validateAccess(Player player) {
-		boolean hasAccess = player.hasPermission(getLevel()) || CommandsAccessService.hasAccess(player.getObjectId(), getAliasForLevel());
+		boolean hasAccess = getLevel() == 0 || player.hasAccess(getLevel()) || CommandsAccessService.hasAccess(player.getObjectId(), getAliasForLevel());
 		if (!hasAccess && player.isStaff())
-			sendInfo(player, "<You need membership level " + getLevel() + " or higher to use " + getAliasWithPrefix() + ">");
+			sendInfo(player, "<You need access level " + getLevel() + " or higher to use " + getAliasWithPrefix() + ">");
 		return hasAccess;
 	}
 

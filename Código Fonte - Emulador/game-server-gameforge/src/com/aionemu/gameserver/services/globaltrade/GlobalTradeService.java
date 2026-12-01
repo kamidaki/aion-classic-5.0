@@ -17,6 +17,7 @@ import com.aionemu.gameserver.dao.GlobalTradeDAO;
 import com.aionemu.gameserver.dao.InventoryDAO;
 import com.aionemu.gameserver.dao.ItemStoneListDAO;
 import com.aionemu.gameserver.dataholders.DataManager;
+import com.aionemu.gameserver.model.ChatType;
 import com.aionemu.gameserver.model.DescriptionId;
 import com.aionemu.gameserver.model.gameobjects.Item;
 import com.aionemu.gameserver.model.gameobjects.LetterType;
@@ -36,6 +37,7 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_GLOBAL_TRADE_LIST;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_GLOBAL_TRADE_MYLIST;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_GLOBAL_TRADE_SALESLOG;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_GLOBAL_TRADE_STATE;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_MESSAGE;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.services.AdminService;
 import com.aionemu.gameserver.services.item.ItemFactory;
@@ -326,12 +328,16 @@ public final class GlobalTradeService {
 			}
 			boolean quna = listing.getCurrency() == GlobalTradeCurrency.LUNA;
 			if (quna ? QunaService.getBalance(player) < cost : inventory.getKinah() < cost) {
-				PacketSendUtility.sendPacket(player, quna ? new SM_SYSTEM_MESSAGE(MSG_NOT_ENOUGH_QUNA) : SM_SYSTEM_MESSAGE.STR_NOT_ENOUGH_MONEY());
+				if (quna) {
+					PacketSendUtility.sendPacket(player, new SM_MESSAGE(0, null, "Você não possui Quna suficiente para esta compra.", ChatType.WHITE_CENTER));
+				} else {
+					PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_NOT_ENOUGH_MONEY());
+				}
 				return;
 			}
 			// o saldo de Quna é da conta e pode mudar por outro personagem: o débito vem antes de marcar a venda
 			if (quna && !QunaService.spend(player, cost, QUNA_CODE_BUY, false)) {
-				PacketSendUtility.sendPacket(player, new SM_SYSTEM_MESSAGE(MSG_NOT_ENOUGH_QUNA));
+				PacketSendUtility.sendPacket(player, new SM_MESSAGE(0, null, "Você não possui Quna suficiente para esta compra.", ChatType.WHITE_CENTER));
 				return;
 			}
 			long now = System.currentTimeMillis();

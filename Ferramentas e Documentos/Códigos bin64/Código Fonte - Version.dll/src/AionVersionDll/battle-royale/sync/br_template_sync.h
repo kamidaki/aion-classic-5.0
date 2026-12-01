@@ -30,9 +30,13 @@ static constexpr WORD kBrLobbyHudWire      = 0x27C; // (0x1E4 + 0xC4) ^ 0xD4
 static constexpr WORD kBrClientInfoWire    = 0x491; // (0x3E3 + 0xC4) ^ 0x36
 static constexpr WORD kBrItemQueryWire     = 0x49E; // (0x3E4 + 0xC4) ^ 0x36
 static constexpr WORD kEnterWorldCheckWire = 0x123; // (0x133 + 0xC4) ^ 0xD4
+static constexpr WORD kCharacterListWire   = 0x15F; // (0x0C7 + 0xC4) ^ 0xD4
+static constexpr WORD kQuitResponseWire    = 0x1F1; // (0x061 + 0xC4) ^ 0xD4
+static constexpr WORD kReconnectKeyWire    = 0x117; // (0x0FF + 0xC4) ^ 0xD4
 
 static constexpr uint32_t kBrMaxSyncedItems   = 4096;
 static constexpr uint32_t kBrMaxStringOvrs    = 8192;
+static constexpr uint32_t kDpMaxStringOvrs    = 1024;
 static constexpr uint32_t kBrMaxDescBackups   = 4096;
 static constexpr uint32_t kBrMaxQueriedIds    = 4096;
 
@@ -100,13 +104,15 @@ static volatile LONG     s_forceItemLv1       = 0; // Strictly Battle Royale ONL
 
 // Open-addressed hash tables (power-of-two sizes, allocated once via VirtualAlloc)
 static BrSyncedItem*     s_syncedItems   = nullptr; // size kBrMaxSyncedItems
-static BrStringOverride* s_stringOvrs    = nullptr; // size kBrMaxStringOvrs
+static BrStringOverride* s_stringOvrs    = nullptr; // size kBrMaxStringOvrs (item/NPC template sync)
+static BrStringOverride* s_dpStringOvrs  = nullptr; // size kDpMaxStringOvrs (Daeva Pass - isolated from template resets)
 static BrDescBackup*     s_descBackups   = nullptr; // size kBrMaxDescBackups
 static uint32_t*         s_queriedIds    = nullptr; // size kBrMaxQueriedIds
 static volatile LONG     s_stringOvrCnt  = 0;
+static volatile LONG     s_dpStringOvrCnt = 0;
 
 static bool BrSyncEnsureTables() {
-    if (s_syncedItems && s_stringOvrs && s_descBackups && s_queriedIds) return true;
+    if (s_syncedItems && s_stringOvrs && s_dpStringOvrs && s_descBackups && s_queriedIds) return true;
     if (!s_syncedItems) {
         s_syncedItems = (BrSyncedItem*)VirtualAlloc(
             nullptr, sizeof(BrSyncedItem) * kBrMaxSyncedItems,
@@ -115,6 +121,11 @@ static bool BrSyncEnsureTables() {
     if (!s_stringOvrs) {
         s_stringOvrs = (BrStringOverride*)VirtualAlloc(
             nullptr, sizeof(BrStringOverride) * kBrMaxStringOvrs,
+            MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
+    }
+    if (!s_dpStringOvrs) {
+        s_dpStringOvrs = (BrStringOverride*)VirtualAlloc(
+            nullptr, sizeof(BrStringOverride) * kDpMaxStringOvrs,
             MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
     }
     if (!s_descBackups) {
@@ -127,7 +138,7 @@ static bool BrSyncEnsureTables() {
             nullptr, sizeof(uint32_t) * kBrMaxQueriedIds,
             MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
     }
-    return s_syncedItems && s_stringOvrs && s_descBackups && s_queriedIds;
+    return s_syncedItems && s_stringOvrs && s_dpStringOvrs && s_descBackups && s_queriedIds;
 }
 
 static inline uint32_t BrHashU32(uint32_t x) {
@@ -145,6 +156,42 @@ static inline uint32_t BrHashPtr(const void* p) {
     v *= 0xFF51AFD7ED558CCDULL;
     v ^= v >> 33;
     return (uint32_t)v;
+}
+
+// Caller holds s_brSyncDataLock (exclusive) — dedicated Daeva Pass override table (immune to SM_BR_TEMPLATE_SYNC flags&0x01 reset)
+static void DpPutStringOverrideWLocked(uint32_t stringId, const wchar_t* wstr) {
+    if (!s_dpStringOvrs || stringId == 0 || !wstr || wstr[0] == 0) return;
+    uint32_t mask = kDpMaxStringOvrs - 1;
+    uint32_t idx = BrHashU32(stringId) & mask;
+    for (uint32_t probe = 0; probe < 128; ++probe) {
+        BrStringOverride& slot = s_dpStringOvrs[(idx + probe) & mask];
+        if (slot.stringId == 0 || slot.stringId == stringId) {
+            bool isNew = (slot.stringId == 0);
+            wcsncpy_s(slot.text, 160, wstr, 159);
+            slot.text[159] = L'\0';
+            slot.stringId = stringId;
+            if (isNew) InterlockedIncrement(&s_dpStringOvrCnt);
+            return;
+        }
+    }
+}
+
+static void DpClearStringOverridesLocked() {
+    if (s_dpStringOvrs) memset(s_dpStringOvrs, 0, sizeof(BrStringOverride) * kDpMaxStringOvrs);
+    InterlockedExchange(&s_dpStringOvrCnt, 0);
+}
+
+// Caller holds s_brSyncDataLock (shared)
+static const wchar_t* DpFindStringOverrideLocked(uint32_t stringId) {
+    if (!s_dpStringOvrs || stringId == 0) return nullptr;
+    uint32_t mask = kDpMaxStringOvrs - 1;
+    uint32_t idx = BrHashU32(stringId) & mask;
+    for (uint32_t probe = 0; probe < 128; ++probe) {
+        const BrStringOverride& slot = s_dpStringOvrs[(idx + probe) & mask];
+        if (slot.stringId == 0) return nullptr;
+        if (slot.stringId == stringId) return slot.text;
+    }
+    return nullptr;
 }
 
 // Caller holds s_brSyncDataLock (exclusive)
@@ -327,10 +374,12 @@ static void BrRestoreAllDescBackups() {
                 }
             }
         }
-        if (s_syncedItems) memset(s_syncedItems, 0, sizeof(BrSyncedItem) * kBrMaxSyncedItems);
-        if (s_stringOvrs)  memset(s_stringOvrs,  0, sizeof(BrStringOverride) * kBrMaxStringOvrs);
-        if (s_queriedIds)  memset(s_queriedIds,  0, sizeof(uint32_t) * kBrMaxQueriedIds);
+        if (s_syncedItems)  memset(s_syncedItems,  0, sizeof(BrSyncedItem) * kBrMaxSyncedItems);
+        if (s_stringOvrs)   memset(s_stringOvrs,   0, sizeof(BrStringOverride) * kBrMaxStringOvrs);
+        if (s_dpStringOvrs) memset(s_dpStringOvrs, 0, sizeof(BrStringOverride) * kDpMaxStringOvrs);
+        if (s_queriedIds)   memset(s_queriedIds,   0, sizeof(uint32_t) * kBrMaxQueriedIds);
         InterlockedExchange(&s_stringOvrCnt, 0);
+        InterlockedExchange(&s_dpStringOvrCnt, 0);
         InterlockedExchange(&s_brClientInfoSent, 0);
         InterlockedExchange(&s_templateSyncActive, 0);
         InterlockedExchange(&s_forceItemLv1, 0);
@@ -425,12 +474,13 @@ static bool BrTemplateSyncOnServerPacket(const BYTE* body, int length) {
     const WORD wire = *(const WORD*)body;
     if (*(const WORD*)(body + 3) != (WORD)~wire) return false;
 
-    // Any server switch / enter world resets BR overrides first so non-BR servers stay 100% native
-    if (wire == kEnterWorldCheckWire) {
+    // Any server switch, enter world, or return to Character Select/Login resets template sync active state
+    // so CItemTable::GetItemDesc on the Character Select screen NEVER sends CM_BR_ITEM_QUERY in State.AUTHED!
+    if (wire == kEnterWorldCheckWire || wire == kCharacterListWire || wire == kQuitResponseWire || wire == kReconnectKeyWire) {
         InterlockedExchange(&s_brLastPingMs, 0);
         InterlockedExchange(&s_brLastPingProbe, 0);
         BrResetServerSession();
-        return false; // NEVER consume SM_ENTER_WORLD_CHECK!
+        return false; // NEVER consume native server lifecycle packets!
     }
 
     if (wire == kBrLobbyHudWire) {
@@ -603,11 +653,14 @@ static BYTE* __fastcall HookBrGetItemDesc(void* pTable, const int* pItemId) {
 }
 
 static const wchar_t* __fastcall HookBrGetStringById(void* pStringTable, uint32_t stringId) {
-    if (stringId != 0 && InterlockedCompareExchange(&s_stringOvrCnt, 0, 0) > 0) {
+    if (stringId != 0 &&
+        (InterlockedCompareExchange(&s_dpStringOvrCnt, 0, 0) > 0 ||
+         InterlockedCompareExchange(&s_stringOvrCnt, 0, 0) > 0)) {
         const wchar_t* ovr = nullptr;
         AcquireSRWLockShared(&s_brSyncDataLock);
         __try {
-            ovr = BrFindStringOverrideLocked(stringId);
+            ovr = DpFindStringOverrideLocked(stringId);
+            if (!ovr) ovr = BrFindStringOverrideLocked(stringId);
         } __except (EXCEPTION_EXECUTE_HANDLER) {
             ovr = nullptr;
         }

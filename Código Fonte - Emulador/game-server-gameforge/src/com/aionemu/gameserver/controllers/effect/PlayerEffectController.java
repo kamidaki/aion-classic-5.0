@@ -82,21 +82,29 @@ public class PlayerEffectController extends EffectController {
 	private void updatePlayerIconsAndGroup(Effect effect) {
 		if (effect == null || !effect.isPassive()) {
 			updatePlayerEffectIcons(effect);
-			int slot = effect == null ? SkillTargetSlot.FULLSLOTS : effect.getTargetSlot().getId();
-			if (getOwner().isInGroup()) {
-				PlayerGroupService.updateGroup(getOwner(), GroupEvent.MOVEMENT);
-				PlayerGroupService.updateGroupEffects(getOwner(), slot);
-			} else if (getOwner().isInAlliance()) {
-				PlayerAllianceService.updateAlliance(getOwner(), PlayerAllianceEvent.MOVEMENT);
-				PlayerAllianceService.updateAllianceEffects(getOwner(), slot);
+			int slot = resolveWireSlot(effect);
+			if (slot != SkillTargetSlot.NOSHOW.getId()) {
+				if (getOwner().isInGroup()) {
+					PlayerGroupService.updateGroup(getOwner(), GroupEvent.MOVEMENT);
+					PlayerGroupService.updateGroupEffects(getOwner(), slot);
+				} else if (getOwner().isInAlliance()) {
+					PlayerAllianceService.updateAlliance(getOwner(), PlayerAllianceEvent.MOVEMENT);
+					PlayerAllianceService.updateAllianceEffects(getOwner(), slot);
+				}
 			}
 		}
 	}
 
+	private static int resolveWireSlot(Effect effect) {
+		if (effect == null || effect.getTargetSlot() == null)
+			return SkillTargetSlot.FULLSLOTS;
+		return effect.getTargetSlot() == SkillTargetSlot.NONE ? SkillTargetSlot.NOSHOW.getId() : effect.getTargetSlot().getId();
+	}
+
 	public void updatePlayerEffectIcons(Effect effect) {
-		int slot = effect != null ? effect.getTargetSlot().getId() : SkillTargetSlot.FULLSLOTS;
-		Collection<Effect> effects = getAbnormalEffectsToShow();
-		// 5.0 oficial: o último byte de cada efeito vale 1 só no que acabou de entrar (0 em todos depois de uma remoção)
+		int slot = resolveWireSlot(effect);
+		Collection<Effect> effects = getAbnormalEffectsToTargetSlot(slot);
+		// 5.0 oficial: filtra pela mascara de slot e marca isNew=1 somente no efeito recem-adicionado
 		PacketSendUtility.sendPacket(getOwner(), new SM_ABNORMAL_STATE(effects, getAbnormals(), slot, effect));
 		sendClassSkillStackInfo();
 	}
@@ -169,11 +177,7 @@ public class PlayerEffectController extends EffectController {
 		put(effect);
 		effect.addAllEffectToSucess();
 		effect.startEffect();
-
-		if (effect.getSkillTemplate().getTargetSlot() != SkillTargetSlot.NOSHOW) {
-			PacketSendUtility.sendPacket(getOwner(), new SM_ABNORMAL_STATE(Collections.singletonList(effect), getAbnormals(), SkillTargetSlot.FULLSLOTS));
-			sendClassSkillStackInfo();
-		}
+		// CM_LEVEL_READY envia updatePlayerEffectIcons(null) uma unica vez com todos os efeitos restaurados
 	}
 
 	@Override

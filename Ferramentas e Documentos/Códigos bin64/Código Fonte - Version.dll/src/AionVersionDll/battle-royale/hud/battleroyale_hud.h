@@ -20,6 +20,17 @@
 #include <string.h>
 #include <math.h>
 
+struct BrNativeMapRect {
+    int   visible;
+    float x, y, w, h;
+};
+extern "C" void BrQueryNativeMapRects(
+    BrNativeMapRect* outRadar,
+    BrNativeMapRect* outMapM,
+    BrNativeMapRect* outMapN,
+    int* outIsFullMapN
+);
+
 namespace BrHud {
 
 struct Vertex2D {
@@ -33,8 +44,15 @@ struct Vertex2DTex {
     float u, v;
 };
 
+struct Vertex3DTex {
+    float x, y, z;
+    DWORD color;
+    float u, v;
+};
+
 static constexpr DWORD BR_FVF     = D3DFVF_XYZRHW | D3DFVF_DIFFUSE;
 static constexpr DWORD BR_FVF_TEX = D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1;
+static constexpr DWORD BR_FVF_3D  = D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1;
 static constexpr float BR_PI      = 3.14159265358979323846f;
 
 struct TelemetryState {
@@ -54,9 +72,12 @@ struct TelemetryState {
     int matchRem = 2400;
     int stormDps = 35;
 
-    float px = 1536.0f, py = 1536.0f;
+    float px = 1536.0f, py = 1536.0f, pz = 200.0f;
     int ph = 0;
     bool inStorm = false;
+    bool onboardBus = false;
+    float distToEdge = -500.0f;
+    float exposureSec = 0.0f;
 
     int alive = 0;
     int total = 0;
@@ -65,7 +86,7 @@ struct TelemetryState {
 
     bool busActive = false;
     float busSX = 0.0f, busSY = 0.0f, busEX = 0.0f, busEY = 0.0f;
-    float busCX = 0.0f, busCY = 0.0f;
+    float busCX = 0.0f, busCY = 0.0f, busCZ = 520.0f;
 
     char banner[160] = { 0 };
     DWORD lastUpdateTick = 0;
@@ -90,9 +111,6 @@ static volatile LONG s_activeFlag = 0;
 static volatile LONG s_lobbyActiveFlag = 0;
 static TelemetryState s_state;
 static LobbyHudState s_lobby;
-static bool s_fullMapVisible = false;
-static bool s_prevMKeyDown = false;
-static bool s_prevF10KeyDown = false;
 
 // -------------------------------------------------------------------------
 // Lightweight zero-exception JSON value extractors
@@ -186,8 +204,12 @@ static void ParseBrJsonPayload(const char* payload) {
 
     s_state.px = JsonFloat(payload, "px", s_state.px);
     s_state.py = JsonFloat(payload, "py", s_state.py);
+    s_state.pz = JsonFloat(payload, "pz", s_state.pz);
     s_state.ph = JsonInt(payload, "ph", s_state.ph);
     s_state.inStorm = JsonBool(payload, "inStorm", false);
+    s_state.onboardBus = JsonBool(payload, "onboardBus", false);
+    s_state.distToEdge = JsonFloat(payload, "distToEdge", s_state.distToEdge);
+    s_state.exposureSec = JsonFloat(payload, "exposureSec", 0.0f);
 
     s_state.alive = JsonInt(payload, "alive", s_state.alive);
     s_state.total = JsonInt(payload, "total", s_state.total);
@@ -201,6 +223,7 @@ static void ParseBrJsonPayload(const char* payload) {
     s_state.busEY = JsonFloat(payload, "busEY", s_state.busEY);
     s_state.busCX = JsonFloat(payload, "busCX", s_state.busCX);
     s_state.busCY = JsonFloat(payload, "busCY", s_state.busCY);
+    s_state.busCZ = JsonFloat(payload, "busCZ", s_state.busCZ);
 
     s_state.banner[0] = '\0';
     JsonString(payload, "banner", s_state.banner, sizeof(s_state.banner));
@@ -716,11 +739,95 @@ static bool LobbyStateChanged(const LobbyHudState& a, const LobbyHudState& b) {
     return false;
 }
 
+static IDirect3DTexture9* s_stormWallTex     = nullptr;
+static IDirect3DTexture9* s_stormVignetteTex = nullptr;
+static IDirect3DTexture9* s_busMarkerTex     = nullptr;
+static IDirect3DDevice9*  s_brAssetsDev      = nullptr;
+static bool               s_brAssetsAttempted = false;
+
+static IDirect3DTexture9* LoadDdsTextureA8R8G8B8(IDirect3DDevice9* dev, const wchar_t* relFromRoot) {
+    if (!dev || !relFromRoot) return nullptr;
+    wchar_t path[MAX_PATH] = {};
+    if (!GetModuleFileNameW(nullptr, path, MAX_PATH)) return nullptr;
+    // Strip \bin64\aion.bin -> client root dir
+    wchar_t* slash = wcsrchr(path, L'\\');
+    if (slash) *slash = L'\0';
+    slash = wcsrchr(path, L'\\');
+    if (slash) *slash = L'\0';
+    wcsncat_s(path, MAX_PATH, L"\\", _TRUNCATE);
+    wcsncat_s(path, MAX_PATH, relFromRoot, _TRUNCATE);
+
+    HANDLE hf = CreateFileW(path, GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (hf == INVALID_HANDLE_VALUE) return nullptr;
+
+    DWORD fileSize = GetFileSize(hf, nullptr);
+    if (fileSize < 128 || fileSize > 8 * 1024 * 1024) {
+        CloseHandle(hf);
+        return nullptr;
+    }
+
+    BYTE* buf = (BYTE*)VirtualAlloc(nullptr, fileSize, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
+    if (!buf) {
+        CloseHandle(hf);
+        return nullptr;
+    }
+    DWORD bytesRead = 0;
+    bool ok = ReadFile(hf, buf, fileSize, &bytesRead, nullptr) && bytesRead == fileSize;
+    CloseHandle(hf);
+
+    IDirect3DTexture9* defTex = nullptr;
+    if (ok && memcmp(buf, "DDS ", 4) == 0) {
+        DWORD h = *(const DWORD*)(buf + 12);
+        DWORD w = *(const DWORD*)(buf + 16);
+        DWORD bpp = *(const DWORD*)(buf + 88);
+        if (w >= 16 && w <= 2048 && h >= 16 && h <= 2048 && bpp == 32 && fileSize >= 128 + w * h * 4) {
+            IDirect3DTexture9* sysTex = nullptr;
+            if (SUCCEEDED(dev->CreateTexture(w, h, 1, 0, D3DFMT_A8R8G8B8, D3DPOOL_SYSTEMMEM, &sysTex, nullptr)) && sysTex) {
+                D3DLOCKED_RECT lr = {};
+                if (SUCCEEDED(sysTex->LockRect(0, &lr, nullptr, 0))) {
+                    const BYTE* src = buf + 128;
+                    for (DWORD y = 0; y < h; ++y) {
+                        memcpy((BYTE*)lr.pBits + y * lr.Pitch, src + y * w * 4, w * 4);
+                    }
+                    sysTex->UnlockRect(0);
+                    if (SUCCEEDED(dev->CreateTexture(w, h, 1, 0, D3DFMT_A8R8G8B8, D3DPOOL_DEFAULT, &defTex, nullptr)) && defTex) {
+                        dev->UpdateTexture(sysTex, defTex);
+                    }
+                }
+                sysTex->Release();
+            }
+        }
+    }
+    VirtualFree(buf, 0, MEM_RELEASE);
+    return defTex;
+}
+
+static void EnsureBrAssetTextures(IDirect3DDevice9* dev) {
+    if (!dev) return;
+    if (s_brAssetsDev && s_brAssetsDev != dev) {
+        if (s_stormWallTex)     { s_stormWallTex->Release();     s_stormWallTex = nullptr; }
+        if (s_stormVignetteTex) { s_stormVignetteTex->Release(); s_stormVignetteTex = nullptr; }
+        if (s_busMarkerTex)     { s_busMarkerTex->Release();     s_busMarkerTex = nullptr; }
+        s_brAssetsAttempted = false;
+    }
+    if (s_brAssetsAttempted) return;
+    s_brAssetsAttempted = true;
+    s_brAssetsDev = dev;
+    s_stormWallTex     = LoadDdsTextureA8R8G8B8(dev, L"BR_Assets\\Textures\\br_storm_wall.dds");
+    s_stormVignetteTex = LoadDdsTextureA8R8G8B8(dev, L"BR_Assets\\Textures\\br_storm_vignette.dds");
+    s_busMarkerTex     = LoadDdsTextureA8R8G8B8(dev, L"BR_Assets\\Textures\\br_bus_marker.dds");
+}
+
 static inline void OnDeviceReset() {
-    if (s_lobbyDefTex) { s_lobbyDefTex->Release(); s_lobbyDefTex = nullptr; }
-    if (s_lobbySysTex) { s_lobbySysTex->Release(); s_lobbySysTex = nullptr; }
+    if (s_lobbyDefTex)      { s_lobbyDefTex->Release();      s_lobbyDefTex = nullptr; }
+    if (s_lobbySysTex)      { s_lobbySysTex->Release();      s_lobbySysTex = nullptr; }
+    if (s_stormWallTex)     { s_stormWallTex->Release();     s_stormWallTex = nullptr; }
+    if (s_stormVignetteTex) { s_stormVignetteTex->Release(); s_stormVignetteTex = nullptr; }
+    if (s_busMarkerTex)     { s_busMarkerTex->Release();     s_busMarkerTex = nullptr; }
     s_lobbyTexDev = nullptr;
+    s_brAssetsDev = nullptr;
     s_hasCachedLobby = false;
+    s_brAssetsAttempted = false;
 }
 
 static bool RebuildLobbyPanelTexture(IDirect3DDevice9* dev, const LobbyHudState& lb) {
@@ -872,10 +979,10 @@ static bool RebuildLobbyPanelTexture(IDirect3DDevice9* dev, const LobbyHudState&
     return false;
 }
 
-static void RenderLobbyHudOverlay(IDirect3DDevice9* dev, const LobbyHudState& lb, float W, float H) {
+static bool RenderLobbyHudOverlay(IDirect3DDevice9* dev, const LobbyHudState& lb, float W, float H) {
     if (!s_hasCachedLobby || !s_lobbyDefTex || s_lobbyTexDev != dev || LobbyStateChanged(s_cachedLobby, lb)) {
         if (!RebuildLobbyPanelTexture(dev, lb)) {
-            return;
+            return false;
         }
     }
 
@@ -885,13 +992,20 @@ static void RenderLobbyHudOverlay(IDirect3DDevice9* dev, const LobbyHudState& lb
     const float panelY = floorf((H - panelH) * 0.5f) - 0.5f;
 
     dev->SetTexture(0, s_lobbyDefTex);
+    dev->SetTexture(1, nullptr);
     dev->SetTextureStageState(0, D3DTSS_COLOROP,   D3DTOP_SELECTARG1);
     dev->SetTextureStageState(0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
     dev->SetTextureStageState(0, D3DTSS_ALPHAOP,   D3DTOP_SELECTARG1);
     dev->SetTextureStageState(0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
+    dev->SetTextureStageState(0, D3DTSS_TEXCOORDINDEX, 0);
+    dev->SetTextureStageState(0, D3DTSS_TEXTURETRANSFORMFLAGS, D3DTTFF_DISABLE);
+    dev->SetTextureStageState(1, D3DTSS_COLOROP, D3DTOP_DISABLE);
+    dev->SetTextureStageState(1, D3DTSS_ALPHAOP, D3DTOP_DISABLE);
     dev->SetSamplerState(0, D3DSAMP_MINFILTER, D3DTEXF_POINT);
     dev->SetSamplerState(0, D3DSAMP_MAGFILTER, D3DTEXF_POINT);
     dev->SetSamplerState(0, D3DSAMP_MIPFILTER, D3DTEXF_NONE);
+    dev->SetSamplerState(0, D3DSAMP_ADDRESSU, D3DTADDRESS_CLAMP);
+    dev->SetSamplerState(0, D3DSAMP_ADDRESSV, D3DTADDRESS_CLAMP);
     dev->SetFVF(BR_FVF_TEX);
 
     Vertex2DTex v[4] = {
@@ -902,14 +1016,16 @@ static void RenderLobbyHudOverlay(IDirect3DDevice9* dev, const LobbyHudState& lb
     };
     dev->DrawPrimitiveUP(D3DPT_TRIANGLESTRIP, 2, v, sizeof(Vertex2DTex));
     dev->SetTexture(0, nullptr);
+    return true;
 }
 
-// Called strictly BEFORE UI dialogs & tooltips inside CUIGraphic::Begin2D hook
-// so EVERY opened game window & tooltip always renders ABOVE the Queue HUD!
-static inline void RenderLobbyHudPreUi(IDirect3DDevice9* dev) {
-    if (!dev) return;
-    if (InterlockedCompareExchange(&s_activeFlag, 0, 0) != 0) return; // In active match
-    if (InterlockedCompareExchange(&s_lobbyActiveFlag, 0, 0) == 0) return;
+// Called strictly BEFORE UI dialogs & tooltips inside CUIGraphic::Begin2D hook (on BackBuffer only!)
+// so EVERY opened game window & tooltip renders ABOVE the Queue HUD, while closing any dialog
+// (including Daeva Pass) NEVER disturbs the Lobby HUD lifecycle.
+static inline bool RenderLobbyHudPreUi(IDirect3DDevice9* dev) {
+    if (!dev) return false;
+    if (InterlockedCompareExchange(&s_activeFlag, 0, 0) != 0) return false; // In active match
+    if (InterlockedCompareExchange(&s_lobbyActiveFlag, 0, 0) == 0) return false;
 
     LobbyHudState lb;
     EnterCriticalSection(&s_lock);
@@ -917,75 +1033,466 @@ static inline void RenderLobbyHudPreUi(IDirect3DDevice9* dev) {
     LeaveCriticalSection(&s_lock);
 
     DWORD now = GetTickCount();
-    if (!lb.inLobby || (now - lb.lastUpdateTick) > 15000) return;
+    if (!lb.inLobby || (now - lb.lastUpdateTick) > 30000) return false;
 
     D3DVIEWPORT9 vp = {};
-    if (FAILED(dev->GetViewport(&vp)) || vp.Width < 320 || vp.Height < 240) return;
+    if (FAILED(dev->GetViewport(&vp)) || vp.Width < 320 || vp.Height < 240) return false;
 
     IDirect3DStateBlock9* stateBlock = nullptr;
-    if (FAILED(dev->CreateStateBlock(D3DSBT_ALL, &stateBlock)) || !stateBlock) return;
+    if (FAILED(dev->CreateStateBlock(D3DSBT_ALL, &stateBlock)) || !stateBlock) return false;
     stateBlock->Capture();
 
     dev->SetPixelShader(nullptr);
     dev->SetVertexShader(nullptr);
     dev->SetRenderState(D3DRS_ZENABLE, FALSE);
+    dev->SetRenderState(D3DRS_ZWRITEENABLE, FALSE);
     dev->SetRenderState(D3DRS_LIGHTING, FALSE);
+    dev->SetRenderState(D3DRS_FOGENABLE, FALSE);
+    dev->SetRenderState(D3DRS_STENCILENABLE, FALSE);
+    dev->SetRenderState(D3DRS_ALPHATESTENABLE, FALSE);
+    dev->SetRenderState(D3DRS_CLIPPING, FALSE);
     dev->SetRenderState(D3DRS_CULLMODE, D3DCULL_NONE);
+    dev->SetRenderState(D3DRS_COLORWRITEENABLE, 0x0000000Fu);
     dev->SetRenderState(D3DRS_ALPHABLENDENABLE, TRUE);
     dev->SetRenderState(D3DRS_SRCBLEND, D3DBLEND_SRCALPHA);
     dev->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA);
+    dev->SetRenderState(D3DRS_SEPARATEALPHABLENDENABLE, FALSE);
     dev->SetRenderState(D3DRS_SCISSORTESTENABLE, FALSE);
 
-    RenderLobbyHudOverlay(dev, lb, (float)vp.Width, (float)vp.Height);
+    bool drew = RenderLobbyHudOverlay(dev, lb, (float)vp.Width, (float)vp.Height);
+
+    stateBlock->Apply();
+    stateBlock->Release();
+    return drew;
+}
+
+// -------------------------------------------------------------------------
+// True 3D In-World Volumetric Storm / Toxic Gas Wall & Environmental Haze
+// Rendered inside HookUiBegin2D (AFTER 3D world, BEFORE 2D UI) with hardware
+// Z-testing ENABLED (D3DRS_ZENABLE=TRUE, D3DRS_ZWRITEENABLE=FALSE) so
+// terrain, cliffs, towers, and buildings naturally occlude the gas wall!
+// -------------------------------------------------------------------------
+static void Draw3DCylinderLayer(
+    IDirect3DDevice9* dev,
+    float cx, float cy, float radius,
+    float zBottom, float zMid, float zTop,
+    int segments,
+    float uTiles, float vTiles,
+    float uScroll, float vScroll,
+    DWORD colBottom, DWORD colMid, DWORD colTop
+) {
+    if (radius < 1.0f || segments < 16) return;
+    if (segments > 96) segments = 96;
+    static Vertex3DTex strip[200];
+    float step = (2.0f * BR_PI) / (float)segments;
+
+    // Lower band: zBottom -> zMid (dense luminous plasma/toxic gas wall)
+    for (int i = 0; i <= segments; ++i) {
+        float frac = (float)i / (float)segments;
+        float a = frac * 2.0f * BR_PI;
+        float wx = cx + cosf(a) * radius;
+        float wy = cy + sinf(a) * radius;
+        float u  = frac * uTiles + uScroll;
+        strip[i * 2]     = { wx, wy, zBottom, colBottom, u, vTiles + vScroll };
+        strip[i * 2 + 1] = { wx, wy, zMid,    colMid,    u, vTiles * 0.45f + vScroll };
+    }
+    dev->DrawPrimitiveUP(D3DPT_TRIANGLESTRIP, segments * 2, strip, sizeof(Vertex3DTex));
+
+    // Upper band: zMid -> zTop (soft volumetric atmospheric fade into sky)
+    for (int i = 0; i <= segments; ++i) {
+        float frac = (float)i / (float)segments;
+        float a = frac * 2.0f * BR_PI;
+        float wx = cx + cosf(a) * radius;
+        float wy = cy + sinf(a) * radius;
+        float u  = frac * uTiles + uScroll;
+        strip[i * 2]     = { wx, wy, zMid, colMid, u, vTiles * 0.45f + vScroll };
+        strip[i * 2 + 1] = { wx, wy, zTop, colTop, u, vScroll };
+    }
+    dev->DrawPrimitiveUP(D3DPT_TRIANGLESTRIP, segments * 2, strip, sizeof(Vertex3DTex));
+}
+
+static void Draw3DStormCanopySkirt(
+    IDirect3DDevice9* dev,
+    float cx, float cy, float innerR, float outerR,
+    float zPlane, int segments,
+    float uScroll, float vScroll,
+    DWORD colInner, DWORD colOuter
+) {
+    if (outerR <= innerR + 5.0f || segments < 16) return;
+    if (segments > 96) segments = 96;
+    static Vertex3DTex strip[200];
+    for (int i = 0; i <= segments; ++i) {
+        float frac = (float)i / (float)segments;
+        float a = frac * 2.0f * BR_PI;
+        float ca = cosf(a), sa = sinf(a);
+        float u = frac * 18.0f + uScroll;
+        strip[i * 2]     = { cx + ca * innerR, cy + sa * innerR, zPlane, colInner, u, vScroll };
+        strip[i * 2 + 1] = { cx + ca * outerR, cy + sa * outerR, zPlane, colOuter, u, 4.0f + vScroll };
+    }
+    dev->DrawPrimitiveUP(D3DPT_TRIANGLESTRIP, segments * 2, strip, sizeof(Vertex3DTex));
+}
+
+static inline void RenderVolumetricStormWorld3D(
+    IDirect3DDevice9* dev,
+    const D3DMATRIX& viewMat,
+    const D3DMATRIX& projMat,
+    bool hasMatrices
+) {
+    if (!dev || !hasMatrices) return;
+    if (InterlockedCompareExchange(&s_activeFlag, 0, 0) == 0) return;
+
+    TelemetryState st;
+    EnterCriticalSection(&s_lock);
+    st = s_state;
+    LeaveCriticalSection(&s_lock);
+
+    DWORD now = GetTickCount();
+    if (!st.active || (now - st.lastUpdateTick) > 10000) return;
+
+    // Smooth per-frame Safe Zone interpolation matching maps & server
+    float dtMs = (float)(st.lastUpdateTick > st.prevUpdateTick ? (st.lastUpdateTick - st.prevUpdateTick) : 250);
+    if (dtMs < 50.0f) dtMs = 250.0f;
+    float alpha = (float)(now - st.lastUpdateTick) / dtMs;
+    if (alpha < 0.0f) alpha = 0.0f;
+    if (alpha > 1.0f) alpha = 1.0f;
+
+    float smoothX = st.prevCurX + (st.curX - st.prevCurX) * alpha;
+    float smoothY = st.prevCurY + (st.curY - st.prevCurY) * alpha;
+    float smoothR = st.prevCurR + (st.curR - st.prevCurR) * alpha;
+    float animSec = (float)(now % 360000) * 0.001f;
+
+    EnsureBrAssetTextures(dev);
+
+    IDirect3DStateBlock9* stateBlock = nullptr;
+    if (FAILED(dev->CreateStateBlock(D3DSBT_ALL, &stateBlock)) || !stateBlock) return;
+    stateBlock->Capture();
+
+    D3DMATRIX identity = {};
+    identity._11 = 1.0f; identity._22 = 1.0f; identity._33 = 1.0f; identity._44 = 1.0f;
+
+    dev->SetPixelShader(nullptr);
+    dev->SetVertexShader(nullptr);
+    dev->SetTransform(D3DTS_WORLD, &identity);
+    dev->SetTransform(D3DTS_VIEW, &viewMat);
+    dev->SetTransform(D3DTS_PROJECTION, &projMat);
+    dev->SetFVF(BR_FVF_3D);
+
+    // Hardware depth test ENABLED, depth write DISABLED -> mountains, fortresses & trees occlude gas realistically!
+    dev->SetRenderState(D3DRS_ZENABLE, TRUE);
+    dev->SetRenderState(D3DRS_ZWRITEENABLE, FALSE);
+    dev->SetRenderState(D3DRS_ZFUNC, D3DCMP_LESSEQUAL);
+    dev->SetRenderState(D3DRS_LIGHTING, FALSE);
+    dev->SetRenderState(D3DRS_FOGENABLE, FALSE);
+    dev->SetRenderState(D3DRS_STENCILENABLE, FALSE);
+    dev->SetRenderState(D3DRS_ALPHATESTENABLE, FALSE);
+    dev->SetRenderState(D3DRS_CULLMODE, D3DCULL_NONE);
+    dev->SetRenderState(D3DRS_COLORWRITEENABLE, 0x0000000Fu);
+    dev->SetRenderState(D3DRS_ALPHABLENDENABLE, TRUE);
+    dev->SetRenderState(D3DRS_SRCBLEND, D3DBLEND_SRCALPHA);
+    dev->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA);
+    dev->SetRenderState(D3DRS_SEPARATEALPHABLENDENABLE, FALSE);
+    dev->SetRenderState(D3DRS_SCISSORTESTENABLE, FALSE);
+
+    if (s_stormWallTex) {
+        dev->SetTexture(0, s_stormWallTex);
+        dev->SetTexture(1, nullptr);
+        dev->SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_MODULATE);
+        dev->SetTextureStageState(0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
+        dev->SetTextureStageState(0, D3DTSS_COLORARG2, D3DTA_DIFFUSE);
+        dev->SetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_MODULATE);
+        dev->SetTextureStageState(0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
+        dev->SetTextureStageState(0, D3DTSS_ALPHAARG2, D3DTA_DIFFUSE);
+        dev->SetTextureStageState(0, D3DTSS_TEXCOORDINDEX, 0);
+        dev->SetTextureStageState(0, D3DTSS_TEXTURETRANSFORMFLAGS, D3DTTFF_DISABLE);
+        dev->SetTextureStageState(1, D3DTSS_COLOROP, D3DTOP_DISABLE);
+        dev->SetTextureStageState(1, D3DTSS_ALPHAOP, D3DTOP_DISABLE);
+        dev->SetSamplerState(0, D3DSAMP_MINFILTER, D3DTEXF_LINEAR);
+        dev->SetSamplerState(0, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR);
+        dev->SetSamplerState(0, D3DSAMP_MIPFILTER, D3DTEXF_NONE);
+        dev->SetSamplerState(0, D3DSAMP_ADDRESSU, D3DTADDRESS_WRAP);
+        dev->SetSamplerState(0, D3DSAMP_ADDRESSV, D3DTADDRESS_WRAP);
+    } else {
+        dev->SetTexture(0, nullptr);
+        dev->SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
+        dev->SetTextureStageState(0, D3DTSS_COLORARG1, D3DTA_DIFFUSE);
+        dev->SetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_SELECTARG1);
+        dev->SetTextureStageState(0, D3DTSS_ALPHAARG1, D3DTA_DIFFUSE);
+    }
+
+    float zBottom = st.pz - 220.0f;
+    if (zBottom > 0.0f) zBottom = 0.0f;
+    float zMid = st.pz + 185.0f;
+    float zTop = st.pz + 560.0f;
+    if (zTop < 780.0f) zTop = 780.0f;
+
+    bool isShrinking = (strcmp(st.phaseState, "SHRINKING") == 0 || strcmp(st.phaseState, "FINAL_CLOSING") == 0);
+    float pulse = 0.88f + 0.12f * sinf(animSec * (isShrinking ? 3.8f : 1.9f));
+
+    if (smoothR >= 2.0f) {
+        float uTiles = smoothR * 0.045f;
+        if (uTiles < 8.0f) uTiles = 8.0f;
+        if (uTiles > 96.0f) uTiles = 96.0f;
+
+        // Layer 3 (Outer Dense Gas Wall @ R + 28m): deep violet-indigo storm body
+        Draw3DCylinderLayer(
+            dev, smoothX, smoothY, smoothR + 28.0f, zBottom, zMid + 40.0f, zTop + 80.0f, 96,
+            uTiles * 0.7f, 2.5f, -animSec * 0.035f, animSec * 0.028f,
+            D3DCOLOR_ARGB((BYTE)(125.0f * pulse), 68, 22, 138),
+            D3DCOLOR_ARGB((BYTE)(88.0f * pulse), 52, 16, 112),
+            D3DCOLOR_ARGB(0, 38, 12, 84)
+        );
+
+        // Layer 2 (Mid Volumetric Gas Plume @ R + 11m): swirling toxic mist counter-drift for 3D parallax
+        Draw3DCylinderLayer(
+            dev, smoothX, smoothY, smoothR + 11.0f, zBottom, zMid, zTop, 96,
+            uTiles * 1.0f, 3.2f, animSec * 0.055f, -animSec * 0.045f,
+            D3DCOLOR_ARGB((BYTE)(155.0f * pulse), 122, 42, 215),
+            D3DCOLOR_ARGB((BYTE)(110.0f * pulse), 96, 30, 185),
+            D3DCOLOR_ARGB(0, 62, 18, 125)
+        );
+
+        // Layer 1 (Inner Luminous Storm Curtain @ exact Safe Zone R): crisp glowing edge (Fortnite / Nightreign style)
+        dev->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_ONE); // Additive luminous curtain rim!
+        Draw3DCylinderLayer(
+            dev, smoothX, smoothY, smoothR, zBottom, zMid - 25.0f, zTop - 80.0f, 96,
+            uTiles * 1.35f, 4.0f, -animSec * 0.085f, animSec * 0.070f,
+            isShrinking ? D3DCOLOR_ARGB((BYTE)(168.0f * pulse), 198, 72, 255)
+                        : D3DCOLOR_ARGB((BYTE)(142.0f * pulse), 115, 165, 255),
+            isShrinking ? D3DCOLOR_ARGB((BYTE)(96.0f * pulse), 156, 52, 240)
+                        : D3DCOLOR_ARGB((BYTE)(78.0f * pulse), 92, 118, 235),
+            D3DCOLOR_ARGB(0, 60, 40, 140)
+        );
+        dev->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA);
+
+        // Ground-level & elevated volumetric gas canopy extending outward into the storm zone
+        Draw3DStormCanopySkirt(
+            dev, smoothX, smoothY, smoothR, smoothR + 260.0f, st.pz - 1.5f, 72,
+            animSec * 0.04f, animSec * 0.03f,
+            D3DCOLOR_ARGB((BYTE)(95.0f * pulse), 108, 36, 188),
+            D3DCOLOR_ARGB(0, 45, 14, 92)
+        );
+        Draw3DStormCanopySkirt(
+            dev, smoothX, smoothY, smoothR + 6.0f, smoothR + 340.0f, st.pz + 24.0f, 72,
+            -animSec * 0.03f, -animSec * 0.025f,
+            D3DCOLOR_ARGB((BYTE)(68.0f * pulse), 84, 28, 162),
+            D3DCOLOR_ARGB(0, 32, 10, 74)
+        );
+    }
+
+    // In-world 3D swirling volumetric gas shells around the player when approaching (<35m) or inside the gas!
+    float distOutside = sqrtf((st.px - smoothX) * (st.px - smoothX) + (st.py - smoothY) * (st.py - smoothY)) - smoothR;
+    if (!st.onboardBus && (st.inStorm || distOutside > -35.0f)) {
+        float prox = (distOutside + 35.0f) / 60.0f;
+        if (prox < 0.0f) prox = 0.0f;
+        if (prox > 1.0f) prox = 1.0f;
+        if (st.inStorm && prox < 0.45f) prox = 0.45f;
+        float expBoost = st.exposureSec / 25.0f;
+        if (expBoost > 0.45f) expBoost = 0.45f;
+        float density = prox * (0.65f + expBoost);
+        if (density > 1.0f) density = 1.0f;
+
+        // 3 concentric world-space drifting mist shells surrounding camera (8m, 19m, 34m)
+        const float shellRadii[3] = { 8.5f, 19.0f, 34.0f };
+        const float shellSpeed[3] = { 0.11f, -0.075f, 0.05f };
+        const float shellAlpha[3] = { 46.0f, 68.0f, 84.0f };
+        for (int s = 0; s < 3; ++s) {
+            BYTE aMid = (BYTE)(shellAlpha[s] * density);
+            BYTE aBot = (BYTE)((shellAlpha[s] * 1.15f) * density);
+            Draw3DCylinderLayer(
+                dev, st.px, st.py, shellRadii[s],
+                st.pz - 12.0f, st.pz + 14.0f, st.pz + 42.0f, 36,
+                4.0f + (float)s * 2.0f, 1.5f,
+                animSec * shellSpeed[s], animSec * (0.04f + 0.015f * (float)s),
+                D3DCOLOR_ARGB(aBot, 108, 34, 186),
+                D3DCOLOR_ARGB(aMid, 82, 24, 154),
+                D3DCOLOR_ARGB(0, 48, 16, 102)
+            );
+        }
+    }
 
     stateBlock->Apply();
     stateBlock->Release();
 }
 
 // -------------------------------------------------------------------------
-// World -> Map Screen Projections (Aion LDF4b: X right, Y up -> screen Y inverted)
+// World -> Native Aion Map Screen Projections (M, N, and Circular Radar)
 // -------------------------------------------------------------------------
+static bool ClipSegmentToCircle(float& x1, float& y1, float& x2, float& y2, float cx, float cy, float r) {
+    float dx = x2 - x1;
+    float dy = y2 - y1;
+    float fx = x1 - cx;
+    float fy = y1 - cy;
+    float a = dx * dx + dy * dy;
+    if (a < 1e-6f) return (fx * fx + fy * fy) <= r * r;
+    float b = 2.0f * (fx * dx + fy * dy);
+    float c = fx * fx + fy * fy - r * r;
+    float disc = b * b - 4.0f * a * c;
+    if (disc < 0.0f) return false;
+    float sq = sqrtf(disc);
+    float t0 = (-b - sq) / (2.0f * a);
+    float t1 = (-b + sq) / (2.0f * a);
+    if (t1 < 0.0f || t0 > 1.0f) return false;
+    if (t0 < 0.0f) t0 = 0.0f;
+    if (t1 > 1.0f) t1 = 1.0f;
+    float nx1 = x1 + dx * t0, ny1 = y1 + dy * t0;
+    float nx2 = x1 + dx * t1, ny2 = y1 + dy * t1;
+    x1 = nx1; y1 = ny1; x2 = nx2; y2 = ny2;
+    return true;
+}
+
+static void DrawThickLineClipped(
+    IDirect3DDevice9* dev,
+    float x1, float y1, float x2, float y2,
+    float thickness, DWORD col,
+    bool clipCircle, float clipCx, float clipCy, float clipR
+) {
+    if (clipCircle) {
+        if (!ClipSegmentToCircle(x1, y1, x2, y2, clipCx, clipCy, clipR)) return;
+    }
+    DrawThickLine(dev, x1, y1, x2, y2, thickness, col);
+}
+
+static void DrawCircleSolidClipped(
+    IDirect3DDevice9* dev, float cx, float cy, float r, float thickness, DWORD col, int segments,
+    bool clipCircle, float clipCx, float clipCy, float clipR
+) {
+    if (r <= 1.0f) return;
+    if (segments > 96) segments = 96;
+    float step = (2.0f * BR_PI) / (float)segments;
+    for (int i = 0; i < segments; i++) {
+        float a0 = i * step;
+        float a1 = (i + 1) * step;
+        DrawThickLineClipped(
+            dev,
+            cx + cosf(a0) * r, cy + sinf(a0) * r,
+            cx + cosf(a1) * r, cy + sinf(a1) * r,
+            thickness, col, clipCircle, clipCx, clipCy, clipR
+        );
+    }
+}
+
+static void DrawCircleDashedClipped(
+    IDirect3DDevice9* dev, float cx, float cy, float r, float thickness, DWORD col, int dashes, float phaseAngle,
+    bool clipCircle, float clipCx, float clipCy, float clipR
+) {
+    if (r <= 1.0f) return;
+    if (dashes < 8) dashes = 8;
+    float fullStep = (2.0f * BR_PI) / (float)dashes;
+    float dashArc = fullStep * 0.56f;
+    for (int i = 0; i < dashes; i++) {
+        float a0 = phaseAngle + i * fullStep;
+        float a1 = a0 + dashArc;
+        float am = a0 + dashArc * 0.5f;
+        DrawThickLineClipped(dev, cx + cosf(a0) * r, cy + sinf(a0) * r, cx + cosf(am) * r, cy + sinf(am) * r,
+            thickness, col, clipCircle, clipCx, clipCy, clipR);
+        DrawThickLineClipped(dev, cx + cosf(am) * r, cy + sinf(am) * r, cx + cosf(a1) * r, cy + sinf(a1) * r,
+            thickness, col, clipCircle, clipCx, clipCy, clipR);
+    }
+}
+
+static void DrawDashedLineClipped(
+    IDirect3DDevice9* dev, float x1, float y1, float x2, float y2,
+    float dashLen, float gapLen, float thickness, DWORD col,
+    bool clipCircle, float clipCx, float clipCy, float clipR
+) {
+    float dx = x2 - x1;
+    float dy = y2 - y1;
+    float dist = sqrtf(dx * dx + dy * dy);
+    if (dist < 1.0f) return;
+    float ux = dx / dist;
+    float uy = dy / dist;
+    float pos = 0.0f;
+    while (pos < dist) {
+        float end = pos + dashLen;
+        if (end > dist) end = dist;
+        DrawThickLineClipped(dev, x1 + ux * pos, y1 + uy * pos, x1 + ux * end, y1 + uy * end,
+            thickness, col, clipCircle, clipCx, clipCy, clipR);
+        pos += dashLen + gapLen;
+    }
+}
+
+static void DrawBusMarkerIcon(IDirect3DDevice9* dev, float bx, float by, float halfSz) {
+    if (s_busMarkerTex) {
+        dev->SetTexture(0, s_busMarkerTex);
+        dev->SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
+        dev->SetTextureStageState(0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
+        dev->SetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_SELECTARG1);
+        dev->SetTextureStageState(0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
+        dev->SetSamplerState(0, D3DSAMP_MINFILTER, D3DTEXF_LINEAR);
+        dev->SetSamplerState(0, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR);
+        dev->SetFVF(BR_FVF_TEX);
+        Vertex2DTex v[4] = {
+            { bx - halfSz, by - halfSz, 0.0f, 1.0f, 0xFFFFFFFF, 0.0f, 0.0f },
+            { bx + halfSz, by - halfSz, 0.0f, 1.0f, 0xFFFFFFFF, 1.0f, 0.0f },
+            { bx - halfSz, by + halfSz, 0.0f, 1.0f, 0xFFFFFFFF, 0.0f, 1.0f },
+            { bx + halfSz, by + halfSz, 0.0f, 1.0f, 0xFFFFFFFF, 1.0f, 1.0f }
+        };
+        dev->DrawPrimitiveUP(D3DPT_TRIANGLESTRIP, 2, v, sizeof(Vertex2DTex));
+        dev->SetTexture(0, nullptr);
+        dev->SetFVF(BR_FVF);
+    } else {
+        DrawFilledRect(dev, bx - halfSz * 0.7f, by - halfSz * 0.7f, halfSz * 1.4f, halfSz * 1.4f, D3DCOLOR_ARGB(255, 255, 210, 50));
+    }
+}
+
 static void DrawSafeZoneAndBusOnMapRect(
     IDirect3DDevice9* dev,
     const TelemetryState& st,
     float curX, float curY, float curR,
-    float mapLeft, float mapTop, float mapSize,
+    float mapLeft, float mapTop, float mapW, float mapH,
     float worldOriginX, float worldOriginY, float worldSpan,
     float animPhase,
-    bool drawFullLabels
+    bool drawFullStyle,
+    bool clipCircle
 ) {
-    float scale = mapSize / (worldSpan > 1.0f ? worldSpan : 3072.0f);
-    auto toScreenX = [&](float wx) { return mapLeft + (wx - worldOriginX) * scale; };
-    auto toScreenY = [&](float wy) { return mapTop + mapSize - (wy - worldOriginY) * scale; };
+    float scaleX = mapW / (worldSpan > 1.0f ? worldSpan : 3072.0f);
+    float scaleY = mapH / (worldSpan > 1.0f ? worldSpan : 3072.0f);
+    float scaleAvg = 0.5f * (scaleX + scaleY);
+    auto toScreenX = [&](float wx) { return mapLeft + (wx - worldOriginX) * scaleX; };
+    auto toScreenY = [&](float wy) { return mapTop + mapH - (wy - worldOriginY) * scaleY; };
 
-    // Clamp visual overlay inside map bounds via D3D9 Scissor Rect
-    RECT clipRect = { (LONG)mapLeft, (LONG)mapTop, (LONG)(mapLeft + mapSize), (LONG)(mapTop + mapSize) };
+    float clipCx = mapLeft + mapW * 0.5f;
+    float clipCy = mapTop + mapH * 0.5f;
+    float clipR  = (mapW < mapH ? mapW : mapH) * 0.475f; // Strictly inside circular radar bezel!
+
+    RECT clipRect = {
+        (LONG)floorf(mapLeft),
+        (LONG)floorf(mapTop),
+        (LONG)ceilf(mapLeft + mapW),
+        (LONG)ceilf(mapTop + mapH)
+    };
     dev->SetRenderState(D3DRS_SCISSORTESTENABLE, TRUE);
     dev->SetScissorRect(&clipRect);
+    dev->SetTexture(0, nullptr);
+    dev->SetFVF(BR_FVF);
 
     float scCurX = toScreenX(curX);
     float scCurY = toScreenY(curY);
-    float scCurR = curR * scale;
+    float scCurR = curR * scaleAvg;
 
     float scNxtX = toScreenX(st.nxtX);
     float scNxtY = toScreenY(st.nxtY);
-    float scNxtR = st.nxtR * scale;
+    float scNxtR = st.nxtR * scaleAvg;
 
-    // 1. Translucent purple storm exterior around current Safe Zone
-    DrawStormExteriorRing(dev, scCurX, scCurY, scCurR, mapSize * 1.6f, D3DCOLOR_ARGB(78, 140, 34, 210), 64);
-
-    // 2. Current Safe Zone solid glowing ring (animated smoothly every frame)
-    bool isShrinking = (strcmp(st.phaseState, "SHRINKING") == 0 || strcmp(st.phaseState, "FINAL_CLOSING") == 0);
-    DWORD curColor = isShrinking ? D3DCOLOR_ARGB(240, 210, 95, 255) : D3DCOLOR_ARGB(240, 65, 215, 255);
-    DrawCircleSolid(dev, scCurX, scCurY, scCurR, drawFullLabels ? 2.6f : 1.8f, curColor, 72);
-
-    // 3. Next Safe Zone DASHED circle (contorno tracejado) — mandatory Fortnite visual guide
-    if (scNxtR > 1.5f) {
-        DrawCircleDashed(dev, scNxtX, scNxtY, scNxtR, drawFullLabels ? 2.4f : 1.7f,
-            D3DCOLOR_ARGB(245, 255, 255, 255), drawFullLabels ? 36 : 22, animPhase * 0.25f);
+    // 1. Subtle storm exterior tint (rectangular maps M/N use scissor-clipped storm ring; circular radar skips outer box bleed!)
+    if (!clipCircle) {
+        DrawStormExteriorRing(dev, scCurX, scCurY, scCurR, (mapW + mapH) * 1.1f, D3DCOLOR_ARGB(62, 125, 32, 195), 64);
     }
 
-    // 4. Dashed directional guidance line from player to next Safe Zone edge when outside next zone
+    // 2. Current Safe Zone solid glowing ring
+    bool isShrinking = (strcmp(st.phaseState, "SHRINKING") == 0 || strcmp(st.phaseState, "FINAL_CLOSING") == 0);
+    DWORD curColor = isShrinking ? D3DCOLOR_ARGB(240, 210, 95, 255) : D3DCOLOR_ARGB(240, 70, 220, 255);
+    DrawCircleSolidClipped(dev, scCurX, scCurY, scCurR, drawFullStyle ? 2.4f : 1.7f, curColor, 72,
+        clipCircle, clipCx, clipCy, clipR);
+
+    // 3. Next Safe Zone animated DASHED circle
+    if (scNxtR > 1.5f) {
+        DrawCircleDashedClipped(dev, scNxtX, scNxtY, scNxtR, drawFullStyle ? 2.2f : 1.5f,
+            D3DCOLOR_ARGB(245, 255, 255, 255), drawFullStyle ? 36 : 24, animPhase * 0.25f,
+            clipCircle, clipCx, clipCy, clipR);
+    }
+
+    // 4. Dashed guidance line from player to nearest next Safe Zone edge when outside next zone
     float scPx = toScreenX(st.px);
     float scPy = toScreenY(st.py);
     float dxNxt = st.nxtX - st.px;
@@ -994,24 +1501,23 @@ static void DrawSafeZoneAndBusOnMapRect(
     if (distNxt > st.nxtR + 5.0f && distNxt > 1.0f) {
         float edgeWx = st.nxtX - (dxNxt / distNxt) * st.nxtR;
         float edgeWy = st.nxtY - (dyNxt / distNxt) * st.nxtR;
-        DrawDashedLine(dev, scPx, scPy, toScreenX(edgeWx), toScreenY(edgeWy),
-            drawFullLabels ? 8.0f : 5.0f, drawFullLabels ? 5.0f : 3.5f,
-            drawFullLabels ? 2.0f : 1.3f, D3DCOLOR_ARGB(220, 255, 232, 110));
+        DrawDashedLineClipped(dev, scPx, scPy, toScreenX(edgeWx), toScreenY(edgeWy),
+            drawFullStyle ? 8.0f : 5.0f, drawFullStyle ? 5.0f : 3.5f,
+            drawFullStyle ? 1.9f : 1.3f, D3DCOLOR_ARGB(225, 255, 232, 110),
+            clipCircle, clipCx, clipCy, clipR);
     }
 
-    // 5. Battle Bus route dashed chord + live gold bus marker
+    // 5. Battle Bus route dashed chord + live bus icon marker
     if (st.busActive) {
-        DrawDashedLine(dev, toScreenX(st.busSX), toScreenY(st.busSY), toScreenX(st.busEX), toScreenY(st.busEY),
-            10.0f, 6.0f, drawFullLabels ? 2.5f : 1.6f, D3DCOLOR_ARGB(230, 80, 195, 255));
+        DrawDashedLineClipped(dev, toScreenX(st.busSX), toScreenY(st.busSY), toScreenX(st.busEX), toScreenY(st.busEY),
+            10.0f, 6.0f, drawFullStyle ? 2.4f : 1.6f, D3DCOLOR_ARGB(235, 80, 195, 255),
+            clipCircle, clipCx, clipCy, clipR);
         float bx = toScreenX(st.busCX);
         float by = toScreenY(st.busCY);
-        float ms = drawFullLabels ? 6.0f : 4.0f;
-        DrawFilledRect(dev, bx - ms, by - ms, ms * 2.0f, ms * 2.0f, D3DCOLOR_ARGB(255, 255, 210, 50));
-    }
-
-    // 6. Player dot on full map
-    if (drawFullLabels) {
-        DrawFilledRect(dev, scPx - 4.0f, scPy - 4.0f, 8.0f, 8.0f, D3DCOLOR_ARGB(255, 80, 255, 130));
+        bool inClip = !clipCircle || (((bx - clipCx) * (bx - clipCx) + (by - clipCy) * (by - clipCy)) <= (clipR - 6.0f) * (clipR - 6.0f));
+        if (inClip) {
+            DrawBusMarkerIcon(dev, bx, by, drawFullStyle ? 11.0f : 7.5f);
+        }
     }
 
     dev->SetRenderState(D3DRS_SCISSORTESTENABLE, FALSE);
@@ -1034,7 +1540,7 @@ static inline void RenderBattleRoyaleOverlay(IDirect3DDevice9* dev, bool allowLo
 
     DWORD now = GetTickCount();
     const bool showMatch = st.active && (now - st.lastUpdateTick) <= 10000;
-    const bool showLobby = allowLobbyFallback && !showMatch && lb.inLobby && (now - lb.lastUpdateTick) <= 15000;
+    const bool showLobby = allowLobbyFallback && !showMatch && lb.inLobby && (now - lb.lastUpdateTick) <= 30000;
     if (!showMatch && !showLobby) {
         return;
     }
@@ -1053,13 +1559,21 @@ static inline void RenderBattleRoyaleOverlay(IDirect3DDevice9* dev, bool allowLo
     dev->SetPixelShader(nullptr);
     dev->SetVertexShader(nullptr);
     dev->SetTexture(0, nullptr);
+    dev->SetTexture(1, nullptr);
     dev->SetFVF(BR_FVF);
     dev->SetRenderState(D3DRS_ZENABLE, FALSE);
+    dev->SetRenderState(D3DRS_ZWRITEENABLE, FALSE);
     dev->SetRenderState(D3DRS_LIGHTING, FALSE);
+    dev->SetRenderState(D3DRS_FOGENABLE, FALSE);
+    dev->SetRenderState(D3DRS_STENCILENABLE, FALSE);
+    dev->SetRenderState(D3DRS_ALPHATESTENABLE, FALSE);
+    dev->SetRenderState(D3DRS_CLIPPING, FALSE);
     dev->SetRenderState(D3DRS_CULLMODE, D3DCULL_NONE);
+    dev->SetRenderState(D3DRS_COLORWRITEENABLE, 0x0000000Fu);
     dev->SetRenderState(D3DRS_ALPHABLENDENABLE, TRUE);
     dev->SetRenderState(D3DRS_SRCBLEND, D3DBLEND_SRCALPHA);
     dev->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA);
+    dev->SetRenderState(D3DRS_SEPARATEALPHABLENDENABLE, FALSE);
     dev->SetRenderState(D3DRS_SCISSORTESTENABLE, FALSE);
 
     float W = (float)vp.Width;
@@ -1072,18 +1586,7 @@ static inline void RenderBattleRoyaleOverlay(IDirect3DDevice9* dev, bool allowLo
         return;
     }
 
-    // Toggle full M-map overlay when user presses M (or F10 safety toggle)
-    bool mDown = (GetAsyncKeyState('M') & 0x8000) != 0;
-    if (mDown && !s_prevMKeyDown) {
-        s_fullMapVisible = !s_fullMapVisible;
-    }
-    s_prevMKeyDown = mDown;
-
-    bool f10Down = (GetAsyncKeyState(VK_F10) & 0x8000) != 0;
-    if (f10Down && !s_prevF10KeyDown) {
-        s_fullMapVisible = !s_fullMapVisible;
-    }
-    s_prevF10KeyDown = f10Down;
+    EnsureBrAssetTextures(dev);
 
     // Smooth per-frame interpolation between telemetry snapshots (250ms -> silky 60+ FPS shrink!)
     float dtMs = (float)(st.lastUpdateTick > st.prevUpdateTick ? (st.lastUpdateTick - st.prevUpdateTick) : 250);
@@ -1097,37 +1600,82 @@ static inline void RenderBattleRoyaleOverlay(IDirect3DDevice9* dev, bool allowLo
     float smoothR = st.prevCurR + (st.curR - st.prevCurR) * alpha;
     float animSec = (float)(now % 60000) * 0.001f;
 
-    // 1. Storm danger pulsing screen vignette when outside Safe Zone
-    if (st.inStorm) {
-        float pulse = 0.78f + 0.22f * sinf(animSec * 5.0f);
-        BYTE a = (BYTE)(92.0f * pulse);
-        DWORD edgeCol = D3DCOLOR_ARGB(a, 155, 35, 225);
-        float border = 26.0f;
-        DrawFilledRect(dev, 0, 0, W, border, edgeCol);
-        DrawFilledRect(dev, 0, H - border, W, border, edgeCol);
-        DrawFilledRect(dev, 0, border, border, H - border * 2.0f, edgeCol);
-        DrawFilledRect(dev, W - border, border, border, H - border * 2.0f, edgeCol);
+    // 1. Subtle radial atmospheric mist vignette ONLY when exposed inside the gas (coupled with 3D world mist!)
+    if (st.inStorm && !st.onboardBus && s_stormVignetteTex) {
+        float expRamp = 0.55f + (st.exposureSec / 30.0f);
+        if (expRamp > 1.0f) expRamp = 1.0f;
+        float breath = 0.86f + 0.14f * sinf(animSec * 3.2f);
+        BYTE vigA = (BYTE)(115.0f * expRamp * breath);
+        DWORD vigCol = D3DCOLOR_ARGB(vigA, 255, 255, 255);
+        dev->SetTexture(0, s_stormVignetteTex);
+        dev->SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_MODULATE);
+        dev->SetTextureStageState(0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
+        dev->SetTextureStageState(0, D3DTSS_COLORARG2, D3DTA_DIFFUSE);
+        dev->SetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_MODULATE);
+        dev->SetTextureStageState(0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
+        dev->SetTextureStageState(0, D3DTSS_ALPHAARG2, D3DTA_DIFFUSE);
+        dev->SetSamplerState(0, D3DSAMP_MINFILTER, D3DTEXF_LINEAR);
+        dev->SetSamplerState(0, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR);
+        dev->SetFVF(BR_FVF_TEX);
+        Vertex2DTex fv[4] = {
+            { 0.0f, 0.0f, 0.0f, 1.0f, vigCol, 0.0f, 0.0f },
+            { W,    0.0f, 0.0f, 1.0f, vigCol, 1.0f, 0.0f },
+            { 0.0f, H,    0.0f, 1.0f, vigCol, 0.0f, 1.0f },
+            { W,    H,    0.0f, 1.0f, vigCol, 1.0f, 1.0f }
+        };
+        dev->DrawPrimitiveUP(D3DPT_TRIANGLESTRIP, 2, fv, sizeof(Vertex2DTex));
+        dev->SetTexture(0, nullptr);
+        dev->SetFVF(BR_FVF);
     }
 
-    // 2. Minimap overlay aligned to top-right DlgRadar (centered on player with 1100m local view)
-    float miniSize = 168.0f;
-    float miniLeft = W - miniSize - 18.0f;
-    float miniTop = 26.0f;
-    float miniSpan = 1100.0f;
-    DrawSafeZoneAndBusOnMapRect(
-        dev, st, smoothX, smoothY, smoothR,
-        miniLeft, miniTop, miniSize,
-        st.px - miniSpan * 0.5f, st.py - miniSpan * 0.5f, miniSpan,
-        animSec, false
-    );
-    // Crisp radar border accent
-    DrawLine(dev, miniLeft, miniTop, miniLeft + miniSize, miniTop, D3DCOLOR_ARGB(140, 120, 210, 255));
-    DrawLine(dev, miniLeft, miniTop + miniSize, miniLeft + miniSize, miniTop + miniSize, D3DCOLOR_ARGB(140, 120, 210, 255));
+    // 2. Query Aion's REAL native Radar (0x0E), Full Map M (0xBB), and Transparent Map N (0xBC)!
+    BrNativeMapRect rcRadar = {}, rcMapM = {}, rcMapN = {};
+    int isFullMapN = 0;
+    BrQueryNativeMapRects(&rcRadar, &rcMapM, &rcMapN, &isFullMapN);
 
-    // 3. Fortnite-style Compact Status Panel directly under Minimap (Phase, Timers, Alive, Kills, Squad Kills)
-    float hudX = miniLeft - 38.0f;
-    float hudY = miniTop + miniSize + 10.0f;
-    float hudW = miniSize + 38.0f;
+    // 2a. Native Circular Radar (strictly circular-clipped inside DlgRadar::radar_wnd!)
+    float panelAnchorX = W - 220.0f;
+    float panelAnchorY = 206.0f;
+    float panelAnchorW = 206.0f;
+    if (rcRadar.visible) {
+        float miniSpan = 1100.0f;
+        DrawSafeZoneAndBusOnMapRect(
+            dev, st, smoothX, smoothY, smoothR,
+            rcRadar.x, rcRadar.y, rcRadar.w, rcRadar.h,
+            st.px - miniSpan * 0.5f, st.py - miniSpan * 0.5f, miniSpan,
+            animSec, false, true
+        );
+        panelAnchorW = rcRadar.w + 30.0f;
+        if (panelAnchorW < 196.0f) panelAnchorW = 196.0f;
+        panelAnchorX = (rcRadar.x + rcRadar.w) - panelAnchorW;
+        if (panelAnchorX + panelAnchorW > W - 8.0f) panelAnchorX = W - panelAnchorW - 8.0f;
+        panelAnchorY = rcRadar.y + rcRadar.h + 10.0f;
+    }
+
+    // 2b. Native Transparent Map (N) — DlgTransparentMap::mapctrl / full_mapctrl ([0..worldSize])
+    if (rcMapN.visible) {
+        DrawSafeZoneAndBusOnMapRect(
+            dev, st, smoothX, smoothY, smoothR,
+            rcMapN.x, rcMapN.y, rcMapN.w, rcMapN.h,
+            0.0f, 0.0f, st.worldSize,
+            animSec, isFullMapN != 0, false
+        );
+    }
+
+    // 2c. Native Full Map (M) — DlgNewMap::mapctrl ([0..worldSize], ZERO fake purple box!)
+    if (rcMapM.visible) {
+        DrawSafeZoneAndBusOnMapRect(
+            dev, st, smoothX, smoothY, smoothR,
+            rcMapM.x, rcMapM.y, rcMapM.w, rcMapM.h,
+            0.0f, 0.0f, st.worldSize,
+            animSec, true, false
+        );
+    }
+
+    // 3. Compact Match Status Panel cleanly anchored beneath native Radar
+    float hudX = panelAnchorX;
+    float hudY = panelAnchorY;
+    float hudW = panelAnchorW;
     float hudH = 82.0f;
     DrawFilledRect(dev, hudX, hudY, hudW, hudH, D3DCOLOR_ARGB(172, 12, 16, 28));
     DrawFilledRect(dev, hudX, hudY, hudW, 2.0f, st.inStorm ? D3DCOLOR_ARGB(255, 200, 60, 255) : D3DCOLOR_ARGB(255, 70, 205, 255));
@@ -1146,35 +1694,19 @@ static inline void RenderBattleRoyaleOverlay(IDirect3DDevice9* dev, bool allowLo
     DrawHudText(dev, hudX + 8.0f, hudY + 44.0f, 1.3f, D3DCOLOR_ARGB(255, 255, 225, 115), line3);
     DrawHudText(dev, hudX + 8.0f, hudY + 62.0f, 1.3f, D3DCOLOR_ARGB(255, 145, 255, 170), line4);
 
-    // 4. Full Map (M) Overlay — centered over Aion DlgNewMap showing entire LDF4b [0..3072]^2
-    if (s_fullMapVisible) {
-        float fullSize = (H * 0.68f);
-        if (fullSize > W * 0.68f) fullSize = W * 0.68f;
-        float fullLeft = (W - fullSize) * 0.5f;
-        float fullTop = (H - fullSize) * 0.5f;
-
-        DrawFilledRect(dev, fullLeft - 4.0f, fullTop - 26.0f, fullSize + 8.0f, fullSize + 30.0f, D3DCOLOR_ARGB(145, 10, 14, 24));
-        DrawHudText(dev, fullLeft + 6.0f, fullTop - 19.0f, 1.5f, D3DCOLOR_ARGB(255, 120, 230, 255),
-            "BATTLE ROYALE MAPA (M) - SAFE ZONE ATUAL / TRACEJADA PROXIMA");
-
-        DrawSafeZoneAndBusOnMapRect(
-            dev, st, smoothX, smoothY, smoothR,
-            fullLeft, fullTop, fullSize,
-            0.0f, 0.0f, st.worldSize,
-            animSec, true
-        );
-    }
-
-    // 5. Prioritized non-overlapping center top alert banner
-    if (st.banner[0] != '\0') {
-        size_t len = strlen(st.banner);
+    // 4. Prioritized non-overlapping center top alert banner (or onboard Battle Bus jump prompt)
+    const char* activeBanner = st.banner[0] != '\0'
+        ? st.banner
+        : (st.onboardBus ? "ONIBUS DE BATALHA - PRESSIONE ESPACO PARA SALTAR!" : "");
+    if (activeBanner[0] != '\0') {
+        size_t len = strlen(activeBanner);
         float textW = (float)len * 6.0f * 1.6f;
         float bw = textW + 28.0f;
         float bx = (W - bw) * 0.5f;
         float by = 52.0f;
         DrawFilledRect(dev, bx, by, bw, 28.0f, D3DCOLOR_ARGB(185, 18, 12, 34));
         DrawFilledRect(dev, bx, by, bw, 2.0f, D3DCOLOR_ARGB(255, 210, 95, 255));
-        DrawHudText(dev, bx + 14.0f, by + 8.0f, 1.6f, D3DCOLOR_ARGB(255, 255, 242, 165), st.banner);
+        DrawHudText(dev, bx + 14.0f, by + 8.0f, 1.6f, D3DCOLOR_ARGB(255, 255, 242, 165), activeBanner);
     }
 
     stateBlock->Apply();

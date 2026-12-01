@@ -131,6 +131,9 @@ using AionLookDlgOnShowFn      = void (__fastcall*)(BYTE*);
 using AionLookTopBarLayoutFn   = void (__fastcall*)(BYTE*);
 using AionLookTileSetItemFn    = void (__fastcall*)(BYTE*, void*, uint8_t);
 using AionLookPopupSetItemFn   = void (__fastcall*)(BYTE*, void*, void*);
+using QunaChargePopupAFn       = void (__fastcall*)(void*);
+using QunaChargePopupBFn       = void (__fastcall*)();
+using GameDisplayChatMsgFn     = void (__fastcall*)(void*, int, int, const wchar_t*, void*, void*);
 
 using AionLookClearMapFn       = void (__fastcall*)(BYTE*);
 using AionLookAllocNodeFn      = void* (__fastcall*)(BYTE*, const int*, const uint16_t*);
@@ -151,6 +154,29 @@ static AionLookTopBarLayoutFn  s_origTopBarLayout   = nullptr;
 static AionLookTileSetItemFn   s_origTile1SetItem   = nullptr;
 static AionLookTileSetItemFn   s_origTile2SetItem   = nullptr;
 static AionLookPopupSetItemFn  s_origPopupSetItem   = nullptr;
+static QunaChargePopupAFn      s_origQunaPopupA     = nullptr;
+static QunaChargePopupBFn      s_origQunaPopupB     = nullptr;
+static GameDisplayChatMsgFn    s_fnDisplayChatMsg   = nullptr;
+
+static void ShowInsufficientQunaWhiteCenter() {
+    if (!s_fnDisplayChatMsg) return;
+    __try {
+        // ChatType::WHITE_CENTER = 34 (0x22), displayType = 0x02 (centered white screen notice, zero popup!)
+        s_fnDisplayChatMsg(nullptr, 0x22, 0x02,
+            L"Voc\u00EA n\u00E3o possui Quna suficiente para esta compra.",
+            nullptr, nullptr);
+    } __except (EXCEPTION_EXECUTE_HANDLER) {}
+}
+
+static void __fastcall HookShowQunaChargePopupA(void*) {
+    // Suppress recharge popup completely across ALL 3 GameServers and display WHITE_CENTER notice.
+    ShowInsufficientQunaWhiteCenter();
+}
+
+static void __fastcall HookShowQunaChargePopupB() {
+    // Suppress recharge popup completely across ALL 3 GameServers and display WHITE_CENTER notice.
+    ShowInsufficientQunaWhiteCenter();
+}
 
 static AionLookClearMapFn      s_fnClearTabMap      = nullptr;
 static AionLookAllocNodeFn     s_fnAllocTabNode     = nullptr;
@@ -1073,6 +1099,43 @@ static void InstallAionLookShopFix(HMODULE hGame) {
         static const char kPopupMask[] = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx";
         static_assert(sizeof(kPopupMask) - 1 == sizeof(kPopupPat), "kPopupPat mask");
 
+        // 16. ShowQunaChargePopup_A (0x71F850 — verified 100% unique in Game.dll x64)
+        static const BYTE kQunaPopupAPat[] = {
+            0x48, 0x8B, 0xC4, 0x48, 0x89, 0x48, 0x08, 0x41, 0x55, 0x41, 0x56,
+            0x48, 0x81, 0xEC, 0x98, 0x00, 0x00, 0x00,
+            0x48, 0x89, 0x68, 0xE0, 0x48, 0x89, 0x78, 0xD0,
+            0x4C, 0x89, 0x60, 0xC8, 0x45, 0x33, 0xE4
+        };
+        static const char kQunaPopupAMask[] = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx";
+        static_assert(sizeof(kQunaPopupAMask) - 1 == sizeof(kQunaPopupAPat), "kQunaPopupAPat mask");
+
+        // 17. ShowQunaChargePopup_B (0x71FAF0 — verified 100% unique in Game.dll x64, ends with 0xDBD19)
+        static const BYTE kQunaPopupBPat[] = {
+            0x48, 0x8B, 0xC4, 0x41, 0x55, 0x41, 0x56,
+            0x48, 0x81, 0xEC, 0x98, 0x00, 0x00, 0x00,
+            0x48, 0x89, 0x68, 0xE0, 0x48, 0x89, 0x78, 0xD0,
+            0x4C, 0x89, 0x60, 0xC8, 0x45, 0x33, 0xE4,
+            0x44, 0x89, 0x60, 0x08, 0x4C, 0x89, 0x78, 0xC0,
+            0xE8, 0,0,0,0,
+            0x48, 0x8D, 0x94, 0x24, 0xB0, 0x00, 0x00, 0x00,
+            0x48, 0x8D, 0x48, 0x10,
+            0xE8, 0,0,0,0,
+            0x48, 0x8D, 0x94, 0x24, 0xB8, 0x00, 0x00, 0x00,
+            0xC7, 0x84, 0x24, 0xB8, 0x00, 0x00, 0x00, 0x19, 0xBD, 0x0D, 0x00
+        };
+        static const char kQunaPopupBMask[] =
+            "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx????xxxxxxxxxxxx????xxxxxxxxxxxxxxxxxxxx";
+        static_assert(sizeof(kQunaPopupBMask) - 1 == sizeof(kQunaPopupBPat), "kQunaPopupBPat mask");
+
+        // 18. DisplayChatMessage (0x180840 — native WHITE_CENTER screen notice, verified 100% unique)
+        static const BYTE kDisplayChatMsgPat[] = {
+            0x48, 0x8B, 0xC4, 0x48, 0x89, 0x58, 0x10, 0x48, 0x89, 0x48, 0x08,
+            0x55, 0x56, 0x57, 0x48, 0x81, 0xEC, 0xD0, 0x08, 0x00, 0x00,
+            0x0F, 0x29, 0x78, 0xC8, 0x49, 0x8B, 0xF9, 0x44, 0x0F, 0x29, 0x40, 0xB8
+        };
+        static const char kDisplayChatMsgMask[] = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx";
+        static_assert(sizeof(kDisplayChatMsgMask) - 1 == sizeof(kDisplayChatMsgPat), "kDisplayChatMsgPat mask");
+
         BYTE* buildTabsFn = QunaFindUnique(base, nt, kBuildTabsPat, kBuildTabsMask, sizeof(kBuildTabsPat));
         BYTE* apparelFn   = QunaFindUnique(base, nt, kApparelPat,   kApparelMask,   sizeof(kApparelPat));
         BYTE* otherFn     = QunaFindUnique(base, nt, kOtherPat,     kOtherMask,     sizeof(kOtherPat));
@@ -1088,6 +1151,10 @@ static void InstallAionLookShopFix(HMODULE hGame) {
         BYTE* tile1Fn     = QunaFindUnique(base, nt, kTile1Pat,     kTile1Mask,     sizeof(kTile1Pat));
         BYTE* tile2Fn     = QunaFindUnique(base, nt, kTile2Pat,     kTile2Mask,     sizeof(kTile2Pat));
         BYTE* popupFn     = QunaFindUnique(base, nt, kPopupPat,     kPopupMask,     sizeof(kPopupPat));
+        BYTE* qunaPopupAFn = QunaFindUnique(base, nt, kQunaPopupAPat, kQunaPopupAMask, sizeof(kQunaPopupAPat));
+        BYTE* qunaPopupBFn = QunaFindUnique(base, nt, kQunaPopupBPat, kQunaPopupBMask, sizeof(kQunaPopupBPat));
+        BYTE* dispMsgFn    = QunaFindUnique(base, nt, kDisplayChatMsgPat, kDisplayChatMsgMask, sizeof(kDisplayChatMsgPat));
+        if (dispMsgFn) s_fnDisplayChatMsg = (GameDisplayChatMsgFn)dispMsgFn;
 
         // Patch Sanctum/Pandaemonium city restriction globally across ALL 3 GameServers
         // Converts: je +rel32 (0F 84 xx xx xx xx) -> jmp +(rel32+1); nop (E9 xx xx xx xx 90)
@@ -1138,6 +1205,8 @@ static void InstallAionLookShopFix(HMODULE hGame) {
         s_origTile1SetItem  = (AionLookTileSetItemFn)tile1Fn;
         s_origTile2SetItem  = (AionLookTileSetItemFn)tile2Fn;
         s_origPopupSetItem  = (AionLookPopupSetItemFn)popupFn;
+        s_origQunaPopupA    = (QunaChargePopupAFn)qunaPopupAFn;
+        s_origQunaPopupB    = (QunaChargePopupBFn)qunaPopupBFn;
 
         LONG err = DetourTransactionBegin();
         if (err == NO_ERROR) {
@@ -1156,6 +1225,8 @@ static void InstallAionLookShopFix(HMODULE hGame) {
             if (err == NO_ERROR && s_origTile1SetItem)  err = DetourAttach(&(PVOID&)s_origTile1SetItem,  HookAionLookTile1SetItem);
             if (err == NO_ERROR && s_origTile2SetItem)  err = DetourAttach(&(PVOID&)s_origTile2SetItem,  HookAionLookTile2SetItem);
             if (err == NO_ERROR && s_origPopupSetItem)  err = DetourAttach(&(PVOID&)s_origPopupSetItem,  HookAionLookPopupSetItem);
+            if (err == NO_ERROR && s_origQunaPopupA)    err = DetourAttach(&(PVOID&)s_origQunaPopupA,    HookShowQunaChargePopupA);
+            if (err == NO_ERROR && s_origQunaPopupB)    err = DetourAttach(&(PVOID&)s_origQunaPopupB,    HookShowQunaChargePopupB);
             if (err == NO_ERROR) err = DetourTransactionCommit();
             else DetourTransactionAbort();
         } else {

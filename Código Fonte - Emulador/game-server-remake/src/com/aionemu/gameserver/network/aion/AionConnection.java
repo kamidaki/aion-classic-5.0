@@ -269,9 +269,14 @@ public class AionConnection extends AConnection<AionServerPacket> {
 		}
 	}
 
+	private volatile boolean packetInfoInChatEnabled;
+
+	public void setPacketInfoInChatEnabled(boolean enabled) {
+		this.packetInfoInChatEnabled = enabled;
+	}
+
 	private boolean canReceivePacketInfoInChat() {
-		Account acc = getAccount();
-		return getState() == State.IN_GAME && acc != null && acc.getMembership() == 10;
+		return packetInfoInChatEnabled && getState() == State.IN_GAME && getAccount() != null;
 	}
 
 	private void sendPacketInfo(BasePacket packet) {

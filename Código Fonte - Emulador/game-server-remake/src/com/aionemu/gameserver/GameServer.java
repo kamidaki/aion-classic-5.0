@@ -217,6 +217,7 @@ public class GameServer {
 		com.aionemu.commons.network.GeoIPFilterService.load();
 		// Second should be database factory
 		DatabaseFactory.init("remake");
+		com.lostacademy.ha.DbFailoverCoordinator.getInstance().awaitStartupBarrier(30_000L);
 		com.aionemu.gameserver.services.DatabaseSchemaService.init();
 		PlayerDAO.setAllPlayersOffline();
 		if (CleaningConfig.CLEANING_ENABLE)

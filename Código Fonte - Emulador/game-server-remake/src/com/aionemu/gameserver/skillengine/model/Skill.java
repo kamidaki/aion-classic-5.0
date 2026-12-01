@@ -497,7 +497,22 @@ public class Skill {
 			SkillTemplate penaltyTemplate = DataManager.SKILL_DATA.getSkillTemplate(penaltySkill);
 			if (penaltyTemplate == null)
 				return;
-			Creature effected = (penaltyTemplate.getProperties() != null && penaltyTemplate.getProperties().getTargetRelation() == TargetRelationAttribute.ENEMY)
+			Properties props = penaltyTemplate.getProperties();
+			TargetRangeAttribute rangeAttr = props != null ? props.getTargetType() : null;
+			if ((rangeAttr == TargetRangeAttribute.PARTY || rangeAttr == TargetRangeAttribute.PARTY_WITHPET)
+				&& effector instanceof Player p) {
+				var team = (rangeAttr == TargetRangeAttribute.PARTY_WITHPET) ? p.getCurrentTeam() : p.getCurrentGroup();
+				if (team != null) {
+					int maxDist = Math.max(25, props.getTargetDistance());
+					for (Player member : team.getMembers()) {
+						if (member.isOnline() && !member.isDead() && PositionUtil.isInRange(p, member, maxDist, false)) {
+							SkillEngine.getInstance().applyEffectDirectly(penaltyTemplate, 1, effector, member);
+						}
+					}
+					return;
+				}
+			}
+			Creature effected = (props != null && props.getTargetRelation() == TargetRelationAttribute.ENEMY)
 				? firstTarget : effector;
 			if (effected != null) {
 				SkillEngine.getInstance().applyEffectDirectly(penaltyTemplate, 1, effector, effected);

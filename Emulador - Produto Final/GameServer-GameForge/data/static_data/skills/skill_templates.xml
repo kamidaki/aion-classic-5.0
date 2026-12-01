@@ -2284,7 +2284,7 @@
 		<properties first_target="ME" first_target_range="1" target_relation="FRIEND" target_type="ONLYONE" target_maxcount="1"/>
 		<effects><statboost effectid="102511" e="1" noresist="true" hoptype="SKILLLV" hopb="667"><change stat="PHYSICAL_ATTACK" func="PERCENT" value="35"/></statboost><statboost effectid="102512" e="2" noresist="true" element="FIRE" preeffect="1" preeffect_prob="100"><change stat="PVP_ATTACK_RATIO" func="ADD" value="100"/></statboost><statboost effectid="102513" e="3" noresist="true" element="FIRE" preeffect="1" preeffect_prob="100"><change stat="MAGICAL_ACCURACY" func="ADD" value="300"/></statboost></effects><motion name="FiBuff" instant_skill="true"/>
 	</skill_template>
-	<skill_template skill_id="253" name_en="Aion's Strength III" name_pt="Força de Aion III" nameId="283508" delayId="141" stack="FI_AGGRESSIVEMODE_G3" lvl="1" skilltype="MAGICAL" skillsubtype="BUFF" tslot="BUFF" activation="TOGGLE" cooldown="10" duration="0" cancel_rate="20">
+	<skill_template skill_id="253" name_en="Aion's Strength III" name_pt="Força de Aion III" nameId="283508" delayId="141" stack="FI_AGGRESSIVEMODE_G3" lvl="1" skilltype="MAGICAL" skillsubtype="BUFF" tslot="NOSHOW" activation="TOGGLE" cooldown="10" duration="0" cancel_rate="20">
 		<properties first_target="ME" first_target_range="1" target_relation="FRIEND" target_type="ONLYONE" target_maxcount="1"/>
 		<effects>
 			<statboost effectid="102511" e="1" noresist="true" hoptype="SKILLLV" hopb="1195">
@@ -2382,7 +2382,7 @@
 		</actions>
 		<motion name="PhBuff" speed="80" instant_skill="true"/>
 	</skill_template>
-	<skill_template skill_id="260" name_en="Defence Preparation III" name_pt="Preparação de defesa III" nameId="286221" delayId="108" stack="FI_DEFENSEMODE_G3" lvl="1" skilltype="MAGICAL" skillsubtype="BUFF" tslot="BUFF" activation="TOGGLE" cooldown="10" duration="0" cancel_rate="20">
+	<skill_template skill_id="260" name_en="Defence Preparation III" name_pt="Preparação de defesa III" nameId="286221" delayId="108" stack="FI_DEFENSEMODE_G3" lvl="1" skilltype="MAGICAL" skillsubtype="BUFF" tslot="NOSHOW" activation="TOGGLE" cooldown="10" duration="0" cancel_rate="20">
 		<properties first_target="ME" first_target_range="1" target_relation="FRIEND" target_type="ONLYONE" target_maxcount="1"/>
 		<startconditions>
 			<mp value="210" delta="0"/>
@@ -3891,7 +3891,7 @@
 		</actions>
 		<motion name="Areafire"/>
 	</skill_template>
-	<skill_template skill_id="356" name_en="Great Cleave I" name_pt="Ótimo clivagem I" nameId="289668" delayId="150" stack="FI_GUSTBLADE_G1" lvl="1" skilltype="PHYSICAL" skillsubtype="ATTACK" tslot="NONE" activation="ACTIVE" cooldown="140" duration="0" ammospeed="50" cancel_rate="10" chain_skill_prob="100">
+	<skill_template skill_id="356" name_en="Great Cleave I" name_pt="Ótimo clivagem I" nameId="289668" delayId="150" stack="FI_GUSTBLADE_G1" lvl="1" skilltype="PHYSICAL" skillsubtype="ATTACK" tslot="DEBUFF" activation="ACTIVE" cooldown="140" duration="0" ammospeed="50" cancel_rate="10" chain_skill_prob="100">
 		<properties first_target="TARGET" first_target_range="15" target_relation="ENEMY" target_type="ONLYONE" awr="true"/>
 		<startconditions>
 			<mp value="21" delta="0"/>
@@ -5210,7 +5210,7 @@
 		</actions>
 		<motion name="Normalfire"/>
 	</skill_template>
-	<skill_template skill_id="441" name_en="Shield Bash I" name_pt="Golpe de escudo I" nameId="282111" delayId="181" stack="KN_SHIELDCHARGE_G1" lvl="1" skilltype="PHYSICAL" skillsubtype="ATTACK" tslot="NONE" activation="ACTIVE" cooldown="600" duration="0" cancel_rate="10">
+	<skill_template skill_id="441" name_en="Shield Bash I" name_pt="Golpe de escudo I" nameId="282111" delayId="181" stack="KN_SHIELDCHARGE_G1" lvl="1" skilltype="PHYSICAL" skillsubtype="ATTACK" tslot="DEBUFF" activation="ACTIVE" cooldown="600" duration="0" cancel_rate="10">
 		<properties first_target="TARGET" first_target_range="1" target_relation="ENEMY" target_type="ONLYONE" awr="true"/>
 		<startconditions>
 			<mp value="50" delta="0"/>
@@ -5228,7 +5228,7 @@
 		</actions>
 		<motion name="BashATK2"/>
 	</skill_template>
-	<skill_template skill_id="442" name_en="Shield Bash II" name_pt="Golpe de escudo II" nameId="283526" delayId="181" stack="KN_SHIELDCHARGE_G2" lvl="1" skilltype="PHYSICAL" skillsubtype="ATTACK" tslot="NONE" activation="ACTIVE" cooldown="600" duration="0" cancel_rate="10">
+	<skill_template skill_id="442" name_en="Shield Bash II" name_pt="Golpe de escudo II" nameId="283526" delayId="181" stack="KN_SHIELDCHARGE_G2" lvl="1" skilltype="PHYSICAL" skillsubtype="ATTACK" tslot="DEBUFF" activation="ACTIVE" cooldown="600" duration="0" cancel_rate="10">
 		<properties first_target="TARGET" first_target_range="1" target_relation="ENEMY" target_type="ONLYONE" awr="true"/>
 		<startconditions>
 			<mp value="76" delta="0"/>
@@ -5246,7 +5246,7 @@
 		</actions>
 		<motion name="BashATK2"/>
 	</skill_template>
-	<skill_template skill_id="443" name_en="Shield Bash III" name_pt="Golpe de escudo III" nameId="283570" delayId="181" stack="KN_SHIELDCHARGE_G3" lvl="1" skilltype="PHYSICAL" skillsubtype="ATTACK" tslot="NONE" activation="ACTIVE" cooldown="600" duration="0" cancel_rate="10">
+	<skill_template skill_id="443" name_en="Shield Bash III" name_pt="Golpe de escudo III" nameId="283570" delayId="181" stack="KN_SHIELDCHARGE_G3" lvl="1" skilltype="PHYSICAL" skillsubtype="ATTACK" tslot="DEBUFF" activation="ACTIVE" cooldown="600" duration="0" cancel_rate="10">
 		<properties first_target="TARGET" first_target_range="1" target_relation="ENEMY" target_type="ONLYONE" awr="true"/>
 		<startconditions>
 			<mp value="95" delta="0"/>
@@ -10833,10 +10833,10 @@
 			<mp value="73" delta="0"/>
 		</startconditions>
 		<effects>
-			<statup duration2="20000" effectid="108361" e="1" noresist="true" hoptype="SKILLLV" hopb="470">
+			<statup duration2="30000" effectid="108361" basiclvl="100" e="1" noresist="true" hoptype="SKILLLV" hopb="470">
 				<change stat="PHYSICAL_ACCURACY" func="ADD" value="500"/>
 			</statup>
-			<statup duration2="20000" effectid="108362" e="2" noresist="true" preeffect="1" preeffect_prob="100">
+			<statup duration2="30000" effectid="108362" basiclvl="100" e="2" noresist="true" preeffect="1" preeffect_prob="100">
 				<change stat="MAGICAL_ACCURACY" func="ADD" value="500"/>
 			</statup>
 		</effects>
@@ -27499,7 +27499,7 @@
 		</actions>
 		<motion name="DownATK" instant_skill="true"/>
 	</skill_template>
-	<skill_template skill_id="2023" name_en="Great Cleave II" name_pt="Clivagem Maior II" nameId="295366" delayId="150" stack="FI_GUSTBLADE_G2" lvl="1" skilltype="PHYSICAL" skillsubtype="ATTACK" tslot="NONE" activation="ACTIVE" cooldown="140" duration="0" ammospeed="50" cancel_rate="10" chain_skill_prob="100">
+	<skill_template skill_id="2023" name_en="Great Cleave II" name_pt="Clivagem Maior II" nameId="295366" delayId="150" stack="FI_GUSTBLADE_G2" lvl="1" skilltype="PHYSICAL" skillsubtype="ATTACK" tslot="DEBUFF" activation="ACTIVE" cooldown="140" duration="0" ammospeed="50" cancel_rate="10" chain_skill_prob="100">
 		<properties first_target="TARGET" first_target_range="15" target_relation="ENEMY" target_type="ONLYONE" awr="true"/>
 		<startconditions>
 			<mp value="24" delta="0"/>
@@ -35607,7 +35607,7 @@ Habilidade de Estigma" nameId="2280826" stack="SB_GATHER_SUCCESS_G1" lvl="1" ski
 		</actions>
 		<motion name="normalfire2" instant_skill="true"/>
 	</skill_template>
-	<skill_template skill_id="2525" name_en="Vault Slash I" name_pt="Corte com Salto I" nameId="2280947" delayId="740" stack="FI_JUMPINGSLASH_G1" lvl="1" skilltype="PHYSICAL" skillsubtype="ATTACK" tslot="NONE" activation="ACTIVE" cooldown="320" duration="0" cancel_rate="10">
+	<skill_template skill_id="2525" name_en="Vault Slash I" name_pt="Corte com Salto I" nameId="2280947" delayId="740" stack="FI_JUMPINGSLASH_G1" lvl="1" skilltype="PHYSICAL" skillsubtype="ATTACK" tslot="DEBUFF" activation="ACTIVE" cooldown="320" duration="0" cancel_rate="10">
 		<properties first_target="TARGET" first_target_range="18" target_relation="ENEMY" target_type="ONLYONE"/>
 		<startconditions>
 			<mp value="113" delta="0"/>
@@ -35635,7 +35635,7 @@ Habilidade de Estigma" nameId="2280826" stack="SB_GATHER_SUCCESS_G1" lvl="1" ski
 			</startconditions>
 		<effects>
 			<shield hitvalue="5000" value="5000" duration2="10000" effectid="154" e="1" basiclvl="40" noresist="true" hoptype="SKILLLV" hopb="15268" hopa="332"/>
-			<deboostheal duration2="10000" effectid="125292" e="2" noresist="true" critprobmod2="100" element="WATER" preeffect="1" preeffect_prob="100" hoptype="SKILLLV" hopb="2970">
+			<deboostheal duration2="10000" effectid="125292" basiclvl="40" e="2" noresist="true" critprobmod2="100" element="WATER" preeffect="1" preeffect_prob="100" hoptype="SKILLLV" hopb="2970">
 				<change stat="HEAL_SKILL_DEBOOST" func="PERCENT" value="15"/>
 			</deboostheal>
 		</effects>
@@ -35740,7 +35740,7 @@ Habilidade de Estigma" nameId="2280826" stack="SB_GATHER_SUCCESS_G1" lvl="1" ski
 		</actions>
 		<motion name="DefendRoar" instant_skill="true"/>
 	</skill_template>
-	<skill_template skill_id="2532" name_en="Assassin’s Step I" name_pt="Passo do Assassino I" nameId="2280964" delayId="746" stack="AS_BACKTUMBLING_G1" lvl="1" skilltype="PHYSICAL" skillsubtype="ATTACK" tslot="NONE" activation="ACTIVE" cooldown="300" duration="0" penalty_skill_id="8773" cancel_rate="10">
+	<skill_template skill_id="2532" name_en="Assassin’s Step I" name_pt="Passo do Assassino I" nameId="2280964" delayId="746" stack="AS_BACKTUMBLING_G1" lvl="1" skilltype="PHYSICAL" skillsubtype="ATTACK" tslot="DEBUFF" activation="ACTIVE" cooldown="300" duration="0" penalty_skill_id="8773" cancel_rate="10">
 		<properties first_target="TARGET" first_target_range="6" target_relation="ENEMY" target_type="ONLYONE"/>
 		<startconditions>
 			<mp value="173" delta="2"/>
@@ -35932,7 +35932,7 @@ Habilidade de Estigma" nameId="2280826" stack="SB_GATHER_SUCCESS_G1" lvl="1" ski
 		</actions>
 		<motion name="THBuff" instant_skill="true"/>
 	</skill_template>
-	<skill_template skill_id="2542" name_en="Electric Descent I" name_pt="Descida Elétrica I" nameId="2280991" delayId="22" stack="EN_TH_ELECTRICBIND_G1" lvl="1" skilltype="MAGICAL" skillsubtype="ATTACK" tslot="NONE" activation="ACTIVE" cooldown="300" duration="0" ground="true" cancel_rate="10">
+	<skill_template skill_id="2542" name_en="Electric Descent I" name_pt="Descida Elétrica I" nameId="2280991" delayId="22" stack="EN_TH_ELECTRICBIND_G1" lvl="1" skilltype="MAGICAL" skillsubtype="ATTACK" tslot="DEBUFF" activation="ACTIVE" cooldown="300" duration="0" ground="true" cancel_rate="10">
 		<properties first_target="TARGET" first_target_range="1" target_relation="ENEMY" target_type="AREA" awr="true" target_maxcount="8" target_distance="7" effective_range="7" effective_altitude="4"/>
 		<startconditions>
 			<weapon weapon="CHAINBLADE"/>
@@ -42603,7 +42603,7 @@ Mate o mensageiro da tempestade para parar os ataques." nameId="2280362" stack="
 			<playermove allow="false"/>
 		</useconditions>
 		<effects>
-			<deboostheal duration2="10000" effectid="187081" e="1" noresist="true" critprobmod2="100" element="WATER">
+			<deboostheal duration2="10000" effectid="125292" basiclvl="10" e="1" noresist="true" critprobmod2="100" element="WATER">
 				<change stat="HEAL_SKILL_DEBOOST" func="PERCENT" value="15"/>
 			</deboostheal>
 		</effects>
@@ -124476,7 +124476,7 @@ O XP que você recebe é triplicado enquanto estiver nesse status." nameId="2281
 			</startconditions>
 		<effects>
 			<shield hitvalue="5000" value="-20" duration2="10000" effectid="154" e="1" basiclvl="40" noresist="true" hoptype="SKILLLV" hopb="15268" hopa="332"/>
-			<deboostheal duration2="10000" effectid="125292" e="2" noresist="true" critprobmod2="100" element="WATER" preeffect="1" preeffect_prob="100" hoptype="SKILLLV" hopb="2970">
+			<deboostheal duration2="10000" effectid="125292" basiclvl="40" e="2" noresist="true" critprobmod2="100" element="WATER" preeffect="1" preeffect_prob="100" hoptype="SKILLLV" hopb="2970">
 				<change stat="HEAL_SKILL_DEBOOST" func="PERCENT" value="5500"/>
 				</deboostheal>
 			</effects>
@@ -126557,7 +126557,7 @@ O XP que você recebe é triplicado enquanto estiver nesse status." nameId="2281
 			</statup>
 		</effects>
 	</skill_template>
-	<skill_template skill_id="3213" name_en="Le-La-Fa Luminance I" name_pt="Luminosidade de Lé-Lá-Fá I" nameId="2284435" delayId="919" stack="LU_TELE_G1" lvl="1" skilltype="MAGICAL" skillsubtype="ATTACK" tslot="NOSHOW" activation="ACTIVE" cooldown="300" duration="0" penalty_skill_id="3214" chain_skill_prob="100">
+	<skill_template skill_id="3213" name_en="Le-La-Fa Luminance I" name_pt="Luminosidade de Lé-Lá-Fá I" nameId="2284435" delayId="919" stack="LU_TELE_G1" lvl="1" skilltype="MAGICAL" skillsubtype="ATTACK" tslot="DEBUFF" activation="ACTIVE" cooldown="300" duration="0" penalty_skill_id="3214" chain_skill_prob="100">
 		<properties first_target="TARGET" first_target_range="25" target_relation="ENEMY" target_type="ONLYONE"/>
 		<startconditions>
 			<chain alter="true" category="LU_CHAIND_1TH" time="10000" selfcount="3"/>
@@ -126620,7 +126620,7 @@ O XP que você recebe é triplicado enquanto estiver nesse status." nameId="2281
 			</statup>
 		</effects>
 	</skill_template>
-	<skill_template skill_id="3219" name_en="Mortal Storm" name_pt="Jato de chama i" nameId="2284108" delayId="756" stack="ALL_GLIDEATK_LU" lvl="1" skilltype="PHYSICAL" skillsubtype="NONE" tslot="NOSHOW" activation="ACTIVE" cooldown="600" duration="0">
+	<skill_template skill_id="3219" name_en="Mortal Storm" name_pt="Jato de chama i" nameId="2284108" delayId="756" stack="ALL_GLIDEATK_LU" lvl="1" skilltype="PHYSICAL" skillsubtype="NONE" tslot="DEBUFF" activation="ACTIVE" cooldown="600" duration="0">
 		<properties first_target="TARGET" target_type="AREA" first_target_range="25" target_distance="3" effective_range="3" effective_altitude="5"/>
 	
 		<effects>
@@ -141061,7 +141061,7 @@ O XP que você recebe é triplicado enquanto estiver nesse status." nameId="2281
 	<skill_template skill_id="4236" name_en="(미사용) 기력 강화 회복" name_pt="(Não em uso) Recuperação Aprimorada de Energia" nameId="2287550" delayId="786" stack="ST_SUPERRECOVER_AD_G1" lvl="1" skilltype="MAGICAL" skillsubtype="NONE" tslot="NOSHOW" activation="ACTIVE" cooldown="1200" duration="0">
 		<properties first_target="ME" target_type="ONLYONE" first_target_range="1" awr="true"/>
 	</skill_template>
-	<skill_template skill_id="4237" name_en="Remove Shock – Tornado" name_pt="Preparação de defesa" nameId="2287554" delayId="688" stack="SKILLSKIN_ALL_SHOCKREFLECT_G1" lvl="1" skilltype="MAGICAL" skillsubtype="NONE" tslot="NOSHOW" activation="ACTIVE" cooldown="600" duration="0">
+	<skill_template skill_id="4237" name_en="Remove Shock – Tornado" name_pt="Preparação de defesa" nameId="2287554" delayId="688" stack="SKILLSKIN_ALL_SHOCKREFLECT_G1" lvl="1" skilltype="MAGICAL" skillsubtype="NONE" tslot="BUFF" activation="ACTIVE" cooldown="600" duration="0">
 		<properties first_target="ME" target_status="STUN STUMBLE STAGGER SPIN OPENAERIAL" target_type="ONLYONE" first_target_range="1"/>
 		<startconditions>
 			<mp value="81" delta="0"/><chain category="ALL_CHAINA_1TH"/>
@@ -145754,7 +145754,7 @@ O XP que você recebe é triplicado enquanto estiver nesse status." nameId="2281
 			<spellatkdraininstant hp_percent="100" value="0" delta="270" e="1" basiclvl="30" critprobmod2="100" element="FIRE" hoptype="DAMAGE"/>
 		</effects>
 	</skill_template>
-	<skill_template skill_id="8777" name_en="Revival Mantra IV Effect" name_pt="Efeito de Revival Mantra IV" nameId="2281281" delayId="8777" stack="CH_CHANT_REGENERATION_G4_EFFECT" lvl="1" skilltype="MAGICAL" skillsubtype="BUFF" activation="PROVOKED" cooldown="0" duration="0">
+	<skill_template skill_id="8777" name_en="Revival Mantra IV Effect" name_pt="Efeito de Revival Mantra IV" nameId="2281281" delayId="8777" stack="CH_CHANT_REGENERATION_G4_EFFECT" lvl="1" skilltype="MAGICAL" skillsubtype="BUFF" tslot="CHANT" activation="PROVOKED" cooldown="0" duration="0">
 		<properties first_target="TARGET" first_target_range="1" target_relation="FRIEND" target_type="ONLYONE"/>
 		<useconditions>
 			<playermove allow="false"/>
@@ -145763,7 +145763,7 @@ O XP que você recebe é triplicado enquanto estiver nesse status." nameId="2281
 			<heal e="1" checktime="3000" value="120" duration2="6500" effectid="184901" noresist="true" basiclvl="50"/>
 		</effects>
 	</skill_template>
-	<skill_template skill_id="8778" name_en="Victory Mantra V Effect" name_pt="Efeito de Vitória Mantra V" nameId="2281282" delayId="8778" stack="CH_CHANT_IMPROVEDATTACK_G5_EFFECT" lvl="1" skilltype="MAGICAL" skillsubtype="NONE" activation="PROVOKED" cooldown="0" duration="0">
+	<skill_template skill_id="8778" name_en="Victory Mantra V Effect" name_pt="Efeito de Vitória Mantra V" nameId="2281282" delayId="8778" stack="CH_CHANT_IMPROVEDATTACK_G5_EFFECT" lvl="1" skilltype="MAGICAL" skillsubtype="NONE" tslot="CHANT" activation="PROVOKED" cooldown="0" duration="0">
 		<properties first_target="TARGET" first_target_range="1" target_relation="FRIEND" target_type="ONLYONE"/>
 		<startconditions>
 			<weapon weapon="SWORD MACE DAGGER ORB SPELLBOOK GREATSWORD POLEARM STAFF BOW CHAINBLADE GAUNTLET DIMENSIONSWORD GUN_1H RUNESWORD"/>
@@ -146207,7 +146207,7 @@ O XP que você recebe é triplicado enquanto estiver nesse status." nameId="2281
 			<procatk_instant e="1" value="246" delta="4" element="WIND"/>
 		</effects>
 	</skill_template>
-	<skill_template skill_id="8830" name_en="Hit Mantra II Effect" name_pt="Efeito de Mantra do Golpe II" nameId="2282316" delayId="8830" stack="CH_CHANT_IMPROVEDCRITICAL_G2_EFFECT" lvl="1" skilltype="MAGICAL" skillsubtype="NONE" activation="PROVOKED" cooldown="0" duration="0">
+	<skill_template skill_id="8830" name_en="Hit Mantra II Effect" name_pt="Efeito de Mantra do Golpe II" nameId="2282316" delayId="8830" stack="CH_CHANT_IMPROVEDCRITICAL_G2_EFFECT" lvl="1" skilltype="MAGICAL" skillsubtype="NONE" tslot="CHANT" activation="PROVOKED" cooldown="0" duration="0">
 		<properties first_target="TARGET" first_target_range="1" target_relation="FRIEND" target_type="ONLYONE"/>
 		<startconditions>
 			<weapon weapon="SWORD MACE DAGGER ORB SPELLBOOK GREATSWORD POLEARM STAFF BOW CHAINBLADE GAUNTLET DIMENSIONSWORD GUN_1H RUNESWORD"/>
@@ -147237,7 +147237,7 @@ Mate o mensageiro da tempestade para parar os ataques." nameId="2280362" delayId
 			<procatk_instant e="1" value="55" element="FIRE"/>
 		</effects>
 	</skill_template>
-	<skill_template skill_id="8925" name_en="Magic Mantra V Effect" name_pt="Efeito de Mantra Mágico V" nameId="2285548" delayId="8925" stack="CH_CHANT_IMPROVEDMAGIC_G5_EFFECT" lvl="1" skilltype="MAGICAL" skillsubtype="NONE" activation="PROVOKED" cooldown="0" duration="0">
+	<skill_template skill_id="8925" name_en="Magic Mantra V Effect" name_pt="Efeito de Mantra Mágico V" nameId="2285548" delayId="8925" stack="CH_CHANT_IMPROVEDMAGIC_G5_EFFECT" lvl="1" skilltype="MAGICAL" skillsubtype="NONE" tslot="CHANT" activation="PROVOKED" cooldown="0" duration="0">
 		<properties first_target="TARGET" first_target_range="1" target_relation="FRIEND" target_type="ONLYONE"/>
 		<useconditions>
 			<playermove allow="false"/>
@@ -147251,7 +147251,7 @@ Mate o mensageiro da tempestade para parar os ataques." nameId="2280362" delayId
 			</statup>
 		</effects>
 	</skill_template>
-	<skill_template skill_id="8926" name_en="Shield Mantra V Effect" name_pt="Efeito de Mantra do escudo V" nameId="2285549" delayId="8926" stack="CH_CHANT_IMPROVEDDEFEND_G5_EFFECT" lvl="1" skilltype="MAGICAL" skillsubtype="NONE" activation="PROVOKED" cooldown="0" duration="0">
+	<skill_template skill_id="8926" name_en="Shield Mantra V Effect" name_pt="Efeito de Mantra do escudo V" nameId="2285549" delayId="8926" stack="CH_CHANT_IMPROVEDDEFEND_G5_EFFECT" lvl="1" skilltype="MAGICAL" skillsubtype="NONE" tslot="CHANT" activation="PROVOKED" cooldown="0" duration="0">
 		<properties first_target="TARGET" first_target_range="1" target_relation="FRIEND" target_type="ONLYONE"/>
 		<useconditions>
 			<playermove allow="false"/>
@@ -147271,7 +147271,7 @@ Mate o mensageiro da tempestade para parar os ataques." nameId="2280362" delayId
 			</statup>
 		</effects>
 	</skill_template>
-	<skill_template skill_id="8927" name_en="Clement Mind Mantra IV Effect" name_pt="Efeito de Mantra da Mente Serena IV" nameId="2285550" delayId="8927" stack="CH_CHANT_CLEMENTMIND_G4_EFFECT" lvl="1" skilltype="MAGICAL" skillsubtype="NONE" activation="PROVOKED" cooldown="0" duration="0">
+	<skill_template skill_id="8927" name_en="Clement Mind Mantra IV Effect" name_pt="Efeito de Mantra da Mente Serena IV" nameId="2285550" delayId="8927" stack="CH_CHANT_CLEMENTMIND_G4_EFFECT" lvl="1" skilltype="MAGICAL" skillsubtype="NONE" tslot="CHANT" activation="PROVOKED" cooldown="0" duration="0">
 		<properties first_target="TARGET" first_target_range="1" target_relation="FRIEND" target_type="ONLYONE"/>
 		<startconditions>
 			<weapon weapon="SWORD MACE DAGGER ORB SPELLBOOK GREATSWORD POLEARM STAFF BOW CHAINBLADE GAUNTLET DIMENSIONSWORD GUN_1H RUNESWORD"/>
@@ -148496,7 +148496,7 @@ Mate o mensageiro da tempestade para parar os ataques." nameId="2280362" delayId
 			</statup>
 		</effects>
 	</skill_template>
-	<skill_template skill_id="9097" name_en="Forte Additional Effect" name_pt="Variação da ilusão" nameId="2286086" delayId="9097" stack="LU_FORTES_PROC" lvl="1" skilltype="MAGICAL" skillsubtype="BUFF" tslot="BUFF" activation="ACTIVE" cooldown="0" duration="0" dispel_category="BUFF">
+	<skill_template skill_id="9097" name_en="Forte Additional Effect" name_pt="Variação da ilusão" nameId="2286086" delayId="9097" stack="LU_FORTES_PROC" lvl="1" skilltype="MAGICAL" skillsubtype="BUFF" tslot="NOSHOW" activation="ACTIVE" cooldown="0" duration="0" dispel_category="BUFF">
 		<properties first_target="TARGET" first_target_range="1" target_relation="FRIEND" target_type="ONLYONE"/>
 		<useconditions>
 			<playermove allow="false"/>
@@ -148837,7 +148837,7 @@ Mate o mensageiro da tempestade para parar os ataques." nameId="2280362" delayId
 			<skillcooltimereset e="1" delta="100" noresist="true"/>
 		</effects>
 	</skill_template>
-	<skill_template skill_id="9125" name_en="Master of Fate Effect" name_pt="Martelo deslumbrante" nameId="2286248" delayId="9125" stack="CH_CHANT_IMPROVEDCRITICAL_G3_EFFECT" lvl="1" skilltype="MAGICAL" skillsubtype="NONE" activation="PROVOKED" cooldown="0" duration="0">
+	<skill_template skill_id="9125" name_en="Master of Fate Effect" name_pt="Martelo deslumbrante" nameId="2286248" delayId="9125" stack="CH_CHANT_IMPROVEDCRITICAL_G3_EFFECT" lvl="1" skilltype="MAGICAL" skillsubtype="NONE" tslot="CHANT" activation="PROVOKED" cooldown="0" duration="0">
 		<properties first_target="TARGET" first_target_range="1" target_relation="FRIEND" target_type="ONLYONE"/>
 		<startconditions>
 			<weapon weapon="SWORD MACE DAGGER ORB SPELLBOOK GREATSWORD POLEARM STAFF BOW CHAINBLADE GAUNTLET DIMENSIONSWORD GUN_1H RUNESWORD"/>
@@ -149315,7 +149315,7 @@ Mate o mensageiro da tempestade para parar os ataques." nameId="2280362" delayId
 			<heal e="2" checktime="1000" value="200" duration2="20000" effectid="109582" noresist="true" preeffect="1"/>
 		</effects>
 	</skill_template>
-	<skill_template skill_id="9178" name_en="Fortissimo Extra Effect" name_pt="Explosão de escudo" nameId="2286906" delayId="9178" stack="LU_FORTES_AD_PROC" lvl="1" skilltype="MAGICAL" skillsubtype="BUFF" tslot="BUFF" activation="ACTIVE" cooldown="0" duration="0" dispel_category="BUFF">
+	<skill_template skill_id="9178" name_en="Fortissimo Extra Effect" name_pt="Explosão de escudo" nameId="2286906" delayId="9178" stack="LU_FORTES_AD_PROC" lvl="1" skilltype="MAGICAL" skillsubtype="BUFF" tslot="NOSHOW" activation="ACTIVE" cooldown="0" duration="0" dispel_category="BUFF">
 		<properties first_target="TARGET" first_target_range="1" target_relation="FRIEND" target_type="ONLYONE"/>
 		<useconditions>
 			<playermove allow="false"/>
@@ -150477,7 +150477,7 @@ Mate o mensageiro da tempestade para parar os ataques." nameId="2280362" delayId
 			<healinstant e="1" percent="true" value="100" noresist="true"/>
 		</effects>
 	</skill_template>
-	<skill_template skill_id="9646" name_en="Fleeing Shadows Bonus Effect" name_pt="Efeito de Fugindo Sombra Bonus" nameId="2288328" delayId="9646" stack="RB_SHADOWEVASION_G1_PENALTY" lvl="1" skilltype="MAGICAL" skillsubtype="BUFF" tslot="BUFF" activation="ACTIVE" cooldown="0" duration="0" dispel_category="BUFF">
+	<skill_template skill_id="9646" name_en="Fleeing Shadows Bonus Effect" name_pt="Efeito de Fugindo Sombra Bonus" nameId="2288328" delayId="9646" stack="RB_SHADOWEVASION_G1_PENALTY" lvl="1" skilltype="MAGICAL" skillsubtype="BUFF" tslot="NOSHOW" activation="ACTIVE" cooldown="0" duration="0" dispel_category="BUFF">
 		<properties first_target="TARGET" first_target_range="1" target_relation="FRIEND" target_type="ONLYONE"/>
 		<useconditions>
 			<playermove allow="false"/>
@@ -150490,7 +150490,7 @@ Mate o mensageiro da tempestade para parar os ataques." nameId="2280362" delayId
 			<shield e="2" percent="true" hitvalue="50" value="10000000" duration2="1000" effectid="154" basiclvl="100" noresist="true" preeffect="1" hittypeprob2="1000"/>
 		</effects>
 	</skill_template>
-	<skill_template skill_id="9647" name_en="Flying Soulblade Bonus Effect" name_pt="Efeito de Voador Soulblade Bonus" nameId="2288329" delayId="9647" stack="RB_SHADOWEVASION_AD_G1_PENALTY" lvl="1" skilltype="MAGICAL" skillsubtype="BUFF" tslot="BUFF" activation="ACTIVE" cooldown="0" duration="0" dispel_category="BUFF">
+	<skill_template skill_id="9647" name_en="Flying Soulblade Bonus Effect" name_pt="Efeito de Voador Soulblade Bonus" nameId="2288329" delayId="9647" stack="RB_SHADOWEVASION_AD_G1_PENALTY" lvl="1" skilltype="MAGICAL" skillsubtype="BUFF" tslot="NOSHOW" activation="ACTIVE" cooldown="0" duration="0" dispel_category="BUFF">
 		<properties first_target="TARGET" first_target_range="1" target_relation="FRIEND" target_type="ONLYONE"/>
 		<useconditions>
 			<playermove allow="false"/>
@@ -150499,6 +150499,7 @@ Mate o mensageiro da tempestade para parar os ataques." nameId="2280362" delayId
 			<statup duration2="5000" effectid="196451" e="1" basiclvl="20" noresist="true" element="DARK" hoptype="SKILLLV">
 				<change stat="SILENCE_RESISTANCE" func="ADD" value="500"/>
 				<change stat="BIND_RESISTANCE" func="ADD" value="500"/>
+							<change stat="ALLRESIST" func="ADD" value="300"/>
 			</statup>
 			<shield e="2" percent="true" hitvalue="50" value="10000000" duration2="1000" effectid="154" basiclvl="150" noresist="true" preeffect="1" hittypeprob2="1000"/>
 		</effects>
@@ -150998,7 +150999,7 @@ Mate o mensageiro da tempestade para parar os ataques." nameId="2280362" delayId
 	<skill_template skill_id="10679" name_en="Lord Azphel" name_pt="[Anômalo] Redemoinho repetido" nameId="2281745" delayId="10679" stack="IDGODS_DESCENT_Q_ITEM_SKILL_TRANS_CANDY_AZPHEL" lvl="1" skilltype="MAGICAL" skillsubtype="NONE" tslot="NOSHOW" activation="ACTIVE" cooldown="0" duration="0">
 		<properties first_target="ME" target_type="ONLYONE"/>
 	</skill_template>
-	<skill_template skill_id="10680" name_en="Lady Ariel" name_pt="fissura Bala de Canhão v" nameId="2282020" delayId="10680" stack="ITEM_SKILL_TRANS_ARIEL_01" lvl="1" skilltype="MAGICAL" skillsubtype="BUFF" tslot="BUFF" activation="ACTIVE" cooldown="0" duration="0" tslot_level="3">
+	<skill_template skill_id="10680" name_en="Lady Ariel" name_pt="fissura Bala de Canhão v" nameId="2282020" delayId="10680" stack="ITEM_SKILL_TRANS_ARIEL_01" lvl="1" skilltype="MAGICAL" skillsubtype="BUFF" tslot="NOSHOW" activation="ACTIVE" cooldown="0" duration="0" tslot_level="3">
 		<properties first_target="ME" target_relation="FRIEND" target_type="ONLYONE"/>
 		<startconditions>
 			<weapon weapon="SWORD MACE DAGGER ORB SPELLBOOK GREATSWORD POLEARM STAFF BOW CHAINBLADE GAUNTLET DIMENSIONSWORD GUN_1H RUNESWORD"/>

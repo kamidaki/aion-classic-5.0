@@ -190,7 +190,9 @@ fn escape_sql_literal(s: &str) -> String {
 
 #[derive(Clone)]
 struct DbConnState {
+    db_key: String,
     pool: Option<Arc<Pool>>,
+    sqlite_fallback_active: bool,
     db_name: String,
     host: String,
     port: u16,
@@ -210,6 +212,51 @@ pub struct DbManager {
 }
 
 impl DbManager {
+    fn infer_db_key(cfg_db: &DatabaseSettings) -> String {
+        let lower_db = cfg_db.database.to_ascii_lowercase();
+        let lower_prop = cfg_db.properties_file.to_ascii_lowercase();
+        if lower_db.contains("_ls") || lower_prop.contains("loginserver") {
+            "ls".to_string()
+        } else if lower_db.contains("_cs") || lower_prop.contains("chatserver") {
+            "cs".to_string()
+        } else if lower_db.contains("_gs3") || lower_prop.contains("battleroyale") {
+            "battleroyale".to_string()
+        } else if lower_db.contains("_gs2") || lower_prop.contains("remake") {
+            "remake".to_string()
+        } else {
+            "gameforge".to_string()
+        }
+    }
+
+    pub fn is_sqlite_fallback(&self) -> bool {
+        self.state.read().sqlite_fallback_active
+    }
+
+    pub fn engine_name(&self) -> String {
+        if self.state.read().sqlite_fallback_active {
+            "SQLite (Fallback HA)".to_string()
+        } else {
+            "MySQL".to_string()
+        }
+    }
+
+    pub fn mark_sqlite_fallback(&self, reason: Option<String>) {
+        let db_key = self.state.read().db_key.clone();
+        if crate::sqlite_fallback::ensure_initialized(&db_key).is_ok() {
+            let mut st = self.state.write();
+            st.pool = None;
+            st.sqlite_fallback_active = true;
+            st.active_source = format!(
+                "SQLite HA ({})",
+                crate::sqlite_fallback::sqlite_filename_for_key(&db_key)
+            );
+            if let Some(r) = reason {
+                st.last_diagnostic = Some(r);
+            }
+            st.last_attempt = Some(Instant::now());
+        }
+    }
+
     pub fn sanitize_error(msg: &str, secret_password: &str) -> String {
         if secret_password.is_empty() {
             return msg.to_string();
@@ -389,9 +436,13 @@ impl DbManager {
                 )
             });
 
+        let db_key = Self::infer_db_key(&fallback_effective);
+
         Self {
             state: Arc::new(RwLock::new(DbConnState {
+                db_key,
                 pool: None,
+                sqlite_fallback_active: false,
                 db_name: fb_db,
                 host: fb_host,
                 port: fb_port,
@@ -407,8 +458,19 @@ impl DbManager {
         }
     }
 
+    pub fn new_lazy_with_key(
+        db_key: &str,
+        cfg_db: &DatabaseSettings,
+        root_fallback_db: Option<&DatabaseSettings>,
+        config_json_available: bool,
+    ) -> Self {
+        let mgr = Self::new_lazy(cfg_db, root_fallback_db, config_json_available);
+        mgr.state.write().db_key = db_key.to_string();
+        mgr
+    }
+
     /// Eager constructor respecting the exact same priority order as the Java servers:
-    /// Attempt 1: `database.properties` -> Attempt 2 (fallback): `Config/config.json`.
+    /// Attempt 1: `database.properties` -> Attempt 2 (fallback): `Config/config.json` -> Attempt 3: SQLite HA.
     pub fn connect_with_fallback(
         cfg_db: &DatabaseSettings,
         root_fallback_db: Option<&DatabaseSettings>,
@@ -419,12 +481,23 @@ impl DbManager {
         mgr
     }
 
+    pub fn connect_with_fallback_key(
+        db_key: &str,
+        cfg_db: &DatabaseSettings,
+        root_fallback_db: Option<&DatabaseSettings>,
+        config_json_available: bool,
+    ) -> Self {
+        let mgr = Self::new_lazy_with_key(db_key, cfg_db, root_fallback_db, config_json_available);
+        let _ = mgr.ensure_connected_internal(true);
+        mgr
+    }
+
     pub fn get_pool(&self) -> Option<Arc<Pool>> {
         self.state.read().pool.clone()
     }
 
     /// Ensures the pool is connected using the strict fallback priority
-    /// (`database.properties` -> `Config/config.json`), respecting a short retry cooldown.
+    /// (`database.properties` -> `Config/config.json` -> local SQLite HA), respecting retry cooldown.
     pub fn ensure_connected(&self) -> Option<Arc<Pool>> {
         self.ensure_connected_internal(false)
     }
@@ -434,7 +507,7 @@ impl DbManager {
     }
 
     fn ensure_connected_internal(&self, force: bool) -> Option<Arc<Pool>> {
-        let prop_hint = {
+        let (prop_hint, db_key) = {
             let st = self.state.read();
             if let Some(ref p) = st.pool {
                 return Some(p.clone());
@@ -446,7 +519,7 @@ impl DbManager {
                     }
                 }
             }
-            st.properties_file.clone()
+            (st.properties_file.clone(), st.db_key.clone())
         };
 
         // Attempt 1: database.properties (executed completely outside any lock)
@@ -454,12 +527,21 @@ impl DbManager {
             Ok((host, port, user, pass, db_name, resolved_prop)) => {
                 match Self::try_create_pool_result(&host, port, &user, &pass, &db_name) {
                     Ok(pool) => {
-                        eprintln!(
-                            "[DbManager] Conectado via fonte primária (database.properties): {}:{}/{} (usuário={})",
-                            host, port, db_name, user
-                        );
+                        let was_fallback = self.state.read().sqlite_fallback_active;
+                        if was_fallback {
+                            eprintln!(
+                                "[DbManager] MySQL restabelecido! Retornando automaticamente de SQLite HA para fonte primária (database.properties): {}:{}/{}",
+                                host, port, db_name
+                            );
+                        } else {
+                            eprintln!(
+                                "[DbManager] Conectado via fonte primária (database.properties): {}:{}/{} (usuário={})",
+                                host, port, db_name, user
+                            );
+                        }
                         let mut st = self.state.write();
                         st.pool = Some(pool.clone());
+                        st.sqlite_fallback_active = false;
                         st.db_name = db_name;
                         st.host = host;
                         st.port = port;
@@ -493,12 +575,21 @@ impl DbManager {
             Ok((host, port, user, pass, db_name)) => {
                 match Self::try_create_pool_result(&host, port, &user, &pass, &db_name) {
                     Ok(pool) => {
-                        eprintln!(
-                            "[DbManager] Conectado via fallback (Config/config.json): {}:{}/{} (usuário={})",
-                            host, port, db_name, user
-                        );
+                        let was_fallback = self.state.read().sqlite_fallback_active;
+                        if was_fallback {
+                            eprintln!(
+                                "[DbManager] MySQL restabelecido! Retornando automaticamente de SQLite HA para fallback MySQL (Config/config.json): {}:{}/{}",
+                                host, port, db_name
+                            );
+                        } else {
+                            eprintln!(
+                                "[DbManager] Conectado via fallback (Config/config.json): {}:{}/{} (usuário={})",
+                                host, port, db_name, user
+                            );
+                        }
                         let mut st = self.state.write();
                         st.pool = Some(pool.clone());
+                        st.sqlite_fallback_active = false;
                         st.db_name = db_name;
                         st.host = host;
                         st.port = port;
@@ -526,9 +617,21 @@ impl DbManager {
             "Falha ao conectar no MySQL em ambas as fontes. Tentativa 1 (database.properties): {} | Tentativa 2 (Config/config.json): {}",
             attempt1_err, attempt2_err
         );
+
+        // Attempt 3: Automatic SQLite HA Local Fallback (keeps probing MySQL every RETRY_COOLDOWN for automatic recovery)
+        let sqlite_ok = crate::sqlite_fallback::ensure_initialized(&db_key).is_ok();
         let mut st = self.state.write();
         st.pool = None;
-        st.active_source = "none".to_string();
+        if sqlite_ok {
+            st.sqlite_fallback_active = true;
+            st.active_source = format!(
+                "SQLite HA ({})",
+                crate::sqlite_fallback::sqlite_filename_for_key(&db_key)
+            );
+        } else {
+            st.sqlite_fallback_active = false;
+            st.active_source = "none".to_string();
+        }
         st.last_diagnostic = Some(full_diag);
         st.last_attempt = Some(Instant::now());
         None
@@ -639,8 +742,27 @@ impl DbManager {
             match self.connect_base_server_with_fallback() {
                 Ok(v) => v,
                 Err(e) => {
-                    res.active_source = "none".to_string();
-                    res.error = Some(e);
+                    // Automatic SQLite HA fallback status when MySQL is unreachable
+                    let db_key = snap.db_key.clone();
+                    let (sq_ok, sq_tables, _sq_rows) = crate::sqlite_fallback::get_summary(&db_key);
+                    if sq_ok {
+                        self.mark_sqlite_fallback(Some(e.clone()));
+                        res.active_source = format!(
+                            "SQLite HA ({})",
+                            crate::sqlite_fallback::sqlite_filename_for_key(&db_key)
+                        );
+                        res.connected = true;
+                        res.db_exists = true;
+                        res.tables_exist = sq_tables > 0;
+                        res.table_count = sq_tables;
+                        res.error = Some(format!(
+                            "MySQL offline — operando em fallback automático SQLite HA (reconexão automática ativa). Detalhe: {}",
+                            e
+                        ));
+                    } else {
+                        res.active_source = "none".to_string();
+                        res.error = Some(e);
+                    }
                     return res;
                 }
             };
@@ -913,47 +1035,64 @@ impl DbManager {
     }
 
     /// Ultra-fast summary via `information_schema.TABLES` (~1ms, zero InnoDB full table scans).
-    /// Only queries if pool is already connected (never forces slow reconnects on disabled DBs).
+    /// Automatically probes MySQL recovery and serves local SQLite HA when MySQL is unavailable.
     pub fn get_summary(&self) -> (bool, usize, i64) {
-        let (pool, db_name) = {
+        let pool_opt = self.ensure_connected();
+        let (db_name, db_key, is_sqlite) = {
             let st = self.state.read();
-            match st.pool.clone() {
-                Some(p) => (p, st.db_name.clone()),
-                None => return (false, 0, 0),
-            }
+            (st.db_name.clone(), st.db_key.clone(), st.sqlite_fallback_active)
         };
 
-        let mut conn = match pool.get_conn() {
-            Ok(c) => c,
-            Err(_) => return (false, 0, 0),
-        };
-
-        let safe_db = escape_sql_literal(&db_name);
-        let query = format!(
-            "SELECT COUNT(*), COALESCE(SUM(COALESCE(TABLE_ROWS, 0)), 0) \
-             FROM information_schema.TABLES WHERE TABLE_SCHEMA = '{}'",
-            safe_db
-        );
-        match conn.query_first::<Row, _>(&query) {
-            Ok(Some(row)) => {
-                let tables = row_get_i64(&row, 0).max(0) as usize;
-                let rows = row_get_i64(&row, 1).max(0);
-                (true, tables, rows)
+        if let Some(pool) = pool_opt {
+            if let Ok(mut conn) = pool.get_conn() {
+                let safe_db = escape_sql_literal(&db_name);
+                let query = format!(
+                    "SELECT COUNT(*), COALESCE(SUM(COALESCE(TABLE_ROWS, 0)), 0) \
+                     FROM information_schema.TABLES WHERE TABLE_SCHEMA = '{}'",
+                    safe_db
+                );
+                match conn.query_first::<Row, _>(&query) {
+                    Ok(Some(row)) => {
+                        let tables = row_get_i64(&row, 0).max(0) as usize;
+                        let rows = row_get_i64(&row, 1).max(0);
+                        return (true, tables, rows);
+                    }
+                    Ok(None) => return (true, 0, 0),
+                    Err(e) => {
+                        self.mark_sqlite_fallback(Some(format!("MySQL desconectado: {}", e)));
+                    }
+                }
+            } else {
+                self.mark_sqlite_fallback(Some("Conexão MySQL perdida em execução".to_string()));
             }
-            Ok(None) => (true, 0, 0),
-            Err(_) => (false, 0, 0),
         }
+
+        if is_sqlite || self.is_sqlite_fallback() {
+            return crate::sqlite_fallback::get_summary(&db_key);
+        }
+        (false, 0, 0)
     }
 
-    /// Fast metadata-driven schema inspection (connects lazily on-demand when Database Studio opens).
+    /// Fast metadata-driven schema inspection (connects lazily on-demand when Database Studio opens,
+    /// falling back seamlessly to SQLite HA when MySQL is unavailable).
     pub fn get_all_databases_schema(&self) -> Result<Vec<DatabaseGroup>, String> {
-        let pool = self.ensure_connected().ok_or_else(|| {
-            let st = self.state.read();
-            format!(
-                "Conexão MySQL ({}:{}) não configurada ou inativa.",
-                st.host, st.port
-            )
-        })?;
+        let pool = match self.ensure_connected() {
+            Some(p) => p,
+            None => {
+                let (db_key, is_sq) = {
+                    let st = self.state.read();
+                    (st.db_key.clone(), st.sqlite_fallback_active)
+                };
+                if is_sq {
+                    return crate::sqlite_fallback::get_database_schema(&db_key);
+                }
+                let st = self.state.read();
+                return Err(format!(
+                    "Conexão MySQL ({}:{}) não configurada ou inativa.",
+                    st.host, st.port
+                ));
+            }
+        };
 
         let (db_name, host, port, user) = {
             let st = self.state.read();
@@ -1045,9 +1184,19 @@ impl DbManager {
         _sort_col: Option<&str>,
         _sort_order: Option<&str>,
     ) -> Result<TableDataResult, String> {
-        let pool = self
-            .ensure_connected()
-            .ok_or_else(|| "Conexão MySQL inativa".to_string())?;
+        let pool = match self.ensure_connected() {
+            Some(p) => p,
+            None => {
+                let (db_key, is_sq) = {
+                    let st = self.state.read();
+                    (st.db_key.clone(), st.sqlite_fallback_active)
+                };
+                if is_sq {
+                    return crate::sqlite_fallback::get_table_data(&db_key, table, page, limit);
+                }
+                return Err("Conexão MySQL inativa".to_string());
+            }
+        };
 
         let mut conn = pool
             .get_conn()
@@ -1131,7 +1280,7 @@ impl DbManager {
     ) -> Result<u64, String> {
         let pool = self
             .ensure_connected()
-            .ok_or_else(|| "Conexão MySQL inativa".to_string())?;
+            .ok_or_else(|| "MySQL inativo (modo SQLite HA em somente leitura no Studio até reconciliação)".to_string())?;
 
         let mut conn = pool.get_conn().map_err(|e| e.to_string())?;
 
@@ -1172,7 +1321,7 @@ impl DbManager {
     ) -> Result<usize, String> {
         let pool = self
             .ensure_connected()
-            .ok_or_else(|| "Conexão MySQL inativa".to_string())?;
+            .ok_or_else(|| "MySQL inativo (modo SQLite HA em somente leitura no Studio até reconciliação)".to_string())?;
 
         let mut conn = pool.get_conn().map_err(|e| e.to_string())?;
 
@@ -1222,7 +1371,7 @@ impl DbManager {
     ) -> Result<usize, String> {
         let pool = self
             .ensure_connected()
-            .ok_or_else(|| "Conexão MySQL inativa".to_string())?;
+            .ok_or_else(|| "MySQL inativo (modo SQLite HA em somente leitura no Studio até reconciliação)".to_string())?;
 
         let mut conn = pool.get_conn().map_err(|e| e.to_string())?;
 
@@ -1247,7 +1396,7 @@ impl DbManager {
     pub fn truncate_table(&self, _db_id: Option<&str>, table: &str) -> Result<(), String> {
         let pool = self
             .ensure_connected()
-            .ok_or_else(|| "Conexão MySQL inativa".to_string())?;
+            .ok_or_else(|| "MySQL inativo (modo SQLite HA em somente leitura no Studio até reconciliação)".to_string())?;
 
         let mut conn = pool.get_conn().map_err(|e| e.to_string())?;
         let _ = conn.query_drop("SET FOREIGN_KEY_CHECKS = 0");
@@ -1261,7 +1410,7 @@ impl DbManager {
     pub fn clean_all_tables(&self) -> Result<Vec<String>, String> {
         let pool = self
             .ensure_connected()
-            .ok_or_else(|| "Conexão MySQL inativa".to_string())?;
+            .ok_or_else(|| "MySQL inativo (modo SQLite HA em somente leitura no Studio até reconciliação)".to_string())?;
 
         let mut conn = pool.get_conn().map_err(|e| e.to_string())?;
         let tables: Vec<String> = conn.query("SHOW TABLES").map_err(|e| e.to_string())?;
@@ -1281,9 +1430,19 @@ impl DbManager {
     }
 
     pub fn execute_query(&self, _db_id: Option<&str>, sql: &str) -> Result<QueryResult, String> {
-        let pool = self
-            .ensure_connected()
-            .ok_or_else(|| "Conexão MySQL inativa".to_string())?;
+        let pool = match self.ensure_connected() {
+            Some(p) => p,
+            None => {
+                let (db_key, is_sq) = {
+                    let st = self.state.read();
+                    (st.db_key.clone(), st.sqlite_fallback_active)
+                };
+                if is_sq {
+                    return crate::sqlite_fallback::execute_query(&db_key, sql);
+                }
+                return Err("Conexão MySQL inativa".to_string());
+            }
+        };
 
         let mut conn = pool
             .get_conn()
@@ -1348,12 +1507,24 @@ impl DbManager {
     pub fn get_online_players(&self) -> Vec<OnlinePlayerInfo> {
         let pool = match self.get_pool() {
             Some(p) => p,
-            None => return Vec::new(),
+            None => {
+                let (db_key, is_sq) = {
+                    let st = self.state.read();
+                    (st.db_key.clone(), st.sqlite_fallback_active)
+                };
+                if is_sq {
+                    return crate::sqlite_fallback::get_online_players(&db_key);
+                }
+                return Vec::new();
+            }
         };
 
         let mut conn = match pool.get_conn() {
             Ok(c) => c,
-            Err(_) => return Vec::new(),
+            Err(_) => {
+                let db_key = self.state.read().db_key.clone();
+                return crate::sqlite_fallback::get_online_players(&db_key);
+            }
         };
 
         let query = "SELECT id, name, account_name, player_class, race, exp \
@@ -1412,34 +1583,34 @@ impl DbManagerMulti {
         eager: bool,
     ) -> (HashMap<String, DbManager>, DbManager) {
         let default_db = DatabaseSettings::default();
-        let make = |cfg: &DatabaseSettings| {
+        let make = |key: &str, cfg: &DatabaseSettings| {
             if eager {
-                DbManager::connect_with_fallback(cfg, root_fallback_db, config_json_available)
+                DbManager::connect_with_fallback_key(key, cfg, root_fallback_db, config_json_available)
             } else {
-                DbManager::new_lazy(cfg, root_fallback_db, config_json_available)
+                DbManager::new_lazy_with_key(key, cfg, root_fallback_db, config_json_available)
             }
         };
 
         let mut managers = HashMap::new();
         for (k, v) in databases {
-            managers.insert(k.clone(), make(v));
+            managers.insert(k.clone(), make(k, v));
         }
 
         let gs = managers
             .get("gameforge")
             .or_else(|| managers.get("gs"))
             .cloned()
-            .unwrap_or_else(|| make(databases.get("gs").unwrap_or(&default_db)));
+            .unwrap_or_else(|| make("gameforge", databases.get("gs").unwrap_or(&default_db)));
 
         let ls = managers
             .get("ls")
             .cloned()
-            .unwrap_or_else(|| make(databases.get("ls").unwrap_or(&default_db)));
+            .unwrap_or_else(|| make("ls", databases.get("ls").unwrap_or(&default_db)));
 
         let cs = managers
             .get("cs")
             .cloned()
-            .unwrap_or_else(|| make(databases.get("cs").unwrap_or(&default_db)));
+            .unwrap_or_else(|| make("cs", databases.get("cs").unwrap_or(&default_db)));
 
         managers.entry("gs".to_string()).or_insert_with(|| gs.clone());
         managers.entry("ls".to_string()).or_insert_with(|| ls.clone());
@@ -1551,12 +1722,17 @@ impl DbManagerMulti {
             if let Some(mgr) = map.get(&k) {
                 let st = mgr.state.read();
                 let (label, color) = Self::db_display_meta(&k, &st.db_name);
+                let engine = if st.sqlite_fallback_active {
+                    "SQLite (Fallback HA)".to_string()
+                } else {
+                    "MySQL".to_string()
+                };
                 list.push(DatabaseSummary {
                     id: k,
                     label,
                     color,
-                    is_connected: st.pool.is_some(),
-                    engine: "MySQL".to_string(),
+                    is_connected: st.pool.is_some() || st.sqlite_fallback_active,
+                    engine,
                     host: st.host.clone(),
                     port: st.port,
                     db_name: st.db_name.clone(),
@@ -1615,6 +1791,7 @@ impl DbManagerMulti {
         let mut list = Vec::with_capacity(entries.len());
         for (k, mgr) in entries {
             let (connected, tables, rows) = mgr.get_summary();
+            let engine = mgr.engine_name();
             let st = mgr.state.read();
             let (label, color) = Self::db_display_meta(&k, &st.db_name);
             list.push(DatabaseSummary {
@@ -1622,7 +1799,7 @@ impl DbManagerMulti {
                 label,
                 color,
                 is_connected: connected,
-                engine: "MySQL".to_string(),
+                engine,
                 host: st.host.clone(),
                 port: st.port,
                 db_name: st.db_name.clone(),
@@ -1795,7 +1972,7 @@ impl DbManagerMulti {
             if !seen_dbs.insert(schema) {
                 continue;
             }
-            if mgr.ensure_connected().is_some() {
+            if mgr.ensure_connected().is_some() || mgr.is_sqlite_fallback() {
                 merged.extend(mgr.get_online_players());
             }
         }
@@ -1893,9 +2070,58 @@ impl DbManagerMulti {
         self.resolve_mgr(Some("ls"))
     }
 
+    /// Prepares local SQLite HA databases (`Config/sqlite_ha/*.db`) and registers all enabled
+    /// GameServer GSIDs into `auth_security.db` so servers boot seamlessly when MySQL is offline.
+    fn prepare_sqlite_fallback_orchestration(
+        &self,
+        config: &RootConfig,
+        reason: &str,
+        log_center: &crate::logs::LogCenter,
+    ) -> Result<(), String> {
+        let log_info = |msg: &str| {
+            println!("{}", msg);
+            log_center.push("launcher", msg);
+        };
+        log_info(&format!(
+            "[DATABASE] MySQL remoto/LAN indisponível ({}). Ativando failover automático para SQLite HA local (Config/sqlite_ha/)...",
+            reason
+        ));
+
+        let mut gsid_entries: Vec<(u32, String)> = Vec::new();
+        for srv_key in config.enabled_gameserver_keys() {
+            if let Some(srv_cfg) = config.servers.get(&srv_key) {
+                if let Some(gsid) = srv_cfg.gsid {
+                    let pw = Self::read_gameserver_login_password(&srv_cfg.working_dir);
+                    gsid_entries.push((gsid, pw));
+                }
+            }
+        }
+
+        if config.servers.get("chat").map(|s| s.enabled).unwrap_or(true) {
+            crate::sqlite_fallback::ensure_initialized("cs")?;
+            self.resolve_mgr(Some("cs")).mark_sqlite_fallback(Some(reason.to_string()));
+        }
+        if config.servers.get("login").map(|s| s.enabled).unwrap_or(true) {
+            crate::sqlite_fallback::ensure_initialized("ls")?;
+            crate::sqlite_fallback::ensure_loginserver_gameservers(&gsid_entries)?;
+            self.resolve_mgr(Some("ls")).mark_sqlite_fallback(Some(reason.to_string()));
+        }
+        for srv_key in config.enabled_gameserver_keys() {
+            let db_key = config.resolve_server_db_key(&srv_key);
+            crate::sqlite_fallback::ensure_initialized(&db_key)?;
+            self.resolve_mgr(Some(&db_key)).mark_sqlite_fallback(Some(reason.to_string()));
+        }
+
+        self.invalidate_summary_cache();
+        log_info("[DATABASE] Modo SQLite HA (Fallback) pronto! Todos os servidores podem iniciar normalmente e retornarão ao MySQL automaticamente quando reconectado.");
+        log_info("<STATUS> DATABASE INITIALIZATION COMPLETED");
+        Ok(())
+    }
+
     /// Automated and intelligent multi-GameServer database orchestration system.
     /// Dynamically reads ALL enabled servers from `Config/config.json` (1, 2, 3, or N GameServers),
     /// creates missing schemas/tables, applies migrations, and registers every enabled GSID in LoginServer.
+    /// Automatically falls back to local SQLite HA (`Config/sqlite_ha/`) whenever MySQL is unreachable.
     pub fn prepare_databases_orchestration(
         &self,
         config: &RootConfig,
@@ -1906,15 +2132,16 @@ impl DbManagerMulti {
             log_center.push("launcher", msg);
         };
 
-        log_info("[DATABASE] Verificando conexão (prioridade: database.properties -> fallback Config/config.json)...");
+        log_info("[DATABASE] Verificando conexão (prioridade: database.properties -> Config/config.json -> SQLite HA)...");
 
         let primary_mgr = self.pick_base_manager(config);
         let (mut base_conn, active_host, active_port, active_user, _active_pass, _active_db, active_source) =
-            primary_mgr.connect_base_server_with_fallback().map_err(|e| {
-                let err = format!("[DATABASE] {}", e);
-                log_info(&err);
-                err
-            })?;
+            match primary_mgr.connect_base_server_with_fallback() {
+                Ok(v) => v,
+                Err(e) => {
+                    return self.prepare_sqlite_fallback_orchestration(config, &e, log_center);
+                }
+            };
 
         log_info(&format!(
             "[DATABASE] Conexão estabelecida via {} ({}:{}, usuário={}).",
@@ -1963,8 +2190,8 @@ impl DbManagerMulti {
     }
 
     /// Ensures a single server's database (and LoginServer GSID registration for GameServers)
-    /// is ready before manual start from the UI, so toggling `enabled: true` in `config.json`
-    /// never requires any extra manual step.
+    /// is ready before manual start from the UI. Automatically falls back to local SQLite HA
+    /// if MySQL is unreachable so servers never fail to boot offline.
     pub fn ensure_server_db_ready(
         &self,
         srv_key: &str,
@@ -1973,7 +2200,33 @@ impl DbManagerMulti {
     ) -> Result<(), String> {
         let db_key = config.resolve_server_db_key(srv_key);
         let mgr = self.resolve_mgr(Some(&db_key));
-        let (mut base_conn, _, _, _, _, _, _) = mgr.connect_base_server_with_fallback()?;
+        let (mut base_conn, _, _, _, _, _, _) = match mgr.connect_base_server_with_fallback() {
+            Ok(v) => v,
+            Err(e) => {
+                crate::sqlite_fallback::ensure_initialized(&db_key)?;
+                mgr.mark_sqlite_fallback(Some(e.clone()));
+                if srv_key == "login" || config.servers.get(srv_key).map(|s| s.is_gameserver(srv_key)).unwrap_or(false) {
+                    let mut gsid_entries = Vec::new();
+                    for gk in config.enabled_gameserver_keys() {
+                        if let Some(sc) = config.servers.get(&gk) {
+                            if let Some(gsid) = sc.gsid {
+                                gsid_entries.push((gsid, Self::read_gameserver_login_password(&sc.working_dir)));
+                            }
+                        }
+                    }
+                    let _ = crate::sqlite_fallback::ensure_loginserver_gameservers(&gsid_entries);
+                }
+                log_center.push(
+                    srv_key,
+                    &format!(
+                        "[DATABASE] MySQL indisponível ({}) — iniciando {} em modo SQLite HA local com reconexão automática.",
+                        e, srv_key
+                    ),
+                );
+                self.invalidate_summary_cache();
+                return Ok(());
+            }
+        };
 
         if srv_key == "chat" {
             self.prepare_single_db(&mut base_conn, &mgr, "ChatServer", "cs", log_center)?;
@@ -2335,11 +2588,13 @@ database.password = LostAcademyGroup
     }
 
     #[test]
-    fn connect_with_fallback_reports_both_attempts_when_config_json_missing() {
+    fn connect_with_fallback_reports_both_attempts_and_activates_sqlite_ha_when_mysql_unavailable() {
         let mut cfg = DatabaseSettings::default();
         cfg.properties_file = "nonexistent_dir/database.properties".to_string();
         let mgr = DbManager::connect_with_fallback(&cfg, None, false);
-        assert_eq!(mgr.active_source(), "none");
+        assert!(mgr.is_sqlite_fallback());
+        assert!(mgr.active_source().starts_with("SQLite HA"));
+        assert_eq!(mgr.engine_name(), "SQLite (Fallback HA)");
         let diag = mgr.last_diagnostic().unwrap_or_default();
         assert!(diag.contains("Tentativa 1"));
         assert!(diag.contains("Tentativa 2"));

@@ -80,6 +80,8 @@ public class CraftService {
 					return false;
 				}
 			});
+		com.aionemu.gameserver.services.player.BattlePassService.getInstance().onCraftItem(
+			player, productItemId, recipetemplate.getQuantity());
 
 		if (LoggingConfig.LOG_CRAFT) {
 			ItemTemplate itemTemplate = DataManager.ITEM_DATA.getItemTemplate(productItemId);

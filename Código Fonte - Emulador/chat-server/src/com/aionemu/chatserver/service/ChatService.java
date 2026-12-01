@@ -46,13 +46,22 @@ public class ChatService {
 	}
 
 	public ChatClient registerPlayer(byte gameServerId, int playerId, String accName, String nick, Race race, byte accessLevel) throws NoSuchAlgorithmException {
+		long key = makePlayerKey(gameServerId, playerId);
+		ChatClient existing = players.get(key);
+		if (existing != null && existing.getChannelHandler() == null
+			&& existing.getAccountName().equalsIgnoreCase(accName)
+			&& existing.getName().equals(nick)) {
+			// Cliente reenvia CM_CHAT_AUTH a cada 10s durante telas de carregamento lentas;
+			// reutilizar o token pendente evita token mismatch quando a conexao TCP conclui.
+			return existing;
+		}
 		MessageDigest md = MessageDigest.getInstance("SHA-256");
 		md.reset();
 		md.update(accName.getBytes(StandardCharsets.UTF_8), 0, accName.length());
 		byte[] accountToken = md.digest();
 		byte[] token = generateToken(accountToken);
 		ChatClient chatClient = new ChatClient(gameServerId, playerId, token, accName, nick, race, accessLevel);
-		players.put(makePlayerKey(gameServerId, playerId), chatClient);
+		players.put(key, chatClient);
 		log.info("Registered chat player {} (id={}, GS #{})", nick, playerId, gameServerId);
 		return chatClient;
 	}
@@ -140,7 +149,7 @@ public class ChatService {
 			if (chatClient.getChannelHandler() != null)
 				chatClient.getChannelHandler().close();
 			else
-				log.warn("Received logout event without client authentication for player {}", playerId);
+				log.debug("Received logout event before chat channel auth for player {}", playerId);
 		}
 	}
 

@@ -11,16 +11,19 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ScheduledFuture;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.aionemu.gameserver.configs.main.DaevaPassConfig;
 import com.aionemu.gameserver.dao.DaevaPassDAO;
 import com.aionemu.gameserver.dao.DaevaPassDAO.MissionDef;
 import com.aionemu.gameserver.dao.DaevaPassDAO.RewardDef;
 import com.aionemu.gameserver.dao.DaevaPassDAO.SeasonDef;
+import com.aionemu.gameserver.dao.DaevaPassDAO.SeasonState;
 import com.aionemu.gameserver.dao.PlayerBattlePassDAO;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
@@ -31,6 +34,7 @@ import com.aionemu.gameserver.model.gameobjects.player.battlePass.BattleQuestSta
 import com.aionemu.gameserver.model.items.ItemId;
 import com.aionemu.gameserver.model.templates.battle_pass.BattlePassAction;
 import com.aionemu.gameserver.model.templates.battle_pass.BattleQuestType;
+import com.aionemu.gameserver.model.templates.npc.NpcTemplateType;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_DAEVAPASS_SYNC;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.network.aion.serverpackets.S_BATTLEPASS_LIST;
@@ -39,26 +43,42 @@ import com.aionemu.gameserver.network.aion.serverpackets.S_CLEAR_ACHIEVEMENT_EVE
 import com.aionemu.gameserver.network.aion.serverpackets.S_CREATE_ACHIEVEMENT_EVENT;
 import com.aionemu.gameserver.network.aion.serverpackets.S_PROGRESS_ACHIEVEMENT;
 import com.aionemu.gameserver.network.aion.serverpackets.S_REWARD_ACHIEVEMENT_EVENT_RESULT;
+import com.aionemu.gameserver.services.DuelService;
 import com.aionemu.gameserver.services.item.ItemPacketService.ItemUpdateType;
 import com.aionemu.gameserver.services.item.ItemService;
+import com.aionemu.gameserver.services.player.DaevaPassGenerator.GeneratedSeason;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 import com.aionemu.gameserver.utils.idfactory.IDFactory;
 import com.aionemu.gameserver.world.World;
 
 /**
- * Definitive Database-Driven Daeva Pass Service (unified across GameForge, Remake & Battle Royale):
+ * Unified Daeva Pass Service (Standard Pass ONLY, automatic 30-day rolling seasons):
  * <ul>
- *   <li>Always active & unlocked from Level 1 with zero VIP/Premium distinction.</li>
- *   <li>Loads all seasons, categorized missions (DAILY / WEEKLY / SEASON), and Kinah + Quna reward tiers from MySQL.</li>
- *   <li>Live-tracks online minutes, monster kills, map-specific hunts, Kinah/Quna spending, PvP kill streaks, and timed kill bursts.</li>
- *   <li>Synchronizes client memory tables & localized ENG/BRA strings via {@link SM_DAEVAPASS_SYNC}.</li>
- *   <li>Uses batched JDBC persistence so first-time player initialization completes in &lt;15ms.</li>
+ *   <li>Only ONE pass exists: Standard Pass ({@code season_id = 2027}). Return/Novice passes are permanently removed.</li>
+ *   <li>Unlock Premium is permanently unlocked for ALL players at Level 1 with zero purchase/VIP requirements.</li>
+ *   <li>Automatically manages 30-day season cycles, regenerating mutually exclusive Kinah-only / Quna-only reward tiers,
+ *       randomized Daily/Weekly missions, and exclusively PvP Season missions.</li>
+ *   <li>Strict verified event hooks and anti-exploit guards: Aion Look purchases, player trades, warehouse/mail transfers,
+ *       duels, same-account kills, and repeated victim farming NEVER progress unrelated or PvP missions.</li>
  * </ul>
  */
 public class BattlePassService {
 
 	private static final Logger log = LoggerFactory.getLogger(BattlePassService.class);
+
+	/** Anchor timestamp (2024-01-01 00:00:00 UTC) for consistent 30-day cycles across restarts. */
+	private static final long SEASON_ANCHOR_SEC = 1704067200L;
+	private static final long MAP_ENTER_COOLDOWN_MS = 30_000L;
+
+	public enum AcquisitionSource {
+		MONSTER_DROP,
+		NPC_MERCHANT,
+		CRAFT,
+		GATHER,
+		QUEST,
+		BR_LOOT
+	}
 
 	private final List<SeasonDef> seasons = new ArrayList<>();
 	private final Map<Integer, SeasonDef> seasonsById = new LinkedHashMap<>();
@@ -69,10 +89,14 @@ public class BattlePassService {
 	private final Map<Integer, RewardDef> rewardsById = new LinkedHashMap<>();
 	private final Map<Integer, List<RewardDef>> rewardsBySeason = new ConcurrentHashMap<>();
 
-	// Live transient trackers (cleaned up on logout)
+	// Live transient anti-exploit and progress trackers (cleaned up on logout & season rollover)
 	private final Map<Integer, Integer> playerKillStreaks = new ConcurrentHashMap<>();
 	private final Map<String, Deque<Long>> slidingKillWindows = new ConcurrentHashMap<>();
+	private final Map<String, Set<Integer>> uniquePvpVictims = new ConcurrentHashMap<>();
+	private final Map<String, Long> pvpAntiFeedCooldowns = new ConcurrentHashMap<>();
+	private final Map<String, Long> mapEnterCooldowns = new ConcurrentHashMap<>();
 
+	private volatile long activeCycleIndex = -1L;
 	private volatile long passStartSec;
 	private volatile long missionEndSec;
 	private volatile long rewardTimeSec;
@@ -84,11 +108,11 @@ public class BattlePassService {
 
 	public void init() {
 		DaevaPassDAO.ensureTables();
-		reloadFromDatabase();
-		initSeasonAndResetTimes();
+		checkAndRolloverSeasonIfNeeded(false);
+		refreshDailyAndWeeklyResetWindows();
 		startOnlineTicker();
-		log.info("BattlePassService initialized from DB: {} seasons, {} missions, {} reward tiers (100% unlocked from Lv 1).",
-			seasons.size(), missions.size(), rewards.size());
+		log.info("BattlePassService initialized: cycle={}, {} season (Standard Pass), {} missions, {} reward tiers (100% unlocked).",
+			activeCycleIndex, seasons.size(), missions.size(), rewards.size());
 	}
 
 	public synchronized void reloadFromDatabase() {
@@ -102,6 +126,9 @@ public class BattlePassService {
 		rewardsBySeason.clear();
 
 		for (SeasonDef s : DaevaPassDAO.loadSeasons()) {
+			if (s.seasonId() != DaevaPassGenerator.STANDARD_SEASON_ID) {
+				continue;
+			}
 			seasons.add(s);
 			seasonsById.put(s.seasonId(), s);
 		}
@@ -123,12 +150,123 @@ public class BattlePassService {
 		}
 	}
 
+	public synchronized boolean checkAndRolloverSeasonIfNeeded(boolean notifyOnlinePlayers) {
+		long nowSec = System.currentTimeMillis() / 1000L;
+		long durationDays = Math.max(1L, DaevaPassConfig.SEASON_DURATION_DAYS);
+		long cycleSec = durationDays * 86400L;
+		long elapsed = Math.max(0L, nowSec - SEASON_ANCHOR_SEC);
+		long currentCycle = elapsed / cycleSec;
+		long cycleStart = SEASON_ANCHOR_SEC + currentCycle * cycleSec;
+		long cycleEnd = cycleStart + cycleSec;
+
+		SeasonState persisted = DaevaPassDAO.loadSeasonState();
+		reloadFromDatabase();
+
+		boolean validData = DaevaPassGenerator.isValidSeasonConfig(
+			seasons,
+			rewards,
+			missions,
+			DaevaPassConfig.REWARD_KINAH_MIN,
+			DaevaPassConfig.REWARD_KINAH_MAX,
+			DaevaPassConfig.REWARD_QUNA_MIN,
+			DaevaPassConfig.REWARD_QUNA_MAX
+		);
+
+		boolean needsRollover = (persisted == null)
+			|| (persisted.cycleIndex() != currentCycle)
+			|| (nowSec >= persisted.endSec())
+			|| !validData;
+
+		if (needsRollover) {
+			GeneratedSeason generated = DaevaPassGenerator.generate(
+				currentCycle, cycleStart, cycleEnd, DaevaPassConfig.isBattleRoyaleMode()
+			);
+			boolean saved = DaevaPassDAO.saveGeneratedSeason(
+				generated.state(),
+				generated.season(),
+				generated.rewards(),
+				generated.missions(),
+				true
+			);
+			if (saved) {
+				reloadFromDatabase();
+				clearAllTransientTrackers();
+				applySeasonTimestamps(generated.state().cycleIndex(), generated.state().startSec(), generated.state().endSec());
+				log.info("Daeva Pass auto-generated new 30-day Standard Pass season: cycle={}, seed={}, rewards={}, missions={} (mode={}).",
+					currentCycle, generated.state().seed(), rewards.size(), missions.size(), DaevaPassConfig.MODE);
+				if (notifyOnlinePlayers) {
+					refreshDailyAndWeeklyResetWindows();
+					for (Player p : World.getInstance().getAllPlayers()) {
+						if (p != null && p.isOnline() && p.isSpawned()) {
+							onEnterWorld(p);
+						}
+					}
+				}
+				return true;
+			}
+			// Fallback to in-memory generated season if DB temporarily rejected write
+			applyInMemorySeason(generated);
+			return true;
+		}
+
+		applySeasonTimestamps(persisted.cycleIndex(), persisted.startSec(), persisted.endSec());
+		return false;
+	}
+
+	private void applyInMemorySeason(GeneratedSeason generated) {
+		seasons.clear();
+		seasonsById.clear();
+		missions.clear();
+		missionsByEventId.clear();
+		missionsBySeason.clear();
+		rewards.clear();
+		rewardsById.clear();
+		rewardsBySeason.clear();
+
+		seasons.add(generated.season());
+		seasonsById.put(generated.season().seasonId(), generated.season());
+		for (MissionDef m : generated.missions()) {
+			missions.add(m);
+			missionsByEventId.put(m.eventId(), m);
+			missionsBySeason.computeIfAbsent(m.seasonId(), k -> new ArrayList<>()).add(m);
+		}
+		for (RewardDef r : generated.rewards()) {
+			rewards.add(r);
+			rewardsById.put(r.rewardId(), r);
+			rewardsBySeason.computeIfAbsent(r.seasonId(), k -> new ArrayList<>()).add(r);
+		}
+		applySeasonTimestamps(generated.state().cycleIndex(), generated.state().startSec(), generated.state().endSec());
+	}
+
+	private void applySeasonTimestamps(long cycleIndex, long startSec, long endSec) {
+		this.activeCycleIndex = cycleIndex;
+		this.passStartSec = startSec;
+		this.missionEndSec = endSec - 3600L;
+		this.rewardTimeSec = endSec - 600L;
+		this.passEndSec = endSec;
+	}
+
+	private void clearAllTransientTrackers() {
+		playerKillStreaks.clear();
+		slidingKillWindows.clear();
+		uniquePvpVictims.clear();
+		pvpAntiFeedCooldowns.clear();
+		mapEnterCooldowns.clear();
+	}
+
 	private void startOnlineTicker() {
 		if (onlineTickerTask != null) {
 			onlineTickerTask.cancel(false);
 		}
 		onlineTickerTask = ThreadPoolManager.getInstance().scheduleAtFixedRate(() -> {
 			try {
+				long nowSec = System.currentTimeMillis() / 1000L;
+				if (passEndSec > 0L && nowSec >= passEndSec) {
+					checkAndRolloverSeasonIfNeeded(true);
+				}
+				if (dailyResetEnd != null && System.currentTimeMillis() >= dailyResetEnd.getTime()) {
+					onRestart();
+				}
 				for (Player p : World.getInstance().getAllPlayers()) {
 					if (p != null && p.isOnline() && p.isSpawned()) {
 						onOnlineMinute(p);
@@ -140,24 +278,11 @@ public class BattlePassService {
 		}, 60_000L, 60_000L);
 	}
 
-	private void initSeasonAndResetTimes() {
+	private void refreshDailyAndWeeklyResetWindows() {
 		long nowMs = System.currentTimeMillis();
-		long nowSec = nowMs / 1000L;
-		// Rolling 30-day cycle anchored safely so active window NEVER expires
-		long cycleSec = 30L * 24L * 3600L;
-		long anchorSec = 1704067200L; // 2024-01-01 00:00:00 UTC
-		long elapsed = Math.max(0L, nowSec - anchorSec);
-		long cycleStart = anchorSec + (elapsed / cycleSec) * cycleSec;
-		long cycleEnd = cycleStart + cycleSec;
-
-		this.passStartSec = cycleStart;
-		this.missionEndSec = cycleEnd - 3600L;
-		this.rewardTimeSec = cycleEnd - 600L;
-		this.passEndSec = cycleEnd;
-
 		this.resetStart = new Timestamp(nowMs);
 
-		// Daily reset at 09:00 tomorrow
+		// Daily reset at 09:00 next occurrence
 		Calendar calDaily = Calendar.getInstance();
 		calDaily.setTimeInMillis(nowMs);
 		calDaily.add(Calendar.DAY_OF_MONTH, 1);
@@ -256,7 +381,6 @@ public class BattlePassService {
 			}
 		}
 
-		// Batched DB persistence (<15ms even for brand new characters)
 		if (!newSeasons.isEmpty()) {
 			PlayerBattlePassDAO.storeSeasonsBatch(player, newSeasons);
 		}
@@ -267,7 +391,7 @@ public class BattlePassService {
 			PlayerBattlePassDAO.storeQuestsBatch(player, newQuests);
 		}
 
-		// Push client table & L10n sync BEFORE sending active quests & season list
+		// Sync client table definitions & localized titles/descriptions BEFORE sending progress packets
 		sendClientSync(player);
 		PacketSendUtility.sendPacket(player, new S_CLEAR_ACHIEVEMENT_EVENT());
 		sendAchievementsChunked(player);
@@ -311,7 +435,6 @@ public class BattlePassService {
 		}
 		String lang = player.getClientLanguage();
 
-		// Chunk strictly under 6,000 bytes (client hard packet buffer limit = 8,192 bytes)
 		for (int i = 0; i < seasonSnap.size(); i += MAX_SYNC_SEASONS_PER_PACKET) {
 			int to = Math.min(seasonSnap.size(), i + MAX_SYNC_SEASONS_PER_PACKET);
 			PacketSendUtility.sendPacket(player, new SM_DAEVAPASS_SYNC(
@@ -331,7 +454,7 @@ public class BattlePassService {
 		}
 
 		List<MissionDef> missionChunk = new ArrayList<>();
-		int chunkBytes = 16; // packet header + proto + 3 counts
+		int chunkBytes = 16;
 		for (MissionDef m : missionSnap) {
 			String t = m.titleFor(lang);
 			String d = m.descFor(lang);
@@ -365,32 +488,139 @@ public class BattlePassService {
 		playerKillStreaks.remove(pid);
 		String prefix = pid + ":";
 		slidingKillWindows.keySet().removeIf(k -> k.startsWith(prefix));
+		uniquePvpVictims.keySet().removeIf(k -> k.startsWith(prefix));
+		mapEnterCooldowns.keySet().removeIf(k -> k.startsWith(prefix));
 	}
 
-	// ==================== LIVE MISSION TRACKERS ====================
+	// ==================== VERIFIED GAMEPLAY & PvP EVENT HOOKS ====================
 
 	public void onOnlineMinute(Player player) {
-		progressCumulative(player, "ONLINE_MINUTES", 1, 0);
+		if (player == null || !player.isOnline() || !player.isSpawned()) {
+			return;
+		}
+		progressCumulative(player, "ONLINE_MINUTES", 1, 0, 0);
 	}
 
 	public void onKillNpc(Player player, Npc npc) {
-		if (player == null || npc == null) {
+		if (player == null || npc == null || npc.getObjectTemplate() == null) {
+			return;
+		}
+		NpcTemplateType tt = npc.getObjectTemplate().getNpcTemplateType();
+		if (tt == NpcTemplateType.SUMMON_PET || tt == NpcTemplateType.HOUSING || tt == NpcTemplateType.FLAG) {
+			return;
+		}
+		if (!player.isEnemy(npc) && tt != NpcTemplateType.MONSTER && tt != NpcTemplateType.RAID_MONSTER) {
 			return;
 		}
 		int mapId = player.getWorldId();
-		progressCumulative(player, "KILL_MOBS", 1, mapId);
+		progressCumulative(player, "KILL_MOBS", 1, mapId, 0);
+		progressCumulative(player, "KILL_MOBS_MAP", 1, mapId, 0);
 		progressSlidingWindow(player, "FAST_KILL_MOBS", mapId);
+	}
+
+	public void onEnterMap(Player player, int mapId) {
+		if (player == null || mapId <= 0 || !player.isOnline()) {
+			return;
+		}
+		long nowMs = System.currentTimeMillis();
+		String key = player.getObjectId() + ":" + mapId;
+		Long last = mapEnterCooldowns.get(key);
+		if (last != null && (nowMs - last) < MAP_ENTER_COOLDOWN_MS) {
+			return;
+		}
+		mapEnterCooldowns.put(key, nowMs);
+		progressCumulative(player, "ENTER_MAP", 1, mapId, 0);
+	}
+
+	public void onNpcMerchantBuy(Player player, int itemId, long count) {
+		if (player == null || itemId <= 0 || count <= 0L) {
+			return;
+		}
+		int units = (int) Math.min(1000L, count);
+		progressCumulative(player, "NPC_BUY", units, player.getWorldId(), 0);
+		onAcquireItem(player, itemId, units, AcquisitionSource.NPC_MERCHANT);
+	}
+
+	/**
+	 * Strictly gated item-acquisition tracker.
+	 * MUST ONLY be called from verified gameplay sources (monster drops, NPC merchants, crafting,
+	 * gathering, quest rewards, BR corpse loot) — NEVER from Aion Look Shop, trades, broker, warehouse, or mail.
+	 */
+	public void onAcquireItem(Player player, int itemId, long count, AcquisitionSource source) {
+		if (player == null || itemId <= 0 || count <= 0L || source == null) {
+			return;
+		}
+		int units = (int) Math.min(1000L, count);
+		progressCumulative(player, "ACQUIRE_ITEM", units, player.getWorldId(), itemId);
+	}
+
+	public void onCraftItem(Player player, int productItemId, long count) {
+		if (player == null || productItemId <= 0 || count <= 0L) {
+			return;
+		}
+		progressCumulative(player, "CRAFT_ITEMS", 1, player.getWorldId(), 0);
+		onAcquireItem(player, productItemId, count, AcquisitionSource.CRAFT);
+	}
+
+	public void onGatherNode(Player player) {
+		if (player == null) {
+			return;
+		}
+		progressCumulative(player, "GATHER_NODES", 1, player.getWorldId(), 0);
+	}
+
+	public void onBrMatchPlayed(Player player) {
+		if (player == null) {
+			return;
+		}
+		progressCumulative(player, "BR_PLAY_MATCH", 1, player.getWorldId(), 0);
+	}
+
+	public void onBrTopFinish(Player player, int placement) {
+		if (player == null || placement < 1 || placement > 5) {
+			return;
+		}
+		progressCumulative(player, "BR_TOP_FINISH", 1, player.getWorldId(), 0);
 	}
 
 	public void onKillPlayer(Player killer, Player victim) {
 		if (killer == null || victim == null || killer.getObjectId() == victim.getObjectId()) {
 			return;
 		}
+		if (DuelService.getInstance().isDueling(killer) || DuelService.getInstance().isDueling(victim)) {
+			return;
+		}
+		if (killer.getAccount() != null && victim.getAccount() != null
+			&& killer.getAccount().getId() == victim.getAccount().getId()) {
+			return; // Anti-exploit: same-account kill feeding blocked
+		}
+		if (killer.getCurrentTeam() != null && killer.getCurrentTeam() == victim.getCurrentTeam()) {
+			return; // Anti-exploit: same-team kill blocked
+		}
+		if (!DaevaPassConfig.isBattleRoyaleMode() && killer.getRace() == victim.getRace()) {
+			return; // Standard servers: PvP requires opposing faction
+		}
+
+		long nowMs = System.currentTimeMillis();
+		long cooldownMs = Math.max(0L, DaevaPassConfig.PVP_ANTIFEED_COOLDOWN_SEC) * 1000L;
+		String feedKey = killer.getObjectId() + ":" + victim.getObjectId();
+		if (cooldownMs > 0L) {
+			Long lastKill = pvpAntiFeedCooldowns.get(feedKey);
+			if (lastKill != null && (nowMs - lastKill) < cooldownMs) {
+				return; // Anti-feed cooldown active for this killer->victim pair
+			}
+			pvpAntiFeedCooldowns.put(feedKey, nowMs);
+		}
+
 		int mapId = killer.getWorldId();
 		int streak = playerKillStreaks.merge(killer.getObjectId(), 1, Integer::sum);
+
+		progressCumulative(killer, "PVP_TOTAL_KILLS", 1, mapId, 0);
+		progressCumulative(killer, "PVP_KILLS_MAP", 1, mapId, 0);
 		progressStreak(killer, streak, mapId);
-		progressSlidingWindow(killer, "KILL_PLAYERS_WINDOW", mapId);
-		progressSlidingWindow(killer, "FAST_KILL_PLAYERS", mapId);
+		progressSlidingWindow(killer, "PVP_TIMED_HUNT", mapId);
+		progressSlidingWindow(killer, "PVP_FAST_KILL_WINDOW", mapId);
+		progressUniqueVictim(killer, victim.getObjectId(), mapId);
 	}
 
 	public void onPlayerDeath(Player victim) {
@@ -400,36 +630,17 @@ public class BattlePassService {
 		playerKillStreaks.remove(victim.getObjectId());
 	}
 
-	public void onSpendKinah(Player player, long amount) {
-		if (player == null || amount <= 0) {
-			return;
-		}
-		int delta = (int) Math.min(Integer.MAX_VALUE, amount);
-		progressCumulative(player, "SPEND_KINAH", delta, 0);
-	}
-
-	public void onSpendQuna(Player player, long amount) {
-		if (player == null || amount <= 0) {
-			return;
-		}
-		int delta = (int) Math.min(Integer.MAX_VALUE, amount);
-		progressCumulative(player, "SPEND_QUNA", delta, 0);
-	}
-
-	// Legacy compatibility shims
+	// Legacy compatibility shims (explicitly no-ops; shop/currency spending NEVER progresses missions)
 	public void onUpdateBattlePassMission(Player player, int value, int count, BattlePassAction type) {
-		// Handled by DB mission hooks above
 	}
 
 	public void onEnchant(Player player, int enchantLevel) {
-		// No-op (missions are DB-driven)
 	}
 
 	public void onWinAp(Player player, int ap) {
-		// No-op (missions are DB-driven)
 	}
 
-	private void progressCumulative(Player player, String missionType, int delta, int currentMapId) {
+	private void progressCumulative(Player player, String missionType, int delta, int currentMapId, int acquiredItemId) {
 		if (player == null || player.getPlayerBattlePass() == null || delta <= 0) {
 			return;
 		}
@@ -445,6 +656,9 @@ public class BattlePassService {
 				continue;
 			}
 			if (def.mapId() > 0 && def.mapId() != currentMapId) {
+				continue;
+			}
+			if (def.targetItemId() > 0 && def.targetItemId() != acquiredItemId) {
 				continue;
 			}
 			long next = (long) quest.getStep() + delta;
@@ -475,7 +689,7 @@ public class BattlePassService {
 				continue;
 			}
 			MissionDef def = missionsByEventId.get(quest.getId());
-			if (def == null || !"KILL_STREAK".equals(def.missionType())) {
+			if (def == null || !"PVP_KILL_STREAK".equals(def.missionType())) {
 				continue;
 			}
 			if (def.mapId() > 0 && def.mapId() != currentMapId) {
@@ -534,6 +748,45 @@ public class BattlePassService {
 				if (clamped >= def.targetCount()) {
 					finished.add(quest);
 					slidingKillWindows.remove(key);
+				} else {
+					updated.add(quest);
+				}
+			}
+		}
+
+		flushProgress(player, updated, finished);
+	}
+
+	private void progressUniqueVictim(Player player, int victimObjectId, int currentMapId) {
+		if (player == null || player.getPlayerBattlePass() == null || victimObjectId <= 0) {
+			return;
+		}
+		int pid = player.getObjectId();
+		List<BattlePassQuest> updated = new ArrayList<>();
+		List<BattlePassQuest> finished = new ArrayList<>();
+
+		for (BattlePassQuest quest : player.getPlayerBattlePass().getBattlePassQuest().values()) {
+			if (quest.getState() != BattleQuestState.START) {
+				continue;
+			}
+			MissionDef def = missionsByEventId.get(quest.getId());
+			if (def == null || !"PVP_UNIQUE_VICTIMS".equals(def.missionType())) {
+				continue;
+			}
+			if (def.mapId() > 0 && def.mapId() != currentMapId) {
+				continue;
+			}
+			String key = pid + ":" + def.eventId();
+			Set<Integer> victims = uniquePvpVictims.computeIfAbsent(key, k -> ConcurrentHashMap.newKeySet());
+			if (!victims.add(victimObjectId)) {
+				continue; // Already eliminated this rival
+			}
+			int clamped = Math.min(def.targetCount(), Math.max(quest.getStep() + 1, victims.size()));
+			if (clamped != quest.getStep()) {
+				quest.setStep(clamped);
+				if (clamped >= def.targetCount()) {
+					finished.add(quest);
+					uniquePvpVictims.remove(key);
 				} else {
 					updated.add(quest);
 				}
@@ -603,76 +856,78 @@ public class BattlePassService {
 	}
 
 	/**
-	 * Claims Daeva Pass rewards for a season.
-	 * ALWAYS grants BOTH Basic and Unlocked (Advanced) tracks to EVERY player (zero VIP distinction).
+	 * Claims Standard Pass rewards for a player under a strict per-player synchronization lock
+	 * to prevent double-claim race conditions. ALWAYS grants both Basic and Unlocked tracks
+	 * (Unlock Premium is permanently active for every player).
 	 */
 	public void onGetReward(Player player, int passId, boolean getAll, int targetLevel) {
-		if (player == null || player.getPlayerBattlePass() == null) {
+		if (player == null || player.getPlayerBattlePass() == null || passId != DaevaPassGenerator.STANDARD_SEASON_ID) {
 			return;
 		}
-		BattlePassSeason season = player.getPlayerBattlePass().getBattlePassSeason().get(passId);
-		if (season == null) {
-			return;
-		}
-
-		List<BattlePassReward> dirtyRewards = new ArrayList<>();
-		long totalKinah = 0L;
-		long totalQuna = 0L;
-
-		for (Map.Entry<Integer, BattlePassReward> entry : season.getRewards().entrySet()) {
-			int lv = entry.getKey();
-			BattlePassReward bpr = entry.getValue();
-			if (lv > season.getLevel()) {
-				continue;
-			}
-			if (!getAll && targetLevel > 0 && lv != targetLevel) {
-				continue;
-			}
-			RewardDef def = rewardsById.get(bpr.getId());
-			if (def == null) {
-				continue;
+		synchronized (player.getPlayerBattlePass()) {
+			BattlePassSeason season = player.getPlayerBattlePass().getBattlePassSeason().get(passId);
+			if (season == null) {
+				return;
 			}
 
-			boolean changed = false;
-			if (!bpr.isRewarded()) {
-				if (!canDeliverItem(player, def.basicItem1()) || !canDeliverItem(player, def.basicItem2())) {
-					PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_DEVAPASS_REWARD_INVENTORY_FULL);
-					break;
+			List<BattlePassReward> dirtyRewards = new ArrayList<>();
+			long totalKinah = 0L;
+			long totalQuna = 0L;
+
+			for (Map.Entry<Integer, BattlePassReward> entry : season.getRewards().entrySet()) {
+				int lv = entry.getKey();
+				BattlePassReward bpr = entry.getValue();
+				if (lv > season.getLevel()) {
+					continue;
 				}
-				bpr.setRewarded(true);
-				changed = true;
-				long[] c1 = deliverRewardItem(player, def.basicItem1(), def.basicCount1());
-				long[] c2 = deliverRewardItem(player, def.basicItem2(), def.basicCount2());
-				totalKinah += c1[0] + c2[0];
-				totalQuna += c1[1] + c2[1];
-			}
-			if (!bpr.isUnlockReward()) {
-				if (!canDeliverItem(player, def.unlockItem1()) || !canDeliverItem(player, def.unlockItem2())) {
-					PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_DEVAPASS_REWARD_INVENTORY_FULL);
-					break;
+				if (!getAll && targetLevel > 0 && lv != targetLevel) {
+					continue;
 				}
-				bpr.setUnlockReward(true);
-				changed = true;
-				long[] c1 = deliverRewardItem(player, def.unlockItem1(), def.unlockCount1());
-				long[] c2 = deliverRewardItem(player, def.unlockItem2(), def.unlockCount2());
-				totalKinah += c1[0] + c2[0];
-				totalQuna += c1[1] + c2[1];
-			}
-			if (changed) {
-				dirtyRewards.add(bpr);
-			}
-		}
+				RewardDef def = rewardsById.get(bpr.getId());
+				if (def == null) {
+					continue;
+				}
 
-		if (totalKinah > 0L) {
-			// INC_KINAH_MERGE delivers Kinah cleanly across ALL 3 GameServers (including Battle Royale!)
-			player.getInventory().increaseKinah(totalKinah, ItemUpdateType.INC_KINAH_MERGE);
-		}
-		if (totalQuna > 0L) {
-			QunaService.add(player, totalQuna);
-		}
-		if (!dirtyRewards.isEmpty()) {
-			PlayerBattlePassDAO.updateRewardsBatch(player, dirtyRewards);
-			PacketSendUtility.sendPacket(player, new S_BATTLEPASS_UPDATED(season));
+				boolean changed = false;
+				if (!bpr.isRewarded()) {
+					if (!canDeliverItem(player, def.basicItem1()) || !canDeliverItem(player, def.basicItem2())) {
+						PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_DEVAPASS_REWARD_INVENTORY_FULL);
+						break;
+					}
+					bpr.setRewarded(true);
+					changed = true;
+					long[] c1 = deliverRewardItem(player, def.basicItem1(), def.basicCount1());
+					long[] c2 = deliverRewardItem(player, def.basicItem2(), def.basicCount2());
+					totalKinah += c1[0] + c2[0];
+					totalQuna += c1[1] + c2[1];
+				}
+				if (!bpr.isUnlockReward()) {
+					if (!canDeliverItem(player, def.unlockItem1()) || !canDeliverItem(player, def.unlockItem2())) {
+						PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_DEVAPASS_REWARD_INVENTORY_FULL);
+						break;
+					}
+					bpr.setUnlockReward(true);
+					changed = true;
+					long[] c1 = deliverRewardItem(player, def.unlockItem1(), def.unlockCount1());
+					long[] c2 = deliverRewardItem(player, def.unlockItem2(), def.unlockCount2());
+					totalKinah += c1[0] + c2[0];
+					totalQuna += c1[1] + c2[1];
+				}
+				if (changed) {
+					dirtyRewards.add(bpr);
+				}
+			}
+
+			if (totalKinah > 0L) {
+				player.getInventory().increaseKinah(totalKinah, ItemUpdateType.INC_KINAH_MERGE);
+			}
+			if (totalQuna > 0L) {
+				QunaService.add(player, totalQuna);
+			}
+			if (!dirtyRewards.isEmpty()) {
+				PlayerBattlePassDAO.updateRewardsBatch(player, dirtyRewards);
+				PacketSendUtility.sendPacket(player, new S_BATTLEPASS_UPDATED(season));
+			}
 		}
 	}
 
@@ -687,9 +942,6 @@ public class BattlePassService {
 		return !player.getInventory().isFull() && !player.getInventory().isFullSpecialCube();
 	}
 
-	/**
-	 * Returns [kinahAdded, qunaAdded]; non-currency items are delivered immediately via ItemService.
-	 */
 	private static long[] deliverRewardItem(Player player, int itemId, int count) {
 		if (itemId <= 0 || count <= 0) {
 			return new long[] { 0L, 0L };
@@ -705,14 +957,14 @@ public class BattlePassService {
 	}
 
 	public void onRestart() {
-		initSeasonAndResetTimes();
+		checkAndRolloverSeasonIfNeeded(false);
+		refreshDailyAndWeeklyResetWindows();
 		Calendar cal = Calendar.getInstance();
 		boolean isWednesday = cal.get(Calendar.DAY_OF_WEEK) == Calendar.WEDNESDAY;
 		if (isWednesday) {
 			PlayerBattlePassDAO.deleteQuest(BattleQuestType.WEEKLY);
 		}
 		PlayerBattlePassDAO.deleteQuest(BattleQuestType.DAILY);
-		// Refresh online players immediately so reset quests appear without relogging
 		for (Player p : World.getInstance().getAllPlayers()) {
 			if (p != null && p.isOnline() && p.isSpawned()) {
 				onEnterWorld(p);

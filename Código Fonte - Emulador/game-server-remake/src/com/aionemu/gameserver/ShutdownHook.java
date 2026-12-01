@@ -79,6 +79,7 @@ public class ShutdownHook extends Thread {
 		ThreadPoolManager.getInstance().shutdown();
 		com.lostacademy.lostsocket.core.WebSocketServer.getInstance().stop();
 		com.aionemu.gameserver.web.LocalWebServer.getInstance().stop();
+		com.aionemu.commons.database.DatabaseFactory.shutdown();
 
 		// shut down logger factory to flush all pending log messages
 		((LoggerContext) LoggerFactory.getILoggerFactory()).stop();

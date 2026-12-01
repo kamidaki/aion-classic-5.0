@@ -22,13 +22,21 @@ public class CM_MAC_ADDRESS extends AionClientPacket {
 
 	@Override
 	protected void readImpl() {
+		if (getRemainingBytes() < 3) {
+			macAddress = "";
+			hddSerial = "";
+			return;
+		}
 		readC(); // unk
-		int routeSteps = readUH();
+		int routeSteps = Math.min(readUH(), Math.min(64, getRemainingBytes() / 4));
 		for (int i = 0; i < routeSteps; i++)
-			readD(); // ip traceroute, see -> System.out.println(NetworkUtils.intToIpString(readD()))
-		macAddress = readS();
-		hddSerial = fixHddSerial(readS());
-		readD(); // local IP, see -> System.out.println(NetworkUtils.intToIpString(readD()))
+			readD(); // ip traceroute
+		macAddress = getRemainingBytes() >= 2 ? readS() : "";
+		hddSerial = getRemainingBytes() >= 2 ? fixHddSerial(readS()) : "";
+		if (getRemainingBytes() >= 4)
+			readD(); // local IP
+		if (getRemainingBytes() > 0)
+			readB(getRemainingBytes());
 	}
 
 	@Override

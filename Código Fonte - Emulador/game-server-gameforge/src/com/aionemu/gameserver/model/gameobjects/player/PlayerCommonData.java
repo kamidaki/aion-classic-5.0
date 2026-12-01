@@ -242,8 +242,20 @@ public class PlayerCommonData extends CreatureTemplate {
 
 	public void setInEditMode(boolean isInEditMode) {
 		this.isInEditMode = isInEditMode;
-		if (!isInEditMode)
+		if (!isInEditMode) {
 			pendingCharacterEdit = null;
+			editModeIsGender = false;
+		}
+	}
+
+	private boolean editModeIsGender;
+
+	public boolean isEditModeIsGender() {
+		return editModeIsGender;
+	}
+
+	public void setEditModeIsGender(boolean editModeIsGender) {
+		this.editModeIsGender = editModeIsGender;
 	}
 
 	private PendingCharacterEdit pendingCharacterEdit;

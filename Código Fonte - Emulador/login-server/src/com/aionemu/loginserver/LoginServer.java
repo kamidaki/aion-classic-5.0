@@ -29,6 +29,7 @@ class LoginServer {
 		Config.load();
 		com.aionemu.commons.network.GeoIPFilterService.load();
 		DatabaseFactory.init("ls");
+		com.lostacademy.ha.DbFailoverCoordinator.getInstance().awaitStartupBarrier(30_000L);
 		KeyGen.init();
 
 		GameServerTable.load();
@@ -54,6 +55,7 @@ class LoginServer {
 			com.aionemu.loginserver.service.HardwareTelemetryServer.getInstance().stop();
 			PlayerTransferService.getInstance().shutdown();
 			NetConnector.shutdown();
+			DatabaseFactory.shutdown();
 			// shut down logger factory to flush all pending log messages
 			((LoggerContext) LoggerFactory.getILoggerFactory()).stop();
 		}

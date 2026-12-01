@@ -395,7 +395,11 @@ public class DropService {
 			}
 		}
 		if (requestedItem.getCount() < initialCount) {
-			announceDrop(requestedItem.getWinningPlayer() != null ? requestedItem.getWinningPlayer() : player, template);
+			Player dropRecipient = requestedItem.getWinningPlayer() != null ? requestedItem.getWinningPlayer() : player;
+			announceDrop(dropRecipient, template);
+			com.aionemu.gameserver.services.player.BattlePassService.getInstance().onAcquireItem(
+				dropRecipient, itemId, initialCount - requestedItem.getCount(),
+				com.aionemu.gameserver.services.player.BattlePassService.AcquisitionSource.MONSTER_DROP);
 			Pet pet = player.getPet();
 			if (pet != null && pet.getCommonData().isSelling()) {
 				List<Item> stacks = player.getInventory().getItemsByItemId(requestedItem.getDropTemplate().getItemId());

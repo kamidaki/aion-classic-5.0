@@ -5,7 +5,6 @@ import java.util.List;
 
 import com.aionemu.gameserver.configs.main.CustomConfig;
 import com.aionemu.gameserver.configs.main.EventsConfig;
-import com.aionemu.gameserver.configs.main.MembershipConfig;
 import com.aionemu.gameserver.configs.main.NameConfig;
 import java.util.concurrent.CompletableFuture;
 import com.aionemu.gameserver.controllers.FlyController;
@@ -234,10 +233,6 @@ public class PlayerService {
 		morosFuture.join();
 		storybookFuture.join();
 		wardrobeFuture.join();
-		if (player.hasPermission(MembershipConfig.EMOTIONS_ALL)) {
-			for (int emotionId : EmotionLearnAction.getLearnableEmotionIds())
-				player.getEmotions().add(emotionId, 0, false);
-		}
 
 		return player;
 	}

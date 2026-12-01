@@ -172,6 +172,7 @@ public class GatherableController extends VisibleObjectController<Gatherable> {
 			} else
 				PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE
 					.STR_MSG_DONT_GET_PRODUCTION_EXP(DataManager.SKILL_DATA.getSkillTemplate(skillId).getL10n()));
+			com.aionemu.gameserver.services.player.BattlePassService.getInstance().onGatherNode(player);
 		}
 	}
 

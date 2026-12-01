@@ -1,7 +1,7 @@
 package com.aionemu.gameserver.network.aion.serverpackets;
 
 import java.util.Collection;
-import java.util.stream.Collectors;
+import java.util.List;
 
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.Npc;
@@ -21,7 +21,7 @@ public class SM_ABNORMAL_EFFECT extends AionServerPacket {
 	private final Creature effected;
 	private final int effectType;
 	private final int abnormals;
-	private final Collection<Effect> filtered;
+	private final List<Effect> filtered;
 	private final int slots;
 	private final Effect changed;
 
@@ -35,16 +35,25 @@ public class SM_ABNORMAL_EFFECT extends AionServerPacket {
 
 	/**
 	 * @param changed
-	 *          efeito que acabou de entrar, marcado como novo; null marca todos (atualização completa)
+	 *          efeito que acabou de entrar, marcado como novo (1); null (atualização completa) ou remoção marca todos como 0
 	 */
 	public SM_ABNORMAL_EFFECT(Creature effected, int abnormals, Collection<Effect> effects, int slots, Effect changed) {
+		int safeSlots = (slots == SkillTargetSlot.NONE.getId()) ? SkillTargetSlot.NOSHOW.getId() : slots;
 		this.effected = effected;
 		this.abnormals = abnormals;
-		this.filtered = slots == SkillTargetSlot.FULLSLOTS ? effects
-			: effects.stream().filter(e -> (slots & e.getTargetSlot().getId()) != 0).collect(Collectors.toList());
-		this.slots = slots;
+		this.slots = safeSlots;
+		this.filtered = effects.stream()
+			.filter(e -> isDisplayable(e) && (safeSlots == SkillTargetSlot.FULLSLOTS || (safeSlots & e.getTargetSlot().getId()) != 0))
+			.toList();
 		this.effectType = effected instanceof Player ? 2 : 1;
 		this.changed = changed;
+	}
+
+	private static boolean isDisplayable(Effect e) {
+		if (e == null)
+			return false;
+		SkillTargetSlot ts = e.getTargetSlot();
+		return ts != null && ts != SkillTargetSlot.NOSHOW && ts != SkillTargetSlot.NONE;
 	}
 
 	/**
@@ -76,7 +85,7 @@ public class SM_ABNORMAL_EFFECT extends AionServerPacket {
 			writeD(effect.getRemainingTimeToDisplay());
 			writeD(effect.getCarvedSignet());
 			writeH(0);
-			writeC(changed == null || changed == effect ? 1 : 0);
+			writeC(changed != null && changed == effect ? 1 : 0);
 		}
 	}
 }

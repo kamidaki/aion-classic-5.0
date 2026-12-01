@@ -34,7 +34,7 @@ public class AccountService {
 		accountsCache.remove(accountId);
 	}
 
-	public static Account getAccount(int accountId, String accountName, long creationDate, AccountTime accountTime, byte accessLevel, byte membership,
+	public static Account getAccount(int accountId, String accountName, long creationDate, AccountTime accountTime, byte accessLevel,
 			String allowedHddSerial) {
 		long start = System.currentTimeMillis();
 
@@ -47,7 +47,6 @@ public class AccountService {
 		account.setCreationDate(creationDate);
 		account.setAccountTime(accountTime);
 		account.setAccessLevel(accessLevel);
-		account.setMembership(membership);
 		account.setAllowedHddSerial(allowedHddSerial);
 		removeDeletedCharacters(account);
 

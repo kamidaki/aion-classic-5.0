@@ -31,6 +31,10 @@ public class DatabaseSchemaService {
 	private static final Logger log = LoggerFactory.getLogger(DatabaseSchemaService.class);
 
 	public static void init() {
+		if (DatabaseFactory.isDegraded()) {
+			log.info("DatabaseSchemaService: Modo SQLite HA ativo (esquema gerenciado pelo SqliteSchemaBootstrap).");
+			return;
+		}
 		log.info("DatabaseSchemaService: Verificando integridade das tabelas e colunas do GameServer...");
 		try (Connection con = DatabaseFactory.getConnection()) {
 			ensureTables(con);

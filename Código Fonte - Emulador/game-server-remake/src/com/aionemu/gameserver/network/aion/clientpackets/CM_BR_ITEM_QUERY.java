@@ -12,7 +12,7 @@ import com.aionemu.gameserver.services.sync.ClientTemplateSyncService;
 public class CM_BR_ITEM_QUERY extends AionClientPacket {
 
 	private static final int MAX_IDS_PER_REQUEST = 64;
-	private final List<Integer> itemIds = new ArrayList<>();
+	private List<Integer> itemIds;
 
 	public CM_BR_ITEM_QUERY(int opcode, Set<State> validStates) {
 		super(opcode, validStates);
@@ -20,6 +20,7 @@ public class CM_BR_ITEM_QUERY extends AionClientPacket {
 
 	@Override
 	protected void readImpl() {
+		itemIds = new ArrayList<>();
 		if (getRemainingBytes() < 2) {
 			return;
 		}
@@ -38,7 +39,7 @@ public class CM_BR_ITEM_QUERY extends AionClientPacket {
 	@Override
 	protected void runImpl() {
 		Player player = getConnection().getActivePlayer();
-		if (player != null && player.isOnline() && !itemIds.isEmpty()) {
+		if (player != null && player.isOnline() && itemIds != null && !itemIds.isEmpty()) {
 			ClientTemplateSyncService.getInstance().syncItemsByIds(player, itemIds);
 		}
 	}

@@ -136,6 +136,12 @@ public class WorldMap implements Iterable<WorldMapInstance> {
 		return instances.get(1);
 	}
 
+	public boolean hasWorldMapInstance(int instanceId) {
+		if (instanceId == 0)
+			instanceId = 1;
+		return instances.containsKey(instanceId);
+	}
+
 	public WorldMapInstance getWorldMapInstance(int instanceId) {
 		// instanceId is a count, some code still uses 0 for the default instance
 		if (instanceId == 0)

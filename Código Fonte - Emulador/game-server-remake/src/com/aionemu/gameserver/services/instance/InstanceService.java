@@ -7,7 +7,6 @@ import org.slf4j.LoggerFactory;
 
 import com.aionemu.gameserver.configs.main.AutoGroupConfig;
 import com.aionemu.gameserver.configs.main.InstanceConfig;
-import com.aionemu.gameserver.configs.main.MembershipConfig;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.instance.InstanceEngine;
 import com.aionemu.gameserver.instance.handlers.InstanceHandler;
@@ -159,7 +158,8 @@ public class InstanceService {
 	}
 
 	public static boolean instanceExists(int worldId, int instanceId) {
-		return World.getInstance().getWorldMap(worldId).getWorldMapInstance(instanceId) != null;
+		WorldMap map = World.getInstance().getWorldMap(worldId);
+		return map != null && map.hasWorldMapInstance(instanceId);
 	}
 
 	private static class EmptyInstanceCheckerTask implements Runnable {
@@ -230,7 +230,7 @@ public class InstanceService {
 	}
 
 	public static int getInstanceRate(Player player, int mapId) {
-		return player.hasPermission(MembershipConfig.INSTANCES_COOLDOWN) && !InstanceConfig.INSTANCE_COOLDOWN_RATE_EXCLUDED_MAPS.contains(mapId) ? InstanceConfig.INSTANCE_COOLDOWN_RATE : 1;
+		return 1;
 	}
 
 	public static int getDestroyDelaySeconds(WorldMapInstance worldMapInstance) {

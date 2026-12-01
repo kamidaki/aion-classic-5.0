@@ -33,10 +33,6 @@ public class CM_ACCOUNT_AUTH_RESPONSE extends LsClientPacket {
 	 * access level - regular/gm/admin
 	 */
 	private byte accessLevel;
-	/**
-	 * Membership - regular/premium
-	 */
-	private byte membership;
 
 	private String allowedHddSerial;
 
@@ -52,13 +48,12 @@ public class CM_ACCOUNT_AUTH_RESPONSE extends LsClientPacket {
 			accountTime.setAccumulatedOnlineTime(readQ());
 			accountTime.setAccumulatedRestTime(readQ());
 			accessLevel = readC();
-			membership = readC();
 			allowedHddSerial = readS();
 		}
 	}
 
 	@Override
 	public void runImpl() {
-		LoginServer.getInstance().accountAuthenticationResponse(accountId, accountName, result, creationDate, accountTime, accessLevel, membership, allowedHddSerial);
+		LoginServer.getInstance().accountAuthenticationResponse(accountId, accountName, result, creationDate, accountTime, accessLevel, allowedHddSerial);
 	}
 }

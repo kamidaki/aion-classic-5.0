@@ -76,7 +76,7 @@ public class AccountController {
 				log.warn("Account {} requested GS #{} but tried to auth on GS #{}! Rejecting cross-server routing.",
 						key.accountId, selectedGsId, currentGsId);
 				gsConnection.sendPacket(
-						new SM_ACCOUNT_AUTH_RESPONSE(key.accountId, false, null, 0, (byte) 0, (byte) 0, null));
+						new SM_ACCOUNT_AUTH_RESPONSE(key.accountId, false, null, 0, (byte) 0, null));
 				return;
 			}
 			// account is successful logged in on gs remove it from here
@@ -95,10 +95,10 @@ public class AccountController {
 			// Send response to GameServer
 			gsConnection.sendPacket(
 					new SM_ACCOUNT_AUTH_RESPONSE(key.accountId, true, acc.getName(), acc.getCreationDate().getTime(),
-							acc.getAccessLevel(), acc.getMembership(), acc.getAllowedHddSerial()));
+							acc.getAccessLevel(), acc.getAllowedHddSerial()));
 		} else {
 			gsConnection
-					.sendPacket(new SM_ACCOUNT_AUTH_RESPONSE(key.accountId, false, null, 0, (byte) 0, (byte) 0, null));
+					.sendPacket(new SM_ACCOUNT_AUTH_RESPONSE(key.accountId, false, null, 0, (byte) 0, null));
 		}
 	}
 
@@ -236,7 +236,6 @@ public class AccountController {
 		// if everything was OK
 		AccountDAO.updateLastIp(account.getId(), connection.getIP());
 		// last mac is updated after receiving packet from gameserver
-		AccountDAO.updateMembership(account.getId());
 
 		return AionAuthResponse.STR_L2AUTH_S_ALL_OK;
 	}
@@ -304,7 +303,6 @@ public class AccountController {
 		account.setName(name);
 		account.setPasswordHash(passwordHash);
 		account.setAccessLevel((byte) 0);
-		account.setMembership((byte) 0);
 		account.setActivated((byte) 1);
 
 		if (AccountDAO.insertAccount(account)) {

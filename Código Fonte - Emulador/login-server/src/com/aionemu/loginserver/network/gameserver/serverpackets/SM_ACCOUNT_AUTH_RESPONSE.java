@@ -23,17 +23,16 @@ public class SM_ACCOUNT_AUTH_RESPONSE extends GsServerPacket {
 	 */
 	private final long creationDate;
 
-	private final byte accessLevel, membership;
+	private final byte accessLevel;
 	private final String allowedHddSerial;
 
-	public SM_ACCOUNT_AUTH_RESPONSE(int accountId, boolean ok, String accountName, long creationDate, byte accessLevel, byte membership,
+	public SM_ACCOUNT_AUTH_RESPONSE(int accountId, boolean ok, String accountName, long creationDate, byte accessLevel,
 		String allowedHddSerial) {
 		this.accountId = accountId;
 		this.ok = ok;
 		this.accountName = accountName;
 		this.creationDate = creationDate;
 		this.accessLevel = accessLevel;
-		this.membership = membership;
 		this.allowedHddSerial = allowedHddSerial;
 	}
 
@@ -50,7 +49,6 @@ public class SM_ACCOUNT_AUTH_RESPONSE extends GsServerPacket {
 			writeQ(accountTime.getAccumulatedOnlineTime());
 			writeQ(accountTime.getAccumulatedRestTime());
 			writeC(accessLevel);
-			writeC(membership);
 			writeS(allowedHddSerial);
 		}
 	}

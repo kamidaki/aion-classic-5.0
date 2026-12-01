@@ -150,6 +150,8 @@ public class TradeService {
 			// allow inventory overflow because player can get deranked during purchase, possibly reducing the number of free inventory slots
 			ItemService.addItem(player, tradeItem.getItemId(), tradeItem.getCount(), true,
 				new ItemUpdatePredicate(ItemAddType.BUY, ItemUpdateType.INC_ITEM_BUY));
+			com.aionemu.gameserver.services.player.BattlePassService.getInstance().onNpcMerchantBuy(
+				player, tradeItem.getItemId(), tradeItem.getCount());
 
 			LimitedItem item = LimitedItemTradeService.getInstance().getLimitedItem(tradeItem.getItemId(), npc.getNpcId());
 			if (item != null) {

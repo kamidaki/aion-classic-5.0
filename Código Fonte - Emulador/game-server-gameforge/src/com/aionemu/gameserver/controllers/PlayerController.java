@@ -742,18 +742,14 @@ public class PlayerController extends CreatureController<Player> {
 
 	public void updateSoulSickness(int skillId) {
 		Player player = getOwner();
-
-		if (!player.hasPermission(MembershipConfig.DISABLE_SOULSICKNESS)) {
-			int deathCount = player.getCommonData().getDeathCount();
-			if (deathCount < 10) {
-				deathCount++;
-				player.getCommonData().setDeathCount(deathCount);
-			}
-
-			if (skillId == 0)
-				skillId = 8291;
-			SkillEngine.getInstance().getSkill(player, skillId, deathCount, player).useSkill();
+		int deathCount = player.getCommonData().getDeathCount();
+		if (deathCount < 10) {
+			deathCount++;
+			player.getCommonData().setDeathCount(deathCount);
 		}
+		if (skillId == 0)
+			skillId = 8291;
+		SkillEngine.getInstance().getSkill(player, skillId, deathCount, player).useSkill();
 	}
 
 	/**

@@ -6,7 +6,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.aionemu.commons.utils.Rnd;
-import com.aionemu.gameserver.configs.main.MembershipConfig;
 import com.aionemu.gameserver.controllers.observer.ItemUseObserver;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.TaskId;
@@ -163,16 +162,6 @@ public class StigmaService {
 	}
 
 	public static void onPlayerLogin(Player player) {
-		if (player.hasPermission(MembershipConfig.STIGMA_AUTOLEARN)) {
-			for (int level = 20; level <= player.getLevel(); level++) {
-				for (SkillLearnTemplate template : DataManager.SKILL_TREE_DATA.getTemplatesFor(player.getPlayerClass(), level, player.getRace())) {
-					if (template.isStigma())
-						SkillLearnService.learnTemporarySkill(player, template.getSkillId(), template.getSkillLevel());
-				}
-			}
-			return;
-		}
-
 		for (Item item : player.getEquipment().getEquippedItemsAllStigma()) {
 			Stigma stigma = item.getItemTemplate().getStigma();
 			String problem = null;

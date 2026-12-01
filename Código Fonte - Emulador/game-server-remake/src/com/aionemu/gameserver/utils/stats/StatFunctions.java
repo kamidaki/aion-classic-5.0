@@ -47,7 +47,7 @@ public class StatFunctions {
 		float mapMulti = instance.getInstanceHandler().getExpMultiplier(); // map modifier to approach retail exp values
 		if (instance.getParent().isInstanceType() && instance.getMaxPlayers() >= 2 && instance.getMaxPlayers() <= 6) {
 			mapMulti *= instance.getMaxPlayers(); // on retail you get mob EP * max instance member count (only for group instances)
-			mapMulti /= RatesConfig.XP_SOLO_RATES[0]; // custom: divide by regular xp rates, so they will not affect the rewarded XP
+			mapMulti /= RatesConfig.XP_SOLO_RATES; // custom: divide by solo xp rate, so it will not affect the rewarded XP
 		}
 		int xpPercentage = XPRewardEnum.xpRewardFrom(target.getLevel() - maxLevelInRange);
 		long rewardXP = Math.round(baseXP * mapMulti * (xpPercentage / 100f));

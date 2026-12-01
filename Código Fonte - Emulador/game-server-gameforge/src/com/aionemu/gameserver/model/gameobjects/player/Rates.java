@@ -6,6 +6,8 @@ import com.aionemu.gameserver.configs.main.RatesConfig;
 import com.aionemu.gameserver.model.stats.container.StatEnum;
 
 /**
+ * Uniform gameplay rate calculations (no VIP/Premium/Membership differentiation).
+ *
  * @author Lost Academy Team & Durak
  */
 public enum Rates {
@@ -154,19 +156,14 @@ public enum Rates {
 	}
 
 	/**
-	 * @return The rate for the given player, selected by his current membership
+	 * @return The uniform server rate (membership/VIP tiers removed)
 	 */
-	public static float get(Player player, float[] membershipRates) {
-		if (membershipRates.length == 0) {
-			LoggerFactory.getLogger(Rates.class).warn("Missing rates", new IllegalStateException());
-			return 1;
-		}
-		int membershipLevel = player.getAccount().getMembership();
-		return membershipRates[Math.min(membershipRates.length - 1, membershipLevel)];
+	public static float get(Player player, float rate) {
+		return rate;
 	}
 
-	private static float calcXpRate(Player player, float[] membershipRates, StatEnum boostRate) {
-		float endRate = get(player, membershipRates);
+	private static float calcXpRate(Player player, float baseRate, StatEnum boostRate) {
+		float endRate = get(player, baseRate);
 		endRate *= player.getGameStats().getStat(boostRate, 100).getCurrent() / 100f;
 		if (player.isLegionMember() && player.getLegion().hasBonus())
 			endRate *= 1.1f;

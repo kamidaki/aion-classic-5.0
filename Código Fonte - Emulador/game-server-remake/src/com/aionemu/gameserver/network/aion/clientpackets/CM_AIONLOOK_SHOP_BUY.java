@@ -12,7 +12,7 @@ import com.aionemu.gameserver.services.shop.AionLookShopService.PurchaseOrder;
 
 public class CM_AIONLOOK_SHOP_BUY extends AionClientPacket {
 
-	private final List<PurchaseOrder> orders = new ArrayList<>();
+	private List<PurchaseOrder> orders;
 
 	public CM_AIONLOOK_SHOP_BUY(int opcode, Set<State> validStates) {
 		super(opcode, validStates);
@@ -20,6 +20,8 @@ public class CM_AIONLOOK_SHOP_BUY extends AionClientPacket {
 
 	@Override
 	protected void readImpl() {
+		// Prototipos de pacotes sao clonados raso: sempre instanciar lista nova por pacote!
+		orders = new ArrayList<>();
 		if (getRemainingBytes() < 2) {
 			return;
 		}
@@ -28,14 +30,19 @@ public class CM_AIONLOOK_SHOP_BUY extends AionClientPacket {
 		for (int i = 0; i < safeCount && getRemainingBytes() >= 6; i++) {
 			int goodsId = readD();
 			int quantity = readUH();
-			orders.add(new PurchaseOrder(goodsId, quantity));
+			if (goodsId > 0 && quantity >= 1 && quantity <= 100) {
+				orders.add(new PurchaseOrder(goodsId, quantity));
+			}
+		}
+		if (getRemainingBytes() > 0) {
+			readB(getRemainingBytes());
 		}
 	}
 
 	@Override
 	protected void runImpl() {
 		Player player = getConnection().getActivePlayer();
-		if (player != null && player.isOnline() && !orders.isEmpty()) {
+		if (player != null && player.isOnline() && orders != null && !orders.isEmpty()) {
 			AionLookShopService.getInstance().handlePurchase(player, orders);
 		}
 	}

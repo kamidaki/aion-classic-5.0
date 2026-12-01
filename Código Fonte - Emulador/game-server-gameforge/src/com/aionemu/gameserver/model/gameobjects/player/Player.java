@@ -1390,10 +1390,6 @@ public class Player extends Creature {
 		};
 	}
 
-	public boolean hasPermission(byte perm) {
-		return playerAccount.getMembership() >= perm;
-	}
-
 	/**
 	 * @return Returns the emotions.
 	 */

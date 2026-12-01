@@ -7,6 +7,7 @@ mod job_object;
 mod logs;
 mod properties_manager;
 mod single_instance;
+mod sqlite_fallback;
 mod supervisor;
 mod tray;
 mod ui;

@@ -22,7 +22,7 @@ public class CM_CRAFT extends AionClientPacket {
 	private int recipeId;
 	private int targetObjId;
 	private int craftType;
-	private Map<Integer, Long> materialsData = new HashMap<>();
+	private Map<Integer, Long> materialsData;
 
 	public CM_CRAFT(int opcode, Set<State> validStates) {
 		super(opcode, validStates);
@@ -30,13 +30,14 @@ public class CM_CRAFT extends AionClientPacket {
 
 	@Override
 	protected void readImpl() {
+		materialsData = new HashMap<>();
 		unk = readUC();
 		targetTemplateId = readD();
 		recipeId = readD();
 		targetObjId = readD();
 		int materialsCount = readUH();
 		craftType = readUC();
-		for (int i = 0; i < materialsCount; i++)
+		for (int i = 0; i < materialsCount && getRemainingBytes() >= 12; i++)
 			materialsData.put(readD(), readQ());
 	}
 

@@ -28,6 +28,7 @@ class ChatServer {
 		Config.load();
 		com.aionemu.commons.network.GeoIPFilterService.load();
 		DatabaseFactory.init("cs");
+		com.lostacademy.ha.DbFailoverCoordinator.getInstance().awaitStartupBarrier(30_000L);
 		IdFactory.getInstance();
 		GameServerService.getInstance();
 		ChatService.getInstance();
@@ -45,6 +46,7 @@ class ChatServer {
 		@Override
 		public void run() {
 			NettyServer.getInstance().shutdownAll();
+			DatabaseFactory.shutdown();
 			// shut down logger factory to flush all pending log messages
 			((LoggerContext) LoggerFactory.getILoggerFactory()).stop();
 		}

@@ -6,7 +6,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.aionemu.gameserver.configs.administration.AdminConfig;
-import com.aionemu.gameserver.configs.main.MembershipConfig;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.DialogPage;
 import com.aionemu.gameserver.model.Race;
@@ -53,7 +52,7 @@ public class PortalService {
 			return;
 		}
 
-		boolean instanceGroupReq = !(player.hasAccess(AdminConfig.INSTANCE_ENTER_ALL) || player.hasPermission(MembershipConfig.INSTANCES_GROUP_REQ));
+		boolean instanceGroupReq = !player.hasAccess(AdminConfig.INSTANCE_ENTER_ALL);
 		int mapId = loc.getWorldId();
 		InstanceCooltime instanceRestrictions = DataManager.INSTANCE_COOLTIME_DATA.getInstanceCooltimeByWorldId(mapId);
 		int maxPlayers = instanceRestrictions == null ? 0 : player.getRace() == Race.ELYOS ? instanceRestrictions.getMaxMemberLight() : instanceRestrictions.getMaxMemberDark();
@@ -202,8 +201,6 @@ public class PortalService {
 	}
 
 	private static boolean checkEnterLevel(Player player, Npc npc, PortalPath portalPath, InstanceCooltime instanceRestrictions) {
-		if (player.hasPermission(MembershipConfig.INSTANCES_LEVEL_REQ))
-			return true;
 		int enterMinLvl = portalPath.getMinLevel();
 		int enterMaxLvl = 0;
 		if (instanceRestrictions != null) {
@@ -224,8 +221,6 @@ public class PortalService {
 	}
 
 	private static boolean checkRace(Player player, Npc npc, PortalPath portalPath) {
-		if (player.hasPermission(MembershipConfig.INSTANCES_RACE_REQ))
-			return true;
 		int siegeId = portalPath.getSiegeId();
 		Race portalRace = portalPath.getRace();
 		if (portalRace != Race.PC_ALL && player.getRace() != portalRace || siegeId != 0 && !checkSiegeId(player, siegeId)) {
@@ -282,8 +277,6 @@ public class PortalService {
 	}
 
 	private static boolean checkTitle(Player player, Npc npc, PortalPath portalPath) {
-		if (player.hasPermission(MembershipConfig.INSTANCES_TITLE_REQ))
-			return true;
 		int titleId = portalPath.getTitleId();
 		if (titleId != 0 && player.getCommonData().getTitleId() != titleId) {
 			PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(npc.getObjectId(), DialogPage.NO_RIGHT.id()));
@@ -293,8 +286,6 @@ public class PortalService {
 	}
 
 	private static boolean checkQuests(Player player, Npc npc, PortalPath portalPath) {
-		if (player.hasPermission(MembershipConfig.INSTANCES_QUEST_REQ))
-			return true;
 		List<QuestReq> questReq = portalPath.getQuestReq();
 		if (questReq != null) {
 			for (QuestReq quest : questReq) {

@@ -4,7 +4,6 @@ import java.lang.management.ManagementFactory;
 import java.util.Calendar;
 
 import com.aionemu.gameserver.configs.main.GSConfig;
-import com.aionemu.gameserver.configs.main.MembershipConfig;
 import com.aionemu.gameserver.configs.network.NetworkConfig;
 import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.AionServerPacket;
@@ -24,11 +23,7 @@ public class SM_VERSION_CHECK extends AionServerPacket {
 
 	public SM_VERSION_CHECK(int version) {
 		this.version = version;
-		if (MembershipConfig.CHARACTER_ADDITIONAL_ENABLE != 10 && MembershipConfig.CHARACTER_ADDITIONAL_COUNT > GSConfig.CHARACTER_LIMIT_COUNT) {
-			characterLimitCount = MembershipConfig.CHARACTER_ADDITIONAL_COUNT;
-		} else {
-			characterLimitCount = GSConfig.CHARACTER_LIMIT_COUNT;
-		}
+		characterLimitCount = GSConfig.CHARACTER_LIMIT_COUNT;
 		if (GSConfig.CHARACTER_CREATION_MODE < 0 || GSConfig.CHARACTER_CREATION_MODE > 2) {
 			characterFactionsMode = 0;
 		} else {

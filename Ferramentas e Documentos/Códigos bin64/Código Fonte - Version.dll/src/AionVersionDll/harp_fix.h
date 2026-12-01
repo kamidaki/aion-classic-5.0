@@ -689,6 +689,7 @@ using HarpSlotToClass = int (__fastcall*)(int);
 using HarpClassToSlot = int (__fastcall*)(int);
 using HarpPreviewSlot = int (__fastcall*)(int, int, int, int);
 using HarpDynamicCast = void* (__cdecl*)(void*, long, void*, void*, int);
+using HarpSetAttrGauge = void (__fastcall*)(BYTE*, int, int);
 static HarpCreateInit s_harpCreateInit = nullptr;
 static HarpCreateClick s_harpCreateClick = nullptr;
 static HarpCreateSelect s_harpCreateSelect = nullptr;
@@ -696,12 +697,17 @@ static HarpSlotToClass s_harpSlotToClass = nullptr;
 static HarpClassToSlot s_harpClassToSlot = nullptr;
 static HarpPreviewSlot s_harpPreviewSlot = nullptr;
 static HarpDynamicCast s_harpDynamicCast = nullptr;
+static HarpSetAttrGauge s_harpSetAttrGauge = nullptr;
 static void* s_harpButtonTypeFrom = nullptr;
 static void* s_harpButtonTypeTo = nullptr;
 static const int* s_harpCreateGender = nullptr; // global read by the original click
 static BYTE* s_harpCreateWindow = nullptr;
 static BYTE* s_harpBardButton = nullptr;
 static volatile bool s_harpBardMode = false;
+
+// Original container X coordinates cached once per Class01..Class13 so BR re-centering is exact & reversible
+static double s_harpOrigClassSlotX[13] = {};
+static bool   s_harpHasOrigSlotX[13]   = {};
 
 static void HarpSetButtonOn(void* button, bool on) {
     if (button) (*(void (__fastcall**)(void*, int))(*(BYTE**)button + 0x610))(button, on ? 1 : 0);
@@ -717,17 +723,61 @@ static inline bool HarpIsBardDisabledOnCurrentServer() {
 
 static void HarpUpdateBardVisibility() {
     BYTE* btn = s_harpBardButton;
+    BYTE* win = s_harpCreateWindow;
     if (!btn) return;
     const bool hide = HarpIsBardDisabledOnCurrentServer();
     if (hide && s_harpBardMode) {
         HarpSetBardMode(false, false);
     }
     __try {
-        void** vt = *(void***)btn;
-        using VisFn    = void (__fastcall*)(void*, int, int);
-        using EnableFn = void (__fastcall*)(void*, int);
-        ((VisFn)vt[(hide ? 0xE0 : 0xD8) / 8])(btn, 1, 0);
-        ((EnableFn)vt[0xF0 / 8])(btn, hide ? 0 : 1);
+        using FindChildFn = void* (__fastcall*)(void*, const char*);
+        using VisFn       = void  (__fastcall*)(void*, int, int);
+        using EnableFn    = void  (__fastcall*)(void*, int);
+        using GetFrameFn  = const double* (__fastcall*)(void*);
+        using SetFrameFn  = void  (__fastcall*)(void*, const double*);
+
+        auto setVisEn = [](void* w, bool vis) {
+            if (!w) return;
+            void** vt = *(void***)w;
+            ((VisFn)vt[(vis ? 0xD8 : 0xE0) / 8])(w, 1, 0);
+            ((EnableFn)vt[0xF0 / 8])(w, vis ? 1 : 0);
+        };
+
+        // 1. Hide/show both class_14 button and its parent container Class14
+        setVisEn(btn, !hide);
+        if (win) {
+            void** wvt = *(void***)win;
+            void* class14Box = ((FindChildFn)wvt[0x370 / 8])(win, "Class14");
+            if (class14Box) setVisEn(class14Box, !hide);
+
+            // 2. Re-center Class01..Class13 horizontally when Class14 is hidden on BR (+55px * scale),
+            //    and restore exact original X coordinates on GameForge & Remake!
+            static const char* const kClassBoxes[13] = {
+                "Class01", "Class02", "Class03", "Class04", "Class05", "Class06", "Class07",
+                "Class08", "Class09", "Class10", "Class11", "Class12", "Class13"
+            };
+            for (int i = 0; i < 13; ++i) {
+                void* box = ((FindChildFn)wvt[0x370 / 8])(win, kClassBoxes[i]);
+                if (!box) continue;
+                void** bvt = *(void***)box;
+                const double* rf = ((GetFrameFn)bvt[0x198 / 8])(box);
+                if (!rf) continue;
+                double frame[4] = { rf[0], rf[1], rf[2], rf[3] };
+                if (!s_harpHasOrigSlotX[i]) {
+                    s_harpOrigClassSlotX[i] = frame[0];
+                    s_harpHasOrigSlotX[i] = true;
+                }
+                double scale = (frame[2] > 10.0) ? (frame[2] / 150.0) : 1.0;
+                if (scale < 0.4) scale = 0.4;
+                if (scale > 3.0) scale = 3.0;
+                double targetX = hide ? (s_harpOrigClassSlotX[i] + 55.0 * scale) : s_harpOrigClassSlotX[i];
+                double diffX = frame[0] - targetX;
+                if (diffX > 0.25 || diffX < -0.25) {
+                    frame[0] = targetX;
+                    ((SetFrameFn)bvt[0x178 / 8])(box, frame);
+                }
+            }
+        }
     } __except (EXCEPTION_EXECUTE_HANDLER) {
     }
 }
@@ -980,6 +1030,26 @@ static void __fastcall HarpCreateSelectHook(BYTE* window, int slot, int gender, 
         const bool bard = !HarpIsBardDisabledOnCurrentServer() && s_harpBardMode && slot == kBardButtonSlot;
         HarpSetButtonOn(s_harpBardButton, bard);
         if (bard) HarpSetButtonOn(((void**)(window + kCreateButtons))[kBardButtonSlot], false);
+
+        // 1. Remove "Show Skill" button EXCLUSIVELY when Bard is selected (restore for all other 13 classes!)
+        using FindChildFn = void* (__fastcall*)(void*, const char*);
+        using VisFn       = void  (__fastcall*)(void*, int, int);
+        using EnableFn    = void  (__fastcall*)(void*, int);
+        void** wvt = *(void***)window;
+        void* skillBtn = ((FindChildFn)wvt[0x370 / 8])(window, "class_skilllist_btn");
+        if (skillBtn) {
+            void** svt = *(void***)skillBtn;
+            ((VisFn)svt[(bard ? 0xE0 : 0xD8) / 8])(skillBtn, 1, 0);
+            ((EnableFn)svt[0xF0 / 8])(skillBtn, bard ? 0 : 1);
+        }
+
+        // 2. Populate Bard's 6 attribute gauge bars on GF & Remake (even when cached tables.dmp lacks Bard!)
+        if (bard && s_harpSetAttrGauge) {
+            static const int kBardAttrs[6] = { 90, 100, 100, 100, 115, 110 }; // STR, VIT, AGI, DEX, KNO, WIL
+            for (int idx = 0; idx < 6; ++idx) {
+                s_harpSetAttrGauge(window, idx, kBardAttrs[idx]);
+            }
+        }
     }
     __except (EXCEPTION_EXECUTE_HANDLER) {
     }
@@ -1375,6 +1445,16 @@ static void InstallHarpFix(HMODULE module) {
             s_harpButtonTypeTo = lookup + 24 + *(int32_t*)(lookup + 20);
             s_harpButtonTypeFrom = lookup + 39 + *(int32_t*)(lookup + 35);
             s_harpDynamicCast = (HarpDynamicCast)(lookup + 46 + *(int32_t*)(lookup + 42));
+            // DlgCreateClass::SetAttrGauge (0x1F08D0 — verified 100% unique in Game.dll x64)
+            static const BYTE attrGauge[] = {
+                0x48,0x89,0x6c,0x24,0x18,0x57,0x48,0x83,0xec,0x30,0x48,0x63,0xea,0x48,0x8b,0xf9,
+                0x83,0xfd,0x05,0x0f,0x8f,0xb1,0x00,0x00,0x00,0x48,0x8b,0x8c,0xe9,0x18,0x05,0x00
+            };
+            static const char exact32[] = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx";
+            static_assert(sizeof(exact32) - 1 == sizeof(attrGauge), "AttrGauge mask length");
+            BYTE* gaugeFn = QunaFindUnique(base, nt, attrGauge, exact32, sizeof(attrGauge));
+            if (gaugeFn) s_harpSetAttrGauge = (HarpSetAttrGauge)gaugeFn;
+
             s_harpCreateInit = (HarpCreateInit)init;
             s_harpCreateClick = (HarpCreateClick)click;
             s_harpCreateSelect = (HarpCreateSelect)sel;

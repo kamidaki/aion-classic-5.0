@@ -98,7 +98,7 @@ public class SM_CHAT_WINDOW extends AionServerPacket {
 			writeH(target.getPlayerClass().getClassId());
 			writeS(target.getCommonData().getNote());
 			writeD(1); // unk
-			writeC(target.getAccount().getMembership()); // vip level
+			writeC(com.aionemu.gameserver.model.account.Account.DEFAULT_MEMBERSHIP); // fixed membership 5
 		}
 	}
 }
