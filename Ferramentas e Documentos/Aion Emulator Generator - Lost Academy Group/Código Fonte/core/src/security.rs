@@ -7,7 +7,7 @@ use std::io::{BufReader, Read};
 use std::path::{Component, Path, PathBuf};
 
 static GOOGLE_KEY_RE: Lazy<Regex> =
-    Lazy::new(|| Regex::new(r"AIza[0-9A-Za-z\-_]{20,}").expect("valid regex"));
+    Lazy::new(|| Regex::new(r"(?:AIza[0-9A-Za-z\-_]{20,}|AQ\.[0-9A-Za-z\-_\.]{20,})").expect("valid regex"));
 static BEARER_RE: Lazy<Regex> =
     Lazy::new(|| Regex::new(r"(?i)Bearer\s+[0-9A-Za-z\-_\.=]{12,}").expect("valid regex"));
 static KEY_PARAM_RE: Lazy<Regex> = Lazy::new(|| {
@@ -188,6 +188,68 @@ pub fn redact_secrets(input: &str) -> String {
         .replace_all(&out, "${1}[REDACTED]")
         .into_owned();
     out
+}
+
+/// Computes a deterministic SHA-256 metadata Merkle fingerprint over all files under `root`
+/// matching `extensions` (or all files when `extensions` is empty), sorting by relative path
+/// and hashing `(rel_path, size_bytes, mtime_ns)`. Avoids the NTFS root-directory mtime bug.
+pub fn compute_tree_fingerprint(root: &Path, subdirs: &[&str], extensions: &[&str], salt: &str) -> String {
+    let mut entries: Vec<(String, u64, u128)> = Vec::new();
+    let scan_roots: Vec<PathBuf> = if subdirs.is_empty() {
+        vec![root.to_path_buf()]
+    } else {
+        subdirs.iter().map(|s| root.join(s)).collect()
+    };
+
+    for sr in scan_roots {
+        if !sr.exists() {
+            continue;
+        }
+        for entry in walkdir::WalkDir::new(&sr).into_iter().flatten() {
+            if !entry.file_type().is_file() {
+                continue;
+            }
+            let p = entry.path();
+            if !extensions.is_empty() {
+                let ext = p
+                    .extension()
+                    .and_then(|e| e.to_str())
+                    .map(|e| e.to_ascii_lowercase())
+                    .unwrap_or_default();
+                if !extensions.iter().any(|allowed| allowed.eq_ignore_ascii_case(&ext)) {
+                    continue;
+                }
+            }
+            let rel = p
+                .strip_prefix(root)
+                .unwrap_or(p)
+                .to_string_lossy()
+                .replace('\\', "/");
+            if let Ok(meta) = entry.metadata() {
+                let mtime_ns = meta
+                    .modified()
+                    .ok()
+                    .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
+                    .map(|d| d.as_nanos())
+                    .unwrap_or(0);
+                entries.push((rel, meta.len(), mtime_ns));
+            }
+        }
+    }
+
+    entries.sort_by(|a, b| a.0.cmp(&b.0));
+    let mut hasher = Sha256::new();
+    hasher.update(salt.as_bytes());
+    hasher.update(b"|");
+    hasher.update(root.to_string_lossy().as_bytes());
+    hasher.update(b"|");
+    for (rel, len, mtime) in entries {
+        hasher.update(rel.as_bytes());
+        hasher.update(b":");
+        hasher.update(len.to_le_bytes());
+        hasher.update(mtime.to_le_bytes());
+    }
+    hex::encode(hasher.finalize())
 }
 
 #[cfg(test)]

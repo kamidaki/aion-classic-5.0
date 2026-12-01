@@ -2,8 +2,9 @@ pub mod analyzer;
 pub mod generator;
 
 pub use analyzer::{
-    OfficialOpcodeRow, PacketComparisonStatus, PacketEvidenceComparison, ProtocolAuditReport,
-    ProtocolEngine, load_official_opcode_csv,
+    OfficialOpcodeRow, PacketComparisonStatus, PacketEvidenceComparison, PacketFieldObservation,
+    ProtocolAuditReport, ProtocolEngine, ReconstructedPacketFlow, load_gamedll_names_file,
+    load_official_opcode_csv,
 };
 pub use generator::{
     GeneratedPacketBundle, PacketFieldSpec, PacketFieldType, PacketGenerationOutcome,

@@ -4,9 +4,9 @@ pub mod pe_scanner;
 pub mod script_template;
 
 pub use engine::{
-    ExtractedFunction, ExtractedOpcodeCandidate, ExtractedString, ExtractedStruct,
-    ExtractedSymbol, ExtractedXref, GhidraRunOptions, ReverseEngineeringEngine,
-    ReverseEngineeringReport,
+    CallGraphEdge, DecompiledFunctionSnippet, ExtractedFunction, ExtractedOpcodeCandidate,
+    ExtractedString, ExtractedStruct, ExtractedStructField, ExtractedSymbol, ExtractedXref,
+    GhidraRunOptions, NativePacketFlow, ReverseEngineeringEngine, ReverseEngineeringReport,
 };
 pub use manager::{GhidraHealthStatus, GhidraManager};
 pub use pe_scanner::{NativePeScanResult, scan_pe_for_aion_protocol};

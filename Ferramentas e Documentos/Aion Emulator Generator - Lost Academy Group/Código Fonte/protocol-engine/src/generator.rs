@@ -262,9 +262,10 @@ public class {cls} extends AionClientPacket {{
         response_stmt = response_stmt,
     );
 
+    let wire_op = eg_core::GameVersionProfile::aion_classic_50_eu().encode_client_opcode(spec.opcode);
     let reg_line = format!(
-        "\t\t\tpackets[{}] = new PacketInfo<>({}.class, {}); // [{}]",
-        spec.opcode, spec.class_name, states_expr, spec.native_name
+        "\t\taddPacket({}.class, 0x{:04X}, {}); // [{}] logical=0x{:04X}",
+        spec.class_name, wire_op, states_expr, spec.native_name, spec.opcode
     );
 
     PacketGenerationOutcome::Generated(GeneratedPacketBundle {
@@ -276,7 +277,7 @@ public class {cls} extends AionClientPacket {{
         ),
         java_source: source,
         registration_target_file: format!(
-            "src/{}/network/aion/AionClientPacketFactory.java",
+            "src/{}/network/factories/AionPacketHandlerFactory.java",
             spec.package_base.replace('.', "/")
         ),
         registration_line: reg_line,
@@ -456,7 +457,9 @@ mod tests {
             panic!("expected generated CM");
         };
         assert!(cm.java_source.contains("this.targetObjectId = readD();"));
-        assert!(cm.registration_line.contains("packets[33] = new PacketInfo<>(CM_SKILL_TEST.class, State.IN_GAME)"));
+        assert!(cm.registration_target_file.contains("AionPacketHandlerFactory.java"));
+        assert!(cm.registration_line.contains("addPacket(CM_SKILL_TEST.class,"));
+        assert!(cm.registration_line.contains("State.IN_GAME"));
 
         let sm_spec = PacketSpecInput {
             class_name: "SM_SKILL_TEST_RESULT".into(),

@@ -169,6 +169,14 @@ pub fn render(ui: &mut egui::Ui, engine: &PlatformEngine, state: &mut SettingsVi
                 &mut state.draft_config.simulation_mode,
                 "Modo Simulação (Dry-Run por padrão)",
             );
+            ui.checkbox(
+                &mut state.draft_config.auto_run_pipeline_on_startup,
+                "Análise progressiva automática ao abrir",
+            );
+            ui.checkbox(
+                &mut state.draft_config.layman_mode_default,
+                "Iniciar em Modo Acessível (linguagem clara)",
+            );
             ui.label("Limite de threads:");
             ui.add(egui::DragValue::new(&mut state.draft_config.max_worker_threads).range(1..=32));
         });
@@ -347,6 +355,15 @@ pub fn render(ui: &mut egui::Ui, engine: &PlatformEngine, state: &mut SettingsVi
             ui.checkbox(
                 &mut state.draft_config.gemini.cache_enabled,
                 "Cache de respostas",
+            );
+            ui.checkbox(
+                &mut state.draft_config.gemini.autonomous_agent_enabled,
+                "Agente autônomo no pipeline",
+            );
+            ui.label("Máx. chamadas/dia:");
+            ui.add(
+                egui::DragValue::new(&mut state.draft_config.gemini.autonomous_max_daily_calls)
+                    .range(0..=50),
             );
         });
         ui.label(

@@ -1,7 +1,8 @@
 use chrono::{DateTime, Utc};
 use eg_core::{
     AnalysisSession, AppConfig, ClientProfile, CompatibilityProfile, DiffDecision, EgError,
-    EgResult, EmulatorProfile, GameVersionProfile, ReverseEngineeringSession,
+    EgResult, EmulatorProfile, GameVersionProfile, PipelineCheckpoint, ReverseEngineeringSession,
+    StageStatus, StagedAiProposal, StagedProposalStatus,
 };
 use rusqlite::{Connection, OptionalExtension, params};
 use serde::{Deserialize, Serialize};
@@ -75,6 +76,8 @@ impl Database {
         }
         let conn = Connection::open(path).map_err(|e| EgError::Database(e.to_string()))?;
         conn.pragma_update(None, "journal_mode", "WAL")
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        conn.pragma_update(None, "busy_timeout", 5000)
             .map_err(|e| EgError::Database(e.to_string()))?;
         conn.pragma_update(None, "synchronous", "NORMAL")
             .map_err(|e| EgError::Database(e.to_string()))?;
@@ -189,6 +192,33 @@ impl Database {
                 status TEXT NOT NULL,
                 details TEXT NOT NULL,
                 created_at TEXT NOT NULL
+            );
+
+            CREATE TABLE IF NOT EXISTS pipeline_checkpoints (
+                stage_key TEXT PRIMARY KEY,
+                status TEXT NOT NULL,
+                fingerprint TEXT NOT NULL,
+                summary TEXT NOT NULL,
+                payload_json TEXT NOT NULL,
+                duration_ms INTEGER NOT NULL,
+                updated_at TEXT NOT NULL
+            );
+
+            CREATE TABLE IF NOT EXISTS ai_staged_proposals (
+                proposal_id TEXT PRIMARY KEY,
+                prompt_hash TEXT NOT NULL,
+                trigger_kind TEXT NOT NULL,
+                status TEXT NOT NULL,
+                target_relative_path TEXT NOT NULL,
+                json TEXT NOT NULL,
+                created_at TEXT NOT NULL
+            );
+
+            CREATE TABLE IF NOT EXISTS ai_daily_budget (
+                day TEXT PRIMARY KEY,
+                calls_used INTEGER NOT NULL,
+                cost_usd REAL NOT NULL,
+                updated_at TEXT NOT NULL
             );
             "#,
         )
@@ -708,6 +738,312 @@ impl Database {
             out.push(row.map_err(|e| EgError::Database(e.to_string()))?);
         }
         Ok(out)
+    }
+
+    // -------------------------------------------------------------------------
+    // v2: Pipeline Checkpoints (Composite DAG Fingerprint Cache)
+    // -------------------------------------------------------------------------
+
+    pub fn get_pipeline_checkpoint(&self, stage_key: &str) -> EgResult<Option<PipelineCheckpoint>> {
+        let conn = self
+            .conn
+            .lock()
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        conn.query_row(
+            "SELECT stage_key, status, fingerprint, summary, payload_json, duration_ms, updated_at
+             FROM pipeline_checkpoints WHERE stage_key = ?1",
+            params![stage_key],
+            |r| {
+                let status_str: String = r.get(1)?;
+                let ts: String = r.get(6)?;
+                let status = parse_stage_status(&status_str);
+                Ok(PipelineCheckpoint {
+                    stage_key: r.get(0)?,
+                    status,
+                    fingerprint: r.get(2)?,
+                    summary: r.get(3)?,
+                    payload_json: r.get(4)?,
+                    duration_ms: r.get::<_, i64>(5)? as u64,
+                    updated_at: DateTime::parse_from_rfc3339(&ts)
+                        .map(|d| d.with_timezone(&Utc))
+                        .unwrap_or_else(|_| Utc::now()),
+                })
+            },
+        )
+        .optional()
+        .map_err(|e| EgError::Database(e.to_string()))
+    }
+
+    pub fn put_pipeline_checkpoint(&self, cp: &PipelineCheckpoint) -> EgResult<()> {
+        let conn = self
+            .conn
+            .lock()
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        conn.execute(
+            "INSERT INTO pipeline_checkpoints (stage_key, status, fingerprint, summary, payload_json, duration_ms, updated_at)
+             VALUES (?1,?2,?3,?4,?5,?6,?7)
+             ON CONFLICT(stage_key) DO UPDATE SET
+               status=excluded.status,
+               fingerprint=excluded.fingerprint,
+               summary=excluded.summary,
+               payload_json=excluded.payload_json,
+               duration_ms=excluded.duration_ms,
+               updated_at=excluded.updated_at",
+            params![
+                cp.stage_key,
+                cp.status.as_str(),
+                cp.fingerprint,
+                cp.summary,
+                cp.payload_json,
+                cp.duration_ms as i64,
+                cp.updated_at.to_rfc3339(),
+            ],
+        )
+        .map_err(|e| EgError::Database(e.to_string()))?;
+        Ok(())
+    }
+
+    pub fn invalidate_pipeline_checkpoints(&self, stage_keys: &[&str]) -> EgResult<()> {
+        let conn = self
+            .conn
+            .lock()
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        for k in stage_keys {
+            conn.execute(
+                "DELETE FROM pipeline_checkpoints WHERE stage_key = ?1",
+                params![k],
+            )
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        }
+        Ok(())
+    }
+
+    pub fn clear_all_pipeline_checkpoints(&self) -> EgResult<()> {
+        let conn = self
+            .conn
+            .lock()
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        conn.execute("DELETE FROM pipeline_checkpoints", [])
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        Ok(())
+    }
+
+    // -------------------------------------------------------------------------
+    // v2: Autonomous Gemini Staged Proposals & Pessimistic Daily Budget Ledger
+    // -------------------------------------------------------------------------
+
+    pub fn upsert_staged_ai_proposal(&self, p: &StagedAiProposal) -> EgResult<()> {
+        let conn = self
+            .conn
+            .lock()
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        let json = serde_json::to_string(p)?;
+        conn.execute(
+            "INSERT INTO ai_staged_proposals (proposal_id, prompt_hash, trigger_kind, status, target_relative_path, json, created_at)
+             VALUES (?1,?2,?3,?4,?5,?6,?7)
+             ON CONFLICT(proposal_id) DO UPDATE SET
+               status=excluded.status,
+               json=excluded.json",
+            params![
+                p.proposal_id,
+                p.prompt_hash,
+                p.trigger_kind.as_str(),
+                p.status.as_str(),
+                p.target_relative_path,
+                json,
+                p.created_at.to_rfc3339(),
+            ],
+        )
+        .map_err(|e| EgError::Database(e.to_string()))?;
+        Ok(())
+    }
+
+    pub fn get_staged_ai_proposal_by_hash(
+        &self,
+        prompt_hash: &str,
+    ) -> EgResult<Option<StagedAiProposal>> {
+        let conn = self
+            .conn
+            .lock()
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        let raw: Option<String> = conn
+            .query_row(
+                "SELECT json FROM ai_staged_proposals WHERE prompt_hash = ?1 ORDER BY created_at DESC LIMIT 1",
+                params![prompt_hash],
+                |r| r.get(0),
+            )
+            .optional()
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        match raw {
+            Some(s) => Ok(Some(serde_json::from_str(&s)?)),
+            None => Ok(None),
+        }
+    }
+
+    pub fn list_staged_ai_proposals(&self, limit: usize) -> EgResult<Vec<StagedAiProposal>> {
+        let conn = self
+            .conn
+            .lock()
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        let mut stmt = conn
+            .prepare("SELECT json FROM ai_staged_proposals ORDER BY created_at DESC LIMIT ?1")
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        let rows = stmt
+            .query_map(params![limit as i64], |r| r.get::<_, String>(0))
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        let mut out = Vec::new();
+        for row in rows {
+            let s = row.map_err(|e| EgError::Database(e.to_string()))?;
+            if let Ok(p) = serde_json::from_str::<StagedAiProposal>(&s) {
+                out.push(p);
+            }
+        }
+        Ok(out)
+    }
+
+    pub fn update_staged_ai_proposal_status(
+        &self,
+        proposal_id: &str,
+        status: StagedProposalStatus,
+    ) -> EgResult<()> {
+        let conn = self
+            .conn
+            .lock()
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        let raw: Option<String> = conn
+            .query_row(
+                "SELECT json FROM ai_staged_proposals WHERE proposal_id = ?1",
+                params![proposal_id],
+                |r| r.get(0),
+            )
+            .optional()
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        if let Some(s) = raw {
+            if let Ok(mut p) = serde_json::from_str::<StagedAiProposal>(&s) {
+                p.status = status;
+                let updated = serde_json::to_string(&p)?;
+                conn.execute(
+                    "UPDATE ai_staged_proposals SET status = ?1, json = ?2 WHERE proposal_id = ?3",
+                    params![status.as_str(), updated, proposal_id],
+                )
+                .map_err(|e| EgError::Database(e.to_string()))?;
+            }
+        }
+        Ok(())
+    }
+
+    /// Pessimistically reserves 1 autonomous Gemini API call slot inside a `BEGIN IMMEDIATE` transaction
+    /// so concurrent callers can never exceed daily call or USD cost budgets.
+    pub fn reserve_ai_budget_slot(
+        &self,
+        max_daily_calls: usize,
+        max_daily_cost_usd: f64,
+        est_cost_usd: f64,
+    ) -> EgResult<bool> {
+        let conn = self
+            .conn
+            .lock()
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        let today = Utc::now().format("%Y-%m-%d").to_string();
+        let now = Utc::now().to_rfc3339();
+
+        conn.execute_batch("BEGIN IMMEDIATE;")
+            .map_err(|e| EgError::Database(e.to_string()))?;
+
+        let res: EgResult<bool> = (|| {
+            let existing: Option<(i64, f64)> = conn
+                .query_row(
+                    "SELECT calls_used, cost_usd FROM ai_daily_budget WHERE day = ?1",
+                    params![today],
+                    |r| Ok((r.get(0)?, r.get(1)?)),
+                )
+                .optional()
+                .map_err(|e| EgError::Database(e.to_string()))?;
+            let (calls, cost) = existing.unwrap_or((0, 0.0));
+            if max_daily_calls > 0 && (calls as usize) >= max_daily_calls {
+                return Ok(false);
+            }
+            if max_daily_cost_usd > 0.0 && (cost + est_cost_usd) > max_daily_cost_usd {
+                return Ok(false);
+            }
+            conn.execute(
+                "INSERT INTO ai_daily_budget (day, calls_used, cost_usd, updated_at)
+                 VALUES (?1, ?2, ?3, ?4)
+                 ON CONFLICT(day) DO UPDATE SET calls_used=excluded.calls_used, cost_usd=excluded.cost_usd, updated_at=excluded.updated_at",
+                params![today, calls + 1, cost + est_cost_usd, now],
+            )
+            .map_err(|e| EgError::Database(e.to_string()))?;
+            Ok(true)
+        })();
+
+        match res {
+            Ok(allowed) => {
+                conn.execute_batch("COMMIT;")
+                    .map_err(|e| EgError::Database(e.to_string()))?;
+                Ok(allowed)
+            }
+            Err(e) => {
+                let _ = conn.execute_batch("ROLLBACK;");
+                Err(e)
+            }
+        }
+    }
+
+    pub fn reconcile_ai_budget_cost(&self, est_cost_usd: f64, actual_cost_usd: f64) -> EgResult<()> {
+        let conn = self
+            .conn
+            .lock()
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        let today = Utc::now().format("%Y-%m-%d").to_string();
+        let delta = actual_cost_usd - est_cost_usd;
+        conn.execute(
+            "UPDATE ai_daily_budget SET cost_usd = MAX(0.0, cost_usd + ?1), updated_at = ?2 WHERE day = ?3",
+            params![delta, Utc::now().to_rfc3339(), today],
+        )
+        .map_err(|e| EgError::Database(e.to_string()))?;
+        Ok(())
+    }
+
+    pub fn get_ai_daily_usage(&self) -> EgResult<(usize, f64)> {
+        let conn = self
+            .conn
+            .lock()
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        let today = Utc::now().format("%Y-%m-%d").to_string();
+        let row: Option<(i64, f64)> = conn
+            .query_row(
+                "SELECT calls_used, cost_usd FROM ai_daily_budget WHERE day = ?1",
+                params![today],
+                |r| Ok((r.get(0)?, r.get(1)?)),
+            )
+            .optional()
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        let cache_cost = self.ai_daily_cost_usd_inner(&conn)?;
+        let (calls, ledger_cost) = row.unwrap_or((0, 0.0));
+        Ok((calls as usize, ledger_cost.max(cache_cost)))
+    }
+
+    fn ai_daily_cost_usd_inner(&self, conn: &Connection) -> EgResult<f64> {
+        let today_prefix = format!("{}%", Utc::now().format("%Y-%m-%d"));
+        conn.query_row(
+            "SELECT COALESCE(SUM(estimated_cost_usd), 0.0) FROM ai_cache WHERE created_at LIKE ?1",
+            params![today_prefix],
+            |r| r.get(0),
+        )
+        .map_err(|e| EgError::Database(e.to_string()))
+    }
+}
+
+fn parse_stage_status(s: &str) -> StageStatus {
+    match s {
+        "RUNNING" => StageStatus::Running,
+        "COMPLETED" => StageStatus::Completed,
+        "CACHED" => StageStatus::CachedReused,
+        "DEGRADED" => StageStatus::Degraded,
+        "SKIPPED" => StageStatus::Skipped,
+        "PAUSED" => StageStatus::Paused,
+        "FAILED" => StageStatus::Failed,
+        _ => StageStatus::Pending,
     }
 }
 

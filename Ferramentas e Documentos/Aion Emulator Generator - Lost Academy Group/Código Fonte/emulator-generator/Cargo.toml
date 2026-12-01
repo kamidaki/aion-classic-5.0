@@ -11,6 +11,7 @@ eg-protocol-engine = { path = "../protocol-engine" }
 serde.workspace = true
 serde_json.workspace = true
 chrono.workspace = true
+walkdir.workspace = true
 
 [dev-dependencies]
 tempfile.workspace = true

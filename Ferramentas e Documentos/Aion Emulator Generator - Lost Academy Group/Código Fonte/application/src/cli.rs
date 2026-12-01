@@ -31,9 +31,19 @@ pub enum CliCommand {
     AuditProtocol,
     /// Executa mapeamento semântico DATA/ <-> static_data/
     AuditStaticData,
+    /// Executa pipeline progressivo completo (8 etapas com cache SHA-256 + Agente Gemini)
+    Pipeline {
+        #[arg(long)]
+        force: bool,
+    },
     /// Executa comparação completa em 10 níveis (Cliente vs Emulador)
     Diff,
-    /// Gera novo projeto de emulador Java 25 compilável
+    /// Executa o Agente Autônomo Gemini sobre os gatilhos reais identificados
+    AiAutonomous {
+        #[arg(long, default_value_t = 2)]
+        max_calls: usize,
+    },
+    /// Gera novo projeto de emulador Java 25 compilável (Template Oficial Classic 5.0)
     GenerateEmulator {
         #[arg(long, default_value = "aion-emulator-generated")]
         name: String,
@@ -41,6 +51,8 @@ pub enum CliCommand {
         output_dir: PathBuf,
         #[arg(long)]
         compile: bool,
+        #[arg(long)]
+        standalone_only: bool,
     },
 }
 
@@ -149,10 +161,11 @@ pub fn run_cli(cmd: CliCommand) -> anyhow::Result<()> {
                 force_reanalyze: force,
                 analysis_timeout_seconds: 300,
                 max_java_memory_mb: 4096,
+                skip_headless_if_packed: true,
             };
             let rep = engine.run_reverse_engineering(&binary, &opts, None)?;
             println!(
-                "RE OK | {} | arch={} | sha256={} | cache_hit={} | ghidra_exec={} | packed={} | funcs={} syms={} strings={} opcodes={}",
+                "RE OK | {} | arch={} | sha256={} | cache_hit={} | ghidra_exec={} | packed={} | funcs={} syms={} strings={} call_edges={} decompiled={} flows={} opcodes={}",
                 rep.binary_name,
                 rep.pe.architecture,
                 &rep.binary_sha256[..16],
@@ -162,6 +175,9 @@ pub fn run_cli(cmd: CliCommand) -> anyhow::Result<()> {
                 rep.total_functions,
                 rep.total_symbols,
                 rep.total_strings,
+                rep.call_edges.len(),
+                rep.decompiled_functions.len(),
+                rep.packet_flows.len(),
                 rep.opcode_candidates.len()
             );
         }
@@ -198,11 +214,55 @@ pub fn run_cli(cmd: CliCommand) -> anyhow::Result<()> {
                 );
             }
         }
+        CliCommand::Pipeline { force } => {
+            let snap = engine.run_progressive_pipeline_sync(force);
+            println!("=== Progressive Pipeline v2 ===\n{}", snap.overall_summary);
+            for st in &snap.stages {
+                println!(
+                    "  [{:10}] {:42} | {}/{} | {}ms | {}",
+                    st.status.as_str(),
+                    st.stage.label_pt(),
+                    st.processed,
+                    st.total,
+                    st.duration_ms,
+                    st.summary
+                );
+                if let Some(ref deg) = st.degradation_reason {
+                    println!("      -> Degraded: {deg}");
+                }
+            }
+        }
+        CliCommand::AiAutonomous { max_calls } => {
+            let _ = engine.run_progressive_pipeline_sync(false);
+            let rep = engine.run_autonomous_ai_now(max_calls, None)?;
+            println!(
+                "Autonomous Gemini OK | triggers={} live={} cache={} failed={} skipped={} cost=${:.5}",
+                rep.triggers_evaluated,
+                rep.proposals_generated_live,
+                rep.proposals_reused_from_cache,
+                rep.proposals_failed_validation,
+                rep.skipped_due_to_budget_or_offline,
+                rep.total_cost_usd
+            );
+            for p in &rep.proposals {
+                println!(
+                    "  - [{}] {} -> {} (staged: {})",
+                    p.status.as_str(),
+                    p.title,
+                    p.target_relative_path,
+                    p.staging_file_path
+                );
+            }
+        }
         CliCommand::Diff => {
             let rep = engine.run_diff_comparison(None)?;
             println!(
-                "Diff OK | total={} | CRIT={} HIGH={} MED={} LOW={} INFO={} | custom_candidates={} fixable={}",
+                "Diff OK | total={} | CONFIRMED={} PROBABLE={} INCONCLUSIVE={} NOT_FOUND={} | CRIT={} HIGH={} MED={} LOW={} INFO={} | custom={} fixable={}",
                 rep.total_items,
+                rep.confirmed_count,
+                rep.probable_count,
+                rep.inconclusive_count,
+                rep.not_found_count,
                 rep.critical_count,
                 rep.high_count,
                 rep.medium_count,
@@ -216,14 +276,22 @@ pub fn run_cli(cmd: CliCommand) -> anyhow::Result<()> {
             name,
             output_dir,
             compile,
+            standalone_only,
         } => {
             let mut req = GeneratorRequest::default_java25(output_dir);
             req.project_name = name;
             req.version_profile = engine.active_version_profile();
+            if standalone_only {
+                req.classic_50_base_root = Some(PathBuf::from("__force_standalone__"));
+            }
             let rep = engine.generate_emulator(&req, None)?;
             println!(
-                "Generator OK | files={} | modules={:?} | root={}",
-                rep.total_files_created, rep.modules_created, rep.project_root
+                "Generator OK | classic50_base={} | reused={:?} | files={} | modules={:?} | root={}",
+                rep.used_classic_50_base_template,
+                rep.reused_modules,
+                rep.total_files_created,
+                rep.modules_created,
+                rep.project_root
             );
             if compile {
                 let b = engine.run_maven_build(Path::new(&rep.project_root), &["compile", "test-compile"], None)?;

@@ -48,10 +48,57 @@ pub struct ExtractedXref {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ExtractedStructField {
+    pub name: String,
+    pub offset: usize,
+    pub data_type: String,
+    pub length: usize,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ExtractedStruct {
     pub name: String,
     pub size: usize,
     pub field_count: usize,
+    #[serde(default)]
+    pub fields: Vec<ExtractedStructField>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct CallGraphEdge {
+    pub caller: String,
+    pub caller_address: String,
+    pub callee: String,
+    pub callee_address: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct DecompiledFunctionSnippet {
+    pub name: String,
+    pub address: String,
+    #[serde(default)]
+    pub signature: String,
+    #[serde(default)]
+    pub c_pseudocode: String,
+    #[serde(default)]
+    pub callers: Vec<String>,
+    #[serde(default)]
+    pub callees: Vec<String>,
+    #[serde(default)]
+    pub referenced_strings: Vec<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct NativePacketFlow {
+    pub packet_symbol: String,
+    pub handler_function: String,
+    pub handler_address: String,
+    #[serde(default)]
+    pub c_pseudocode: String,
+    #[serde(default)]
+    pub callers: Vec<String>,
+    #[serde(default)]
+    pub callees: Vec<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -82,6 +129,14 @@ pub struct ReverseEngineeringReport {
     pub strings: Vec<ExtractedString>,
     pub xrefs: Vec<ExtractedXref>,
     pub structs: Vec<ExtractedStruct>,
+    #[serde(default)]
+    pub call_edges: Vec<CallGraphEdge>,
+    #[serde(default)]
+    pub decompiled_functions: Vec<DecompiledFunctionSnippet>,
+    #[serde(default)]
+    pub packet_flows: Vec<NativePacketFlow>,
+    #[serde(default)]
+    pub packed_limitation: Option<String>,
     pub opcode_candidates: Vec<ExtractedOpcodeCandidate>,
     pub warnings: Vec<String>,
     pub report_markdown_path: Option<String>,
@@ -92,6 +147,7 @@ pub struct ReverseEngineeringReport {
 pub struct GhidraRunOptions {
     pub run_ghidra_headless: bool,
     pub force_reanalyze: bool,
+    pub skip_headless_if_packed: bool,
     pub analysis_timeout_seconds: u64,
     pub max_java_memory_mb: u32,
 }
@@ -101,7 +157,8 @@ impl Default for GhidraRunOptions {
         Self {
             run_ghidra_headless: true,
             force_reanalyze: false,
-            analysis_timeout_seconds: 600,
+            skip_headless_if_packed: true,
+            analysis_timeout_seconds: 300,
             max_java_memory_mb: 4096,
         }
     }
@@ -125,6 +182,12 @@ struct GhidraScriptExport {
     xrefs: Vec<ExtractedXref>,
     #[serde(default)]
     structs: Vec<ExtractedStruct>,
+    #[serde(default)]
+    call_edges: Vec<CallGraphEdge>,
+    #[serde(default)]
+    decompiled_functions: Vec<DecompiledFunctionSnippet>,
+    #[serde(default)]
+    packet_flows: Vec<NativePacketFlow>,
 }
 
 pub struct ReverseEngineeringEngine {
@@ -180,7 +243,7 @@ impl ReverseEngineeringEngine {
         let sha256 = sha256_file(&canon)?;
         let health = self.manager.check_health();
         let tool_version = format!(
-            "ghidra-{}-headless={}",
+            "ghidra-{}-v2-headless={}",
             health.version, options.run_ghidra_headless
         );
 
@@ -279,21 +342,33 @@ impl ReverseEngineeringEngine {
         let mut strings = Vec::new();
         let mut xrefs = Vec::new();
         let mut structs = Vec::new();
+        let mut call_edges = Vec::new();
+        let mut decompiled_functions = Vec::new();
+        let mut packet_flows = Vec::new();
+        let packed_limitation = if native_scan.pe.packed_or_protected {
+            Some(format!(
+                "Binário '{}' está protegido/empacotado em disco ({}). Ghidra Headless foi pulado automaticamente para evitar resultados incompletos; forneça um dump desempacotado ou utilize correlação PCAP/CSV/Java AST.",
+                binary_name,
+                native_scan.pe.protection_reasons.join("; ")
+            ))
+        } else {
+            None
+        };
 
-        // 3. Execute Ghidra Headless when requested and installed
-        if options.run_ghidra_headless {
+        // 3. Execute Ghidra Headless when requested, installed, and not fast-path skipped for packed PE
+        if options.run_ghidra_headless && !(native_scan.pe.packed_or_protected && options.skip_headless_if_packed) {
             if let (Some(headless_exe), Some(jdk_home)) =
                 (&health.headless_executable, &health.jdk_home)
             {
                 if let Some(t) = task {
                     t.update(
-                        "Executando Ghidra Headless",
+                        "Executando Ghidra Headless v2 (Decompiler + Call Graph)",
                         3,
                         5,
                         0,
                         warnings.len(),
                         format!(
-                            "Rodando analyzeHeadless + ExtractAionMetadata.java em {binary_name}..."
+                            "Rodando analyzeHeadless + ExtractAionMetadata.java v2 em {binary_name}..."
                         ),
                     );
                 }
@@ -320,7 +395,7 @@ impl ReverseEngineeringEngine {
                                         name: s.value.clone(),
                                         direction: dir.to_string(),
                                         opcode: None,
-                                        source: "Ghidra Headless".to_string(),
+                                        source: "Ghidra Headless v2".to_string(),
                                         evidence: format!("String definida no Ghidra em {}", s.address),
                                     });
                                 }
@@ -329,6 +404,9 @@ impl ReverseEngineeringEngine {
                         strings = export.strings;
                         xrefs = export.xrefs;
                         structs = export.structs;
+                        call_edges = export.call_edges;
+                        decompiled_functions = export.decompiled_functions;
+                        packet_flows = export.packet_flows;
                     }
                     Err(EgError::Cancelled) => return Err(EgError::Cancelled),
                     Err(e) => {
@@ -381,7 +459,11 @@ impl ReverseEngineeringEngine {
             strings,
             xrefs,
             structs,
+            call_edges,
+            decompiled_functions,
+            packet_flows,
             opcode_candidates,
+            packed_limitation,
             warnings,
             report_markdown_path: Some(md_path.display().to_string()),
             analyzed_at: Utc::now(),
@@ -471,27 +553,38 @@ impl ReverseEngineeringEngine {
             .and_then(|n| n.to_str())
             .unwrap_or("binary");
 
-        let mut cmd = hidden_command("cmd");
-        cmd.arg("/C").arg(headless_bat);
-        cmd.arg(&project_dir).arg(&project_name);
+        // Invoke analyzeHeadless.bat directly via Rust's hardened Windows .bat launcher
+        // and strip Windows `\\?\` verbatim prefixes that Java's File.getCanonicalPath rejects!
+        let clean_project_dir = strip_windows_verbatim(&project_dir);
+        let clean_binary_path = strip_windows_verbatim(binary_path);
+        let clean_scripts_dir = strip_windows_verbatim(&self.manager.scripts_dir);
+        let clean_export_json = strip_windows_verbatim(&export_json);
+        let clean_headless_bat = strip_windows_verbatim(headless_bat);
+        let clean_jdk_home = strip_windows_verbatim(jdk_home);
+
+        let mut cmd = hidden_command(&clean_headless_bat);
+        if let Some(parent) = clean_headless_bat.parent() {
+            cmd.current_dir(parent);
+        }
+        cmd.arg(&clean_project_dir).arg(&project_name);
 
         if gpr_exists && !options.force_reanalyze {
             // Resumable: process existing imported project without redundant re-import!
             cmd.arg("-process").arg(program_name).arg("-noanalysis");
         } else {
-            cmd.arg("-import").arg(binary_path).arg("-overwrite");
+            cmd.arg("-import").arg(&clean_binary_path).arg("-overwrite");
         }
 
         cmd.arg("-analysisTimeoutPerFile")
             .arg(options.analysis_timeout_seconds.to_string())
             .arg("-scriptPath")
-            .arg(&self.manager.scripts_dir)
+            .arg(&clean_scripts_dir)
             .arg("-postScript")
             .arg("ExtractAionMetadata.java")
-            .arg(&export_json)
-            .env("JAVA_HOME", jdk_home)
+            .arg(&clean_export_json)
+            .env("JAVA_HOME", &clean_jdk_home)
             .env(
-                "MAXMEM",
+                "GHIDRA_HEADLESS_MAXMEM",
                 format!("{}M", options.max_java_memory_mb.clamp(1024, 16384)),
             )
             .stdout(Stdio::piped())
@@ -552,19 +645,33 @@ impl ReverseEngineeringEngine {
             }
         };
 
-        let _stdout_bytes = stdout_handle.join().unwrap_or_default();
+        let stdout_bytes = stdout_handle.join().unwrap_or_default();
         let stderr_bytes = stderr_handle.join().unwrap_or_default();
         if !export_json.is_file() {
             let stderr = String::from_utf8_lossy(&stderr_bytes);
-            return Err(EgError::ReverseEngineering(format!(
-                "Ghidra encerrou ({exit_status}) sem gerar ghidra_export.json. Detalhe: {}",
+            let stdout = String::from_utf8_lossy(&stdout_bytes);
+            let detail = if !stderr.trim().is_empty() {
                 stderr.chars().take(500).collect::<String>()
+            } else {
+                stdout.lines().rev().take(10).collect::<Vec<_>>().into_iter().rev().collect::<Vec<_>>().join(" | ")
+            };
+            return Err(EgError::ReverseEngineering(format!(
+                "Ghidra encerrou ({exit_status}) sem gerar ghidra_export.json. Detalhe: {detail}"
             )));
         }
 
         let raw = std::fs::read_to_string(&export_json).map_err(|e| EgError::io(&export_json, e))?;
         let parsed: GhidraScriptExport = serde_json::from_str(&raw)?;
         Ok(parsed)
+    }
+}
+
+fn strip_windows_verbatim(path: &Path) -> PathBuf {
+    let s = path.to_string_lossy();
+    if let Some(stripped) = s.strip_prefix(r"\\?\") {
+        PathBuf::from(stripped)
+    } else {
+        path.to_path_buf()
     }
 }
 
@@ -586,14 +693,21 @@ fn render_re_markdown(r: &ReverseEngineeringReport) -> String {
     out.push_str(&format!("- **Protegido/Empacotado:** `{}`\n", r.pe.packed_or_protected));
     out.push_str(&format!("- **Ghidra Executado:** `{}` (versão `{}`)\n", r.ghidra_executed, r.ghidra_version));
     out.push_str(&format!(
-        "- **Totais Extraídos:** funções={}, símbolos={}, strings={}, xrefs={}, structs={}, opcodes={}\n\n",
+        "- **Totais Extraídos:** funções={}, símbolos={}, strings={}, xrefs={}, structs={}, call_edges={}, decompiled_fns={}, packet_flows={}, opcodes={}\n\n",
         r.total_functions,
         r.total_symbols,
         r.total_strings,
         r.xrefs.len(),
         r.structs.len(),
+        r.call_edges.len(),
+        r.decompiled_functions.len(),
+        r.packet_flows.len(),
         r.opcode_candidates.len()
     ));
+
+    if let Some(ref lim) = r.packed_limitation {
+        out.push_str(&format!("> **Limitação de Empacotamento:** {lim}\n\n"));
+    }
 
     if !r.warnings.is_empty() {
         out.push_str("## Avisos e Evidências de Proteção\n");
@@ -601,6 +715,28 @@ fn render_re_markdown(r: &ReverseEngineeringReport) -> String {
             out.push_str(&format!("- {w}\n"));
         }
         out.push('\n');
+    }
+
+    if !r.decompiled_functions.is_empty() {
+        out.push_str("## Funções Descompiladas (Ghidra DecompInterface)\n");
+        for df in r.decompiled_functions.iter().take(15) {
+            out.push_str(&format!(
+                "### `{}` (`{}`) — `{}`\n",
+                df.name, df.address, df.signature
+            ));
+            out.push_str(&format!(
+                "- Callers ({}): `{}` | Callees ({}): `{}`\n",
+                df.callers.len(),
+                df.callers.iter().take(5).cloned().collect::<Vec<_>>().join(", "),
+                df.callees.len(),
+                df.callees.iter().take(5).cloned().collect::<Vec<_>>().join(", ")
+            ));
+            if !df.c_pseudocode.is_empty() {
+                out.push_str("```c\n");
+                out.push_str(&df.c_pseudocode);
+                out.push_str("\n```\n\n");
+            }
+        }
     }
 
     out.push_str("## Seções PE\n| Seção | VirtualAddr | RawSize | Entropia |\n|---|---|---:|---:|\n");

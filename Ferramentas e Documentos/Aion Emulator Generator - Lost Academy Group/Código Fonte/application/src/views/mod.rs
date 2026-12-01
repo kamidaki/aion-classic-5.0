@@ -1,7 +1,6 @@
 pub mod ai_assistant;
 pub mod build_and_history;
 pub mod client_analyzer;
-pub mod correction_center;
 pub mod dashboard;
 pub mod diff_view;
 pub mod emulator_analyzer;

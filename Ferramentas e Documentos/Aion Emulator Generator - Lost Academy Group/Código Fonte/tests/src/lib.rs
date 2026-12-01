@@ -139,6 +139,54 @@ mod integration_tests {
     }
 
     #[test]
+    fn e2e_classic_50_base_template_reuses_real_modules_and_compiles_with_maven_jdk25() {
+        let classic_base = Path::new(r"D:\AION CLASSIC 5.0 - EMULADOR\Código Fonte - Emulador");
+        if !classic_base.join("commons").join("pom.xml").is_file() {
+            return;
+        }
+        let dir = tempdir().unwrap();
+        let mut req = GeneratorRequest::default_java25(dir.path().to_path_buf());
+        req.project_name = "lost-academy-classic50-e2e".into();
+        req.classic_50_base_root = Some(classic_base.to_path_buf());
+
+        let report = EmulatorGenerator::generate(&req, None, None, None).unwrap();
+        assert!(report.used_classic_50_base_template);
+        assert!(report.reused_modules.contains(&"commons".to_string()));
+        assert!(report.reused_modules.contains(&"login-server".to_string()));
+        assert!(report.reused_modules.contains(&"chat-server".to_string()));
+
+        let proj_root = Path::new(&report.project_root);
+        let build = run_maven_goal(proj_root, &["compile", "-Dmaven.test.skip=true"]).unwrap();
+        assert!(
+            build.success,
+            "Classic 5.0 Base Template failed mvn compile!\nSTDOUT:\n{}\nSTDERR:\n{}",
+            build.stdout, build.stderr
+        );
+
+        // Verify non-zero compiled .class artifacts in game-server/target/classes AND commons!
+        let gs_classes = proj_root
+            .join("game-server")
+            .join("target")
+            .join("classes")
+            .join("com")
+            .join("aionemu")
+            .join("gameserver")
+            .join("GameServer.class");
+        assert!(gs_classes.is_file(), "Expected compiled GameServer.class at {}", gs_classes.display());
+        let commons_base_pkt = proj_root
+            .join("commons")
+            .join("target")
+            .join("classes")
+            .join("com")
+            .join("aionemu")
+            .join("commons")
+            .join("network")
+            .join("packet")
+            .join("BaseServerPacket.class");
+        assert!(commons_base_pkt.is_file(), "Expected compiled BaseServerPacket.class");
+    }
+
+    #[test]
     fn e2e_game_version_profile_crypt_parity() {
         let vp = GameVersionProfile::aion_classic_50_eu();
         for op in [0u16, 1, 14, 18, 24, 33, 48, 71, 247, 806] {

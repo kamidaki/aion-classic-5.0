@@ -1,9 +1,15 @@
+pub mod pipeline;
+
 use chrono::{DateTime, Utc};
-use eg_ai_engine::{AiHealthStatus, AiRequest, AiResponse, GeminiClient};
+use eg_ai_engine::{
+    AiHealthStatus, AiRequest, AiResponse, AutonomousAgentRunReport, AutonomousAiAgent,
+    GeminiClient,
+};
 use eg_client_parser::{ClientAnalysisReport, ClientAnalyzer};
 use eg_core::{
     AnalysisSession, AppConfig, AppLogger, AppPaths, ClientProfile, DiffDecision, EgError,
-    EgResult, GameVersionProfile, ReverseEngineeringSession, TaskHandle, TaskManager, TaskStatus,
+    EgResult, GameVersionProfile, PipelineStageId, ReverseEngineeringSession, StagedAiProposal,
+    StagedProposalStatus, TaskCancellation, TaskHandle, TaskManager, TaskStatus,
 };
 use eg_correction_engine::{CorrectionEngine, CorrectionExecutionResult, CorrectionProposal};
 use eg_database::{CorrectionHistoryRecord, Database, OperationHistoryEntry};
@@ -21,6 +27,8 @@ use eg_reverse_engineering::{
     GhidraHealthStatus, GhidraRunOptions, ReverseEngineeringEngine, ReverseEngineeringReport,
 };
 use eg_static_data_engine::{StaticDataAuditReport, StaticDataEngine};
+pub use pipeline::{PipelineSnapshot, collect_autonomous_triggers};
+use pipeline::{PipelineControl, execute_progressive_pipeline};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, RwLock};
@@ -54,6 +62,9 @@ pub struct EngineSnapshot {
     pub static_data_report: Option<StaticDataAuditReport>,
     pub diff_report: Option<DiffReport>,
     pub active_proposal: Option<CorrectionProposal>,
+    pub batch_proposals: Vec<CorrectionProposal>,
+    pub staged_ai_proposals: Vec<StagedAiProposal>,
+    pub last_autonomous_ai_report: Option<AutonomousAgentRunReport>,
     pub last_correction: Option<CorrectionExecutionResult>,
     pub last_correction_feedback: Option<(bool, String)>,
     pub last_protocol_feedback: Option<String>,
@@ -75,6 +86,7 @@ pub struct PlatformEngine {
     pub config: Arc<RwLock<AppConfig>>,
     pub state: Arc<RwLock<EngineSnapshot>>,
     ui_cache: Arc<RwLock<UiReadCache>>,
+    pipeline_ctrl: Arc<PipelineControl>,
     refresh_in_flight: Arc<AtomicBool>,
     runtime: Arc<tokio::runtime::Runtime>,
 }
@@ -127,6 +139,11 @@ impl PlatformEngine {
         );
 
         let initial_cache = Self::build_ui_cache(&paths, &db, &logger, &config, paths.env_file_path.clone(), paths.env_vars_loaded);
+        let initial_staged = db.list_staged_ai_proposals(40).unwrap_or_default();
+        let initial_state = EngineSnapshot {
+            staged_ai_proposals: initial_staged,
+            ..Default::default()
+        };
 
         Ok(Self {
             paths,
@@ -134,11 +151,155 @@ impl PlatformEngine {
             logger,
             tasks: TaskManager::new(),
             config: Arc::new(RwLock::new(config)),
-            state: Arc::new(RwLock::new(EngineSnapshot::default())),
+            state: Arc::new(RwLock::new(initial_state)),
             ui_cache: Arc::new(RwLock::new(initial_cache)),
+            pipeline_ctrl: Arc::new(PipelineControl::default()),
             refresh_in_flight: Arc::new(AtomicBool::new(false)),
             runtime: Arc::new(runtime),
         })
+    }
+
+    /// Instant non-blocking snapshot of the 8-stage automatic progressive startup pipeline.
+    pub fn pipeline_snapshot(&self) -> PipelineSnapshot {
+        self.pipeline_ctrl.snapshot()
+    }
+
+    /// Starts (or restarts) the automatic progressive 8-stage startup pipeline in the background.
+    pub fn start_progressive_pipeline(&self, force_rerun: bool) {
+        self.start_progressive_pipeline_from(force_rerun, None);
+    }
+
+    /// Re-runs the progressive pipeline forcing recomputation from a specific stage onwards.
+    pub fn start_progressive_pipeline_from(
+        &self,
+        force_rerun: bool,
+        force_from: Option<PipelineStageId>,
+    ) {
+        // Cancel any previous run cleanly and bump monotonic run_id
+        if let Ok(mut c) = self.pipeline_ctrl.cancel.write() {
+            c.cancel();
+            *c = TaskCancellation::new();
+        }
+        self.pipeline_ctrl.paused.store(false, Ordering::SeqCst);
+        let run_id = self.pipeline_ctrl.run_id.fetch_add(1, Ordering::SeqCst) + 1;
+        let cancel = self
+            .pipeline_ctrl
+            .cancel
+            .read()
+            .map(|c| c.clone())
+            .unwrap_or_else(|_| TaskCancellation::new());
+
+        let eng = self.clone();
+        let ctrl = self.pipeline_ctrl.clone();
+        self.runtime.spawn_blocking(move || {
+            execute_progressive_pipeline(eng, ctrl, run_id, force_rerun, force_from, cancel);
+        });
+    }
+
+    /// Runs the progressive pipeline synchronously on the current thread (useful for CLI & E2E verification).
+    pub fn run_progressive_pipeline_sync(&self, force_rerun: bool) -> PipelineSnapshot {
+        if let Ok(mut c) = self.pipeline_ctrl.cancel.write() {
+            c.cancel();
+            *c = TaskCancellation::new();
+        }
+        self.pipeline_ctrl.paused.store(false, Ordering::SeqCst);
+        let run_id = self.pipeline_ctrl.run_id.fetch_add(1, Ordering::SeqCst) + 1;
+        let cancel = self
+            .pipeline_ctrl
+            .cancel
+            .read()
+            .map(|c| c.clone())
+            .unwrap_or_else(|_| TaskCancellation::new());
+        execute_progressive_pipeline(
+            self.clone(),
+            self.pipeline_ctrl.clone(),
+            run_id,
+            force_rerun,
+            None,
+            cancel,
+        );
+        self.pipeline_snapshot()
+    }
+
+    pub fn pause_pipeline(&self) {
+        self.pipeline_ctrl.paused.store(true, Ordering::SeqCst);
+        if let Ok(mut s) = self.pipeline_ctrl.snapshot.write() {
+            s.paused = true;
+        }
+        self.tasks.notify_ui();
+    }
+
+    pub fn resume_pipeline(&self) {
+        self.pipeline_ctrl.paused.store(false, Ordering::SeqCst);
+        if let Ok(mut s) = self.pipeline_ctrl.snapshot.write() {
+            s.paused = false;
+        }
+        self.tasks.notify_ui();
+    }
+
+    pub fn cancel_pipeline(&self) {
+        self.pipeline_ctrl.paused.store(false, Ordering::SeqCst);
+        if let Ok(c) = self.pipeline_ctrl.cancel.read() {
+            c.cancel();
+        }
+        self.tasks.notify_ui();
+    }
+
+    /// Triggers the Autonomous Background Gemini Agent on current findings immediately.
+    pub fn run_autonomous_ai_now(
+        &self,
+        max_calls: usize,
+        task: Option<&TaskHandle>,
+    ) -> EgResult<AutonomousAgentRunReport> {
+        let cfg = self.current_config();
+        let emu_path = PathBuf::from(&cfg.paths.emulator_path);
+        let (emu, proto, re_reports) = {
+            let st = self.state.read().map_err(|e| EgError::Config(e.to_string()))?;
+            (
+                st.emulator_report.clone(),
+                st.protocol_report.clone(),
+                st.re_reports.clone(),
+            )
+        };
+        let triggers = collect_autonomous_triggers(
+            &emu_path,
+            emu.as_ref(),
+            proto.as_ref(),
+            &re_reports,
+        );
+        let agent = AutonomousAiAgent::new(cfg.gemini, self.db.clone(), self.logger.clone());
+        let cancel = task.map(|t| &t.cancellation);
+        let rep = self.runtime.block_on(agent.run_autonomous_batch(
+            &self.paths.ai_staging_dir,
+            &triggers,
+            max_calls,
+            task,
+            cancel,
+        ))?;
+        let all_staged = self.db.list_staged_ai_proposals(40).unwrap_or_default();
+        if let Ok(mut st) = self.state.write() {
+            st.staged_ai_proposals = all_staged;
+            st.last_autonomous_ai_report = Some(rep.clone());
+        }
+        // Re-consolidate DIFF so newly validated AI proposals appear immediately
+        let _ = self.run_diff_comparison(None);
+        self.refresh_cache_async();
+        Ok(rep)
+    }
+
+    pub fn update_staged_ai_status(
+        &self,
+        proposal_id: &str,
+        status: StagedProposalStatus,
+    ) -> EgResult<()> {
+        self.db.update_staged_ai_proposal_status(proposal_id, status)?;
+        let all_staged = self.db.list_staged_ai_proposals(40).unwrap_or_default();
+        if let Ok(mut st) = self.state.write() {
+            st.staged_ai_proposals = all_staged;
+        }
+        let _ = self.run_diff_comparison(None);
+        self.tasks.notify_ui();
+        Ok(())
     }
 
     fn build_ui_cache(
@@ -592,11 +753,18 @@ impl PlatformEngine {
             None => self.run_protocol_audit(task)?,
         };
         let decisions = self.db.load_all_diff_decisions().unwrap_or_default();
-        let report = DiffEngine::compare(
+        let staged_ai = self
+            .state
+            .read()
+            .ok()
+            .map(|s| s.staged_ai_proposals.clone())
+            .unwrap_or_else(|| self.db.list_staged_ai_proposals(40).unwrap_or_default());
+        let report = DiffEngine::compare_v2(
             client_opt.as_ref(),
             Some(&emu),
             Some(&proto),
             sd_opt.as_ref(),
+            &staged_ai,
             &decisions,
         );
 
@@ -679,19 +847,26 @@ impl PlatformEngine {
         {
             let original =
                 std::fs::read_to_string(&target_abs).map_err(|e| EgError::io(&target_abs, e))?;
+            let has_bom = original.starts_with('\u{FEFF}');
+            let body = original.strip_prefix('\u{FEFF}').unwrap_or(&original);
+            let eol = if body.contains("\r\n") { "\r\n" } else { "\n" };
             let mut replaced = false;
-            let lines: Vec<String> = original
+            let lines: Vec<String> = body
                 .lines()
                 .map(|ln| {
                     if !replaced && ln.contains(anchor.as_str()) {
                         replaced = true;
-                        let indent: String =
-                            ln.chars().take_while(|c| c.is_whitespace()).collect();
-                        let comment = ln.find("//").map(|i| &ln[i..]).unwrap_or("");
-                        if comment.is_empty() {
-                            format!("{indent}{repl}")
+                        if hint.fix_kind == "SPAWN_Z_FIX" {
+                            repl.clone()
                         } else {
-                            format!("{indent}{repl} {comment}")
+                            let indent: String =
+                                ln.chars().take_while(|c| c.is_whitespace()).collect();
+                            let comment = ln.find("//").map(|i| &ln[i..]).unwrap_or("");
+                            if comment.is_empty() {
+                                format!("{indent}{repl}")
+                            } else {
+                                format!("{indent}{repl} {comment}")
+                            }
                         }
                     } else {
                         ln.to_string()
@@ -704,9 +879,13 @@ impl PlatformEngine {
                     hint.target_relative_path
                 )));
             }
-            let mut out = lines.join("\n");
-            if original.ends_with('\n') {
-                out.push('\n');
+            let mut out = String::new();
+            if has_bom {
+                out.push('\u{FEFF}');
+            }
+            out.push_str(&lines.join(eol));
+            if body.ends_with('\n') {
+                out.push_str(eol);
             }
             out
         } else if let Some(ref snippet) = hint.replacement_snippet {
@@ -805,6 +984,53 @@ impl PlatformEngine {
             simulation_mode,
             run_compile_check,
         )?;
+        if res.applied {
+            let _ = self.db.invalidate_pipeline_checkpoints(&[
+                "emulator_ast_v2",
+                "protocol_flow_v2",
+                "static_data_spawn_v2",
+            ]);
+        }
+        if let Ok(mut st) = self.state.write() {
+            st.last_correction = Some(res.clone());
+        }
+        self.refresh_cache_async();
+        Ok(res)
+    }
+
+    pub fn apply_batch_correction(
+        &self,
+        batch_title: &str,
+        proposals: &[CorrectionProposal],
+        simulation_mode: bool,
+        run_compile_check: bool,
+    ) -> EgResult<CorrectionExecutionResult> {
+        let cfg = self.current_config();
+        if cfg.read_only_mode && !simulation_mode {
+            return Err(EgError::Correction(
+                "Modo Somente Leitura está ativo nas Configurações. Desative-o ou execute em Modo Simulação (Dry-Run)."
+                    .into(),
+            ));
+        }
+        let ce = CorrectionEngine::new(
+            self.paths.backups_dir.clone(),
+            self.db.clone(),
+            self.logger.clone(),
+        );
+        let res = ce.execute_batch_correction(
+            Path::new(&cfg.paths.emulator_path),
+            batch_title,
+            proposals,
+            simulation_mode,
+            run_compile_check,
+        )?;
+        if res.applied {
+            let _ = self.db.invalidate_pipeline_checkpoints(&[
+                "emulator_ast_v2",
+                "protocol_flow_v2",
+                "static_data_spawn_v2",
+            ]);
+        }
         if let Ok(mut st) = self.state.write() {
             st.last_correction = Some(res.clone());
         }
@@ -813,12 +1039,25 @@ impl PlatformEngine {
     }
 
     pub fn rollback_correction(&self, tx_id: &str) -> EgResult<String> {
+        self.rollback_correction_with_options(tx_id, false)
+    }
+
+    pub fn rollback_correction_with_options(
+        &self,
+        tx_id: &str,
+        force_overwrite: bool,
+    ) -> EgResult<String> {
         let ce = CorrectionEngine::new(
             self.paths.backups_dir.clone(),
             self.db.clone(),
             self.logger.clone(),
         );
-        let msg = ce.rollback(tx_id)?;
+        let msg = ce.rollback_with_options(tx_id, force_overwrite)?;
+        let _ = self.db.invalidate_pipeline_checkpoints(&[
+            "emulator_ast_v2",
+            "protocol_flow_v2",
+            "static_data_spawn_v2",
+        ]);
         self.refresh_cache_async();
         Ok(msg)
     }
@@ -828,13 +1067,27 @@ impl PlatformEngine {
         req: &GeneratorRequest,
         task: Option<&TaskHandle>,
     ) -> EgResult<GenerationReport> {
-        let (client_opt, proto_opt) = {
-            let st = self.state.read().map_err(|e| EgError::Config(e.to_string()))?;
-            (st.client_report.clone(), st.protocol_report.clone())
-        };
-        let report =
-            EmulatorGenerator::generate(req, client_opt.as_ref(), proto_opt.as_ref(), task)?;
         let cfg = self.current_config();
+        let (client_opt, proto_opt, staged_ai) = {
+            let st = self.state.read().map_err(|e| EgError::Config(e.to_string()))?;
+            (
+                st.client_report.clone(),
+                st.protocol_report.clone(),
+                st.staged_ai_proposals.clone(),
+            )
+        };
+        let mut effective_req = req.clone();
+        if effective_req.classic_50_base_root.is_none() {
+            effective_req.classic_50_base_root =
+                GeneratorRequest::discover_classic_50_base_root(Path::new(&cfg.paths.emulator_path));
+        }
+        let report = EmulatorGenerator::generate_with_ai(
+            &effective_req,
+            client_opt.as_ref(),
+            proto_opt.as_ref(),
+            &staged_ai,
+            task,
+        )?;
         let mut sess = AnalysisSession::new(
             "EMULATOR_GENERATION",
             &cfg.active_client_profile_id,

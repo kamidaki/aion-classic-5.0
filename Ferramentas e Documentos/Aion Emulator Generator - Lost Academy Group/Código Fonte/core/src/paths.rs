@@ -185,6 +185,7 @@ pub struct AppPaths {
     pub database_path: PathBuf,
     pub logs_dir: PathBuf,
     pub backups_dir: PathBuf,
+    pub ai_staging_dir: PathBuf,
     pub analysis_output_dir: PathBuf,
     pub generator_output_dir: PathBuf,
     pub ghidra_dist_dir: PathBuf,
@@ -236,6 +237,7 @@ impl AppPaths {
         let database_path = runtime_dir.join("aion_emulator_generator.sqlite");
         let logs_dir = runtime_dir.join("logs");
         let backups_dir = runtime_dir.join("backups");
+        let ai_staging_dir = runtime_dir.join("ai_staging");
         let analysis_output_dir = runtime_dir.join("analyses");
         let generator_output_dir = runtime_dir.join("generated");
         let ghidra_dist_dir = app_base_dir.join("ghidra");
@@ -249,6 +251,7 @@ impl AppPaths {
             &runtime_dir,
             &logs_dir,
             &backups_dir,
+            &ai_staging_dir,
             &analysis_output_dir,
             &generator_output_dir,
             &ghidra_scripts_dir,
@@ -266,6 +269,7 @@ impl AppPaths {
             database_path,
             logs_dir,
             backups_dir,
+            ai_staging_dir,
             analysis_output_dir,
             generator_output_dir,
             ghidra_dist_dir,

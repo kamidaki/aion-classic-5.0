@@ -81,7 +81,7 @@ pub fn render_build(ui: &mut egui::Ui, engine: &PlatformEngine, state: &mut Buil
         ui.horizontal(|ui| {
             ui.label("Projeto Maven:");
             ui.add_sized(
-                [(ui.available_width() - 280.0).max(200.0), 22.0],
+                [(ui.available_width() - 410.0).max(200.0), 22.0],
                 egui::TextEdit::singleline(&mut state.target_dir).font(egui::TextStyle::Monospace),
             );
             if ui
@@ -155,6 +155,49 @@ pub fn render_build(ui: &mut egui::Ui, engine: &PlatformEngine, state: &mut Buil
                 ui.monospace(egui::RichText::new(&res.stdout).size(10.5));
             });
         });
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum HistorySubTab {
+    #[default]
+    Sessions,
+    Logs,
+    Docs,
+}
+
+pub fn render_history_and_logs(
+    ui: &mut egui::Ui,
+    engine: &PlatformEngine,
+    active_tab: &mut HistorySubTab,
+    log_filter: &mut String,
+    doc_state: &mut DocViewState,
+) {
+    ui.horizontal(|ui| {
+        if ui
+            .selectable_label(*active_tab == HistorySubTab::Sessions, "Sessões & Auditorias")
+            .clicked()
+        {
+            *active_tab = HistorySubTab::Sessions;
+        }
+        if ui
+            .selectable_label(*active_tab == HistorySubTab::Logs, "Logs Estruturados")
+            .clicked()
+        {
+            *active_tab = HistorySubTab::Logs;
+        }
+        if ui
+            .selectable_label(*active_tab == HistorySubTab::Docs, "Documentação Técnica")
+            .clicked()
+        {
+            *active_tab = HistorySubTab::Docs;
+        }
+    });
+    ui.add_space(6.0);
+    match active_tab {
+        HistorySubTab::Sessions => render_history(ui, engine),
+        HistorySubTab::Logs => render_logs(ui, engine, log_filter),
+        HistorySubTab::Docs => render_documentation(ui, engine, doc_state),
     }
 }
 

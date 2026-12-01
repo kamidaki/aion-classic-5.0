@@ -5,7 +5,7 @@ use uuid::Uuid;
 pub const DEFAULT_CLIENT_PATH: &str = r"D:\GameForge\aionclassic";
 pub const DEFAULT_EMULATOR_PATH: &str =
     r"D:\AION CLASSIC 5.0 - EMULADOR\Código Fonte - Emulador\game-server-gameforge";
-pub const DEFAULT_GEMINI_MODEL: &str = "gemini-2.5-flash";
+pub const DEFAULT_GEMINI_MODEL: &str = "gemini-3.8-flash";
 pub const DEFAULT_GEMINI_BASE_URL: &str = "https://generativelanguage.googleapis.com/v1beta";
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
@@ -69,6 +69,312 @@ impl DiffDecision {
             Self::InvestigateLater => "INVESTIGATE_LATER",
         }
     }
+}
+
+/// Epistemic certainty classification for every diagnostic (Section 3).
+/// Enforces the core rule: absence of evidence is NEVER treated as evidence of absence.
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, PartialOrd, Ord, Default)]
+pub enum DiagnosticCertainty {
+    /// Contradiction proved by observed runtime/PCAP/binary/AST evidence against active code.
+    ConfirmedIncompatible,
+    /// Strong structural heuristic or terrain/single-source anomaly needing operator check.
+    Probable,
+    /// Missing proof (e.g. hypothesis CSV row with 0 captures, packed binary, helper-delegated packet).
+    #[default]
+    UnknownInsufficientEvidence,
+    /// Symbol absent from analyzed sources without proof the target client requires it.
+    NotFoundInSource,
+}
+
+impl DiagnosticCertainty {
+    pub fn as_str(&self) -> &'static str {
+        match self {
+            Self::ConfirmedIncompatible => "CONFIRMED",
+            Self::Probable => "PROBABLE",
+            Self::UnknownInsufficientEvidence => "INCONCLUSIVE",
+            Self::NotFoundInSource => "NOT_FOUND",
+        }
+    }
+
+    pub fn label_pt(&self) -> &'static str {
+        match self {
+            Self::ConfirmedIncompatible => "CONFIRMADO",
+            Self::Probable => "PROVÁVEL",
+            Self::UnknownInsufficientEvidence => "INCONCLUSIVO • SEM EVIDÊNCIA",
+            Self::NotFoundInSource => "NÃO ENCONTRADO",
+        }
+    }
+}
+
+/// Ordered stages of the automatic progressive startup pipeline (Section 2).
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, Hash)]
+pub enum PipelineStageId {
+    ClientDiscovery,
+    ClientStructureAndData,
+    EmulatorDiscoveryAndAst,
+    BinaryVerificationAndGhidra,
+    ProtocolAndFlowReconstruction,
+    StaticDataAndSpawnComparison,
+    AutonomousGeminiReview,
+    DiffConsolidation,
+}
+
+impl PipelineStageId {
+    pub const ALL: [PipelineStageId; 8] = [
+        Self::ClientDiscovery,
+        Self::ClientStructureAndData,
+        Self::EmulatorDiscoveryAndAst,
+        Self::BinaryVerificationAndGhidra,
+        Self::ProtocolAndFlowReconstruction,
+        Self::StaticDataAndSpawnComparison,
+        Self::AutonomousGeminiReview,
+        Self::DiffConsolidation,
+    ];
+
+    pub fn key(&self) -> &'static str {
+        match self {
+            Self::ClientDiscovery => "stage_1_client_discovery",
+            Self::ClientStructureAndData => "stage_2_client_structure",
+            Self::EmulatorDiscoveryAndAst => "stage_3_emulator_ast",
+            Self::BinaryVerificationAndGhidra => "stage_4_ghidra_binaries",
+            Self::ProtocolAndFlowReconstruction => "stage_5_protocol_flows",
+            Self::StaticDataAndSpawnComparison => "stage_6_static_data_spawns",
+            Self::AutonomousGeminiReview => "stage_7_gemini_agent",
+            Self::DiffConsolidation => "stage_8_diff_consolidation",
+        }
+    }
+
+    pub fn label_pt(&self) -> &'static str {
+        match self {
+            Self::ClientDiscovery => "Identificação do Cliente",
+            Self::ClientStructureAndData => "Estruturas e PAKs do Cliente",
+            Self::EmulatorDiscoveryAndAst => "Auditoria AST Java 25 do Emulador",
+            Self::BinaryVerificationAndGhidra => "Binários & Engenharia Reversa (Ghidra)",
+            Self::ProtocolAndFlowReconstruction => "Reconstrução de Fluxos de Pacotes",
+            Self::StaticDataAndSpawnComparison => "Static Data & Altura de Spawns",
+            Self::AutonomousGeminiReview => "Agente Gemini AI (Segundo Plano)",
+            Self::DiffConsolidation => "Consolidação de DIFFs & Recomendações",
+        }
+    }
+
+    /// Explicit 8-to-6 mapping to the visual Nano Banana horizontal pipeline stepper pills.
+    pub fn ui_group(&self) -> UiStageGroup {
+        match self {
+            Self::ClientDiscovery | Self::ClientStructureAndData => UiStageGroup::Client,
+            Self::EmulatorDiscoveryAndAst => UiStageGroup::Emulator,
+            Self::BinaryVerificationAndGhidra => UiStageGroup::Ghidra,
+            Self::ProtocolAndFlowReconstruction | Self::StaticDataAndSpawnComparison => {
+                UiStageGroup::PacketFlows
+            }
+            Self::AutonomousGeminiReview => UiStageGroup::GeminiAi,
+            Self::DiffConsolidation => UiStageGroup::DiffsReady,
+        }
+    }
+}
+
+/// 6 high-level UI stepper groups matching the Nano Banana visual reference.
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, Hash)]
+pub enum UiStageGroup {
+    Client,
+    Emulator,
+    Ghidra,
+    PacketFlows,
+    GeminiAi,
+    DiffsReady,
+}
+
+impl UiStageGroup {
+    pub const ALL: [UiStageGroup; 6] = [
+        Self::Client,
+        Self::Emulator,
+        Self::Ghidra,
+        Self::PacketFlows,
+        Self::GeminiAi,
+        Self::DiffsReady,
+    ];
+
+    pub fn pill_title(&self) -> &'static str {
+        match self {
+            Self::Client => "1. Cliente",
+            Self::Emulator => "2. Emulador",
+            Self::Ghidra => "3. Ghidra",
+            Self::PacketFlows => "4. Fluxo Pacotes",
+            Self::GeminiAi => "5. Gemini AI",
+            Self::DiffsReady => "6. DIFFs Prontos",
+        }
+    }
+}
+
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, Default)]
+pub enum StageStatus {
+    #[default]
+    Pending,
+    Running,
+    Completed,
+    CachedReused,
+    Degraded,
+    Skipped,
+    Paused,
+    Failed,
+}
+
+impl StageStatus {
+    pub fn as_str(&self) -> &'static str {
+        match self {
+            Self::Pending => "PENDING",
+            Self::Running => "RUNNING",
+            Self::Completed => "COMPLETED",
+            Self::CachedReused => "CACHED",
+            Self::Degraded => "DEGRADED",
+            Self::Skipped => "SKIPPED",
+            Self::Paused => "PAUSED",
+            Self::Failed => "FAILED",
+        }
+    }
+
+    pub fn is_done(&self) -> bool {
+        matches!(
+            self,
+            Self::Completed | Self::CachedReused | Self::Degraded | Self::Skipped
+        )
+    }
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct PipelineStageState {
+    pub stage: PipelineStageId,
+    pub status: StageStatus,
+    pub processed: usize,
+    pub total: usize,
+    pub current_item: String,
+    pub summary: String,
+    pub fingerprint: String,
+    pub duration_ms: u64,
+    pub degradation_reason: Option<String>,
+    pub updated_at: DateTime<Utc>,
+}
+
+impl PipelineStageState {
+    pub fn pending(stage: PipelineStageId) -> Self {
+        Self {
+            stage,
+            status: StageStatus::Pending,
+            processed: 0,
+            total: 0,
+            current_item: String::new(),
+            summary: "Aguardando etapas anteriores".to_string(),
+            fingerprint: String::new(),
+            duration_ms: 0,
+            degradation_reason: None,
+            updated_at: Utc::now(),
+        }
+    }
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct PipelineCheckpoint {
+    pub stage_key: String,
+    pub status: StageStatus,
+    pub fingerprint: String,
+    pub summary: String,
+    pub payload_json: String,
+    pub duration_ms: u64,
+    pub updated_at: DateTime<Utc>,
+}
+
+/// Autonomous background Gemini trigger categories (Section 6).
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
+pub enum AiTriggerKind {
+    NewGhidraPacketDiscovered,
+    PacketStructureReconstructed,
+    MissingJavaImplementation,
+    ConfirmedClientEmulatorDivergence,
+    IncompleteClassOrStub,
+    UnreconstructedPacketFlow,
+    VersionAdaptationNeeded,
+}
+
+impl AiTriggerKind {
+    pub fn as_str(&self) -> &'static str {
+        match self {
+            Self::NewGhidraPacketDiscovered => "GHIDRA_NEW_PACKET",
+            Self::PacketStructureReconstructed => "PACKET_STRUCTURE_RECONSTRUCTED",
+            Self::MissingJavaImplementation => "MISSING_JAVA_IMPL",
+            Self::ConfirmedClientEmulatorDivergence => "CONFIRMED_DIVERGENCE",
+            Self::IncompleteClassOrStub => "INCOMPLETE_CLASS_STUB",
+            Self::UnreconstructedPacketFlow => "UNRECONSTRUCTED_FLOW",
+            Self::VersionAdaptationNeeded => "VERSION_ADAPTATION",
+        }
+    }
+
+    pub fn label_pt(&self) -> &'static str {
+        match self {
+            Self::NewGhidraPacketDiscovered => "Novo pacote identificado no Ghidra",
+            Self::PacketStructureReconstructed => "Estrutura de pacote reconstruída",
+            Self::MissingJavaImplementation => "Implementação Java equivalente ausente",
+            Self::ConfirmedClientEmulatorDivergence => "Divergência confirmada Cliente ↔ Emulador",
+            Self::IncompleteClassOrStub => "Classe Java incompleta ou provisória",
+            Self::UnreconstructedPacketFlow => "Fluxo de processamento parcial",
+            Self::VersionAdaptationNeeded => "Adaptação para versão do Cliente",
+        }
+    }
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct AiTriggerCandidate {
+    pub trigger_id: String,
+    pub kind: AiTriggerKind,
+    pub priority: u8,
+    pub title: String,
+    pub target_relative_path: String,
+    pub symbol: String,
+    pub evidence_bundle: String,
+    pub existing_code_snippet: Option<String>,
+}
+
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, Default)]
+pub enum StagedProposalStatus {
+    #[default]
+    ValidatedReady,
+    ValidationWarnings,
+    ValidationFailed,
+    ApprovedApplied,
+    Rejected,
+    Stale,
+}
+
+impl StagedProposalStatus {
+    pub fn as_str(&self) -> &'static str {
+        match self {
+            Self::ValidatedReady => "VALIDATED_READY",
+            Self::ValidationWarnings => "VALIDATION_WARNINGS",
+            Self::ValidationFailed => "VALIDATION_FAILED",
+            Self::ApprovedApplied => "APPROVED_APPLIED",
+            Self::Rejected => "REJECTED",
+            Self::Stale => "STALE",
+        }
+    }
+}
+
+/// Reviewable AI engineering proposal persisted in isolated staging (`runtime/ai_staging/`).
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct StagedAiProposal {
+    pub proposal_id: String,
+    pub prompt_hash: String,
+    pub trigger_kind: AiTriggerKind,
+    pub title: String,
+    pub layman_explanation: String,
+    pub technical_rationale: String,
+    pub target_relative_path: String,
+    pub staging_file_path: String,
+    pub proposed_code: Option<String>,
+    pub raw_ai_response: String,
+    pub model: String,
+    pub status: StagedProposalStatus,
+    pub validation_issues: Vec<String>,
+    pub estimated_cost_usd: f64,
+    pub cache_hit: bool,
+    pub created_at: DateTime<Utc>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -329,6 +635,14 @@ pub struct WorkspacePathsConfig {
     pub external_tools_path: String,
 }
 
+fn default_true() -> bool {
+    true
+}
+
+fn default_auto_ai_calls() -> u32 {
+    6
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GeminiSettings {
     pub model: String,
@@ -338,6 +652,10 @@ pub struct GeminiSettings {
     pub max_daily_cost_usd: f64,
     pub max_context_chars: usize,
     pub cache_enabled: bool,
+    #[serde(default = "default_true")]
+    pub autonomous_agent_enabled: bool,
+    #[serde(default = "default_auto_ai_calls")]
+    pub autonomous_max_daily_calls: u32,
 }
 
 impl Default for GeminiSettings {
@@ -346,10 +664,12 @@ impl Default for GeminiSettings {
             model: DEFAULT_GEMINI_MODEL.to_string(),
             api_base_url: DEFAULT_GEMINI_BASE_URL.to_string(),
             timeout_seconds: 60,
-            max_retries: 3,
+            max_retries: 2,
             max_daily_cost_usd: 5.0,
-            max_context_chars: 120_000,
+            max_context_chars: 24_000,
             cache_enabled: true,
+            autonomous_agent_enabled: true,
+            autonomous_max_daily_calls: 6,
         }
     }
 }
@@ -364,6 +684,10 @@ pub struct AppConfig {
     pub max_worker_threads: usize,
     pub read_only_mode: bool,
     pub simulation_mode: bool,
+    #[serde(default = "default_true")]
+    pub auto_run_pipeline_on_startup: bool,
+    #[serde(default = "default_true")]
+    pub layman_mode_default: bool,
     pub gemini: GeminiSettings,
 }
 
@@ -433,6 +757,8 @@ impl AppConfig {
             },
             read_only_mode: true,
             simulation_mode: true,
+            auto_run_pipeline_on_startup: true,
+            layman_mode_default: true,
             gemini,
         }
     }
