@@ -675,7 +675,7 @@ pub fn execute_progressive_pipeline(
         let sd_fp = sha256_bytes(format!("sd-v2|{client_fp}|{emu_fp}|{}", vp.regional_override_folder).as_bytes());
         let cached_ok = if !should_force(PipelineStageId::StaticDataAndSpawnComparison) {
             eng.db
-                .get_pipeline_checkpoint("static_data_spawn_v2")
+                .get_pipeline_checkpoint("static_data_spawn_v3")
                 .ok()
                 .flatten()
                 .and_then(|ck| {
@@ -721,10 +721,11 @@ pub fn execute_progressive_pipeline(
                 bridge_stop.clone(),
             );
             let engine_sd = StaticDataEngine::classic_50_eu();
-            let res = engine_sd.audit(
+            let res = engine_sd.audit_with_db(
                 &client_path,
                 &emu_path,
                 &vp.regional_override_folder,
+                Some(&eng.db),
                 Some(&task_handle),
                 Some(&cancel),
             );
@@ -735,12 +736,12 @@ pub fn execute_progressive_pipeline(
                 Ok(rep) => {
                     let z_cnt = rep.spawn_terrain.as_ref().map(|t| t.anomalies.len()).unwrap_or(0);
                     let summary = format!(
-                        "{}/{} domínios mapeados, {} anomalias Z prováveis",
-                        rep.domains_mapped, rep.total_domains, z_cnt
+                        "{}/{} domínios, {} divergentes, {} anomalias Z",
+                        rep.domains_mapped, rep.total_domains, rep.total_divergent_records, z_cnt
                     );
                     if let Ok(json) = serde_json::to_string(&rep) {
                         let _ = eng.db.put_pipeline_checkpoint(&PipelineCheckpoint {
-                            stage_key: "static_data_spawn_v2".into(),
+                            stage_key: "static_data_spawn_v3".into(),
                             status: StageStatus::Completed,
                             fingerprint: sd_fp.clone(),
                             summary: summary.clone(),

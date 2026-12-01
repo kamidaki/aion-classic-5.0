@@ -7,10 +7,15 @@ authors.workspace = true
 [dependencies]
 eg-core = { path = "../core" }
 eg-client-parser = { path = "../client-parser" }
+eg-database = { path = "../database" }
+eg-integrations = { path = "../integrations" }
 eg-protocol-engine = { path = "../protocol-engine" }
+eg-static-data-engine = { path = "../static-data-engine" }
 serde.workspace = true
 serde_json.workspace = true
 chrono.workspace = true
+regex.workspace = true
+uuid.workspace = true
 walkdir.workspace = true
 
 [dev-dependencies]

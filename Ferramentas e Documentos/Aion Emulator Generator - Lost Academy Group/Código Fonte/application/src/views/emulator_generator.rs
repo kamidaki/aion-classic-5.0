@@ -1,6 +1,6 @@
 use crate::theme;
 use crate::views::AsyncFilePicker;
-use eg_emulator_generator::GeneratorRequest;
+use eg_emulator_generator::{GeneratorRequest, IndependentRuntimeRequest};
 use eg_engine::PlatformEngine;
 use std::path::{Path, PathBuf};
 
@@ -9,6 +9,9 @@ pub struct EmulatorGeneratorViewState {
     pub output_dir_str: String,
     pub use_classic_50_base: bool,
     pub detected_base_root: Option<PathBuf>,
+    pub runtime_run_maven: bool,
+    pub reconstruct_quests_csv: String,
+    pub reconstruct_instances_csv: String,
     pub picker: AsyncFilePicker,
 }
 
@@ -25,6 +28,9 @@ impl EmulatorGeneratorViewState {
             output_dir_str: out.display().to_string(),
             use_classic_50_base: base.is_some(),
             detected_base_root: base,
+            runtime_run_maven: true,
+            reconstruct_quests_csv: String::new(),
+            reconstruct_instances_csv: String::new(),
             picker: AsyncFilePicker::default(),
         }
     }
@@ -60,6 +66,196 @@ pub fn render(
     });
     ui.add_space(8.0);
 
+    // v3 Independent Runnable Runtime Builder & Real Boot Validator (0 ERROR / 0 WARN)
+    let (manifest_opt, boot_opt) = engine
+        .state
+        .read()
+        .ok()
+        .map(|s| (s.last_runtime_manifest.clone(), s.last_boot_validation.clone()))
+        .unwrap_or((None, None));
+
+    theme::accent_card_frame(theme::ACCENT_CYAN).show(ui, |ui| {
+        ui.horizontal_wrapped(|ui| {
+            ui.label(
+                egui::RichText::new("Runtime Independente Pronto para Execução (Produto Compilado/runtime/generated)")
+                    .size(14.5)
+                    .strong(),
+            );
+            theme::badge(ui, "PASTAS ORIGINAIS PROTEGIDAS", theme::STATUS_OK);
+            if let Some(ref b) = boot_opt {
+                theme::badge(
+                    ui,
+                    if b.passed_zero_error_zero_warn {
+                        "BOOT APROVADO: 0 ERROR / 0 WARN"
+                    } else {
+                        "BOOT COM PENDÊNCIAS"
+                    },
+                    if b.passed_zero_error_zero_warn {
+                        theme::STATUS_OK
+                    } else {
+                        theme::STATUS_ERR
+                    },
+                );
+            }
+        });
+        ui.label(
+            egui::RichText::new(
+                "Compila commons + game-server-gameforge com Maven Java 25, empacota libs/config/data/Config/GeoIP isolados, aplica reconstruções de Quests/Instances, gera INICIAR EMULADOR.bat e valida o boot real.",
+            )
+            .size(11.0)
+            .color(theme::TEXT_SECONDARY),
+        );
+        ui.add_space(6.0);
+        ui.horizontal_wrapped(|ui| {
+            ui.checkbox(&mut state.runtime_run_maven, "Compilar JARs do zero com Maven JDK 25");
+            ui.label("Reconstruir Quests (IDs CSV):");
+            ui.add(
+                egui::TextEdit::singleline(&mut state.reconstruct_quests_csv)
+                    .hint_text("ex: 1001,2001")
+                    .desired_width(130.0),
+            );
+            ui.label("Instances (Map IDs CSV):");
+            ui.add(
+                egui::TextEdit::singleline(&mut state.reconstruct_instances_csv)
+                    .hint_text("ex: 300010000")
+                    .desired_width(130.0),
+            );
+        });
+        ui.add_space(6.0);
+        ui.horizontal_wrapped(|ui| {
+            if theme::primary_button(ui, "GERAR EMULADOR INDEPENDENTE (runtime/generated)").clicked() {
+                let cfg = engine.current_config();
+                let q_ids: Vec<u32> = state
+                    .reconstruct_quests_csv
+                    .split(',')
+                    .filter_map(|s| s.trim().parse::<u32>().ok())
+                    .collect();
+                let i_ids: Vec<u32> = state
+                    .reconstruct_instances_csv
+                    .split(',')
+                    .filter_map(|s| s.trim().parse::<u32>().ok())
+                    .collect();
+                let req = IndependentRuntimeRequest {
+                    client_root: PathBuf::from(&cfg.paths.client_path),
+                    reference_source_root: engine.reference_source_root(),
+                    reference_product_root: engine.reference_product_root(),
+                    generated_root: engine.generated_runtime_root(),
+                    run_maven_build: state.runtime_run_maven,
+                    reconstruct_quest_ids: q_ids,
+                    reconstruct_instance_ids: i_ids,
+                };
+                engine.spawn_background(
+                    "RUNTIME_BUILDER",
+                    "Gerar Emulador Independente (runtime/generated + INICIAR EMULADOR.bat)".into(),
+                    move |eng, h| {
+                        let m = eng.build_independent_emulator_runtime(req, Some(&h))?;
+                        Ok(format!(
+                            "Runtime gerado em {} | Maven={} ({} ms) | BAT pronto",
+                            m.generated_root, m.maven_build_ok, m.maven_duration_ms
+                        ))
+                    },
+                );
+            }
+            if ui
+                .button("VALIDAR BOOT REAL (0 ERROR / 0 WARN)")
+                .on_hover_text("Inicializa exclusivamente Produto Compilado/runtime/generated/GameServer com cache/log limpos e audita todas as linhas do log.")
+                .clicked()
+            {
+                engine.spawn_background(
+                    "BOOT_VALIDATION",
+                    "Validação Real de Boot do Emulador Gerado".into(),
+                    |eng, h| {
+                        let b = eng.validate_generated_runtime_boot(180, Some(&h))?;
+                        Ok(format!(
+                            "Boot {} | ERRORs={} | WARNs={} | XSD={} | Port7777={} ({} ms)",
+                            if b.passed_zero_error_zero_warn { "APROVADO" } else { "REPROVADO" },
+                            b.startup_error_count,
+                            b.startup_warn_count,
+                            b.generated_metrics.xsd_validated,
+                            b.generated_metrics.listening_port_7777,
+                            b.duration_ms
+                        ))
+                    },
+                );
+            }
+        });
+
+        if let Some(ref m) = manifest_opt {
+            ui.add_space(6.0);
+            ui.separator();
+            ui.monospace(format!(
+                "Manifesto: {} | Destino: {} | BAT: {}",
+                m.manifest_id, m.generated_root, m.bat_launcher_path
+            ));
+            ui.monospace(format!(
+                "Maven: {} ({} ms) — {}",
+                if m.maven_build_ok { "OK" } else { "FALHA" },
+                m.maven_duration_ms,
+                m.maven_summary
+            ));
+            for (jar, sha) in &m.jar_hashes {
+                ui.monospace(
+                    egui::RichText::new(format!("  JAR {jar}  SHA256={sha}"))
+                        .size(10.5)
+                        .color(theme::TEXT_SECONDARY),
+                );
+            }
+        }
+
+        if let Some(ref b) = boot_opt {
+            ui.add_space(6.0);
+            ui.separator();
+            ui.horizontal_wrapped(|ui| {
+                ui.label(egui::RichText::new("Resultado da Última Validação de Boot:").strong());
+                theme::badge(
+                    ui,
+                    &format!("ERRORs: {}", b.startup_error_count),
+                    if b.startup_error_count == 0 { theme::STATUS_OK } else { theme::STATUS_ERR },
+                );
+                theme::badge(
+                    ui,
+                    &format!("WARNs: {}", b.startup_warn_count),
+                    if b.startup_warn_count == 0 { theme::STATUS_OK } else { theme::STATUS_WARN },
+                );
+                theme::badge(
+                    ui,
+                    if b.generated_metrics.xsd_validated { "XSD: OK" } else { "XSD: PENDENTE" },
+                    if b.generated_metrics.xsd_validated { theme::STATUS_OK } else { theme::STATUS_WARN },
+                );
+                theme::badge(
+                    ui,
+                    if b.generated_metrics.listening_port_7777 { "PORTA 7777: ATIVA" } else { "PORTA 7777: INATIVA" },
+                    if b.generated_metrics.listening_port_7777 { theme::STATUS_OK } else { theme::STATUS_ERR },
+                );
+            });
+            if !b.comparison.is_empty() {
+                ui.add_space(4.0);
+                egui::Grid::new("boot_cmp_grid")
+                    .striped(true)
+                    .num_columns(4)
+                    .spacing([14.0, 3.0])
+                    .show(ui, |ui| {
+                        for hdr in ["Métrica de Boot", "Referência Original", "Emulador Gerado", "Status"] {
+                            ui.label(egui::RichText::new(hdr).strong().size(11.0).color(theme::ACCENT_CYAN));
+                        }
+                        ui.end_row();
+                        for row in &b.comparison {
+                            ui.label(egui::RichText::new(&row.metric).size(11.0));
+                            ui.monospace(&row.reference_original);
+                            ui.monospace(&row.generated_emulator);
+                            let c = match row.status.as_str() {
+                                "MATCH" | "IMPROVED" => theme::STATUS_OK,
+                                _ => theme::STATUS_WARN,
+                            };
+                            theme::badge(ui, &row.status, c);
+                            ui.end_row();
+                        }
+                    });
+            }
+        }
+    });
+
+    ui.add_space(8.0);
     // Classic 5.0 Base Template Banner
     theme::accent_card_frame(if state.detected_base_root.is_some() {
         theme::STATUS_OK

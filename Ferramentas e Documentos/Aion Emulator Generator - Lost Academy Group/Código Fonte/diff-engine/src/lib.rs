@@ -1203,8 +1203,9 @@ mod tests {
                 sample_missing_ids: vec![1, 2],
                 sample_server_only_ids: vec![999001],
                 notes: vec![],
+                ..Default::default()
             }],
-            spawn_terrain: None,
+            ..Default::default()
         };
 
         let r1 = DiffEngine::compare(None, None, None, Some(&sd), &[]);

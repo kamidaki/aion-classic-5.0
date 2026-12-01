@@ -63,6 +63,60 @@ pub struct OperationHistoryEntry {
     pub created_at: DateTime<Utc>,
 }
 
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ReDllInventoryRecord {
+    pub sha256: String,
+    pub dll_name: String,
+    pub dll_path: String,
+    pub file_size: u64,
+    pub entropy: f64,
+    pub packed: bool,
+    pub rtti_class_count: usize,
+    pub quest_class_count: usize,
+    pub instance_class_count: usize,
+    pub ghidra_status: String,
+    pub notes: String,
+    pub updated_at: DateTime<Utc>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ReEvidenceRecord {
+    pub id: i64,
+    pub entity_kind: String, // "QUEST" | "INSTANCE" | "NPC" | "PROTOCOL"
+    pub entity_id: u64,
+    pub dll_name: String,
+    pub dll_sha256: String,
+    pub symbol_name: String,
+    pub address: String,
+    pub evidence_kind: String, // "RTTI_CLASS" | "GHIDRA_FUNCTION" | "GHIDRA_XREF" | "GHIDRA_PSEUDOCODE" | "CONSTANT_MATCH"
+    pub certainty: String,     // "DIRECT" | "INDIRECT" | "PARTIAL" | "INFERRED" | "UNIDENTIFIED"
+    pub snippet: String,
+    pub updated_at: DateTime<Utc>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct DomainAuditHistoryRecord {
+    pub id: i64,
+    pub domain: String,
+    pub action: String,
+    pub records_affected: usize,
+    pub status: String,
+    pub details_json: String,
+    pub created_at: DateTime<Utc>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct GenerationManifestRecord {
+    pub id: String,
+    pub client_version: String,
+    pub output_dir: String,
+    pub compile_ok: bool,
+    pub boot_errors: usize,
+    pub boot_warns: usize,
+    pub manifest_json: String,
+    pub created_at: DateTime<Utc>,
+}
+
 #[derive(Clone)]
 pub struct Database {
     path: PathBuf,
@@ -219,6 +273,60 @@ impl Database {
                 calls_used INTEGER NOT NULL,
                 cost_usd REAL NOT NULL,
                 updated_at TEXT NOT NULL
+            );
+
+            CREATE TABLE IF NOT EXISTS re_dll_inventory (
+                sha256 TEXT PRIMARY KEY,
+                dll_name TEXT NOT NULL,
+                dll_path TEXT NOT NULL,
+                file_size INTEGER NOT NULL,
+                entropy REAL NOT NULL,
+                packed INTEGER NOT NULL,
+                rtti_class_count INTEGER NOT NULL,
+                quest_class_count INTEGER NOT NULL,
+                instance_class_count INTEGER NOT NULL,
+                ghidra_status TEXT NOT NULL,
+                notes TEXT NOT NULL,
+                updated_at TEXT NOT NULL
+            );
+
+            CREATE TABLE IF NOT EXISTS re_evidence_index (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                entity_kind TEXT NOT NULL,
+                entity_id INTEGER NOT NULL,
+                dll_name TEXT NOT NULL,
+                dll_sha256 TEXT NOT NULL,
+                symbol_name TEXT NOT NULL,
+                address TEXT NOT NULL,
+                evidence_kind TEXT NOT NULL,
+                certainty TEXT NOT NULL,
+                snippet TEXT NOT NULL,
+                updated_at TEXT NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS idx_re_evidence_entity
+                ON re_evidence_index(entity_kind, entity_id);
+            CREATE INDEX IF NOT EXISTS idx_re_evidence_dll
+                ON re_evidence_index(dll_sha256, entity_kind);
+
+            CREATE TABLE IF NOT EXISTS domain_audit_history (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                domain TEXT NOT NULL,
+                action TEXT NOT NULL,
+                records_affected INTEGER NOT NULL,
+                status TEXT NOT NULL,
+                details_json TEXT NOT NULL,
+                created_at TEXT NOT NULL
+            );
+
+            CREATE TABLE IF NOT EXISTS generation_manifests (
+                id TEXT PRIMARY KEY,
+                client_version TEXT NOT NULL,
+                output_dir TEXT NOT NULL,
+                compile_ok INTEGER NOT NULL,
+                boot_errors INTEGER NOT NULL,
+                boot_warns INTEGER NOT NULL,
+                manifest_json TEXT NOT NULL,
+                created_at TEXT NOT NULL
             );
             "#,
         )
@@ -1032,6 +1140,344 @@ impl Database {
         )
         .map_err(|e| EgError::Database(e.to_string()))
     }
+
+    // -------------------------------------------------------------------------
+    // v3 Reverse Engineering Evidence Index, Domain Audit History & Manifests
+    // -------------------------------------------------------------------------
+
+    pub fn upsert_re_dll_inventory(&self, rec: &ReDllInventoryRecord) -> EgResult<()> {
+        let conn = self
+            .conn
+            .lock()
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        conn.execute(
+            "INSERT INTO re_dll_inventory
+             (sha256, dll_name, dll_path, file_size, entropy, packed, rtti_class_count, quest_class_count, instance_class_count, ghidra_status, notes, updated_at)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12)
+             ON CONFLICT(sha256) DO UPDATE SET
+               dll_name=excluded.dll_name, dll_path=excluded.dll_path, file_size=excluded.file_size,
+               entropy=excluded.entropy, packed=excluded.packed, rtti_class_count=excluded.rtti_class_count,
+               quest_class_count=excluded.quest_class_count, instance_class_count=excluded.instance_class_count,
+               ghidra_status=excluded.ghidra_status, notes=excluded.notes, updated_at=excluded.updated_at",
+            params![
+                rec.sha256,
+                rec.dll_name,
+                rec.dll_path,
+                rec.file_size as i64,
+                rec.entropy,
+                if rec.packed { 1i64 } else { 0i64 },
+                rec.rtti_class_count as i64,
+                rec.quest_class_count as i64,
+                rec.instance_class_count as i64,
+                rec.ghidra_status,
+                rec.notes,
+                rec.updated_at.to_rfc3339(),
+            ],
+        )
+        .map_err(|e| EgError::Database(e.to_string()))?;
+        Ok(())
+    }
+
+    pub fn list_re_dll_inventory(&self) -> EgResult<Vec<ReDllInventoryRecord>> {
+        let conn = self
+            .conn
+            .lock()
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        let mut stmt = conn
+            .prepare(
+                "SELECT sha256, dll_name, dll_path, file_size, entropy, packed, rtti_class_count, quest_class_count, instance_class_count, ghidra_status, notes, updated_at
+                 FROM re_dll_inventory ORDER BY dll_name ASC",
+            )
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        let rows = stmt
+            .query_map([], |r| {
+                let ts: String = r.get(11)?;
+                Ok(ReDllInventoryRecord {
+                    sha256: r.get(0)?,
+                    dll_name: r.get(1)?,
+                    dll_path: r.get(2)?,
+                    file_size: r.get::<_, i64>(3)?.max(0) as u64,
+                    entropy: r.get(4)?,
+                    packed: r.get::<_, i64>(5)? != 0,
+                    rtti_class_count: r.get::<_, i64>(6)?.max(0) as usize,
+                    quest_class_count: r.get::<_, i64>(7)?.max(0) as usize,
+                    instance_class_count: r.get::<_, i64>(8)?.max(0) as usize,
+                    ghidra_status: r.get(9)?,
+                    notes: r.get(10)?,
+                    updated_at: DateTime::parse_from_rfc3339(&ts)
+                        .map(|d| d.with_timezone(&Utc))
+                        .unwrap_or_else(|_| Utc::now()),
+                })
+            })
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        let mut out = Vec::new();
+        for row in rows {
+            out.push(row.map_err(|e| EgError::Database(e.to_string()))?);
+        }
+        Ok(out)
+    }
+
+    /// Replaces all evidence rows for a given DLL SHA-256 atomically in a single SQLite transaction.
+    pub fn replace_re_evidence_for_dll(
+        &self,
+        dll_sha256: &str,
+        records: &[ReEvidenceRecord],
+    ) -> EgResult<usize> {
+        let mut conn = self
+            .conn
+            .lock()
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        let tx = conn
+            .transaction()
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        tx.execute(
+            "DELETE FROM re_evidence_index WHERE dll_sha256 = ?1",
+            params![dll_sha256],
+        )
+        .map_err(|e| EgError::Database(e.to_string()))?;
+        {
+            let mut stmt = tx
+                .prepare(
+                    "INSERT INTO re_evidence_index
+                     (entity_kind, entity_id, dll_name, dll_sha256, symbol_name, address, evidence_kind, certainty, snippet, updated_at)
+                     VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)",
+                )
+                .map_err(|e| EgError::Database(e.to_string()))?;
+            for rec in records {
+                stmt.execute(params![
+                    rec.entity_kind,
+                    rec.entity_id as i64,
+                    rec.dll_name,
+                    rec.dll_sha256,
+                    rec.symbol_name,
+                    rec.address,
+                    rec.evidence_kind,
+                    rec.certainty,
+                    rec.snippet,
+                    rec.updated_at.to_rfc3339(),
+                ])
+                .map_err(|e| EgError::Database(e.to_string()))?;
+            }
+        }
+        tx.commit().map_err(|e| EgError::Database(e.to_string()))?;
+        Ok(records.len())
+    }
+
+    pub fn query_re_evidence(
+        &self,
+        entity_kind: &str,
+        entity_id: u64,
+    ) -> EgResult<Vec<ReEvidenceRecord>> {
+        let conn = self
+            .conn
+            .lock()
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        let mut stmt = conn
+            .prepare(
+                "SELECT id, entity_kind, entity_id, dll_name, dll_sha256, symbol_name, address, evidence_kind, certainty, snippet, updated_at
+                 FROM re_evidence_index
+                 WHERE entity_kind = ?1 AND entity_id = ?2
+                 ORDER BY id ASC",
+            )
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        let rows = stmt
+            .query_map(params![entity_kind, entity_id as i64], |r| {
+                let ts: String = r.get(10)?;
+                Ok(ReEvidenceRecord {
+                    id: r.get(0)?,
+                    entity_kind: r.get(1)?,
+                    entity_id: r.get::<_, i64>(2)?.max(0) as u64,
+                    dll_name: r.get(3)?,
+                    dll_sha256: r.get(4)?,
+                    symbol_name: r.get(5)?,
+                    address: r.get(6)?,
+                    evidence_kind: r.get(7)?,
+                    certainty: r.get(8)?,
+                    snippet: r.get(9)?,
+                    updated_at: DateTime::parse_from_rfc3339(&ts)
+                        .map(|d| d.with_timezone(&Utc))
+                        .unwrap_or_else(|_| Utc::now()),
+                })
+            })
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        let mut out = Vec::new();
+        for row in rows {
+            out.push(row.map_err(|e| EgError::Database(e.to_string()))?);
+        }
+        Ok(out)
+    }
+
+    pub fn count_re_evidence_by_kind(&self) -> EgResult<(usize, usize, usize)> {
+        let conn = self
+            .conn
+            .lock()
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        let total: i64 = conn
+            .query_row("SELECT COUNT(*) FROM re_evidence_index", [], |r| r.get(0))
+            .unwrap_or(0);
+        let quests: i64 = conn
+            .query_row(
+                "SELECT COUNT(DISTINCT entity_id) FROM re_evidence_index WHERE entity_kind = 'QUEST'",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap_or(0);
+        let instances: i64 = conn
+            .query_row(
+                "SELECT COUNT(DISTINCT entity_id) FROM re_evidence_index WHERE entity_kind = 'INSTANCE'",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap_or(0);
+        Ok((total as usize, quests as usize, instances as usize))
+    }
+
+    pub fn record_domain_audit_action(
+        &self,
+        domain: &str,
+        action: &str,
+        records_affected: usize,
+        status: &str,
+        details_json: &str,
+    ) -> EgResult<()> {
+        let conn = self
+            .conn
+            .lock()
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        conn.execute(
+            "INSERT INTO domain_audit_history (domain, action, records_affected, status, details_json, created_at)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
+            params![
+                domain,
+                action,
+                records_affected as i64,
+                status,
+                eg_core::redact_secrets(details_json),
+                Utc::now().to_rfc3339(),
+            ],
+        )
+        .map_err(|e| EgError::Database(e.to_string()))?;
+        Ok(())
+    }
+
+    pub fn list_domain_audit_history(
+        &self,
+        domain: Option<&str>,
+        limit: usize,
+    ) -> EgResult<Vec<DomainAuditHistoryRecord>> {
+        let conn = self
+            .conn
+            .lock()
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        let mut out = Vec::new();
+        if let Some(dom) = domain {
+            let mut stmt = conn
+                .prepare(
+                    "SELECT id, domain, action, records_affected, status, details_json, created_at
+                     FROM domain_audit_history WHERE domain = ?1 ORDER BY id DESC LIMIT ?2",
+                )
+                .map_err(|e| EgError::Database(e.to_string()))?;
+            let rows = stmt
+                .query_map(params![dom, limit as i64], map_domain_history_row)
+                .map_err(|e| EgError::Database(e.to_string()))?;
+            for r in rows {
+                out.push(r.map_err(|e| EgError::Database(e.to_string()))?);
+            }
+        } else {
+            let mut stmt = conn
+                .prepare(
+                    "SELECT id, domain, action, records_affected, status, details_json, created_at
+                     FROM domain_audit_history ORDER BY id DESC LIMIT ?1",
+                )
+                .map_err(|e| EgError::Database(e.to_string()))?;
+            let rows = stmt
+                .query_map(params![limit as i64], map_domain_history_row)
+                .map_err(|e| EgError::Database(e.to_string()))?;
+            for r in rows {
+                out.push(r.map_err(|e| EgError::Database(e.to_string()))?);
+            }
+        }
+        Ok(out)
+    }
+
+    pub fn save_generation_manifest(&self, rec: &GenerationManifestRecord) -> EgResult<()> {
+        let conn = self
+            .conn
+            .lock()
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        conn.execute(
+            "INSERT INTO generation_manifests
+             (id, client_version, output_dir, compile_ok, boot_errors, boot_warns, manifest_json, created_at)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)
+             ON CONFLICT(id) DO UPDATE SET
+               client_version=excluded.client_version, output_dir=excluded.output_dir,
+               compile_ok=excluded.compile_ok, boot_errors=excluded.boot_errors,
+               boot_warns=excluded.boot_warns, manifest_json=excluded.manifest_json,
+               created_at=excluded.created_at",
+            params![
+                rec.id,
+                rec.client_version,
+                rec.output_dir,
+                if rec.compile_ok { 1i64 } else { 0i64 },
+                rec.boot_errors as i64,
+                rec.boot_warns as i64,
+                rec.manifest_json,
+                rec.created_at.to_rfc3339(),
+            ],
+        )
+        .map_err(|e| EgError::Database(e.to_string()))?;
+        Ok(())
+    }
+
+    pub fn list_generation_manifests(&self, limit: usize) -> EgResult<Vec<GenerationManifestRecord>> {
+        let conn = self
+            .conn
+            .lock()
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        let mut stmt = conn
+            .prepare(
+                "SELECT id, client_version, output_dir, compile_ok, boot_errors, boot_warns, manifest_json, created_at
+                 FROM generation_manifests ORDER BY created_at DESC LIMIT ?1",
+            )
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        let rows = stmt
+            .query_map(params![limit as i64], |r| {
+                let ts: String = r.get(7)?;
+                Ok(GenerationManifestRecord {
+                    id: r.get(0)?,
+                    client_version: r.get(1)?,
+                    output_dir: r.get(2)?,
+                    compile_ok: r.get::<_, i64>(3)? != 0,
+                    boot_errors: r.get::<_, i64>(4)?.max(0) as usize,
+                    boot_warns: r.get::<_, i64>(5)?.max(0) as usize,
+                    manifest_json: r.get(6)?,
+                    created_at: DateTime::parse_from_rfc3339(&ts)
+                        .map(|d| d.with_timezone(&Utc))
+                        .unwrap_or_else(|_| Utc::now()),
+                })
+            })
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        let mut out = Vec::new();
+        for r in rows {
+            out.push(r.map_err(|e| EgError::Database(e.to_string()))?);
+        }
+        Ok(out)
+    }
+}
+
+fn map_domain_history_row(r: &rusqlite::Row<'_>) -> rusqlite::Result<DomainAuditHistoryRecord> {
+    let ts: String = r.get(6)?;
+    Ok(DomainAuditHistoryRecord {
+        id: r.get(0)?,
+        domain: r.get(1)?,
+        action: r.get(2)?,
+        records_affected: r.get::<_, i64>(3)?.max(0) as usize,
+        status: r.get(4)?,
+        details_json: r.get(5)?,
+        created_at: DateTime::parse_from_rfc3339(&ts)
+            .map(|d| d.with_timezone(&Utc))
+            .unwrap_or_else(|_| Utc::now()),
+    })
 }
 
 fn parse_stage_status(s: &str) -> StageStatus {

@@ -12,10 +12,17 @@ use eg_core::{
     StagedProposalStatus, TaskCancellation, TaskHandle, TaskManager, TaskStatus,
 };
 use eg_correction_engine::{CorrectionEngine, CorrectionExecutionResult, CorrectionProposal};
-use eg_database::{CorrectionHistoryRecord, Database, OperationHistoryEntry};
+use eg_database::{
+    CorrectionHistoryRecord, Database, DomainAuditHistoryRecord, GenerationManifestRecord,
+    OperationHistoryEntry, ReDllInventoryRecord,
+};
 use eg_diff_engine::{DiffEngine, DiffItem, DiffReport};
 use eg_emulator_analyzer::{EmulatorAnalysisReport, EmulatorAnalyzer};
-use eg_emulator_generator::{EmulatorGenerator, GenerationReport, GeneratorRequest};
+use eg_emulator_generator::{
+    BootValidationReport, EmulatorGenerator, GenerationReport, GeneratorRequest,
+    IndependentRuntimeManifest, IndependentRuntimeRequest, build_independent_runtime,
+    validate_generated_emulator_boot,
+};
 use eg_integrations::{
     BuildResult, JavaToolchainStatus, detect_toolchain, run_maven_goal_cancellable,
 };
@@ -24,9 +31,17 @@ use eg_protocol_engine::{
     generate_cm_packet, generate_sm_packet,
 };
 use eg_reverse_engineering::{
-    GhidraHealthStatus, GhidraRunOptions, ReverseEngineeringEngine, ReverseEngineeringReport,
+    GhidraHealthStatus, GhidraRunOptions, ReverseEngineeringEngine,
+    ReverseEngineeringEvidenceIndex, ReverseEngineeringIndexReport, ReverseEngineeringReport,
 };
-use eg_static_data_engine::{StaticDataAuditReport, StaticDataEngine};
+use eg_static_data_engine::{
+    DependencyGraph, InstanceReconstructionOutcome, QuestReconstructionOutcome,
+    StaticDataAuditReport, StaticDataEngine, SurplusQuestRemovalReport, XmlMutationReport,
+    create_complete_quest_in_generated, create_or_fix_instance_in_generated,
+    fix_existing_quest_in_generated, load_emulator_world_map_names,
+    remove_surplus_quests_in_generated, remove_xml_records_by_ids_idempotent,
+};
+use std::collections::{BTreeSet, HashMap};
 pub use pipeline::{PipelineSnapshot, collect_autonomous_triggers};
 use pipeline::{PipelineControl, execute_progressive_pipeline};
 use std::path::{Path, PathBuf};
@@ -72,6 +87,10 @@ pub struct EngineSnapshot {
     pub last_settings_banner: Option<(bool, String)>,
     pub open_correction_center_requested: bool,
     pub last_generation: Option<GenerationReport>,
+    pub re_index_report: Option<ReverseEngineeringIndexReport>,
+    pub last_runtime_manifest: Option<IndependentRuntimeManifest>,
+    pub last_boot_validation: Option<BootValidationReport>,
+    pub last_domain_action_feedback: Option<(bool, String)>,
     pub last_ai_response: Option<AiResponse>,
     pub last_build_result: Option<BuildResult>,
     pub last_error: Option<String>,
@@ -140,8 +159,32 @@ impl PlatformEngine {
 
         let initial_cache = Self::build_ui_cache(&paths, &db, &logger, &config, paths.env_file_path.clone(), paths.env_vars_loaded);
         let initial_staged = db.list_staged_ai_proposals(40).unwrap_or_default();
+        let initial_re_index = std::fs::read_to_string(
+            paths.analysis_output_dir.join("latest_re_evidence_index.json"),
+        )
+        .ok()
+        .and_then(|s| serde_json::from_str(&s).ok());
+        let initial_static_v3 = std::fs::read_to_string(
+            paths.analysis_output_dir.join("latest_static_data_audit_v3.json"),
+        )
+        .ok()
+        .and_then(|s| serde_json::from_str(&s).ok());
+        let initial_manifest = std::fs::read_to_string(
+            paths.analysis_output_dir.join("latest_runtime_manifest.json"),
+        )
+        .ok()
+        .and_then(|s| serde_json::from_str(&s).ok());
+        let initial_boot = std::fs::read_to_string(
+            paths.analysis_output_dir.join("latest_boot_validation.json"),
+        )
+        .ok()
+        .and_then(|s| serde_json::from_str(&s).ok());
         let initial_state = EngineSnapshot {
             staged_ai_proposals: initial_staged,
+            re_index_report: initial_re_index,
+            static_data_report: initial_static_v3,
+            last_runtime_manifest: initial_manifest,
+            last_boot_validation: initial_boot,
             ..Default::default()
         };
 
@@ -667,22 +710,32 @@ impl PlatformEngine {
         let vp = self.active_version_profile();
         let engine = StaticDataEngine::classic_50_eu();
         let cancel = task.map(|t| &t.cancellation);
-        let report = engine.audit(
+        let report = engine.audit_with_db(
             Path::new(&cfg.paths.client_path),
             Path::new(&cfg.paths.emulator_path),
             &vp.regional_override_folder,
+            Some(&self.db),
             task,
             cancel,
         )?;
+        let out_file = self
+            .paths
+            .analysis_output_dir
+            .join("latest_static_data_audit_v3.json");
+        if let Ok(pretty) = serde_json::to_string_pretty(&report) {
+            let _ = std::fs::write(&out_file, pretty);
+        }
         let _ = self.db.record_operation(
             "STATIC_DATA",
-            "Static Data Audit",
+            "Static Data Audit v3",
             "OK",
             &format!(
-                "{}/{} domínios mapeados, {} IDs ausentes no servidor, {} exclusivos",
+                "{}/{} domínios mapeados, {} ausentes, {} divergentes ({} diffs), {} exclusivos",
                 report.domains_mapped,
                 report.total_domains,
                 report.total_missing_in_server,
+                report.total_divergent_records,
+                report.total_property_diffs,
                 report.total_server_only_custom
             ),
         );
@@ -1181,5 +1234,478 @@ impl PlatformEngine {
 
     pub fn recent_operations(&self, limit: usize) -> Vec<OperationHistoryEntry> {
         self.db.list_operations(limit).unwrap_or_default()
+    }
+
+    pub fn recent_domain_actions(
+        &self,
+        domain_filter: Option<&str>,
+        limit: usize,
+    ) -> Vec<DomainAuditHistoryRecord> {
+        self.db
+            .list_domain_audit_history(domain_filter, limit)
+            .unwrap_or_default()
+    }
+
+    pub fn list_re_dll_inventory(&self) -> Vec<ReDllInventoryRecord> {
+        self.db.list_re_dll_inventory().unwrap_or_default()
+    }
+
+    /// Exclusive destination root for all generated runtime artifacts (`Produto Compilado\runtime\generated`).
+    pub fn generated_runtime_root(&self) -> PathBuf {
+        self.paths.generator_output_dir.clone()
+    }
+
+    /// Resolves the read-only reference Java 25 source repo root (`Código Fonte - Emulador`).
+    pub fn reference_source_root(&self) -> PathBuf {
+        let cfg = self.current_config();
+        let emu = PathBuf::from(&cfg.paths.emulator_path);
+        GeneratorRequest::discover_classic_50_base_root(&emu).unwrap_or(emu)
+    }
+
+    /// Resolves the read-only reference compiled product root (`Emulador - Produto Final`).
+    pub fn reference_product_root(&self) -> PathBuf {
+        let src_root = self.reference_source_root();
+        if let Some(parent) = src_root.parent() {
+            let candidate = parent.join("Emulador - Produto Final");
+            if candidate.is_dir() {
+                return candidate;
+            }
+        }
+        PathBuf::from(r"D:\AION CLASSIC 5.0 - EMULADOR\Emulador - Produto Final")
+    }
+
+    /// Runs the persistent Reverse Engineering Evidence Indexer over `bin64/*.dll`
+    /// (`ScriptDLL64.dll` MSVC RTTI + VTable + optional Ghidra Headless on unpacked DLLs),
+    /// storing every finding in SQLite (`re_dll_inventory` & `re_evidence_index`).
+    pub fn run_re_evidence_indexing(
+        &self,
+        run_ghidra_on_unpacked: bool,
+        task: Option<&TaskHandle>,
+    ) -> EgResult<ReverseEngineeringIndexReport> {
+        let cfg = self.current_config();
+        let client_path = PathBuf::from(&cfg.paths.client_path);
+        let emu_path = PathBuf::from(&cfg.paths.emulator_path);
+        let cancel = task.map(|t| &t.cancellation);
+
+        // Build lowercase cname -> map_id map from read-only world_maps.xml for instance class attribution
+        let mut cname_to_map_id: HashMap<String, u32> = HashMap::new();
+        for (map_id, cname) in load_emulator_world_map_names(&emu_path) {
+            cname_to_map_id.insert(cname.to_ascii_lowercase(), map_id);
+        }
+
+        let indexer = ReverseEngineeringEvidenceIndex::new(&self.paths, &self.db, &self.logger);
+        let report = indexer.build_or_refresh_index(
+            &client_path,
+            &cname_to_map_id,
+            run_ghidra_on_unpacked,
+            task,
+            cancel,
+        )?;
+
+        let out_file = self
+            .paths
+            .analysis_output_dir
+            .join("latest_re_evidence_index.json");
+        if let Ok(pretty) = serde_json::to_string_pretty(&report) {
+            let _ = std::fs::write(&out_file, pretty);
+        }
+        let _ = self.db.record_operation(
+            "REVERSE_ENGINEERING",
+            "RE Evidence Indexing (ScriptDLL64 + Ghidra)",
+            "OK",
+            &format!(
+                "{} DLLs, {} classes RTTI, {} Quest IDs, {} prefixos de Instance, {} evidências persistidas",
+                report.dll_inventory.len(),
+                report.total_rtti_classes,
+                report.distinct_quest_ids_indexed,
+                report.distinct_instance_prefixes_indexed,
+                report.total_evidence_rows_persisted
+            ),
+        );
+        if let Ok(mut st) = self.state.write() {
+            st.re_index_report = Some(report.clone());
+        }
+        Ok(report)
+    }
+
+    /// Builds a 100% independent, compiled, runnable Aion Classic 5.0 GameServer runtime
+    /// exclusively inside `Produto Compilado\runtime\generated` + `INICIAR EMULADOR.bat`.
+    pub fn build_independent_emulator_runtime(
+        &self,
+        req: IndependentRuntimeRequest,
+        task: Option<&TaskHandle>,
+    ) -> EgResult<IndependentRuntimeManifest> {
+        eg_core::assert_not_protected_reference_path(&req.generated_root)?;
+        let (static_audit, quest_audit, instance_audit) = {
+            let st = self.state.read().map_err(|e| EgError::Config(e.to_string()))?;
+            let sd = st.static_data_report.clone();
+            let qa = sd.as_ref().and_then(|s| s.quest_audit.clone());
+            let ia = sd.as_ref().and_then(|s| s.instance_audit.clone());
+            (sd, qa, ia)
+        };
+
+        let manifest = build_independent_runtime(
+            &req,
+            static_audit.as_ref(),
+            quest_audit.as_ref(),
+            instance_audit.as_ref(),
+            task,
+        )?;
+
+        let manifest_json = serde_json::to_string_pretty(&manifest).unwrap_or_default();
+        let _ = std::fs::write(
+            self.paths.analysis_output_dir.join("latest_runtime_manifest.json"),
+            &manifest_json,
+        );
+        let _ = self.db.save_generation_manifest(&GenerationManifestRecord {
+            id: manifest.manifest_id.clone(),
+            client_version: manifest.client_version.clone(),
+            output_dir: manifest.generated_root.clone(),
+            compile_ok: manifest.maven_build_ok,
+            boot_errors: 0,
+            boot_warns: 0,
+            manifest_json,
+            created_at: manifest.generated_at,
+        });
+        let _ = self.db.record_operation(
+            "RUNTIME_BUILDER",
+            "Gerar Emulador Independente",
+            if manifest.maven_build_ok { "OK" } else { "WARN" },
+            &format!(
+                "Destino: {} | JARs: {} | Quests rec: {} | Instances rec: {}",
+                manifest.generated_root,
+                manifest.jar_hashes.len(),
+                manifest.quests_reconstructed.len(),
+                manifest.instances_reconstructed.len()
+            ),
+        );
+        if let Ok(mut st) = self.state.write() {
+            st.last_runtime_manifest = Some(manifest.clone());
+        }
+        Ok(manifest)
+    }
+
+    /// Boots ONLY the generated emulator inside `Produto Compilado\runtime\generated\GameServer`
+    /// and validates strictly `0 ERROR` and `0 WARN`, comparing startup metrics against the
+    /// read-only reference `server_console.log`.
+    pub fn validate_generated_runtime_boot(
+        &self,
+        timeout_secs: u64,
+        task: Option<&TaskHandle>,
+    ) -> EgResult<BootValidationReport> {
+        let gen_root = self.generated_runtime_root();
+        let ref_log = self
+            .reference_product_root()
+            .join("GameServer-GameForge")
+            .join("log")
+            .join("server_console.log");
+        let ref_opt = if ref_log.is_file() {
+            Some(ref_log.as_path())
+        } else {
+            None
+        };
+
+        let report = validate_generated_emulator_boot(&gen_root, ref_opt, timeout_secs, task)?;
+        if let Ok(pretty) = serde_json::to_string_pretty(&report) {
+            let _ = std::fs::write(
+                self.paths.analysis_output_dir.join("latest_boot_validation.json"),
+                pretty,
+            );
+        }
+        // Update latest generation manifest record with real boot error/warn counts
+        if let Ok(Some(mut last_m)) = self
+            .db
+            .list_generation_manifests(1)
+            .map(|mut v| v.pop())
+        {
+            last_m.boot_errors = report.startup_error_count;
+            last_m.boot_warns = report.startup_warn_count;
+            let _ = self.db.save_generation_manifest(&last_m);
+        }
+        let _ = self.db.record_operation(
+            "BOOT_VALIDATION",
+            "Validação Real de Boot (0 ERROR / 0 WARN)",
+            if report.passed_zero_error_zero_warn {
+                "OK"
+            } else {
+                "FAILED"
+            },
+            &format!(
+                "started={} | errors={} | warns={} | xsd={} | port7777={} | {}ms",
+                report.started_successfully,
+                report.startup_error_count,
+                report.startup_warn_count,
+                report.generated_metrics.xsd_validated,
+                report.generated_metrics.listening_port_7777,
+                report.duration_ms
+            ),
+        );
+        if let Ok(mut st) = self.state.write() {
+            st.last_boot_validation = Some(report.clone());
+        }
+        Ok(report)
+    }
+
+    // -------------------------------------------------------------------------
+    // Contextual Domain / Quest / Instance Reconstruction Actions
+    // ALL mutations write EXCLUSIVELY into `Produto Compilado\runtime\generated\GameServer`.
+    // -------------------------------------------------------------------------
+
+    fn ensure_generated_gs_exists(&self) -> EgResult<(PathBuf, PathBuf)> {
+        let gen_root = self.generated_runtime_root();
+        eg_core::assert_not_protected_reference_path(&gen_root)?;
+        let gs_dir = gen_root.join("GameServer");
+        if !gs_dir.join("data").join("static_data").is_dir() {
+            return Err(EgError::PathInvalid(format!(
+                "Runtime gerado ainda não existe em '{}'. Execute 'Gerar Emulador Independente' primeiro.",
+                gs_dir.display()
+            )));
+        }
+        Ok((gen_root, gs_dir))
+    }
+
+    pub fn apply_domain_add_missing_items(&self, limit: Option<usize>) -> EgResult<XmlMutationReport> {
+        let (gen_root, gs_dir) = self.ensure_generated_gs_exists()?;
+        let cfg = self.current_config();
+        let engine = StaticDataEngine::classic_50_eu();
+        let res = engine.apply_add_missing_items_in_generated(
+            Path::new(&cfg.paths.client_path),
+            &gen_root,
+            &gs_dir,
+            limit,
+        )?;
+        let msg = format!(
+            "Itens: {} inseridos, {} inalterados em '{}'",
+            res.records_added, res.records_unchanged, res.target_file
+        );
+        let _ = self.db.record_domain_audit_action(
+            "items",
+            "add_missing_items",
+            res.records_added,
+            "OK",
+            &serde_json::to_string(&res).unwrap_or_default(),
+        );
+        if let Ok(mut st) = self.state.write() {
+            st.last_domain_action_feedback = Some((true, msg));
+        }
+        Ok(res)
+    }
+
+    pub fn apply_domain_fix_divergent(
+        &self,
+        domain_name: &str,
+        target_ids: Option<&[u64]>,
+    ) -> EgResult<XmlMutationReport> {
+        let (gen_root, gs_dir) = self.ensure_generated_gs_exists()?;
+        let cfg = self.current_config();
+        let engine = StaticDataEngine::classic_50_eu();
+        let res = engine.apply_fix_divergent_domain_in_generated(
+            Path::new(&cfg.paths.client_path),
+            &gen_root,
+            &gs_dir,
+            domain_name,
+            target_ids,
+        )?;
+        let msg = format!(
+            "Domínio '{}': {} atributo(s)/registro(s) sincronizados em '{}'",
+            domain_name, res.records_updated, res.target_file
+        );
+        let _ = self.db.record_domain_audit_action(
+            domain_name,
+            "fix_divergent",
+            res.records_updated,
+            "OK",
+            &serde_json::to_string(&res).unwrap_or_default(),
+        );
+        if let Ok(mut st) = self.state.write() {
+            st.last_domain_action_feedback = Some((true, msg));
+        }
+        Ok(res)
+    }
+
+    pub fn apply_domain_remove_surplus(
+        &self,
+        domain_name: &str,
+        ids: &[u64],
+    ) -> EgResult<XmlMutationReport> {
+        let (gen_root, gs_dir) = self.ensure_generated_gs_exists()?;
+        let engine = StaticDataEngine::classic_50_eu();
+        let rule = engine
+            .rules()
+            .iter()
+            .find(|r| r.domain == domain_name)
+            .ok_or_else(|| EgError::Config(format!("Domínio desconhecido: {domain_name}")))?;
+        let target_path = gs_dir
+            .join("data")
+            .join("static_data")
+            .join(rule.server_static_data_rel.replace('/', "\\"));
+        if !target_path.is_file() {
+            return Err(EgError::PathInvalid(format!(
+                "Remoção controlada exige arquivo XML único: '{}'",
+                target_path.display()
+            )));
+        }
+        let tag = rule
+            .server_record_tags
+            .first()
+            .map(String::as_str)
+            .unwrap_or("item_template");
+        let id_attr = if rule.server_id_attr.is_empty() {
+            "id"
+        } else {
+            rule.server_id_attr.as_str()
+        };
+        let id_strs: BTreeSet<String> = ids.iter().map(|i| i.to_string()).collect();
+        let res = remove_xml_records_by_ids_idempotent(
+            &gen_root,
+            &target_path,
+            tag,
+            id_attr,
+            &id_strs,
+        )?;
+        let msg = format!(
+            "Domínio '{}': {} registro(s) excedente(s) removidos de '{}'",
+            domain_name, res.records_removed, res.target_file
+        );
+        let _ = self.db.record_domain_audit_action(
+            domain_name,
+            "remove_surplus",
+            res.records_removed,
+            "OK",
+            &serde_json::to_string(&res).unwrap_or_default(),
+        );
+        if let Ok(mut st) = self.state.write() {
+            st.last_domain_action_feedback = Some((true, msg));
+        }
+        Ok(res)
+    }
+
+    pub fn apply_create_complete_quest(&self, quest_id: u32) -> EgResult<QuestReconstructionOutcome> {
+        let (gen_root, gs_dir) = self.ensure_generated_gs_exists()?;
+        let rec = self.find_quest_audit_record(quest_id)?;
+        let outcome = create_complete_quest_in_generated(&gen_root, &gs_dir, &rec)?;
+        let msg = format!(
+            "Quest {quest_id}: criada ({}) | javac={}",
+            outcome.handler_written.as_deref().unwrap_or("XML"),
+            outcome.compile_message
+        );
+        let _ = self.db.record_domain_audit_action(
+            "quests",
+            &format!("create_quest:{quest_id}"),
+            1,
+            if outcome.compiled_ok { "OK" } else { "WARN" },
+            &serde_json::to_string(&outcome).unwrap_or_default(),
+        );
+        if let Ok(mut st) = self.state.write() {
+            st.last_domain_action_feedback = Some((outcome.compiled_ok, msg));
+        }
+        Ok(outcome)
+    }
+
+    pub fn apply_fix_existing_quest(&self, quest_id: u32) -> EgResult<QuestReconstructionOutcome> {
+        let (gen_root, gs_dir) = self.ensure_generated_gs_exists()?;
+        let rec = self.find_quest_audit_record(quest_id)?;
+        let outcome = fix_existing_quest_in_generated(&gen_root, &gs_dir, &rec)?;
+        let msg = format!(
+            "Quest {quest_id}: corrigida | XML={} | Handler={} | javac={}",
+            outcome.xml_updated,
+            outcome.handler_written.as_deref().unwrap_or("-"),
+            outcome.compile_message
+        );
+        let _ = self.db.record_domain_audit_action(
+            "quests",
+            &format!("fix_quest:{quest_id}"),
+            1,
+            if outcome.compiled_ok { "OK" } else { "WARN" },
+            &serde_json::to_string(&outcome).unwrap_or_default(),
+        );
+        if let Ok(mut st) = self.state.write() {
+            st.last_domain_action_feedback = Some((outcome.compiled_ok, msg));
+        }
+        Ok(outcome)
+    }
+
+    pub fn apply_remove_surplus_quests(
+        &self,
+        quest_ids: &[u32],
+    ) -> EgResult<SurplusQuestRemovalReport> {
+        let (gen_root, gs_dir) = self.ensure_generated_gs_exists()?;
+        let empty_graph = DependencyGraph::new();
+        let rep = remove_surplus_quests_in_generated(&gen_root, &gs_dir, quest_ids, &empty_graph)?;
+        let msg = format!(
+            "Quests excedentes removidas: {} de quest_data.xml, {} scripts XML, {} handlers Java, {} prereqs podados",
+            rep.quest_data_removed,
+            rep.xml_scripts_removed,
+            rep.java_handlers_removed.len(),
+            rep.dangling_prereqs_pruned
+        );
+        let _ = self.db.record_domain_audit_action(
+            "quests",
+            "remove_surplus_quests",
+            rep.quest_data_removed,
+            "OK",
+            &serde_json::to_string(&rep).unwrap_or_default(),
+        );
+        if let Ok(mut st) = self.state.write() {
+            st.last_domain_action_feedback = Some((true, msg));
+        }
+        Ok(rep)
+    }
+
+    pub fn apply_create_or_fix_instance(
+        &self,
+        map_id: u32,
+    ) -> EgResult<InstanceReconstructionOutcome> {
+        let (gen_root, gs_dir) = self.ensure_generated_gs_exists()?;
+        let rec = self.find_instance_audit_record(map_id)?;
+        let outcome = create_or_fix_instance_in_generated(&gen_root, &gs_dir, &rec)?;
+        let msg = format!(
+            "Instance {map_id}: handler={} | javac={}",
+            outcome.handler_written.as_deref().unwrap_or("-"),
+            outcome.compile_message
+        );
+        let _ = self.db.record_domain_audit_action(
+            "instances",
+            &format!("create_or_fix_instance:{map_id}"),
+            1,
+            if outcome.compiled_ok { "OK" } else { "WARN" },
+            &serde_json::to_string(&outcome).unwrap_or_default(),
+        );
+        if let Ok(mut st) = self.state.write() {
+            st.last_domain_action_feedback = Some((outcome.compiled_ok, msg));
+        }
+        Ok(outcome)
+    }
+
+    fn find_quest_audit_record(
+        &self,
+        quest_id: u32,
+    ) -> EgResult<eg_static_data_engine::QuestAuditRecord> {
+        let st = self.state.read().map_err(|e| EgError::Config(e.to_string()))?;
+        st.static_data_report
+            .as_ref()
+            .and_then(|sd| sd.quest_audit.as_ref())
+            .and_then(|qa| qa.records.iter().find(|q| q.quest_id == quest_id).cloned())
+            .ok_or_else(|| {
+                EgError::PathInvalid(format!(
+                    "Quest {quest_id} não encontrada na auditoria atual. Execute 'Auditar Domínios' primeiro."
+                ))
+            })
+    }
+
+    fn find_instance_audit_record(
+        &self,
+        map_id: u32,
+    ) -> EgResult<eg_static_data_engine::InstanceAuditRecord> {
+        let st = self.state.read().map_err(|e| EgError::Config(e.to_string()))?;
+        st.static_data_report
+            .as_ref()
+            .and_then(|sd| sd.instance_audit.as_ref())
+            .and_then(|ia| ia.records.iter().find(|i| i.map_id == map_id).cloned())
+            .ok_or_else(|| {
+                EgError::PathInvalid(format!(
+                    "Instance {map_id} não encontrada na auditoria atual. Execute 'Auditar Domínios' primeiro."
+                ))
+            })
     }
 }

@@ -2,6 +2,36 @@
 
 Todas as alterações verificadas do projeto são registradas neste arquivo.
 
+## [3.0.0] — Evolução Completa: Auditoria Granular de 30 Domínios, Reconstrução de Quests & Instances, Indexação ScriptDLL64/Ghidra, Grafo de Dependências, Proteção de Pastas Originais & Runtime Independente Validado (0 ERROR / 0 WARN)
+
+### Proteção Absoluta de Pastas Originais (Read-Only Guard)
+- **Bloqueio Estrutural em `eg_core::security`**: `PROTECTED_REFERENCE_ROOTS`, `assert_not_protected_reference_path`, `ensure_writable_generated_path`, `safe_write_string`, `safe_copy_file_to_generated`, `safe_remove_file` e `safe_remove_dir_all` com colapso lexical de `..`, normalização Unicode case-insensitive, canonicalização de ancestrais e bloqueio de symlinks/junctions (reparse points).
+- Todas as operações de escrita, geração e reconstrução gravam **exclusivamente** em `Produto Compilado/runtime/generated/`. Ambas as pastas originais (`Emulador - Produto Final` e `Código Fonte - Emulador`) verificadas matematicamente via SHA-256 com **0 arquivos alterados**.
+
+### Auditoria Granular por Domínio (30 Domínios) & Multi-Attribute Property Diff
+- **30 Domínios Segmentados (`DomainCategory`)**: Core (`items`, `npcs`, `skills`, `classes`), World (`maps`, `regions`, `spawns`, `teleports`, `flypaths`, `windstreams`), Economy & UI (`shops` com suporte real ao override `*_europe.xml` do `XmlMerger`, `trade_lists`, `menus`), Quests (6 subdomínios), Instances (4 subdomínios) e Sistemas Classic 5.0 (`gatherables`, `recipes`, `titles`, `pets`, `decomposable_items`, `moros`, `storybook`).
+- **Comparação Multi-Atributo (`PropertyDiff` / `DivergentRecord`)**: Detecção de divergências de atributos (`max_stack_count`, `mask`, `level`, `quality`, `hp`, etc.) além de IDs faltantes/excedentes e detecção de IDs duplicados, preservando atributos exclusivos do servidor.
+- **Reconstrução XML Conformidade XSD & Idempotência (`xml_reconstructor.rs`)**: Corrigidos todos os 7 bugs descobertos nos scripts Python legados (`quality="..."` em vez de `item_quality`, suporte a `DIVINITY`, `<weapon_stats>` real, sequência estrita `<xs:sequence>` de `quest_data.xsd` com `selectable_reward_item` antes de `reward_item`, `loc_id`/`posX`/`posY`/`posZ` em `teleport_location.xml`, poda de `<finished quest_id="..."/>` órfãos e validação XSD real via JDK 25 `SchemaFactory`).
+
+### Reconstrução Individual de Quests & Instances + Engenharia Reversa Persistente
+- **Indexação RE Persistente (`ScriptDLL64.dll` + Ghidra 12.1.4 + SQLite)**:
+  - Corrigida heurística PE para seções CryEngine/MSVC legítimas (`TEXT`, `_RDATA`) e DLLs plugin via `GetInterface()`.
+  - **`ScriptDLL64.dll`** (desempacotada, entropia 5.98): **25.248 classes MSVC C++ RTTI** extraídas, incluindo **12.225 classes de Quest em 4.553 Quest IDs** e **3.437 classes de Instance em 71 prefixos**.
+  - **5 DLLs analisadas com Ghidra 12.1.4 Headless**: `TextEngine.dll`, `CryScriptSystem.dll`, `CryEntitySystem.dll`, `CryMovie.dll` e `CryPhysics.dll` (**14.993 evidências persistidas** em `re_dll_inventory` e `re_evidence_index` no SQLite).
+  - **Limitações honestas preservadas**: `Game.dll` e `CrySystem.dll` (empacotadas em disco) continuam explicitamente limitadas ao cabeçalho PE sem fabricação de evidências.
+- **Reconstrução Verificada por JDK 25 `javac`**:
+  - Quests `1053` e `1057` (`_1053ReconstructedQuest.java`, `_1057ReconstructedQuest.java`) reconstruídas com dedup automático Java+XML e aprovadas no `javac` JDK 25.
+  - Instances `300500000` (`TempusInstance.java`) e `300490000` (`LiberatedBeshmundirTempleInstance.java`) reconstruídas com `@InstanceID`, construtor obrigatório `(WorldMapInstance)`, `instance.setDoorState`/`forEachDoor`, e rollback automático se `javac` falhar.
+
+### Grafo Centralizado de Dependências & Interface GUI Segmentada por Domínio
+- **`DependencyGraph`**: 128.705 nós, 31.525 arestas entre domínios, 250 referências quebradas identificadas e análise de impacto BFS segura contra ciclos.
+- **Nova Interface `Dados Estáticos & Domínios`**: Navegação lateral pelos 30 domínios, **Inspetor de Quests (11 abas)**, **Inspetor de Instances (7 abas)**, **Grafo de Dependências**, tabelas de diff multi-atributo, ações contextuais com modal de confirmação e painel **Runtime Independente + Validação Real de Boot** na aba Gerar Emulador.
+
+### Runtime Independente (`runtime/generated`) + `INICIAR EMULADOR.bat` + Boot Real `0 ERROR / 0 WARN`
+- **`runtime_builder.rs` & `boot_validator.rs`**: Compilação limpa Maven JDK 25 (`commons-LostAcademyGroup.jar` + `game-server-LostAcademyGroup.jar`), isolamento real de `Config/GeoIP` (sem symlinks), geração de `INICIAR EMULADOR.bat` (caminhos relativos `%~dp0`, detecção estrita de JDK 25 mesmo com `JAVA_HOME=JDK 21`, logs no terminal e preservação de exit code) e `generation_manifest.json`.
+- **Boot Real Validado**: `0 ERROR`, `0 WARN`, `server_errors.log = 0 B`, `server_warnings.log = 0 B`, validação XSD completa em 13,2s, conexão MySQL ativa, porta 7777 escutando, **6.196 Quest Handlers** (+2 sobre os 6.194 da referência) e **53 Instance Handlers** (+2 sobre os 51 da referência).
+- **19 Cenários de Qualidade (Seção 15)**: Cobertos na suíte `eg-integration-tests` (`cargo test --workspace` 100% verde).
+
 ## [2.0.0] — Reengenharia Completa: UI Nano Banana, Pipeline Progressivo Automático, Zero Falsos Positivos, Ghidra v2, Terreno Z-Height, Agente Gemini Autônomo & Gerador Classic 5.0
 
 ### Interface Gráfica & Experiência Acessível (Nano Banana Reference)

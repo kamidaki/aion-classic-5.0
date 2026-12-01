@@ -1,17 +1,16 @@
-# Aion Emulator Generator — Lost Academy Group (v2.0.0)
+# Aion Emulator Generator — Lost Academy Group (v3.0.0)
 
-Plataforma universal desktop e CLI em **Rust** (com camada nativa **C11 ABI**, automação **Ghidra 12.1.4 Headless v2**, **Agente Autônomo Gemini AI** e **Gerador sobre Template Oficial Classic 5.0**) para **engenharia reversa, análise de clientes, auditoria AST Java 25, reconstrução de fluxos de pacotes, comparação multi-nível com certeza epistêmica, patching granular atômico com rollback e geração compilável de novos emuladores**.
+Plataforma universal desktop e CLI em **Rust** (com camada nativa **C11 ABI**, indexação **MSVC RTTI/VTable + Ghidra 12.1.4 Headless v3**, **Auditoria Granular de 30 Domínios + Grafo de Dependências**, **Reconstrução de Quests & Instances verificada via JDK 25 `javac`**, **Agente Autônomo Gemini AI** e **Construtor de Runtime Independente com Validação Real de Boot `0 ERROR / 0 WARN`**).
 
-## Principais Recursos (v2.0.0)
+## Principais Recursos (v3.0.0)
 
-- **Interface Profissional (Nano Banana) + `[ Modo Acessível | Técnico ]`**: Visual obsidian/slate + ciano luminoso com barra fixa do pipeline progressivo, explicações claras em português para leigos e visão técnica/fluxo expansível para engenheiros.
-- **Análise Progressiva Automática em 8 Etapas**: Inicia automaticamente ao abrir em segundo plano (0 janelas CMD, 0% CPU em idle), com progresso real, pausar/retomar/cancelar e cache SHA-256 em SQLite WAL.
-- **Precisão Diagnóstica (Zero Falsos Positivos)**: Detecta o dispatcher ativo (`AionConnection` -> `AionPacketHandlerFactory`), suporta Java 25 + JEP 513 + `@interface`/`record` e separa rigorosamente `CONFIRMADO`, `PROVÁVEL`, `INCONCLUSIVO • SEM EVIDÊNCIA` e `CUSTOM / LEGADO`.
-- **Ghidra Headless v2 (`ExtractAionMetadata.java`)**: Descompilação C via `DecompInterface`, call graphs e structs para binários desempacotados (`TextEngine.dll`), com detecção honesta de empacotamento em `Game.dll`/`CrySystem.dll`.
-- **Fluxo Bidirecional de Pacotes & Terreno Z-Height**: Reconstrução `C_* <-> CM_* -> readImpl/writeImpl -> Services -> SM_* <-> S_*` + comparador `land_map.h32` vs `spawns/Npcs/*.xml`.
-- **Central de DIFF Granular & Rollback Atômico**: Seleção individual de blocos/linhas/métodos, Dry-Run, lote multi-arquivo 2-phase write-ahead e rollback SHA-256 protegido.
-- **Agente Autônomo Gemini AI**: Executa em segundo plano sobre gatilhos reais, valida código com AST Java 25 + blocklist de APIs perigosas e grava apenas em `runtime/ai_staging/` para revisão humana no DIFF.
-- **Gerador Classic 5.0 Base Template**: Reutiliza `commons/`, `login-server/` e `chat-server/` reais e gera `game-server` adaptado compilando em Maven + JDK 25 (`exit 0`).
+- **Proteção Absoluta de Pastas Originais**: Bloqueio estrutural impedindo qualquer escrita, exclusão ou movimentação em `Emulador - Produto Final` e `Código Fonte - Emulador`. Todas as reconstruções e artefatos gravam exclusivamente em `Produto Compilado/runtime/generated/`.
+- **Auditoria Granular por Domínio (30 Domínios) + Diff Multi-Atributo**: Navegação dedicada por domínio (`Items`, `NPCs`, `Skills`, `Classes`, `Maps`, `Regions`, `Spawns`, `Teleports`, `Flypaths`, `Windstreams`, `Shops` com override `*_europe.xml`, `Menus`, 6 subdomínios de `Quests`, 4 de `Instances`, e sistemas Classic 5.0), detecção de atributos divergentes, IDs duplicados e validação XSD via JDK 25 `SchemaFactory`.
+- **Inspetor Individual de Quests (11 abas) & Instances (7 abas)**: Reconstrução XML/Java 25 com dedup automático Java+XML, poda de pré-requisitos órfãos, verificação via `javac` JDK 25 e classificação epistêmica honesta em 5 níveis.
+- **Engenharia Reversa Persistente (`ScriptDLL64.dll` + Ghidra 12.1.4 + SQLite)**: Extração de 25.248 classes RTTI (`12.225` classes de Quest em `4.553` IDs + `3.437` classes de Instance em `71` prefixos) + análise Ghidra Headless em DLLs desempacotadas, com delimitação honesta para `Game.dll` e `CrySystem.dll` empacotadas.
+- **Grafo Centralizado de Dependências**: Validação cruzada de referências entre domínios e análise de impacto BFS antes de remoções destrutivas.
+- **Runtime Independente & Validador Real de Boot (`0 ERROR / 0 WARN`)**: Compila `commons` + `game-server-gameforge` com Maven JDK 25, isola `Config/GeoIP`, gera `INICIAR EMULADOR.bat` na raiz de `runtime/generated/` e executa boot real completo comparando métricas com a referência original.
+- **Interface Profissional (Nano Banana) + `[ Modo Acessível | Técnico ]` + Pipeline Automático (8 Etapas)** com cache SHA-256 em SQLite WAL, 0 janelas CMD e 0% CPU em idle.
 
 ## Estrutura do Projeto
 
@@ -29,12 +28,11 @@ Plataforma universal desktop e CLI em **Rust** (com camada nativa **C11 ABI**, a
 ### Modo CLI & Automação
 ```powershell
 & "Produto Compilado\Aion Emulator Generator - Lost Academy Group.exe" --cli doctor
+& "Produto Compilado\Aion Emulator Generator - Lost Academy Group.exe" --cli index-re --ghidra
+& "Produto Compilado\Aion Emulator Generator - Lost Academy Group.exe" --cli audit-domains
+& "Produto Compilado\Aion Emulator Generator - Lost Academy Group.exe" --cli build-runtime --reconstruct-quests 1053,1057 --reconstruct-instances 300500000,300490000
+& "Produto Compilado\Aion Emulator Generator - Lost Academy Group.exe" --cli validate-boot --timeout 180
 & "Produto Compilado\Aion Emulator Generator - Lost Academy Group.exe" --cli pipeline
-& "Produto Compilado\Aion Emulator Generator - Lost Academy Group.exe" --cli pipeline --force
-& "Produto Compilado\Aion Emulator Generator - Lost Academy Group.exe" --cli re-binary --binary "D:\GameForge\aionclassic\bin64\TextEngine.dll" --headless
-& "Produto Compilado\Aion Emulator Generator - Lost Academy Group.exe" --cli ai-autonomous --max-calls 2
-& "Produto Compilado\Aion Emulator Generator - Lost Academy Group.exe" --cli diff
-& "Produto Compilado\Aion Emulator Generator - Lost Academy Group.exe" --cli generate-emulator --name MeuEmulador50 --output-dir .\saida --compile
 & "Produto Compilado\Aion Emulator Generator - Lost Academy Group.exe" --capture-screenshots .\screenshots
 ```
 

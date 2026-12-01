@@ -1,6 +1,6 @@
 use clap::Subcommand;
 use eg_core::{ClientProfile, CompatibilityProfile, EmulatorProfile, GameVersionProfile};
-use eg_emulator_generator::GeneratorRequest;
+use eg_emulator_generator::{GeneratorRequest, IndependentRuntimeRequest};
 use eg_engine::PlatformEngine;
 use eg_reverse_engineering::GhidraRunOptions;
 use std::path::{Path, PathBuf};
@@ -53,6 +53,27 @@ pub enum CliCommand {
         compile: bool,
         #[arg(long)]
         standalone_only: bool,
+    },
+    /// Indexa evidências RE das DLLs do cliente (ScriptDLL64.dll RTTI + Ghidra Headless) no SQLite
+    IndexRe {
+        #[arg(long)]
+        ghidra: bool,
+    },
+    /// Executa auditoria granular v3 de todos os 30 domínios + Quests + Instances + Grafo de Dependências
+    AuditDomains,
+    /// Constrói runtime independente completo em Produto Compilado/runtime/generated + INICIAR EMULADOR.bat
+    BuildRuntime {
+        #[arg(long)]
+        skip_maven: bool,
+        #[arg(long, value_delimiter = ',')]
+        reconstruct_quests: Vec<u32>,
+        #[arg(long, value_delimiter = ',')]
+        reconstruct_instances: Vec<u32>,
+    },
+    /// Executa boot real do emulador gerado em runtime/generated e valida 0 ERROR / 0 WARN
+    ValidateBoot {
+        #[arg(long, default_value_t = 180)]
+        timeout: u64,
     },
 }
 
@@ -305,6 +326,199 @@ pub fn run_cli(cmd: CliCommand) -> anyhow::Result<()> {
                     }
                     anyhow::bail!("Falha na compilação Maven do projeto gerado");
                 }
+            }
+        }
+        CliCommand::IndexRe { ghidra } => {
+            let rep = engine.run_re_evidence_indexing(ghidra, None)?;
+            println!(
+                "RE Evidence Index OK | bin_dir={} | dlls={} (unpacked={}, packed={}) | rtti_classes={} | quest_ids={} | instance_prefixes={} | rows_persisted={} | ghidra_ingested={}",
+                rep.client_bin_dir,
+                rep.dlls_inspected,
+                rep.unpacked_dlls,
+                rep.packed_dlls,
+                rep.total_rtti_classes,
+                rep.distinct_quest_ids_indexed,
+                rep.distinct_instance_prefixes_indexed,
+                rep.total_evidence_rows_persisted,
+                rep.ghidra_reports_ingested
+            );
+            for d in &rep.dll_inventory {
+                println!(
+                    "  - {:20} | size={:10} | entropy={:.2} | packed={:<5} | rtti={:6} | quests={:5} | inst={:4} | {}",
+                    d.dll_name,
+                    d.file_size,
+                    d.entropy,
+                    d.packed,
+                    d.rtti_class_count,
+                    d.quest_class_count,
+                    d.instance_class_count,
+                    d.ghidra_status
+                );
+            }
+            for lim in &rep.limitations {
+                println!("  [LIMITAÇÃO HONESTA] {lim}");
+            }
+        }
+        CliCommand::AuditDomains => {
+            let rep = engine.run_static_data_audit(None)?;
+            println!(
+                "=== Auditoria Granular v3 ({}/{} domínios mapeados) ===",
+                rep.domains_mapped, rep.total_domains
+            );
+            println!(
+                "Totais: ausentes={} | divergentes={} ({} diffs) | excedentes_servidor={}",
+                rep.total_missing_in_server,
+                rep.total_divergent_records,
+                rep.total_property_diffs,
+                rep.total_server_only_custom
+            );
+            for d in &rep.domains {
+                println!(
+                    "  - {:22} | client={:6} | server={:6} | match={:6} | cov={:5.1}% | miss={:5} | div={:5} ({:5} diffs) | dup={:3} | extra={:5}",
+                    d.domain,
+                    d.client_record_count,
+                    d.server_record_count,
+                    d.matched_ids,
+                    d.coverage_percent,
+                    d.missing_in_server_count,
+                    d.divergent_records_count,
+                    d.total_property_diffs,
+                    d.duplicate_ids.len(),
+                    d.server_only_custom_count
+                );
+            }
+            if let Some(ref qa) = rep.quest_audit {
+                println!(
+                    "Quests: client={} server={} match={} missing={} surplus={} divergent={} | java={} xml={} no_handler={} incomplete={} dup_handler={} dll_evidence={}",
+                    qa.total_client_quests,
+                    qa.total_server_quests,
+                    qa.matched_quests,
+                    qa.missing_in_server_count,
+                    qa.surplus_in_server_count,
+                    qa.divergent_quests_count,
+                    qa.quests_with_java_handler,
+                    qa.quests_with_xml_handler,
+                    qa.quests_missing_handler,
+                    qa.quests_incomplete_handler,
+                    qa.quests_duplicate_handler,
+                    qa.quests_with_dll_evidence
+                );
+            }
+            if let Some(ref ia) = rep.instance_audit {
+                println!(
+                    "Instances: total={} with_handler={} missing_handler={} incomplete={} dll_evidence={} divergent_cooltime={}",
+                    ia.total_instances_found,
+                    ia.instances_with_handler,
+                    ia.instances_missing_handler,
+                    ia.instances_incomplete_handler,
+                    ia.instances_with_dll_evidence,
+                    ia.instances_with_divergent_cooltime
+                );
+            }
+            if let Some(ref dg) = rep.dependency_graph {
+                println!(
+                    "DependencyGraph: nodes={} edges={} broken_refs={} duplicate_ids={}",
+                    dg.total_nodes,
+                    dg.total_edges,
+                    dg.broken_references.len(),
+                    dg.duplicate_ids.len()
+                );
+            }
+            if let Some(ref st) = rep.spawn_terrain {
+                println!(
+                    "Spawn Z-Height: maps={} spots_checked={} anomalies={}",
+                    st.maps_loaded,
+                    st.spots_checked,
+                    st.anomalies.len()
+                );
+            }
+        }
+        CliCommand::BuildRuntime {
+            skip_maven,
+            reconstruct_quests,
+            reconstruct_instances,
+        } => {
+            if !reconstruct_quests.is_empty() || !reconstruct_instances.is_empty() {
+                if engine.state.read().ok().and_then(|s| s.static_data_report.as_ref().and_then(|sd| sd.quest_audit.as_ref().map(|_| ()))).is_none() {
+                    println!("Executando auditoria v3 prévia para reconstrução de quests/instances...");
+                    let _ = engine.run_static_data_audit(None)?;
+                }
+            }
+            let req = IndependentRuntimeRequest {
+                client_root: PathBuf::from(&cfg.paths.client_path),
+                reference_source_root: engine.reference_source_root(),
+                reference_product_root: engine.reference_product_root(),
+                generated_root: engine.generated_runtime_root(),
+                run_maven_build: !skip_maven,
+                reconstruct_quest_ids: reconstruct_quests,
+                reconstruct_instance_ids: reconstruct_instances,
+            };
+            let manifest = engine.build_independent_emulator_runtime(req, None)?;
+            println!(
+                "=== Runtime Independente Gerado com Sucesso ==="
+            );
+            println!("Manifest ID : {}", manifest.manifest_id);
+            println!("Destino     : {}", manifest.generated_root);
+            println!("GameServer  : {}", manifest.gameserver_dir);
+            println!("Launcher BAT: {}", manifest.bat_launcher_path);
+            println!("Maven OK    : {} ({} ms) - {}", manifest.maven_build_ok, manifest.maven_duration_ms, manifest.maven_summary);
+            println!("Quests Rec. : {:?}", manifest.quests_reconstructed);
+            println!("Inst. Rec.  : {:?}", manifest.instances_reconstructed);
+            for (jar, sha) in &manifest.jar_hashes {
+                println!("  JAR {:36} SHA256={}", jar, sha);
+            }
+            for c in &manifest.components {
+                println!("  [{}] {:32} ({} arquivos) - {}", c.status, c.component, c.file_count, c.detail);
+            }
+        }
+        CliCommand::ValidateBoot { timeout } => {
+            let rep = engine.validate_generated_runtime_boot(timeout, None)?;
+            println!("=== Validação Real de Boot do Emulador Gerado ===");
+            println!("GameServer Dir : {}", rep.generated_gameserver_dir);
+            println!("Iniciou OK     : {} ({} ms)", rep.started_successfully, rep.duration_ms);
+            println!("Startup ERRORs : {}", rep.startup_error_count);
+            println!("Startup WARNs  : {}", rep.startup_warn_count);
+            println!("Passou 0E / 0W : {}", rep.passed_zero_error_zero_warn);
+            println!(
+                "Métricas       : JVM='{}' | DB={} | XSD={} | Maps={} | Items={} | NPCs={} | Skills={} | Quests={} (handlers={}) | Instances={} | Spawns={} | Port7777={}",
+                rep.generated_metrics.jvm_version,
+                rep.generated_metrics.db_connected,
+                rep.generated_metrics.xsd_validated,
+                rep.generated_metrics.maps_loaded,
+                rep.generated_metrics.items_loaded,
+                rep.generated_metrics.npcs_loaded,
+                rep.generated_metrics.skills_loaded,
+                rep.generated_metrics.quests_data_loaded,
+                rep.generated_metrics.quest_handlers_loaded,
+                rep.generated_metrics.instance_handlers_loaded,
+                rep.generated_metrics.npc_spawns_loaded,
+                rep.generated_metrics.listening_port_7777
+            );
+            if !rep.comparison.is_empty() {
+                println!("Comparação vs Referência Original:");
+                for row in &rep.comparison {
+                    println!(
+                        "  - {:36} | Ref={:<12} | Gerado={:<12} | {}",
+                        row.metric, row.reference_original, row.generated_emulator, row.status
+                    );
+                }
+            }
+            for e in &rep.startup_errors {
+                eprintln!("  [STARTUP ERROR] {e}");
+            }
+            for w in &rep.startup_warns {
+                eprintln!("  [STARTUP WARN]  {w}");
+            }
+            for ev in &rep.post_startup_external_events {
+                println!("  [PÓS-BOOT EXTERNO] {ev}");
+            }
+            if !rep.passed_zero_error_zero_warn {
+                anyhow::bail!(
+                    "Validação de boot falhou: started={}, startup_errors={}, startup_warns={}",
+                    rep.started_successfully,
+                    rep.startup_error_count,
+                    rep.startup_warn_count
+                );
             }
         }
     }

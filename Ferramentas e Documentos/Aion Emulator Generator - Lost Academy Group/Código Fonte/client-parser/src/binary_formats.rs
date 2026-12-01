@@ -237,7 +237,10 @@ pub fn inspect_pe_bytes(bytes: &[u8]) -> EgResult<PeInspection> {
 
         if name.trim().is_empty()
             || (!name.starts_with('.')
-                && !matches!(name.as_str(), "CODE" | "DATA" | "BSS" | "INIT" | "PAGE"))
+                && !matches!(
+                    name.as_str(),
+                    "CODE" | "DATA" | "BSS" | "INIT" | "PAGE" | "TEXT" | "_TEXT" | "RDATA" | "_RDATA" | "CONST"
+                ))
         {
             protection_reasons.push(format!(
                 "Seção PE com nome anômalo/ofuscado: '{}' (entropia {:.2})",
@@ -261,10 +264,18 @@ pub fn inspect_pe_bytes(bytes: &[u8]) -> EgResult<PeInspection> {
         });
     }
 
+    let file_entropy = shannon_entropy(bytes);
     if !standard_text_found && num_sections > 0 {
         protection_reasons.push("Seção padrão '.text' ausente (indício de packer/protetor)".into());
     }
-    if import_dir_rva != 0 && import_dir_size > 0 && import_dir_size <= 160 && bytes.len() > 500_000
+    // Only treat a minimal IAT as a packer indicator when combined with missing `.text`,
+    // obfuscated sections, or high entropy — CryEngine plugin DLLs like `ScriptDLL64.dll`
+    // legitimately have small IATs because they receive engine APIs via `GetInterface()`.
+    if import_dir_rva != 0
+        && import_dir_size > 0
+        && import_dir_size <= 160
+        && bytes.len() > 500_000
+        && (!standard_text_found || !protection_reasons.is_empty() || file_entropy >= 7.0)
     {
         protection_reasons.push(format!(
             "Tabela de imports extremamente reduzida ({import_dir_size} bytes) para binário de {} bytes (IAT possivelmente protegida)",
@@ -272,7 +283,6 @@ pub fn inspect_pe_bytes(bytes: &[u8]) -> EgResult<PeInspection> {
         ));
     }
 
-    let file_entropy = shannon_entropy(bytes);
     let packed_or_protected = !protection_reasons.is_empty();
 
     Ok(PeInspection {

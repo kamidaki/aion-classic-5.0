@@ -1,8 +1,20 @@
+pub mod boot_validator;
+pub mod runtime_builder;
+
+pub use boot_validator::{
+    BootLogComparisonRow, BootMetricsSnapshot, BootValidationReport, classify_boot_log_lines,
+    parse_boot_metrics, validate_generated_emulator_boot,
+};
+pub use runtime_builder::{
+    ComponentProvenance, IndependentRuntimeManifest, IndependentRuntimeRequest,
+    build_independent_runtime, generate_iniciar_emulador_bat,
+};
+
 use chrono::{DateTime, Utc};
 use eg_client_parser::ClientAnalysisReport;
 use eg_core::{
     ConfidenceLevel, EgError, EgResult, GameVersionProfile, StagedAiProposal, StagedProposalStatus,
-    TaskHandle,
+    TaskHandle, assert_not_protected_reference_path,
 };
 use eg_protocol_engine::ProtocolAuditReport;
 use serde::{Deserialize, Serialize};
@@ -157,6 +169,8 @@ impl EmulatorGenerator {
         staged_ai_proposals: &[StagedAiProposal],
         task: Option<&TaskHandle>,
     ) -> EgResult<GenerationReport> {
+        // Hard security gate: NEVER write into protected reference folders!
+        assert_not_protected_reference_path(&req.output_dir)?;
         if let Some(ref base_root) = req.classic_50_base_root {
             if base_root.join("pom.xml").is_file()
                 && base_root.join("commons").join("pom.xml").is_file()

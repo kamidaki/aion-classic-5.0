@@ -17,6 +17,7 @@ eg-database = { path = "../database" }
 eg-native = { path = "../native" }
 eg-reverse-engineering = { path = "../reverse-engineering" }
 eg-protocol-engine = { path = "../protocol-engine" }
+eg-static-data-engine = { path = "../static-data-engine" }
 eg-diff-engine = { path = "../diff-engine" }
 eg-correction-engine = { path = "../correction-engine" }
 eg-emulator-generator = { path = "../emulator-generator" }

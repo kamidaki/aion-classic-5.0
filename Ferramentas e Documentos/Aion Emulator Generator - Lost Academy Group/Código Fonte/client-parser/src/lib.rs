@@ -19,6 +19,7 @@ pub use pak::{PakArchive, PakEntryInfo, PakKind};
 pub use pcap::{PcapOpcodeStat, PcapReport, parse_aion_pcapng};
 pub use registry::{ArtifactKind, ClientFormatParser, ParsedArtifact, ParserRegistry};
 pub use xml_text::{
-    ClientStringEntry, ClientStringTable, ClientXmlRecord, decode_xml_bytes_to_utf8,
-    extract_xml_records, parse_string_table_xml,
+    ClientStringEntry, ClientStringTable, ClientXmlRecord, QuestDialogHints, QuestMonsterCsvRow,
+    decode_quest_html_bytes, decode_xml_bytes_to_utf8, extract_quest_dialog_hints,
+    extract_xml_records, parse_quest_monster_csv, parse_string_table_xml, validate_xml_well_formed,
 };

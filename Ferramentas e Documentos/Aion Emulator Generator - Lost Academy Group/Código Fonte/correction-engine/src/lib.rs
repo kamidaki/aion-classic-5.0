@@ -1,6 +1,7 @@
 use chrono::{DateTime, Utc};
 use eg_core::{
-    AppLogger, EgError, EgResult, ensure_within_root, sha256_bytes, sha256_file,
+    AppLogger, EgError, EgResult, assert_not_protected_reference_path, ensure_within_root,
+    sha256_bytes, sha256_file,
 };
 use eg_database::{CorrectionHistoryRecord, Database};
 use eg_emulator_analyzer::parse_java_source;
@@ -354,6 +355,10 @@ impl CorrectionEngine {
         for (idx, proposal) in proposals.iter().enumerate() {
             let target_abs =
                 ensure_within_root(emulator_root, Path::new(&proposal.target_relative_path))?;
+            if !simulation_mode {
+                assert_not_protected_reference_path(emulator_root)?;
+                assert_not_protected_reference_path(&target_abs)?;
+            }
             if !seen_targets.insert(target_abs.clone()) {
                 return Err(EgError::Correction(format!(
                     "Arquivo alvo duplicado no mesmo lote atômico: '{}'",
@@ -652,6 +657,9 @@ impl CorrectionEngine {
             .map_err(|e| EgError::io(&manifest_path, e))?;
 
         if let Ok(mut batch) = serde_json::from_str::<BatchBackupManifest>(&raw) {
+            for f in &batch.files {
+                assert_not_protected_reference_path(Path::new(&f.target_absolute_path))?;
+            }
             restore_batch_entries(&batch.files, &backup_dir, force_overwrite)?;
             batch.phase = BatchTxPhase::RolledBack;
             write_batch_manifest(&backup_dir, &batch)?;

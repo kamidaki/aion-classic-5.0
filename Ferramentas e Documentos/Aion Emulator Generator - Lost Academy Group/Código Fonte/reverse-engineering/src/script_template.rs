@@ -164,7 +164,9 @@ public class ExtractAionMetadata extends GhidraScript {
             totalStrings++;
             boolean protocolRelevant = text.startsWith("S_") || text.startsWith("C_")
                 || text.contains("Packet") || text.contains("Opcode") || text.contains("aion")
-                || text.contains("Send") || text.contains("Recv");
+                || text.contains("Send") || text.contains("Recv")
+                || text.contains("QUEST_ID_") || text.contains("Quest") || text.contains("Instance")
+                || text.contains("Dialog") || text.contains("Teleport") || text.contains("Windstream");
             if (strCount < MAX_STRINGS && (protocolRelevant || strCount < 600)) {
                 if (strCount > 0) json.append(",\n");
                 json.append("    {\"address\":\"").append(esc(data.getAddress().toString()))

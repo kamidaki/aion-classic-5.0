@@ -17,6 +17,234 @@ static ENV_SECRET_RE: Lazy<Regex> = Lazy::new(|| {
     Regex::new(r"(?i)(GEMINI_API_KEY\s*[:=]\s*)([^\s,;]+)").expect("valid regex")
 });
 
+/// Absolute read-only reference directories that MUST NEVER be modified, deleted, overwritten,
+/// renamed, or targeted as generation/correction destinations by any tool in the platform.
+pub const PROTECTED_REFERENCE_ROOTS: &[&str] = &[
+    r"D:\AION CLASSIC 5.0 - EMULADOR\Emulador - Produto Final",
+    r"D:\AION CLASSIC 5.0 - EMULADOR\Código Fonte - Emulador",
+];
+
+fn lexically_normalize(path: &Path) -> PathBuf {
+    let mut out = PathBuf::new();
+    for comp in path.components() {
+        match comp {
+            Component::CurDir => {}
+            Component::ParentDir => {
+                out.pop();
+            }
+            other => out.push(other.as_os_str()),
+        }
+    }
+    out
+}
+
+fn normalize_path_for_guard(path: &Path) -> String {
+    let lex = lexically_normalize(path);
+    let resolved = if lex.exists() {
+        std::fs::canonicalize(&lex).unwrap_or_else(|_| lex.clone())
+    } else {
+        // Walk up to deepest existing ancestor so symlinks/junctions are still resolved even for new files.
+        let mut cur = lex.as_path();
+        let mut tail: Vec<std::ffi::OsString> = Vec::new();
+        while !cur.exists() {
+            if let Some(name) = cur.file_name() {
+                tail.push(name.to_os_string());
+            } else {
+                break;
+            }
+            match cur.parent() {
+                Some(p) if p != cur => cur = p,
+                _ => break,
+            }
+        }
+        let mut base = if cur.exists() {
+            std::fs::canonicalize(cur).unwrap_or_else(|_| cur.to_path_buf())
+        } else {
+            cur.to_path_buf()
+        };
+        for seg in tail.into_iter().rev() {
+            base.push(seg);
+        }
+        base
+    };
+
+    let raw = resolved.to_string_lossy();
+    let stripped = raw
+        .strip_prefix(r"\\?\UNC\")
+        .map(|rest| format!("//{rest}"))
+        .or_else(|| raw.strip_prefix(r"\\?\").map(str::to_string))
+        .unwrap_or_else(|| raw.into_owned());
+    let mut norm = stripped.replace('\\', "/");
+    while norm.ends_with('/') && norm.len() > 3 {
+        norm.pop();
+    }
+    if cfg!(windows) {
+        norm.to_lowercase()
+    } else {
+        norm
+    }
+}
+
+fn path_is_equal_or_inside(candidate_norm: &str, root_norm: &str) -> bool {
+    if candidate_norm == root_norm {
+        return true;
+    }
+    if let Some(rest) = candidate_norm.strip_prefix(root_norm) {
+        return rest.starts_with('/');
+    }
+    false
+}
+
+/// Checks whether `path` matches or resides inside any of the hardcoded protected reference roots
+/// or any additional caller-supplied protected roots.
+pub fn find_violated_protected_root(
+    path: &Path,
+    extra_protected: &[PathBuf],
+) -> Option<String> {
+    let cand = normalize_path_for_guard(path);
+    for &root in PROTECTED_REFERENCE_ROOTS {
+        let root_norm = normalize_path_for_guard(Path::new(root));
+        if path_is_equal_or_inside(&cand, &root_norm) {
+            return Some(root.to_string());
+        }
+    }
+    for extra in extra_protected {
+        let root_norm = normalize_path_for_guard(extra);
+        if path_is_equal_or_inside(&cand, &root_norm) {
+            return Some(extra.display().to_string());
+        }
+    }
+    None
+}
+
+/// Returns `true` if `path` equals or is inside a protected read-only reference directory.
+pub fn is_protected_reference_path(path: &Path) -> bool {
+    find_violated_protected_root(path, &[]).is_some()
+}
+
+/// Hard write/delete/move guard blocking ANY mutation targeting either protected original folder.
+pub fn assert_not_protected_reference_path(path: &Path) -> EgResult<()> {
+    assert_not_protected_with_extra(path, &[])
+}
+
+/// Hard write/delete/move guard supporting extra protected roots (for isolated unit/integration tests).
+pub fn assert_not_protected_with_extra(path: &Path, extra_protected: &[PathBuf]) -> EgResult<()> {
+    if let Some(protected_root) = find_violated_protected_root(path, extra_protected) {
+        return Err(EgError::SecurityViolation(format!(
+            "OPERAÇÃO BLOQUEADA (PASTA PROTEGIDA SOMENTE LEITURA): tentativa de escrita/modificação em '{}' que pertence à pasta protegida '{}'. Todas as modificações devem ocorrer exclusivamente em Produto Compilado\\runtime\\generated.",
+            path.display(),
+            protected_root
+        )));
+    }
+    Ok(())
+}
+
+/// Ensures `candidate` resolves strictly within `generated_root` AND never touches a protected folder
+/// or traverses through a symlink/junction reparse point inside `generated_root`.
+pub fn ensure_writable_generated_path(
+    generated_root: &Path,
+    candidate: &Path,
+) -> EgResult<PathBuf> {
+    assert_not_protected_reference_path(generated_root)?;
+    assert_not_protected_reference_path(candidate)?;
+    if !generated_root.exists() {
+        std::fs::create_dir_all(generated_root).map_err(|e| EgError::io(generated_root, e))?;
+    }
+    let resolved = ensure_within_root(generated_root, candidate)?;
+    assert_not_protected_reference_path(&resolved)?;
+    // Reject symlinks/reparse points on any existing component inside generated_root
+    let canon_root = std::fs::canonicalize(generated_root).map_err(|e| EgError::io(generated_root, e))?;
+    if let Ok(rel) = resolved.strip_prefix(&canon_root) {
+        let mut walk = canon_root.clone();
+        for comp in rel.components() {
+            walk.push(comp);
+            if let Ok(meta) = std::fs::symlink_metadata(&walk) {
+                if meta.file_type().is_symlink() {
+                    return Err(EgError::SecurityViolation(format!(
+                        "Symlink/junction bloqueado no caminho de escrita '{}'",
+                        walk.display()
+                    )));
+                }
+            }
+        }
+    }
+    Ok(resolved)
+}
+
+/// Creates directories exclusively inside `generated_root`, refusing any protected path or escape.
+pub fn safe_create_dir_all(generated_root: &Path, dir: &Path) -> EgResult<PathBuf> {
+    let resolved = ensure_writable_generated_path(generated_root, dir)?;
+    std::fs::create_dir_all(&resolved).map_err(|e| EgError::io(&resolved, e))?;
+    Ok(resolved)
+}
+
+/// Removes a directory tree exclusively inside `generated_root`, refusing any protected path or escape.
+pub fn safe_remove_dir_all(generated_root: &Path, dir: &Path) -> EgResult<()> {
+    let resolved = ensure_writable_generated_path(generated_root, dir)?;
+    let canon_root = std::fs::canonicalize(generated_root).map_err(|e| EgError::io(generated_root, e))?;
+    if resolved == canon_root {
+        return Err(EgError::SecurityViolation(
+            "Remoção da raiz completa generated_root bloqueada".into(),
+        ));
+    }
+    if resolved.exists() {
+        std::fs::remove_dir_all(&resolved).map_err(|e| EgError::io(&resolved, e))?;
+    }
+    Ok(())
+}
+
+/// Atomically renames a file exclusively inside `generated_root`.
+pub fn safe_rename(generated_root: &Path, from: &Path, to: &Path) -> EgResult<PathBuf> {
+    let src = ensure_writable_generated_path(generated_root, from)?;
+    let dst = ensure_writable_generated_path(generated_root, to)?;
+    std::fs::rename(&src, &dst).map_err(|e| EgError::io(&dst, e))?;
+    Ok(dst)
+}
+
+/// Atomically writes bytes exclusively inside `generated_root`, refusing any protected path or escape.
+pub fn safe_write_bytes(generated_root: &Path, target: &Path, bytes: &[u8]) -> EgResult<PathBuf> {
+    let resolved = ensure_writable_generated_path(generated_root, target)?;
+    if let Some(parent) = resolved.parent() {
+        assert_not_protected_reference_path(parent)?;
+        std::fs::create_dir_all(parent).map_err(|e| EgError::io(parent, e))?;
+    }
+    std::fs::write(&resolved, bytes).map_err(|e| EgError::io(&resolved, e))?;
+    Ok(resolved)
+}
+
+/// Writes UTF-8 text exclusively inside `generated_root`, refusing any protected path or escape.
+pub fn safe_write_string(
+    generated_root: &Path,
+    target: &Path,
+    content: &str,
+) -> EgResult<PathBuf> {
+    safe_write_bytes(generated_root, target, content.as_bytes())
+}
+
+/// Removes a file exclusively inside `generated_root`, refusing any protected path or escape.
+pub fn safe_remove_file(generated_root: &Path, target: &Path) -> EgResult<()> {
+    let resolved = ensure_writable_generated_path(generated_root, target)?;
+    if resolved.is_file() {
+        std::fs::remove_file(&resolved).map_err(|e| EgError::io(&resolved, e))?;
+    }
+    Ok(())
+}
+
+/// Copies a read-only reference file into `generated_root`, strictly blocking writes outside `generated_root`.
+pub fn safe_copy_file_to_generated(
+    source_readonly: &Path,
+    generated_root: &Path,
+    dest: &Path,
+) -> EgResult<PathBuf> {
+    let resolved = ensure_writable_generated_path(generated_root, dest)?;
+    if let Some(parent) = resolved.parent() {
+        assert_not_protected_reference_path(parent)?;
+        std::fs::create_dir_all(parent).map_err(|e| EgError::io(parent, e))?;
+    }
+    std::fs::copy(source_readonly, &resolved).map_err(|e| EgError::io(&resolved, e))?;
+    Ok(resolved)
+}
+
 /// Validates that `candidate` resolves inside `root` without escaping via `..` or symlinks.
 pub fn ensure_within_root(root: &Path, candidate: &Path) -> EgResult<PathBuf> {
     if !root.exists() {

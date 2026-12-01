@@ -100,6 +100,7 @@ struct ScreenshotShot {
     layman_mode: bool,
     expand_diff_tech: bool,
     history_tab: views::build_and_history::HistorySubTab,
+    static_selection: Option<views::static_data_view::StaticDataSelection>,
 }
 
 struct ScreenshotCapturer {
@@ -113,6 +114,7 @@ struct ScreenshotCapturer {
 impl ScreenshotCapturer {
     fn new(out_dir: PathBuf) -> Self {
         use views::build_and_history::HistorySubTab;
+        use views::static_data_view::StaticDataSelection;
         Self {
             out_dir,
             shots: vec![
@@ -122,6 +124,7 @@ impl ScreenshotCapturer {
                     layman_mode: true,
                     expand_diff_tech: false,
                     history_tab: HistorySubTab::Sessions,
+                    static_selection: None,
                 },
                 ScreenshotShot {
                     filename: "02_central_diff_tecnico_fluxo.png",
@@ -129,6 +132,7 @@ impl ScreenshotCapturer {
                     layman_mode: false,
                     expand_diff_tech: true,
                     history_tab: HistorySubTab::Sessions,
+                    static_selection: None,
                 },
                 ScreenshotShot {
                     filename: "03_painel_pipeline_progressivo.png",
@@ -136,6 +140,7 @@ impl ScreenshotCapturer {
                     layman_mode: true,
                     expand_diff_tech: false,
                     history_tab: HistorySubTab::Sessions,
+                    static_selection: None,
                 },
                 ScreenshotShot {
                     filename: "04_analise_cliente.png",
@@ -143,6 +148,7 @@ impl ScreenshotCapturer {
                     layman_mode: true,
                     expand_diff_tech: false,
                     history_tab: HistorySubTab::Sessions,
+                    static_selection: None,
                 },
                 ScreenshotShot {
                     filename: "05_analise_emulador_ast.png",
@@ -150,6 +156,7 @@ impl ScreenshotCapturer {
                     layman_mode: false,
                     expand_diff_tech: false,
                     history_tab: HistorySubTab::Sessions,
+                    static_selection: None,
                 },
                 ScreenshotShot {
                     filename: "06_ghidra_reversa_decompiler.png",
@@ -157,6 +164,7 @@ impl ScreenshotCapturer {
                     layman_mode: false,
                     expand_diff_tech: false,
                     history_tab: HistorySubTab::Sessions,
+                    static_selection: None,
                 },
                 ScreenshotShot {
                     filename: "07_fluxo_bidirecional_pacotes.png",
@@ -164,13 +172,47 @@ impl ScreenshotCapturer {
                     layman_mode: true,
                     expand_diff_tech: false,
                     history_tab: HistorySubTab::Sessions,
+                    static_selection: None,
                 },
                 ScreenshotShot {
-                    filename: "08_dados_estaticos_z_height.png",
+                    filename: "08_dados_estaticos_30_dominios.png",
                     section: NavSection::StaticDataAnalyzer,
                     layman_mode: true,
                     expand_diff_tech: false,
                     history_tab: HistorySubTab::Sessions,
+                    static_selection: Some(StaticDataSelection::OverviewAndTerrain),
+                },
+                ScreenshotShot {
+                    filename: "08b_dominio_items_diff_atributos.png",
+                    section: NavSection::StaticDataAnalyzer,
+                    layman_mode: false,
+                    expand_diff_tech: false,
+                    history_tab: HistorySubTab::Sessions,
+                    static_selection: Some(StaticDataSelection::Domain("items".into())),
+                },
+                ScreenshotShot {
+                    filename: "08c_inspetor_quests_11_abas.png",
+                    section: NavSection::StaticDataAnalyzer,
+                    layman_mode: false,
+                    expand_diff_tech: false,
+                    history_tab: HistorySubTab::Sessions,
+                    static_selection: Some(StaticDataSelection::QuestInspector),
+                },
+                ScreenshotShot {
+                    filename: "08d_inspetor_instances_7_abas.png",
+                    section: NavSection::StaticDataAnalyzer,
+                    layman_mode: false,
+                    expand_diff_tech: false,
+                    history_tab: HistorySubTab::Sessions,
+                    static_selection: Some(StaticDataSelection::InstanceInspector),
+                },
+                ScreenshotShot {
+                    filename: "08e_grafo_dependencias.png",
+                    section: NavSection::StaticDataAnalyzer,
+                    layman_mode: false,
+                    expand_diff_tech: false,
+                    history_tab: HistorySubTab::Sessions,
+                    static_selection: Some(StaticDataSelection::DependencyGraph),
                 },
                 ScreenshotShot {
                     filename: "09_agente_gemini_ai_staging.png",
@@ -178,13 +220,15 @@ impl ScreenshotCapturer {
                     layman_mode: true,
                     expand_diff_tech: false,
                     history_tab: HistorySubTab::Sessions,
+                    static_selection: None,
                 },
                 ScreenshotShot {
-                    filename: "10_gerar_emulador_classic50.png",
+                    filename: "10_gerar_emulador_independente_boot.png",
                     section: NavSection::EmulatorGenerator,
                     layman_mode: true,
                     expand_diff_tech: false,
                     history_tab: HistorySubTab::Sessions,
+                    static_selection: None,
                 },
                 ScreenshotShot {
                     filename: "11_compilacao_maven_java25.png",
@@ -192,6 +236,7 @@ impl ScreenshotCapturer {
                     layman_mode: false,
                     expand_diff_tech: false,
                     history_tab: HistorySubTab::Sessions,
+                    static_selection: None,
                 },
                 ScreenshotShot {
                     filename: "12_configuracoes_perfis.png",
@@ -199,6 +244,7 @@ impl ScreenshotCapturer {
                     layman_mode: true,
                     expand_diff_tech: false,
                     history_tab: HistorySubTab::Sessions,
+                    static_selection: None,
                 },
                 ScreenshotShot {
                     filename: "13_historico_e_logs.png",
@@ -206,6 +252,7 @@ impl ScreenshotCapturer {
                     layman_mode: true,
                     expand_diff_tech: false,
                     history_tab: HistorySubTab::Sessions,
+                    static_selection: None,
                 },
             ],
             index: 0,
@@ -227,6 +274,7 @@ struct AionEmulatorGeneratorApp {
     re_state: views::reverse_engineering::ReverseEngineeringViewState,
     diff_state: views::diff_view::DiffViewState,
     protocol_state: views::protocol_view::ProtocolViewState,
+    static_data_state: views::static_data_view::StaticDataViewState,
     generator_state: views::emulator_generator::EmulatorGeneratorViewState,
     ai_state: views::ai_assistant::AiAssistantViewState,
     build_state: views::build_and_history::BuildViewState,
@@ -280,6 +328,7 @@ impl AionEmulatorGeneratorApp {
             re_state: Default::default(),
             diff_state: Default::default(),
             protocol_state: Default::default(),
+            static_data_state: Default::default(),
             generator_state,
             ai_state: Default::default(),
             build_state,
@@ -839,6 +888,9 @@ impl AionEmulatorGeneratorApp {
         self.layman_mode = shot.layman_mode;
         self.diff_state.show_technical_drawer = shot.expand_diff_tech;
         self.history_tab = shot.history_tab;
+        if let Some(ref sel) = shot.static_selection {
+            self.static_data_state.selection = sel.clone();
+        }
 
         if !cap.waiting_event {
             cap.settle_frames += 1;
@@ -920,9 +972,12 @@ impl eframe::App for AionEmulatorGeneratorApp {
                             layman,
                             &mut nav_target,
                         ),
-                        NavSection::StaticDataAnalyzer => {
-                            views::static_data_view::render(ui, &self.engine, layman)
-                        }
+                        NavSection::StaticDataAnalyzer => views::static_data_view::render(
+                            ui,
+                            &self.engine,
+                            &mut self.static_data_state,
+                            layman,
+                        ),
                         NavSection::AiAssistant => views::ai_assistant::render(
                             ui,
                             &self.engine,

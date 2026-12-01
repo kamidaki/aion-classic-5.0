@@ -294,7 +294,7 @@ pub fn extract_xml_records(
                         } else if field_name == "desc" && rec.desc.is_none() {
                             rec.desc = Some(v.clone());
                         }
-                        if rec.fields.len() < 64 {
+                        if rec.fields.len() < 256 {
                             rec.fields.entry(field_name.clone()).or_insert(v);
                         }
                     }
@@ -325,6 +325,262 @@ pub fn extract_xml_records(
     }
 
     Ok(records)
+}
+
+/// Strictly validates that `xml` is well-formed XML (matching start/end tags, valid attributes,
+/// non-empty root element). Returns total element count on success or `EgError::Parse` on failure.
+pub fn validate_xml_well_formed(xml: &str) -> EgResult<usize> {
+    let trimmed = xml.trim();
+    if trimmed.is_empty() {
+        return Err(EgError::Parse {
+            format: "XML".into(),
+            message: "Documento XML vazio".into(),
+        });
+    }
+    let mut reader = Reader::from_str(trimmed);
+    reader.config_mut().check_end_names = true;
+    let mut buf = Vec::new();
+    let mut elements = 0usize;
+    let mut depth = 0usize;
+    loop {
+        match reader.read_event_into(&mut buf) {
+            Ok(Event::Start(_)) => {
+                elements += 1;
+                depth += 1;
+            }
+            Ok(Event::Empty(_)) => {
+                elements += 1;
+            }
+            Ok(Event::End(_)) => {
+                if depth == 0 {
+                    return Err(EgError::Parse {
+                        format: "XML".into(),
+                        message: format!(
+                            "Tag de fechamento inesperada na posição {}",
+                            reader.buffer_position()
+                        ),
+                    });
+                }
+                depth -= 1;
+            }
+            Ok(Event::Eof) => break,
+            Err(e) => {
+                return Err(EgError::Parse {
+                    format: "XML".into(),
+                    message: format!("XML malformado na posição {}: {e}", reader.buffer_position()),
+                });
+            }
+            _ => {}
+        }
+        buf.clear();
+    }
+    if elements == 0 {
+        return Err(EgError::Parse {
+            format: "XML".into(),
+            message: "Nenhum elemento XML raiz encontrado".into(),
+        });
+    }
+    if depth != 0 {
+        return Err(EgError::Parse {
+            format: "XML".into(),
+            message: format!("XML truncado: {depth} elemento(s) sem fechamento"),
+        });
+    }
+    Ok(elements)
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct QuestMonsterCsvRow {
+    pub quest_id: u32,
+    pub step_index: u32,
+    pub npc_name: String,
+    pub kill_count: u32,
+    pub raw_columns: Vec<String>,
+}
+
+/// Parses `quest_monster.csv` or `quest_script_monster.csv` extracted from `data/Quest/Quest.pak`.
+pub fn parse_quest_monster_csv(raw: &[u8]) -> Vec<QuestMonsterCsvRow> {
+    let text = decode_xml_bytes_to_utf8(raw).unwrap_or_default();
+    let mut rows = Vec::new();
+    for line in text.lines() {
+        let l = line.trim();
+        if l.is_empty() || l.starts_with('#') || l.starts_with("//") {
+            continue;
+        }
+        let delim = if l.contains('\t') { '\t' } else { ',' };
+        let cols: Vec<String> = l.split(delim).map(|s| s.trim().trim_matches('"').to_string()).collect();
+        if cols.len() < 2 {
+            continue;
+        }
+        // Locate quest_id in col 0 or col 1
+        let qid = cols[0]
+            .parse::<u32>()
+            .ok()
+            .or_else(|| cols.get(1).and_then(|s| s.parse::<u32>().ok()));
+        let Some(quest_id) = qid else {
+            continue;
+        };
+        let npc_name = cols
+            .iter()
+            .skip(1)
+            .find(|c| c.chars().any(|ch| ch.is_ascii_alphabetic()))
+            .cloned()
+            .unwrap_or_default();
+        let nums: Vec<u32> = cols
+            .iter()
+            .skip(1)
+            .filter_map(|c| c.parse::<u32>().ok())
+            .collect();
+        let step_index = nums.first().copied().unwrap_or(0);
+        let kill_count = nums.last().copied().unwrap_or(1).max(1);
+        rows.push(QuestMonsterCsvRow {
+            quest_id,
+            step_index,
+            npc_name,
+            kill_count,
+            raw_columns: cols,
+        });
+    }
+    rows
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct QuestDialogHints {
+    pub dialog_pages: Vec<String>,
+    pub npc_refs: Vec<String>,
+    pub setpro_steps: Vec<u32>,
+    pub has_reward_page: bool,
+    pub has_collect_check: bool,
+}
+
+/// Decodes Aion client `quest_qNNNNN.html` files from `data/dialogs/<range>/*.pak`.
+/// Supports BOTH plain UTF-16LE/UTF-8 HTMLs and `0x81`-magic 256-byte XOR-obfuscated UTF-16LE HTMLs.
+pub fn decode_quest_html_bytes(raw: &[u8]) -> EgResult<String> {
+    if raw.is_empty() {
+        return Ok(String::new());
+    }
+    // Check if plain UTF-16LE / UTF-8 XML/HTML without 0x81 obfuscation
+    if raw[0] != 0x81 {
+        return decode_xml_bytes_to_utf8(raw);
+    }
+    if raw.len() < 4 {
+        return Err(EgError::Parse {
+            format: "AION_QUEST_HTML_0x81".into(),
+            message: "Arquivo HTML 0x81 muito curto".into(),
+        });
+    }
+    let data = &raw[1..];
+    let mut key = [0u8; 256];
+    let xml_weight = |b: u8| -> u32 {
+        match b {
+            b'e' | b't' | b'a' | b'o' | b'i' | b'n' | b's' | b'r' | b'h' | b'l' | b' ' | b'<'
+            | b'>' | b'/' | b'=' | b'"' => 2,
+            b'0'..=b'9'
+            | b'A'..=b'Z'
+            | b'a'..=b'z'
+            | b'\''
+            | b'.'
+            | b'_'
+            | b'-'
+            | b'\r'
+            | b'\n'
+            | b'\t'
+            | b':'
+            | b','
+            | b'!'
+            | b'?'
+            | b'('
+            | b')'
+            | b'%'
+            | b'&'
+            | b';'
+            | b'['
+            | b']'
+            | b'#' => 1,
+            _ => 0,
+        }
+    };
+
+    for j in 0..256usize {
+        if j >= data.len() {
+            break;
+        }
+        if j % 2 == 0 {
+            // High UTF-16LE byte column -> mode is almost always 0x00 in plaintext
+            let mut counts = [0u32; 256];
+            let mut idx = j;
+            while idx < data.len() {
+                counts[data[idx] as usize] += 1;
+                idx += 256;
+            }
+            let (best_byte, _) = counts
+                .iter()
+                .enumerate()
+                .max_by_key(|&(_, &c)| c)
+                .unwrap_or((0, &0));
+            key[j] = best_byte as u8;
+        } else {
+            // Low UTF-16LE byte column -> maximize XML/HTML character score
+            let mut best_cand = 0u8;
+            let mut best_score = 0u32;
+            for cand in 0..=255u8 {
+                let mut score = 0u32;
+                let mut idx = j;
+                while idx < data.len() {
+                    score += xml_weight(data[idx] ^ cand);
+                    idx += 256;
+                }
+                if score > best_score {
+                    best_score = score;
+                    best_cand = cand;
+                }
+            }
+            key[j] = best_cand;
+        }
+    }
+
+    let mut plain = Vec::with_capacity(data.len());
+    for (i, &b) in data.iter().enumerate() {
+        plain.push(b ^ key[i % 256]);
+    }
+    let slice = if plain.len() > 1 { &plain[1..] } else { &plain[..] };
+    let (decoded, _, _) = encoding_rs::UTF_16LE.decode(slice);
+    Ok(decoded.trim_start_matches('\u{FEFF}').to_string())
+}
+
+/// Extracts dialog pages, `setproN` step transitions, reward triggers, and NPC hints from a decoded quest HTML.
+pub fn extract_quest_dialog_hints(html: &str) -> QuestDialogHints {
+    let mut hints = QuestDialogHints::default();
+    let lower = html.to_ascii_lowercase();
+    hints.has_reward_page = lower.contains("select_quest_reward")
+        || lower.contains("quest_complete")
+        || lower.contains("select_success");
+    hints.has_collect_check = lower.contains("check_user_has_quest_item")
+        || lower.contains("collect_item")
+        || lower.contains("check_item");
+
+    for tok in lower.split(|c: char| !c.is_ascii_alphanumeric() && c != '_') {
+        if let Some(rest) = tok.strip_prefix("setpro") {
+            if let Ok(step) = rest.parse::<u32>() {
+                if !hints.setpro_steps.contains(&step) {
+                    hints.setpro_steps.push(step);
+                }
+            }
+        } else if tok.starts_with("select") && tok.len() <= 24 {
+            if !hints.dialog_pages.iter().any(|p| p == tok) && hints.dialog_pages.len() < 32 {
+                hints.dialog_pages.push(tok.to_string());
+            }
+        } else if (tok.starts_with("npc_") || tok.starts_with("lf") || tok.starts_with("df"))
+            && tok.len() >= 6
+            && tok.len() <= 48
+        {
+            if !hints.npc_refs.iter().any(|n| n == tok) && hints.npc_refs.len() < 24 {
+                hints.npc_refs.push(tok.to_string());
+            }
+        }
+    }
+    hints.setpro_steps.sort_unstable();
+    hints
 }
 
 #[cfg(test)]
