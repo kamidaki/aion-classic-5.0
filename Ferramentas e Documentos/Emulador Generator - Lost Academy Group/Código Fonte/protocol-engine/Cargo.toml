@@ -1,0 +1,17 @@
+[package]
+name = "eg-protocol-engine"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[dependencies]
+eg-core = { path = "../core" }
+eg-client-parser = { path = "../client-parser" }
+eg-reverse-engineering = { path = "../reverse-engineering" }
+eg-emulator-analyzer = { path = "../emulator-analyzer" }
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

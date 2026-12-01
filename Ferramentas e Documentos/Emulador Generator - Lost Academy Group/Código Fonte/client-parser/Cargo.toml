@@ -1,0 +1,22 @@
+[package]
+name = "eg-client-parser"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[dependencies]
+eg-core = { path = "../core" }
+eg-native = { path = "../native" }
+serde.workspace = true
+serde_json.workspace = true
+hex.workspace = true
+walkdir.workspace = true
+rayon.workspace = true
+flate2.workspace = true
+quick-xml.workspace = true
+encoding_rs.workspace = true
+chrono.workspace = true
+regex.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

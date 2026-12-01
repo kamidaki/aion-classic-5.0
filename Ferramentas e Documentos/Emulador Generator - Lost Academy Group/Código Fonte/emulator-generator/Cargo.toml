@@ -1,0 +1,16 @@
+[package]
+name = "eg-emulator-generator"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[dependencies]
+eg-core = { path = "../core" }
+eg-client-parser = { path = "../client-parser" }
+eg-protocol-engine = { path = "../protocol-engine" }
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

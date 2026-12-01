@@ -1,0 +1,36 @@
+{
+  "id": "aion-classic-java25-modular",
+  "display_name": "Aion Classic Modular Java 25 (Lost Academy Reference)",
+  "language": "Java",
+  "java_release": 25,
+  "build_system": "Maven",
+  "package_base": "com.aionemu",
+  "modules": [
+    "commons",
+    "game-server",
+    "login-server",
+    "chat-server"
+  ],
+  "subsystems": [
+    "game_server",
+    "login_server",
+    "chat_server",
+    "services",
+    "network",
+    "protocol",
+    "packet_handlers",
+    "cm_packets",
+    "sm_packets",
+    "npc_system",
+    "quest_system",
+    "instance_system",
+    "ai_system",
+    "combat_system",
+    "player_system",
+    "world_system",
+    "database_system",
+    "configuration_system",
+    "event_system",
+    "static_data_system"
+  ]
+}

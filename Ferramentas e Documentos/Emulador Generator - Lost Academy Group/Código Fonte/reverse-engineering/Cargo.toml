@@ -1,0 +1,18 @@
+[package]
+name = "eg-reverse-engineering"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[dependencies]
+eg-core = { path = "../core" }
+eg-database = { path = "../database" }
+eg-native = { path = "../native" }
+eg-client-parser = { path = "../client-parser" }
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

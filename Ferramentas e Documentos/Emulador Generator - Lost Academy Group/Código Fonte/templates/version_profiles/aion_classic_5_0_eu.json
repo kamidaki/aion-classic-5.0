@@ -1,0 +1,16 @@
+{
+  "id": "aion-classic-5.0-eu",
+  "display_name": "Aion Classic 5.0 (EU / GameForge)",
+  "version_code": "5.0.0",
+  "protocol_version": 500,
+  "static_server_packet_code": 101,
+  "client_opcode_xor": 54,
+  "server_opcode_xor": 212,
+  "opcode_offset": 196,
+  "key_xor_mask": 3448955985,
+  "key_add_offset": 1072876679,
+  "country_code_default": 2,
+  "max_packet_size": 8192,
+  "regional_override_folder": "europe",
+  "class_count": 25
+}

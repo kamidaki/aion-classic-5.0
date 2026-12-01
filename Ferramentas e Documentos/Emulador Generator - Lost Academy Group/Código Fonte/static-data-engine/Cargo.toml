@@ -1,0 +1,19 @@
+[package]
+name = "eg-static-data-engine"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[dependencies]
+eg-core = { path = "../core" }
+eg-client-parser = { path = "../client-parser" }
+serde.workspace = true
+serde_json.workspace = true
+quick-xml.workspace = true
+walkdir.workspace = true
+sha1.workspace = true
+hex.workspace = true
+chrono.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

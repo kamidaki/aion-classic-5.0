@@ -1,0 +1,20 @@
+[package]
+name = "eg-correction-engine"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[dependencies]
+eg-core = { path = "../core" }
+eg-database = { path = "../database" }
+eg-emulator-analyzer = { path = "../emulator-analyzer" }
+eg-integrations = { path = "../integrations" }
+serde.workspace = true
+serde_json.workspace = true
+similar.workspace = true
+quick-xml.workspace = true
+chrono.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

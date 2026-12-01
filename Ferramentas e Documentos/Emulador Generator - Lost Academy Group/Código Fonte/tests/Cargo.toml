@@ -1,0 +1,25 @@
+[package]
+name = "eg-integration-tests"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[dependencies]
+eg-core = { path = "../core" }
+eg-database = { path = "../database" }
+eg-native = { path = "../native" }
+eg-client-parser = { path = "../client-parser" }
+eg-reverse-engineering = { path = "../reverse-engineering" }
+eg-emulator-analyzer = { path = "../emulator-analyzer" }
+eg-protocol-engine = { path = "../protocol-engine" }
+eg-static-data-engine = { path = "../static-data-engine" }
+eg-diff-engine = { path = "../diff-engine" }
+eg-correction-engine = { path = "../correction-engine" }
+eg-emulator-generator = { path = "../emulator-generator" }
+eg-ai-engine = { path = "../ai-engine" }
+eg-integrations = { path = "../integrations" }
+eg-engine = { path = "../engine" }
+
+[dev-dependencies]
+tempfile.workspace = true
+tokio.workspace = true

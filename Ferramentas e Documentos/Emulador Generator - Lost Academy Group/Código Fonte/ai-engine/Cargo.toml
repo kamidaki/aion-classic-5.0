@@ -1,0 +1,19 @@
+[package]
+name = "eg-ai-engine"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[dependencies]
+eg-core = { path = "../core" }
+eg-database = { path = "../database" }
+eg-emulator-analyzer = { path = "../emulator-analyzer" }
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+quick-xml.workspace = true
+tokio.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

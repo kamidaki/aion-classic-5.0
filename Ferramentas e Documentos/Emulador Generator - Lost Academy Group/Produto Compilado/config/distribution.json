@@ -1,0 +1,6 @@
+﻿{
+  "distribution": "Emulador Generator - Lost Academy Group",
+  "standalone": true,
+  "read_only_default": true,
+  "simulation_default": true
+}

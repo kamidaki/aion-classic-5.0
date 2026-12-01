@@ -1,0 +1,49 @@
+# Environment & Secrets (NEVER commit real credentials)
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+*.crt
+*.secret
+*credentials*.json
+*token*.json
+
+# Rust build artifacts
+Código Fonte/target/
+**/target/
+**/*.rs.bk
+*.pdb
+
+# Local runtime state, caches, SQLite databases, backups, logs
+Produto Compilado/runtime/
+Produto Compilado/logs/
+Produto Compilado/ghidra/dist/
+Produto Compilado/ghidra/jdk/
+Documentos-Ferramentas-Utilidades/Logs/*.log
+Documentos-Ferramentas-Utilidades/Logs/*.jsonl
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.cache
+*.tmp
+*.bak
+
+# Ghidra temporary project files
+*.gpr
+*.rep/
+ghidra_projects/
+
+# Generated test outputs & personal local configs
+config.local.json
+profiles.local.json
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/

@@ -1,0 +1,19 @@
+[package]
+name = "eg-diff-engine"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[dependencies]
+eg-core = { path = "../core" }
+eg-database = { path = "../database" }
+eg-client-parser = { path = "../client-parser" }
+eg-emulator-analyzer = { path = "../emulator-analyzer" }
+eg-protocol-engine = { path = "../protocol-engine" }
+eg-static-data-engine = { path = "../static-data-engine" }
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

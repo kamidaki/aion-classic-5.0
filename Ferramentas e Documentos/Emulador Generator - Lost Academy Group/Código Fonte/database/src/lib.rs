@@ -1,0 +1,753 @@
+use chrono::{DateTime, Utc};
+use eg_core::{
+    AnalysisSession, AppConfig, ClientProfile, CompatibilityProfile, DiffDecision, EgError,
+    EgResult, EmulatorProfile, GameVersionProfile, ReverseEngineeringSession,
+};
+use rusqlite::{Connection, OptionalExtension, params};
+use serde::{Deserialize, Serialize};
+use std::path::{Path, PathBuf};
+use std::sync::{Arc, Mutex};
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct BinaryCacheEntry {
+    pub sha256: String,
+    pub binary_path: String,
+    pub file_size: u64,
+    pub tool_version: String,
+    pub status: String,
+    pub packed_detected: bool,
+    pub payload_json: String,
+    pub updated_at: DateTime<Utc>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct DiffDecisionRecord {
+    pub diff_id: String,
+    pub decision: DiffDecision,
+    pub note: String,
+    pub updated_at: DateTime<Utc>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct CorrectionHistoryRecord {
+    pub tx_id: String,
+    pub target_path: String,
+    pub backup_path: String,
+    pub action: String,
+    pub simulated: bool,
+    pub rolled_back: bool,
+    pub status: String,
+    pub summary: String,
+    pub created_at: DateTime<Utc>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct AiCacheRecord {
+    pub prompt_hash: String,
+    pub model: String,
+    pub response_text: String,
+    pub prompt_tokens: u64,
+    pub completion_tokens: u64,
+    pub estimated_cost_usd: f64,
+    pub created_at: DateTime<Utc>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct OperationHistoryEntry {
+    pub id: i64,
+    pub category: String,
+    pub action: String,
+    pub status: String,
+    pub details: String,
+    pub created_at: DateTime<Utc>,
+}
+
+#[derive(Clone)]
+pub struct Database {
+    path: PathBuf,
+    conn: Arc<Mutex<Connection>>,
+}
+
+impl Database {
+    pub fn open(path: &Path) -> EgResult<Self> {
+        if let Some(parent) = path.parent() {
+            std::fs::create_dir_all(parent).map_err(|e| EgError::io(parent, e))?;
+        }
+        let conn = Connection::open(path).map_err(|e| EgError::Database(e.to_string()))?;
+        conn.pragma_update(None, "journal_mode", "WAL")
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        conn.pragma_update(None, "synchronous", "NORMAL")
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        conn.pragma_update(None, "foreign_keys", "ON")
+            .map_err(|e| EgError::Database(e.to_string()))?;
+
+        let db = Self {
+            path: path.to_path_buf(),
+            conn: Arc::new(Mutex::new(conn)),
+        };
+        db.migrate()?;
+        Ok(db)
+    }
+
+    pub fn path(&self) -> &Path {
+        &self.path
+    }
+
+    fn migrate(&self) -> EgResult<()> {
+        let conn = self
+            .conn
+            .lock()
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        conn.execute_batch(
+            r#"
+            CREATE TABLE IF NOT EXISTS app_config (
+                id INTEGER PRIMARY KEY CHECK (id = 1),
+                json TEXT NOT NULL,
+                updated_at TEXT NOT NULL
+            );
+
+            CREATE TABLE IF NOT EXISTS profiles (
+                kind TEXT NOT NULL,
+                id TEXT NOT NULL,
+                name TEXT NOT NULL,
+                json TEXT NOT NULL,
+                updated_at TEXT NOT NULL,
+                PRIMARY KEY (kind, id)
+            );
+
+            CREATE TABLE IF NOT EXISTS analysis_sessions (
+                id TEXT PRIMARY KEY,
+                kind TEXT NOT NULL,
+                client_profile_id TEXT NOT NULL,
+                emulator_profile_id TEXT NOT NULL,
+                status TEXT NOT NULL,
+                files_analyzed INTEGER NOT NULL,
+                divergences_found INTEGER NOT NULL,
+                missing_files INTEGER NOT NULL,
+                corrections_available INTEGER NOT NULL,
+                components_generated INTEGER NOT NULL,
+                json TEXT NOT NULL,
+                started_at TEXT NOT NULL,
+                finished_at TEXT
+            );
+
+            CREATE TABLE IF NOT EXISTS re_sessions (
+                id TEXT PRIMARY KEY,
+                client_profile_id TEXT NOT NULL,
+                binary_sha256 TEXT NOT NULL,
+                status TEXT NOT NULL,
+                json TEXT NOT NULL,
+                started_at TEXT NOT NULL,
+                finished_at TEXT
+            );
+
+            CREATE TABLE IF NOT EXISTS binary_cache (
+                sha256 TEXT NOT NULL,
+                tool_version TEXT NOT NULL,
+                binary_path TEXT NOT NULL,
+                file_size INTEGER NOT NULL,
+                status TEXT NOT NULL,
+                packed_detected INTEGER NOT NULL,
+                payload_json TEXT NOT NULL,
+                updated_at TEXT NOT NULL,
+                PRIMARY KEY (sha256, tool_version)
+            );
+
+            CREATE TABLE IF NOT EXISTS diff_decisions (
+                diff_id TEXT PRIMARY KEY,
+                decision TEXT NOT NULL,
+                note TEXT NOT NULL,
+                updated_at TEXT NOT NULL
+            );
+
+            CREATE TABLE IF NOT EXISTS correction_history (
+                tx_id TEXT PRIMARY KEY,
+                target_path TEXT NOT NULL,
+                backup_path TEXT NOT NULL,
+                action TEXT NOT NULL,
+                simulated INTEGER NOT NULL,
+                rolled_back INTEGER NOT NULL,
+                status TEXT NOT NULL,
+                summary TEXT NOT NULL,
+                created_at TEXT NOT NULL
+            );
+
+            CREATE TABLE IF NOT EXISTS ai_cache (
+                prompt_hash TEXT PRIMARY KEY,
+                model TEXT NOT NULL,
+                response_text TEXT NOT NULL,
+                prompt_tokens INTEGER NOT NULL,
+                completion_tokens INTEGER NOT NULL,
+                estimated_cost_usd REAL NOT NULL,
+                created_at TEXT NOT NULL
+            );
+
+            CREATE TABLE IF NOT EXISTS operation_history (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                category TEXT NOT NULL,
+                action TEXT NOT NULL,
+                status TEXT NOT NULL,
+                details TEXT NOT NULL,
+                created_at TEXT NOT NULL
+            );
+            "#,
+        )
+        .map_err(|e| EgError::Database(e.to_string()))?;
+        Ok(())
+    }
+
+    pub fn load_config(&self) -> EgResult<Option<AppConfig>> {
+        let conn = self
+            .conn
+            .lock()
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        let raw: Option<String> = conn
+            .query_row("SELECT json FROM app_config WHERE id = 1", [], |r| r.get(0))
+            .optional()
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        match raw {
+            Some(s) => Ok(Some(serde_json::from_str(&s)?)),
+            None => Ok(None),
+        }
+    }
+
+    pub fn save_config(&self, cfg: &AppConfig) -> EgResult<()> {
+        let conn = self
+            .conn
+            .lock()
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        let json = serde_json::to_string(cfg)?;
+        let now = Utc::now().to_rfc3339();
+        conn.execute(
+            "INSERT INTO app_config (id, json, updated_at) VALUES (1, ?1, ?2)
+             ON CONFLICT(id) DO UPDATE SET json = excluded.json, updated_at = excluded.updated_at",
+            params![json, now],
+        )
+        .map_err(|e| EgError::Database(e.to_string()))?;
+        Ok(())
+    }
+
+    pub fn upsert_profile<T: Serialize>(&self, kind: &str, id: &str, name: &str, value: &T) -> EgResult<()> {
+        let conn = self
+            .conn
+            .lock()
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        let json = serde_json::to_string(value)?;
+        let now = Utc::now().to_rfc3339();
+        conn.execute(
+            "INSERT INTO profiles (kind, id, name, json, updated_at) VALUES (?1, ?2, ?3, ?4, ?5)
+             ON CONFLICT(kind, id) DO UPDATE SET name = excluded.name, json = excluded.json, updated_at = excluded.updated_at",
+            params![kind, id, name, json, now],
+        )
+        .map_err(|e| EgError::Database(e.to_string()))?;
+        Ok(())
+    }
+
+    pub fn list_profiles<T: for<'de> Deserialize<'de>>(&self, kind: &str) -> EgResult<Vec<T>> {
+        let conn = self
+            .conn
+            .lock()
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        let mut stmt = conn
+            .prepare("SELECT json FROM profiles WHERE kind = ?1 ORDER BY updated_at DESC")
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        let rows = stmt
+            .query_map(params![kind], |r| r.get::<_, String>(0))
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        let mut out = Vec::new();
+        for row in rows {
+            let s = row.map_err(|e| EgError::Database(e.to_string()))?;
+            out.push(serde_json::from_str(&s)?);
+        }
+        Ok(out)
+    }
+
+    pub fn delete_profile(&self, kind: &str, id: &str) -> EgResult<()> {
+        let conn = self
+            .conn
+            .lock()
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        conn.execute(
+            "DELETE FROM profiles WHERE kind = ?1 AND id = ?2",
+            params![kind, id],
+        )
+        .map_err(|e| EgError::Database(e.to_string()))?;
+        Ok(())
+    }
+
+    pub fn seed_default_profiles(
+        &self,
+        client_path: &str,
+        emulator_path: &str,
+    ) -> EgResult<()> {
+        if self.list_profiles::<ClientProfile>("client")?.is_empty() {
+            let p = ClientProfile::default_gameforge_50(client_path);
+            self.upsert_profile("client", &p.id, &p.name, &p)?;
+        }
+        if self.list_profiles::<EmulatorProfile>("emulator")?.is_empty() {
+            let p = EmulatorProfile::default_gameforge_gs(emulator_path);
+            self.upsert_profile("emulator", &p.id, &p.name, &p)?;
+        }
+        if self.list_profiles::<GameVersionProfile>("version")?.is_empty() {
+            let p = GameVersionProfile::aion_classic_50_eu();
+            self.upsert_profile("version", &p.id, &p.display_name, &p)?;
+        }
+        if self
+            .list_profiles::<CompatibilityProfile>("compatibility")?
+            .is_empty()
+        {
+            let p = CompatibilityProfile::default_profile();
+            self.upsert_profile("compatibility", &p.id, &p.name, &p)?;
+        }
+        Ok(())
+    }
+
+    pub fn save_analysis_session(&self, session: &AnalysisSession) -> EgResult<()> {
+        let conn = self
+            .conn
+            .lock()
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        let json = serde_json::to_string(session)?;
+        conn.execute(
+            "INSERT INTO analysis_sessions (
+                id, kind, client_profile_id, emulator_profile_id, status,
+                files_analyzed, divergences_found, missing_files,
+                corrections_available, components_generated, json, started_at, finished_at
+             ) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13)
+             ON CONFLICT(id) DO UPDATE SET
+                status = excluded.status,
+                files_analyzed = excluded.files_analyzed,
+                divergences_found = excluded.divergences_found,
+                missing_files = excluded.missing_files,
+                corrections_available = excluded.corrections_available,
+                components_generated = excluded.components_generated,
+                json = excluded.json,
+                finished_at = excluded.finished_at",
+            params![
+                session.id,
+                session.kind,
+                session.client_profile_id,
+                session.emulator_profile_id,
+                session.status,
+                session.files_analyzed as i64,
+                session.divergences_found as i64,
+                session.missing_files as i64,
+                session.corrections_available as i64,
+                session.components_generated as i64,
+                json,
+                session.started_at.to_rfc3339(),
+                session.finished_at.map(|d| d.to_rfc3339()),
+            ],
+        )
+        .map_err(|e| EgError::Database(e.to_string()))?;
+        Ok(())
+    }
+
+    pub fn list_analysis_sessions(&self, limit: usize) -> EgResult<Vec<AnalysisSession>> {
+        let conn = self
+            .conn
+            .lock()
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        let mut stmt = conn
+            .prepare("SELECT json FROM analysis_sessions ORDER BY started_at DESC LIMIT ?1")
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        let rows = stmt
+            .query_map(params![limit as i64], |r| r.get::<_, String>(0))
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        let mut out = Vec::new();
+        for row in rows {
+            out.push(serde_json::from_str(
+                &row.map_err(|e| EgError::Database(e.to_string()))?,
+            )?);
+        }
+        Ok(out)
+    }
+
+    pub fn save_re_session(&self, session: &ReverseEngineeringSession) -> EgResult<()> {
+        let conn = self
+            .conn
+            .lock()
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        let json = serde_json::to_string(session)?;
+        conn.execute(
+            "INSERT INTO re_sessions (id, client_profile_id, binary_sha256, status, json, started_at, finished_at)
+             VALUES (?1,?2,?3,?4,?5,?6,?7)
+             ON CONFLICT(id) DO UPDATE SET status=excluded.status, json=excluded.json, finished_at=excluded.finished_at",
+            params![
+                session.id,
+                session.client_profile_id,
+                session.binary_sha256,
+                session.status,
+                json,
+                session.started_at.to_rfc3339(),
+                session.finished_at.map(|d| d.to_rfc3339()),
+            ],
+        )
+        .map_err(|e| EgError::Database(e.to_string()))?;
+        Ok(())
+    }
+
+    pub fn list_re_sessions(&self, limit: usize) -> EgResult<Vec<ReverseEngineeringSession>> {
+        let conn = self
+            .conn
+            .lock()
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        let mut stmt = conn
+            .prepare("SELECT json FROM re_sessions ORDER BY started_at DESC LIMIT ?1")
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        let rows = stmt
+            .query_map(params![limit as i64], |r| r.get::<_, String>(0))
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        let mut out = Vec::new();
+        for row in rows {
+            out.push(serde_json::from_str(
+                &row.map_err(|e| EgError::Database(e.to_string()))?,
+            )?);
+        }
+        Ok(out)
+    }
+
+    pub fn get_binary_cache(
+        &self,
+        sha256: &str,
+        tool_version: &str,
+    ) -> EgResult<Option<BinaryCacheEntry>> {
+        let conn = self
+            .conn
+            .lock()
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        conn.query_row(
+            "SELECT sha256, binary_path, file_size, tool_version, status, packed_detected, payload_json, updated_at
+             FROM binary_cache WHERE sha256 = ?1 AND tool_version = ?2",
+            params![sha256, tool_version],
+            |r| {
+                let ts: String = r.get(7)?;
+                Ok(BinaryCacheEntry {
+                    sha256: r.get(0)?,
+                    binary_path: r.get(1)?,
+                    file_size: r.get::<_, i64>(2)? as u64,
+                    tool_version: r.get(3)?,
+                    status: r.get(4)?,
+                    packed_detected: r.get::<_, i64>(5)? != 0,
+                    payload_json: r.get(6)?,
+                    updated_at: DateTime::parse_from_rfc3339(&ts)
+                        .map(|d| d.with_timezone(&Utc))
+                        .unwrap_or_else(|_| Utc::now()),
+                })
+            },
+        )
+        .optional()
+        .map_err(|e| EgError::Database(e.to_string()))
+    }
+
+    pub fn put_binary_cache(&self, entry: &BinaryCacheEntry) -> EgResult<()> {
+        let conn = self
+            .conn
+            .lock()
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        conn.execute(
+            "INSERT INTO binary_cache (sha256, tool_version, binary_path, file_size, status, packed_detected, payload_json, updated_at)
+             VALUES (?1,?2,?3,?4,?5,?6,?7,?8)
+             ON CONFLICT(sha256, tool_version) DO UPDATE SET
+                binary_path=excluded.binary_path,
+                file_size=excluded.file_size,
+                status=excluded.status,
+                packed_detected=excluded.packed_detected,
+                payload_json=excluded.payload_json,
+                updated_at=excluded.updated_at",
+            params![
+                entry.sha256,
+                entry.tool_version,
+                entry.binary_path,
+                entry.file_size as i64,
+                entry.status,
+                if entry.packed_detected { 1 } else { 0 },
+                entry.payload_json,
+                entry.updated_at.to_rfc3339(),
+            ],
+        )
+        .map_err(|e| EgError::Database(e.to_string()))?;
+        Ok(())
+    }
+
+    pub fn invalidate_binary_cache_by_path(&self, binary_path: &str) -> EgResult<usize> {
+        let conn = self
+            .conn
+            .lock()
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        conn.execute(
+            "DELETE FROM binary_cache WHERE binary_path = ?1",
+            params![binary_path],
+        )
+        .map_err(|e| EgError::Database(e.to_string()))
+    }
+
+    pub fn set_diff_decision(&self, diff_id: &str, decision: DiffDecision, note: &str) -> EgResult<()> {
+        let conn = self
+            .conn
+            .lock()
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        let dec_json = serde_json::to_string(&decision)?;
+        conn.execute(
+            "INSERT INTO diff_decisions (diff_id, decision, note, updated_at) VALUES (?1,?2,?3,?4)
+             ON CONFLICT(diff_id) DO UPDATE SET decision=excluded.decision, note=excluded.note, updated_at=excluded.updated_at",
+            params![diff_id, dec_json, note, Utc::now().to_rfc3339()],
+        )
+        .map_err(|e| EgError::Database(e.to_string()))?;
+        Ok(())
+    }
+
+    pub fn load_all_diff_decisions(&self) -> EgResult<Vec<DiffDecisionRecord>> {
+        let conn = self
+            .conn
+            .lock()
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        let mut stmt = conn
+            .prepare("SELECT diff_id, decision, note, updated_at FROM diff_decisions")
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        let rows = stmt
+            .query_map([], |r| {
+                let d: String = r.get(1)?;
+                let ts: String = r.get(3)?;
+                Ok((r.get::<_, String>(0)?, d, r.get::<_, String>(2)?, ts))
+            })
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        let mut out = Vec::new();
+        for row in rows {
+            let (diff_id, dec_s, note, ts) = row.map_err(|e| EgError::Database(e.to_string()))?;
+            let decision: DiffDecision = serde_json::from_str(&dec_s)?;
+            let updated_at = DateTime::parse_from_rfc3339(&ts)
+                .map(|x| x.with_timezone(&Utc))
+                .unwrap_or_else(|_| Utc::now());
+            out.push(DiffDecisionRecord {
+                diff_id,
+                decision,
+                note,
+                updated_at,
+            });
+        }
+        Ok(out)
+    }
+
+    pub fn record_correction(&self, rec: &CorrectionHistoryRecord) -> EgResult<()> {
+        let conn = self
+            .conn
+            .lock()
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        conn.execute(
+            "INSERT INTO correction_history (tx_id, target_path, backup_path, action, simulated, rolled_back, status, summary, created_at)
+             VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9)
+             ON CONFLICT(tx_id) DO UPDATE SET rolled_back=excluded.rolled_back, status=excluded.status, summary=excluded.summary",
+            params![
+                rec.tx_id,
+                rec.target_path,
+                rec.backup_path,
+                rec.action,
+                if rec.simulated { 1 } else { 0 },
+                if rec.rolled_back { 1 } else { 0 },
+                rec.status,
+                rec.summary,
+                rec.created_at.to_rfc3339(),
+            ],
+        )
+        .map_err(|e| EgError::Database(e.to_string()))?;
+        Ok(())
+    }
+
+    pub fn list_corrections(&self, limit: usize) -> EgResult<Vec<CorrectionHistoryRecord>> {
+        let conn = self
+            .conn
+            .lock()
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        let mut stmt = conn
+            .prepare(
+                "SELECT tx_id, target_path, backup_path, action, simulated, rolled_back, status, summary, created_at
+                 FROM correction_history ORDER BY created_at DESC LIMIT ?1",
+            )
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        let rows = stmt
+            .query_map(params![limit as i64], |r| {
+                let ts: String = r.get(8)?;
+                Ok(CorrectionHistoryRecord {
+                    tx_id: r.get(0)?,
+                    target_path: r.get(1)?,
+                    backup_path: r.get(2)?,
+                    action: r.get(3)?,
+                    simulated: r.get::<_, i64>(4)? != 0,
+                    rolled_back: r.get::<_, i64>(5)? != 0,
+                    status: r.get(6)?,
+                    summary: r.get(7)?,
+                    created_at: DateTime::parse_from_rfc3339(&ts)
+                        .map(|d| d.with_timezone(&Utc))
+                        .unwrap_or_else(|_| Utc::now()),
+                })
+            })
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        let mut out = Vec::new();
+        for row in rows {
+            out.push(row.map_err(|e| EgError::Database(e.to_string()))?);
+        }
+        Ok(out)
+    }
+
+    pub fn get_ai_cache(&self, prompt_hash: &str) -> EgResult<Option<AiCacheRecord>> {
+        let conn = self
+            .conn
+            .lock()
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        conn.query_row(
+            "SELECT prompt_hash, model, response_text, prompt_tokens, completion_tokens, estimated_cost_usd, created_at
+             FROM ai_cache WHERE prompt_hash = ?1",
+            params![prompt_hash],
+            |r| {
+                let ts: String = r.get(6)?;
+                Ok(AiCacheRecord {
+                    prompt_hash: r.get(0)?,
+                    model: r.get(1)?,
+                    response_text: r.get(2)?,
+                    prompt_tokens: r.get::<_, i64>(3)? as u64,
+                    completion_tokens: r.get::<_, i64>(4)? as u64,
+                    estimated_cost_usd: r.get(5)?,
+                    created_at: DateTime::parse_from_rfc3339(&ts)
+                        .map(|d| d.with_timezone(&Utc))
+                        .unwrap_or_else(|_| Utc::now()),
+                })
+            },
+        )
+        .optional()
+        .map_err(|e| EgError::Database(e.to_string()))
+    }
+
+    pub fn put_ai_cache(&self, rec: &AiCacheRecord) -> EgResult<()> {
+        let conn = self
+            .conn
+            .lock()
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        conn.execute(
+            "INSERT INTO ai_cache (prompt_hash, model, response_text, prompt_tokens, completion_tokens, estimated_cost_usd, created_at)
+             VALUES (?1,?2,?3,?4,?5,?6,?7)
+             ON CONFLICT(prompt_hash) DO UPDATE SET response_text=excluded.response_text, created_at=excluded.created_at",
+            params![
+                rec.prompt_hash,
+                rec.model,
+                rec.response_text,
+                rec.prompt_tokens as i64,
+                rec.completion_tokens as i64,
+                rec.estimated_cost_usd,
+                rec.created_at.to_rfc3339(),
+            ],
+        )
+        .map_err(|e| EgError::Database(e.to_string()))?;
+        Ok(())
+    }
+
+    pub fn ai_daily_cost_usd(&self) -> EgResult<f64> {
+        let conn = self
+            .conn
+            .lock()
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        let today_prefix = format!("{}%", Utc::now().format("%Y-%m-%d"));
+        let sum: f64 = conn
+            .query_row(
+                "SELECT COALESCE(SUM(estimated_cost_usd), 0.0) FROM ai_cache WHERE created_at LIKE ?1",
+                params![today_prefix],
+                |r| r.get(0),
+            )
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        Ok(sum)
+    }
+
+    pub fn record_operation(
+        &self,
+        category: &str,
+        action: &str,
+        status: &str,
+        details: &str,
+    ) -> EgResult<()> {
+        let conn = self
+            .conn
+            .lock()
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        let safe_details = eg_core::redact_secrets(details);
+        conn.execute(
+            "INSERT INTO operation_history (category, action, status, details, created_at) VALUES (?1,?2,?3,?4,?5)",
+            params![category, action, status, safe_details, Utc::now().to_rfc3339()],
+        )
+        .map_err(|e| EgError::Database(e.to_string()))?;
+        Ok(())
+    }
+
+    pub fn list_operations(&self, limit: usize) -> EgResult<Vec<OperationHistoryEntry>> {
+        let conn = self
+            .conn
+            .lock()
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        let mut stmt = conn
+            .prepare(
+                "SELECT id, category, action, status, details, created_at
+                 FROM operation_history ORDER BY id DESC LIMIT ?1",
+            )
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        let rows = stmt
+            .query_map(params![limit as i64], |r| {
+                let ts: String = r.get(5)?;
+                Ok(OperationHistoryEntry {
+                    id: r.get(0)?,
+                    category: r.get(1)?,
+                    action: r.get(2)?,
+                    status: r.get(3)?,
+                    details: r.get(4)?,
+                    created_at: DateTime::parse_from_rfc3339(&ts)
+                        .map(|d| d.with_timezone(&Utc))
+                        .unwrap_or_else(|_| Utc::now()),
+                })
+            })
+            .map_err(|e| EgError::Database(e.to_string()))?;
+        let mut out = Vec::new();
+        for row in rows {
+            out.push(row.map_err(|e| EgError::Database(e.to_string()))?);
+        }
+        Ok(out)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use tempfile::tempdir;
+
+    #[test]
+    fn sqlite_persistence_roundtrip() {
+        let dir = tempdir().unwrap();
+        let db = Database::open(&dir.path().join("test.sqlite")).unwrap();
+        db.seed_default_profiles(r"D:\GameForge\aionclassic", r"D:\Emu")
+            .unwrap();
+        assert_eq!(db.list_profiles::<ClientProfile>("client").unwrap().len(), 1);
+        assert_eq!(db.list_profiles::<EmulatorProfile>("emulator").unwrap().len(), 1);
+
+        let entry = BinaryCacheEntry {
+            sha256: "abc123".into(),
+            binary_path: "Game.dll".into(),
+            file_size: 4096,
+            tool_version: "ghidra-12.1.4".into(),
+            status: "COMPLETED".into(),
+            packed_detected: true,
+            payload_json: r#"{"ok":true}"#.into(),
+            updated_at: Utc::now(),
+        };
+        db.put_binary_cache(&entry).unwrap();
+        let hit = db.get_binary_cache("abc123", "ghidra-12.1.4").unwrap().unwrap();
+        assert!(hit.packed_detected);
+
+        db.set_diff_decision("diff-1", DiffDecision::IntentionalCustom, "Custom PT-BR")
+            .unwrap();
+        let decs = db.load_all_diff_decisions().unwrap();
+        assert_eq!(decs.len(), 1);
+        assert_eq!(decs[0].decision, DiffDecision::IntentionalCustom);
+
+        db.record_operation("TEST", "audit", "OK", "Scanned with key AIzaSySecret12345678901234567890")
+            .unwrap();
+        let ops = db.list_operations(10).unwrap();
+        assert!(!ops[0].details.contains("AIzaSySecret"));
+    }
+}

@@ -1,0 +1,21 @@
+[package]
+name = "eg-emulator-analyzer"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[dependencies]
+eg-core = { path = "../core" }
+serde.workspace = true
+serde_json.workspace = true
+walkdir.workspace = true
+rayon.workspace = true
+regex.workspace = true
+once_cell.workspace = true
+quick-xml.workspace = true
+chrono.workspace = true
+tree-sitter.workspace = true
+tree-sitter-java.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
