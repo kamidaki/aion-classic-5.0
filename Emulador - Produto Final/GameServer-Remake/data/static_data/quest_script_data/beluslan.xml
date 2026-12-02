@@ -446,7 +446,7 @@
 	<item_collecting id="28646" start_npc_ids="205237"/>
 	<item_collecting id="28647" start_npc_ids="205237"/>
 	<item_collecting id="80007" start_npc_ids="799791"/>
-	<item_collecting id="80146" start_npc_ids="830244"/>
+	<item_collecting id="80146" start_npc_ids="203557"/>
 	
 	<!-- HUNTING QUESTS -->
 	<monster_hunt id="2506" start_npc_ids="204702"/>
@@ -509,7 +509,7 @@
 	<monster_hunt id="4520" start_npc_ids="204787"/>
 	<monster_hunt id="4523" start_npc_ids="204766"/>
 	<monster_hunt id="4524" start_npc_ids="204773"/>
-	<monster_hunt id="4525" start_npc_ids="832820"/>
+	<monster_hunt id="4525" start_npc_ids="204700"/>
 	<monster_hunt id="4526" start_npc_ids="204789"/>
 	<monster_hunt id="4527" start_npc_ids="204702"/>
 	<monster_hunt id="4528" start_npc_ids="204781"/>
@@ -527,7 +527,7 @@
 	<monster_hunt id="26902" start_npc_ids="204702"/>
 	<monster_hunt id="26903" start_npc_ids="204702"/>
 	<monster_hunt id="26907" start_npc_ids="204702"/>
-	<monster_hunt id="80224" start_npc_ids="831027"/>
+	<monster_hunt id="80224" start_npc_ids="801842"/>
 	
 	<!-- KILL IN WORLD -->
 	<kill_in_world id="49021" end_npc_ids="204702" worlds="220040000" amount="5" invasion_world="220040000"/>

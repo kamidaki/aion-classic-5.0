@@ -19,7 +19,7 @@ public class _19064TemplarOfConstruction extends AbstractQuestHandler {
 
 	@Override
 	public void register() {
-		int[] npcs = { 203701, 798450, 203752 };
+		int[] npcs = { 203701, 203700, 203752 };
 		qe.registerQuestNpc(203701).addOnQuestStart(questId);
 		for (int npc : npcs)
 			qe.registerQuestNpc(npc).addOnTalkEvent(questId);
@@ -48,7 +48,7 @@ public class _19064TemplarOfConstruction extends AbstractQuestHandler {
 
 		if (qs.getStatus() == QuestStatus.START) {
 			switch (targetId) {
-				case 798450:
+				case 203700:
 					switch (dialogActionId) {
 						case QUEST_SELECT:
 							return sendQuestDialog(env, 1352);

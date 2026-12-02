@@ -1,39 +1,39 @@
 <?xml version='1.0' encoding='utf-8'?>
 <quest_scripts xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="quest_script_data.xsd">
-	<report_to id="80279" start_npc_ids="831117" end_npc_ids="831350" />
-	<report_to id="80324" start_npc_ids="831434" end_npc_ids="831447" />
-	<report_to id="80325" start_npc_ids="831433" end_npc_ids="831447" />
-	<report_to id="80326" start_npc_ids="831440" end_npc_ids="831448" />
-	<report_to id="80327" start_npc_ids="831439" end_npc_ids="831448" />
-	<report_to id="80328" start_npc_ids="831527" />
-	<report_to id="80329" start_npc_ids="831531" />
-	<report_to id="80344" start_npc_ids="831787" />
-	<report_to id="80351" start_npc_ids="831797" />
-	<report_to id="80353" start_npc_ids="831815" end_npc_ids="831818" />
-	<report_to id="80354" start_npc_ids="831816" end_npc_ids="831818" />
-	<report_to id="80355" start_npc_ids="831817" end_npc_ids="831818" />
-	<report_to id="80360" start_npc_ids="831806" />
-	<report_to id="80362" start_npc_ids="831827" end_npc_ids="831830" />
-	<report_to id="80363" start_npc_ids="831828" end_npc_ids="831830" />
-	<report_to id="80364" start_npc_ids="831829" end_npc_ids="831830" />
-	<report_to id="80369" start_npc_ids="831833" end_npc_ids="831837" />
-	<report_to id="80370" start_npc_ids="831833" end_npc_ids="831838" />
-	<report_to id="80371" start_npc_ids="831833" end_npc_ids="831839" />
-	<report_to id="80372" start_npc_ids="831833" end_npc_ids="831840" />
-	<report_to id="80373" start_npc_ids="831834" end_npc_ids="831841" />
-	<report_to id="80374" start_npc_ids="831834" end_npc_ids="831842" />
-	<report_to id="80375" start_npc_ids="831834" end_npc_ids="831843" />
-	<report_to id="80376" start_npc_ids="831834" end_npc_ids="831840" />
-	<report_to id="80377" start_npc_ids="831834" end_npc_ids="831844" />
-	<report_to id="80378" start_npc_ids="831835" end_npc_ids="831845" />
-	<report_to id="80379" start_npc_ids="831835" end_npc_ids="831846" />
-	<report_to id="80380" start_npc_ids="831835" end_npc_ids="831847" />
-	<report_to id="80381" start_npc_ids="831835" end_npc_ids="831848" />
-	<report_to id="80382" start_npc_ids="831836" end_npc_ids="831849" />
-	<report_to id="80383" start_npc_ids="831836" end_npc_ids="831850" />
-	<report_to id="80384" start_npc_ids="831836" end_npc_ids="831851" />
-	<report_to id="80385" start_npc_ids="831836" end_npc_ids="831848" />
-	<report_to id="80386" start_npc_ids="831836" end_npc_ids="831852" />
+	<report_to id="80279" start_npc_ids="801843" end_npc_ids="801843" />
+	<report_to id="80324" start_npc_ids="801842" end_npc_ids="801842" />
+	<report_to id="80325" start_npc_ids="801843" end_npc_ids="801842" />
+	<report_to id="80326" start_npc_ids="801842" end_npc_ids="801842" />
+	<report_to id="80327" start_npc_ids="801842" end_npc_ids="801842" />
+	<report_to id="80328" start_npc_ids="801842" />
+	<report_to id="80329" start_npc_ids="801843" />
+	<report_to id="80344" start_npc_ids="801842" />
+	<report_to id="80351" start_npc_ids="801843" />
+	<report_to id="80353" start_npc_ids="801842" end_npc_ids="801842" />
+	<report_to id="80354" start_npc_ids="801842" end_npc_ids="801842" />
+	<report_to id="80355" start_npc_ids="801843" end_npc_ids="801842" />
+	<report_to id="80360" start_npc_ids="801842" />
+	<report_to id="80362" start_npc_ids="801842" end_npc_ids="801843" />
+	<report_to id="80363" start_npc_ids="801843" end_npc_ids="801843" />
+	<report_to id="80364" start_npc_ids="801843" end_npc_ids="801843" />
+	<report_to id="80369" start_npc_ids="801842" end_npc_ids="801842" />
+	<report_to id="80370" start_npc_ids="801842" end_npc_ids="801842" />
+	<report_to id="80371" start_npc_ids="801842" end_npc_ids="801842" />
+	<report_to id="80372" start_npc_ids="801842" end_npc_ids="801842" />
+	<report_to id="80373" start_npc_ids="801842" end_npc_ids="801842" />
+	<report_to id="80374" start_npc_ids="801842" end_npc_ids="801842" />
+	<report_to id="80375" start_npc_ids="801842" end_npc_ids="801842" />
+	<report_to id="80376" start_npc_ids="801842" end_npc_ids="801842" />
+	<report_to id="80377" start_npc_ids="801842" end_npc_ids="801842" />
+	<report_to id="80378" start_npc_ids="801842" end_npc_ids="801842" />
+	<report_to id="80379" start_npc_ids="801842" end_npc_ids="203700" />
+	<report_to id="80380" start_npc_ids="801842" end_npc_ids="204050" />
+	<report_to id="80381" start_npc_ids="801842" end_npc_ids="801842" />
+	<report_to id="80382" start_npc_ids="801842" end_npc_ids="801842" />
+	<report_to id="80383" start_npc_ids="801842" end_npc_ids="801842" />
+	<report_to id="80384" start_npc_ids="801842" end_npc_ids="801843" />
+	<report_to id="80385" start_npc_ids="801842" end_npc_ids="801842" />
+	<report_to id="80386" start_npc_ids="801842" end_npc_ids="801842" />
 	<report_to id="80689" start_npc_ids="832921" end_npc_ids="832922" />
 	<report_to id="80623" start_npc_ids="832870" />
 	<report_to id="80624" start_npc_ids="832871" />
@@ -51,24 +51,24 @@
 	<item_collecting id="51036" start_npc_ids="832750" />
 	<item_collecting id="51037" start_npc_ids="832750" />
 	<item_collecting id="80006" start_npc_ids="799790" />
-	<item_collecting id="80144" start_npc_ids="830244" />
-	<item_collecting id="80222" start_npc_ids="831028" />
-	<item_collecting id="80282" start_npc_ids="831117" end_npc_ids="831350" />
-	<item_collecting id="80284" start_npc_ids="831248" />
-	<item_collecting id="80285" start_npc_ids="831248" />
-	<item_collecting id="80352" start_npc_ids="831797" />
-	<item_collecting id="80356" start_npc_ids="831815" end_npc_ids="831819" />
-	<item_collecting id="80357" start_npc_ids="831816" end_npc_ids="831821" />
-	<item_collecting id="80358" start_npc_ids="831817" end_npc_ids="831824" />
-	<item_collecting id="80359" start_npc_ids="831826" />
-	<item_collecting id="80361" start_npc_ids="831806" />
-	<item_collecting id="80365" start_npc_ids="831827" end_npc_ids="831819" />
-	<item_collecting id="80366" start_npc_ids="831828" end_npc_ids="831821" />
-	<item_collecting id="80367" start_npc_ids="831829" end_npc_ids="831824" />
-	<item_collecting id="80368" start_npc_ids="831826" />
-	<item_collecting id="80405" start_npc_ids="831841" />
-	<item_collecting id="80424" start_npc_ids="831845" />
-	<item_collecting id="80438" start_npc_ids="831849" />
+	<item_collecting id="80144" start_npc_ids="203557" />
+	<item_collecting id="80222" start_npc_ids="801843" />
+	<item_collecting id="80282" start_npc_ids="801843" end_npc_ids="801843" />
+	<item_collecting id="80284" start_npc_ids="801842" />
+	<item_collecting id="80285" start_npc_ids="801842" />
+	<item_collecting id="80352" start_npc_ids="801843" />
+	<item_collecting id="80356" start_npc_ids="801842" end_npc_ids="801843" />
+	<item_collecting id="80357" start_npc_ids="801842" end_npc_ids="801843" />
+	<item_collecting id="80358" start_npc_ids="801843" end_npc_ids="801842" />
+	<item_collecting id="80359" start_npc_ids="801842" />
+	<item_collecting id="80361" start_npc_ids="801842" />
+	<item_collecting id="80365" start_npc_ids="801842" end_npc_ids="801843" />
+	<item_collecting id="80366" start_npc_ids="801843" end_npc_ids="801843" />
+	<item_collecting id="80367" start_npc_ids="801843" end_npc_ids="801842" />
+	<item_collecting id="80368" start_npc_ids="801842" />
+	<item_collecting id="80405" start_npc_ids="801842" />
+	<item_collecting id="80424" start_npc_ids="801842" />
+	<item_collecting id="80438" start_npc_ids="801842" />
 	<item_collecting id="80475" start_npc_ids="831871" />
 	<item_collecting id="80476" start_npc_ids="831872" />
 	<item_collecting id="80477" start_npc_ids="831873" />
@@ -154,77 +154,77 @@
 	<item_collecting id="80717" start_npc_ids="833536" />
 	<item_collecting id="80718" start_npc_ids="833536" />
 	<item_collecting id="80720" start_npc_ids="833536" />
-	<monster_hunt id="80223" start_npc_ids="831028" />
-	<monster_hunt id="80319" start_npc_ids="831426" />
-	<monster_hunt id="80342" start_npc_ids="831709 831710 831711 831712 831713 831714 831715 831716 831717" />
-	<monster_hunt id="80343" start_npc_ids="831718" end_npc_ids="831709 831710 831711 831712 831713 831714 831715 831716 831717" />
-	<monster_hunt id="80387" start_npc_ids="831837" />
-	<monster_hunt id="80388" start_npc_ids="831837" />
-	<monster_hunt id="80389" start_npc_ids="831837" />
-	<monster_hunt id="80390" start_npc_ids="831837" />
-	<monster_hunt id="80391" start_npc_ids="831838" />
-	<monster_hunt id="80392" start_npc_ids="831838" />
-	<monster_hunt id="80393" start_npc_ids="831838" />
-	<monster_hunt id="80394" start_npc_ids="831839" />
-	<monster_hunt id="80395" start_npc_ids="831839" />
-	<monster_hunt id="80396" start_npc_ids="831839" />
-	<monster_hunt id="80397" start_npc_ids="831839" />
-	<monster_hunt id="80398" start_npc_ids="831840" />
-	<monster_hunt id="80399" start_npc_ids="831840" />
-	<monster_hunt id="80400" start_npc_ids="831840" />
-	<monster_hunt id="80401" start_npc_ids="831840" />
-	<monster_hunt id="80402" start_npc_ids="831841" />
-	<monster_hunt id="80403" start_npc_ids="831841" />
-	<monster_hunt id="80404" start_npc_ids="831841" />
-	<monster_hunt id="80406" start_npc_ids="831842" />
-	<monster_hunt id="80407" start_npc_ids="831842" />
-	<monster_hunt id="80408" start_npc_ids="831842" />
-	<monster_hunt id="80409" start_npc_ids="831842" />
-	<monster_hunt id="80410" start_npc_ids="831843" />
-	<monster_hunt id="80411" start_npc_ids="831843" />
-	<monster_hunt id="80412" start_npc_ids="831843" />
-	<monster_hunt id="80413" start_npc_ids="831843" />
-	<monster_hunt id="80414" start_npc_ids="831840" />
-	<monster_hunt id="80415" start_npc_ids="831840" />
-	<monster_hunt id="80416" start_npc_ids="831840" />
-	<monster_hunt id="80417" start_npc_ids="831840" />
-	<monster_hunt id="80418" start_npc_ids="831844" />
-	<monster_hunt id="80419" start_npc_ids="831844" />
-	<monster_hunt id="80420" start_npc_ids="831844" />
-	<monster_hunt id="80421" start_npc_ids="831844" />
-	<monster_hunt id="80422" start_npc_ids="831845" />
-	<monster_hunt id="80423" start_npc_ids="831845" />
-	<monster_hunt id="80425" start_npc_ids="831845" />
-	<monster_hunt id="80426" start_npc_ids="831846" />
-	<monster_hunt id="80427" start_npc_ids="831846" />
-	<monster_hunt id="80428" start_npc_ids="831846" />
-	<monster_hunt id="80429" start_npc_ids="831847" />
-	<monster_hunt id="80430" start_npc_ids="831847" />
-	<monster_hunt id="80431" start_npc_ids="831847" />
-	<monster_hunt id="80432" start_npc_ids="831847" />
-	<monster_hunt id="80433" start_npc_ids="831848" />
-	<monster_hunt id="80434" start_npc_ids="831848" />
-	<monster_hunt id="80435" start_npc_ids="831848" />
-	<monster_hunt id="80436" start_npc_ids="831848" />
-	<monster_hunt id="80437" start_npc_ids="831849" />
-	<monster_hunt id="80439" start_npc_ids="831849" />
-	<monster_hunt id="80440" start_npc_ids="831849" />
-	<monster_hunt id="80441" start_npc_ids="831850" />
-	<monster_hunt id="80442" start_npc_ids="831850" />
-	<monster_hunt id="80443" start_npc_ids="831850" />
-	<monster_hunt id="80444" start_npc_ids="831850" />
-	<monster_hunt id="80445" start_npc_ids="831851" />
-	<monster_hunt id="80446" start_npc_ids="831851" />
-	<monster_hunt id="80447" start_npc_ids="831851" />
-	<monster_hunt id="80448" start_npc_ids="831851" />
-	<monster_hunt id="80449" start_npc_ids="831848" />
-	<monster_hunt id="80450" start_npc_ids="831848" />
-	<monster_hunt id="80451" start_npc_ids="831848" />
-	<monster_hunt id="80452" start_npc_ids="831848" />
-	<monster_hunt id="80453" start_npc_ids="831852" />
-	<monster_hunt id="80454" start_npc_ids="831852" />
-	<monster_hunt id="80455" start_npc_ids="831852" />
-	<monster_hunt id="80456" start_npc_ids="831852" />
+	<monster_hunt id="80223" start_npc_ids="801843" />
+	<monster_hunt id="80319" start_npc_ids="801843" />
+	<monster_hunt id="80342" start_npc_ids="801843" />
+	<monster_hunt id="80343" start_npc_ids="801843" end_npc_ids="801843" />
+	<monster_hunt id="80387" start_npc_ids="801842" />
+	<monster_hunt id="80388" start_npc_ids="801842" />
+	<monster_hunt id="80389" start_npc_ids="801842" />
+	<monster_hunt id="80390" start_npc_ids="801842" />
+	<monster_hunt id="80391" start_npc_ids="801842" />
+	<monster_hunt id="80392" start_npc_ids="801842" />
+	<monster_hunt id="80393" start_npc_ids="801842" />
+	<monster_hunt id="80394" start_npc_ids="801842" />
+	<monster_hunt id="80395" start_npc_ids="801842" />
+	<monster_hunt id="80396" start_npc_ids="801842" />
+	<monster_hunt id="80397" start_npc_ids="801842" />
+	<monster_hunt id="80398" start_npc_ids="801842" />
+	<monster_hunt id="80399" start_npc_ids="801842" />
+	<monster_hunt id="80400" start_npc_ids="801842" />
+	<monster_hunt id="80401" start_npc_ids="801842" />
+	<monster_hunt id="80402" start_npc_ids="801842" />
+	<monster_hunt id="80403" start_npc_ids="801842" />
+	<monster_hunt id="80404" start_npc_ids="801842" />
+	<monster_hunt id="80406" start_npc_ids="801842" />
+	<monster_hunt id="80407" start_npc_ids="801842" />
+	<monster_hunt id="80408" start_npc_ids="801842" />
+	<monster_hunt id="80409" start_npc_ids="801842" />
+	<monster_hunt id="80410" start_npc_ids="801842" />
+	<monster_hunt id="80411" start_npc_ids="801842" />
+	<monster_hunt id="80412" start_npc_ids="801842" />
+	<monster_hunt id="80413" start_npc_ids="801842" />
+	<monster_hunt id="80414" start_npc_ids="801842" />
+	<monster_hunt id="80415" start_npc_ids="801842" />
+	<monster_hunt id="80416" start_npc_ids="801842" />
+	<monster_hunt id="80417" start_npc_ids="801842" />
+	<monster_hunt id="80418" start_npc_ids="801842" />
+	<monster_hunt id="80419" start_npc_ids="801842" />
+	<monster_hunt id="80420" start_npc_ids="801842" />
+	<monster_hunt id="80421" start_npc_ids="801842" />
+	<monster_hunt id="80422" start_npc_ids="801842" />
+	<monster_hunt id="80423" start_npc_ids="801842" />
+	<monster_hunt id="80425" start_npc_ids="801842" />
+	<monster_hunt id="80426" start_npc_ids="203700" />
+	<monster_hunt id="80427" start_npc_ids="203700" />
+	<monster_hunt id="80428" start_npc_ids="203700" />
+	<monster_hunt id="80429" start_npc_ids="204050" />
+	<monster_hunt id="80430" start_npc_ids="204050" />
+	<monster_hunt id="80431" start_npc_ids="204050" />
+	<monster_hunt id="80432" start_npc_ids="204050" />
+	<monster_hunt id="80433" start_npc_ids="801842" />
+	<monster_hunt id="80434" start_npc_ids="801842" />
+	<monster_hunt id="80435" start_npc_ids="801842" />
+	<monster_hunt id="80436" start_npc_ids="801842" />
+	<monster_hunt id="80437" start_npc_ids="801842" />
+	<monster_hunt id="80439" start_npc_ids="801842" />
+	<monster_hunt id="80440" start_npc_ids="801842" />
+	<monster_hunt id="80441" start_npc_ids="801842" />
+	<monster_hunt id="80442" start_npc_ids="801842" />
+	<monster_hunt id="80443" start_npc_ids="801842" />
+	<monster_hunt id="80444" start_npc_ids="801842" />
+	<monster_hunt id="80445" start_npc_ids="801843" />
+	<monster_hunt id="80446" start_npc_ids="801843" />
+	<monster_hunt id="80447" start_npc_ids="801843" />
+	<monster_hunt id="80448" start_npc_ids="801843" />
+	<monster_hunt id="80449" start_npc_ids="801842" />
+	<monster_hunt id="80450" start_npc_ids="801842" />
+	<monster_hunt id="80451" start_npc_ids="801842" />
+	<monster_hunt id="80452" start_npc_ids="801842" />
+	<monster_hunt id="80453" start_npc_ids="801842" />
+	<monster_hunt id="80454" start_npc_ids="801842" />
+	<monster_hunt id="80455" start_npc_ids="801842" />
+	<monster_hunt id="80456" start_npc_ids="801842" />
 	<monster_hunt id="80690" start_npc_ids="832923" end_npc_ids="832922" />
 	<monster_hunt id="80691" start_npc_ids="832923" />
 	<monster_hunt id="80692" start_npc_ids="832921" />

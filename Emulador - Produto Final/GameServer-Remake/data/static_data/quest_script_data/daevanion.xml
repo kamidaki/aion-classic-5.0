@@ -69,14 +69,14 @@
 	-->
 	
 	<!-- REPORTING QUESTS -->
-	<report_to id="80310" start_npc_ids="831384"/>
-	<report_to id="80311" start_npc_ids="831387"/>
+	<report_to id="80310" start_npc_ids="801842"/>
+	<report_to id="80311" start_npc_ids="801843"/>
 	
 	<!-- COLLECTING QUESTS -->
 	<item_collecting id="1991" start_npc_ids="203771"/>
 	<item_collecting id="1997" start_npc_ids="203771"/>
 	<item_collecting id="1998" start_npc_ids="203771"/>
 	<item_collecting id="1999" start_npc_ids="203771"/>
-	<item_collecting id="80290" start_npc_ids="831384"/>
-	<item_collecting id="80294" start_npc_ids="831387"/>
+	<item_collecting id="80290" start_npc_ids="801842"/>
+	<item_collecting id="80294" start_npc_ids="801843"/>
 </quest_scripts>

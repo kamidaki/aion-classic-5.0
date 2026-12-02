@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<spawns xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../spawns.xsd">
+	<!-- Elementis Forest (IDElemental_1) -->
+	<spawn_map map_id="300260000">
+		<!-- 59th Draconute Special Guardian (Elementis Forest) -->
+		<spawn npc_id="215223" respawn_time="295">
+			<spot x="200.0000" y="520.0000" z="130.0000" h="0"/>
+		</spawn>
+		<!-- 59th Draconute Superior Tamer (Elementis Forest) -->
+		<spawn npc_id="215224" respawn_time="295">
+			<spot x="214.0000" y="520.0000" z="130.0000" h="20"/>
+		</spawn>
+		<!-- 59th Draconute Special Shadow Archer (Elementis Forest) -->
+		<spawn npc_id="215225" respawn_time="295">
+			<spot x="228.0000" y="520.0000" z="130.0000" h="40"/>
+		</spawn>
+		<!-- 59th Draconute Superior Guardian (Elementis Forest) -->
+		<spawn npc_id="215226" respawn_time="295">
+			<spot x="242.0000" y="520.0000" z="130.0000" h="60"/>
+		</spawn>
+		<!-- 59th Draconute Superior Tamer (Elementis Forest) -->
+		<spawn npc_id="215227" respawn_time="295">
+			<spot x="256.0000" y="520.0000" z="130.0000" h="80"/>
+		</spawn>
+		<!-- 59th Draconute Special Dark Archer (Elementis Forest) -->
+		<spawn npc_id="215228" respawn_time="295">
+			<spot x="270.0000" y="520.0000" z="130.0000" h="100"/>
+		</spawn>
+		<!-- 59th Draconute Superior Defender (Elementis Forest) -->
+		<spawn npc_id="215229" respawn_time="295">
+			<spot x="200.0000" y="534.0000" z="130.0000" h="0"/>
+		</spawn>
+		<!-- 59th Draconute Special Tamer (Elementis Forest) -->
+		<spawn npc_id="215230" respawn_time="295">
+			<spot x="214.0000" y="534.0000" z="130.0000" h="20"/>
+		</spawn>
+		<!-- 59th Draconute Shadowblaster (Elementis Forest) -->
+		<spawn npc_id="215231" respawn_time="295">
+			<spot x="228.0000" y="534.0000" z="130.0000" h="40"/>
+		</spawn>
+		<!-- 59th Draconute Special Bodyguard (Elementis Forest) -->
+		<spawn npc_id="215232" respawn_time="295">
+			<spot x="242.0000" y="534.0000" z="130.0000" h="60"/>
+		</spawn>
+		<!-- 59th Draconute Special Tamer (Elementis Forest) -->
+		<spawn npc_id="215233" respawn_time="295">
+			<spot x="256.0000" y="534.0000" z="130.0000" h="80"/>
+		</spawn>
+		<!-- 59th Draconute Superior Dark Gunner (Elementis Forest) -->
+		<spawn npc_id="215234" respawn_time="295">
+			<spot x="270.0000" y="534.0000" z="130.0000" h="100"/>
+		</spawn>
+		<!-- 59th Nagarant Superior Warrior (Elementis Forest) -->
+		<spawn npc_id="215235" respawn_time="295">
+			<spot x="200.0000" y="548.0000" z="130.0000" h="0"/>
+		</spawn>
+		<!-- 59th Nagarant Superior Bodyguard (Elementis Forest) -->
+		<spawn npc_id="215236" respawn_time="295">
+			<spot x="214.0000" y="548.0000" z="130.0000" h="20"/>
+		</spawn>
+		<!-- 59th Nagarant Superior Outlaw (Elementis Forest) -->
+		<spawn npc_id="215237" respawn_time="295">
+			<spot x="228.0000" y="548.0000" z="130.0000" h="40"/>
+		</spawn>
+		<!-- 59th Naga Superior Soothsayer (Elementis Forest) -->
+		<spawn npc_id="215238" respawn_time="295">
+			<spot x="242.0000" y="548.0000" z="130.0000" h="60"/>
+		</spawn>
+		<!-- 59th Naga Superior Necromancer (Elementis Forest) -->
+		<spawn npc_id="215239" respawn_time="295">
+			<spot x="256.0000" y="548.0000" z="130.0000" h="80"/>
+		</spawn>
+		<!-- 59th Naga Hexer (Elementis Forest) -->
+		<spawn npc_id="215240" respawn_time="295">
+			<spot x="270.0000" y="548.0000" z="130.0000" h="100"/>
+		</spawn>
+	</spawn_map>
+</spawns>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<spawns xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../spawns.xsd">
+	<!-- Space of Oblivion (IDDF1B - Official SeedPoints & Sliver NPCs) -->
+	<spawn_map map_id="320060000">
+		<!-- Icaronix (Icaronix) -->
+		<spawn npc_id="205110">
+			<spot x="1874.8796" y="641.6500" z="1191.4321" h="60"/>
+		</spawn>
+		<!-- Icaronix's Box (Icaronix Box) -->
+		<spawn npc_id="700240">
+			<spot x="1730.0087" y="782.3770" z="1374.9390" h="38"/>
+		</spawn>
+		<!-- Draconute Raider (Oblivion SeedPointIDLF1b_SeedPoints40) -->
+		<spawn npc_id="215392" respawn_time="295">
+			<spot x="1790.9403" y="891.8106" z="1180.9098" h="0"/>
+			<spot x="1625.8303" y="770.3179" z="1212.4314" h="51"/>
+			<spot x="2002.2434" y="891.2173" z="1207.8202" h="102"/>
+		</spawn>
+		<!-- Draconute Legionary (Oblivion SeedPointIDLF1b_SeedPoints45) -->
+		<spawn npc_id="215393" respawn_time="295">
+			<spot x="1845.9288" y="781.5732" z="1138.7369" h="19"/>
+			<spot x="1884.4865" y="862.3862" z="1179.9188" h="70"/>
+			<spot x="1780.6158" y="932.6198" z="1178.8362" h="1"/>
+		</spawn>
+		<!-- Draconute Archer (Oblivion SeedPointIDLF1b_SeedPoints55) -->
+		<spawn npc_id="215394" respawn_time="295">
+			<spot x="1961.1962" y="728.6982" z="1081.2047" h="38"/>
+			<spot x="1702.2000" y="800.0000" z="1223.7640" h="89"/>
+		</spawn>
+		<!-- Draconute Bloodbinder (Oblivion SeedPointIDLF1b_SeedPoints19) -->
+		<spawn npc_id="215395" respawn_time="295">
+			<spot x="1729.9547" y="734.7776" z="1240.1342" h="57"/>
+			<spot x="1869.9761" y="925.3397" z="1196.9170" h="108"/>
+		</spawn>
+		<!-- Draconute Raider (Oblivion SeedPointIDLF1b_SeedPoints52) -->
+		<spawn npc_id="215396" respawn_time="295">
+			<spot x="1895.3274" y="748.3002" z="1123.0404" h="76"/>
+			<spot x="1944.8662" y="709.2015" z="1087.2047" h="7"/>
+		</spawn>
+		<!-- Draconute Legionary (Oblivion SeedPointIDLF1b_SeedPoints1) -->
+		<spawn npc_id="215397" respawn_time="295">
+			<spot x="1733.2087" y="782.3769" z="1374.9390" h="95"/>
+			<spot x="1908.5854" y="749.6580" z="1093.3964" h="26"/>
+		</spawn>
+		<!-- Draconute Archer (Oblivion SeedPointIDLF1b_SeedPoints43) -->
+		<spawn npc_id="215398" respawn_time="295">
+			<spot x="1775.6357" y="767.9877" z="1161.3857" h="114"/>
+			<spot x="1769.0970" y="965.8014" z="1176.0869" h="45"/>
+		</spawn>
+		<!-- Draconute Bloodbinder (Oblivion SeedPointIDLF1b_SeedPoints64) -->
+		<spawn npc_id="215399" respawn_time="295">
+			<spot x="1612.0903" y="800.4943" z="1211.2360" h="13"/>
+			<spot x="1922.7390" y="806.6922" z="1100.9093" h="64"/>
+		</spawn>
+		<!-- Gruesome Oris (Oblivion SeedPointIDLF1b_SeedPoints16) -->
+		<spawn npc_id="215400" respawn_time="295">
+			<spot x="2042.3400" y="766.0100" z="1190.0000" h="32"/>
+			<spot x="1878.0796" y="641.6500" z="1191.4321" h="83"/>
+		</spawn>
+	</spawn_map>
+</spawns>

@@ -535,7 +535,7 @@ public class TeleportService {
 				// teleport with full map reloading, player will spawn via CM_LEVEL_READY
 				PacketSendUtility.sendPacket(player, new SM_CHANNEL_INFO(player.getPosition()));
 				PacketSendUtility.sendPacket(player, new SM_PLAYER_SPAWN(player));
-				if (DataManager.WORLD_MAPS_DATA.getTemplate(worldId).isInstance() && !WorldMapType.getWorld(worldId).isPersonal())
+				if (DataManager.WORLD_MAPS_DATA.getTemplate(worldId).isInstance() && !WorldMapType.isPersonal(worldId))
 					PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_INSTANCE_DUNGEON_OPENED_FOR_SELF(worldId));
 			}
 			if (player.isLegionMember() && player.getLegionMember().getWorldId() != worldId)

@@ -298,7 +298,7 @@
 	<item_collecting id="2369" start_npc_ids="798083"/>
 	<item_collecting id="2371" start_npc_ids="798079"/>
 	<item_collecting id="2372" start_npc_ids="798056" end_npc_ids="798079"/>
-	<item_collecting id="2373" start_npc_ids="804606"/>
+	<item_collecting id="2373" start_npc_ids="204301"/>
 	<item_collecting id="2378" start_npc_ids="204408"/>
 	<item_collecting id="2379" start_npc_ids="204317"/>
 	<item_collecting id="2380" start_npc_ids="204317"/>
@@ -406,7 +406,7 @@
 	<monster_hunt id="2366" start_npc_ids="204363"/>
 	<monster_hunt id="2368" start_npc_ids="204338"/>
 	<monster_hunt id="2370" start_npc_ids="798080"/>
-	<monster_hunt id="2374" start_npc_ids="804606"/>
+	<monster_hunt id="2374" start_npc_ids="204301"/>
 	<monster_hunt id="2375" start_npc_ids="798079" end_npc_ids="798080"/>
 	<monster_hunt id="2376" start_npc_ids="798080" end_npc_ids="798079"/>
 	<monster_hunt id="2377" start_npc_ids="798079" end_npc_ids="798080"/>
@@ -445,7 +445,7 @@
 	<monster_hunt id="4323" start_npc_ids="204352"/>
 	<monster_hunt id="4324" start_npc_ids="204349"/>
 	<monster_hunt id="4325" start_npc_ids="204363"/>
-	<monster_hunt id="4326" start_npc_ids="804606"/>
+	<monster_hunt id="4326" start_npc_ids="204301"/>
 	<monster_hunt id="4335" start_npc_ids="204369"/>
 	<monster_hunt id="26900" start_npc_ids="204301"/>
 	<monster_hunt id="26901" start_npc_ids="204301"/>

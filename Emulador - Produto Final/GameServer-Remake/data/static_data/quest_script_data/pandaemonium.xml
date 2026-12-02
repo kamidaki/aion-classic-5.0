@@ -337,7 +337,7 @@
 	<report_to id="29073" start_npc_ids="801221" end_npc_ids="801223"/>
 	<report_to id="29076" start_npc_ids="801222" end_npc_ids="801224"/>
 	<report_to id="29077" start_npc_ids="801223" end_npc_ids="801225"/>
-	<report_to id="80270" start_npc_ids="831177" end_npc_ids="831178"/>
+	<report_to id="80270" start_npc_ids="801842" end_npc_ids="801842"/>
 	<report_to id="80549" start_npc_ids="831999" end_npc_ids="831999"/>
 	<report_to id="80550" start_npc_ids="831999" end_npc_ids="831999"/>
 	<report_to id="80551" start_npc_ids="832008" end_npc_ids="831999"/>
@@ -448,7 +448,7 @@
 	<item_collecting id="9552" start_npc_ids="204209"/>
 	<item_collecting id="29042" start_npc_ids="204286"/>
 	<item_collecting id="29043" start_npc_ids="798445"/>
-	<item_collecting id="29054" start_npc_ids="798452"/>
+	<item_collecting id="29054" start_npc_ids="204050"/>
 	<item_collecting id="80015" start_npc_ids="799788"/>
 	<item_collecting id="80025" start_npc_ids="799777"/>
 	<item_collecting id="80026" start_npc_ids="799777"/>
@@ -496,7 +496,7 @@
 	<item_collecting id="80130" start_npc_ids="205487"/>
 	<item_collecting id="80131" start_npc_ids="205487"/>
 	<item_collecting id="80132" start_npc_ids="205487"/>
-	<item_collecting id="80161" start_npc_ids="830536"/>
+	<item_collecting id="80161" start_npc_ids="204050"/>
 	<item_collecting id="80166" start_npc_ids="800274"/>
 	<item_collecting id="80167" start_npc_ids="800275"/>
 	<item_collecting id="80168" start_npc_ids="800276"/>
@@ -510,21 +510,21 @@
 	<crafting_rewards id="4956" start_npc_id="204100" end_npc_id="204052" skill_id="40001" level_reward="400"/>
 	<crafting_rewards id="4959" start_npc_id="204102" end_npc_id="204052" skill_id="40007" level_reward="400"/>
 	<crafting_rewards id="4962" start_npc_id="204110" end_npc_id="204052" skill_id="40004" level_reward="400"/>
-	<crafting_rewards id="29056" start_npc_id="798452" end_npc_id="204052" skill_id="40010" level_reward="400"/>
+	<crafting_rewards id="29056" start_npc_id="204050" end_npc_id="204052" skill_id="40010" level_reward="400"/>
 	<crafting_rewards id="2931" start_npc_id="204104" end_npc_id="204052" movie="125" skill_id="40002" level_reward="400"/>
 	<crafting_rewards id="2932" start_npc_id="204106" end_npc_id="204052" movie="126" skill_id="40003" level_reward="400"/>
 	<crafting_rewards id="2933" start_npc_id="204108" end_npc_id="204052" movie="127" skill_id="40008" level_reward="400"/>
 	<crafting_rewards id="2934" start_npc_id="204100" end_npc_id="204052" movie="128" skill_id="40001" level_reward="400"/>
 	<crafting_rewards id="2935" start_npc_id="204102" end_npc_id="204052" movie="129" skill_id="40007" level_reward="400"/>
 	<crafting_rewards id="2936" start_npc_id="204110" end_npc_id="204052" movie="130" skill_id="40004" level_reward="400"/>
-	<crafting_rewards id="29050" start_npc_id="798452" end_npc_id="204052" movie="146" skill_id="40010" level_reward="400"/>
+	<crafting_rewards id="29050" start_npc_id="204050" end_npc_id="204052" movie="146" skill_id="40010" level_reward="400"/>
 	<crafting_rewards id="29009" start_npc_id="204104" end_npc_id="798800" movie="140" skill_id="40002" level_reward="500"/>
 	<crafting_rewards id="29015" start_npc_id="204106" end_npc_id="798800" movie="141" skill_id="40003" level_reward="500"/>
 	<crafting_rewards id="29027" start_npc_id="204108" end_npc_id="798800" movie="142" skill_id="40008" level_reward="500"/>
 	<crafting_rewards id="29039" start_npc_id="204100" end_npc_id="798800" movie="143" skill_id="40001" level_reward="500"/>
 	<crafting_rewards id="29033" start_npc_id="204102" end_npc_id="798800" movie="144" skill_id="40007" level_reward="500"/>
 	<crafting_rewards id="29021" start_npc_id="204110" end_npc_id="798800" movie="145" skill_id="40004" level_reward="500"/>
-	<crafting_rewards id="29058" start_npc_id="798452" end_npc_id="798800" movie="147" skill_id="40010" level_reward="500"/>
+	<crafting_rewards id="29058" start_npc_id="204050" end_npc_id="798800" movie="147" skill_id="40010" level_reward="500"/>
 	
 	<!-- HUNTING QUESTS -->
 	<monster_hunt id="4213" start_npc_ids="204202"/>

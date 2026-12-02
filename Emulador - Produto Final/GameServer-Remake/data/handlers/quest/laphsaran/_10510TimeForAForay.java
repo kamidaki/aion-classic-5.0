@@ -24,10 +24,10 @@ public class _10510TimeForAForay extends AbstractQuestHandler {
 
 	@Override
 	public void register() {
-		// 804698: NPC 804698
-		qe.registerQuestNpc(804698).addOnTalkEvent(questId);
-		// 804699: NPC 804699
-		qe.registerQuestNpc(804699).addOnTalkEvent(questId);
+		// 203700: NPC 203700
+		qe.registerQuestNpc(203700).addOnTalkEvent(questId);
+		// 203700: NPC 203700
+		qe.registerQuestNpc(203700).addOnTalkEvent(questId);
 		qe.registerOnLevelChanged(questId);
 		qe.registerOnEnterWorld(questId);
 	}

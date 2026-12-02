@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?><spawns xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../spawns.xsd">
+	<!-- Forgotten Adma Stronghold (IDAdmaWar - Official mission_mission0.xml & IDAdmaWar NPCs) -->
+	<spawn_map map_id="300730000">
+		<!-- Phantom Master (IDAdmaWar_ShapeChange_Start_L) -->
+		<spawn npc_id="202718">
+			<spot h="30" x="446.3000" y="212.5000" z="169.1000"/>
+		</spawn>
+		<!-- Phantom Master (IDAdmaWar_ShapeChange_Start_D) -->
+		<spawn npc_id="202719">
+			<spot h="90" x="454.9100" y="212.5000" z="169.1000"/>
+		</spawn>
+		<!-- Adma Fattened Bloodwing (Mob PortalViz_Area46) -->
+		<spawn npc_id="224400" respawn_time="295">
+			<spot h="0" x="649.5741" y="341.3205" z="180.6119"/>
+		</spawn>
+		<!-- Adma Depot Worker (Mob PortalViz_Area64) -->
+		<spawn npc_id="224401" respawn_time="295">
+			<spot h="13" x="403.1020" y="720.7651" z="160.871"/>
+		</spawn>
+		<!-- Adma Depot Worker (Mob PortalViz_Area18) -->
+		<spawn npc_id="224402" respawn_time="295">
+			<spot h="26" x="470.7448" y="609.5156" z="160.4684"/>
+		</spawn>
+		<!-- Adma Banshee Peon (Mob PortalViz_Area48) -->
+		<spawn npc_id="224403" respawn_time="295">
+			<spot h="39" x="587.0032" y="534.6233" z="189.822"/>
+		</spawn>
+		<!-- Adma Banshee Handmaid (Mob PortalViz_Area50) -->
+		<spawn npc_id="224404" respawn_time="295">
+			<spot h="52" x="509.6753" y="347.7584" z="183.041"/>
+		</spawn>
+		<!-- Adma Banshee Maidservant (Mob PortalViz_Area30) -->
+		<spawn npc_id="224405" respawn_time="295">
+			<spot h="65" x="340.1093" y="304.7390" z="163.3101"/>
+		</spawn>
+		<!-- Adma Captain Mundirve (Boss PortalViz_Area2) -->
+		<spawn npc_id="224432">
+			<spot h="102" x="419.4437" y="305.1448" z="164.4455"/>
+		</spawn>
+		<!-- Adma Lean Bloodwing (Mob PortalViz_Area21) -->
+		<spawn npc_id="224407" respawn_time="295">
+			<spot h="91" x="503.0717" y="709.8365" z="155.8847"/>
+		</spawn>
+		<!-- Adma Hostler (Mob PortalViz_Area8) -->
+		<spawn npc_id="224408" respawn_time="295">
+			<spot h="104" x="598.1026" y="454.7822" z="184.9430"/>
+		</spawn>
+		<!-- Adma Unfest Guard (Mob PortalViz_Area4) -->
+		<spawn npc_id="224409" respawn_time="295">
+			<spot h="117" x="465.8138" y="326.1220" z="171.0480"/>
+		</spawn>
+		<!-- Adma Lich Overseer (Mob PortalViz_Area52) -->
+		<spawn npc_id="224410" respawn_time="295">
+			<spot h="10" x="563.7807" y="459.6542" z="187.892"/>
+		</spawn>
+		<!-- Adma Sewer Bloodwing (Mob PortalViz_Area23) -->
+		<spawn npc_id="224411" respawn_time="295">
+			<spot h="23" x="420.2869" y="756.3585" z="155.8847"/>
+		</spawn>
+		<!-- Adma Bloodwing (Mob PortalViz_Area55) -->
+		<spawn npc_id="224412" respawn_time="295">
+			<spot h="36" x="346.9535" y="363.2617" z="180.6119"/>
+		</spawn>
+		<!-- Adma Butler Luitart (Boss PortalViz_Area57) -->
+		<spawn npc_id="224433">
+			<spot h="101" x="232.2006" y="663.5543" z="161.95"/>
+		</spawn>
+		<!-- Adma Stinky Mudthorn (Mob PortalViz_Area22) -->
+		<spawn npc_id="224414" respawn_time="295">
+			<spot h="62" x="470.7327" y="755.6091" z="155.8847"/>
+		</spawn>
+		<!-- Adma Venemous Vampiric Fangwing (Mob PortalViz_Area11) -->
+		<spawn npc_id="224415" respawn_time="295">
+			<spot h="75" x="429.5763" y="512.8831" z="185.4886"/>
+		</spawn>
+		<!-- Adma Vampiric Fangwing (Mob PortalViz_Area12) -->
+		<spawn npc_id="224416" respawn_time="295">
+			<spot h="88" x="477.7708" y="503.6426" z="185.4886"/>
+		</spawn>
+		<!-- Adma Grotto Venemous Cellatu (Mob PortalViz_Area44) -->
+		<spawn npc_id="224417" respawn_time="295">
+			<spot h="101" x="628.4774" y="471.3827" z="190.526"/>
+		</spawn>
+		<!-- Adma Grotto Cellatu (Mob PortalViz_Area76) -->
+		<spawn npc_id="224418" respawn_time="295">
+			<spot h="114" x="235.5016" y="636.8679" z="159.2237"/>
+		</spawn>
+		<!-- Adma Banshee Sweeper (Mob PortalViz_Area58) -->
+		<spawn npc_id="224419" respawn_time="295">
+			<spot h="7" x="323.8498" y="684.3834" z="174.046"/>
+		</spawn>
+		<!-- Adma Chief Maid Miladi (Boss PortalViz_Area61) -->
+		<spawn npc_id="224434">
+			<spot h="100" x="616.2145" y="710.6019" z="167.7844"/>
+		</spawn>
+		<!-- Adma Temptress Servant (Mob PortalViz_Area5) -->
+		<spawn npc_id="224421" respawn_time="295">
+			<spot h="33" x="446.6313" y="438.9027" z="185.4886"/>
+		</spawn>
+		<!-- Adma Lich Retainer (Mob PortalViz_Area25) -->
+		<spawn npc_id="224422" respawn_time="295">
+			<spot h="46" x="415.6981" y="764.1957" z="154.2860"/>
+		</spawn>
+		<!-- Adma Ravenous Vampire (Mob PortalViz_Area49) -->
+		<spawn npc_id="224423" respawn_time="295">
+			<spot h="59" x="587.9152" y="619.7429" z="187.0774"/>
+		</spawn>
+		<!-- Adma Temptress Barmaid (Mob PortalViz_Area29) -->
+		<spawn npc_id="224424" respawn_time="295">
+			<spot h="72" x="571.7150" y="784.8734" z="188.5009"/>
+		</spawn>
+		<!-- Adma Gravenight Templar Guardian (Mob PortalViz_Area16) -->
+		<spawn npc_id="224425" respawn_time="295">
+			<spot h="85" x="440.9522" y="625.2134" z="159.3427"/>
+		</spawn>
+		<!-- Adma Unfest Watch Templar (Mob PortalViz_Area38) -->
+		<spawn npc_id="224426" respawn_time="295">
+			<spot h="98" x="324.9374" y="578.3091" z="173.473"/>
+		</spawn>
+		<!-- Adma Bloodthirster (Boss PortalViz_Area47) -->
+		<spawn npc_id="224435">
+			<spot h="99" x="649.9610" y="440.3311" z="180.1948"/>
+		</spawn>
+		<!-- Adma Banshee Maid (Mob PortalViz_Area78) -->
+		<spawn npc_id="224428" respawn_time="295">
+			<spot h="4" x="291.3513" y="606.3210" z="168.0252"/>
+		</spawn>
+		<!-- Adma Banshee Cook (Mob PortalViz_Area9) -->
+		<spawn npc_id="224429" respawn_time="295">
+			<spot h="17" x="415.1964" y="488.8868" z="185.4886"/>
+		</spawn>
+		<!-- Adma Vampire Nobleman (Mob PortalViz_Area75) -->
+		<spawn npc_id="224430" respawn_time="295">
+			<spot h="30" x="562.4379" y="304.0354" z="174.7431"/>
+		</spawn>
+		<!-- Adma Vampire Noblewoman (Mob PortalViz_Area63) -->
+		<spawn npc_id="224431" respawn_time="295">
+			<spot h="43" x="286.8819" y="682.9435" z="161.112"/>
+		</spawn>
+		<!-- Mutant Adma Fattened Bloodwing (Mob PortalViz_Area7) -->
+		<spawn npc_id="224441" respawn_time="295">
+			<spot h="56" x="501.3132" y="372.5029" z="181.4935"/>
+		</spawn>
+		<!-- Mutant Adma Depot Worker (Mob PortalViz_Area69) -->
+		<spawn npc_id="224442" respawn_time="295">
+			<spot h="69" x="520.7781" y="806.9473" z="169.4579"/>
+		</spawn>
+		<!-- Adma Steward Gutorum (Boss PortalViz_Area42) -->
+		<spawn npc_id="224436">
+			<spot h="98" x="559.1292" y="372.0382" z="174.7431"/>
+		</spawn>
+		<!-- Mutant Adma Banshee Peon (Mob PortalViz_Area27) -->
+		<spawn npc_id="224444" respawn_time="295">
+			<spot h="95" x="553.9293" y="748.0897" z="169.9090"/>
+		</spawn>
+		<!-- Mutant Adma Banshee Handmaid (Mob PortalViz_Area74) -->
+		<spawn npc_id="224445" respawn_time="295">
+			<spot h="108" x="376.8357" y="819.2827" z="164.7329"/>
+		</spawn>
+		<!-- Mutant Adma Banshee Maidservant (Mob PortalViz_Area39) -->
+		<spawn npc_id="224446" respawn_time="295">
+			<spot h="1" x="275.4316" y="532.3795" z="173.2042"/>
+		</spawn>
+		<!-- Mutant Adma Nanny Temptress (Mob PortalViz_Area26) -->
+		<spawn npc_id="224447" respawn_time="295">
+			<spot h="14" x="503.4459" y="776.4116" z="159.5503"/>
+		</spawn>
+		<!-- Mutant Adma Lean Bloodwing (Mob PortalViz_Area71) -->
+		<spawn npc_id="224448" respawn_time="295">
+			<spot h="27" x="523.1349" y="751.1542" z="169.4579"/>
+		</spawn>
+		<!-- Mutant Adma Hostler (Mob PortalViz_Area41) -->
+		<spawn npc_id="224449" respawn_time="295">
+			<spot h="40" x="371.0899" y="304.7390" z="163.3101"/>
+		</spawn>
+		<!-- Young Princess Karemiwen (Boss PortalViz_Area68) -->
+		<spawn npc_id="224437">
+			<spot h="97" x="517.0472" y="863.9129" z="164.0895"/>
+		</spawn>
+		<!-- Mutant Adma Lich Overseer (Mob PortalViz_Area13) -->
+		<spawn npc_id="224451" respawn_time="295">
+			<spot h="66" x="610.0714" y="514.8694" z="184.9430"/>
+		</spawn>
+		<!-- Mutant Adma Sewer Bloodwing (Mob PortalViz_Area53) -->
+		<spawn npc_id="224452" respawn_time="295">
+			<spot h="79" x="547.2651" y="509.3857" z="189.2261"/>
+		</spawn>
+		<!-- Mutant Adma Bloodwing (Mob PortalViz_Area1) -->
+		<spawn npc_id="224453" respawn_time="295">
+			<spot h="92" x="483.5201" y="305.1448" z="164.4455"/>
+		</spawn>
+		<!-- Mutant Adma Polluted Mudthorn (Mob PortalViz_Area35) -->
+		<spawn npc_id="224454" respawn_time="295">
+			<spot h="105" x="356.6440" y="457.1946" z="190.385"/>
+		</spawn>
+		<!-- Mutant Adma Stinky Mudthorn (Mob PortalViz_Area62) -->
+		<spawn npc_id="224455" respawn_time="295">
+			<spot h="118" x="271.5687" y="723.8185" z="159.2237"/>
+		</spawn>
+		<!-- Mutant Adma Venemous Vampiric Fangwing (Mob PortalViz_Area10) -->
+		<spawn npc_id="224456" respawn_time="295">
+			<spot h="11" x="349.8976" y="371.4760" z="179.6702"/>
+		</spawn>
+		<!-- Frigid Lord Lannok (Boss PortalViz_Area54) -->
+		<spawn npc_id="224438">
+			<spot h="96" x="525.2815" y="533.9623" z="190.519"/>
+		</spawn>
+		<!-- Mutant Adma Grotto Venemous Cellatu (Mob PortalViz_Area20) -->
+		<spawn npc_id="224458" respawn_time="295">
+			<spot h="37" x="523.5566" y="691.4994" z="160.4684"/>
+		</spawn>
+		<!-- Mutant Adma Grotto Cellatu (Mob PortalViz_Area24) -->
+		<spawn npc_id="224459" respawn_time="295">
+			<spot h="50" x="412.9229" y="730.0060" z="154.2860"/>
+		</spawn>
+		<!-- Mutant Adma Banshee Sweeper (Mob PortalViz_Area45) -->
+		<spawn npc_id="224460" respawn_time="295">
+			<spot h="63" x="591.7761" y="315.7052" z="174.7431"/>
+		</spawn>
+		<!-- Mutant Adma Banshee Maid (Mob PortalViz_Area77) -->
+		<spawn npc_id="224461" respawn_time="295">
+			<spot h="76" x="178.2703" y="624.1318" z="163.448"/>
+		</spawn>
+		<!-- Mutant Adma Temptress Servant (Mob PortalViz_Area59) -->
+		<spawn npc_id="224462" respawn_time="295">
+			<spot h="89" x="586.6943" y="709.6535" z="170.7250"/>
+		</spawn>
+		<!-- Mutant Adma Lich Retainer (Mob PortalViz_Area34) -->
+		<spawn npc_id="224463" respawn_time="295">
+			<spot h="102" x="419.5281" y="407.5077" z="185.4886"/>
+		</spawn>
+	</spawn_map>
+</spawns>

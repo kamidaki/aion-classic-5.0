@@ -21,8 +21,8 @@ public class _29053ExpertExpertofConstruction extends AbstractQuestHandler {
 
 	@Override
 	public void register() {
-		qe.registerQuestNpc(798452).addOnQuestStart(questId);
-		qe.registerQuestNpc(798452).addOnTalkEvent(questId);
+		qe.registerQuestNpc(204050).addOnQuestStart(questId);
+		qe.registerQuestNpc(204050).addOnTalkEvent(questId);
 	}
 
 	@Override
@@ -37,7 +37,7 @@ public class _29053ExpertExpertofConstruction extends AbstractQuestHandler {
 		}
 
 		if (qs == null || qs.isStartable()) {
-			if (targetId == 798452) {
+			if (targetId == 204050) {
 				if (dialogActionId == QUEST_SELECT)
 					return sendQuestDialog(env, 1011);
 				else
@@ -45,7 +45,7 @@ public class _29053ExpertExpertofConstruction extends AbstractQuestHandler {
 			}
 		} else if (qs.getStatus() == QuestStatus.START) {
 			switch (targetId) {
-				case 798452:
+				case 204050:
 					switch (dialogActionId) {
 						case QUEST_SELECT: {
 							return sendQuestDialog(env, 2375);
@@ -60,7 +60,7 @@ public class _29053ExpertExpertofConstruction extends AbstractQuestHandler {
 					}
 			}
 		} else if (qs.getStatus() == QuestStatus.REWARD) {
-			if (targetId == 798452) {
+			if (targetId == 204050) {
 				return sendQuestEndDialog(env);
 			}
 		}

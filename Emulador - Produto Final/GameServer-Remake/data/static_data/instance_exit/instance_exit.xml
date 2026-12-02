@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <instance_exits xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="instance_exit.xsd">
 	<instance_exit instance_id="300110000" exit_world="400010000" race="ELYOS" x="2867.418" y="1041.6997" z="1528.1271" h="73" />
 	<instance_exit instance_id="300110000" exit_world="400010000" race="ASMODIANS" x="1079.1681" y="2829.6619" z="1636.4817" h="44" />
@@ -161,4 +161,15 @@
 	<instance_exit instance_id="330040000" exit_world="120010000" race="ASMODIANS" x="1400.9032" y="1379.0837" z="208.1336" h="30" />
 	<instance_exit instance_id="800050000" exit_world="110010000" race="ELYOS" x="1444.5857" y="1511.3572" z="573.0719" h="60" />
 	<instance_exit instance_id="800050000" exit_world="120010000" race="ASMODIANS" x="1400.9032" y="1379.0837" z="208.1336" h="30" />
+	<instance_exit instance_id="300010000" exit_world="110010000" race="ELYOS" x="1480.3934" y="1696.7974" z="575.0600" h="30" />
+	<instance_exit instance_id="300010000" exit_world="120010000" race="ASMODIANS" x="1400.9032" y="1379.0837" z="208.1336" h="30" />
+	<instance_exit instance_id="300020000" exit_world="110010000" race="ELYOS" x="1480.3934" y="1696.7974" z="575.0600" h="30" />
+	<instance_exit instance_id="300020000" exit_world="120010000" race="ASMODIANS" x="1400.9032" y="1379.0837" z="208.1336" h="30" />
+	<instance_exit instance_id="300260000" exit_world="110010000" race="ELYOS" x="1480.3934" y="1696.7974" z="575.0600" h="30" />
+	<instance_exit instance_id="300260000" exit_world="120010000" race="ASMODIANS" x="1400.9032" y="1379.0837" z="208.1336" h="30" />
+	<instance_exit instance_id="300270000" exit_world="110010000" race="ELYOS" x="1480.3934" y="1696.7974" z="575.0600" h="30" />
+	<instance_exit instance_id="300270000" exit_world="120010000" race="ASMODIANS" x="1400.9032" y="1379.0837" z="208.1336" h="30" />
+	<instance_exit instance_id="300310000" exit_world="110010000" race="ELYOS" x="1480.3934" y="1696.7974" z="575.0600" h="30" />
+	<instance_exit instance_id="300310000" exit_world="120010000" race="ASMODIANS" x="1400.9032" y="1379.0837" z="208.1336" h="30" />
+	<instance_exit instance_id="320060000" exit_world="110010000" race="ELYOS" x="1480.3934" y="1696.7974" z="575.0600" h="30" />
 </instance_exits>

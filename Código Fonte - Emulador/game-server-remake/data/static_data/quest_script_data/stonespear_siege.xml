@@ -12,12 +12,12 @@
 	-->
 	
 	<!-- MONSTER HUNT -->
-	<monster_hunt id="17160" end_npc_ids="804699"/>
-	<monster_hunt id="17161" end_npc_ids="804699"/>
-	<monster_hunt id="27160" end_npc_ids="804719"/>
-	<monster_hunt id="27161" end_npc_ids="804719"/>
+	<monster_hunt id="17160" end_npc_ids="203700"/>
+	<monster_hunt id="17161" end_npc_ids="203700"/>
+	<monster_hunt id="27160" end_npc_ids="204050"/>
+	<monster_hunt id="27161" end_npc_ids="204050"/>
 	
 	<!-- KILL IN WORLD -->
-	<kill_in_world id="17162" worlds="210070000 220080000" amount="6" end_npc_ids="804699" level_diff="5"/>
-	<kill_in_world id="27162" worlds="210070000 220080000" amount="6" end_npc_ids="804719" level_diff="5"/>
+	<kill_in_world id="17162" worlds="210070000 220080000" amount="6" end_npc_ids="203700" level_diff="5"/>
+	<kill_in_world id="27162" worlds="210070000 220080000" amount="6" end_npc_ids="204050" level_diff="5"/>
 </quest_scripts>

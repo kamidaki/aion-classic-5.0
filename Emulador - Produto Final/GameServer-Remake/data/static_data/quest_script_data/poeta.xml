@@ -124,7 +124,7 @@
 	<item_collecting id="1129" start_npc_ids="203085" end_npc_ids="203067"/>
 	<item_collecting id="1206" start_npc_ids="203059"/>
 	<item_collecting id="1207" start_npc_ids="203082" end_npc_ids="203085"/>
-	<item_collecting id="80158" start_npc_ids="830533"/>
+	<item_collecting id="80158" start_npc_ids="203067"/>
 	
 	<!-- HUNTING QUESTS -->
 	<monster_hunt id="1102" start_npc_ids="203057"/>

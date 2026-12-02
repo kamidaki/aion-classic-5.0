@@ -17,8 +17,8 @@ public class _80291DurableDaevanionWeapon extends AbstractQuestHandler {
 
 	@Override
 	public void register() {
-		qe.registerQuestNpc(831384).addOnQuestStart(questId);
-		qe.registerQuestNpc(831384).addOnTalkEvent(questId);
+		qe.registerQuestNpc(801842).addOnQuestStart(questId);
+		qe.registerQuestNpc(801842).addOnTalkEvent(questId);
 	}
 
 	@Override
@@ -31,7 +31,7 @@ public class _80291DurableDaevanionWeapon extends AbstractQuestHandler {
 		QuestState qs = player.getQuestStateList().getQuestState(questId);
 
 		if (qs == null || qs.isStartable()) {
-			if (targetId == 831384) {
+			if (targetId == 801842) {
 				if (env.getDialogActionId() == QUEST_SELECT) {
 					int plate = player.getEquipment().itemSetPartsEquipped(299);
 					int chain = player.getEquipment().itemSetPartsEquipped(298);
@@ -54,7 +54,7 @@ public class _80291DurableDaevanionWeapon extends AbstractQuestHandler {
 		int var = qs.getQuestVarById(0);
 
 		if (qs.getStatus() == QuestStatus.START) {
-			if (targetId == 831384) {
+			if (targetId == 801842) {
 				switch (env.getDialogActionId()) {
 					case QUEST_SELECT:
 						if (var == 0)
@@ -72,7 +72,7 @@ public class _80291DurableDaevanionWeapon extends AbstractQuestHandler {
 			}
 			return false;
 		} else if (qs.getStatus() == QuestStatus.REWARD) {
-			if (targetId == 831384) {
+			if (targetId == 801842) {
 				return sendQuestEndDialog(env);
 			}
 			return false;

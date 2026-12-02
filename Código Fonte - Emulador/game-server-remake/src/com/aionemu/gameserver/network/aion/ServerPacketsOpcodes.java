@@ -372,6 +372,14 @@ public class ServerPacketsOpcodes {
 		addPacketOpcode(0x1E5, SM_DAEVAPASS_SYNC.class); // [Unified Daeva Pass DB Tables & Bilingual L10n Sync] (0x01E5 / Wire 0x027D)
 	}
 
+	public static boolean hasOpcode(Class<? extends AionServerPacket> packetClass) {
+		for (Class<?> c = packetClass; c != null && c != Object.class; c = c.getSuperclass()) {
+			if (opcodes.containsKey(c))
+				return true;
+		}
+		return false;
+	}
+
 	static int getOpcode(Class<? extends AionServerPacket> packetClass) {
 		Integer opcode = opcodes.get(packetClass);
 		if (opcode == null) {

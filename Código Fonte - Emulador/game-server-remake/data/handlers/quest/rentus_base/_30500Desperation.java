@@ -21,8 +21,8 @@ public class _30500Desperation extends AbstractQuestHandler {
 	public void register() {
 		qe.registerQuestNpc(205842).addOnQuestStart(questId);
 		qe.registerQuestNpc(205842).addOnTalkEvent(questId);
-		qe.registerQuestNpc(804879).addOnTalkEvent(questId);
-		qe.registerQuestNpc(799670).addOnTalkEvent(questId);
+		qe.registerQuestNpc(203700).addOnTalkEvent(questId);
+		qe.registerQuestNpc(203700).addOnTalkEvent(questId);
 	}
 
 	@Override
@@ -42,7 +42,7 @@ public class _30500Desperation extends AbstractQuestHandler {
 				}
 			}
 		} else if (qs.getStatus() == QuestStatus.START) {
-			if (targetId == 804879) {
+			if (targetId == 203700) {
 				switch (dialogActionId) {
 					case QUEST_SELECT:
 						return sendQuestDialog(env, 1352);
@@ -54,7 +54,7 @@ public class _30500Desperation extends AbstractQuestHandler {
 				}
 			}
 		} else if (qs.getStatus() == QuestStatus.REWARD) {
-			if (targetId == 799670) {
+			if (targetId == 203700) {
 				return sendQuestEndDialog(env);
 			}
 		}

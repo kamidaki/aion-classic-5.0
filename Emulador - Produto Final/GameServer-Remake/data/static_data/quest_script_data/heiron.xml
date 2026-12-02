@@ -435,7 +435,7 @@
 	<item_collecting id="18646" start_npc_ids="205232"/>
 	<item_collecting id="18647" start_npc_ids="205232"/>
 	<item_collecting id="80004" start_npc_ids="799776"/>
-	<item_collecting id="80138" start_npc_ids="830243"/>
+	<item_collecting id="80138" start_npc_ids="203098"/>
 	
 	<!-- ITEM ORDERS QUESTS -->
 	<item_order id="1514" talk_npc_id1="204582" talk_npc_id2="204505" end_npc_id="203831"/>
@@ -519,7 +519,7 @@
 	<monster_hunt id="18605" start_npc_ids="205230"/>
 	<monster_hunt id="18606" start_npc_ids="205231"/>
 	<monster_hunt id="18617" start_npc_ids="205230"/>
-	<monster_hunt id="80215" start_npc_ids="831024"/>
+	<monster_hunt id="80215" start_npc_ids="801843"/>
 	
 	<!-- KILL IN WORLD -->
 	<kill_in_world id="39021" end_npc_ids="204500" worlds="210040000" amount="5" invasion_world="210040000"/>

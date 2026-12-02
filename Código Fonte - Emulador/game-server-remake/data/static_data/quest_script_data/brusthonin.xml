@@ -183,7 +183,7 @@
 	<item_collecting id="4105" start_npc_ids="205146"/>
 	<item_collecting id="4113" start_npc_ids="205148"/>
 	<item_collecting id="4114" start_npc_ids="205148"/>
-	<item_collecting id="80148" start_npc_ids="830244"/>
+	<item_collecting id="80148" start_npc_ids="203557"/>
 	
 	<!-- HUNTING QUESTS -->
 	<monster_hunt id="4003" start_npc_ids="205131"/>

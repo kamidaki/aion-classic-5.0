@@ -34,7 +34,7 @@ public class _2394ADyingWish extends AbstractQuestHandler {
 		qe.registerQuestNpc(204343).addOnQuestStart(questId);
 		qe.registerQuestNpc(204343).addOnTalkEvent(questId);
 		qe.registerQuestNpc(204381).addOnTalkEvent(questId);
-		qe.registerQuestNpc(701147).addOnTalkEvent(questId);
+		qe.registerQuestNpc(204301).addOnTalkEvent(questId);
 		qe.registerQuestItem(182204130, questId);
 		qe.registerAddOnLostTargetEvent(questId);
 		qe.registerAddOnReachTargetEvent(questId);

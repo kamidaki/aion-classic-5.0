@@ -19,24 +19,24 @@ public class _80341EventAHallowedEve extends AbstractQuestHandler {
 
 	@Override
 	public void register() {
-		qe.registerQuestNpc(831709).addOnQuestStart(questId);
-		qe.registerQuestNpc(831710).addOnQuestStart(questId);
-		qe.registerQuestNpc(831711).addOnQuestStart(questId);
-		qe.registerQuestNpc(831712).addOnQuestStart(questId);
-		qe.registerQuestNpc(831713).addOnQuestStart(questId);
-		qe.registerQuestNpc(831714).addOnQuestStart(questId);
-		qe.registerQuestNpc(831715).addOnQuestStart(questId);
-		qe.registerQuestNpc(831716).addOnQuestStart(questId);
-		qe.registerQuestNpc(831717).addOnQuestStart(questId);
-		qe.registerQuestNpc(831709).addOnTalkEvent(questId);
-		qe.registerQuestNpc(831710).addOnTalkEvent(questId);
-		qe.registerQuestNpc(831711).addOnTalkEvent(questId);
-		qe.registerQuestNpc(831712).addOnTalkEvent(questId);
-		qe.registerQuestNpc(831713).addOnTalkEvent(questId);
-		qe.registerQuestNpc(831714).addOnTalkEvent(questId);
-		qe.registerQuestNpc(831715).addOnTalkEvent(questId);
-		qe.registerQuestNpc(831716).addOnTalkEvent(questId);
-		qe.registerQuestNpc(831717).addOnTalkEvent(questId);
+		qe.registerQuestNpc(801843).addOnQuestStart(questId);
+		qe.registerQuestNpc(801843).addOnQuestStart(questId);
+		qe.registerQuestNpc(801843).addOnQuestStart(questId);
+		qe.registerQuestNpc(801843).addOnQuestStart(questId);
+		qe.registerQuestNpc(801843).addOnQuestStart(questId);
+		qe.registerQuestNpc(801843).addOnQuestStart(questId);
+		qe.registerQuestNpc(801843).addOnQuestStart(questId);
+		qe.registerQuestNpc(801843).addOnQuestStart(questId);
+		qe.registerQuestNpc(801843).addOnQuestStart(questId);
+		qe.registerQuestNpc(801843).addOnTalkEvent(questId);
+		qe.registerQuestNpc(801843).addOnTalkEvent(questId);
+		qe.registerQuestNpc(801843).addOnTalkEvent(questId);
+		qe.registerQuestNpc(801843).addOnTalkEvent(questId);
+		qe.registerQuestNpc(801843).addOnTalkEvent(questId);
+		qe.registerQuestNpc(801843).addOnTalkEvent(questId);
+		qe.registerQuestNpc(801843).addOnTalkEvent(questId);
+		qe.registerQuestNpc(801843).addOnTalkEvent(questId);
+		qe.registerQuestNpc(801843).addOnTalkEvent(questId);
 	}
 
 	@Override
@@ -45,8 +45,8 @@ public class _80341EventAHallowedEve extends AbstractQuestHandler {
 		QuestState qs = player.getQuestStateList().getQuestState(questId);
 		int dialogActionId = env.getDialogActionId();
 		int targetId = env.getTargetId();
-		boolean isTargetValidQuestNpc = targetId == 831709 || targetId == 831710 || targetId == 831711 || targetId == 831712 || targetId == 831713
-			|| targetId == 831714 || targetId == 831715 || targetId == 831716 || targetId == 831717;
+		boolean isTargetValidQuestNpc = targetId == 801843 || targetId == 801843 || targetId == 801843 || targetId == 801843 || targetId == 801843
+			|| targetId == 801843 || targetId == 801843 || targetId == 801843 || targetId == 801843;
 
 		if (qs == null || qs.isStartable()) {
 			if (isTargetValidQuestNpc) {

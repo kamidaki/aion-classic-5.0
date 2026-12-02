@@ -354,7 +354,7 @@
 	<report_to id="19073" start_npc_ids="801213" end_npc_ids="801215"/>
 	<report_to id="19076" start_npc_ids="801214" end_npc_ids="801216"/>
 	<report_to id="19077" start_npc_ids="801215" end_npc_ids="801217"/>
-	<report_to id="80268" start_npc_ids="831171" end_npc_ids="831172"/>
+	<report_to id="80268" start_npc_ids="801842" end_npc_ids="801842"/>
 	<report_to id="80545" start_npc_ids="831999"/>
 	<report_to id="80546" start_npc_ids="831999"/>
 	<report_to id="80547" start_npc_ids="832008" end_npc_ids="831999"/>
@@ -473,13 +473,13 @@
 	<item_collecting id="3975" start_npc_ids="798321"/>
 	<item_collecting id="9548" start_npc_ids="798301"/>
 	<item_collecting id="9549" start_npc_ids="798301"/>
-	<item_collecting id="9562" start_npc_ids="831924"/>
-	<item_collecting id="9563" start_npc_ids="831924"/>
-	<item_collecting id="9564" start_npc_ids="831926"/>
-	<item_collecting id="9565" start_npc_ids="831926"/>
+	<item_collecting id="9562" start_npc_ids="801842"/>
+	<item_collecting id="9563" start_npc_ids="801842"/>
+	<item_collecting id="9564" start_npc_ids="801842"/>
+	<item_collecting id="9565" start_npc_ids="801842"/>
 	<item_collecting id="19042" start_npc_ids="798322"/>
 	<item_collecting id="19043" start_npc_ids="798444"/>
-	<item_collecting id="19054" start_npc_ids="798450"/>
+	<item_collecting id="19054" start_npc_ids="203700"/>
 	<item_collecting id="80012" start_npc_ids="799767"/>
 	<item_collecting id="80022" start_npc_ids="799762"/>
 	<item_collecting id="80023" start_npc_ids="799762"/>
@@ -543,21 +543,21 @@
 	<crafting_rewards id="3952" start_npc_id="203784" end_npc_id="203700" skill_id="40001" level_reward="400"/>
 	<crafting_rewards id="3955" start_npc_id="203786" end_npc_id="203700" skill_id="40007" level_reward="400"/>
 	<crafting_rewards id="3958" start_npc_id="203793" end_npc_id="203700" skill_id="40004" level_reward="400"/>
-	<crafting_rewards id="19056" start_npc_id="798450" end_npc_id="203700" skill_id="40010" level_reward="400"/>
+	<crafting_rewards id="19056" start_npc_id="203700" end_npc_id="203700" skill_id="40010" level_reward="400"/>
 	<crafting_rewards id="1941" start_npc_id="203788" end_npc_id="203700" movie="93" skill_id="40002" level_reward="400"/>
 	<crafting_rewards id="1942" start_npc_id="203790" end_npc_id="203700" movie="94" skill_id="40003" level_reward="400"/>
 	<crafting_rewards id="1943" start_npc_id="203792" end_npc_id="203700" movie="95" skill_id="40008" level_reward="400"/>
 	<crafting_rewards id="1944" start_npc_id="203784" end_npc_id="203700" movie="96" skill_id="40001" level_reward="400"/>
 	<crafting_rewards id="1945" start_npc_id="203786" end_npc_id="203700" movie="97" skill_id="40007" level_reward="400"/>
 	<crafting_rewards id="1946" start_npc_id="203793" end_npc_id="203700" movie="98" skill_id="40004" level_reward="400"/>
-	<crafting_rewards id="19050" start_npc_id="798450" end_npc_id="203700" movie="115" skill_id="40010" level_reward="400"/>
+	<crafting_rewards id="19050" start_npc_id="203700" end_npc_id="203700" movie="115" skill_id="40010" level_reward="400"/>
 	<crafting_rewards id="19009" start_npc_id="203788" end_npc_id="798600" movie="109" skill_id="40002" level_reward="500"/>
 	<crafting_rewards id="19015" start_npc_id="203790" end_npc_id="798600" movie="110" skill_id="40003" level_reward="500"/>
 	<crafting_rewards id="19021" start_npc_id="203793" end_npc_id="798600" movie="114" skill_id="40004" level_reward="500"/>
 	<crafting_rewards id="19027" start_npc_id="203792" end_npc_id="798600" movie="111" skill_id="40008" level_reward="500"/>
 	<crafting_rewards id="19039" start_npc_id="203784" end_npc_id="798600" movie="112" skill_id="40001" level_reward="500"/>
 	<crafting_rewards id="19033" start_npc_id="203786" end_npc_id="798600" movie="113" skill_id="40007" level_reward="500"/>
-	<crafting_rewards id="19058" start_npc_id="798450" end_npc_id="798600" movie="116" skill_id="40010" level_reward="500"/>
+	<crafting_rewards id="19058" start_npc_id="203700" end_npc_id="798600" movie="116" skill_id="40010" level_reward="500"/>
 
 	<!-- HUNTING QUESTS -->
 	<monster_hunt id="1939" start_npc_ids="203703"/>

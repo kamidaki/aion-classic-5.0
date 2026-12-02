@@ -24,7 +24,7 @@ public class _80137EventSealTheWarpedRift extends AbstractQuestHandler {
 
 	@Override
 	public void register() {
-		qe.registerQuestNpc(830245).addOnTalkEvent(questId);
+		qe.registerQuestNpc(203901).addOnTalkEvent(questId);
 		qe.registerOnBonusApply(questId, BonusType.RIFT);
 	}
 
@@ -42,7 +42,7 @@ public class _80137EventSealTheWarpedRift extends AbstractQuestHandler {
 		int var = qs.getQuestVarById(0);
 
 		if (qs.getStatus() == QuestStatus.START) {
-			if (env.getTargetId() == 830245) {
+			if (env.getTargetId() == 203901) {
 				switch (env.getDialogActionId()) {
 					case QUEST_SELECT:
 						if (var == 0)
@@ -54,7 +54,7 @@ public class _80137EventSealTheWarpedRift extends AbstractQuestHandler {
 				}
 			}
 		}
-		return sendQuestRewardDialog(env, 830245, 0);
+		return sendQuestRewardDialog(env, 203901, 0);
 	}
 
 	@Override

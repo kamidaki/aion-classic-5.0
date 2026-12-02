@@ -8401,7 +8401,7 @@
 		<rewards exp="3905">
 			<reward_item item_id="125001757" count="1" />
 		</rewards>
-		<rewards exp="4280">
+		<rewards exp="3905">
 			<reward_item item_id="123000864" count="1" />
 		</rewards>
 		<rewards gold="500" exp="3430" />
@@ -10531,7 +10531,7 @@
 			<reward_item item_id="141000002" count="100" />
 		</rewards>
 		<rewards gold="10000" exp="50000" />
-		<rewards gold="20000" exp="100000" />
+		<rewards gold="20000" exp="64755" />
 		<start_conditions>
 			<finished quest_id="2422" />
 		</start_conditions>
@@ -27183,25 +27183,25 @@
 	<quest id="9554" name_en="[Event] Lato's Blessing" name_pt="[Anômalo] Bênção de Lato" nameId="1112025" quest_zone="Verteron" minlevel_permitted="10" max_repeat_count="255" cannot_share="true" cannot_giveup="false" race_permitted="ELYOS" category="QUEST">
 		<rewards gold="10" exp="100" />
 		<rewards gold="100" exp="100" />
-		<rewards gold="1000" exp="100" />
+		<rewards gold="10" exp="100" />
 		<gender_permitted>MALE</gender_permitted>
 	</quest>
 	<quest id="9555" name_en="[Event] Fei's Blessing" name_pt="[Anômalo] Bênção de Fei" nameId="1112026" quest_zone="Verteron" minlevel_permitted="10" max_repeat_count="255" cannot_share="true" cannot_giveup="false" race_permitted="ELYOS" category="QUEST">
 		<rewards gold="10" exp="100" />
 		<rewards gold="100" exp="100" />
-		<rewards gold="1000" exp="100" />
+		<rewards gold="10" exp="100" />
 		<gender_permitted>FEMALE</gender_permitted>
 	</quest>
 	<quest id="9556" name_en="[Event] Ascension Blessings" name_pt="[Anômalo] Bênçãos de Ascensão" nameId="1112027" quest_zone="Altgard" minlevel_permitted="10" max_repeat_count="255" cannot_share="true" cannot_giveup="false" race_permitted="ASMODIANS" category="QUEST">
 		<rewards gold="10" exp="100" />
 		<rewards gold="100" exp="100" />
-		<rewards gold="1000" exp="100" />
+		<rewards gold="10" exp="100" />
 		<gender_permitted>MALE</gender_permitted>
 	</quest>
 	<quest id="9557" name_en="[Event] Yearning for the Sky" name_pt="[Anômalo] anseio pelo céu" nameId="1112028" quest_zone="Altgard" minlevel_permitted="10" max_repeat_count="255" cannot_share="true" cannot_giveup="false" race_permitted="ASMODIANS" category="QUEST">
 		<rewards gold="10" exp="100" />
 		<rewards gold="100" exp="100" />
-		<rewards gold="1000" exp="100" />
+		<rewards gold="10" exp="100" />
 		<gender_permitted>FEMALE</gender_permitted>
 	</quest>
 	<quest id="9558" name_en="[Event] Thirst for Invention!" name_pt="[Anômalo] sede de invenção!" nameId="1112029" quest_zone="Sanctum" minlevel_permitted="10" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="ELYOS" category="EVENT">
@@ -57792,7 +57792,7 @@
 	</quest>
 	<quest id="30155" name_en="Stone to Flesh" name_pt="Pedra para carne" nameId="1114276" quest_zone="Silentera Canyon" minlevel_permitted="99" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="ASMODIANS" category="QUEST">
 		<rewards exp="3119800" />
-		<rewards exp="3837600" />
+		<rewards exp="3119800" />
 		<start_conditions>
 			<finished quest_id="30154" />
 		</start_conditions>
@@ -81945,7 +81945,7 @@
 			<reward_item item_id="182500000" count="1200" />
 			<reward_item item_id="188057081" count="1" />
 		</rewards>
-		<rewards exp="30000000">
+		<rewards exp="20000000">
 			<reward_item item_id="182500000" count="1800" />
 			<reward_item item_id="188057081" count="1" />
 		</rewards>

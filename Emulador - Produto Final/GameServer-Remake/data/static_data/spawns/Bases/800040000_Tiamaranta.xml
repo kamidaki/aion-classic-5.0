@@ -1,8 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <spawns xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../spawns.xsd">
 	<spawn_map map_id="800040000">
-		<!-- Torres Watching Eye de Tiamaranta Mesa. x/y/z/heading/static_id lidos dos S_PUT_NPC oficiais 5.0.
-		     Gerado por 6 - Ferramentas/parsersXML/fix_50_tiamaranta_torres.py; nao editar a mao. -->
 		<base_spawn id="4401">
 			<occupier_template occupier="ELYOS">
 				<spawn handler="FLAG" npc_id="802298">
@@ -561,10 +559,10 @@
 				</spawn>
 				<spawn handler="SENTINEL" npc_id="274219" respawn_time="60">
 					<spot x="791.3207" y="2765.4753" z="265.7477" h="30" random_walk="23" />
-					<spot x="830.25" y="2782.5" z="260.9102" h="0" random_walk="23" />
+					<spot x="830.25" y="2782.5" z="260.9102" h="0" walker_id="E76D29AD6D7620EC011F1AA258A4C09B3113B22E" />
 				</spawn>
 				<spawn handler="SENTINEL" npc_id="274231" respawn_time="60">
-					<spot x="802.8435" y="2782.8828" z="338.9734" h="90" random_walk="8" />
+					<spot x="802.8435" y="2782.8828" z="338.9734" h="90" walker_id="95B83B5439FD4FB8B4C51CFE095B93EAC5FF977E" />
 				</spawn>
 			</occupier_template>
 			<occupier_template occupier="ASMODIANS">

@@ -19,8 +19,8 @@ public class _80330TransformWithTheMagicCane extends AbstractQuestHandler {
 
 	@Override
 	public void register() {
-		qe.registerQuestNpc(831527).addOnQuestStart(questId);
-		qe.registerQuestNpc(831527).addOnTalkEvent(questId);
+		qe.registerQuestNpc(801842).addOnQuestStart(questId);
+		qe.registerQuestNpc(801842).addOnTalkEvent(questId);
 	}
 
 	@Override
@@ -31,7 +31,7 @@ public class _80330TransformWithTheMagicCane extends AbstractQuestHandler {
 		int targetId = env.getTargetId();
 
 		if (qs == null || qs.isStartable()) {
-			if (targetId == 831527) {
+			if (targetId == 801842) {
 				switch (dialogActionId) {
 					case QUEST_SELECT:
 						return sendQuestDialog(env, 1011);
@@ -41,7 +41,7 @@ public class _80330TransformWithTheMagicCane extends AbstractQuestHandler {
 				}
 			}
 		} else if (qs.getStatus() == QuestStatus.START) {
-			if (targetId == 831527)
+			if (targetId == 801842)
 				switch (dialogActionId) {
 					case QUEST_SELECT:
 					case SELECT_QUEST_REWARD:
@@ -49,7 +49,7 @@ public class _80330TransformWithTheMagicCane extends AbstractQuestHandler {
 						return sendQuestDialog(env, 5);
 				}
 		} else if (qs.getStatus() == QuestStatus.REWARD) {
-			if (targetId == 831527)
+			if (targetId == 801842)
 				return sendQuestEndDialog(env);
 		}
 		return false;
