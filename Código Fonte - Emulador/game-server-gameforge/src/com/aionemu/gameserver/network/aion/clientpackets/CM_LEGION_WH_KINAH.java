@@ -34,8 +34,12 @@ public class CM_LEGION_WH_KINAH extends AionClientPacket {
 	@Override
 	protected void runImpl() {
 		Player activePlayer = getConnection().getActivePlayer();
+		if (activePlayer == null || amount <= 0)
+			return;
 		LegionMember legionMember = activePlayer.getLegionMember();
-		if (legionMember == null)
+		if (legionMember == null || legionMember.getLegion() == null)
+			return;
+		if (legionMember.getLegion().getLegionWarehouse().getCurrentUser() != activePlayer.getObjectId())
 			return;
 		switch (actionType) {
 			case 0:

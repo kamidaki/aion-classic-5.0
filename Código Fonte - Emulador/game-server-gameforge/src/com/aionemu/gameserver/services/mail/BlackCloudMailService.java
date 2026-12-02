@@ -12,6 +12,7 @@ import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.items.storage.Storage;
 import com.aionemu.gameserver.model.templates.item.ItemTemplate;
 import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_NPSHOP_GOODS_CHANGE;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_NPSHOP_GOODS_COUNT;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_NPSHOP_GOODS_LIST;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_NPSHOP_GOODS_RECV;
@@ -128,6 +129,7 @@ public final class BlackCloudMailService {
 		Player online = findInWorld(accountId);
 		if (online != null) {
 			PacketSendUtility.sendPacket(online, SM_SYSTEM_MESSAGE.STR_POSTMAN_NOTIFY_CASH());
+			PacketSendUtility.sendPacket(online, new SM_NPSHOP_GOODS_CHANGE(SM_NPSHOP_GOODS_CHANGE.TYPE_ADDED));
 			sendGoodsCount(online);
 		}
 		return goodsId;

@@ -17,6 +17,9 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 public class PetitionService {
 
 	private static final Logger log = LoggerFactory.getLogger(PetitionService.class);
+	private static final int MAX_TITLE_LENGTH = 64;
+	private static final int MAX_CONTENT_LENGTH = 512;
+	private static final int MAX_ACTIVE_PETITIONS = 2000;
 
 	public record PetitionEntry(int id, int playerObjId, int subType, String title, String content, long createdAt) {
 	}
@@ -43,10 +46,23 @@ public class PetitionService {
 			sendStatus(player);
 			return;
 		}
-		// Action 1 (or default): register/update petition
-		String safeTitle = title != null && !title.isBlank() ? title.trim() : "Petition";
-		String safeContent = content != null ? content.trim() : "";
+		if (action != 1) {
+			return;
+		}
+		// Action 1: register/update petition
 		PetitionEntry existing = petitionsByPlayer.get(player.getObjectId());
+		if (existing == null && petitionsByPlayer.size() >= MAX_ACTIVE_PETITIONS) {
+			sendStatus(player);
+			return;
+		}
+		String safeTitle = title != null && !title.isBlank() ? title.trim() : "Petition";
+		if (safeTitle.length() > MAX_TITLE_LENGTH) {
+			safeTitle = safeTitle.substring(0, MAX_TITLE_LENGTH);
+		}
+		String safeContent = content != null ? content.trim() : "";
+		if (safeContent.length() > MAX_CONTENT_LENGTH) {
+			safeContent = safeContent.substring(0, MAX_CONTENT_LENGTH);
+		}
 		int petitionId = existing != null ? existing.id() : idGenerator.getAndIncrement();
 		PetitionEntry entry = new PetitionEntry(petitionId, player.getObjectId(), subType, safeTitle, safeContent, System.currentTimeMillis());
 		petitionsByPlayer.put(player.getObjectId(), entry);

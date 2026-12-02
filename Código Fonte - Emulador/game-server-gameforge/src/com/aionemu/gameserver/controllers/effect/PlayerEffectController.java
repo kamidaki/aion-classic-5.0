@@ -86,14 +86,27 @@ public class PlayerEffectController extends EffectController {
 		if (effect == null) {
 			return;
 		}
-		boolean added;
+		boolean sendAdd = false;
 		synchronized (maintainEffects) {
 			if (maintainEffects.contains(effect)) {
 				return;
 			}
-			added = maintainEffects.add(effect);
+			int skillId = effect.getSkillId();
+			int existingIdx = -1;
+			for (int i = 0; i < maintainEffects.size(); i++) {
+				if (maintainEffects.get(i).getSkillId() == skillId) {
+					existingIdx = i;
+					break;
+				}
+			}
+			if (existingIdx >= 0) {
+				maintainEffects.set(existingIdx, effect);
+			} else {
+				maintainEffects.add(effect);
+				sendAdd = true;
+			}
 		}
-		if (added) {
+		if (sendAdd) {
 			PacketSendUtility.sendPacket(getOwner(), new SM_ADD_MAINTAIN_SKILL(effect.getSkillId()));
 		}
 	}
@@ -255,6 +268,7 @@ public class PlayerEffectController extends EffectController {
 
 	@Override
 	public void removeAllEffects() {
+		endAllMaintainEffects(true);
 		super.removeAllEffects();
 		synchronized (cumulativeResistInfo) {
 			cumulativeResistInfo.clear();

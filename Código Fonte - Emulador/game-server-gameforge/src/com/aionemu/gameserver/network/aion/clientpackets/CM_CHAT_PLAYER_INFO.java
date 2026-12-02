@@ -28,12 +28,16 @@ public class CM_CHAT_PLAYER_INFO extends AionClientPacket {
 
 	@Override
 	protected void runImpl() {
+		Player activePlayer = getConnection().getActivePlayer();
+		if (activePlayer == null || playerName == null || playerName.isBlank()) {
+			return;
+		}
 		Player target = World.getInstance().getPlayer(ChatUtil.getRealCharName(playerName));
-		if (target == null) {
+		if (target == null || (!activePlayer.isStaff() && (target.getRace() != activePlayer.getRace() || target.isInAnyHide()))) {
 			sendPacket(SM_SYSTEM_MESSAGE.STR_NO_SUCH_USER(playerName));
 			return;
 		}
-		if (!getConnection().getActivePlayer().getKnownList().knows(target))
+		if (!activePlayer.getKnownList().knows(target))
 			sendPacket(new SM_CHAT_WINDOW(target, false));
 	}
 }

@@ -23,21 +23,30 @@ public class CM_LEGION_UPLOAD_EMBLEM extends AionClientPacket {
 		super(opcode, validStates);
 	}
 
+	private static final int MAX_CHUNK_SIZE = 65536;
+
 	@Override
 	protected void readImpl() {
 		size = readD();
-		data = new byte[size];
+		if (size <= 0 || size > MAX_CHUNK_SIZE || size > getRemainingBytes()) {
+			size = 0;
+			data = null;
+			if (getRemainingBytes() > 0) {
+				readB(getRemainingBytes());
+			}
+			return;
+		}
 		data = readB(size);
 	}
 
 	@Override
 	protected void runImpl() {
 		Player activePlayer = getConnection().getActivePlayer();
-		if (activePlayer == null)
+		if (activePlayer == null || activePlayer.getLegion() == null)
 			return;
 
-		if (data != null && data.length > 0) {
-			LegionService.getInstance().uploadEmblemData(getConnection().getActivePlayer(), size, data);
+		if (data != null && data.length > 0 && size == data.length) {
+			LegionService.getInstance().uploadEmblemData(activePlayer, size, data);
 		}
 	}
 }

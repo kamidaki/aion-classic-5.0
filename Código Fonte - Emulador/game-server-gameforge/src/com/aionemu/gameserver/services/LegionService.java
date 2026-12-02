@@ -186,9 +186,12 @@ public class LegionService {
 	/**
 	 * This method will disband a legion and update all members
 	 */
+	public static final int MAX_EMBLEM_SIZE = 266240;
+
 	public void disbandLegion(Legion legion) {
 		legionsById.remove(legion.getLegionId());
 		legion.getMemberIds().forEach(legionMemberById::remove);
+		LegionBuffService.getInstance().onLegionDisband(legion.getLegionId());
 		SiegeService.getInstance().cleanLegionId(legion.getLegionId());
 		deleteLegionFromDB(legion.getLegionId());
 		updateAfterDisbandLegion(legion);
@@ -630,7 +633,15 @@ public class LegionService {
 	}
 
 	public void uploadEmblemInfo(Player activePlayer, int totalSize, int color_a, int color_r, int color_g, int color_b, LegionEmblemType emblemType) {
+		if (activePlayer == null || activePlayer.getLegion() == null)
+			return;
 		LegionEmblem legionEmblem = activePlayer.getLegion().getLegionEmblem();
+		if (totalSize <= 0 || totalSize > MAX_EMBLEM_SIZE) {
+			legionEmblem.resetUploadSettings();
+			PacketSendUtility.sendPacket(activePlayer, new SM_LEGION_EMBLEM_UPLOAD_RESULT(false));
+			PacketSendUtility.sendPacket(activePlayer, SM_SYSTEM_MESSAGE.STR_GUILD_WARN_CORRUPT_EMBLEM_FILE());
+			return;
+		}
 		if (legionRestrictions.canUploadEmblem(activePlayer, true)) {
 			legionEmblem.resetUploadSettings();
 			legionEmblem.setEmblem(legionEmblem.getEmblemId(), color_a, color_r, color_g, color_b, emblemType, null);
@@ -642,13 +653,24 @@ public class LegionService {
 	}
 
 	public void uploadEmblemData(Player activePlayer, int size, byte[] data) {
+		if (activePlayer == null || activePlayer.getLegion() == null || data == null || size <= 0 || size != data.length)
+			return;
 		LegionEmblem legionEmblem = activePlayer.getLegion().getLegionEmblem();
 		if (legionRestrictions.canUploadEmblem(activePlayer, false)) {
+			if (legionEmblem.getUploadSize() <= 0 || legionEmblem.getUploadSize() > MAX_EMBLEM_SIZE
+				|| (long) legionEmblem.getUploadedSize() + size > legionEmblem.getUploadSize()) {
+				legionEmblem.resetUploadSettings();
+				PacketSendUtility.sendPacket(activePlayer, new SM_LEGION_EMBLEM_UPLOAD_RESULT(false));
+				PacketSendUtility.sendPacket(activePlayer, SM_SYSTEM_MESSAGE.STR_GUILD_WARN_CORRUPT_EMBLEM_FILE());
+				return;
+			}
 			legionEmblem.addUploadedSize(size);
 			legionEmblem.addUploadData(data);
 
 			if (legionEmblem.getUploadedSize() >= legionEmblem.getUploadSize()) {
 				if (legionEmblem.getUploadedSize() == 0 || legionEmblem.getUploadedSize() > legionEmblem.getUploadSize()) {
+					legionEmblem.resetUploadSettings();
+					PacketSendUtility.sendPacket(activePlayer, new SM_LEGION_EMBLEM_UPLOAD_RESULT(false));
 					PacketSendUtility.sendPacket(activePlayer, SM_SYSTEM_MESSAGE.STR_GUILD_WARN_CORRUPT_EMBLEM_FILE());
 					return;
 				}
@@ -806,6 +828,7 @@ public class LegionService {
 		LegionDonationService.getInstance().sendState(player);
 		LegionCraftService.getInstance().sendState(player);
 		LegionMissionService.getInstance().sendState(player);
+		LegionBuffService.getInstance().sendBuffTreeState(player);
 		legion.addBonus();
 	}
 
@@ -871,6 +894,7 @@ public class LegionService {
 		LegionDonationService.getInstance().sendState(activePlayer);
 		LegionCraftService.getInstance().sendState(activePlayer);
 		LegionMissionService.getInstance().sendState(activePlayer);
+		LegionBuffService.getInstance().sendBuffTreeState(activePlayer);
 
 		// Send current announcement to player
 		displayLegionAnnouncement(activePlayer, legion.getAnnouncement());
