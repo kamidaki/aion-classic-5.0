@@ -10,6 +10,7 @@ import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
 import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.services.craft.CraftService;
+import com.aionemu.gameserver.skillengine.task.CraftingTask;
 import com.aionemu.gameserver.utils.PositionUtil;
 
 /**
@@ -30,13 +31,15 @@ public class CM_CRAFT extends AionClientPacket {
 
 	@Override
 	protected void readImpl() {
+		// Classic 5.0 C_COMBINE (0x011F, Game.dll 0x1801655B0 & 0x1805AA3B5):
+		// [C unk][D targetTemplateId][D recipeId][D targetObjId][H materialsCount] + n * ([D itemId][Q itemCount])
 		materialsData = new HashMap<>();
 		unk = readUC();
 		targetTemplateId = readD();
 		recipeId = readD();
 		targetObjId = readD();
 		int materialsCount = readUH();
-		craftType = readUC();
+		craftType = 0;
 		for (int i = 0; i < materialsCount && getRemainingBytes() >= 12; i++)
 			materialsData.put(readD(), readQ());
 	}
@@ -47,6 +50,13 @@ public class CM_CRAFT extends AionClientPacket {
 
 		if (player == null || !player.isSpawned())
 			return;
+		if (unk == 0 && recipeId == 0) {
+			// Cancel active craft (Game.dll 0x1805AA3B5 sends 15 zero bytes)
+			if (player.getInteractionTask() instanceof CraftingTask craftingTask && craftingTask.isInProgress()) {
+				craftingTask.abort();
+			}
+			return;
+		}
 		if (GameServer.isShuttingDownSoon()) // stop crafting to avoid unnecessary material loss 
 			return;
 

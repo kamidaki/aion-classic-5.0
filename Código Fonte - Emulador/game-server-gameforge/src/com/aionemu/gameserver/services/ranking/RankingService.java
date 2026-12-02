@@ -9,13 +9,23 @@ import org.slf4j.LoggerFactory;
 
 import com.aionemu.gameserver.dao.AbyssRankDAO;
 import com.aionemu.gameserver.dao.AbyssRankDAO.RankingListPlayer;
+import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.PlayerClass;
 import com.aionemu.gameserver.model.Race;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
+import com.aionemu.gameserver.model.templates.ranking.CombatPowerRankBuff;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_COMBAT_POWER_RANK_COMMENT_RESULT;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_LEGION_HOUSING_NOTICE;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_LEGION_HOUSING_NOTICE.BadgeEntry;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_MAP_ZONE_BOUNDS;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_MAP_ZONE_BOUNDS.TopUserGroup;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_RANK_INFO;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_RANK_LIST;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_RANK_LIST.RankingEntry;
+import com.aionemu.gameserver.network.aion.serverpackets.S_DAEVA_PASS_DATA;
+import com.aionemu.gameserver.network.aion.serverpackets.S_DAEVA_PASS_DATA.CombatPowerBuffEntry;
 import com.aionemu.gameserver.services.CombatTalentService;
+import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.world.World;
 
 /**
@@ -36,6 +46,7 @@ public class RankingService {
 
 	private final Map<Integer, List<RankingEntry>> cachedRankings = new ConcurrentHashMap<>();
 	private final Map<Integer, List<SM_RANK_LIST>> cachedPackets = new ConcurrentHashMap<>();
+	private final Map<Integer, String> rankComments = new ConcurrentHashMap<>();
 	private volatile int lastUpdateTimestamp;
 
 	private RankingService() {
@@ -201,6 +212,70 @@ public class RankingService {
 
 	public int getLastUpdateTimestamp() {
 		return lastUpdateTimestamp;
+	}
+
+	public boolean setRankComment(Player player, String rawComment) {
+		if (player == null)
+			return false;
+		String sanitized = rawComment == null ? "" : rawComment.trim();
+		if (sanitized.length() > 15) {
+			sanitized = sanitized.substring(0, 15);
+		}
+		rankComments.put(player.getObjectId(), sanitized);
+		PacketSendUtility.sendPacket(player, new SM_COMBAT_POWER_RANK_COMMENT_RESULT(true, sanitized));
+		return true;
+	}
+
+	public String getRankComment(int playerId) {
+		return rankComments.getOrDefault(playerId, "");
+	}
+
+	public SM_LEGION_HOUSING_NOTICE buildBadgeListPacket(int playerId) {
+		List<BadgeEntry> badges = new ArrayList<>();
+		int activeBadgeId = 0;
+		for (int type : new int[] { 1000, 1001, 1002, 1003 }) {
+			RankingEntry entry = getEntry(type, playerId);
+			if (entry != null && entry.rank() > 0 && entry.rank() <= 10) {
+				int badgeId = type * 100 + entry.rank();
+				if (activeBadgeId == 0) {
+					activeBadgeId = badgeId;
+				}
+				badges.add(new BadgeEntry(badgeId, entry.rank(), 0));
+			}
+		}
+		return new SM_LEGION_HOUSING_NOTICE(activeBadgeId, badges);
+	}
+
+	public S_DAEVA_PASS_DATA buildCombatPowerBuffListPacket() {
+		List<CombatPowerBuffEntry> list = new ArrayList<>();
+		if (DataManager.COMBAT_POWER_RANK_BUFF_DATA != null) {
+			for (int type : new int[] { 1000, 1001, 1002, 1003 }) {
+				List<RankingEntry> entries = cachedRankings.getOrDefault(type, Collections.emptyList());
+				boolean isClassTab = (type == 1001 || type == 1003);
+				for (RankingEntry entry : entries) {
+					if (entry.rank() != 1)
+						continue;
+					CombatPowerRankBuff buff = DataManager.COMBAT_POWER_RANK_BUFF_DATA.getBuff(type, 1, entry.playerClassId());
+					if (buff != null) {
+						String label = rankComments.getOrDefault(entry.playerId(), entry.name());
+						list.add(new CombatPowerBuffEntry(type, 1, isClassTab ? entry.playerClassId() : -1, buff.getSkillId(), label, false));
+					}
+				}
+			}
+		}
+		return new S_DAEVA_PASS_DATA(true, list);
+	}
+
+	public SM_MAP_ZONE_BOUNDS buildTopUserListPacket() {
+		List<RankingEntry> topOverall = cachedRankings.getOrDefault(1002, Collections.emptyList());
+		if (topOverall.isEmpty()) {
+			return new SM_MAP_ZONE_BOUNDS(Collections.emptyList());
+		}
+		List<Integer> ids = new ArrayList<>(Math.min(topOverall.size(), 60));
+		for (int i = 0; i < Math.min(topOverall.size(), 60); i++) {
+			ids.add(topOverall.get(i).playerId());
+		}
+		return new SM_MAP_ZONE_BOUNDS(List.of(new TopUserGroup(1002, ids)));
 	}
 
 	private record RankingCandidate(

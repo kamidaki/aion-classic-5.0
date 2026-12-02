@@ -19,6 +19,7 @@ import com.aionemu.gameserver.model.templates.recipe.ComponentsData;
 import com.aionemu.gameserver.model.templates.recipe.RecipeTemplate;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_CRAFT_ANIMATION;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_CRAFT_UPDATE;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_RECIPE_COOLDOWN;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.questEngine.QuestEngine;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
@@ -90,14 +91,18 @@ public class CraftService {
 		}
 
 		if (recipetemplate.getCraftDelayId() != null) {
-			long reuseTimeMillis = System.currentTimeMillis() + recipetemplate.getCraftDelayTime() * 1000;
+			long reuseTimeMillis = System.currentTimeMillis() + recipetemplate.getCraftDelayTime() * 1000L;
 			player.getCraftCooldowns().put(recipetemplate.getCraftDelayId(), reuseTimeMillis);
+			PacketSendUtility.sendPacket(player, new SM_RECIPE_COOLDOWN(player, 1));
 		}
 	}
 
 	public static void startCrafting(Player player, int recipeId, int targetObjId, int craftType, Map<Integer, Long> sendMaterialsData) {
 
 		RecipeTemplate recipeTemplate = DataManager.RECIPE_DATA.getRecipeTemplateById(recipeId);
+		if (recipeTemplate == null) {
+			return;
+		}
 		int skillId = recipeTemplate.getSkillId();
 		VisibleObject target = player.getKnownList().getObject(targetObjId);
 		ItemTemplate itemTemplate = DataManager.ITEM_DATA.getItemTemplate(recipeTemplate.getProductId());

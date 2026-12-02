@@ -28,13 +28,15 @@ public class SM_PRIVATE_STORE extends AionServerPacket {
 			Player seller = store.getOwner();
 			Map<Integer, TradePSItem> soldItems = store.getSoldItems();
 
+			// Classic 5.0 S_SHOP_SELL_LIST (0x0085, Game.dll 0x1808AF320):
+			// [D sellerObjId][H count] + n * ([D itemObjId][D itemId][H count][D price][ItemInfoBlob])
 			writeD(seller.getObjectId());
 			writeH(soldItems.size());
 			for (TradePSItem tradeItem : soldItems.values()) {
 				writeD(tradeItem.getItemObjId());
 				writeD(tradeItem.getItemId());
 				writeH((int) tradeItem.getCount());
-				writeQ(tradeItem.getPrice());
+				writeD((int) Math.min(tradeItem.getPrice(), Integer.MAX_VALUE));
 				ItemInfoBlob.getFullBlob(player, seller.getInventory().getItemByObjId(tradeItem.getItemObjId())).writeMe(getBuf());
 			}
 		}

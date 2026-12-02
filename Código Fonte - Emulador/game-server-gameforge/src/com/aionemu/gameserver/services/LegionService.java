@@ -659,10 +659,12 @@ public class LegionService {
 				LegionDAO.storeLegionEmblem(activePlayer.getLegion().getLegionId(), legionEmblem);
 				addHistory(activePlayer.getLegion(), "", LegionHistoryAction.EMBLEM_REGISTER);
 				updateMembersEmblem(activePlayer.getLegion());
+				PacketSendUtility.sendPacket(activePlayer, new SM_LEGION_EMBLEM_UPLOAD_RESULT(true));
 				PacketSendUtility.sendPacket(activePlayer, SM_SYSTEM_MESSAGE.STR_GUILD_WARN_SUCCESS_UPLOAD_EMBLEM());
 				legionEmblem.resetUploadSettings();
 			}
 		} else {
+			PacketSendUtility.sendPacket(activePlayer, new SM_LEGION_EMBLEM_UPLOAD_RESULT(false));
 			PacketSendUtility.sendPacket(activePlayer, SM_SYSTEM_MESSAGE.STR_GUILD_WARN_FAILURE_UPLOAD_EMBLEM());
 			legionEmblem.resetUploadSettings();
 		}

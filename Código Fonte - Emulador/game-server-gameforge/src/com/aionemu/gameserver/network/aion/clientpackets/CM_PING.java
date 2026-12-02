@@ -33,11 +33,10 @@ public class CM_PING extends AionClientPacket {
 		long lastPingMillis = getConnection().getLastPingTime();
 		long nowMillis = System.currentTimeMillis();
 		getConnection().setLastPingTime(nowMillis);
-		if (getConnection().getState() == State.AUTHED) {
-			sendPacket(new SM_PONG());
-		}
+		// Classic 5.0 C_ALIVE (0x00FE, Game.dll 0x18019BB89, every 180s): server responds S_ALIVE (SM_PONG, 0x008D)
+		sendPacket(new SM_PONG());
 
-		if (lastPingMillis > 0) {
+		if (lastPingMillis > 0 && getConnection().getActivePlayer() != null) {
 			long pingInterval = nowMillis - lastPingMillis;
 			if (pingInterval + 2000 < CLIENT_PING_INTERVAL) { // client timer cheat
 				if (getConnection().increaseAndGetPingFailCount() == 3) {

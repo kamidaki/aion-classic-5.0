@@ -71,6 +71,14 @@ public final class ItemComposeService {
 		}
 	}
 
+	public static void cancel(Player player, int recipeId) {
+		synchronized (player) {
+			if (player.getInteractionTask() instanceof ComposeTask task && (recipeId == 0 || task.recipe.getId() == recipeId)) {
+				task.abort();
+			}
+		}
+	}
+
 	public static void reject(Player player, int recipeId, int message) {
 		PacketSendUtility.sendPacket(player, new SM_ITEM_COMPOSE_EVENT(recipeId, SM_ITEM_COMPOSE_EVENT.REJECTED, 0));
 		if (message != 0)

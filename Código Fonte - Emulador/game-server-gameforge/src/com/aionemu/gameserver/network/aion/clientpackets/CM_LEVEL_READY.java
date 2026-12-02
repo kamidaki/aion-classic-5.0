@@ -132,11 +132,15 @@ public class CM_LEVEL_READY extends AionClientPacket {
 		activePlayer.getController().onEnterWorld();
 		InstanceService.onEnterInstance(activePlayer);
 		activePlayer.getEffectController().updatePlayerEffectIcons(null);
+		sendPacket(new SM_PLAYER_ZONES(0));
 		if (activePlayer.getSkillCoolDowns() != null && !activePlayer.getSkillCoolDowns().isEmpty()) {
 			sendPacket(new SM_SKILL_COOLDOWN(activePlayer, activePlayer.getSkillCoolDowns(), false));
 		}
 		if (activePlayer.getItemCoolDowns() != null && !activePlayer.getItemCoolDowns().isEmpty()) {
 			sendPacket(new SM_ITEM_COOLDOWN(activePlayer.getItemCoolDowns()));
+		}
+		if (activePlayer.getCraftCooldowns() != null && !activePlayer.getCraftCooldowns().isEmpty()) {
+			sendPacket(new SM_RECIPE_COOLDOWN(activePlayer, 1));
 		}
 		sendPacket(SM_CUBE_UPDATE.cubeSize(StorageType.CUBE, activePlayer));
 		sendPacket(new SM_UPDATE_PLAYER_APPEARANCE(activePlayer.getObjectId(), activePlayer.getEquipment().getEquippedItemsWithoutStigma()));

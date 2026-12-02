@@ -21,5 +21,6 @@ public class SM_SKILL_CANCEL extends AionServerPacket {
 	protected void writeImpl(AionConnection con) {
 		writeD(creature.getObjectId());
 		writeH(skillId);
+		writeH(0); // Classic 5.0 S_SKILL_CANCELED (Game.dll 0x1808AB880): 8 bytes [D objId][H skillId][H extra]
 	}
 }

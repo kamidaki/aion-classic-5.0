@@ -35,6 +35,9 @@ public class CM_ABYSS_RANKING_PLAYERS extends AionClientPacket {
 	@Override
 	protected void runImpl() {
 		Player player = getConnection().getActivePlayer();
+		if (player == null) {
+			return;
+		}
 		Race queriedRace;
 		AbyssRankUpdateType updateType;
 		switch (raceId) {

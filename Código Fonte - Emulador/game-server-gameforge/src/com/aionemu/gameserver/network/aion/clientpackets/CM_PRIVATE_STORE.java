@@ -21,13 +21,15 @@ public class CM_PRIVATE_STORE extends AionClientPacket {
 
 	@Override
 	protected void readImpl() {
+		// Classic 5.0 C_PERSONAL_SHOP (0x0135, Game.dll 0x1805F6460..0x1805F64D0):
+		// [H itemCount] + n * ([D itemObjId][D itemId][H count][D price]) — 14 bytes/item (4-byte price)
 		int itemCount = readUH();
 		tradePSItems = new TradePSItem[itemCount];
 		for (int i = 0; i < itemCount; i++) {
 			int itemObjId = readD();
 			int itemId = readD();
 			int count = readUH();
-			long price = readQ();
+			long price = Integer.toUnsignedLong(readD());
 			tradePSItems[i] = new TradePSItem(itemObjId, itemId, count, price);
 		}
 	}

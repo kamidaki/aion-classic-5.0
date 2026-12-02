@@ -4,33 +4,47 @@ import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.AionServerPacket;
 
 /**
- * SM_PLAYER_ZONES (opcode 215 / 0xD7).
- * Enviado pelo servidor oficial Classic 5.0 após SM_ABNORMAL_STATE e antes de SM_MOTION,
- * durante o fluxo de resposta ao CM_LEVEL_READY. Carrega informações de penalidade de
- * habilidade de zona (skill penalty region) para o próprio jogador.
+ * SM_PLAYER_ZONES (opcode 215 / 0xD7, S_SKILL_PENALTY_STATUS).
+ * Enviado pelo servidor oficial Classic 5.0 para definir ou limpar penalidade de habilidade de zona.
  *
- * Formato observado no PCAP oficial Classic 5.0 (11 bytes de corpo):
- *   writeH(flags)         — sempre 0 nas capturas conhecidas
- *   writeD(penaltyRegionA)— hash do nome da zona de penalidade (0 = sem penalidade)
- *   writeD(penaltyRegionB)— mesmo valor duplicado (convenção do servidor oficial)
+ * Formato exato verificado no Game.dll 5.0 (0x1808B17C0) e PCAP oficial (11 bytes de corpo):
+ *   writeC(active)          — 0 = limpa estado de penalidade; != 0 = ativa
+ *   writeC(flag1)           — flag auxiliar 1
+ *   writeC(flag2)           — flag auxiliar 2
+ *   writeD(durationMs)      — duracao em ms (cliente divide por 1000.0)
+ *   writeD(penaltyRegionId) — identificador da regiao de penalidade (0 = sem penalidade)
  *
  * @author Lost Academy Team / Durak
  */
 public class SM_PLAYER_ZONES extends AionServerPacket {
 
+	private final boolean active;
+	private final int flag1;
+	private final int flag2;
+	private final int durationMs;
 	private final int penaltyRegionId;
 
 	/**
-	 * @param penaltyRegionId hash da zona de penalidade de habilidade (0 = sem penalidade)
+	 * @param penaltyRegionId id da regiao de penalidade de habilidade (0 = limpar penalidade)
 	 */
 	public SM_PLAYER_ZONES(int penaltyRegionId) {
+		this(penaltyRegionId != 0, 0, 0, 0, penaltyRegionId);
+	}
+
+	public SM_PLAYER_ZONES(boolean active, int flag1, int flag2, int durationMs, int penaltyRegionId) {
+		this.active = active;
+		this.flag1 = flag1;
+		this.flag2 = flag2;
+		this.durationMs = durationMs;
 		this.penaltyRegionId = penaltyRegionId;
 	}
 
 	@Override
 	protected void writeImpl(AionConnection con) {
-		writeH(0);                 // flags / tipo (sempre 0)
-		writeD(penaltyRegionId);  // id da região de penalidade (A)
-		writeD(penaltyRegionId);  // id da região de penalidade (B, mesmo valor)
+		writeC(active ? 1 : 0);
+		writeC(flag1);
+		writeC(flag2);
+		writeD(durationMs);
+		writeD(penaltyRegionId);
 	}
 }

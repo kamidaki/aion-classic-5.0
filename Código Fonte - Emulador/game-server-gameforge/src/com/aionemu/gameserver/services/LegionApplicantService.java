@@ -15,6 +15,7 @@ import com.aionemu.gameserver.model.team.legion.LegionPermissionsMask;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_LEGION_APPLICANT_ADD;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_LEGION_APPLICANT_LIST;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_LEGION_APPLICANT_RESULT;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_LEGION_APPLICANT_UPDATE;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_LEGION_APPLICATION;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_LEGION_SEARCH_LIST;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
@@ -199,6 +200,32 @@ public class LegionApplicantService {
 			legion = null;
 		}
 		PacketSendUtility.sendPacket(player, legion == null ? new SM_LEGION_APPLICATION() : new SM_LEGION_APPLICATION(legion.getLegionId(), legion.getName()));
+	}
+
+	/**
+	 * S 0x155: notifica membros com permissão INVITE sobre atualização de nível/nome de um candidato online.
+	 */
+	public void notifyApplicantUpdated(Player player) {
+		if (player == null || player.isLegionMember())
+			return;
+		LegionApplicant applicant = LegionApplicantDAO.loadByPlayer(player.getObjectId());
+		if (applicant == null || applicant.refused())
+			return;
+		Legion legion = LegionService.getInstance().getLegion(applicant.legionId());
+		if (legion == null)
+			return;
+		SM_LEGION_APPLICANT_UPDATE packet = new SM_LEGION_APPLICANT_UPDATE(
+			player.getObjectId(),
+			player.getName(),
+			player.getCommonData().getPlayerClass().getClassId(),
+			player.getGender().getGenderId(),
+			player.getLevel()
+		);
+		for (Player member : legion.getOnlinePlayers()) {
+			if (member.getLegionMember() != null && member.getLegionMember().hasRights(LegionPermissionsMask.INVITE)) {
+				PacketSendUtility.sendPacket(member, packet);
+			}
+		}
 	}
 
 	/**

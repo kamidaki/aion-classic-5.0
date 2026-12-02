@@ -60,8 +60,8 @@ public class ServerPacketsOpcodes {
 		addPacketOpcode(44, SM_SKILL_LIST.class); // [S_ADD_SKILL]
 		addPacketOpcode(45, SM_SKILL_REMOVE.class); // [S_DELETE_SKILL]
 		addPacketOpcode(46, SM_SKILL_ACTIVATION.class); // [S_TOGGLE_SKILL_ON_OFF]
-		// addPacketOpcode(47, ); // [S_ADD_MAINTAIN_SKILL]
-		// addPacketOpcode(48, ); // [S_DELETE_MAINTAIN_SKILL]
+		addPacketOpcode(47, SM_ADD_MAINTAIN_SKILL.class); // [S_ADD_MAINTAIN_SKILL]
+		addPacketOpcode(48, SM_DELETE_MAINTAIN_SKILL.class); // [S_DELETE_MAINTAIN_SKILL]
 		addPacketOpcode(49, SM_ABNORMAL_STATE.class); // [S_ABNORMAL_STATUS]
 		addPacketOpcode(50, SM_ABNORMAL_EFFECT.class); // [S_ABNORMAL_STATUS_OTHER]
 		addPacketOpcode(51, SM_SKILL_COOLDOWN.class); // [S_LOAD_SKILL_COOLTIME]
@@ -69,23 +69,26 @@ public class ServerPacketsOpcodes {
 		addPacketOpcode(53, SM_CLOSE_QUESTION_WINDOW.class); // [S_CANCEL_ASK]
 		addPacketOpcode(54, SM_ATTACK.class); // [S_ATTACK]
 		addPacketOpcode(55, SM_MOVE.class); // [S_MOVE_NEW]
-		// addPacketOpcode(56, ); // [S_MOVE_OBJECT]
+		addPacketOpcode(56, SM_MOVE_OBJECT.class); // [S_MOVE_OBJECT]
 		addPacketOpcode(57, SM_HEADING_UPDATE.class); // [S_CHANGE_DIRECTION]
 		addPacketOpcode(58, SM_TRANSFORM.class); // [S_POLYMORPH]
 		addPacketOpcode(59, SM_GM_SHOW_PLAYER_SKILLS.class); // [S_SKILL_OTHER]
 		addPacketOpcode(60, SM_DIALOG_WINDOW.class); // [S_NPC_HTML_MESSAGE]
+		addPacketOpcode(62, SM_GM_SHOW_LEGION_INFO.class); // [S_GUILD_OTHER_INFO] (0x3E)
+		addPacketOpcode(63, SM_GM_BOOKMARK_ADD.class); // [S_ADD_BOOKMARK] (0x3F)
 		// -1 Opcode Shift for Classic 5.0 (housing packets removed)
 		addPacketOpcode(64, SM_VIEW_PLAYER_DETAILS.class); // [S_ITEM_LIST] (0x40, was 65)
+		addPacketOpcode(65, SM_GM_SHOW_LEGION_MEMBERLIST.class); // [S_GUILD_OTHER_MEMBER_INFO] (0x41)
 		addPacketOpcode(66, SM_WEATHER.class); // [S_WEATHER] (0x42, was 67)
 		addPacketOpcode(67, SM_PLAYER_STATE.class); // [S_INVISIBLE_LEVEL] (0x43, was 68)
-		// addPacketOpcode(68, SM_RECALLED_BY_OTHER.class); // [S_RECALLED_BY_OTHER] (0x44, was 69)
+		addPacketOpcode(68, SM_RECALLED_BY_OTHER.class); // [S_RECALLED_BY_OTHER] (0x44, was 69)
 		addPacketOpcode(69, SM_ACTION_ANIMATION.class); // [S_EFFECT] (0x45, was 70)
 		addPacketOpcode(70, SM_QUEST_LIST.class); // [S_LOAD_WORKINGQUEST] (0x46, was 71)
 		addPacketOpcode(71, SM_KEY.class); // [S_KEY] (0x47, was 72)
 		addPacketOpcode(72, SM_SUMMON_PANEL_REMOVE.class); // [S_RESET_SKILL_COOLING_TIME] (0x48, was 73)
 		addPacketOpcode(73, SM_EXCHANGE_REQUEST.class); // [S_XCHG_START] (0x49, was 74)
 		addPacketOpcode(74, SM_EXCHANGE_ADD_ITEM.class); // [S_ADD_XCHG] (0x4A, was 75)
-		// addPacketOpcode(75, ); // [S_REMOVE_XCHG] (0x4B)
+		addPacketOpcode(75, SM_EXCHANGE_REMOVE_ITEM.class); // [S_REMOVE_XCHG] (0x4B)
 		addPacketOpcode(76, SM_EXCHANGE_ADD_KINAH.class); // [S_XCHG_GOLD] (0x4C, was 77)
 		addPacketOpcode(77, SM_EXCHANGE_CONFIRMATION.class); // [S_XCHG_RESULT] (0x4D, was 78)
 		addPacketOpcode(78, SM_EMOTION_LIST.class); // [S_ADDREMOVE_SOCIAL] (0x4E, was 79)
@@ -93,7 +96,7 @@ public class ServerPacketsOpcodes {
 		addPacketOpcode(80, SM_TARGET_UPDATE.class); // [S_USER_CHANGED_TARGET] (0x50, was 81)
 		// 82 was SM_HOUSE_EDIT (removed)
 		addPacketOpcode(82, SM_PLASTIC_SURGERY.class); // [S_EDIT_CHARACTER] (0x52, was 83)
-		// addPacketOpcode(83, SM_CONQUEROR_PROTECTOR.class); // [S_SERIAL_KILLER_LIST] (0x53, was 84)
+		addPacketOpcode(83, SM_CONQUEROR_PROTECTOR.class); // [S_SERIAL_KILLER_LIST] (0x53, was 84)
 		addPacketOpcode(84, SM_INFLUENCE_RATIO.class); // [S_ABYSS_NEXT_PVP_CHANGE_TIME] (0x54, was 85)
 		addPacketOpcode(85, SM_FORTRESS_STATUS.class); // [S_ABYSS_CHANGE_NEXT_PVP_STATUS] (0x55, was 86)
 		addPacketOpcode(86, SM_CAPTCHA.class); // [S_CAPTCHA] (0x56, was 87)
@@ -107,6 +110,7 @@ public class ServerPacketsOpcodes {
 		addPacketOpcode(102, SM_ITEM_COOLDOWN.class); // [S_LOAD_ITEM_COOLTIME] (0x66, was 103)
 		addPacketOpcode(103, SM_UPDATE_NOTE.class); // [S_TODAY_WORDS] (0x67, was 104)
 		addPacketOpcode(104, SM_PLAY_MOVIE.class); // [S_PLAY_CUTSCENE] (0x68, was 105)
+		addPacketOpcode(108, SM_KICK.class); // [S_KICK] (0x6C)
 		addPacketOpcode(109, SM_LEGION_INFO.class); // [S_GUILD_INFO] (0x6D, was 110)
 		addPacketOpcode(110, SM_LEGION_ADD_MEMBER.class); // [S_ADD_GUILD_MEMBER] (0x6E, was 111)
 		addPacketOpcode(111, SM_LEGION_LEAVE_MEMBER.class); // [S_DELETE_GUILD_MEMBER] (0x6F, was 112)
@@ -144,6 +148,7 @@ public class ServerPacketsOpcodes {
 		addPacketOpcode(155, SM_TRANSFORM_IN_SUMMON.class); // [S_CHANGE_MASTER] (0x9B)
 		addPacketOpcode(156, SM_LEGION_MEMBERLIST.class); // [S_GUILD_MEMBER_INFO] (0x9C)
 		addPacketOpcode(157, SM_LEGION_EDIT.class); // [S_CHANGE_GUILD_INFO] (0x9D)
+		addPacketOpcode(159, SM_CHANGE_NPC_STATUS.class); // [S_CHANGE_NPC_STATUS] (0x9F)
 		addPacketOpcode(160, SM_MAIL_SERVICE.class); // [S_MAIL] (0xA0, was 161)
 		addPacketOpcode(161, SM_SUMMON_USESKILL.class); // [S_ALLOW_PET_USE_SKILL] (0xA1, was 162)
 		addPacketOpcode(162, SM_WINDSTREAM.class); // [S_WIND_PATH_RESULT] (0xA2, was 163)
@@ -163,6 +168,7 @@ public class ServerPacketsOpcodes {
 		addPacketOpcode(182, SM_ITEM_USAGE_ANIMATION.class); // [S_USE_ITEM] (0xB6, was 183)
 		addPacketOpcode(183, SM_CUSTOM_SETTINGS.class); // [S_CHANGE_FLAG] (0xB7, was 184)
 		addPacketOpcode(184, SM_DUEL.class); // [S_DUEL] (0xB8, was 185)
+		addPacketOpcode(185, SM_CLIENTSIDE_NPC_BLINK.class); // [S_CLIENTSIDE_NPC_BLINK] (0xB9)
 		addPacketOpcode(186, SM_PET_EMOTE.class); // [S_FUNCTIONAL_PET_MOVE] (0xBA, was 187)
 		addPacketOpcode(190, SM_QUESTIONNAIRE.class); // [S_POLL_CONTENTS] (0xBE, was 191)
 		addPacketOpcode(192, SM_DIE.class); // [S_RESURRECT_INFO] (0xC0)
@@ -183,6 +189,7 @@ public class ServerPacketsOpcodes {
 		addPacketOpcode(208, SM_SIEGE_LOCATION_INFO.class); // [S_ABYSS_INFO] (0xD0, was 209)
 		addPacketOpcode(209, SM_SIEGE_LOCATION_STATE.class); // [S_CHANGE_ABYSS_PVP_STATUS] (0xD1, was 210)
 		addPacketOpcode(210, SM_PLAYER_SEARCH.class); // [S_SEARCH_USER_RESULT] (0xD2, was 211)
+		addPacketOpcode(211, SM_LEGION_EMBLEM_UPLOAD_RESULT.class); // [S_GUILD_EMBLEM_UPLOAD_RESULT] (0xD3)
 		addPacketOpcode(212, SM_LEGION_SEND_EMBLEM.class); // [S_GUILD_EMBLEM_IMG_BEGIN] (0xD4, was 213)
 		addPacketOpcode(213, SM_LEGION_SEND_EMBLEM_DATA.class); // [S_GUILD_EMBLEM_IMG_DATA] (0xD5, was 214)
 		addPacketOpcode(214, SM_LEGION_UPDATE_EMBLEM.class); // [S_GUILD_EMBLEM_UPDATED] (0xD6, was 215)
@@ -207,6 +214,7 @@ public class ServerPacketsOpcodes {
 		addPacketOpcode(236, SM_RIFT_ANNOUNCE.class); // [S_WORLD_INFO] (0xEC)
 		addPacketOpcode(237, SM_ABYSS_RANK.class); // [S_ABYSS_POINT] (0xED)
 		addPacketOpcode(238, SM_ACCOUNT_PROPERTIES.class); // [S_BUILDER_LEVEL] (0xEE)
+		addPacketOpcode(239, SM_PETITION_STATUS.class); // [S_PETITION_STATUS] (0xEF)
 		addPacketOpcode(240, SM_FRIEND_UPDATE.class); // [S_BUDDY_DATA] (0xF0)
 		addPacketOpcode(241, SM_LEARN_RECIPE.class); // [S_ADD_RECIPE] (0xF1)
 		addPacketOpcode(242, SM_RECIPE_DELETE.class); // [S_REMOVE_RECIPE] (0xF2)
@@ -228,6 +236,7 @@ public class ServerPacketsOpcodes {
 		addPacketOpcode(262, SM_REPLY_NP_LOGIN_GAMESVR.class); // [S_REPLY_NP_LOGIN_GAMESVR] (0x106)
 		addPacketOpcode(264, SM_REPLY_NP_AUTH_TOKEN.class); // [S_REPLY_NP_AUTH_TOKEN] (0x108)
 		addPacketOpcode(266, SM_NPSHOP_GOODS_COUNT.class); // [S_NPSHOP_GOODS_COUNT] (0x10A)
+		addPacketOpcode(267, SM_NPSHOP_GOODS_CHANGE.class); // [S_NPSHOP_GOODS_CHANGE] (0x10B)
 		addPacketOpcode(268, SM_NPSHOP_GOODS_LIST.class); // [S_RESPONSE_NPSHOP_GOODS_LIST] (0x10C, captura Black Cloud Mail)
 		addPacketOpcode(269, SM_NPSHOP_GOODS_RECV.class); // [S_RESPONSE_NPSHOP_GOODS_RECV] (0x10D, captura Black Cloud Mail)
 		addPacketOpcode(270, S_SERVER_ENV.class); // [S_SERVER_ENV] (0x10E)
@@ -254,17 +263,26 @@ public class ServerPacketsOpcodes {
 		addPacketOpcode(303, SM_LOAD_EQUIPMENT_CHANGE.class); // [S_LOAD_EQUIPMENT_CHANGE] (0x12F)
 		addPacketOpcode(289, SM_CHAT_ACCUSE.class); // [S_CHAT_ACCUSE] (0x121)
 		addPacketOpcode(294, SM_SPAM_FILTER_FLAG.class); // [S_SPAM_FILTER_FLAG] (0x126)
+		addPacketOpcode(298, SM_CHANNEL_CHAT_TELLER.class); // [S_RESPONSE_CHANNEL_CHATTING_TELLER] (0x12A)
+		addPacketOpcode(299, SM_CHANNEL_CHAT_BLACKLIST_ADD.class); // [S_ADD_CHANNEL_CHATTING_BLACKLIST] (0x12B)
 		addPacketOpcode(300, SM_CHANNEL_CHATTING_BLACKLIST_SETTING.class); // [S_CHANNEL_CHATTING_BLACKLIST_SETTING] (0x12C)
+		addPacketOpcode(301, SM_CHANNEL_CHAT_BLACKLIST_REMOVE.class); // [S_REMOVE_CHANNEL_CHATTING_BLACKLIST] (0x12D)
+		addPacketOpcode(306, SM_RESULT_PASSPORT_FIRST.class); // [S_RESULT_PASSPORT_FIRST] (0x132)
 		addPacketOpcode(307, SM_ENTER_WORLD_CHECK.class); // [S_ENTER_WORLD_CHECK] (0x133)
+		addPacketOpcode(308, SM_ADD_INSTANCE_ENTRANCE_COUNT_ASK.class); // [S_ADD_INSTANCE_ENTRANCE_COUNT_ASK] (0x134)
 		addPacketOpcode(327, SM_SELL_ITEM.class); // [S_STORE_PURCHASE_INFO] (0x147)
-		addPacketOpcode(415, S_DAEVA_PASS_DATA.class); // [S_DAEVA_PASS_DATA] (0x19F)
+		addPacketOpcode(415, S_DAEVA_PASS_DATA.class); // [S_COMBAT_POWER_BUFF_LIST] (0x19F)
+		addPacketOpcode(417, SM_COMBAT_POWER_RANK_COMMENT_RESULT.class); // [S_COMBAT_POWER_RANK_COMMENT_RESULT] (0x1A1)
+		addPacketOpcode(436, SM_RES_EXP_REWARD_RESULT.class); // [S_RES_EXP_REWARD_RESULT] (0x1B4)
 		addPacketOpcode(437, SM_RANKING_READY.class); // [S_UNK_01B5] (0x1B5)
+		addPacketOpcode(438, SM_CHARACTER_CHANGE_RESULT.class); // [S_CHARACTER_CHANGE_RESULT] (0x1B6)
 
 		// 52 Classic 5.0 Opcodes mapped directly from official Wireshark PCAPs
 		addPacketOpcode(95, SM_SPECIAL_CURRENCY_SLOTS.class); // [S_SPECIAL_CURRENCY_SLOTS] (0x005F)
 		addPacketOpcode(146, SM_ENTER_WORLD_NOTIFY.class); // [S_ENTER_WORLD_NOTIFY] (0x0092)
-		addPacketOpcode(188, SM_DEFAULT_EMOTION_LIST.class); // [S_DEFAULT_EMOTION_LIST] (0x00BC)
-		addPacketOpcode(197, SM_CREATURE_STATE_UPDATE.class); // [S_CREATURE_STATE_UPDATE] (0x00C5)
+		addPacketOpcode(188, SM_DEFAULT_EMOTION_LIST.class); // [S_LOAD_PVP_ENV] (0x00BC)
+		addPacketOpcode(189, SM_CHANGE_PVP_ENV.class); // [S_CHANGE_PVP_ENV] (0x00BD)
+		addPacketOpcode(197, SM_CREATURE_STATE_UPDATE.class); // [S_SHOW_NPC_MOTION] (0x00C5)
 		// Subida 1-60: 0x104 (212/95 b) logo apos o C_USE_ITEM de caixa selectable, 0x105 (9 b) depois do C_SELECT_DISASSEMBLY_ITEM
 		addPacketOpcode(260, SM_FIRST_SHOW_DECOMPOSABLE.class); // [S_DISASSEMBLY_ITEMLIST] (0x0104)
 		addPacketOpcode(261, SM_SECONDARY_SHOW_DECOMPOSABLE.class); // [S_SELECT_DISASSEMBLY_ITEM_RESULT] (0x0105)
@@ -306,6 +324,7 @@ public class ServerPacketsOpcodes {
 		addPacketOpcode(0x14C, SM_STORYBOOK_FINISHED_LIST.class); // [S_USER_STORY_BOOK_FINISHED_LIST_LOAD]
 		addPacketOpcode(0x14D, SM_STORYBOOK_REGISTERED_LIST.class); // [S_USER_STORY_BOOK_REGISTERED_ITEM_LIST_LOAD]
 		addPacketOpcode(0x14E, SM_STORYBOOK_UPDATE.class); // [S_USER_STORY_BOOK_UPDATE_RESULT], resposta ao C 0xE4
+		addPacketOpcode(0x14F, SM_STORYBOOK_RESET.class); // [S_USER_STORY_BOOK_RESET] (0x014F)
 		addPacketOpcode(0x171, SM_STORYBOOK_APPRAISE_RESULT.class); // identificação de fragmentos, resposta ao C 0xDC
 		addPacketOpcode(0x172, SM_STORYBOOK_DISASSEMBLE_RESULT.class); // desmontagem de fragmentos, resposta ao C 0xDD
 		addPacketOpcode(336, SM_LEGION_SEARCH_LIST.class); // resultado da busca de Legion (0x0150)
@@ -313,14 +332,20 @@ public class ServerPacketsOpcodes {
 		addPacketOpcode(338, SM_LEGION_APPLICANT_LIST.class); // candidatos da Legion (0x0152)
 		addPacketOpcode(339, SM_LEGION_APPLICANT_ADD.class); // candidato novo para o membro online (0x0153)
 		addPacketOpcode(340, SM_LEGION_APPLICANT_RESULT.class); // aceite ou recusa de candidato (0x0154)
+		addPacketOpcode(341, SM_LEGION_APPLICANT_UPDATE.class); // [S_CHANGE_GUILD_JOIN_APPLICANT_INFO] (0x0155)
 		addPacketOpcode(342, SM_LEGION_DONATION_MEMBERS.class); // pontos de produção por membro (0x0156)
 		addPacketOpcode(343, SM_LEGION_DONATION_POINTS.class); // pontos de produção da Legion no dia (0x0157)
 		addPacketOpcode(344, SM_LEGION_DONATION_STATUS.class); // produções hoje e dias seguidos (0x0158)
 		addPacketOpcode(345, SM_LEGION_DONATION_LIST.class); // lista de produção do dia (0x0159)
 		addPacketOpcode(346, SM_LEGION_CRAFT_LIST.class); // receitas de produção da Legion (0x015A)
+		addPacketOpcode(347, SM_LEGION_CLEAN_LOBBY.class); // [S_CLEAN_GUILD_IN_LOBBY] (0x015B)
 		addPacketOpcode(348, SM_LEGION_MISSION_LIST.class); // missões da Legion (0x015C)
 		addPacketOpcode(349, SM_LEGION_MISSION_UPDATE.class); // progresso de missão da Legion (0x015D)
-		addPacketOpcode(350, SM_LEGION_TERRITORY_INFO.class); // [S_LEGION_TERRITORY_INFO] (0x015E)
+		addPacketOpcode(350, SM_LEGION_TERRITORY_INFO.class); // [S_GUILD_OPENED_BUFF_TREE_INFO] (0x015E)
+		addPacketOpcode(351, SM_LEGION_TREE_OPENED.class); // [S_GUILD_TREE_OPENED] (0x015F)
+		addPacketOpcode(352, SM_LEGION_BUFF_OPENED.class); // [S_GUILD_BUFF_OPENED] (0x0160)
+		addPacketOpcode(353, SM_USER_LEGION_BUFF_INFO.class); // [S_USER_GUILD_BUFF_INFO] (0x0161)
+		addPacketOpcode(354, SM_LEGION_TREE_ACTIVE_INFO.class); // [S_GUILD_TREE_ACTIVE_INFO] (0x0162)
 		addPacketOpcode(355, SM_LEGION_ESSENCE.class); // essência e fragmentos da Legion (0x0163)
 		addPacketOpcode(356, SM_LEGION_GROWTH.class); // nível e exp de crescimento da Legion (0x0164)
 		addPacketOpcode(357, SM_LEGION_COIN.class); // moedas pessoais da Legion (0x0165)
@@ -355,9 +380,12 @@ public class ServerPacketsOpcodes {
 		addPacketOpcode(431, SM_BIND_POINT_TELEPORT.class); // [S_HOTSPOT] (0x1AF, tabela do Game.dll; o oficial manda [C 0][D 0] na entrada, 5 b)
 		addPacketOpcode(434, SM_CLASS_SKILL_STACK_INFO.class); // [S_CLASS_SKILL_STACK_INFO] (0x01B2, 8 b) marcadores da pistola do Phoenix
 		addPacketOpcode(435, SM_MAILBOX_INITIAL_STATUS.class); // [S_MAILBOX_INITIAL_STATUS] (0x01B3)
-		addPacketOpcode(442, SM_REGION_CHAT_CHANNEL_INFO.class); // [S_REGION_CHAT_CHANNEL_INFO] (0x01BA)
+		addPacketOpcode(442, SM_REGION_CHAT_CHANNEL_INFO.class); // [S_ADD_SKILL_SKIN] (0x01BA)
+		addPacketOpcode(443, SM_REMOVE_SKILL_SKIN.class); // [S_REMOVE_SKILL_SKIN] (0x01BB)
 		addPacketOpcode(445, SM_HUNT_OBJECTIVE_PROGRESS.class); // [S_HUNT_OBJECTIVE_PROGRESS] (0x01BD)
-		addPacketOpcode(448, SM_TUTORIAL_LOAD_COMPLETED.class); // [S_TUTORIAL_LOAD_COMPLETED] (0x01C0)
+		addPacketOpcode(447, SM_TARGETLOCK_INFO.class); // [S_TARGETLOCK_INFO] (0x01BF)
+		addPacketOpcode(448, SM_TUTORIAL_LOAD_COMPLETED.class); // [S_DISASSEMBLY_RETRY_INFO_LIST] (0x01C0)
+		addPacketOpcode(449, SM_DISASSEMBLY_RETRY_RESULT.class); // [S_DISASSEMBLY_RETRY_RESULT] (0x01C1)
 		addPacketOpcode(450, SM_CHALLENGE_GUIDE_TABS.class); // [S_CHALLENGE_GUIDE_TABS] (0x01C2)
 		addPacketOpcode(453, SM_ENTER_WORLD_HANDSHAKE_ACK.class); // [S_ENTER_WORLD_HANDSHAKE_ACK] (0x01C5)
 		addPacketOpcode(0x1A3, SM_SIEL_ANVIL_START.class);

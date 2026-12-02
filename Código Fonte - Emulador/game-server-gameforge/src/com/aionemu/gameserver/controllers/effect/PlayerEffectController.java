@@ -1,9 +1,11 @@
 package com.aionemu.gameserver.controllers.effect;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -17,7 +19,9 @@ import com.aionemu.gameserver.model.team.common.legacy.GroupEvent;
 import com.aionemu.gameserver.model.team.common.legacy.PlayerAllianceEvent;
 import com.aionemu.gameserver.model.team.group.PlayerGroupService;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_ABNORMAL_STATE;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_ADD_MAINTAIN_SKILL;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_CLASS_SKILL_STACK_INFO;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_DELETE_MAINTAIN_SKILL;
 import com.aionemu.gameserver.services.event.EventService;
 import com.aionemu.gameserver.skillengine.effect.BlendingEffect;
 import com.aionemu.gameserver.skillengine.effect.EffectTemplate;
@@ -35,6 +39,7 @@ public class PlayerEffectController extends EffectController {
 	private static volatile Set<Integer> stackBlendedSkillIds;
 
 	private final Map<CumulativeResistType, CumulativeResist> cumulativeResistInfo = new EnumMap<>(CumulativeResistType.class);
+	private final List<Effect> maintainEffects = new ArrayList<>();
 	private boolean keepBuffsOnDie;
 
 	public PlayerEffectController(Creature owner) {
@@ -67,9 +72,77 @@ public class PlayerEffectController extends EffectController {
 
 	@Override
 	public void removeAllEffects(boolean logout) {
+		endAllMaintainEffects(!logout);
 		super.removeAllEffects(logout);
 		if (!logout)
 			updatePlayerIconsAndGroup(null);
+	}
+
+	/**
+	 * Tracks an active MAINTAIN skill in insertion order (matching client list at Game.dll +0x12C0)
+	 * and notifies the client with S_ADD_MAINTAIN_SKILL (0x002F).
+	 */
+	public void addMaintainEffect(Effect effect) {
+		if (effect == null) {
+			return;
+		}
+		boolean added;
+		synchronized (maintainEffects) {
+			if (maintainEffects.contains(effect)) {
+				return;
+			}
+			added = maintainEffects.add(effect);
+		}
+		if (added) {
+			PacketSendUtility.sendPacket(getOwner(), new SM_ADD_MAINTAIN_SKILL(effect.getSkillId()));
+		}
+	}
+
+	/**
+	 * Removes a tracked MAINTAIN skill and notifies the client with S_DELETE_MAINTAIN_SKILL (0x0030).
+	 */
+	public void removeMaintainEffect(Effect effect) {
+		if (effect == null) {
+			return;
+		}
+		boolean removed;
+		synchronized (maintainEffects) {
+			removed = maintainEffects.remove(effect);
+		}
+		if (removed) {
+			PacketSendUtility.sendPacket(getOwner(), new SM_DELETE_MAINTAIN_SKILL(effect.getSkillId()));
+		}
+	}
+
+	/**
+	 * Cancels a maintained skill by 0-based list index from C_TURN_OFF_MAINTAIN_SKILL (0x00C6).
+	 */
+	public boolean cancelMaintainEffectByIndex(int index) {
+		Effect target;
+		synchronized (maintainEffects) {
+			if (index < 0 || index >= maintainEffects.size()) {
+				return false;
+			}
+			target = maintainEffects.get(index);
+		}
+		if (target != null) {
+			target.endEffect(true);
+			return true;
+		}
+		return false;
+	}
+
+	private void endAllMaintainEffects(boolean broadcast) {
+		List<Effect> snapshot;
+		synchronized (maintainEffects) {
+			if (maintainEffects.isEmpty()) {
+				return;
+			}
+			snapshot = new ArrayList<>(maintainEffects);
+		}
+		for (Effect effect : snapshot) {
+			effect.endEffect(broadcast);
+		}
 	}
 
 	/**
