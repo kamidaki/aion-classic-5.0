@@ -6,6 +6,7 @@ import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
 import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_HEADING_UPDATE;
+import com.aionemu.gameserver.skillengine.effect.AbnormalState;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.world.World;
 
@@ -25,7 +26,7 @@ public class CM_SPIN extends AionClientPacket {
 	@Override
 	protected void readImpl() {
 		if (getRemainingBytes() >= 1) {
-			heading = readC();
+			heading = (byte) (readUC() % 120);
 		}
 	}
 
@@ -33,7 +34,8 @@ public class CM_SPIN extends AionClientPacket {
 	protected void runImpl() {
 		Player player = getConnection().getActivePlayer();
 		if (player == null || !player.isSpawned() || player.isDead()
-			|| player.getEffectController().isUnderFear() || player.getEffectController().isConfused()) {
+			|| player.getEffectController().isUnderFear() || player.getEffectController().isConfused()
+			|| player.getEffectController().isInAnyAbnormalState(AbnormalState.CANT_MOVE_STATE)) {
 			return;
 		}
 		if (player.getHeading() == heading) {

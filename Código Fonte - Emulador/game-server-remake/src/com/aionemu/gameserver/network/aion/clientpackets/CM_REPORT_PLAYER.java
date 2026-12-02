@@ -32,17 +32,24 @@ public class CM_REPORT_PLAYER extends AionClientPacket {
 
 	@Override
 	protected void runImpl() {
+		Player activePlayer = getConnection().getActivePlayer();
+		if (activePlayer == null) {
+			return;
+		}
 		switch (reportType) {
 			case 0: // /accuse, /AutoReportHunting
-				Player activePlayer = getConnection().getActivePlayer();
-				Player player = World.getInstance().getPlayer(ChatUtil.getRealCharName(playerName));
+				if (playerName == null || playerName.isBlank()) {
+					return;
+				}
+				String safeName = playerName.length() > 32 ? playerName.substring(0, 32) : playerName;
+				Player player = World.getInstance().getPlayer(ChatUtil.getRealCharName(safeName));
 				if (player != null && player.getRace() != activePlayer.getRace()) {
 					sendPacket(SM_SYSTEM_MESSAGE.STR_MSG_DO_NOT_ACCUSE());
 				} else if (activePlayer.equals(player)) {
 					sendPacket(SM_SYSTEM_MESSAGE.STR_INVALID_TARGET());
 				} else {
-					AuditLogger.log(activePlayer, "reported player " + playerName);
-					sendPacket(SM_SYSTEM_MESSAGE.STR_MSG_ACCUSE_SUBMIT(playerName, "∞"));
+					AuditLogger.log(activePlayer, "reported player " + safeName);
+					sendPacket(SM_SYSTEM_MESSAGE.STR_MSG_ACCUSE_SUBMIT(safeName, "∞"));
 				}
 				break;
 			case 1: // /NumberofReports

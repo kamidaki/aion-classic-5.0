@@ -57,7 +57,12 @@ public class CM_CAPTCHA extends AionClientPacket {
 
 		switch (type) {
 			case 2:
-				if (player.getCaptchaWord() != null && player.getCaptchaWord().equalsIgnoreCase(word)) {
+				String expectedWord = player.getCaptchaWord();
+				if (expectedWord == null) {
+					return;
+				}
+				if (expectedWord.equalsIgnoreCase(word)) {
+					player.setCaptchaWord(null);
 					PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_CAPTCHA_UNRESTRICT());
 					PacketSendUtility.sendPacket(player, new SM_CAPTCHA(true, 0));
 
@@ -66,15 +71,17 @@ public class CM_CAPTCHA extends AionClientPacket {
 					// fp bonus (like retail)
 					player.getLifeStats().increaseFp(TYPE.FP, SecurityConfig.CAPTCHA_BONUS_FP_TIME, 0, LOG.REGULAR);
 				} else {
-					int banTime = SecurityConfig.CAPTCHA_EXTRACTION_BAN_TIME + (SecurityConfig.CAPTCHA_EXTRACTION_BAN_ADD_TIME * count);
+					int attempt = Math.max(1, Math.min(count, 3));
+					int banTime = SecurityConfig.CAPTCHA_EXTRACTION_BAN_TIME + (SecurityConfig.CAPTCHA_EXTRACTION_BAN_ADD_TIME * attempt);
 
-					if (count < 3) {
-						PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_CAPTCHA_UNRESTRICT_FAILED_RETRY(3 - count));
+					if (attempt < 3) {
+						PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_CAPTCHA_UNRESTRICT_FAILED_RETRY(3 - attempt));
 						PacketSendUtility.sendPacket(player, new SM_CAPTCHA(false, banTime));
-						PunishmentService.setIsNotGatherable(player, count, true, banTime * 1000L);
+						PunishmentService.setIsNotGatherable(player, attempt, true, banTime * 1000L);
 					} else {
+						player.setCaptchaWord(null);
 						PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_CAPTCHA_UNRESTRICT_FAILED());
-						PunishmentService.setIsNotGatherable(player, count, true, banTime * 1000L);
+						PunishmentService.setIsNotGatherable(player, attempt, true, banTime * 1000L);
 					}
 				}
 				break;

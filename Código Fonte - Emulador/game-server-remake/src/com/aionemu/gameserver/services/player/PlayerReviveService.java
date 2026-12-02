@@ -201,6 +201,7 @@ public class PlayerReviveService {
 		});
 		boolean isNoResurrectPenalty = player.getEffectController().hasAbnormalEffect(Effect::isNoResurrectPenalty);
 		player.setPlayerResActivate(false);
+		player.setResurrectorObjectId(0);
 		player.getLifeStats().setCurrentHpPercent(isNoResurrectPenalty ? 100 : hpPercent);
 		player.getLifeStats().setCurrentMpPercent(isNoResurrectPenalty ? 100 : mpPercent);
 		if (player.getCommonData().getDp() > 0 && !isNoResurrectPenalty)

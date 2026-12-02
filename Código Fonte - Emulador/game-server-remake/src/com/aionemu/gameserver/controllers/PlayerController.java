@@ -629,6 +629,8 @@ public class PlayerController extends CreatureController<Player> {
 
 		if (player.isLegionMember()) // SM_LEGION_UPDATE_MEMBER
 			LegionService.getInstance().updateMemberInfo(player);
+		else
+			com.aionemu.gameserver.services.LegionApplicantService.getInstance().notifyApplicantUpdated(player);
 	}
 
 	/**

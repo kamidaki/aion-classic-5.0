@@ -126,7 +126,8 @@ public class CraftService {
 				break;
 		}
 		int skillLvlDiff = player.getSkillList().getSkillLevel(skillId) - recipeTemplate.getSkillpoint();
-		CraftingTask craftingTask = new CraftingTask(player, (StaticObject) target, recipeTemplate, skillLvlDiff, craftType == 1 ? 15 : 0);
+		StaticObject staticTarget = (target instanceof StaticObject so) ? so : null;
+		CraftingTask craftingTask = new CraftingTask(player, staticTarget, recipeTemplate, skillLvlDiff, craftType == 1 ? 15 : 0);
 
 		if (skillId == 40009) {
 			craftingTask.setInterval(200);
@@ -201,11 +202,25 @@ public class CraftService {
 			return false;
 		}
 
-		for (ComponentsData componentsData : recipeTemplate.getComponents()) {
-			Component firstComponent = componentsData.getComponent().get(0);
-			if (!sendMaterialsData.containsKey(firstComponent.getItemId()))
-				continue;
-			for (Component component : componentsData.getComponent()) {
+		ComponentsData matchedComponents = null;
+		if (recipeTemplate.getComponents() != null && !recipeTemplate.getComponents().isEmpty()) {
+			if (sendMaterialsData == null || sendMaterialsData.isEmpty()) {
+				return false;
+			}
+			for (ComponentsData componentsData : recipeTemplate.getComponents()) {
+				if (componentsData.getComponent() == null || componentsData.getComponent().isEmpty())
+					continue;
+				Component firstComponent = componentsData.getComponent().get(0);
+				if (!sendMaterialsData.containsKey(firstComponent.getItemId()))
+					continue;
+				matchedComponents = componentsData;
+				break;
+			}
+			if (matchedComponents == null) {
+				AuditLogger.log(player, "tried to craft recipe " + recipeTemplate.getId() + " with mismatched materials");
+				return false;
+			}
+			for (Component component : matchedComponents.getComponent()) {
 				long availableComponentCount = player.getInventory().getItemCountByItemId(component.getItemId());
 				if (availableComponentCount < component.getQuantity()) {
 					String itemL10n = DataManager.ITEM_DATA.getItemTemplate(component.getItemId()).getL10n();
@@ -216,7 +231,6 @@ public class CraftService {
 					return false;
 				}
 			}
-			break;
 		}
 
 		if (craftType == 1 && !player.getInventory().decreaseByItemId(getBonusReqItem(skillId), 1)) {
@@ -225,14 +239,12 @@ public class CraftService {
 			return false;
 		}
 
-		for (ComponentsData componentsData : recipeTemplate.getComponents()) {
-			Component firstComponent = componentsData.getComponent().get(0);
-			if (!sendMaterialsData.containsKey(firstComponent.getItemId()))
-				continue;
-
-			for (Component component : componentsData.getComponent())
-				player.getInventory().decreaseByItemId(component.getItemId(), component.getQuantity());
-			break;
+		if (matchedComponents != null) {
+			for (Component component : matchedComponents.getComponent()) {
+				if (!player.getInventory().decreaseByItemId(component.getItemId(), component.getQuantity())) {
+					return false;
+				}
+			}
 		}
 
 		return true;

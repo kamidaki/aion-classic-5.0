@@ -284,7 +284,7 @@ public final class PlayerEnterWorldService {
 			PlayerWardrobeService.getInstance().onEnterWorldHairstyle(player); // S 0x177, lista de cabelo do Wardrobe
 			client.sendPacket(new SM_AVATAR_PRESENCE_INIT(player.getObjectId()));
 			client.sendPacket(new SM_AVATAR_PRESENCE_SYNC(player.getObjectId()));
-			client.sendPacket(new SM_REGION_CHAT_CHANNEL_INFO());
+			com.aionemu.gameserver.services.SkillSkinService.getInstance().sendAllSkins(player);
 
 			// 6. Tutorial Hint (MANDATORIO para o cliente Classic 5.0 fechar carregamento e enviar CM_LEVEL_READY)
 			client.sendPacket(new SM_TUTORIAL_HINT());

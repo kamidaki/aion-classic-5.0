@@ -86,6 +86,10 @@ public class SkillSkinService {
 		PacketSendUtility.sendPacket(player, new SM_REGION_CHAT_CHANNEL_INFO(true, getSkins(player.getObjectId())));
 	}
 
+	public void onLogout(int playerObjId) {
+		playerSkins.remove(playerObjId);
+	}
+
 	private static class SingletonHolder {
 		private static final SkillSkinService INSTANCE = new SkillSkinService();
 	}

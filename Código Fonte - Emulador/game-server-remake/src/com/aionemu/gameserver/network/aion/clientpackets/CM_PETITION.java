@@ -14,6 +14,7 @@ import com.aionemu.gameserver.services.PetitionService;
  */
 public class CM_PETITION extends AionClientPacket {
 
+	private boolean hasPayload;
 	private int action;
 	private int subType;
 	private String title;
@@ -25,7 +26,15 @@ public class CM_PETITION extends AionClientPacket {
 
 	@Override
 	protected void readImpl() {
-		action = getRemainingBytes() >= 1 ? readUC() : 0;
+		hasPayload = getRemainingBytes() >= 1;
+		if (!hasPayload) {
+			action = -1;
+			subType = 0;
+			title = "";
+			content = "";
+			return;
+		}
+		action = readUC();
 		subType = getRemainingBytes() >= 1 ? readUC() : 0;
 		title = getRemainingBytes() >= 2 ? readS() : "";
 		content = getRemainingBytes() >= 2 ? readS() : "";
@@ -37,7 +46,7 @@ public class CM_PETITION extends AionClientPacket {
 	@Override
 	protected void runImpl() {
 		Player player = getConnection().getActivePlayer();
-		if (player == null) {
+		if (player == null || !hasPayload) {
 			return;
 		}
 		PetitionService.getInstance().handlePetition(player, action, subType, title, content);

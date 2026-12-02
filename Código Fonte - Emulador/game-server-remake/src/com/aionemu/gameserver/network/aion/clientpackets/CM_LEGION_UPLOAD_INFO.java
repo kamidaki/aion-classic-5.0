@@ -36,6 +36,8 @@ public class CM_LEGION_UPLOAD_INFO extends AionClientPacket {
 	@Override
 	protected void runImpl() {
 		final Player activePlayer = getConnection().getActivePlayer();
+		if (activePlayer == null || activePlayer.getLegion() == null || totalSize <= 0 || totalSize > LegionService.MAX_EMBLEM_SIZE)
+			return;
 		LegionService.getInstance().uploadEmblemInfo(activePlayer, totalSize, alpha, red, green, blue, LegionEmblemType.CUSTOM);
 	}
 }

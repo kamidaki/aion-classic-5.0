@@ -76,20 +76,22 @@ public class RankingService {
 		}
 
 		// 2. Live players in world (calculate live combat power and persist to DB)
-		try {
-			for (Player player : World.getInstance().getAllPlayers()) {
-				int cp = CombatTalentService.calculateCombatPower(player);
-				com.aionemu.gameserver.dao.CombatPowerDAO.storeCombatPower(player.getObjectId(), cp);
-				int oldRank = 0;
-				if (candidateMap.containsKey(player.getObjectId())) {
-					oldRank = candidateMap.get(player.getObjectId()).oldRank();
+		if (DataManager.WORLD_MAPS_DATA != null) {
+			try {
+				for (Player player : World.getInstance().getAllPlayers()) {
+					int cp = CombatTalentService.calculateCombatPower(player);
+					com.aionemu.gameserver.dao.CombatPowerDAO.storeCombatPower(player.getObjectId(), cp);
+					int oldRank = 0;
+					if (candidateMap.containsKey(player.getObjectId())) {
+						oldRank = candidateMap.get(player.getObjectId()).oldRank();
+					}
+					candidateMap.put(player.getObjectId(), new RankingCandidate(
+						player.getObjectId(), player.getName(), player.getRace().getRaceId(), player.getPlayerClass().getClassId(), cp, oldRank
+					));
 				}
-				candidateMap.put(player.getObjectId(), new RankingCandidate(
-					player.getObjectId(), player.getName(), player.getRace().getRaceId(), player.getPlayerClass().getClassId(), cp, oldRank
-				));
+			} catch (Exception e) {
+				log.warn("Could not scan world players for ranking: " + e.getMessage());
 			}
-		} catch (Exception e) {
-			log.warn("Could not scan world players for ranking: " + e.getMessage());
 		}
 
 		List<RankingCandidate> allCandidates = new ArrayList<>(candidateMap.values());
@@ -214,9 +216,22 @@ public class RankingService {
 		return lastUpdateTimestamp;
 	}
 
+	public boolean isRankOne(int playerId) {
+		for (int type : new int[] { 1000, 1001, 1002, 1003 }) {
+			RankingEntry entry = getEntry(type, playerId);
+			if (entry != null && entry.rank() == 1)
+				return true;
+		}
+		return false;
+	}
+
 	public boolean setRankComment(Player player, String rawComment) {
 		if (player == null)
 			return false;
+		if (!isRankOne(player.getObjectId()) && !player.isStaff()) {
+			PacketSendUtility.sendPacket(player, new SM_COMBAT_POWER_RANK_COMMENT_RESULT(false, ""));
+			return false;
+		}
 		String sanitized = rawComment == null ? "" : rawComment.trim();
 		if (sanitized.length() > 15) {
 			sanitized = sanitized.substring(0, 15);

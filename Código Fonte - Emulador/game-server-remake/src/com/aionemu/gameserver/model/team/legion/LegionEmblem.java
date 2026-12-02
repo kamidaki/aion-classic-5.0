@@ -90,18 +90,14 @@ public class LegionEmblem implements Persistable {
 	}
 
 	public void addUploadData(byte[] data) {
-		byte[] newData = new byte[uploadedSize];
-		int i = 0;
-		if (uploadData != null && uploadData.length > 0) {
-			for (byte dataByte : uploadData) {
-				newData[i] = dataByte;
-				i++;
-			}
+		if (data == null || data.length == 0)
+			return;
+		int prevLen = uploadData != null ? uploadData.length : 0;
+		byte[] newData = new byte[prevLen + data.length];
+		if (prevLen > 0) {
+			System.arraycopy(uploadData, 0, newData, 0, prevLen);
 		}
-		for (byte dataByte : data) {
-			newData[i] = dataByte;
-			i++;
-		}
+		System.arraycopy(data, 0, newData, prevLen, data.length);
 		this.uploadData = newData;
 	}
 

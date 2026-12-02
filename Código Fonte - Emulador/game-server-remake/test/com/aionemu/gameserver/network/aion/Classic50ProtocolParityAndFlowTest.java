@@ -14,7 +14,17 @@ import java.util.Map;
 
 import org.junit.jupiter.api.Test;
 
+import com.aionemu.gameserver.model.Gender;
+import com.aionemu.gameserver.model.PlayerClass;
+import com.aionemu.gameserver.model.Race;
+import com.aionemu.gameserver.model.account.Account;
+import com.aionemu.gameserver.model.account.PlayerAccountData;
 import com.aionemu.gameserver.model.animations.ActionAnimation;
+import com.aionemu.gameserver.model.gameobjects.player.Player;
+import com.aionemu.gameserver.model.gameobjects.player.PlayerCommonData;
+import com.aionemu.gameserver.model.team.legion.Legion;
+import com.aionemu.gameserver.model.team.legion.LegionMember;
+import com.aionemu.gameserver.model.team.legion.LegionRank;
 import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.network.aion.clientpackets.*;
 import com.aionemu.gameserver.network.aion.serverpackets.*;
@@ -28,10 +38,12 @@ import com.aionemu.gameserver.network.aion.serverpackets.S_DAEVA_PASS_DATA.Comba
 import com.aionemu.gameserver.network.factories.AionPacketHandlerFactory;
 import com.aionemu.gameserver.services.LegionBuffService;
 import com.aionemu.gameserver.services.LegionBuffService.BuffNode;
+import com.aionemu.gameserver.services.LegionBuffService.BuyRequest;
 import com.aionemu.gameserver.services.LegionBuffService.UserLegionBuff;
 import com.aionemu.gameserver.services.PetitionService;
 import com.aionemu.gameserver.services.SkillSkinService;
 import com.aionemu.gameserver.services.SkillSkinService.SkillSkinEntry;
+import com.aionemu.gameserver.services.ranking.RankingService;
 
 /**
  * End-to-end Classic 5.0 CM/SM protocol parity, wire layout, opcode registration, and service flow tests.
@@ -226,24 +238,29 @@ class Classic50ProtocolParityAndFlowTest {
 
 	@Test
 	void fixedAndNewClientPacketsParseExactClassic50Payloads() throws Exception {
+		// CM_CRAFT Classic 5.0 (no stray 4.8 craftType byte): [C unk][D targetTemplate][D recipeId][D targetObjId][H 0]
 		CM_CRAFT craft = read(new CM_CRAFT(0x011F, EnumSet.of(State.IN_GAME)), "010000000064000000c80000000000");
 		assertEquals(1, field(craft, "unk"));
 		assertEquals(100, field(craft, "recipeId"));
 		assertEquals(200, field(craft, "targetObjId"));
 
+		// CM_BUY_TRADE_IN_TRADE Classic 5.0 (no stray 4.8 mask byte): [D seller][D itemId][D count][H 1][D objId]
 		CM_BUY_TRADE_IN_TRADE tradeIn = read(new CM_BUY_TRADE_IN_TRADE(0x02DA, EnumSet.of(State.IN_GAME)), "0a000000140000000200000001001e000000");
 		assertEquals(10, field(tradeIn, "sellerObjId"));
 		assertEquals(20, field(tradeIn, "itemId"));
 		assertEquals(2, field(tradeIn, "count"));
 
+		// CM_ITEM_REMODEL Classic 5.0 (12 bytes): [D npcId][D keepId][D extractId]
 		CM_ITEM_REMODEL remodel = read(new CM_ITEM_REMODEL(0x02D8, EnumSet.of(State.IN_GAME)), "010000000200000003000000");
 		assertEquals(2, field(remodel, "keepItemId"));
 		assertEquals(3, field(remodel, "extractItemId"));
 
+		// CM_PRIVATE_STORE Classic 5.0 (4-byte price): [H 1][D objId][D itemId][H count][D price]
 		CM_PRIVATE_STORE store = read(new CM_PRIVATE_STORE(0x0135, EnumSet.of(State.IN_GAME)), "010005000000060000000300e8030000");
 		Object[] items = (Object[]) field(store, "tradePSItems");
 		assertEquals(1, items.length);
 
+		// Batch 1 & 4 CMs
 		CM_TURN_OFF_MAINTAIN_SKILL maintain = read(new CM_TURN_OFF_MAINTAIN_SKILL(0x00C6, EnumSet.of(State.IN_GAME)), "02");
 		assertEquals(2, field(maintain, "index"));
 
@@ -276,11 +293,121 @@ class Classic50ProtocolParityAndFlowTest {
 	}
 
 	@Test
-	void servicesMaintainConsistentInMemoryState() {
-		assertNull(PetitionService.getInstance().getPetition(999991));
-		assertEquals(0, LegionBuffService.getInstance().getActiveTreeId(999991));
-		assertTrue(LegionBuffService.getInstance().getOpenedNodes(999991).isEmpty());
-		assertTrue(SkillSkinService.getInstance().getSkins(999991).isEmpty());
+	void malformedPacketsAreSafelyBoundedWithoutOomOrUnderflow() throws Exception {
+		// CM_LEGION_UPLOAD_EMBLEM: 2GB spoofed size and negative size must NOT allocate or throw
+		CM_LEGION_UPLOAD_EMBLEM hugeEmblem = new CM_LEGION_UPLOAD_EMBLEM(0x0153, EnumSet.of(State.IN_GAME));
+		hugeEmblem.setBuffer(ByteBuffer.wrap(HexFormat.of().parseHex("ffffff7f01020304")).order(ByteOrder.LITTLE_ENDIAN));
+		assertTrue(hugeEmblem.read());
+		assertEquals(0, field(hugeEmblem, "size"));
+		assertNull(field(hugeEmblem, "data"));
+
+		CM_LEGION_UPLOAD_EMBLEM negEmblem = new CM_LEGION_UPLOAD_EMBLEM(0x0153, EnumSet.of(State.IN_GAME));
+		negEmblem.setBuffer(ByteBuffer.wrap(HexFormat.of().parseHex("ffffffff")).order(ByteOrder.LITTLE_ENDIAN));
+		assertTrue(negEmblem.read());
+		assertEquals(0, field(negEmblem, "size"));
+		assertNull(field(negEmblem, "data"));
+
+		// CM_PRIVATE_STORE: spoofed itemCount=65535 with only 14 bytes remaining caps safely to 1
+		CM_PRIVATE_STORE spoofStore = new CM_PRIVATE_STORE(0x0135, EnumSet.of(State.IN_GAME));
+		spoofStore.setBuffer(ByteBuffer.wrap(HexFormat.of().parseHex("ffff05000000060000000300e8030000")).order(ByteOrder.LITTLE_ENDIAN));
+		assertTrue(spoofStore.read());
+		assertEquals(1, ((Object[]) field(spoofStore, "tradePSItems")).length);
+
+		// CM_PETITION: empty 0-byte payload must NOT silently trigger cancel (action=0)
+		CM_PETITION emptyPetition = new CM_PETITION(0x0098, EnumSet.of(State.IN_GAME));
+		emptyPetition.setBuffer(ByteBuffer.allocate(0).order(ByteOrder.LITTLE_ENDIAN));
+		assertTrue(emptyPetition.read());
+		assertEquals(false, field(emptyPetition, "hasPayload"));
+
+		// CM_SPIN: heading wraps cleanly modulo 120
+		CM_SPIN wrappedSpin = read(new CM_SPIN(0x0161, EnumSet.of(State.IN_GAME)), "96"); // 150 % 120 = 30
+		assertEquals((byte) 30, field(wrappedSpin, "heading"));
+	}
+
+	@Test
+	void servicesEnforceAuthorizationLifecycleAndExploitRejection() {
+		Player leader = stubPlayer(999101, "QaLeader");
+		Player member = stubPlayer(999102, "QaMember");
+		Legion legion = new Legion(999201, "QaLegion");
+		LegionMember leaderLm = new LegionMember(leader.getObjectId(), legion);
+		leaderLm.setRank(LegionRank.BRIGADE_GENERAL);
+		leader.setLegionMember(leaderLm);
+		LegionMember memberLm = new LegionMember(member.getObjectId(), legion);
+		memberLm.setRank(LegionRank.VOLUNTEER);
+		member.setLegionMember(memberLm);
+
+		LegionBuffService buffs = LegionBuffService.getInstance();
+		try {
+			// Non-officer cannot open legion buff
+			assertFalse(buffs.openBuff(member, 1, 3900));
+			// Cannot buy arbitrary unopened skill IDs (prevents GM/boss skill exploit)
+			assertTrue(buffs.buyBuffs(member, List.of(new BuyRequest(1, 3900, 1, 0), new BuyRequest(1, 99999, 99, 0))).isEmpty());
+			assertTrue(buffs.getUserBuffs(member.getObjectId()).isEmpty());
+
+			// Brigade General opens node (1, 3900)
+			assertTrue(buffs.openBuff(leader, 1, 3900));
+			assertEquals(1, buffs.getActiveTreeId(legion.getLegionId()));
+			assertEquals(1, buffs.getOpenedNodes(legion.getLegionId()).size());
+
+			// Member buys opened buff + attempts to sneak unopened skill 99999 in same packet
+			List<UserLegionBuff> bought = buffs.buyBuffs(member, List.of(
+				new BuyRequest(1, 3900, 50, 0),
+				new BuyRequest(1, 99999, 1, 0)
+			));
+			assertEquals(1, bought.size());
+			assertEquals(3900, bought.get(0).buffId());
+			assertEquals(10, bought.get(0).level()); // clamped to MAX_BUFF_LEVEL=10
+
+			// Logout & disband cleanup prevent memory leaks
+			buffs.onPlayerLogout(member.getObjectId());
+			assertTrue(buffs.getUserBuffs(member.getObjectId()).isEmpty());
+			buffs.onLegionDisband(legion.getLegionId());
+			assertEquals(0, buffs.getActiveTreeId(legion.getLegionId()));
+			assertTrue(buffs.getOpenedNodes(legion.getLegionId()).isEmpty());
+		} finally {
+			buffs.onPlayerLogout(member.getObjectId());
+			buffs.onLegionDisband(legion.getLegionId());
+		}
+
+		// PetitionService submit / truncate / cancel lifecycle
+		PetitionService petitions = PetitionService.getInstance();
+		String longTitle = "T".repeat(120);
+		String longContent = "C".repeat(800);
+		petitions.handlePetition(member, 1, 3, longTitle, longContent);
+		PetitionService.PetitionEntry pe = petitions.getPetition(member.getObjectId());
+		assertNotNull(pe);
+		assertEquals(64, pe.title().length());
+		assertEquals(512, pe.content().length());
+		petitions.handlePetition(member, 0, 0, "", "");
+		assertNull(petitions.getPetition(member.getObjectId()));
+
+		// SkillSkinService grant / equip / remove / logout lifecycle
+		SkillSkinService skins = SkillSkinService.getInstance();
+		skins.grantSkillSkin(member, 200, 501, 3600);
+		assertEquals(1, skins.getSkins(member.getObjectId()).size());
+		assertTrue(skins.changeSkillSkin(member, 200, 501));
+		assertTrue(skins.getSkins(member.getObjectId()).get(0).equipped());
+		assertTrue(skins.removeSkillSkin(member, 501));
+		assertTrue(skins.getSkins(member.getObjectId()).isEmpty());
+		skins.grantSkillSkin(member, 200, 502, 3600);
+		skins.onLogout(member.getObjectId());
+		assertTrue(skins.getSkins(member.getObjectId()).isEmpty());
+
+		// RankingService rejects Rank #1 comment from non-Rank-1 non-staff player
+		assertFalse(RankingService.getInstance().isRankOne(member.getObjectId()));
+		assertFalse(RankingService.getInstance().setRankComment(member, "Unauthorized"));
+		assertEquals("", RankingService.getInstance().getRankComment(member.getObjectId()));
+	}
+
+	private static Player stubPlayer(int objId, String name) {
+		PlayerCommonData pcd = new PlayerCommonData(objId);
+		pcd.setName(name);
+		pcd.setPlayerClass(PlayerClass.GLADIATOR);
+		pcd.setRace(Race.ELYOS);
+		pcd.setGender(Gender.MALE);
+		PlayerAccountData pad = new PlayerAccountData(pcd, null);
+		Account acc = new Account(objId);
+		return new Player(pad, acc);
 	}
 
 	private static byte[] body(AionServerPacket packet) throws Exception {

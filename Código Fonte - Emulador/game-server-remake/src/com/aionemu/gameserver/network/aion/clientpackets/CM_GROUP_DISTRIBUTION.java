@@ -34,8 +34,7 @@ public class CM_GROUP_DISTRIBUTION extends AionClientPacket {
 			return;
 
 		Player player = getConnection().getActivePlayer();
-
-		if (!PlayerRestrictions.canTrade(player))
+		if (player == null || !PlayerRestrictions.canTrade(player))
 			return;
 
 		switch (partyType) {

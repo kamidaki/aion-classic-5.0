@@ -8,6 +8,7 @@ import org.slf4j.LoggerFactory;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
 import com.aionemu.gameserver.network.aion.AionConnection.State;
+import com.aionemu.gameserver.services.ranking.RankingService;
 
 /**
  * Opcode wire 0x0181 (dec 0x00F3) - CM_RANKING_SUBSCRIBE
@@ -39,6 +40,11 @@ public class CM_RANKING_SUBSCRIBE extends AionClientPacket {
 		Player player = getConnection().getActivePlayer();
 		if (player != null) {
 			log.debug("Player " + player.getName() + " subscribed to ranking type " + rankingType + ", local=" + isLocalServer);
+			if (rankingType == 1000) {
+				RankingService rankingService = RankingService.getInstance();
+				sendPacket(rankingService.buildCombatPowerBuffListPacket());
+				sendPacket(rankingService.buildTopUserListPacket());
+			}
 		}
 	}
 }

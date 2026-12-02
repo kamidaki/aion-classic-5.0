@@ -44,6 +44,8 @@ public class CM_QUEST_SHARE extends AionClientPacket {
 	@Override
 	protected void runImpl() {
 		Player player = getConnection().getActivePlayer();
+		if (player == null)
+			return;
 		QuestTemplate questTemplate = DataManager.QUEST_DATA.getQuestById(questId);
 		if (questTemplate == null || questTemplate.isCannotShare()) {
 			PacketSendUtility.sendPacket(player, new SM_SYSTEM_MESSAGE(1100001)); // This quest cannot be shared.
