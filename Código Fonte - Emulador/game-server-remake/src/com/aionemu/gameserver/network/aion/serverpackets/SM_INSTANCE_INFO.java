@@ -31,7 +31,8 @@ public class SM_INSTANCE_INFO extends AionServerPacket {
 
 	@Override
 	protected void writeImpl(AionConnection con) {
-		int cooldownId = instanceIds.length == 1 ? DataManager.INSTANCE_COOLTIME_DATA.getInstanceCooltimeByWorldId(instanceIds[0]).getId() : 0;
+		InstanceCooltime singleCooltime = instanceIds.length == 1 ? DataManager.INSTANCE_COOLTIME_DATA.getInstanceCooltimeByWorldId(instanceIds[0]) : null;
+		int cooldownId = singleCooltime != null ? singleCooltime.getId() : 0;
 		// 5.0 Classic header: 9 bytes (wire verified against packet [098])
 		writeC(updateType);
 		writeC(cooldownId);
@@ -41,10 +42,17 @@ public class SM_INSTANCE_INFO extends AionServerPacket {
 
 		for (Player player : players) {
 			writeD(player.getObjectId());
-			writeH(instanceIds.length);
+			int validCount = 0;
 			for (int worldId : instanceIds) {
-				PortalCooldown cooldown = player.getPortalCooldownList().getPortalCooldown(worldId);
+				if (DataManager.INSTANCE_COOLTIME_DATA.getInstanceCooltimeByWorldId(worldId) != null)
+					validCount++;
+			}
+			writeH(validCount);
+			for (int worldId : instanceIds) {
 				InstanceCooltime cooltime = DataManager.INSTANCE_COOLTIME_DATA.getInstanceCooltimeByWorldId(worldId);
+				if (cooltime == null)
+					continue;
+				PortalCooldown cooldown = player.getPortalCooldownList().getPortalCooldown(worldId);
 				// 5.0 Classic entry: exactly 22 bytes (5 ints + 1 short)
 				writeD(cooltime.getId());
 				writeD(0);

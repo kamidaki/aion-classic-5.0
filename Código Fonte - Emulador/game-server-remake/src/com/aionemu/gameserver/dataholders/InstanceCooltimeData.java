@@ -55,7 +55,8 @@ public class InstanceCooltimeData {
 	}
 
 	public int getInstanceMaxCountByWorldId(int worldId) {
-		return instanceCooltimes.get(worldId).getMaxCount();
+		InstanceCooltime template = instanceCooltimes.get(worldId);
+		return template == null ? 0 : template.getMaxCount();
 	}
 
 	public int getMaxMemberCount(int worldId, Race race) {

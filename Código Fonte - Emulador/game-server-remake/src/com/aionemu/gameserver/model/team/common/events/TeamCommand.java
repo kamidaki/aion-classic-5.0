@@ -55,4 +55,8 @@ public enum TeamCommand {
 		return command;
 	}
 
+	public static final TeamCommand getCommandOrNull(int commandCode) {
+		return teamCommands.get(commandCode);
+	}
+
 }

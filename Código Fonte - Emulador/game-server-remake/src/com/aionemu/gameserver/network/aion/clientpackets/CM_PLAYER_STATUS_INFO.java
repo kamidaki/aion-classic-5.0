@@ -35,7 +35,11 @@ public class CM_PLAYER_STATUS_INFO extends AionClientPacket {
 	@Override
 	protected void runImpl() {
 		Player activePlayer = getConnection().getActivePlayer();
-		TeamCommand command = TeamCommand.getCommand(commandCode);
+		if (activePlayer == null)
+			return;
+		TeamCommand command = TeamCommand.getCommandOrNull(commandCode);
+		if (command == null)
+			return;
 		switch (command) {
 			case GROUP_SET_LFG:
 				activePlayer.setLookingForGroup(selectedObjectId == 2);

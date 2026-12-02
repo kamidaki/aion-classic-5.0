@@ -90,7 +90,9 @@ public class PlayerGroupService {
 		PlayerGroup group = player.getPlayerGroup();
 		if (group != null) {
 			PlayerGroupMember member = group.getMember(player.getObjectId());
-			member.updateLastOnlineTime();
+			if (member != null) {
+				member.updateLastOnlineTime();
+			}
 			group.onEvent(new PlayerDisconnectedEvent(group, player));
 		}
 	}

@@ -1,9 +1,9 @@
 package com.aionemu.gameserver.model.team.alliance.events;
 
 import com.aionemu.gameserver.model.gameobjects.player.Player;
+import com.aionemu.gameserver.model.team.TeamEvent;
 import com.aionemu.gameserver.model.team.alliance.PlayerAlliance;
 import com.aionemu.gameserver.model.team.alliance.PlayerAllianceMember;
-import com.aionemu.gameserver.model.team.common.events.AlwaysTrueTeamEvent;
 import com.aionemu.gameserver.model.team.common.legacy.PlayerAllianceEvent;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_ALLIANCE_MEMBER_INFO;
 import com.aionemu.gameserver.utils.collections.Predicates;
@@ -11,7 +11,7 @@ import com.aionemu.gameserver.utils.collections.Predicates;
 /**
  * @author Lost Academy Team & Durak
  */
-public class PlayerAllianceUpdateEvent extends AlwaysTrueTeamEvent {
+public class PlayerAllianceUpdateEvent implements TeamEvent {
 
 	private final PlayerAlliance alliance;
 	private final Player player;
@@ -29,6 +29,11 @@ public class PlayerAllianceUpdateEvent extends AlwaysTrueTeamEvent {
 
 	public PlayerAllianceUpdateEvent(PlayerAlliance alliance, Player player, PlayerAllianceEvent allianceEvent) {
 		this(alliance, player, allianceEvent, 0);
+	}
+
+	@Override
+	public boolean checkCondition() {
+		return updateMember != null;
 	}
 
 	@Override

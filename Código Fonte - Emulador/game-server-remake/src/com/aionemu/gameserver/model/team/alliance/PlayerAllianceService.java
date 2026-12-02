@@ -112,7 +112,9 @@ public class PlayerAllianceService {
 		PlayerAlliance alliance = player.getPlayerAlliance();
 		if (alliance != null) {
 			PlayerAllianceMember member = alliance.getMember(player.getObjectId());
-			member.updateLastOnlineTime();
+			if (member != null) {
+				member.updateLastOnlineTime();
+			}
 			alliance.onEvent(new PlayerDisconnectedEvent(alliance, player));
 		}
 	}

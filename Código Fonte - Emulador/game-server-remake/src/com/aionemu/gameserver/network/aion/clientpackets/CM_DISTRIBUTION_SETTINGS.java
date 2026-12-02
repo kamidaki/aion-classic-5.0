@@ -61,20 +61,25 @@ public class CM_DISTRIBUTION_SETTINGS extends AionClientPacket {
 	@Override
 	protected void runImpl() {
 		Player leader = getConnection().getActivePlayer();
+		if (leader == null)
+			return;
 
 		PlayerGroup group = leader.getPlayerGroup();
-		if (group != null) {
+		if (group != null && group.isLeader(leader)) {
 			PlayerGroupService.changeGroupRules(group, new LootGroupRules(lootRules, misc, commonItemAbove, superiorItemAbove, heroicItemAbove,
 				fabledItemAbove, ethernalItemAbove, mythicItemAbove, divinityItemAbove));
 		}
 		PlayerAlliance alliance = leader.getPlayerAlliance();
-		if (alliance != null) {
-			if (alliance.isInLeague())
-				LeagueService.changeGroupRules(alliance.getLeague(), new LootGroupRules(lootRules, misc, commonItemAbove, superiorItemAbove, heroicItemAbove,
-					fabledItemAbove, ethernalItemAbove, mythicItemAbove, divinityItemAbove));
-			else
+		if (alliance != null && alliance.isLeader(leader)) {
+			if (alliance.isInLeague()) {
+				if (alliance.getLeague().isLeader(alliance)) {
+					LeagueService.changeGroupRules(alliance.getLeague(), new LootGroupRules(lootRules, misc, commonItemAbove, superiorItemAbove,
+						heroicItemAbove, fabledItemAbove, ethernalItemAbove, mythicItemAbove, divinityItemAbove));
+				}
+			} else {
 				PlayerAllianceService.changeGroupRules(alliance, new LootGroupRules(lootRules, misc, commonItemAbove, superiorItemAbove, heroicItemAbove,
 					fabledItemAbove, ethernalItemAbove, mythicItemAbove, divinityItemAbove));
+			}
 		}
 	}
 

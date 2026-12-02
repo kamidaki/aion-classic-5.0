@@ -1,189 +1,244 @@
-<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<instance_cooltimes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="./instance_cooltimes.xsd">
-	<instance_cooltime race="PC_ALL" worldId="310090000" id="1" sync_id="1">
+<?xml version="1.0" encoding="UTF-8"?>
+<instance_cooltimes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="instance_cooltimes.xsd">
+	<!-- IDLF3_Castle_Indratoo -->
+	<instance_cooltime id="1" worldId="310090000" race="PC_ALL" sync_id="1">
 		<type>DAILY</type>
 		<ent_cool_time>900</ent_cool_time>
 		<maxcount>5</maxcount>
 		<max_member_light>6</max_member_light>
 		<max_member_dark>6</max_member_dark>
 		<enter_min_level_light>41</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
 		<enter_min_level_dark>41</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
 		<can_enter_mentor>true</can_enter_mentor>
 	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="320080000" id="2" sync_id="2">
+	<!-- IDDF3_Dragon -->
+	<instance_cooltime id="2" worldId="320080000" race="PC_ALL" sync_id="2">
 		<type>DAILY</type>
 		<ent_cool_time>900</ent_cool_time>
 		<maxcount>5</maxcount>
 		<max_member_light>6</max_member_light>
 		<max_member_dark>6</max_member_dark>
 		<enter_min_level_light>39</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
 		<enter_min_level_dark>39</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
 		<can_enter_mentor>true</can_enter_mentor>
 	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="320100000" id="3" sync_id="3">
+	<!-- IDDF2_Dflame -->
+	<instance_cooltime id="3" worldId="320100000" race="PC_ALL" sync_id="3">
 		<type>DAILY</type>
 		<ent_cool_time>900</ent_cool_time>
 		<maxcount>0</maxcount>
-		<max_member_light>6</max_member_light>
-		<max_member_dark>6</max_member_dark>
+		<max_member_light>1</max_member_light>
+		<max_member_dark>1</max_member_dark>
 		<enter_min_level_light>27</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
 		<enter_min_level_dark>27</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
 		<can_enter_mentor>true</can_enter_mentor>
 	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="310050000" id="4" sync_id="4">
+	<!-- IDLF3lp -->
+	<instance_cooltime id="4" worldId="310050000" race="PC_ALL" sync_id="4">
 		<type>DAILY</type>
 		<ent_cool_time>900</ent_cool_time>
 		<maxcount>10</maxcount>
 		<max_member_light>6</max_member_light>
 		<max_member_dark>6</max_member_dark>
 		<enter_min_level_light>35</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
 		<enter_min_level_dark>35</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
 		<can_enter_mentor>true</can_enter_mentor>
 	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="320110000" id="5" sync_id="5">
+	<!-- IDDF3_lp -->
+	<instance_cooltime id="5" worldId="320110000" race="PC_ALL" sync_id="5">
 		<type>DAILY</type>
 		<ent_cool_time>900</ent_cool_time>
 		<maxcount>10</maxcount>
 		<max_member_light>6</max_member_light>
 		<max_member_dark>6</max_member_dark>
 		<enter_min_level_light>35</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
 		<enter_min_level_dark>35</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
 		<can_enter_mentor>true</can_enter_mentor>
 	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="310110000" id="6" sync_id="6">
+	<!-- IDLF2A_Lab -->
+	<instance_cooltime id="6" worldId="310110000" race="ELYOS" sync_id="6">
 		<type>DAILY</type>
 		<ent_cool_time>900</ent_cool_time>
 		<maxcount>10</maxcount>
 		<max_member_light>6</max_member_light>
-		<max_member_dark>6</max_member_dark>
+		<max_member_dark>0</max_member_dark>
 		<enter_min_level_light>46</enter_min_level_light>
-		<enter_min_level_dark>46</enter_min_level_dark>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>1</enter_min_level_dark>
+		<enter_max_level_dark>99</enter_max_level_dark>
 		<can_enter_mentor>true</can_enter_mentor>
 	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="320130000" id="7" sync_id="7">
+	<!-- IDDF2A_Adma -->
+	<instance_cooltime id="7" worldId="320130000" race="ASMODIANS" sync_id="7">
 		<type>DAILY</type>
 		<ent_cool_time>900</ent_cool_time>
 		<maxcount>10</maxcount>
-		<max_member_light>6</max_member_light>
+		<max_member_light>0</max_member_light>
 		<max_member_dark>6</max_member_dark>
-		<enter_min_level_light>46</enter_min_level_light>
+		<enter_min_level_light>1</enter_min_level_light>
+		<enter_max_level_light>99</enter_max_level_light>
 		<enter_min_level_dark>46</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
 		<can_enter_mentor>true</can_enter_mentor>
 	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="300030000" id="8" sync_id="8">
+	<!-- IDAb1_MiniCastle -->
+	<instance_cooltime id="8" worldId="300030000" race="PC_ALL" sync_id="8">
 		<type>DAILY</type>
 		<ent_cool_time>900</ent_cool_time>
 		<maxcount>5</maxcount>
-		<max_member_light>6</max_member_light>
-		<max_member_dark>6</max_member_dark>
+		<max_member_light>1</max_member_light>
+		<max_member_dark>1</max_member_dark>
 		<enter_min_level_light>25</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
 		<enter_min_level_dark>25</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
 		<can_enter_mentor>true</can_enter_mentor>
 	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="300040000" id="9" sync_id="9">
+	<!-- IDLF1 -->
+	<instance_cooltime id="9" worldId="300040000" race="PC_ALL" sync_id="9">
 		<type>DAILY</type>
 		<ent_cool_time>900</ent_cool_time>
 		<maxcount>2</maxcount>
 		<max_member_light>6</max_member_light>
 		<max_member_dark>6</max_member_dark>
 		<enter_min_level_light>48</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
 		<enter_min_level_dark>48</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
 		<can_enter_mentor>false</can_enter_mentor>
 	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="300060000" id="10" sync_id="10">
-		<type>DAILY</type>
-		<ent_cool_time>900</ent_cool_time>
+	<!-- IDAbRe_Low_Divine -->
+	<instance_cooltime id="10" worldId="300060000" race="PC_ALL" sync_id="10">
+		<type>RELATIVE</type>
+		<ent_cool_time>0</ent_cool_time>
 		<maxcount>1</maxcount>
-		<max_member_light>6</max_member_light>
-		<max_member_dark>6</max_member_dark>
+		<max_member_light>3</max_member_light>
+		<max_member_dark>3</max_member_dark>
 		<enter_min_level_light>30</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
 		<enter_min_level_dark>30</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
 		<can_enter_mentor>true</can_enter_mentor>
 	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="300090000" id="11" sync_id="11">
-		<type>DAILY</type>
-		<ent_cool_time>900</ent_cool_time>
+	<!-- IDAbRe_Low_Eciel -->
+	<instance_cooltime id="11" worldId="300090000" race="PC_ALL" sync_id="11">
+		<type>RELATIVE</type>
+		<ent_cool_time>0</ent_cool_time>
 		<maxcount>1</maxcount>
-		<max_member_light>6</max_member_light>
-		<max_member_dark>6</max_member_dark>
+		<max_member_light>3</max_member_light>
+		<max_member_dark>3</max_member_dark>
 		<enter_min_level_light>30</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
 		<enter_min_level_dark>30</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
 		<can_enter_mentor>true</can_enter_mentor>
 	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="300080000" id="12" sync_id="12">
+	<!-- IDAbRe_Low_Wciel -->
+	<instance_cooltime id="12" worldId="300080000" race="PC_ALL" sync_id="12">
 		<type>DAILY</type>
 		<ent_cool_time>900</ent_cool_time>
 		<maxcount>1</maxcount>
-		<max_member_light>6</max_member_light>
-		<max_member_dark>6</max_member_dark>
-		<enter_min_level_light>30</enter_min_level_light>
-		<enter_min_level_dark>30</enter_min_level_dark>
+		<max_member_light>3</max_member_light>
+		<max_member_dark>3</max_member_dark>
+		<enter_min_level_light>51</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>51</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
 		<can_enter_mentor>true</can_enter_mentor>
 	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="300050000" id="13" sync_id="13">
-		<type>DAILY</type>
-		<ent_cool_time>900</ent_cool_time>
-		<maxcount>1</maxcount>
-		<max_member_light>6</max_member_light>
-		<max_member_dark>6</max_member_dark>
-		<enter_min_level_light>40</enter_min_level_light>
-		<enter_min_level_dark>40</enter_min_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="300070000" id="14" sync_id="14">
-		<type>DAILY</type>
-		<ent_cool_time>900</ent_cool_time>
+	<!-- IDAbRe_Up_Asteria -->
+	<instance_cooltime id="13" worldId="300050000" race="PC_ALL" sync_id="13">
+		<type>RELATIVE</type>
+		<ent_cool_time>0</ent_cool_time>
 		<maxcount>1</maxcount>
 		<max_member_light>6</max_member_light>
 		<max_member_dark>6</max_member_dark>
 		<enter_min_level_light>40</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
 		<enter_min_level_dark>40</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
 		<can_enter_mentor>true</can_enter_mentor>
 	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="300140000" id="15" sync_id="15">
-		<type>DAILY</type>
-		<ent_cool_time>900</ent_cool_time>
+	<!-- IDAbRe_Up_Rhoo -->
+	<instance_cooltime id="14" worldId="300070000" race="PC_ALL" sync_id="14">
+		<type>RELATIVE</type>
+		<ent_cool_time>0</ent_cool_time>
 		<maxcount>1</maxcount>
 		<max_member_light>6</max_member_light>
 		<max_member_dark>6</max_member_dark>
 		<enter_min_level_light>40</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
 		<enter_min_level_dark>40</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
 		<can_enter_mentor>true</can_enter_mentor>
 	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="300120000" id="16" sync_id="16">
-		<type>DAILY</type>
-		<ent_cool_time>900</ent_cool_time>
+	<!-- IDAbRe_Up3_Crotan -->
+	<instance_cooltime id="15" worldId="300140000" race="PC_ALL" sync_id="15">
+		<type>RELATIVE</type>
+		<ent_cool_time>0</ent_cool_time>
 		<maxcount>1</maxcount>
 		<max_member_light>6</max_member_light>
 		<max_member_dark>6</max_member_dark>
 		<enter_min_level_light>40</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
 		<enter_min_level_dark>40</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
 		<can_enter_mentor>true</can_enter_mentor>
 	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="300130000" id="17" sync_id="17">
-		<type>DAILY</type>
-		<ent_cool_time>900</ent_cool_time>
+	<!-- IDAbRe_Up3_Dkisas -->
+	<instance_cooltime id="16" worldId="300120000" race="PC_ALL" sync_id="16">
+		<type>RELATIVE</type>
+		<ent_cool_time>0</ent_cool_time>
 		<maxcount>1</maxcount>
 		<max_member_light>6</max_member_light>
 		<max_member_dark>6</max_member_dark>
 		<enter_min_level_light>40</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
 		<enter_min_level_dark>40</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
 		<can_enter_mentor>true</can_enter_mentor>
 	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="300100000" id="18" sync_id="18">
+	<!-- IDAbRe_Up3_Lamiren -->
+	<instance_cooltime id="17" worldId="300130000" race="PC_ALL" sync_id="17">
+		<type>RELATIVE</type>
+		<ent_cool_time>0</ent_cool_time>
+		<maxcount>1</maxcount>
+		<max_member_light>6</max_member_light>
+		<max_member_dark>6</max_member_dark>
+		<enter_min_level_light>40</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>40</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>true</can_enter_mentor>
+	</instance_cooltime>
+	<!-- IDShulackShip -->
+	<instance_cooltime id="18" worldId="300100000" race="PC_ALL" sync_id="18">
 		<type>DAILY</type>
 		<ent_cool_time>900</ent_cool_time>
 		<maxcount>5</maxcount>
-		<max_member_light>6</max_member_light>
-		<max_member_dark>6</max_member_dark>
+		<max_member_light>1</max_member_light>
+		<max_member_dark>1</max_member_dark>
 		<enter_min_level_light>40</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
 		<enter_min_level_dark>40</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
 		<can_enter_mentor>true</can_enter_mentor>
 	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="300110000" id="19" sync_id="19">
-		<type>DAILY</type>
-		<ent_cool_time>900</ent_cool_time>
-		<maxcount>3</maxcount>
+	<!-- IDAb1_Dreadgion -->
+	<instance_cooltime id="19" worldId="300110000" race="PC_ALL" sync_id="19">
+		<type>RELATIVE</type>
+		<ent_cool_time>0</ent_cool_time>
+		<maxcount>1</maxcount>
 		<max_member_light>6</max_member_light>
 		<max_member_dark>6</max_member_dark>
 		<enter_min_level_light>46</enter_min_level_light>
@@ -192,262 +247,320 @@
 		<enter_max_level_dark>50</enter_max_level_dark>
 		<can_enter_mentor>false</can_enter_mentor>
 	</instance_cooltime>
-	<instance_cooltime race="ELYOS" worldId="310030000" id="20" sync_id="20">
+	<!-- IDABGATEL1 -->
+	<instance_cooltime id="20" worldId="310030000" race="ELYOS" sync_id="20">
 		<type>RELATIVE</type>
 		<ent_cool_time>0</ent_cool_time>
-		<maxcount>1</maxcount>
+		<maxcount>0</maxcount>
 		<max_member_light>1</max_member_light>
 		<max_member_dark>1</max_member_dark>
+		<enter_min_level_light>15</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>1</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
 		<can_enter_mentor>true</can_enter_mentor>
 	</instance_cooltime>
-	<instance_cooltime race="ELYOS" worldId="310040000" id="21" sync_id="21">
+	<!-- IDABGATEL2 -->
+	<instance_cooltime id="21" worldId="310040000" race="ELYOS" sync_id="21">
 		<type>RELATIVE</type>
 		<ent_cool_time>0</ent_cool_time>
-		<maxcount>1</maxcount>
+		<maxcount>0</maxcount>
 		<max_member_light>1</max_member_light>
 		<max_member_dark>1</max_member_dark>
+		<enter_min_level_light>35</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>1</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
 		<can_enter_mentor>true</can_enter_mentor>
 	</instance_cooltime>
-	<instance_cooltime race="ASMODIANS" worldId="320030000" id="22" sync_id="22">
+	<!-- IDABGATED1 -->
+	<instance_cooltime id="22" worldId="320030000" race="ASMODIANS" sync_id="22">
 		<type>RELATIVE</type>
 		<ent_cool_time>0</ent_cool_time>
-		<maxcount>1</maxcount>
+		<maxcount>0</maxcount>
 		<max_member_light>1</max_member_light>
 		<max_member_dark>1</max_member_dark>
+		<enter_min_level_light>1</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
 		<enter_min_level_dark>14</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
 		<can_enter_mentor>true</can_enter_mentor>
 	</instance_cooltime>
-	<instance_cooltime race="ASMODIANS" worldId="320040000" id="23" sync_id="23">
+	<!-- IDABGATED2 -->
+	<instance_cooltime id="23" worldId="320040000" race="ASMODIANS" sync_id="23">
 		<type>RELATIVE</type>
 		<ent_cool_time>0</ent_cool_time>
-		<maxcount>1</maxcount>
+		<maxcount>0</maxcount>
 		<max_member_light>1</max_member_light>
 		<max_member_dark>1</max_member_dark>
+		<enter_min_level_light>1</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
 		<enter_min_level_dark>34</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
 		<can_enter_mentor>true</can_enter_mentor>
 	</instance_cooltime>
-	<instance_cooltime race="ASMODIANS" worldId="320050000" id="24" sync_id="24">
+	<!-- IDDF2FLYING -->
+	<instance_cooltime id="24" worldId="320050000" race="ASMODIANS" sync_id="24">
 		<type>RELATIVE</type>
 		<ent_cool_time>0</ent_cool_time>
-		<maxcount>1</maxcount>
+		<maxcount>0</maxcount>
 		<max_member_light>1</max_member_light>
 		<max_member_dark>1</max_member_dark>
+		<enter_min_level_light>1</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
 		<enter_min_level_dark>27</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
 		<can_enter_mentor>true</can_enter_mentor>
 	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="310100000" id="25" sync_id="25">
+	<!-- IDLF3_CASTLE_LEHPAR -->
+	<instance_cooltime id="25" worldId="310100000" race="PC_ALL" sync_id="25">
 		<type>DAILY</type>
 		<ent_cool_time>900</ent_cool_time>
 		<maxcount>5</maxcount>
 		<max_member_light>6</max_member_light>
 		<max_member_dark>6</max_member_dark>
 		<enter_min_level_light>35</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
 		<enter_min_level_dark>35</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
 		<can_enter_mentor>true</can_enter_mentor>
 	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="300150000" id="26" sync_id="26">
-		<type>DAILY</type>
-		<ent_cool_time>900</ent_cool_time>
-		<maxcount>5</maxcount>
+	<!-- IDTemple_Up -->
+	<instance_cooltime id="26" worldId="300150000" race="PC_ALL" sync_id="26">
+		<type>RELATIVE</type>
+		<ent_cool_time>0</ent_cool_time>
+		<maxcount>0</maxcount>
 		<max_member_light>6</max_member_light>
 		<max_member_dark>6</max_member_dark>
 		<enter_min_level_light>51</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
 		<enter_min_level_dark>51</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
 		<can_enter_mentor>true</can_enter_mentor>
 	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="300160000" id="27" sync_id="27">
-		<type>DAILY</type>
-		<ent_cool_time>900</ent_cool_time>
-		<maxcount>5</maxcount>
+	<!-- IDTemple_Low -->
+	<instance_cooltime id="27" worldId="300160000" race="PC_ALL" sync_id="27">
+		<type>RELATIVE</type>
+		<ent_cool_time>0</ent_cool_time>
+		<maxcount>0</maxcount>
 		<max_member_light>6</max_member_light>
 		<max_member_dark>6</max_member_dark>
 		<enter_min_level_light>51</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
 		<enter_min_level_dark>51</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
 		<can_enter_mentor>true</can_enter_mentor>
 	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="300170000" id="28" sync_id="28">
+	<!-- IDCatacombs -->
+	<instance_cooltime id="28" worldId="300170000" race="PC_ALL" sync_id="28">
+		<type>RELATIVE</type>
+		<ent_cool_time>0</ent_cool_time>
+		<maxcount>1</maxcount>
+		<max_member_light>6</max_member_light>
+		<max_member_dark>6</max_member_dark>
+		<enter_min_level_light>65</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>65</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>true</can_enter_mentor>
+	</instance_cooltime>
+	<!-- IDElim -->
+	<instance_cooltime id="29" worldId="300190000" race="PC_ALL" sync_id="29">
+		<type>DAILY</type>
+		<ent_cool_time>900</ent_cool_time>
+		<maxcount>1</maxcount>
+		<max_member_light>1</max_member_light>
+		<max_member_dark>1</max_member_dark>
+		<enter_min_level_light>51</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>51</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>true</can_enter_mentor>
+	</instance_cooltime>
+	<!-- IDAbproL1 -->
+	<instance_cooltime id="30" worldId="310010000" race="ELYOS" sync_id="30">
+		<type>RELATIVE</type>
+		<ent_cool_time>0</ent_cool_time>
+		<maxcount>0</maxcount>
+		<max_member_light>1</max_member_light>
+		<max_member_dark>1</max_member_dark>
+		<enter_min_level_light>1</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>1</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>true</can_enter_mentor>
+	</instance_cooltime>
+	<!-- IDAbproL2 -->
+	<instance_cooltime id="31" worldId="310020000" race="ELYOS" sync_id="31">
+		<type>RELATIVE</type>
+		<ent_cool_time>0</ent_cool_time>
+		<maxcount>0</maxcount>
+		<max_member_light>1</max_member_light>
+		<max_member_dark>1</max_member_dark>
+		<enter_min_level_light>1</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>1</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>true</can_enter_mentor>
+	</instance_cooltime>
+	<!-- IDAbproL3 -->
+	<instance_cooltime id="32" worldId="310120000" race="ELYOS" sync_id="32">
+		<type>RELATIVE</type>
+		<ent_cool_time>0</ent_cool_time>
+		<maxcount>0</maxcount>
+		<max_member_light>1</max_member_light>
+		<max_member_dark>1</max_member_dark>
+		<enter_min_level_light>1</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>1</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>true</can_enter_mentor>
+	</instance_cooltime>
+	<!-- IDAbproD1 -->
+	<instance_cooltime id="33" worldId="320010000" race="ASMODIANS" sync_id="33">
+		<type>RELATIVE</type>
+		<ent_cool_time>0</ent_cool_time>
+		<maxcount>0</maxcount>
+		<max_member_light>1</max_member_light>
+		<max_member_dark>1</max_member_dark>
+		<enter_min_level_light>1</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>1</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>true</can_enter_mentor>
+	</instance_cooltime>
+	<!-- IDAbproD2 -->
+	<instance_cooltime id="34" worldId="320020000" race="ASMODIANS" sync_id="34">
+		<type>RELATIVE</type>
+		<ent_cool_time>0</ent_cool_time>
+		<maxcount>0</maxcount>
+		<max_member_light>1</max_member_light>
+		<max_member_dark>1</max_member_dark>
+		<enter_min_level_light>1</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>1</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>true</can_enter_mentor>
+	</instance_cooltime>
+	<!-- IDAbproD3 -->
+	<instance_cooltime id="35" worldId="320140000" race="ASMODIANS" sync_id="35">
+		<type>RELATIVE</type>
+		<ent_cool_time>0</ent_cool_time>
+		<maxcount>0</maxcount>
+		<max_member_light>1</max_member_light>
+		<max_member_dark>1</max_member_dark>
+		<enter_min_level_light>1</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>1</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>true</can_enter_mentor>
+	</instance_cooltime>
+	<!-- IDDC1_Arena -->
+	<instance_cooltime id="36" worldId="320090000" race="ASMODIANS" sync_id="36">
+		<type>RELATIVE</type>
+		<ent_cool_time>0</ent_cool_time>
+		<maxcount>0</maxcount>
+		<max_member_light>1</max_member_light>
+		<max_member_dark>1</max_member_dark>
+		<enter_min_level_light>1</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>1</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>true</can_enter_mentor>
+	</instance_cooltime>
+	<!-- IDDC1_Arena_3f -->
+	<instance_cooltime id="37" worldId="320120000" race="ASMODIANS" sync_id="37">
+		<type>RELATIVE</type>
+		<ent_cool_time>0</ent_cool_time>
+		<maxcount>0</maxcount>
+		<max_member_light>1</max_member_light>
+		<max_member_dark>1</max_member_dark>
+		<enter_min_level_light>1</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>1</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>true</can_enter_mentor>
+	</instance_cooltime>
+	<!-- IDDF1b -->
+	<instance_cooltime id="38" worldId="320060000" race="ASMODIANS" sync_id="38">
+		<type>RELATIVE</type>
+		<ent_cool_time>0</ent_cool_time>
+		<maxcount>0</maxcount>
+		<max_member_light>1</max_member_light>
+		<max_member_dark>1</max_member_dark>
+		<enter_min_level_light>1</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>1</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>true</can_enter_mentor>
+	</instance_cooltime>
+	<!-- IDLC1_Arena -->
+	<instance_cooltime id="39" worldId="310080000" race="ELYOS" sync_id="39">
+		<type>RELATIVE</type>
+		<ent_cool_time>0</ent_cool_time>
+		<maxcount>0</maxcount>
+		<max_member_light>1</max_member_light>
+		<max_member_dark>1</max_member_dark>
+		<enter_min_level_light>1</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>1</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>true</can_enter_mentor>
+	</instance_cooltime>
+	<!-- IDLF1B -->
+	<instance_cooltime id="40" worldId="310060000" race="ELYOS" sync_id="40">
+		<type>RELATIVE</type>
+		<ent_cool_time>0</ent_cool_time>
+		<maxcount>0</maxcount>
+		<max_member_light>1</max_member_light>
+		<max_member_dark>1</max_member_dark>
+		<enter_min_level_light>1</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>1</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>true</can_enter_mentor>
+	</instance_cooltime>
+	<!-- IDLF1B_stigma -->
+	<instance_cooltime id="41" worldId="310070000" race="ELYOS" sync_id="41">
+		<type>RELATIVE</type>
+		<ent_cool_time>0</ent_cool_time>
+		<maxcount>0</maxcount>
+		<max_member_light>1</max_member_light>
+		<max_member_dark>1</max_member_dark>
+		<enter_min_level_light>1</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>1</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>true</can_enter_mentor>
+	</instance_cooltime>
+	<!-- IDSpace -->
+	<instance_cooltime id="42" worldId="320070000" race="ASMODIANS" sync_id="42">
+		<type>RELATIVE</type>
+		<ent_cool_time>0</ent_cool_time>
+		<maxcount>0</maxcount>
+		<max_member_light>1</max_member_light>
+		<max_member_dark>1</max_member_dark>
+		<enter_min_level_light>1</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>1</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>true</can_enter_mentor>
+	</instance_cooltime>
+	<!-- IDDreadgion_02 -->
+	<instance_cooltime id="43" worldId="300210000" race="PC_ALL" sync_id="43">
 		<type>DAILY</type>
 		<ent_cool_time>900</ent_cool_time>
 		<maxcount>2</maxcount>
-		<max_member_light>6</max_member_light>
-		<max_member_dark>6</max_member_dark>
-		<enter_min_level_light>53</enter_min_level_light>
-		<enter_min_level_dark>53</enter_min_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="300190000" id="29" sync_id="29">
-		<type>DAILY</type>
-		<ent_cool_time>900</ent_cool_time>
-		<maxcount>1</maxcount>
-		<max_member_light>1</max_member_light>
-		<max_member_dark>1</max_member_dark>
-		<enter_min_level_light>51</enter_min_level_light>
-		<enter_min_level_dark>51</enter_min_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="ELYOS" worldId="310010000" id="30" sync_id="30">
-		<type>RELATIVE</type>
-		<ent_cool_time>0</ent_cool_time>
-		<maxcount>1</maxcount>
-		<max_member_light>1</max_member_light>
-		<max_member_dark>1</max_member_dark>
-		<enter_min_level_light>1</enter_min_level_light>
-		<enter_min_level_dark>1</enter_min_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="ELYOS" worldId="310020000" id="31" sync_id="31">
-		<type>RELATIVE</type>
-		<ent_cool_time>0</ent_cool_time>
-		<maxcount>1</maxcount>
-		<max_member_light>1</max_member_light>
-		<max_member_dark>1</max_member_dark>
-		<enter_min_level_light>1</enter_min_level_light>
-		<enter_min_level_dark>1</enter_min_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="ELYOS" worldId="310120000" id="32" sync_id="32">
-		<type>RELATIVE</type>
-		<ent_cool_time>0</ent_cool_time>
-		<maxcount>1</maxcount>
-		<max_member_light>1</max_member_light>
-		<max_member_dark>1</max_member_dark>
-		<enter_min_level_light>1</enter_min_level_light>
-		<enter_min_level_dark>1</enter_min_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="ASMODIANS" worldId="320010000" id="33" sync_id="33">
-		<type>RELATIVE</type>
-		<ent_cool_time>0</ent_cool_time>
-		<maxcount>1</maxcount>
-		<max_member_light>1</max_member_light>
-		<max_member_dark>1</max_member_dark>
-		<enter_min_level_light>1</enter_min_level_light>
-		<enter_min_level_dark>1</enter_min_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="ASMODIANS" worldId="320020000" id="34" sync_id="34">
-		<type>RELATIVE</type>
-		<ent_cool_time>0</ent_cool_time>
-		<maxcount>1</maxcount>
-		<max_member_light>1</max_member_light>
-		<max_member_dark>1</max_member_dark>
-		<enter_min_level_light>1</enter_min_level_light>
-		<enter_min_level_dark>1</enter_min_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="ASMODIANS" worldId="320140000" id="35" sync_id="35">
-		<type>RELATIVE</type>
-		<ent_cool_time>0</ent_cool_time>
-		<maxcount>1</maxcount>
-		<max_member_light>1</max_member_light>
-		<max_member_dark>1</max_member_dark>
-		<enter_min_level_light>1</enter_min_level_light>
-		<enter_min_level_dark>1</enter_min_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="ASMODIANS" worldId="320090000" id="36" sync_id="36">
-		<type>RELATIVE</type>
-		<ent_cool_time>0</ent_cool_time>
-		<maxcount>1</maxcount>
-		<max_member_light>1</max_member_light>
-		<max_member_dark>1</max_member_dark>
-		<enter_min_level_light>1</enter_min_level_light>
-		<enter_min_level_dark>1</enter_min_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="ASMODIANS" worldId="320120000" id="37" sync_id="37">
-		<type>RELATIVE</type>
-		<ent_cool_time>0</ent_cool_time>
-		<maxcount>1</maxcount>
-		<max_member_light>1</max_member_light>
-		<max_member_dark>1</max_member_dark>
-		<enter_min_level_light>1</enter_min_level_light>
-		<enter_min_level_dark>1</enter_min_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="ASMODIANS" worldId="320060000" id="38" sync_id="38">
-		<type>RELATIVE</type>
-		<ent_cool_time>0</ent_cool_time>
-		<maxcount>1</maxcount>
-		<max_member_light>1</max_member_light>
-		<max_member_dark>1</max_member_dark>
-		<enter_min_level_light>1</enter_min_level_light>
-		<enter_min_level_dark>1</enter_min_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="ELYOS" worldId="310080000" id="39" sync_id="39">
-		<type>RELATIVE</type>
-		<ent_cool_time>0</ent_cool_time>
-		<maxcount>1</maxcount>
-		<max_member_light>1</max_member_light>
-		<max_member_dark>1</max_member_dark>
-		<enter_min_level_light>1</enter_min_level_light>
-		<enter_min_level_dark>1</enter_min_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="ELYOS" worldId="310060000" id="40" sync_id="40">
-		<type>RELATIVE</type>
-		<ent_cool_time>0</ent_cool_time>
-		<maxcount>1</maxcount>
-		<max_member_light>1</max_member_light>
-		<max_member_dark>1</max_member_dark>
-		<enter_min_level_light>1</enter_min_level_light>
-		<enter_min_level_dark>1</enter_min_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="ELYOS" worldId="310070000" id="41" sync_id="41">
-		<type>RELATIVE</type>
-		<ent_cool_time>0</ent_cool_time>
-		<maxcount>1</maxcount>
-		<max_member_light>1</max_member_light>
-		<max_member_dark>1</max_member_dark>
-		<enter_min_level_light>1</enter_min_level_light>
-		<enter_min_level_dark>1</enter_min_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="ASMODIANS" worldId="320070000" id="42" sync_id="42">
-		<type>RELATIVE</type>
-		<ent_cool_time>0</ent_cool_time>
-		<maxcount>1</maxcount>
-		<max_member_light>1</max_member_light>
-		<max_member_dark>1</max_member_dark>
-		<enter_min_level_light>1</enter_min_level_light>
-		<enter_min_level_dark>1</enter_min_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="300020000" id="52" sync_id="52">
-		<type>RELATIVE</type>
-		<ent_cool_time>0</ent_cool_time>
-		<maxcount>1</maxcount>
-		<max_member_light>1</max_member_light>
-		<max_member_dark>1</max_member_dark>
-		<enter_min_level_light>1</enter_min_level_light>
-		<enter_min_level_dark>1</enter_min_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="300200000" id="46" sync_id="46">
-		<type>DAILY</type>
-		<ent_cool_time>900</ent_cool_time>
-		<maxcount>16</maxcount>
-		<max_member_light>1</max_member_light>
-		<max_member_dark>1</max_member_dark>
-		<enter_min_level_light>16</enter_min_level_light>
-		<enter_min_level_dark>16</enter_min_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="300210000" id="43" sync_id="43">
-		<type>DAILY</type>
-		<ent_cool_time>900</ent_cool_time>
-		<maxcount>3</maxcount>
-		<max_member_light>6</max_member_light>
-		<max_member_dark>6</max_member_dark>
-		<enter_min_level_light>51</enter_min_level_light>
-		<enter_max_level_light>55</enter_max_level_light>
-		<enter_min_level_dark>51</enter_min_level_dark>
-		<enter_max_level_dark>55</enter_max_level_dark>
+		<max_member_light>12</max_member_light>
+		<max_member_dark>12</max_member_dark>
+		<enter_min_level_light>60</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>60</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
 		<can_enter_mentor>false</can_enter_mentor>
 	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="300220000" id="44" sync_id="44">
+	<!-- IDAbRe_Core -->
+	<instance_cooltime id="44" worldId="300220000" race="PC_ALL" sync_id="44">
 		<type>WEEKLY</type>
 		<typevalue>Wed</typevalue>
 		<ent_cool_time>900</ent_cool_time>
@@ -455,694 +568,663 @@
 		<max_member_light>12</max_member_light>
 		<max_member_dark>12</max_member_dark>
 		<enter_min_level_light>50</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
 		<enter_min_level_dark>50</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
 		<can_enter_mentor>true</can_enter_mentor>
 	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="300230000" id="45" sync_id="45">
+	<!-- IDCromede -->
+	<instance_cooltime id="45" worldId="300230000" race="PC_ALL" sync_id="45">
 		<type>DAILY</type>
 		<ent_cool_time>900</ent_cool_time>
 		<maxcount>5</maxcount>
 		<max_member_light>1</max_member_light>
 		<max_member_dark>1</max_member_dark>
 		<enter_min_level_light>37</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
 		<enter_min_level_dark>37</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
 		<can_enter_mentor>true</can_enter_mentor>
 	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="300240000" id="50" sync_id="50">
+	<!-- IDNovice -->
+	<instance_cooltime id="46" worldId="300200000" race="PC_ALL" sync_id="46">
 		<type>DAILY</type>
 		<ent_cool_time>900</ent_cool_time>
-		<maxcount>2</maxcount>
+		<maxcount>16</maxcount>
 		<max_member_light>1</max_member_light>
 		<max_member_dark>1</max_member_dark>
-		<enter_min_level_light>55</enter_min_level_light>
-		<enter_min_level_dark>55</enter_min_level_dark>
+		<enter_min_level_light>16</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>16</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
 		<can_enter_mentor>true</can_enter_mentor>
 	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="300250000" id="51" sync_id="51">
+	<!-- IDF4Re_Drana -->
+	<instance_cooltime id="51" worldId="300250000" race="PC_ALL" sync_id="51">
 		<type>DAILY</type>
 		<ent_cool_time>900</ent_cool_time>
 		<maxcount>1</maxcount>
 		<max_member_light>6</max_member_light>
 		<max_member_dark>6</max_member_dark>
-		<enter_min_level_light>50</enter_min_level_light>
-		<enter_min_level_dark>50</enter_min_level_dark>
+		<enter_min_level_light>65</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>65</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
 		<can_enter_mentor>false</can_enter_mentor>
 	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="300280000" id="49" sync_id="49">
-		<type>DAILY</type>
-		<ent_cool_time>900</ent_cool_time>
-		<maxcount>2</maxcount>
-		<max_member_light>6</max_member_light>
-		<max_member_dark>6</max_member_dark>
-		<enter_min_level_light>57</enter_min_level_light>
-		<enter_min_level_dark>57</enter_min_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="300290000" id="53" sync_id="53">
-		<type>RELATIVE</type>
-		<ent_cool_time>0</ent_cool_time>
-		<maxcount>1</maxcount>
-		<max_member_light>6</max_member_light>
-		<max_member_dark>6</max_member_dark>
-		<enter_min_level_light>1</enter_min_level_light>
-		<enter_min_level_dark>1</enter_min_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="300300000" id="54" sync_id="54">
-		<type>DAILY</type>
-		<ent_cool_time>900</ent_cool_time>
-		<maxcount>1</maxcount>
-		<max_member_light>6</max_member_light>
-		<max_member_dark>6</max_member_dark>
-		<enter_min_level_light>50</enter_min_level_light>
-		<enter_min_level_dark>50</enter_min_level_dark>
-		<can_enter_mentor>false</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="900120000" id="55" sync_id="55">
-		<type>RELATIVE</type>
-		<ent_cool_time>0</ent_cool_time>
-		<maxcount>1</maxcount>
-		<max_member_light>48</max_member_light>
-		<max_member_dark>48</max_member_dark>
-		<enter_min_level_light>1</enter_min_level_light>
-		<enter_min_level_dark>1</enter_min_level_dark>
-		<can_enter_mentor>false</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="300320000" id="57" sync_id="57">
-		<type>DAILY</type>
-		<ent_cool_time>900</ent_cool_time>
-		<maxcount>1</maxcount>
-		<max_member_light>1</max_member_light>
-		<max_member_dark>1</max_member_dark>
-		<enter_min_level_light>50</enter_min_level_light>
-		<enter_min_level_dark>50</enter_min_level_dark>
-		<can_enter_mentor>false</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="ELYOS" worldId="720010000" id="58" sync_id="58">
-		<type>RELATIVE</type>
-		<ent_cool_time>0</ent_cool_time>
-		<maxcount>1</maxcount>
-		<max_member_light>1</max_member_light>
-		<max_member_dark>1</max_member_dark>
-		<enter_min_level_light>1</enter_min_level_light>
-		<enter_min_level_dark>1</enter_min_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="ASMODIANS" worldId="730010000" id="59" sync_id="59">
-		<type>RELATIVE</type>
-		<ent_cool_time>0</ent_cool_time>
-		<maxcount>1</maxcount>
-		<max_member_light>1</max_member_light>
-		<max_member_dark>1</max_member_dark>
-		<enter_min_level_light>1</enter_min_level_light>
-		<enter_min_level_dark>1</enter_min_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="300350000" id="61" sync_id="60">
-		<type>DAILY</type>
-		<ent_cool_time>900</ent_cool_time>
-		<maxcount>0</maxcount>
-		<max_member_light>8</max_member_light>
-		<max_member_dark>8</max_member_dark>
-		<enter_min_level_light>46</enter_min_level_light>
-		<enter_min_level_dark>46</enter_min_level_dark>
-		<can_enter_mentor>false</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="300360000" id="62" sync_id="61">
-		<type>DAILY</type>
-		<ent_cool_time>900</ent_cool_time>
-		<maxcount>0</maxcount>
-		<max_member_light>2</max_member_light>
-		<max_member_dark>2</max_member_dark>
-		<enter_min_level_light>46</enter_min_level_light>
-		<enter_min_level_dark>46</enter_min_level_dark>
-		<can_enter_mentor>false</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="320150000" id="68" sync_id="66">
+	<!-- IDArena -->
+	<instance_cooltime id="54" worldId="300300000" race="PC_ALL" sync_id="54">
 		<type>WEEKLY</type>
 		<typevalue>Wed</typevalue>
 		<ent_cool_time>900</ent_cool_time>
 		<maxcount>1</maxcount>
-		<max_member_light>48</max_member_light>
-		<max_member_dark>48</max_member_dark>
-		<enter_min_level_light>55</enter_min_level_light>
-		<enter_min_level_dark>55</enter_min_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
+		<max_member_light>6</max_member_light>
+		<max_member_dark>6</max_member_dark>
+		<enter_min_level_light>50</enter_min_level_light>
+		<enter_max_level_light>60</enter_max_level_light>
+		<enter_min_level_dark>50</enter_min_level_dark>
+		<enter_max_level_dark>60</enter_max_level_dark>
+		<can_enter_mentor>false</can_enter_mentor>
 	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="300420000" id="69" sync_id="67">
+	<!-- IDArena_Solo -->
+	<instance_cooltime id="57" worldId="300320000" race="PC_ALL" sync_id="57">
+		<type>WEEKLY</type>
+		<typevalue>Wed</typevalue>
+		<ent_cool_time>900</ent_cool_time>
+		<maxcount>2</maxcount>
+		<max_member_light>1</max_member_light>
+		<max_member_dark>1</max_member_dark>
+		<enter_min_level_light>50</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>50</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>false</can_enter_mentor>
+	</instance_cooltime>
+	<!-- IDArena_pvp01 -->
+	<instance_cooltime id="61" worldId="300350000" race="PC_ALL" sync_id="61">
+		<type>WEEKLY</type>
+		<typevalue>Wed</typevalue>
+		<ent_cool_time>900</ent_cool_time>
+		<maxcount>7</maxcount>
+		<max_member_light>10</max_member_light>
+		<max_member_dark>10</max_member_dark>
+		<enter_min_level_light>61</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>61</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>false</can_enter_mentor>
+	</instance_cooltime>
+	<!-- IDArena_pvp02 -->
+	<instance_cooltime id="62" worldId="300360000" race="PC_ALL" sync_id="62">
+		<type>WEEKLY</type>
+		<typevalue>Wed</typevalue>
+		<ent_cool_time>900</ent_cool_time>
+		<maxcount>7</maxcount>
+		<max_member_light>2</max_member_light>
+		<max_member_dark>2</max_member_dark>
+		<enter_min_level_light>61</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>61</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>false</can_enter_mentor>
+	</instance_cooltime>
+	<!-- IDDramata_01 -->
+	<instance_cooltime id="68" worldId="320150000" race="PC_ALL" sync_id="68">
+		<type>RELATIVE</type>
+		<ent_cool_time>0</ent_cool_time>
+		<maxcount>0</maxcount>
+		<max_member_light>6</max_member_light>
+		<max_member_dark>6</max_member_dark>
+		<enter_min_level_light>55</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>55</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>false</can_enter_mentor>
+	</instance_cooltime>
+	<!-- IDArena_pvp01_T -->
+	<instance_cooltime id="69" worldId="300420000" race="PC_ALL" sync_id="69">
 		<type>DAILY</type>
 		<ent_cool_time>900</ent_cool_time>
 		<maxcount>0</maxcount>
-		<max_member_light>8</max_member_light>
-		<max_member_dark>8</max_member_dark>
-		<enter_min_level_light>46</enter_min_level_light>
-		<enter_min_level_dark>46</enter_min_level_dark>
+		<max_member_light>10</max_member_light>
+		<max_member_dark>10</max_member_dark>
+		<enter_min_level_light>61</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>61</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
 		<can_enter_mentor>false</can_enter_mentor>
 	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="300430000" id="70" sync_id="68">
+	<!-- IDArena_pvp02_T -->
+	<instance_cooltime id="70" worldId="300430000" race="PC_ALL" sync_id="70">
 		<type>DAILY</type>
 		<ent_cool_time>900</ent_cool_time>
 		<maxcount>0</maxcount>
 		<max_member_light>2</max_member_light>
 		<max_member_dark>2</max_member_dark>
-		<enter_min_level_light>46</enter_min_level_light>
-		<enter_min_level_dark>46</enter_min_level_dark>
+		<enter_min_level_light>61</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>61</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
 		<can_enter_mentor>false</can_enter_mentor>
 	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="300440000" id="73" sync_id="70">
+	<!-- IDTiamatLab_War -->
+	<instance_cooltime id="71" worldId="300440000" race="PC_ALL" sync_id="71">
 		<type>DAILY</type>
 		<ent_cool_time>900</ent_cool_time>
-		<maxcount>3</maxcount>
-		<max_member_light>6</max_member_light>
-		<max_member_dark>6</max_member_dark>
-		<enter_min_level_light>56</enter_min_level_light>
-		<enter_max_level_light>65</enter_max_level_light>
-		<enter_min_level_dark>56</enter_min_level_dark>
-		<enter_max_level_dark>65</enter_max_level_dark>
+		<maxcount>2</maxcount>
+		<max_member_light>12</max_member_light>
+		<max_member_dark>12</max_member_dark>
+		<enter_min_level_light>61</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>61</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
 		<can_enter_mentor>false</can_enter_mentor>
 	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="300450000" id="74" sync_id="71">
-		<type>DAILY</type>
-		<ent_cool_time>900</ent_cool_time>
+	<!-- IDShulackShip_Q -->
+	<instance_cooltime id="72" worldId="300450000" race="PC_ALL" sync_id="72">
+		<type>RELATIVE</type>
+		<ent_cool_time>0</ent_cool_time>
 		<maxcount>0</maxcount>
-		<max_member_light>6</max_member_light>
-		<max_member_dark>6</max_member_dark>
-		<enter_min_level_light>46</enter_min_level_light>
-		<enter_min_level_dark>46</enter_min_level_dark>
-		<can_enter_mentor>false</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="300460000" id="75" sync_id="72">
-		<type>DAILY</type>
-		<ent_cool_time>900</ent_cool_time>
-		<maxcount>5</maxcount>
 		<max_member_light>1</max_member_light>
 		<max_member_dark>1</max_member_dark>
 		<enter_min_level_light>40</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
 		<enter_min_level_dark>40</enter_min_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>false</can_enter_mentor>
 	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="300480000" id="77" sync_id="74">
+	<!-- IDTiamatLab_Q -->
+	<instance_cooltime id="73" worldId="300460000" race="PC_ALL" sync_id="73">
+		<type>RELATIVE</type>
+		<ent_cool_time>0</ent_cool_time>
+		<maxcount>0</maxcount>
+		<max_member_light>1</max_member_light>
+		<max_member_dark>1</max_member_dark>
+		<enter_min_level_light>50</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>50</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>false</can_enter_mentor>
+	</instance_cooltime>
+	<!-- IDArena_Glory -->
+	<instance_cooltime id="74" worldId="300470000" race="PC_ALL" sync_id="74">
+		<type>RELATIVE</type>
+		<ent_cool_time>0</ent_cool_time>
+		<maxcount>3</maxcount>
+		<max_member_light>2</max_member_light>
+		<max_member_dark>2</max_member_dark>
+		<enter_min_level_light>99</enter_min_level_light>
+		<enter_max_level_light>99</enter_max_level_light>
+		<enter_min_level_dark>99</enter_min_level_dark>
+		<enter_max_level_dark>99</enter_max_level_dark>
+		<can_enter_mentor>false</can_enter_mentor>
+	</instance_cooltime>
+	<!-- IDTemple_UpQ -->
+	<instance_cooltime id="75" worldId="300151000" race="PC_ALL" sync_id="75">
+		<type>RELATIVE</type>
+		<ent_cool_time>0</ent_cool_time>
+		<maxcount>0</maxcount>
+		<max_member_light>1</max_member_light>
+		<max_member_dark>1</max_member_dark>
+		<enter_min_level_light>51</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>51</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>false</can_enter_mentor>
+	</instance_cooltime>
+	<!-- IDTemple_LowQ -->
+	<instance_cooltime id="76" worldId="300161000" race="PC_ALL" sync_id="76">
+		<type>RELATIVE</type>
+		<ent_cool_time>0</ent_cool_time>
+		<maxcount>0</maxcount>
+		<max_member_light>1</max_member_light>
+		<max_member_dark>1</max_member_dark>
+		<enter_min_level_light>51</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>51</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>false</can_enter_mentor>
+	</instance_cooltime>
+	<!-- IDPogusgame -->
+	<instance_cooltime id="77" worldId="330010000" race="PC_ALL" sync_id="77">
+		<type>RELATIVE</type>
+		<ent_cool_time>0</ent_cool_time>
+		<maxcount>0</maxcount>
+		<max_member_light>24</max_member_light>
+		<max_member_dark>24</max_member_dark>
+		<enter_min_level_light>10</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>10</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>false</can_enter_mentor>
+	</instance_cooltime>
+	<!-- IDDF3_Dragon_Boss -->
+	<instance_cooltime id="78" worldId="300480000" race="PC_ALL" sync_id="78">
 		<type>RELATIVE</type>
 		<ent_cool_time>0</ent_cool_time>
 		<maxcount>1</maxcount>
-		<max_member_light>1</max_member_light>
-		<max_member_dark>1</max_member_dark>
+		<max_member_light>6</max_member_light>
+		<max_member_dark>6</max_member_dark>
 		<enter_min_level_light>65</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
 		<enter_min_level_dark>65</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
 		<can_enter_mentor>true</can_enter_mentor>
 	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="300510000" id="80" sync_id="77">
-		<type>DAILY</type>
-		<ent_cool_time>900</ent_cool_time>
-		<maxcount>1</maxcount>
-		<max_member_light>6</max_member_light>
-		<max_member_dark>6</max_member_dark>
-		<enter_min_level_light>57</enter_min_level_light>
-		<enter_min_level_dark>57</enter_min_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="300520000" id="81" sync_id="78">
-		<type>WEEKLY</type>
-		<typevalue>Wed</typevalue>
-		<ent_cool_time>900</ent_cool_time>
-		<maxcount>5</maxcount>
-		<max_member_light>12</max_member_light>
-		<max_member_dark>12</max_member_dark>
-		<enter_min_level_light>60</enter_min_level_light>
-		<enter_min_level_dark>60</enter_min_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="300540000" id="83" sync_id="80">
-		<type>WEEKLY</type>
-		<typevalue>Tue,Thu,Sat,Sun</typevalue>
-		<ent_cool_time>900</ent_cool_time>
-		<maxcount>2</maxcount>
-		<max_member_light>24</max_member_light>
-		<max_member_dark>24</max_member_dark>
-		<enter_min_level_light>65</enter_min_level_light>
-		<enter_min_level_dark>65</enter_min_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="300550000" id="84" sync_id="81">
-		<type>DAILY</type>
-		<ent_cool_time>900</ent_cool_time>
-		<maxcount>0</maxcount>
-		<max_member_light>4</max_member_light>
-		<max_member_dark>4</max_member_dark>
-		<enter_min_level_light>56</enter_min_level_light>
-		<enter_min_level_dark>56</enter_min_level_dark>
-		<can_enter_mentor>false</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="300560000" id="85" sync_id="82">
-		<type>DAILY</type>
-		<ent_cool_time>900</ent_cool_time>
-		<maxcount>1</maxcount>
-		<max_member_light>3</max_member_light>
-		<max_member_dark>3</max_member_dark>
-		<enter_min_level_light>45</enter_min_level_light>
-		<enter_min_level_dark>45</enter_min_level_dark>
-		<can_enter_mentor>false</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="300570000" id="86" sync_id="83">
-		<type>DAILY</type>
-		<ent_cool_time>900</ent_cool_time>
-		<maxcount>0</maxcount>
-		<max_member_light>6</max_member_light>
-		<max_member_dark>6</max_member_dark>
-		<enter_min_level_light>46</enter_min_level_light>
-		<enter_min_level_dark>46</enter_min_level_dark>
-		<can_enter_mentor>false</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="300590000" id="88" sync_id="100">
-		<type>WEEKLY</type>
-		<typevalue>Wed</typevalue>
-		<ent_cool_time>900</ent_cool_time>
-		<maxcount>5</maxcount>
-		<max_member_light>6</max_member_light>
-		<max_member_dark>6</max_member_dark>
-		<enter_min_level_light>63</enter_min_level_light>
-		<enter_min_level_dark>63</enter_min_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="900130000" id="89">
+	<!-- IDCatacombs_Hell -->
+	<instance_cooltime id="79" worldId="300490000" race="PC_ALL" sync_id="79">
 		<type>RELATIVE</type>
-		<max_member_light>1</max_member_light>
-		<max_member_dark>1</max_member_dark>
-		<enter_min_level_light>1</enter_min_level_light>
-		<enter_min_level_dark>1</enter_min_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="300600000" id="90" sync_id="44">
-		<type>WEEKLY</type>
-		<typevalue>Wed</typevalue>
-		<ent_cool_time>900</ent_cool_time>
-		<maxcount>3</maxcount>
-		<max_member_light>12</max_member_light>
-		<max_member_dark>12</max_member_dark>
-		<enter_min_level_light>60</enter_min_level_light>
-		<enter_min_level_dark>60</enter_min_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="300700000" id="91" sync_id="85">
-		<type>DAILY</type>
-		<ent_cool_time>900</ent_cool_time>
+		<ent_cool_time>0</ent_cool_time>
 		<maxcount>1</maxcount>
 		<max_member_light>6</max_member_light>
 		<max_member_dark>6</max_member_dark>
 		<enter_min_level_light>55</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
 		<enter_min_level_dark>55</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
 		<can_enter_mentor>true</can_enter_mentor>
 	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="900140000" id="92" sync_id="86">
+	<!-- IDF4Re_Solo -->
+	<instance_cooltime id="80" worldId="300500000" race="PC_ALL" sync_id="80">
 		<type>RELATIVE</type>
 		<ent_cool_time>0</ent_cool_time>
+		<max_member_light>1</max_member_light>
+		<max_member_dark>1</max_member_dark>
+		<enter_min_level_light>55</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>55</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>false</can_enter_mentor>
+	</instance_cooltime>
+	<!-- IDF4Re_Solo_Q -->
+	<instance_cooltime id="81" worldId="300510000" race="PC_ALL" sync_id="81">
+		<type>RELATIVE</type>
+		<ent_cool_time>0</ent_cool_time>
+		<maxcount>0</maxcount>
+		<max_member_light>1</max_member_light>
+		<max_member_dark>1</max_member_dark>
+		<enter_min_level_light>55</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>55</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>false</can_enter_mentor>
+	</instance_cooltime>
+	<!-- IDArena_team01 -->
+	<instance_cooltime id="82" worldId="300520000" race="PC_ALL" sync_id="82">
+		<type>RELATIVE</type>
+		<ent_cool_time>0</ent_cool_time>
+		<maxcount>0</maxcount>
+		<max_member_light>6</max_member_light>
+		<max_member_dark>6</max_member_dark>
+		<enter_min_level_light>60</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>60</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>false</can_enter_mentor>
+	</instance_cooltime>
+	<!-- IDArena_team01_T -->
+	<instance_cooltime id="83" worldId="300530000" race="PC_ALL" sync_id="83">
+		<type>RELATIVE</type>
+		<ent_cool_time>0</ent_cool_time>
+		<maxcount>0</maxcount>
+		<max_member_light>6</max_member_light>
+		<max_member_dark>6</max_member_dark>
+		<enter_min_level_light>46</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>46</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>false</can_enter_mentor>
+	</instance_cooltime>
+	<!-- IDLDF1_Gate -->
+	<instance_cooltime id="84" worldId="300540000" race="PC_ALL" sync_id="84">
+		<type>RELATIVE</type>
+		<ent_cool_time>0</ent_cool_time>
+		<maxcount>0</maxcount>
+		<max_member_light>1</max_member_light>
+		<max_member_dark>1</max_member_dark>
+		<enter_min_level_light>18</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>18</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>false</can_enter_mentor>
+	</instance_cooltime>
+	<!-- IDLDF1 -->
+	<instance_cooltime id="85" worldId="300550000" race="PC_ALL" sync_id="85">
+		<type>RELATIVE</type>
+		<ent_cool_time>0</ent_cool_time>
+		<maxcount>0</maxcount>
+		<max_member_light>6</max_member_light>
+		<max_member_dark>6</max_member_dark>
+		<enter_min_level_light>56</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>56</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>false</can_enter_mentor>
+	</instance_cooltime>
+	<!-- IDLDF1_H -->
+	<instance_cooltime id="86" worldId="300560000" race="PC_ALL" sync_id="86">
+		<type>RELATIVE</type>
+		<ent_cool_time>0</ent_cool_time>
+		<maxcount>0</maxcount>
+		<max_member_light>6</max_member_light>
+		<max_member_dark>6</max_member_dark>
+		<enter_min_level_light>45</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>45</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>false</can_enter_mentor>
+	</instance_cooltime>
+	<!-- IDPHAISTOS_DISC -->
+	<instance_cooltime id="87" worldId="300580000" race="PC_ALL" sync_id="87">
+		<type>WEEKLY</type>
+		<typevalue>Wed</typevalue>
+		<ent_cool_time>900</ent_cool_time>
 		<maxcount>1</maxcount>
 		<max_member_light>6</max_member_light>
 		<max_member_dark>6</max_member_dark>
 		<enter_min_level_light>60</enter_min_level_light>
-		<enter_max_level_light>65</enter_max_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
 		<enter_min_level_dark>60</enter_min_level_dark>
-		<enter_max_level_dark>65</enter_max_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>false</can_enter_mentor>
 	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="900150000" id="93" sync_id="87">
-		<type>RELATIVE</type>
-		<ent_cool_time>0</ent_cool_time>
+	<!-- IDTartaros -->
+	<instance_cooltime id="88" worldId="300590000" race="PC_ALL" sync_id="88">
+		<type>WEEKLY</type>
+		<typevalue>Wed</typevalue>
+		<ent_cool_time>900</ent_cool_time>
 		<maxcount>1</maxcount>
 		<max_member_light>6</max_member_light>
 		<max_member_dark>6</max_member_dark>
 		<enter_min_level_light>60</enter_min_level_light>
-		<enter_max_level_light>65</enter_max_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
 		<enter_min_level_dark>60</enter_min_level_dark>
-		<enter_max_level_dark>65</enter_max_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>false</can_enter_mentor>
 	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="300800000" id="94" sync_id="90">
+	<!-- IDTartaros_H -->
+	<instance_cooltime id="89" worldId="300600000" race="PC_ALL" sync_id="89">
 		<type>WEEKLY</type>
 		<typevalue>Wed</typevalue>
 		<ent_cool_time>900</ent_cool_time>
 		<maxcount>4</maxcount>
-		<max_member_light>12</max_member_light>
-		<max_member_dark>12</max_member_dark>
-		<enter_min_level_light>65</enter_min_level_light>
-		<enter_min_level_dark>65</enter_min_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
+		<max_member_light>6</max_member_light>
+		<max_member_dark>6</max_member_dark>
+		<enter_min_level_light>60</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>60</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>false</can_enter_mentor>
 	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="301100000" id="97" sync_id="92">
-		<type>DAILY</type>
-		<ent_cool_time>900</ent_cool_time>
+	<!-- IDFist -->
+	<instance_cooltime id="90" worldId="330020000" race="PC_ALL" sync_id="90">
+		<type>RELATIVE</type>
+		<ent_cool_time>0</ent_cool_time>
 		<maxcount>0</maxcount>
-		<max_member_light>4</max_member_light>
-		<max_member_dark>4</max_member_dark>
-		<enter_min_level_light>46</enter_min_level_light>
-		<enter_min_level_dark>46</enter_min_level_dark>
-		<can_enter_mentor>false</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="301110000" id="99" sync_id="93">
-		<type>WEEKLY</type>
-		<typevalue>Wed</typevalue>
-		<ent_cool_time>900</ent_cool_time>
-		<maxcount>5</maxcount>
-		<max_member_light>6</max_member_light>
-		<max_member_dark>6</max_member_dark>
-		<enter_min_level_light>65</enter_min_level_light>
-		<enter_min_level_dark>65</enter_min_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="301120000" id="100" sync_id="94">
-		<type>WEEKLY</type>
-		<typevalue>Tue,Thu,Sat,Sun</typevalue>
-		<ent_cool_time>900</ent_cool_time>
-		<maxcount>2</maxcount>
-		<max_member_light>12</max_member_light>
-		<max_member_dark>12</max_member_dark>
-		<enter_min_level_light>61</enter_min_level_light>
-		<enter_max_level_light>65</enter_max_level_light>
-		<enter_min_level_dark>61</enter_min_level_dark>
-		<enter_max_level_dark>65</enter_max_level_dark>
-		<can_enter_mentor>false</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="301130000" id="103" sync_id="96">
-		<type>DAILY</type>
-		<ent_cool_time>900</ent_cool_time>
-		<maxcount>2</maxcount><!-- retail 1 time per day -->
-		<max_member_light>6</max_member_light>
-		<max_member_dark>6</max_member_dark>
-		<enter_min_level_light>65</enter_min_level_light>
-		<enter_min_level_dark>65</enter_min_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="301140000" id="104" sync_id="97">
-		<type>DAILY</type>
-		<ent_cool_time>900</ent_cool_time>
-		<maxcount>1</maxcount>
-		<max_member_light>6</max_member_light>
-		<max_member_dark>6</max_member_dark>
-		<enter_min_level_light>65</enter_min_level_light>
-		<enter_min_level_dark>65</enter_min_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="301160000" id="109" sync_id="102">
-		<type>RELATIVE</type>
-		<ent_cool_time>0</ent_cool_time>
-		<maxcount>1</maxcount>
-		<max_member_light>6</max_member_light>
-		<max_member_dark>6</max_member_dark>
-		<enter_min_level_light>30</enter_min_level_light>
-		<enter_min_level_dark>30</enter_min_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="301200000" id="113" sync_id="106">
-		<type>DAILY</type>
-		<ent_cool_time>900</ent_cool_time>
-		<maxcount>1</maxcount>
-		<max_member_light>6</max_member_light>
-		<max_member_dark>6</max_member_dark>
-		<enter_min_level_light>30</enter_min_level_light>
-		<enter_min_level_dark>30</enter_min_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="301210000" id="114" sync_id="107">
-		<type>WEEKLY</type>
-		<typevalue>Mon,Wed,Fri,Sun</typevalue>
-		<ent_cool_time>900</ent_cool_time>
-		<maxcount>2</maxcount>
-		<max_member_light>6</max_member_light>
-		<max_member_dark>6</max_member_dark>
-		<enter_min_level_light>61</enter_min_level_light>
-		<enter_max_level_light>65</enter_max_level_light>
-		<enter_min_level_dark>61</enter_min_level_dark>
-		<enter_max_level_dark>65</enter_max_level_dark>
-		<can_enter_mentor>false</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="301220000" id="115" sync_id="108">
-		<type>WEEKLY</type>
-		<typevalue>Wed</typevalue>
-		<ent_cool_time>900</ent_cool_time>
-		<maxcount>3</maxcount>
-		<max_member_light>24</max_member_light>
-		<max_member_dark>24</max_member_dark>
-		<enter_min_level_light>61</enter_min_level_light>
-		<enter_max_level_light>65</enter_max_level_light>
-		<enter_min_level_dark>61</enter_min_level_dark>
-		<enter_max_level_dark>65</enter_max_level_dark>
-		<can_enter_mentor>false</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="301230000" id="116" sync_id="109">
-		<type>WEEKLY</type>
-		<typevalue>Wed</typevalue>
-		<ent_cool_time>900</ent_cool_time>
-		<maxcount>5</maxcount>
-		<max_member_light>6</max_member_light>
-		<max_member_dark>6</max_member_dark>
-		<enter_min_level_light>65</enter_min_level_light>
-		<enter_min_level_dark>65</enter_min_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="301260000" id="117" sync_id="110">
-		<type>DAILY</type>
-		<ent_cool_time>900</ent_cool_time>
-		<maxcount>1</maxcount>
-		<max_member_light>6</max_member_light>
-		<max_member_dark>6</max_member_dark>
-		<enter_min_level_light>61</enter_min_level_light>
-		<enter_max_level_light>65</enter_max_level_light>
-		<enter_min_level_dark>61</enter_min_level_dark>
-		<enter_max_level_dark>65</enter_max_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="301240000" id="118" sync_id="111">
-		<type>DAILY</type>
-		<ent_cool_time>900</ent_cool_time>
-		<maxcount>1</maxcount>
-		<max_member_light>6</max_member_light>
-		<max_member_dark>6</max_member_dark>
-		<enter_min_level_light>61</enter_min_level_light>
-		<enter_max_level_light>65</enter_max_level_light>
-		<enter_min_level_dark>61</enter_min_level_dark>
-		<enter_max_level_dark>65</enter_max_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="301250000" id="119" sync_id="112">
-		<type>DAILY</type>
-		<ent_cool_time>900</ent_cool_time>
-		<maxcount>1</maxcount>
-		<max_member_light>6</max_member_light>
-		<max_member_dark>6</max_member_dark>
-		<enter_min_level_light>61</enter_min_level_light>
-		<enter_max_level_light>65</enter_max_level_light>
-		<enter_min_level_dark>61</enter_min_level_dark>
-		<enter_max_level_dark>65</enter_max_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="900190000" id="120" sync_id="113">
-		<type>RELATIVE</type>
-		<ent_cool_time>1</ent_cool_time>
-		<maxcount>1</maxcount>
-		<max_member_light>6</max_member_light>
-		<max_member_dark>6</max_member_dark>
-		<enter_min_level_light>1</enter_min_level_light>
-		<enter_max_level_light>65</enter_max_level_light>
-		<enter_min_level_dark>1</enter_min_level_dark>
-		<enter_max_level_dark>65</enter_max_level_dark>
-		<can_enter_mentor>false</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="301270000" id="121" sync_id="114">
-		<type>DAILY</type>
-		<ent_cool_time>900</ent_cool_time>
-		<maxcount>2</maxcount>
-		<max_member_light>1</max_member_light>
-		<max_member_dark>1</max_member_dark>
-		<enter_min_level_light>65</enter_min_level_light>
-		<enter_min_level_dark>65</enter_min_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="301300000" id="122" sync_id="110">
-		<type>DAILY</type>
-		<ent_cool_time>900</ent_cool_time>
-		<maxcount>1</maxcount>
-		<max_member_light>6</max_member_light>
-		<max_member_dark>6</max_member_dark>
-		<enter_min_level_light>61</enter_min_level_light>
-		<enter_max_level_light>65</enter_max_level_light>
-		<enter_min_level_dark>61</enter_min_level_dark>
-		<enter_max_level_dark>65</enter_max_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="301280000" id="123" sync_id="111">
-		<type>DAILY</type>
-		<ent_cool_time>900</ent_cool_time>
-		<maxcount>1</maxcount>
-		<max_member_light>6</max_member_light>
-		<max_member_dark>6</max_member_dark>
-		<enter_min_level_light>61</enter_min_level_light>
-		<enter_max_level_light>65</enter_max_level_light>
-		<enter_min_level_dark>61</enter_min_level_dark>
-		<enter_max_level_dark>65</enter_max_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="301290000" id="124" sync_id="112">
-		<type>DAILY</type>
-		<ent_cool_time>900</ent_cool_time>
-		<maxcount>1</maxcount>
-		<max_member_light>6</max_member_light>
-		<max_member_dark>6</max_member_dark>
-		<enter_min_level_light>61</enter_min_level_light>
-		<enter_max_level_light>65</enter_max_level_light>
-		<enter_min_level_dark>61</enter_min_level_dark>
-		<enter_max_level_dark>65</enter_max_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="301310000" id="125" sync_id="118">
-		<type>DAILY</type>
-		<ent_cool_time>900</ent_cool_time>
-		<maxcount>2</maxcount>
-		<max_member_light>6</max_member_light>
-		<max_member_dark>6</max_member_dark>
-		<enter_min_level_light>61</enter_min_level_light>
-		<enter_max_level_light>65</enter_max_level_light>
-		<enter_min_level_dark>61</enter_min_level_dark>
-		<enter_max_level_dark>65</enter_max_level_dark>
-		<can_enter_mentor>false</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="301320000" id="126" sync_id="119">
-		<type>RELATIVE</type>
-		<ent_cool_time>0</ent_cool_time>
-		<maxcount>1</maxcount>
-		<max_member_light>6</max_member_light>
-		<max_member_dark>6</max_member_dark>
-		<enter_min_level_light>63</enter_min_level_light>
-		<enter_min_level_dark>63</enter_min_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="301330000" id="127" sync_id="120">
-		<type>DAILY</type>
-		<ent_cool_time>900</ent_cool_time>
-		<maxcount>3</maxcount>
-		<max_member_light>6</max_member_light>
-		<max_member_dark>6</max_member_dark>
-		<enter_min_level_light>65</enter_min_level_light>
-		<enter_min_level_dark>65</enter_min_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="900200000" id="128" sync_id="121">
-		<type>RELATIVE</type>
-		<ent_cool_time>0</ent_cool_time>
-		<maxcount>1</maxcount>
-		<max_member_light>6</max_member_light>
-		<max_member_dark>6</max_member_dark>
-		<enter_min_level_light>1</enter_min_level_light>
-		<enter_max_level_light>65</enter_max_level_light>
-		<enter_min_level_dark>1</enter_min_level_dark>
-		<enter_max_level_dark>65</enter_max_level_dark>
-		<can_enter_mentor>false</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="301340000" id="129" sync_id="122">
-		<type>RELATIVE</type>
-		<ent_cool_time>0</ent_cool_time>
-		<maxcount>1</maxcount>
-		<max_member_light>1</max_member_light>
-		<max_member_dark>1</max_member_dark>
-		<enter_min_level_light>65</enter_min_level_light>
-		<enter_min_level_dark>65</enter_min_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="301360000" id="131" sync_id="124">
-		<type>WEEKLY</type>
-		<typevalue>Wed</typevalue>
-		<ent_cool_time>900</ent_cool_time>
-		<maxcount>3</maxcount>
-		<max_member_light>6</max_member_light>
-		<max_member_dark>6</max_member_dark>
-		<enter_min_level_light>65</enter_min_level_light>
-		<enter_min_level_dark>65</enter_min_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="301370000" id="132">
-		<type>WEEKLY</type>
-		<typevalue>Wed</typevalue>
-		<ent_cool_time>900</ent_cool_time>
-		<maxcount>3</maxcount>
-		<max_member_light>6</max_member_light>
-		<max_member_dark>6</max_member_dark>
-		<enter_min_level_light>65</enter_min_level_light>
-		<enter_min_level_dark>65</enter_min_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="301380000" id="134" sync_id="126">
-		<type>WEEKLY</type>
-		<typevalue>Wed</typevalue>
-		<ent_cool_time>900</ent_cool_time>
-		<maxcount>5</maxcount>
-		<max_member_light>6</max_member_light>
-		<max_member_dark>6</max_member_dark>
-		<enter_min_level_light>63</enter_min_level_light>
-		<enter_min_level_dark>63</enter_min_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="301390000" id="135" sync_id="127">
-		<type>WEEKLY</type>
-		<typevalue>Wed</typevalue>
-		<ent_cool_time>900</ent_cool_time>
-		<maxcount>2</maxcount>
-		<max_member_light>12</max_member_light>
-		<max_member_dark>12</max_member_dark>
-		<enter_min_level_light>65</enter_min_level_light>
-		<enter_min_level_dark>65</enter_min_level_dark>
-		<can_enter_mentor>false</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="301400000" id="136" sync_id="128">
-		<type>DAILY</type>
-		<ent_cool_time>900</ent_cool_time>
-		<maxcount>2</maxcount>
-		<max_member_light>3</max_member_light>
-		<max_member_dark>3</max_member_dark>
-		<enter_min_level_light>40</enter_min_level_light>
-		<enter_min_level_dark>40</enter_min_level_dark>
-		<can_enter_mentor>false</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="300610000" id="137" sync_id="129">
-		<type>DAILY</type>
-		<ent_cool_time>900</ent_cool_time>
-		<maxcount>3</maxcount>
 		<max_member_light>1</max_member_light>
 		<max_member_dark>1</max_member_dark>
 		<enter_min_level_light>60</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
 		<enter_min_level_dark>60</enter_min_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>false</can_enter_mentor>
 	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="300620000" id="138" sync_id="130">
+	<!-- IDLDF1_01_Q -->
+	<instance_cooltime id="91" worldId="300610000" race="PC_ALL" sync_id="91">
+		<type>RELATIVE</type>
+		<ent_cool_time>0</ent_cool_time>
+		<maxcount>0</maxcount>
+		<max_member_light>1</max_member_light>
+		<max_member_dark>1</max_member_dark>
+		<enter_min_level_light>1</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>1</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>false</can_enter_mentor>
+	</instance_cooltime>
+	<!-- IDGods_Descent_Q -->
+	<instance_cooltime id="92" worldId="300620000" race="PC_ALL" sync_id="92">
+		<type>RELATIVE</type>
+		<ent_cool_time>0</ent_cool_time>
+		<maxcount>0</maxcount>
+		<max_member_light>1</max_member_light>
+		<max_member_dark>1</max_member_dark>
+		<enter_min_level_light>50</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>50</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>false</can_enter_mentor>
+	</instance_cooltime>
+	<!-- IDFist_01 -->
+	<instance_cooltime id="93" worldId="330030000" race="PC_ALL" sync_id="93">
+		<type>RELATIVE</type>
+		<ent_cool_time>0</ent_cool_time>
+		<maxcount>0</maxcount>
+		<max_member_light>1</max_member_light>
+		<max_member_dark>1</max_member_dark>
+		<enter_min_level_light>60</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>60</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>false</can_enter_mentor>
+	</instance_cooltime>
+	<!-- IDInfinity_Solo -->
+	<instance_cooltime id="94" worldId="300630000" race="PC_ALL" sync_id="94">
+		<type>RELATIVE</type>
+		<ent_cool_time>0</ent_cool_time>
+		<maxcount>0</maxcount>
+		<max_member_light>1</max_member_light>
+		<max_member_dark>1</max_member_dark>
+		<enter_min_level_light>58</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>58</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>false</can_enter_mentor>
+	</instance_cooltime>
+	<!-- IDInfinity_Party -->
+	<instance_cooltime id="95" worldId="300640000" race="PC_ALL" sync_id="95">
+		<type>RELATIVE</type>
+		<ent_cool_time>0</ent_cool_time>
+		<maxcount>0</maxcount>
+		<max_member_light>2</max_member_light>
+		<max_member_dark>2</max_member_dark>
+		<enter_min_level_light>56</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>56</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>false</can_enter_mentor>
+	</instance_cooltime>
+	<!-- IDDranamine_War -->
+	<instance_cooltime id="96" worldId="300650000" race="PC_ALL" sync_id="96">
+		<type>DAILY</type>
+		<ent_cool_time>900</ent_cool_time>
+		<maxcount>2</maxcount>
+		<max_member_light>8</max_member_light>
+		<max_member_dark>8</max_member_dark>
+		<enter_min_level_light>60</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>60</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>false</can_enter_mentor>
+	</instance_cooltime>
+	<!-- IDDragon_Twin -->
+	<instance_cooltime id="97" worldId="300660000" race="PC_ALL" sync_id="97">
+		<type>WEEKLY</type>
+		<typevalue>Wed</typevalue>
+		<ent_cool_time>900</ent_cool_time>
+		<maxcount>5</maxcount>
+		<max_member_light>6</max_member_light>
+		<max_member_dark>6</max_member_dark>
+		<enter_min_level_light>60</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>60</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>false</can_enter_mentor>
+	</instance_cooltime>
+	<!-- iDDokkaebi -->
+	<instance_cooltime id="98" worldId="300670000" race="PC_ALL" sync_id="98">
+		<type>WEEKLY</type>
+		<typevalue>Wed</typevalue>
+		<ent_cool_time>900</ent_cool_time>
+		<maxcount>5</maxcount>
+		<max_member_light>6</max_member_light>
+		<max_member_dark>6</max_member_dark>
+		<enter_min_level_light>60</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>60</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>false</can_enter_mentor>
+	</instance_cooltime>
+	<!-- IDSunshara_Isle_War -->
+	<instance_cooltime id="99" worldId="300680000" race="PC_ALL" sync_id="99">
+		<type>RELATIVE</type>
+		<ent_cool_time>0</ent_cool_time>
+		<maxcount>0</maxcount>
+		<max_member_light>50</max_member_light>
+		<max_member_dark>50</max_member_dark>
+		<enter_min_level_light>56</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>56</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>false</can_enter_mentor>
+	</instance_cooltime>
+	<!-- IDYun -->
+	<instance_cooltime id="100" worldId="300280000" race="PC_ALL" sync_id="100">
+		<type>WEEKLY</type>
+		<typevalue>Wed</typevalue>
+		<ent_cool_time>900</ent_cool_time>
+		<maxcount>7</maxcount>
+		<max_member_light>6</max_member_light>
+		<max_member_dark>6</max_member_dark>
+		<enter_min_level_light>60</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>60</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>false</can_enter_mentor>
+	</instance_cooltime>
+	<!-- IDEvent_01 -->
+	<instance_cooltime id="101" worldId="300690000" race="PC_ALL" sync_id="101">
+		<type>DAILY</type>
+		<ent_cool_time>900</ent_cool_time>
+		<maxcount>1</maxcount>
+		<max_member_light>6</max_member_light>
+		<max_member_dark>6</max_member_dark>
+		<enter_min_level_light>60</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>60</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>false</can_enter_mentor>
+	</instance_cooltime>
+	<!-- IDEvent_02 -->
+	<instance_cooltime id="102" worldId="300700000" race="PC_ALL" sync_id="102">
+		<type>WEEKLY</type>
+		<typevalue>Wed</typevalue>
+		<ent_cool_time>900</ent_cool_time>
+		<maxcount>7</maxcount>
+		<max_member_light>6</max_member_light>
+		<max_member_dark>6</max_member_dark>
+		<enter_min_level_light>60</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>60</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>false</can_enter_mentor>
+	</instance_cooltime>
+	<!-- IDEvent_03 -->
+	<instance_cooltime id="103" worldId="300800000" race="PC_ALL" sync_id="103">
+		<type>RELATIVE</type>
+		<ent_cool_time>0</ent_cool_time>
+		<maxcount>0</maxcount>
+		<max_member_light>3</max_member_light>
+		<max_member_dark>3</max_member_dark>
+		<enter_min_level_light>65</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>65</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>false</can_enter_mentor>
+	</instance_cooltime>
+	<!-- IDEvent_04 -->
+	<instance_cooltime id="104" worldId="300900000" race="PC_ALL" sync_id="104">
+		<type>DAILY</type>
+		<ent_cool_time>900</ent_cool_time>
+		<maxcount>1</maxcount>
+		<max_member_light>6</max_member_light>
+		<max_member_dark>6</max_member_dark>
+		<enter_min_level_light>60</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>60</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>false</can_enter_mentor>
+	</instance_cooltime>
+	<!-- IDCubeQ -->
+	<instance_cooltime id="105" worldId="300710000" race="PC_ALL" sync_id="105">
+		<type>RELATIVE</type>
+		<ent_cool_time>0</ent_cool_time>
+		<maxcount>0</maxcount>
+		<max_member_light>1</max_member_light>
+		<max_member_dark>1</max_member_dark>
+		<enter_min_level_light>60</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>60</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>false</can_enter_mentor>
+	</instance_cooltime>
+	<!-- IDDragonlord -->
+	<instance_cooltime id="106" worldId="301000000" race="PC_ALL" sync_id="106">
 		<type>DAILY</type>
 		<ent_cool_time>900</ent_cool_time>
 		<maxcount>1</maxcount>
 		<max_member_light>6</max_member_light>
 		<max_member_dark>6</max_member_dark>
 		<enter_min_level_light>65</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
 		<enter_min_level_dark>65</enter_min_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
-	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="301500000" id="139" sync_id="131">
-		<type>WEEKLY</type>
-		<typevalue>Wed</typevalue>
-		<ent_cool_time>900</ent_cool_time>
-		<maxcount>1</maxcount>
-		<max_member_light>12</max_member_light>
-		<max_member_dark>12</max_member_dark>
-		<enter_min_level_light>65</enter_min_level_light>
-		<enter_min_level_dark>65</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
 		<can_enter_mentor>false</can_enter_mentor>
 	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="300630000" id="140" sync_id="132">
+	<!-- IDCubeM -->
+	<instance_cooltime id="107" worldId="300720000" race="PC_ALL" sync_id="107">
 		<type>DAILY</type>
 		<ent_cool_time>900</ent_cool_time>
 		<maxcount>1</maxcount>
-		<max_member_light>12</max_member_light>
-		<max_member_dark>12</max_member_dark>
+		<max_member_light>6</max_member_light>
+		<max_member_dark>6</max_member_dark>
 		<enter_min_level_light>65</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
 		<enter_min_level_dark>65</enter_min_level_dark>
-		<can_enter_mentor>true</can_enter_mentor>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>false</can_enter_mentor>
 	</instance_cooltime>
-	<instance_cooltime race="PC_ALL" worldId="390000000" id="110">
+	<!-- IDEvent_damage_01 -->
+	<instance_cooltime id="108" worldId="330040000" race="PC_ALL" sync_id="108">
+		<type>DAILY</type>
+		<ent_cool_time>900</ent_cool_time>
+		<maxcount>1</maxcount>
+		<max_member_light>1</max_member_light>
+		<max_member_dark>1</max_member_dark>
+		<enter_min_level_light>60</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>60</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>false</can_enter_mentor>
+	</instance_cooltime>
+	<!-- IDAdmaWar -->
+	<instance_cooltime id="109" worldId="300730000" race="PC_ALL" sync_id="109">
+		<type>RELATIVE</type>
+		<ent_cool_time>0</ent_cool_time>
+		<maxcount>0</maxcount>
+		<max_member_light>18</max_member_light>
+		<max_member_dark>18</max_member_dark>
+		<enter_min_level_light>65</enter_min_level_light>
+		<enter_max_level_light>75</enter_max_level_light>
+		<enter_min_level_dark>65</enter_min_level_dark>
+		<enter_max_level_dark>75</enter_max_level_dark>
+		<can_enter_mentor>false</can_enter_mentor>
+	</instance_cooltime>
+	<!-- IDTutorialQ -->
+	<instance_cooltime id="110" worldId="390000000" race="PC_ALL" sync_id="110">
+		<type>RELATIVE</type>
+		<ent_cool_time>0</ent_cool_time>
+		<maxcount>0</maxcount>
 		<max_member_light>1</max_member_light>
 		<max_member_dark>1</max_member_dark>
 		<enter_min_level_light>1</enter_min_level_light>

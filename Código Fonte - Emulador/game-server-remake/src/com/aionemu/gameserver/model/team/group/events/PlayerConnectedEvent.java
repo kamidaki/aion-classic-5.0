@@ -29,13 +29,15 @@ public class PlayerConnectedEvent extends AlwaysTrueTeamEvent {
 	@Override
 	public void handleEvent() {
 		group.removeMember(player.getObjectId());
-		group.addMember(new PlayerGroupMember(player));
-		if (player.equals(group.getLeader().getObject())) {
-			log.warn("[TEAM] leader ({}) reconnected, but should have lost leadership on disconnect", player);
-			group.changeLeader(new PlayerGroupMember(player));
+		PlayerGroupMember reconnectedMember = new PlayerGroupMember(player);
+		group.addMember(reconnectedMember);
+		if (group.getLeader() != null && player.getObjectId() == group.getLeader().getObjectId()) {
+			log.debug("[TEAM] leader ({}) reconnected; refreshing leader reference", player);
+			group.updateLeader(reconnectedMember);
 		}
 		PacketSendUtility.sendPacket(player, new SM_GROUP_INFO(group));
 		PacketSendUtility.sendPacket(player, new SM_GROUP_MEMBER_INFO(group, player, GroupEvent.JOIN));
+		group.sendBrands(player);
 		group.forEach(member -> {
 			if (!player.equals(member)) {
 				PacketSendUtility.sendPacket(member, new SM_GROUP_MEMBER_INFO(group, player, GroupEvent.ENTER));

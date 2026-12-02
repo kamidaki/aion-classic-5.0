@@ -52,8 +52,10 @@ public class ChangeMemberGroupEvent extends AlwaysTrueTeamEvent {
 
 	private void moveMemberToGroup(PlayerAllianceMember firstMember, int allianceGroupId) {
 		PlayerAllianceGroup firstAllianceGroup = firstMember.getPlayerAllianceGroup();
-		firstAllianceGroup.removeMember(firstMember);
 		PlayerAllianceGroup newAllianceGroup = alliance.getAllianceGroup(allianceGroupId);
+		if (firstAllianceGroup == null || newAllianceGroup == null || firstAllianceGroup.equals(newAllianceGroup) || newAllianceGroup.isFull())
+			return;
+		firstAllianceGroup.removeMember(firstMember);
 		newAllianceGroup.addMember(firstMember);
 		alliance.sendPackets(new SM_ALLIANCE_MEMBER_INFO(firstMember, PlayerAllianceEvent.MEMBER_GROUP_CHANGE));
 	}

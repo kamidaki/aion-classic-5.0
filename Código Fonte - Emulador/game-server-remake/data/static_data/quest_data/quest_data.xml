@@ -17544,7 +17544,9 @@
 			<collect_item item_id="182202199" count="1" />
 		</collect_items>
 		<rewards exp="4084089">
-			<reward_item item_id="186000190" count="2" />
+			<reward_item item_id="186000190" count="3" />
+			<reward_item item_id="188055452" count="1" />
+			<reward_item item_id="188055764" count="1" />
 		</rewards>
 		<quest_drop npc_id="216887" item_id="182202198" chance="100" drop_each_member="1" collecting_step="0" />
 		<quest_drop npc_id="216888" item_id="182202199" chance="100" drop_each_member="1" collecting_step="0" />
@@ -20800,7 +20802,9 @@
 			<collect_item item_id="182205697" count="1" />
 		</collect_items>
 		<rewards exp="4084089">
-			<reward_item item_id="186000190" count="2" />
+			<reward_item item_id="186000190" count="3" />
+			<reward_item item_id="188055452" count="1" />
+			<reward_item item_id="188055764" count="1" />
 		</rewards>
 		<quest_drop npc_id="216887" item_id="182205696" chance="100" drop_each_member="1" collecting_step="0" />
 		<quest_drop npc_id="216888" item_id="182205697" chance="100" drop_each_member="1" collecting_step="0" />
@@ -27130,21 +27134,21 @@
 	<quest id="9547" name_en="Ready for the Abyss" name_pt="Pronto para o abismo" nameId="1112017" quest_zone="STR_QUEST_ZONE24" minlevel_permitted="99" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="ASMODIANS" category="QUEST">
 		<rewards gold="560000" ap="1220" />
 	</quest>
-	<quest id="9548" name_en="[Event/Daily] Granker’s Bridle Search" name_pt="[Anômalo] Perseguindo os Grankers" nameId="1112019" quest_zone="Event" minlevel_permitted="30" max_repeat_count="255" cannot_share="true" cannot_giveup="false" race_permitted="ELYOS" category="EVENT">
+	<quest id="9548" name_en="[Event/Daily] Granker’s Bridle Search" name_pt="[Anômalo] Perseguindo os Grankers" nameId="1112019" quest_zone="Event" minlevel_permitted="56" max_repeat_count="255" cannot_share="true" cannot_giveup="false" race_permitted="ELYOS" category="EVENT">
 		<collect_items>
-			<collect_item item_id="182206048" count="5" />
+			<collect_item item_id="182206048" count="10" />
 		</collect_items>
 		<rewards exp="1225">
-			<reward_item item_id="186000154" count="5" />
+			<reward_item item_id="188050005" count="1" />
 		</rewards>
 		<quest_drop npc_id="214532" item_id="182206048" chance="50" drop_each_member="0" collecting_step="0" />
 	</quest>
-	<quest id="9549" name_en="[Event/Daily] Where’s the Festival Invitation?" name_pt="[Anômalo] Convites Solorius" nameId="1112020" quest_zone="Event" minlevel_permitted="30" max_repeat_count="255" cannot_share="true" cannot_giveup="false" race_permitted="ELYOS" category="EVENT">
+	<quest id="9549" name_en="[Event/Daily] Where’s the Festival Invitation?" name_pt="[Anômalo] Convites Solorius" nameId="1112020" quest_zone="Event" minlevel_permitted="56" max_repeat_count="255" cannot_share="true" cannot_giveup="false" race_permitted="ELYOS" category="EVENT">
 		<collect_items>
-			<collect_item item_id="182206049" count="5" />
+			<collect_item item_id="182206049" count="10" />
 		</collect_items>
 		<rewards exp="1225">
-			<reward_item item_id="186000154" count="5" />
+			<reward_item item_id="188050004" count="1" />
 		</rewards>
 		<quest_drop npc_id="214532" item_id="182206049" chance="30" drop_each_member="0" collecting_step="0" />
 	</quest>
@@ -27153,21 +27157,21 @@
 			<reward_item item_id="160001273" count="2" />
 		</rewards>
 	</quest>
-	<quest id="9551" name_en="[Event/Daily] Looking for the Shugo Contract" name_pt="[Anômalo] O contrato perdido" nameId="1112022" quest_zone="Event" minlevel_permitted="30" max_repeat_count="255" cannot_share="true" cannot_giveup="false" race_permitted="ASMODIANS" category="EVENT">
+	<quest id="9551" name_en="[Event/Daily] Looking for the Shugo Contract" name_pt="[Anômalo] O contrato perdido" nameId="1112022" quest_zone="Event" minlevel_permitted="56" max_repeat_count="255" cannot_share="true" cannot_giveup="false" race_permitted="ASMODIANS" category="EVENT">
 		<collect_items>
-			<collect_item item_id="182207062" count="5" />
+			<collect_item item_id="182207062" count="10" />
 		</collect_items>
 		<rewards exp="1225">
-			<reward_item item_id="186000154" count="5" />
+			<reward_item item_id="188050008" count="1" />
 		</rewards>
 		<quest_drop npc_id="214533" item_id="182207062" chance="50" drop_each_member="0" collecting_step="0" />
 	</quest>
-	<quest id="9552" name_en="[Event/Daily] Where’s the Festival Invitation Letter?" name_pt="[Anômalo] Convites em fuga" nameId="1112023" quest_zone="Event" minlevel_permitted="30" max_repeat_count="255" cannot_share="true" cannot_giveup="false" race_permitted="ASMODIANS" category="EVENT">
+	<quest id="9552" name_en="[Event/Daily] Where’s the Festival Invitation Letter?" name_pt="[Anômalo] Convites em fuga" nameId="1112023" quest_zone="Event" minlevel_permitted="56" max_repeat_count="255" cannot_share="true" cannot_giveup="false" race_permitted="ASMODIANS" category="EVENT">
 		<collect_items>
-			<collect_item item_id="182207063" count="5" />
+			<collect_item item_id="182207063" count="10" />
 		</collect_items>
 		<rewards exp="1225">
-			<reward_item item_id="186000154" count="5" />
+			<reward_item item_id="188050007" count="1" />
 		</rewards>
 		<quest_drop npc_id="214533" item_id="182207063" chance="30" drop_each_member="0" collecting_step="0" />
 	</quest>
@@ -37352,19 +37356,13 @@
 	<quest id="15024" name_en="Artefact of the Inception Activation Stone" name_pt="Pedra de Ativação do Artefato do Princípio" nameId="1800736" quest_zone="Cygnea" minlevel_permitted="99" max_repeat_count="1" race_permitted="ELYOS" category="QUEST" data_driven="true">
 		<rewards gold="15024" exp="15024" />
 	</quest>
-	<quest id="15025" name_en="A stone wrapped in Aion’s mysterious energy.
-Used to activate the Artefact of the Inception." name_pt="Uma pedra envolta na misteriosa energia de Aion.
-
-Usada para ativar o Artefato do Princípio." nameId="1800737" quest_zone="Cygnea" minlevel_permitted="99" max_repeat_count="1" cannot_share="true" race_permitted="ELYOS" category="QUEST" data_driven="true">
+	<quest id="15025" name_en="A stone wrapped in Aion’s mysterious energy. Used to activate the Artefact of the Inception." name_pt="Uma pedra envolta na misteriosa energia de Aion.  Usada para ativar o Artefato do Princípio." nameId="1800737" quest_zone="Cygnea" minlevel_permitted="99" max_repeat_count="1" cannot_share="true" race_permitted="ELYOS" category="QUEST" data_driven="true">
 		<rewards gold="15025" exp="15025" />
 	</quest>
 	<quest id="15026" name_en="Artefact of the Inception Activation Stone" name_pt="Pedra de Ativação do Artefato do Princípio" nameId="1800738" quest_zone="Cygnea" minlevel_permitted="99" max_repeat_count="1" race_permitted="ELYOS" category="QUEST">
 		<rewards gold="15026" exp="15026" />
 	</quest>
-	<quest id="15027" name_en="A stone wrapped in Aion’s mysterious energy.
-Used to activate the Artefact of the Inception." name_pt="Uma pedra envolta na misteriosa energia de Aion.
-
-Usada para ativar o Artefato do Princípio." nameId="1800739" quest_zone="Cygnea" minlevel_permitted="99" max_repeat_count="1" race_permitted="ELYOS" category="QUEST">
+	<quest id="15027" name_en="A stone wrapped in Aion’s mysterious energy. Used to activate the Artefact of the Inception." name_pt="Uma pedra envolta na misteriosa energia de Aion.  Usada para ativar o Artefato do Princípio." nameId="1800739" quest_zone="Cygnea" minlevel_permitted="99" max_repeat_count="1" race_permitted="ELYOS" category="QUEST">
 		<rewards gold="15027" exp="15027" />
 	</quest>
 	<quest id="15028" name_en="Crumpled Map of Inggison" name_pt="Mapa Amassado de Inggison" nameId="1800740" quest_zone="Cygnea" minlevel_permitted="99" max_repeat_count="1" race_permitted="ELYOS" category="QUEST">
@@ -39098,7 +39096,7 @@ Usada para ativar o Artefato do Princípio." nameId="1800739" quest_zone="Cygnea
 			<finished quest_id="18208" />
 		</start_conditions>
 	</quest>
-	<quest id="18210" name_en="A Coliseum Contestant" name_pt="Um concorrente do Coliseu" nameId="1129628" quest_zone="Empyrean Crucible" minlevel_permitted="60" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="PC_ALL" category="SIGNIFICANT">
+	<quest id="18210" name_en="A Coliseum Contestant" name_pt="Um concorrente do Coliseu" nameId="1129628" quest_zone="Empyrean Crucible" minlevel_permitted="56" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="PC_ALL" category="SIGNIFICANT" maxlevel_permitted="60">
 		<rewards exp="128910">
 			<reward_item item_id="141000002" count="100" />
 		</rewards>
@@ -39109,7 +39107,7 @@ Usada para ativar o Artefato do Princípio." nameId="1800739" quest_zone="Cygnea
 			<finished quest_id="18210" />
 		</start_conditions>
 	</quest>
-	<quest id="18212" name_en="First Blood" name_pt="Primeiro sangue" nameId="1129630" quest_zone="Empyrean Crucible" minlevel_permitted="99" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="PC_ALL" category="QUEST">
+	<quest id="18212" name_en="First Blood" name_pt="Primeiro sangue" nameId="1129630" quest_zone="Empyrean Crucible" minlevel_permitted="56" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="PC_ALL" category="QUEST" maxlevel_permitted="60">
 		<rewards gold="231120" exp="1933648" />
 		<start_conditions>
 			<finished quest_id="18210" />
@@ -39118,7 +39116,7 @@ Usada para ativar o Artefato do Princípio." nameId="1800739" quest_zone="Cygnea
 			<quest_work_item item_id="182212218" count="1" />
 		</quest_work_items>
 	</quest>
-	<quest id="18213" name_en="The Chilling Truth" name_pt="A verdade assustadora" nameId="1129631" quest_zone="Empyrean Crucible" minlevel_permitted="99" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="PC_ALL" category="QUEST">
+	<quest id="18213" name_en="The Chilling Truth" name_pt="A verdade assustadora" nameId="1129631" quest_zone="Empyrean Crucible" minlevel_permitted="56" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="PC_ALL" category="QUEST" maxlevel_permitted="60">
 		<rewards exp="1289099">
 			<reward_item item_id="186000169" count="500" />
 		</rewards>
@@ -39130,7 +39128,7 @@ Usada para ativar o Artefato do Princípio." nameId="1800739" quest_zone="Cygnea
 			<quest_work_item item_id="182212220" count="1" />
 		</quest_work_items>
 	</quest>
-	<quest id="18214" name_en="[Daily] Continuing the Training" name_pt="Treinamento continuado" nameId="1129632" quest_zone="Empyrean Crucible" minlevel_permitted="99" max_repeat_count="255" cannot_share="true" cannot_giveup="false" race_permitted="PC_ALL" category="QUEST">
+	<quest id="18214" name_en="[Daily] Continuing the Training" name_pt="Treinamento continuado" nameId="1129632" quest_zone="Empyrean Crucible" minlevel_permitted="56" max_repeat_count="255" cannot_share="true" cannot_giveup="false" race_permitted="PC_ALL" category="QUEST" maxlevel_permitted="60">
 		<rewards exp="1353554">
 			<reward_item item_id="188052892" count="3" />
 		</rewards>
@@ -39164,7 +39162,7 @@ Usada para ativar o Artefato do Princípio." nameId="1800739" quest_zone="Cygnea
 			<finished quest_id="18210" />
 		</start_conditions>
 	</quest>
-	<quest id="18218" name_en="Arena of Glory to the Victors" name_pt="Arena da Glória aos Vitoriosos" nameId="1800712" quest_zone="Empyrean Crucible" minlevel_permitted="99" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="PC_ALL" category="SIGNIFICANT">
+	<quest id="18218" name_en="Arena of Glory to the Victors" name_pt="Arena da Glória aos Vitoriosos" nameId="1800712" quest_zone="Empyrean Crucible" minlevel_permitted="56" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="PC_ALL" category="SIGNIFICANT" maxlevel_permitted="60">
 		<rewards>
 			<reward_item item_id="184002026" count="1" />
 		</rewards>
@@ -41538,10 +41536,7 @@ Usada para ativar o Artefato do Princípio." nameId="1800739" quest_zone="Cygnea
 	<quest id="18950" name_en="Bottom Part of the Secret Document" name_pt="Parte n inferior do Documento Secreto" nameId="1801079" quest_zone="Drakenspire Depths" minlevel_permitted="65" max_repeat_count="1" race_permitted="ELYOS" category="IMPORTANT" data_driven="true">
 		<rewards gold="75330" exp="1723277" />
 	</quest>
-	<quest id="18951" name_en="This portion of the confidential report contains information on the Tiamat Legion’s Blood Drana supply. 
-Combine the parts of the document to learn its contents." name_pt="Esta parte do relatório confidencial contém informações sobre o suprimento de Drana de Sangue da Legião de Tiamat.
-
-combinar as partes do documento para descobrir seu conteúdo." nameId="1801080" quest_zone="Drakenspire Depths" minlevel_permitted="65" max_repeat_count="255" race_permitted="ELYOS" category="QUEST" target="ALLIANCE" data_driven="true">
+	<quest id="18951" name_en="This portion of the confidential report contains information on the Tiamat Legion’s Blood Drana supply.  Combine the parts of the document to learn its contents." name_pt="Esta parte do relatório confidencial contém informações sobre o suprimento de Drana de Sangue da Legião de Tiamat.  combinar as partes do documento para descobrir seu conteúdo." nameId="1801080" quest_zone="Drakenspire Depths" minlevel_permitted="65" max_repeat_count="255" race_permitted="ELYOS" category="QUEST" target="ALLIANCE" data_driven="true">
 		<rewards exp="5548951">
 			<reward_item item_id="188053797" count="1" />
 		</rewards>
@@ -44793,16 +44788,10 @@ combinar as partes do documento para descobrir seu conteúdo." nameId="1801080" 
 			<reward_item item_id="162002048" count="1" />
 		</rewards>
 	</quest>
-	<quest id="21209" name_en="Balaur Bind Point 1 (Infiltration1)
-21209 - 21210" name_pt="Balaur Ponto de Retorno 1 (Infiltration1)
-
-21209 - 21210" nameId="1127112" quest_zone="Gelkmaros" minlevel_permitted="99" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="ASMODIANS" category="QUEST">
+	<quest id="21209" name_en="Balaur Bind Point 1 (Infiltration1) 21209 - 21210" name_pt="Balaur Ponto de Retorno 1 (Infiltration1)  21209 - 21210" nameId="1127112" quest_zone="Gelkmaros" minlevel_permitted="99" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="ASMODIANS" category="QUEST">
 		<rewards />
 	</quest>
-	<quest id="21210" name_en="Balaur Bind Point 1 (Infiltration2)
-21209 - 21210" name_pt="Balaur Ponto de Retorno 1 (Infiltration2)
-
-21209 - 21210" nameId="1127113" quest_zone="Gelkmaros" minlevel_permitted="99" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="ASMODIANS" category="QUEST">
+	<quest id="21210" name_en="Balaur Bind Point 1 (Infiltration2) 21209 - 21210" name_pt="Balaur Ponto de Retorno 1 (Infiltration2)  21209 - 21210" nameId="1127113" quest_zone="Gelkmaros" minlevel_permitted="99" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="ASMODIANS" category="QUEST">
 		<rewards />
 		<start_conditions>
 			<finished quest_id="21209" />
@@ -44853,16 +44842,10 @@ combinar as partes do documento para descobrir seu conteúdo." nameId="1801080" 
 			<quest_work_item item_id="182207890" count="1" />
 		</quest_work_items>
 	</quest>
-	<quest id="21218" name_en="Balaur Bind Point 2 (Infiltration1)
-21218 - 21219" name_pt="Balaur Ponto de Retorno 2 (Infiltration1)
-
-21218 - 21219" nameId="1127121" quest_zone="Gelkmaros" minlevel_permitted="99" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="ASMODIANS" category="QUEST">
+	<quest id="21218" name_en="Balaur Bind Point 2 (Infiltration1) 21218 - 21219" name_pt="Balaur Ponto de Retorno 2 (Infiltration1)  21218 - 21219" nameId="1127121" quest_zone="Gelkmaros" minlevel_permitted="99" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="ASMODIANS" category="QUEST">
 		<rewards />
 	</quest>
-	<quest id="21219" name_en="Balaur Bind Point 2 (Infiltration1)
-21218 - 21219" name_pt="Balaur Ponto de Retorno 2 (Infiltration1)
-
-21218 - 21219" nameId="1127122" quest_zone="Gelkmaros" minlevel_permitted="99" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="ASMODIANS" category="QUEST">
+	<quest id="21219" name_en="Balaur Bind Point 2 (Infiltration1) 21218 - 21219" name_pt="Balaur Ponto de Retorno 2 (Infiltration1)  21218 - 21219" nameId="1127122" quest_zone="Gelkmaros" minlevel_permitted="99" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="ASMODIANS" category="QUEST">
 		<rewards />
 		<start_conditions>
 			<finished quest_id="21218" />
@@ -53474,7 +53457,7 @@ combinar as partes do documento para descobrir seu conteúdo." nameId="1801080" 
 			<finished quest_id="28208" />
 		</start_conditions>
 	</quest>
-	<quest id="28210" name_en="The Crucible Coliseum" name_pt="O coliseu Crisol" nameId="1129636" quest_zone="Empyrean Crucible" minlevel_permitted="60" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="PC_ALL" category="SIGNIFICANT">
+	<quest id="28210" name_en="The Crucible Coliseum" name_pt="O coliseu Crisol" nameId="1129636" quest_zone="Empyrean Crucible" minlevel_permitted="56" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="PC_ALL" category="SIGNIFICANT" maxlevel_permitted="60">
 		<rewards exp="128910">
 			<reward_item item_id="141000002" count="100" />
 		</rewards>
@@ -53485,7 +53468,7 @@ combinar as partes do documento para descobrir seu conteúdo." nameId="1801080" 
 			<finished quest_id="28210" />
 		</start_conditions>
 	</quest>
-	<quest id="28212" name_en="A Test of Blood" name_pt="Um teste de sangue" nameId="1129638" quest_zone="Empyrean Crucible" minlevel_permitted="99" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="PC_ALL" category="QUEST">
+	<quest id="28212" name_en="A Test of Blood" name_pt="Um teste de sangue" nameId="1129638" quest_zone="Empyrean Crucible" minlevel_permitted="56" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="PC_ALL" category="QUEST" maxlevel_permitted="60">
 		<rewards gold="231120" exp="1933648" />
 		<start_conditions>
 			<finished quest_id="28210" />
@@ -53494,7 +53477,7 @@ combinar as partes do documento para descobrir seu conteúdo." nameId="1801080" 
 			<quest_work_item item_id="182212221" count="1" />
 		</quest_work_items>
 	</quest>
-	<quest id="28213" name_en="The Coliseum's Secret" name_pt="O segredo do Coliseu" nameId="1129639" quest_zone="Empyrean Crucible" minlevel_permitted="99" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="PC_ALL" category="QUEST">
+	<quest id="28213" name_en="The Coliseum's Secret" name_pt="O segredo do Coliseu" nameId="1129639" quest_zone="Empyrean Crucible" minlevel_permitted="56" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="PC_ALL" category="QUEST" maxlevel_permitted="60">
 		<rewards exp="1289099">
 			<reward_item item_id="186000169" count="500" />
 		</rewards>
@@ -53506,7 +53489,7 @@ combinar as partes do documento para descobrir seu conteúdo." nameId="1801080" 
 			<quest_work_item item_id="182212223" count="1" />
 		</quest_work_items>
 	</quest>
-	<quest id="28214" name_en="[Daily/Coin] Battle in the Crucible Coliseum" name_pt="Melhorar suas habilidades" nameId="1129640" quest_zone="Empyrean Crucible" minlevel_permitted="99" max_repeat_count="255" cannot_share="true" cannot_giveup="false" race_permitted="PC_ALL" category="QUEST">
+	<quest id="28214" name_en="[Daily/Coin] Battle in the Crucible Coliseum" name_pt="Melhorar suas habilidades" nameId="1129640" quest_zone="Empyrean Crucible" minlevel_permitted="56" max_repeat_count="255" cannot_share="true" cannot_giveup="false" race_permitted="PC_ALL" category="QUEST" maxlevel_permitted="60">
 		<rewards exp="1353554">
 			<reward_item item_id="188052892" count="3" />
 		</rewards>
@@ -53540,7 +53523,7 @@ combinar as partes do documento para descobrir seu conteúdo." nameId="1801080" 
 			<finished quest_id="28210" />
 		</start_conditions>
 	</quest>
-	<quest id="28218" name_en="Arena of Glory to the Victors" name_pt="Arena da Glória aos Vitoriosos" nameId="1800713" quest_zone="Empyrean Crucible" minlevel_permitted="99" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="PC_ALL" category="SIGNIFICANT">
+	<quest id="28218" name_en="Arena of Glory to the Victors" name_pt="Arena da Glória aos Vitoriosos" nameId="1800713" quest_zone="Empyrean Crucible" minlevel_permitted="56" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="PC_ALL" category="SIGNIFICANT" maxlevel_permitted="60">
 		<rewards>
 			<reward_item item_id="184002027" count="1" />
 		</rewards>
@@ -60035,10 +60018,7 @@ combinar as partes do documento para descobrir seu conteúdo." nameId="1801080" 
 		<rewards gold="30563" exp="30563" />
 		<quest_drop npc_id="217296" item_id="182212510" chance="100" drop_each_member="1" collecting_step="0" />
 	</quest>
-	<quest id="30564" name_en="These are worn by all researchers in the High-Security Lab. 
-In this uniform you’ll be able to disguise yourself as a researcher." name_pt="Usado por todos os pesquisadores no Laboratório de Alta Segurança.
-
-Com este uniforme você poderá se disfarçar como um pesquisador." nameId="1801110" quest_zone="Rentus Base" minlevel_permitted="57" max_repeat_count="1" race_permitted="ASMODIANS" category="IMPORTANT" restricted="true" data_driven="true">
+	<quest id="30564" name_en="These are worn by all researchers in the High-Security Lab.  In this uniform you’ll be able to disguise yourself as a researcher." name_pt="Usado por todos os pesquisadores no Laboratório de Alta Segurança.  Com este uniforme você poderá se disfarçar como um pesquisador." nameId="1801110" quest_zone="Rentus Base" minlevel_permitted="57" max_repeat_count="1" race_permitted="ASMODIANS" category="IMPORTANT" restricted="true" data_driven="true">
 		<rewards gold="598320" exp="5097837" />
 		<quest_kill step="0" var="1" count="1" npc_ids="217310" seq="1" />
 		<quest_kill step="0" var="2" count="1" npc_ids="217311" seq="2" />
@@ -69461,32 +69441,30 @@ Com este uniforme você poderá se disfarçar como um pesquisador." nameId="1801
 			<reward_item item_id="190020121" count="1" />
 		</extended_rewards>
 	</quest>
-	<quest id="80188" name_en="[Event] Collect Halloween Pumpkins" name_pt="[Evento] Colete Abóboras de Dia das bruxas" nameId="1800126" quest_zone="Event" minlevel_permitted="10" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="ELYOS" category="EVENT">
-		<collect_items>
-			<collect_item item_id="182215147" count="30" />
-		</collect_items>
+	<quest id="80188" name_en="[Event] Collect Halloween Pumpkins" name_pt="[Evento] Colete Abóboras de Dia das bruxas" nameId="1800126" quest_zone="Event" minlevel_permitted="50" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="ELYOS" category="EVENT">
 		<rewards>
-			<reward_item item_id="125030008" count="1" />
+			<reward_item item_id="125040158" count="1" />
 			<reward_item item_id="110900169" count="1" />
+			<reward_item item_id="111000023" count="1" />
+			<reward_item item_id="114000018" count="1" />
 			<reward_item item_id="187060021" count="1" />
 		</rewards>
 	</quest>
-	<quest id="80189" name_en="[Event] Collect Halloween Pumpkins" name_pt="[Evento] Colete Abóboras de Dia das bruxas" nameId="1800127" quest_zone="Event" minlevel_permitted="10" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="ASMODIANS" category="EVENT">
-		<collect_items>
-			<collect_item item_id="182215147" count="30" />
-		</collect_items>
+	<quest id="80189" name_en="[Event] Collect Halloween Pumpkins" name_pt="[Evento] Colete Abóboras de Dia das bruxas" nameId="1800127" quest_zone="Event" minlevel_permitted="50" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="ASMODIANS" category="EVENT">
 		<rewards>
-			<reward_item item_id="125030008" count="1" />
+			<reward_item item_id="125040158" count="1" />
 			<reward_item item_id="110900169" count="1" />
+			<reward_item item_id="111000023" count="1" />
+			<reward_item item_id="114000018" count="1" />
 			<reward_item item_id="187060021" count="1" />
 		</rewards>
 	</quest>
-	<quest id="80190" name_en="[Event] Happy Halloween" name_pt="[Evento] Feliz Dia das bruxas" nameId="1800128" quest_zone="Event" minlevel_permitted="10" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="ELYOS" category="EVENT">
+	<quest id="80190" name_en="[Event] Happy Halloween" name_pt="[Evento] Feliz Dia das bruxas" nameId="1800128" quest_zone="Event" minlevel_permitted="50" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="ELYOS" category="EVENT">
 		<rewards>
 			<reward_item item_id="190020124" count="1" />
 		</rewards>
 	</quest>
-	<quest id="80191" name_en="[Event] Happy Halloween" name_pt="[Evento] Feliz Dia das bruxas" nameId="1800129" quest_zone="Event" minlevel_permitted="10" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="ASMODIANS" category="EVENT">
+	<quest id="80191" name_en="[Event] Happy Halloween" name_pt="[Evento] Feliz Dia das bruxas" nameId="1800129" quest_zone="Event" minlevel_permitted="50" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="ASMODIANS" category="EVENT">
 		<rewards>
 			<reward_item item_id="190020124" count="1" />
 		</rewards>
@@ -69836,12 +69814,12 @@ Com este uniforme você poderá se disfarçar como um pesquisador." nameId="1801
 			<reward_item item_id="186020273" count="20" />
 		</rewards>
 	</quest>
-	<quest id="80239" name_en="[Event/Weekly] Finish off the Soot Bunny" name_pt="[Evento/Semanal] Acabe com o Coelho de Fuligem" nameId="1800601" quest_zone="Event" minlevel_permitted="50" max_repeat_count="3" cannot_share="true" cannot_giveup="false" race_permitted="ELYOS" category="EVENT">
+	<quest id="80239" name_en="[Event/Weekly] Finish off the Soot Bunny" name_pt="[Evento/Semanal] Acabe com o Coelho de Fuligem" nameId="1800601" quest_zone="Event" minlevel_permitted="99" max_repeat_count="3" cannot_share="true" cannot_giveup="false" race_permitted="ELYOS" category="EVENT">
 		<rewards>
 			<reward_item item_id="186020273" count="30" />
 		</rewards>
 	</quest>
-	<quest id="80240" name_en="[Event/Weekly] Finish off the Soot Bunny" name_pt="[Evento/Semanal] Acabe com o Coelho de Fuligem" nameId="1800602" quest_zone="Event" minlevel_permitted="50" max_repeat_count="3" cannot_share="true" cannot_giveup="false" race_permitted="ASMODIANS" category="EVENT">
+	<quest id="80240" name_en="[Event/Weekly] Finish off the Soot Bunny" name_pt="[Evento/Semanal] Acabe com o Coelho de Fuligem" nameId="1800602" quest_zone="Event" minlevel_permitted="99" max_repeat_count="3" cannot_share="true" cannot_giveup="false" race_permitted="ASMODIANS" category="EVENT">
 		<rewards>
 			<reward_item item_id="186020273" count="30" />
 		</rewards>
@@ -69872,43 +69850,49 @@ Com este uniforme você poderá se disfarçar como um pesquisador." nameId="1801
 			<reward_item item_id="188053266" count="1" />
 		</rewards>
 	</quest>
-	<quest id="80245" name_en="[Event] Kill Crazy Bunnies (10)" name_pt="[Evento] Elimine Coelhos Enlouquecidos (10)" nameId="1800665" quest_zone="Event" minlevel_permitted="50" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="ELYOS" category="EVENT">
+	<quest id="80245" name_en="[Event] Kill Crazy Bunnies (10)" name_pt="[Evento] Elimine Coelhos Enlouquecidos (10)" nameId="1800665" quest_zone="Event" minlevel_permitted="60" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="ELYOS" category="EVENT">
 		<rewards>
-			<reward_item item_id="186000052" count="1" />
+			<reward_item item_id="186000051" count="3" />
 		</rewards>
 	</quest>
-	<quest id="80246" name_en="[Event] Kill Crazy Bunnies (10)" name_pt="[Evento] Elimine Coelhos Enlouquecidos (10)" nameId="1800666" quest_zone="Event" minlevel_permitted="50" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="ASMODIANS" category="EVENT">
+	<quest id="80246" name_en="[Event] Kill Crazy Bunnies (10)" name_pt="[Evento] Elimine Coelhos Enlouquecidos (10)" nameId="1800666" quest_zone="Event" minlevel_permitted="60" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="ASMODIANS" category="EVENT">
 		<rewards>
-			<reward_item item_id="186000052" count="1" />
+			<reward_item item_id="186000051" count="3" />
 		</rewards>
 	</quest>
-	<quest id="80247" name_en="[Event] Kill More Crazy Bunnies (30)" name_pt="[Evento] Elimine Mais Coelhos Enlouquecidos (30)" nameId="1800667" quest_zone="Event" minlevel_permitted="50" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="ELYOS" category="EVENT">
+	<quest id="80247" name_en="[Event] Kill More Crazy Bunnies (30)" name_pt="[Evento] Elimine Mais Coelhos Enlouquecidos (30)" nameId="1800667" quest_zone="Event" minlevel_permitted="60" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="ELYOS" category="EVENT">
 		<rewards>
-			<reward_item item_id="186000051" count="1" />
+			<reward_item item_id="188057887" count="3" />
+			<reward_item item_id="166001120" count="3" />
 		</rewards>
 		<start_conditions>
 			<finished quest_id="80245" />
 		</start_conditions>
 	</quest>
-	<quest id="80248" name_en="[Event] Kill More Crazy Bunnies (30)" name_pt="[Evento] Elimine Mais Coelhos Enlouquecidos (30)" nameId="1800668" quest_zone="Event" minlevel_permitted="50" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="ASMODIANS" category="EVENT">
+	<quest id="80248" name_en="[Event] Kill More Crazy Bunnies (30)" name_pt="[Evento] Elimine Mais Coelhos Enlouquecidos (30)" nameId="1800668" quest_zone="Event" minlevel_permitted="60" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="ASMODIANS" category="EVENT">
 		<rewards>
-			<reward_item item_id="186000051" count="1" />
+			<reward_item item_id="188057887" count="3" />
+			<reward_item item_id="166001120" count="3" />
 		</rewards>
 		<start_conditions>
 			<finished quest_id="80246" />
 		</start_conditions>
 	</quest>
-	<quest id="80249" name_en="[Event] Kill the Last Crazy Bunnies (100)" name_pt="[Evento] Elimine os Últimos Coelhos Enlouquecidos (100)" nameId="1800669" quest_zone="Event" minlevel_permitted="50" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="ELYOS" category="EVENT">
+	<quest id="80249" name_en="[Event] Kill the Last Crazy Bunnies (100)" name_pt="[Evento] Elimine os Últimos Coelhos Enlouquecidos (100)" nameId="1800669" quest_zone="Event" minlevel_permitted="60" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="ELYOS" category="EVENT">
 		<rewards>
-			<reward_item item_id="188052358" count="1" />
+			<reward_item item_id="188055452" count="2" />
+			<reward_item item_id="188057887" count="5" />
+			<reward_item item_id="188508043" count="1" />
 		</rewards>
 		<start_conditions>
 			<finished quest_id="80247" />
 		</start_conditions>
 	</quest>
-	<quest id="80250" name_en="[Event] Kill the Last Crazy Bunnies (100)" name_pt="[Evento] Elimine os Últimos Coelhos Enlouquecidos (100)" nameId="1800670" quest_zone="Event" minlevel_permitted="50" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="ASMODIANS" category="EVENT">
+	<quest id="80250" name_en="[Event] Kill the Last Crazy Bunnies (100)" name_pt="[Evento] Elimine os Últimos Coelhos Enlouquecidos (100)" nameId="1800670" quest_zone="Event" minlevel_permitted="60" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="ASMODIANS" category="EVENT">
 		<rewards>
-			<reward_item item_id="188052358" count="1" />
+			<reward_item item_id="188055452" count="2" />
+			<reward_item item_id="188057887" count="5" />
+			<reward_item item_id="188508043" count="1" />
 		</rewards>
 		<start_conditions>
 			<finished quest_id="80248" />
@@ -70472,7 +70456,7 @@ Com este uniforme você poderá se disfarçar como um pesquisador." nameId="1801
 			<reward_item item_id="186020357" count="250" />
 		</rewards>
 	</quest>
-	<quest id="80342" name_en="[Event] Complete the Tiamaranta Victory Map" name_pt="[Evento] Completar o Mapa da Vitória de Tiamaranta" nameId="1802149" quest_zone="Event" minlevel_permitted="60" max_repeat_count="3" cannot_share="true" cannot_giveup="false" race_permitted="ELYOS" category="EVENT">
+	<quest id="80342" name_en="[Event] Complete the Tiamaranta Victory Map" name_pt="[Evento] Completar o Mapa da Vitória de Tiamaranta" nameId="1802149" quest_zone="Event" minlevel_permitted="60" max_repeat_count="6" cannot_share="true" cannot_giveup="false" race_permitted="ELYOS" category="EVENT">
 		<collect_items>
 			<collect_item item_id="186020357" count="400" />
 		</collect_items>
@@ -70480,7 +70464,7 @@ Com este uniforme você poderá se disfarçar como um pesquisador." nameId="1801
 			<reward_item item_id="188055525" count="1" />
 		</rewards>
 	</quest>
-	<quest id="80343" name_en="[Event] Complete the Tiamaranta Victory Map" name_pt="[Evento] Completar o Mapa da Vitória de Tiamaranta" nameId="1802150" quest_zone="Event" minlevel_permitted="60" max_repeat_count="3" cannot_share="true" cannot_giveup="false" race_permitted="ASMODIANS" category="EVENT">
+	<quest id="80343" name_en="[Event] Complete the Tiamaranta Victory Map" name_pt="[Evento] Completar o Mapa da Vitória de Tiamaranta" nameId="1802150" quest_zone="Event" minlevel_permitted="60" max_repeat_count="6" cannot_share="true" cannot_giveup="false" race_permitted="ASMODIANS" category="EVENT">
 		<collect_items>
 			<collect_item item_id="186020357" count="400" />
 		</collect_items>
@@ -70856,7 +70840,7 @@ Com este uniforme você poderá se disfarçar como um pesquisador." nameId="1801
 			<reward_item item_id="188056923" count="1" />
 		</rewards>
 	</quest>
-	<quest id="80398" name_en="[Event/Daily] Capture Tevamon’s Shroom in Teva" name_pt="Imortal Executor Traje" nameId="1802526" quest_zone="Event" minlevel_permitted="99" max_repeat_count="1" cannot_share="false" cannot_giveup="false" race_permitted="PC_ALL" category="EVENT">
+	<quest id="80398" name_en="[Event/Daily] Capture Tevamon’s Shroom in Teva" name_pt="Imortal Executor Traje" nameId="1802526" quest_zone="Event" minlevel_permitted="60" max_repeat_count="255" cannot_share="false" cannot_giveup="false" race_permitted="PC_ALL" category="EVENT">
 		<collect_items>
 			<collect_item item_id="188057039" count="1" />
 		</collect_items>
@@ -73805,10 +73789,7 @@ Com este uniforme você poderá se disfarçar como um pesquisador." nameId="1801
 		<quest_drop npc_id="216264" item_id="182215814" chance="80" drop_each_member="1" />
 		<quest_drop npc_id="216183" item_id="182215814" chance="80" drop_each_member="1" />
 	</quest>
-	<quest id="80730" name_en="This note was found in the belongings.
-Double-click to read." name_pt="Este bilhete foi encontrado entre os pertences.
-
-Clique duas vezes para ler." nameId="1801315" quest_zone="Event" minlevel_permitted="50" max_repeat_count="1" cannot_share="true" race_permitted="PC_ALL" category="EVENT" data_driven="true">
+	<quest id="80730" name_en="This note was found in the belongings. Double-click to read." name_pt="Este bilhete foi encontrado entre os pertences.  Clique duas vezes para ler." nameId="1801315" quest_zone="Event" minlevel_permitted="50" max_repeat_count="1" cannot_share="true" race_permitted="PC_ALL" category="EVENT" data_driven="true">
 		<collect_items>
 			<collect_item item_id="182215813" count="2" />
 			<collect_item item_id="182215815" count="2" />
@@ -75162,8 +75143,6 @@ Clique duas vezes para ler." nameId="1801315" quest_zone="Event" minlevel_permit
 			<selectable_reward_item item_id="101800108" count="1" />
 			<selectable_reward_item item_id="102400398" count="1" />
 			<selectable_reward_item item_id="102500332" count="1" />
-			<selectable_reward_item item_id="102600350" count="1" />
-			<selectable_reward_item item_id="102700123" count="1" />
 			<reward_item item_id="164000259" count="15" />
 		</rewards>
 		<quest_drop npc_id="216492" item_id="182215564" chance="100" drop_each_member="1" collecting_step="11" />
@@ -75746,28 +75725,36 @@ Clique duas vezes para ler." nameId="1801315" quest_zone="Event" minlevel_permit
 			<quest_work_item item_id="182215680" count="1" />
 		</quest_work_items>
 	</quest>
-	<quest id="11410" name_en="[Weekly] [1st Garrison] Preventing the Blood Drana Harvest" name_pt="[Semanal] [1ª Guarnição] Prevenindo a Colheita de Drana de Sangue" nameId="1801553" quest_zone="Laphsaran" minlevel_permitted="99" max_repeat_count="255" cannot_share="true" cannot_giveup="false" race_permitted="ELYOS" category="QUEST">
+	<quest id="11410" name_en="[Weekly] [1st Garrison] Preventing the Blood Drana Harvest" name_pt="[Semanal] [1ª Guarnição] Prevenindo a Colheita de Drana de Sangue" nameId="1801553" quest_zone="Laphsaran" minlevel_permitted="56" max_repeat_count="255" cannot_share="true" cannot_giveup="false" race_permitted="ELYOS" category="QUEST">
 		<rewards exp="17996932">
+			<reward_item item_id="188054598" count="1" />
+			<reward_item item_id="186000190" count="5" />
+			<reward_item item_id="188052587" count="2" />
 			<reward_item item_id="188054067" count="1" />
-			<reward_item item_id="186000190" count="3" />
 		</rewards>
 	</quest>
-	<quest id="11411" name_en="[Weekly] [1st Garrison] Destroying the Occupied Tiamat Legion Fortress" name_pt="[Semanal] [1ª Guarnição] Destruindo a Legião Ocupada Tiamat Fortaleza" nameId="1801554" quest_zone="Laphsaran" minlevel_permitted="99" max_repeat_count="255" cannot_share="true" cannot_giveup="false" race_permitted="ELYOS" category="QUEST">
+	<quest id="11411" name_en="[Weekly] [1st Garrison] Destroying the Occupied Tiamat Legion Fortress" name_pt="[Semanal] [1ª Guarnição] Destruindo a Legião Ocupada Tiamat Fortaleza" nameId="1801554" quest_zone="Laphsaran" minlevel_permitted="56" max_repeat_count="255" cannot_share="true" cannot_giveup="false" race_permitted="ELYOS" category="QUEST">
 		<rewards exp="17996932">
+			<reward_item item_id="188054598" count="1" />
+			<reward_item item_id="186000190" count="5" />
+			<reward_item item_id="188052587" count="2" />
 			<reward_item item_id="188054067" count="1" />
-			<reward_item item_id="186000190" count="3" />
 		</rewards>
 	</quest>
-	<quest id="11412" name_en="[Weekly] [2nd Garrison] Stopping the Blood Drana Extraction" name_pt="[Semanal] [2ª Guarnição] Parando a Extração de Drana de Sangue" nameId="1801555" quest_zone="Laphsaran" minlevel_permitted="99" max_repeat_count="255" cannot_share="true" cannot_giveup="false" race_permitted="ELYOS" category="QUEST">
+	<quest id="11412" name_en="[Weekly] [2nd Garrison] Stopping the Blood Drana Extraction" name_pt="[Semanal] [2ª Guarnição] Parando a Extração de Drana de Sangue" nameId="1801555" quest_zone="Laphsaran" minlevel_permitted="56" max_repeat_count="255" cannot_share="true" cannot_giveup="false" race_permitted="ELYOS" category="QUEST">
 		<rewards exp="17996932">
+			<reward_item item_id="188054598" count="1" />
+			<reward_item item_id="186000190" count="5" />
+			<reward_item item_id="188052587" count="2" />
 			<reward_item item_id="188054067" count="1" />
-			<reward_item item_id="186000190" count="3" />
 		</rewards>
 	</quest>
-	<quest id="11413" name_en="[Weekly] [2nd Garrison] Drakan in the Fortress" name_pt="[Semanal] [2ª Guarnição] Drakan em Fortaleza" nameId="1801556" quest_zone="Laphsaran" minlevel_permitted="99" max_repeat_count="255" cannot_share="true" cannot_giveup="false" race_permitted="ELYOS" category="QUEST">
+	<quest id="11413" name_en="[Weekly] [2nd Garrison] Drakan in the Fortress" name_pt="[Semanal] [2ª Guarnição] Drakan em Fortaleza" nameId="1801556" quest_zone="Laphsaran" minlevel_permitted="56" max_repeat_count="255" cannot_share="true" cannot_giveup="false" race_permitted="ELYOS" category="QUEST">
 		<rewards exp="17996932">
+			<reward_item item_id="188054598" count="1" />
+			<reward_item item_id="186000190" count="5" />
+			<reward_item item_id="188052587" count="2" />
 			<reward_item item_id="188054067" count="1" />
-			<reward_item item_id="186000190" count="3" />
 		</rewards>
 	</quest>
 	<quest id="11414" name_en="[Weekly] [3rd Garrison] Dranium Work Camp Information" name_pt="[Semanal] [3rd guarnição] Dranium Trabalho Campo Informação" nameId="1801557" quest_zone="Laphsaran" minlevel_permitted="99" max_repeat_count="255" cannot_share="true" cannot_giveup="false" race_permitted="ELYOS" category="QUEST">
@@ -76553,6 +76540,7 @@ Clique duas vezes para ler." nameId="1801315" quest_zone="Event" minlevel_permit
 		<rewards exp="26215276">
 			<reward_item item_id="188055772" count="1" />
 			<reward_item item_id="188055776" count="1" />
+			<reward_item item_id="188052587" count="1" />
 		</rewards>
 		<quest_kill seq="0" npc_ids="221096 221097 221098 221099" count="4" var="0" step="0" />
 	</quest>
@@ -76560,6 +76548,7 @@ Clique duas vezes para ler." nameId="1801315" quest_zone="Event" minlevel_permit
 		<rewards exp="26215276">
 			<reward_item item_id="188055773" count="1" />
 			<reward_item item_id="188055777" count="1" />
+			<reward_item item_id="188052587" count="1" />
 		</rewards>
 		<quest_kill seq="0" npc_ids="221092 221093 221094 221095 221104 221105 221106 221107" count="8" var="0" step="0" />
 	</quest>
@@ -76624,7 +76613,6 @@ Clique duas vezes para ler." nameId="1801315" quest_zone="Event" minlevel_permit
 			<selectable_reward_item item_id="102400397" count="1" />
 			<selectable_reward_item item_id="102500329" count="1" />
 			<selectable_reward_item item_id="102600349" count="1" />
-			<selectable_reward_item item_id="115001433" count="1" />
 		</rewards>
 	</quest>
 	<quest id="14321" name_en="Tiamaranta’s Wings and Altars" name_pt="Asas e altares de Tiamaranta" nameId="1801738" quest_zone="Tiamaranta Mesa" minlevel_permitted="60" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="ELYOS" category="SIGNIFICANT">
@@ -77703,9 +77691,9 @@ Clique duas vezes para ler." nameId="1801315" quest_zone="Event" minlevel_permit
 		</rewards>
 	</quest>
 	<quest id="19541" name_en="[Weekly] The Secret of Tartarus" name_pt="[Semanal] O Segredo do Tártaro" nameId="1800901" quest_zone="Tartarus" minlevel_permitted="58" max_repeat_count="255" cannot_share="false" cannot_giveup="false" race_permitted="ELYOS" category="QUEST">
-		<rewards exp="25000000" ap="2500">
+		<rewards exp="25000000" ap="15000">
 			<reward_item item_id="188054468" count="1" />
-			<reward_item item_id="186000190" count="1" />
+			<reward_item item_id="186000190" count="2" />
 		</rewards>
 		<quest_kill seq="0" npc_ids="801063" count="1" var="0" step="0" />
 	</quest>
@@ -78209,8 +78197,6 @@ Clique duas vezes para ler." nameId="1801315" quest_zone="Event" minlevel_permit
 			<selectable_reward_item item_id="101800108" count="1" />
 			<selectable_reward_item item_id="102400398" count="1" />
 			<selectable_reward_item item_id="102500332" count="1" />
-			<selectable_reward_item item_id="102600350" count="1" />
-			<selectable_reward_item item_id="102700123" count="1" />
 			<reward_item item_id="164000259" count="15" />
 		</rewards>
 		<quest_drop npc_id="700703" item_id="182215603" chance="100" drop_each_member="1" collecting_step="2" />
@@ -78755,28 +78741,36 @@ Clique duas vezes para ler." nameId="1801315" quest_zone="Event" minlevel_permit
 			<reward_item item_id="187050000" count="1" />
 		</rewards>
 	</quest>
-	<quest id="21410" name_en="[Weekly] [1st Garrison] Stopping the Blood Drana Harvest Plan" name_pt="[Semanal] [1ª Guarnição] Parando o Plano de Colheita de Drana de Sangue" nameId="1801564" quest_zone="Laphsaran" minlevel_permitted="99" max_repeat_count="255" cannot_share="true" cannot_giveup="false" race_permitted="ASMODIANS" category="QUEST">
+	<quest id="21410" name_en="[Weekly] [1st Garrison] Stopping the Blood Drana Harvest Plan" name_pt="[Semanal] [1ª Guarnição] Parando o Plano de Colheita de Drana de Sangue" nameId="1801564" quest_zone="Laphsaran" minlevel_permitted="56" max_repeat_count="255" cannot_share="true" cannot_giveup="false" race_permitted="ASMODIANS" category="QUEST">
 		<rewards exp="17996932">
+			<reward_item item_id="188054598" count="1" />
+			<reward_item item_id="186000190" count="5" />
+			<reward_item item_id="188052587" count="2" />
 			<reward_item item_id="188054067" count="1" />
-			<reward_item item_id="186000190" count="3" />
 		</rewards>
 	</quest>
-	<quest id="21411" name_en="[Weekly] [1st Garrison] Conquering the Occupied Tiamat Legion Fortress" name_pt="[Semanal] [1ª Guarnição] Conquistando a Legião Ocupada Tiamat Fortaleza" nameId="1801565" quest_zone="Laphsaran" minlevel_permitted="99" max_repeat_count="255" cannot_share="true" cannot_giveup="false" race_permitted="ASMODIANS" category="QUEST">
+	<quest id="21411" name_en="[Weekly] [1st Garrison] Conquering the Occupied Tiamat Legion Fortress" name_pt="[Semanal] [1ª Guarnição] Conquistando a Legião Ocupada Tiamat Fortaleza" nameId="1801565" quest_zone="Laphsaran" minlevel_permitted="56" max_repeat_count="255" cannot_share="true" cannot_giveup="false" race_permitted="ASMODIANS" category="QUEST">
 		<rewards exp="17996932">
+			<reward_item item_id="188054598" count="1" />
+			<reward_item item_id="186000190" count="5" />
+			<reward_item item_id="188052587" count="2" />
 			<reward_item item_id="188054067" count="1" />
-			<reward_item item_id="186000190" count="3" />
 		</rewards>
 	</quest>
-	<quest id="21412" name_en="[Weekly] [2nd Garrison] Stopping the Blood Drana Extraction Plan" name_pt="[Semanal] [2ª Guarnição] Impedindo o Plano de Extração de Drana Sanguínea" nameId="1801566" quest_zone="Laphsaran" minlevel_permitted="99" max_repeat_count="255" cannot_share="true" cannot_giveup="false" race_permitted="ASMODIANS" category="QUEST">
+	<quest id="21412" name_en="[Weekly] [2nd Garrison] Stopping the Blood Drana Extraction Plan" name_pt="[Semanal] [2ª Guarnição] Impedindo o Plano de Extração de Drana Sanguínea" nameId="1801566" quest_zone="Laphsaran" minlevel_permitted="56" max_repeat_count="255" cannot_share="true" cannot_giveup="false" race_permitted="ASMODIANS" category="QUEST">
 		<rewards exp="17996932">
+			<reward_item item_id="188054598" count="1" />
+			<reward_item item_id="186000190" count="5" />
+			<reward_item item_id="188052587" count="2" />
 			<reward_item item_id="188054067" count="1" />
-			<reward_item item_id="186000190" count="3" />
 		</rewards>
 	</quest>
-	<quest id="21413" name_en="[Weekly] [2nd Garrison] Killing Drakan in the Fortress" name_pt="[Semanal] [2ª Guarnição] Matando Drakan na Fortaleza" nameId="1801567" quest_zone="Laphsaran" minlevel_permitted="99" max_repeat_count="255" cannot_share="true" cannot_giveup="false" race_permitted="ASMODIANS" category="QUEST">
+	<quest id="21413" name_en="[Weekly] [2nd Garrison] Killing Drakan in the Fortress" name_pt="[Semanal] [2ª Guarnição] Matando Drakan na Fortaleza" nameId="1801567" quest_zone="Laphsaran" minlevel_permitted="56" max_repeat_count="255" cannot_share="true" cannot_giveup="false" race_permitted="ASMODIANS" category="QUEST">
 		<rewards exp="17996932">
+			<reward_item item_id="188054598" count="1" />
+			<reward_item item_id="186000190" count="5" />
+			<reward_item item_id="188052587" count="2" />
 			<reward_item item_id="188054067" count="1" />
-			<reward_item item_id="186000190" count="3" />
 		</rewards>
 	</quest>
 	<quest id="21414" name_en="[Weekly] [3rd Garrison] Investigating the Dranium Work Camp" name_pt="[Semanal] [3ª Guarnição] Investigando o Campo de Trabalho Dranium" nameId="1801568" quest_zone="Laphsaran" minlevel_permitted="99" max_repeat_count="255" cannot_share="true" cannot_giveup="false" race_permitted="ASMODIANS" category="QUEST">
@@ -79562,6 +79556,7 @@ Clique duas vezes para ler." nameId="1801315" quest_zone="Event" minlevel_permit
 		<rewards exp="26215276">
 			<reward_item item_id="188055772" count="1" />
 			<reward_item item_id="188055776" count="1" />
+			<reward_item item_id="188052587" count="1" />
 		</rewards>
 		<quest_kill seq="0" npc_ids="221100 221101 221102 221103" count="4" var="0" step="0" />
 	</quest>
@@ -79569,6 +79564,7 @@ Clique duas vezes para ler." nameId="1801315" quest_zone="Event" minlevel_permit
 		<rewards exp="26215276">
 			<reward_item item_id="188055773" count="1" />
 			<reward_item item_id="188055777" count="1" />
+			<reward_item item_id="188052587" count="1" />
 		</rewards>
 		<quest_kill seq="0" npc_ids="221092 221093 221094 221095 221104 221105 221106 221107" count="8" var="0" step="0" />
 	</quest>
@@ -79633,7 +79629,6 @@ Clique duas vezes para ler." nameId="1801315" quest_zone="Event" minlevel_permit
 			<selectable_reward_item item_id="102400397" count="1" />
 			<selectable_reward_item item_id="102500329" count="1" />
 			<selectable_reward_item item_id="102600349" count="1" />
-			<selectable_reward_item item_id="115001433" count="1" />
 		</rewards>
 	</quest>
 	<quest id="24321" name_en="Tiamaranta’s Wings and Altars" name_pt="Asas e altares de Tiamaranta" nameId="1801740" quest_zone="Tiamaranta Mesa" minlevel_permitted="60" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="ASMODIANS" category="SIGNIFICANT">
@@ -80694,9 +80689,9 @@ Clique duas vezes para ler." nameId="1801315" quest_zone="Event" minlevel_permit
 		</rewards>
 	</quest>
 	<quest id="29541" name_en="[Weekly] The Secret of Tartarus" name_pt="[Semanal] O Segredo do Tártaro" nameId="1800904" quest_zone="Tartarus" minlevel_permitted="58" max_repeat_count="255" cannot_share="false" cannot_giveup="false" race_permitted="ASMODIANS" category="QUEST">
-		<rewards exp="25000000" ap="2500">
+		<rewards exp="25000000" ap="15000">
 			<reward_item item_id="188054468" count="1" />
-			<reward_item item_id="186000190" count="1" />
+			<reward_item item_id="186000190" count="2" />
 		</rewards>
 		<quest_kill seq="0" npc_ids="801063" count="1" var="0" step="0" />
 	</quest>
@@ -83111,7 +83106,10 @@ Clique duas vezes para ler." nameId="1801315" quest_zone="Event" minlevel_permit
 		<quest_kill seq="2" npc_ids="218907" count="1" var="0" step="0" />
 	</quest>
 	<quest id="60018" name_en="[Daily] Exciting Lead on the Test Subject" name_pt="[Diária] Pista Promissora sobre a Cobaia" nameId="1800077" quest_zone="STR_QUEST_ZONE63" minlevel_permitted="61" max_repeat_count="255" cannot_share="false" cannot_giveup="false" race_permitted="ELYOS" category="QUEST">
-		<rewards exp="1178900" ap="1800" />
+		<rewards exp="1178900" ap="5400">
+			<reward_item item_id="186000190" count="1" />
+			<reward_item item_id="188055452" count="1" />
+		</rewards>
 		<quest_kill seq="0" npc_ids="218885 218886 218887 218888 218889 218922 218923 218924 218925 218926 218941 218942 218943 218944 218945" count="15" var="0" step="0" />
 	</quest>
 	<quest id="60019" name_en="[Daily] New Suspicion" name_pt="[Diária] Nova Suspeita" nameId="1800078" quest_zone="STR_QUEST_ZONE63" minlevel_permitted="61" max_repeat_count="255" cannot_share="false" cannot_giveup="false" race_permitted="ELYOS" category="QUEST">
@@ -84048,7 +84046,10 @@ Clique duas vezes para ler." nameId="1801315" quest_zone="Event" minlevel_permit
 		<quest_kill seq="2" npc_ids="218907" count="1" var="0" step="0" />
 	</quest>
 	<quest id="70018" name_en="[Daily] Clues on the Test Subject" name_pt="[Diária] Pistas sobre a Cobaia" nameId="1800080" quest_zone="STR_QUEST_ZONE63" minlevel_permitted="61" max_repeat_count="255" cannot_share="false" cannot_giveup="false" race_permitted="ASMODIANS" category="QUEST">
-		<rewards exp="1178900" ap="1800" />
+		<rewards exp="1178900" ap="5400">
+			<reward_item item_id="186000190" count="1" />
+			<reward_item item_id="188055452" count="1" />
+		</rewards>
 		<quest_kill seq="0" npc_ids="218885 218886 218887 218888 218889 218922 218923 218924 218925 218926 218941 218942 218943 218944 218945" count="15" var="0" step="0" />
 	</quest>
 	<quest id="70019" name_en="[Daily] Successor Investigations" name_pt="[Diária] Investigações do Sucessor" nameId="1800081" quest_zone="STR_QUEST_ZONE63" minlevel_permitted="61" max_repeat_count="255" cannot_share="false" cannot_giveup="false" race_permitted="ASMODIANS" category="QUEST">

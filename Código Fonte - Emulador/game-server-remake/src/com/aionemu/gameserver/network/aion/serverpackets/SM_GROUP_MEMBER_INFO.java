@@ -122,17 +122,21 @@ public class SM_GROUP_MEMBER_INFO extends AionServerPacket {
 	 */
 	private void writeEffects(int slots) {
 		writeC(slots);
-		writeH(abnormalEffects.size());
-		for (Effect effect : abnormalEffects) {
-			writeD(effect.getEffectorId());
-			writeD(SM_ABNORMAL_EFFECT.effectorTemplateId(effect.getEffector()));
-			writeH(effect.getSkillId());
-			writeC(effect.getSkillLevel());
-			writeC(effect.getTargetSlot().ordinal());
-			writeD(effect.getRemainingTimeToDisplay());
-			writeD(effect.getCarvedSignet());
+		if (abnormalEffects == null) {
 			writeH(0);
-			writeC(0);
+		} else {
+			writeH(abnormalEffects.size());
+			for (Effect effect : abnormalEffects) {
+				writeD(effect.getEffectorId());
+				writeD(SM_ABNORMAL_EFFECT.effectorTemplateId(effect.getEffector()));
+				writeH(effect.getSkillId());
+				writeC(effect.getSkillLevel());
+				writeC(effect.getTargetSlot().ordinal());
+				writeD(effect.getRemainingTimeToDisplay());
+				writeD(effect.getCarvedSignet());
+				writeH(0);
+				writeC(0);
+			}
 		}
 		for (int i = 0; i < SkillTargetSlot.values().length; i++)
 			writeD(0x00);
