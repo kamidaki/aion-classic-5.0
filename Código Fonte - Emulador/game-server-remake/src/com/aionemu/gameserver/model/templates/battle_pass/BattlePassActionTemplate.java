@@ -7,41 +7,47 @@ import javax.xml.bind.annotation.XmlElement;
 import javax.xml.bind.annotation.XmlType;
 
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "battlepass_action")
+@XmlType(name = "BattlePassActionTemplate")
 public class BattlePassActionTemplate {
 
-	@XmlElement(name = "required")
-	protected ActionRequired required;
-
-	@XmlElement(name = "enchant")
-	protected EnchantRequired enchant;
-
 	@XmlAttribute(name = "id", required = true)
-	protected int id;
+	private int id;
 
-	@XmlAttribute(name = "type", required = true)
-	protected BattlePassAction type;
+	@XmlAttribute(name = "code", required = true)
+	private String code;
 
-	@XmlAttribute(name = "count", required = true)
-	protected int count;
+	@XmlAttribute(name = "trigger")
+	private BattlePassTrigger trigger;
 
-	public int getId() {
-		return id;
-	}
+	@XmlAttribute(name = "mode")
+	private BattlePassAccumulatorMode mode = BattlePassAccumulatorMode.SUM;
 
-	public BattlePassAction getType() {
-		return type;
-	}
+	@XmlAttribute(name = "distinct_by")
+	private BattlePassDistinctKey distinctBy = BattlePassDistinctKey.NONE;
 
-	public ActionRequired getRequired() {
-		return required;
-	}
+	@XmlAttribute(name = "reset_on")
+	private BattlePassResetTrigger resetOn = BattlePassResetTrigger.NONE;
 
-	public EnchantRequired getEnchant() {
-		return enchant;
-	}
+	@XmlAttribute(name = "logic")
+	private BattlePassCompositeLogic logic = BattlePassCompositeLogic.ALL;
 
-	public int getCount() {
-		return count;
-	}
+	@XmlAttribute(name = "window_sec")
+	private int windowSec = 0;
+
+	@XmlAttribute(name = "description")
+	private String description;
+
+	@XmlElement(name = "filter")
+	private BattlePassFilterTemplate filter;
+
+	public int getId() { return id; }
+	public String getCode() { return code; }
+	public BattlePassTrigger getTrigger() { return trigger; }
+	public BattlePassAccumulatorMode getMode() { return mode != null ? mode : BattlePassAccumulatorMode.SUM; }
+	public BattlePassDistinctKey getDistinctBy() { return distinctBy != null ? distinctBy : BattlePassDistinctKey.NONE; }
+	public BattlePassResetTrigger getResetOn() { return resetOn != null ? resetOn : BattlePassResetTrigger.NONE; }
+	public BattlePassCompositeLogic getLogic() { return logic != null ? logic : BattlePassCompositeLogic.ALL; }
+	public int getWindowSec() { return Math.max(0, windowSec); }
+	public String getDescription() { return description; }
+	public BattlePassFilterTemplate getFilter() { return filter; }
 }

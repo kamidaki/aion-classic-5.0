@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<battle_pass_data xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../battle_pass.xsd">
+    <season month="7"
+            client_season_id="2026"
+            name_en="Season 07: Winter Frost"
+            name_pt="Temporada 07: Frio de Inverno"
+            theme_en="Southern Winter &amp; Glacial Crystals"
+            theme_pt="Inverno Austral e Cristais Glaciais"
+            category="STANDARD"
+            min_level="1"
+            max_level="40"/>
+</battle_pass_data>

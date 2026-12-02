@@ -96,8 +96,12 @@ public final class QuestService {
 			if (qs.getRewardGroup() != null)
 				rewards = template.getRewards().get(qs.getRewardGroup());
 		}
-		for (QuestItems qi : questItems)
+		for (QuestItems qi : questItems) {
 			ItemService.addItem(player, qi.getItemId(), qi.getCount(), true);
+			com.aionemu.gameserver.services.player.BattlePassService.getInstance().onAcquireItem(
+				player, qi.getItemId(), qi.getCount(),
+				com.aionemu.gameserver.services.player.BattlePassService.AcquisitionSource.QUEST);
+		}
 		giveReward(env, rewards);
 		giveReward(env, extendedRewards);
 		removeQuestWorkItems(player, qs); // remove all worker list item if finished
@@ -108,6 +112,7 @@ public final class QuestService {
 		PacketSendUtility.sendPacket(player, new SM_QUEST_ACTION(ActionType.UPDATE, qs));
 		QuestEngine.getInstance().onQuestCompleted(player, id);
 		LegionMissionService.getInstance().onEvent(player, LegionMissionData.ActionType.QUESTCLEAR, id, 1, 0);
+		com.aionemu.gameserver.services.player.BattlePassService.getInstance().onQuestComplete(player, id);
 		if (template.getNpcFactionId() != 0)
 			player.getNpcFactions().completeQuest(template);
 		player.getController().updateNearbyQuests();

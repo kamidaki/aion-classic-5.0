@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<aion_look_shop_data xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../aion_look_shop.xsd">
+    <items category="1" sub_type="WINGS">
+        <goods id="810" item_id="187000043" item_count="1" price="600" label="3" race="ELYOS" display_name="Revenant’s Feather"/>
+        <goods id="811" item_id="187000044" item_count="1" price="600" label="3" race="ASMODIANS" display_name="Revenant’s Feather"/>
+        <goods id="812" item_id="187000052" item_count="1" price="600" label="3" display_name="Brawler’s Wings"/>
+        <goods id="813" item_id="187000073" item_count="1" price="1000" label="3" display_name="Doomed Legion Commandant’s Ritual Wings"/>
+        <goods id="814" item_id="187000074" item_count="1" price="800" label="3" display_name="Doomed Legion Commander’s Ritual Wings"/>
+        <goods id="815" item_id="187000075" item_count="1" price="700" label="3" display_name="Doomed Legion Officer’s Ritual Wings"/>
+        <goods id="816" item_id="187060013" item_count="1" price="500" label="3" display_name="Chirrup Peep Wings"/>
+        <goods id="817" item_id="187060014" item_count="1" price="500" label="3" display_name="Wings for the Red Carpet"/>
+        <goods id="818" item_id="187060015" item_count="1" price="500" label="3" display_name="Leather Wings"/>
+        <goods id="819" item_id="187060016" item_count="1" price="500" label="3" display_name="Little Red Riding Hood and Wolf Cub Wings"/>
+        <goods id="820" item_id="187060017" item_count="1" price="500" label="3" display_name="Masquerade Wings"/>
+        <goods id="821" item_id="187060018" item_count="1" price="500" label="3" display_name="Brilliant White Wings"/>
+        <goods id="822" item_id="187060019" item_count="1" price="500" label="3" display_name="Brilliant Black Wings"/>
+        <goods id="823" item_id="187060020" item_count="1" price="500" label="3" display_name="Fantasy Wings"/>
+        <goods id="824" item_id="187060024" item_count="1" price="500" label="3" display_name="Happy Wedding Wings"/>
+        <goods id="825" item_id="187060028" item_count="1" price="500" label="3" display_name="Cheeky Minke Wings"/>
+        <goods id="826" item_id="187060038" item_count="1" price="500" label="3" display_name="Beach Hero Wings"/>
+        <goods id="827" item_id="187060040" item_count="1" price="500" label="3" display_name="Hipster Dragon Robe Wings"/>
+        <goods id="828" item_id="187060045" item_count="1" price="500" label="3" display_name="Classy Mafia Wings"/>
+        <goods id="829" item_id="187060048" item_count="1" price="500" label="3" display_name="Golden Hero Wings"/>
+        <goods id="830" item_id="187060049" item_count="1" price="500" label="3" display_name="Dream Star Bunny Wings"/>
+        <goods id="831" item_id="187060050" item_count="1" price="500" label="3" display_name="Disco Ball Wings"/>
+        <goods id="832" item_id="187060051" item_count="1" price="500" label="3" display_name="Street Style Hanbok Wings"/>
+        <goods id="833" item_id="187060063" item_count="1" price="500" label="3" display_name="Luminariae Costume Ball Wings"/>
+        <goods id="834" item_id="187060067" item_count="1" price="500" label="3" gender="MALE" display_name="Noble Wise Dragon King’s Wings"/>
+        <goods id="835" item_id="187060068" item_count="1" price="500" label="3" display_name="Occult High Secret Robe"/>
+        <goods id="836" item_id="187060071" item_count="1" price="500" label="3" display_name="Phoenix Wings"/>
+        <goods id="837" item_id="187060072" item_count="1" price="500" label="3" display_name="Burning Wings"/>
+        <goods id="838" item_id="187060083" item_count="1" price="1000" label="3" gender="MALE" display_name="Noble Dark Dragon King’s Wings"/>
+        <goods id="839" item_id="187060084" item_count="1" price="500" label="3" gender="MALE" display_name="Noble Lightning Dragon King’s Wings"/>
+        <goods id="840" item_id="187060089" item_count="1" price="500" label="3" gender="MALE" display_name="Noble Water Dragon King’s Wings"/>
+        <goods id="841" item_id="187060090" item_count="1" price="500" label="3" display_name="‘Stomach Butterflies’ Wings"/>
+        <goods id="842" item_id="187060092" item_count="1" price="1000" label="3" gender="MALE" display_name="Noble Fire Dragon King’s Wings"/>
+        <goods id="843" item_id="187060093" item_count="1" price="500" label="3" display_name="Urban Dragon Wings"/>
+        <goods id="844" item_id="187060094" item_count="1" price="1000" label="3" display_name="Sunstorm Dragon’s Wings"/>
+        <goods id="845" item_id="187060095" item_count="1" price="500" label="3" display_name="APL Champion Wings"/>
+        <goods id="846" item_id="187060096" item_count="1" price="500" label="3" display_name="Moonchild Wings"/>
+        <goods id="847" item_id="187060097" item_count="1" price="500" label="3" display_name="Cacklemoon Wings"/>
+        <goods id="848" item_id="187060098" item_count="1" price="500" label="3" display_name="Crymoon Wings"/>
+        <goods id="849" item_id="187060099" item_count="1" price="500" label="3" display_name="Tittermoon Wings"/>
+        <goods id="850" item_id="187060100" item_count="1" price="500" label="3" display_name="Luminess’ Dimensional Wings"/>
+        <goods id="851" item_id="187060101" item_count="1" price="500" label="3" display_name="Hanbok Kite"/>
+        <goods id="852" item_id="187060109" item_count="1" price="500" label="3" display_name="Pirate Wings"/>
+        <goods id="853" item_id="187060110" item_count="1" price="500" label="3" display_name="Celestial Wings"/>
+        <goods id="854" item_id="187060111" item_count="1" price="500" label="3" display_name="Pitch Black Wings"/>
+        <goods id="855" item_id="187060112" item_count="1" price="500" label="3" display_name="Dzaka’s Wings"/>
+        <goods id="856" item_id="187060113" item_count="1" price="500" label="3" display_name="Black Energy Wings"/>
+        <goods id="857" item_id="187060114" item_count="1" price="500" label="3" display_name="Fledgling’s Wing"/>
+        <goods id="858" item_id="187060115" item_count="1" price="500" label="3" display_name="Blue Dragon Wings"/>
+        <goods id="859" item_id="187060116" item_count="1" price="500" label="3" display_name="Floral Wings"/>
+        <goods id="860" item_id="187060120" item_count="1" price="500" label="3" display_name="Dramata Bone Wings"/>
+        <goods id="861" item_id="187060121" item_count="1" price="500" label="3" display_name="Dramata Wings"/>
+        <goods id="862" item_id="187060122" item_count="1" price="600" label="3" display_name="Immortal Revenant’s Wings"/>
+        <goods id="863" item_id="187060123" item_count="1" price="600" label="3" display_name="Brawler Wings of Eternity"/>
+        <goods id="864" item_id="187060129" item_count="1" price="500" label="3" display_name="Dreaming Whale Wings"/>
+        <goods id="865" item_id="187060130" item_count="1" price="500" label="3" display_name="Violet Whale Wings"/>
+        <goods id="866" item_id="187060131" item_count="1" price="500" label="3" display_name="Sunset Whale Wings"/>
+        <goods id="867" item_id="187060132" item_count="1" price="500" label="3" display_name="Iridescent Whale Wings"/>
+        <goods id="868" item_id="187060133" item_count="1" price="500" label="3" display_name="Morning-Glow Whale Wings"/>
+        <goods id="869" item_id="187060134" item_count="1" price="500" label="3" display_name="Night-Sky Whale Wings"/>
+        <goods id="870" item_id="187060136" item_count="1" price="500" label="3" display_name="Exclusive Phoenix Wings (temporary)"/>
+        <goods id="871" item_id="187060138" item_count="1" price="500" label="3" display_name="Glass Wings"/>
+        <goods id="872" item_id="187060139" item_count="1" price="500" label="3" display_name="[Premium] Anabell Wings"/>
+        <goods id="873" item_id="187060141" item_count="1" price="500" label="3" display_name="Diflodox Wings"/>
+    </items>
+</aion_look_shop_data>

@@ -9,7 +9,7 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 
 /**
  * S_BATTLEPASS_UPDATED (0x0118) - Exactly 232 bytes per season (wire verified).
- * Always sends passType = 2 (100% unlocked) and writes reward claim flags in strict level order (1..100).
+ * Strictly STANDARD-only pass ({@code passType = 1}) with claim flags in level order (1..100).
  */
 public class S_BATTLEPASS_UPDATED extends AionServerPacket {
 
@@ -22,8 +22,8 @@ public class S_BATTLEPASS_UPDATED extends AionServerPacket {
 	@Override
 	protected void writeImpl(AionConnection con) {
 		writeD(this.season != null ? this.season.getId() : 0);
-		writeD(1);
-		writeD(2); // 100% unlocked for EVERY player
+		writeD(1); // active
+		writeD(S_BATTLEPASS_LIST.STANDARD_PASS_TYPE);
 		writeD(season != null ? season.getLevel() : 1);
 		writeD(season != null ? (int) season.getExp() : 0);
 		writeD(0);
@@ -34,7 +34,7 @@ public class S_BATTLEPASS_UPDATED extends AionServerPacket {
 		for (int lv = 1; lv <= 100; lv++) {
 			BattlePassReward r = rewards != null ? rewards.get(lv) : null;
 			writeC(r != null && r.isRewarded() ? 1 : 0);
-			writeC(r != null && r.isUnlockReward() ? 1 : 0);
+			writeC(0); // No Premium/Unlock track
 		}
 	}
 }

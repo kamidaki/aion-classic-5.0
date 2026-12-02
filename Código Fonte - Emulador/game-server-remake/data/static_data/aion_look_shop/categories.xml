@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<aion_look_shop_data xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="aion_look_shop.xsd">
+    <!--
+        Categorias oficiais do Aion Look Shop (SHIFT+R -> SHOP).
+        A rotacao deterministica utiliza America/Sao_Paulo e respeita automaticamente
+        a janela de exclusividade de 3 meses de skins e asas do Daeva Pass.
+    -->
+    <categories>
+        <category id="1" code="SKINS" sub_types="SKIN,FASHION,WINGS" name_en="Skins &amp; Fashion" name_pt="Skins &amp; Moda" rotating="true" per_rotation="15" seed_salt="4369" filter_by_class="true"/>
+        <category id="2" code="STIGMAS" sub_types="STIGMA" name_en="Stigmas" name_pt="Estigmas" rotating="false" per_rotation="0" seed_salt="0" filter_by_class="true"/>
+        <category id="3" code="CANDIES" sub_types="CANDY" name_en="Candies" name_pt="Doces de Transformacao" rotating="true" per_rotation="5" seed_salt="13107" filter_by_class="false"/>
+        <category id="4" code="PETS" sub_types="PET" name_en="Pets" name_pt="Pets" rotating="true" per_rotation="5" seed_salt="21845" filter_by_class="false"/>
+        <category id="5" code="CONSUMABLES" sub_types="FOOD,SCROLL" name_en="Foods &amp; Scrolls" name_pt="Comidas &amp; Pergaminhos" rotating="false" per_rotation="0" seed_salt="0" filter_by_class="false"/>
+    </categories>
+</aion_look_shop_data>

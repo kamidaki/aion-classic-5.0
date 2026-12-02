@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<xs:schema version="1.0" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:include schemaLocation="../global_types.xsd"/>
+
+    <xs:element name="aion_look_shop_data">
+        <xs:complexType>
+            <xs:choice minOccurs="0" maxOccurs="unbounded">
+                <xs:element name="categories" type="AionLookCategoriesBlock"/>
+                <xs:element name="rotation" type="AionLookRotationTemplate"/>
+                <xs:element name="items" type="AionLookItemsBlock"/>
+            </xs:choice>
+        </xs:complexType>
+        <xs:unique name="alsUniqueCategoryId">
+            <xs:selector xpath="categories/category"/>
+            <xs:field xpath="@id"/>
+        </xs:unique>
+        <xs:unique name="alsUniqueGoodsId">
+            <xs:selector xpath="items/goods"/>
+            <xs:field xpath="@id"/>
+        </xs:unique>
+    </xs:element>
+
+    <xs:complexType name="AionLookCategoriesBlock">
+        <xs:sequence>
+            <xs:element name="category" type="AionLookCategoryTemplate" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="AionLookCategoryTemplate">
+        <xs:attribute name="id" type="xs:int" use="required"/>
+        <xs:attribute name="code" type="xs:string" use="required"/>
+        <xs:attribute name="sub_types" type="xs:string" use="required"/>
+        <xs:attribute name="name_en" type="xs:string" use="required"/>
+        <xs:attribute name="name_pt" type="xs:string" use="required"/>
+        <xs:attribute name="rotating" type="xs:boolean" default="false"/>
+        <xs:attribute name="per_rotation" type="xs:int" default="0"/>
+        <xs:attribute name="seed_salt" type="xs:int" default="0"/>
+        <xs:attribute name="filter_by_class" type="xs:boolean" default="false"/>
+    </xs:complexType>
+
+    <xs:complexType name="AionLookRotationTemplate">
+        <xs:attribute name="hours" type="xs:int" default="12"/>
+        <xs:attribute name="timezone" type="xs:string" default="America/Sao_Paulo"/>
+        <xs:attribute name="daeva_pass_exclusivity_months" type="xs:int" default="3"/>
+    </xs:complexType>
+
+    <xs:complexType name="AionLookItemsBlock">
+        <xs:sequence>
+            <xs:element name="goods" type="AionLookGoodsTemplate" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+        <xs:attribute name="category" type="xs:int" use="required"/>
+        <xs:attribute name="sub_type" type="AionLookSubType" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="AionLookGoodsTemplate">
+        <xs:attribute name="id" type="xs:int" use="required"/>
+        <xs:attribute name="item_id" type="xs:int" use="required"/>
+        <xs:attribute name="item_count" type="xs:int" default="1"/>
+        <xs:attribute name="price" type="xs:int" use="required"/>
+        <xs:attribute name="label" type="xs:int" default="0"/>
+        <xs:attribute name="race" type="xs:string" default="ALL"/>
+        <xs:attribute name="gender" type="xs:string" default="ALL"/>
+        <xs:attribute name="player_class" type="xs:string" default="ALL"/>
+        <xs:attribute name="display_name" type="xs:string" use="optional"/>
+        <xs:attribute name="visible" type="xs:boolean" default="true"/>
+    </xs:complexType>
+
+    <xs:simpleType name="AionLookSubType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="SKIN"/>
+            <xs:enumeration value="FASHION"/>
+            <xs:enumeration value="WINGS"/>
+            <xs:enumeration value="STIGMA"/>
+            <xs:enumeration value="CANDY"/>
+            <xs:enumeration value="PET"/>
+            <xs:enumeration value="FOOD"/>
+            <xs:enumeration value="SCROLL"/>
+        </xs:restriction>
+    </xs:simpleType>
+</xs:schema>

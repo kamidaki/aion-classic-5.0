@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<battle_pass_data xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../battle_pass.xsd">
+    <!-- Recompensas STANDARD (Niveis 1..40) — Temporada 11: Eclipse Sombrio (Eclipse Sombrio e Cavaleiros Caidos) -->
+    <season_rewards month="11">
+        <reward reward_id="1562" level="1" item_id="182400001" count="52500"/>
+        <reward reward_id="1563" level="2" item_id="182499000" count="5"/>
+        <reward reward_id="1564" level="3" item_id="182400001" count="57500"/>
+        <reward reward_id="1565" level="4" item_id="182499000" count="5"/>
+        <reward reward_id="1566" level="5" item_id="182499000" count="13"/>
+        <reward reward_id="1567" level="6" item_id="182499000" count="5"/>
+        <reward reward_id="1568" level="7" item_id="182400001" count="67500"/>
+        <reward reward_id="1569" level="8" item_id="110900463" count="1" exclusive="true" is_skin="true"/>
+        <reward reward_id="1570" level="9" item_id="182400001" count="72500"/>
+        <reward reward_id="1571" level="10" item_id="182499000" count="16"/>
+        <reward reward_id="1572" level="11" item_id="182400001" count="77500"/>
+        <reward reward_id="1573" level="12" item_id="182499000" count="6"/>
+        <reward reward_id="1574" level="13" item_id="182400001" count="82500"/>
+        <reward reward_id="1575" level="14" item_id="182499000" count="6"/>
+        <reward reward_id="1576" level="15" item_id="182499000" count="19"/>
+        <reward reward_id="1577" level="16" item_id="110900579" count="1" exclusive="true" is_skin="true"/>
+        <reward reward_id="1578" level="17" item_id="182400001" count="92500"/>
+        <reward reward_id="1579" level="18" item_id="182499000" count="7"/>
+        <reward reward_id="1580" level="19" item_id="182400001" count="97500"/>
+        <reward reward_id="1581" level="20" item_id="182499000" count="22"/>
+        <reward reward_id="1582" level="21" item_id="182400001" count="102500"/>
+        <reward reward_id="1583" level="22" item_id="182499000" count="7"/>
+        <reward reward_id="1584" level="23" item_id="182400001" count="107500"/>
+        <reward reward_id="1585" level="24" item_id="110900580" count="1" exclusive="true" is_skin="true"/>
+        <reward reward_id="1586" level="25" item_id="182499000" count="25"/>
+        <reward reward_id="1587" level="26" item_id="182499000" count="8"/>
+        <reward reward_id="1588" level="27" item_id="182400001" count="117500"/>
+        <reward reward_id="1589" level="28" item_id="182499000" count="8"/>
+        <reward reward_id="1590" level="29" item_id="182400001" count="122500"/>
+        <reward reward_id="1591" level="30" item_id="182499000" count="28"/>
+        <reward reward_id="1592" level="31" item_id="182400001" count="127500"/>
+        <reward reward_id="1593" level="32" item_id="110900642" count="1" exclusive="true" is_skin="true"/>
+        <reward reward_id="1594" level="33" item_id="182400001" count="132500"/>
+        <reward reward_id="1595" level="34" item_id="182499000" count="9"/>
+        <reward reward_id="1596" level="35" item_id="182499000" count="31"/>
+        <reward reward_id="1597" level="36" item_id="110900694" count="1" exclusive="true" is_skin="true"/>
+        <reward reward_id="1598" level="37" item_id="182400001" count="142500"/>
+        <reward reward_id="1599" level="38" item_id="182499000" count="9"/>
+        <reward reward_id="1600" level="39" item_id="182400001" count="147500"/>
+        <reward reward_id="1601" level="40" item_id="187060122" count="1" item_id2="182499000" count2="25" exclusive="true" is_wings="true"/>
+    </season_rewards>
+</battle_pass_data>

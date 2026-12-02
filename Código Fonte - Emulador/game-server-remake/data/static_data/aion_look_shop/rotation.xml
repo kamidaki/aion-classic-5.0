@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<aion_look_shop_data xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="aion_look_shop.xsd">
+    <!--
+        Rotacao automatica do Aion Look Shop ancorada em America/Sao_Paulo.
+        daeva_pass_exclusivity_months="3": bloqueia dinamicamente qualquer skin/asa
+        exclusiva do Daeva Pass por 3 meses consecutivos a partir do mes da temporada.
+    -->
+    <rotation hours="12" timezone="America/Sao_Paulo" daeva_pass_exclusivity_months="3"/>
+</aion_look_shop_data>

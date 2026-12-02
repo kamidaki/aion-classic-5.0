@@ -1,86 +1,57 @@
 package com.aionemu.gameserver.model.templates.battle_pass;
 
-import java.sql.Timestamp;
-
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlAttribute;
-import javax.xml.bind.annotation.XmlSchemaType;
 import javax.xml.bind.annotation.XmlType;
-import javax.xml.datatype.XMLGregorianCalendar;
 
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "battlepass_season")
+@XmlType(name = "BattlePassSeasonTemplate")
 public class BattlePassSeasonTemplate {
 
-	@XmlAttribute(name = "id", required = true)
-	protected int id;
+	@XmlAttribute(name = "month", required = true)
+	private int month;
 
-	@XmlAttribute(name = "name")
-	protected String name;
+	@XmlAttribute(name = "client_season_id", required = true)
+	private int clientSeasonId;
 
-	@XmlAttribute(name = "max_level", required = true)
-	protected int maxLevel;
+	@XmlAttribute(name = "name_en", required = true)
+	private String nameEn;
 
-	@XmlAttribute(name = "unlock_level_start", required = true)
-	protected int unlockLevelStart;
+	@XmlAttribute(name = "name_pt", required = true)
+	private String namePt;
 
-	@XmlAttribute(name = "unlock_pass_cost", required = true)
-	protected int unlockPassCost;
+	@XmlAttribute(name = "theme_en", required = true)
+	private String themeEn;
 
-	@XmlAttribute(name = "unlock_level_cost", required = true)
-	protected int unlockLevelCost;
+	@XmlAttribute(name = "theme_pt", required = true)
+	private String themePt;
 
-	@XmlAttribute(name = "start", required = true)
-	@XmlSchemaType(name = "dateTime")
-	protected XMLGregorianCalendar startDate;
+	@XmlAttribute(name = "category")
+	private BattlePassCategory category = BattlePassCategory.STANDARD;
 
-	@XmlAttribute(name = "end", required = true)
-	@XmlSchemaType(name = "dateTime")
-	protected XMLGregorianCalendar endDate;
+	@XmlAttribute(name = "min_level")
+	private int minLevel = 1;
 
-	public int getId() {
-		return id;
+	@XmlAttribute(name = "max_level")
+	private int maxLevel = 40;
+
+	public int getMonth() { return month; }
+	public int getClientSeasonId() { return clientSeasonId; }
+	public int getId() { return clientSeasonId; }
+	public String getNameEn() { return nameEn; }
+	public String getNamePt() { return namePt; }
+	public String getThemeEn() { return themeEn; }
+	public String getThemePt() { return themePt; }
+	public BattlePassCategory getCategory() { return category != null ? category : BattlePassCategory.STANDARD; }
+	public int getMinLevel() { return Math.max(1, minLevel); }
+	public int getMaxLevel() { return Math.max(1, maxLevel); }
+
+	public String nameFor(String lang) {
+		return "BRA".equalsIgnoreCase(lang) && namePt != null && !namePt.isEmpty() ? namePt : nameEn;
 	}
 
-	public int getMaxLevel() {
-		return maxLevel;
-	}
-
-	public int getUnlockLevelCost() {
-		return unlockLevelCost;
-	}
-
-	public int getUnlockLevelStart() {
-		return unlockLevelStart;
-	}
-
-	public int getUnlockPassCost() {
-		return unlockPassCost;
-	}
-
-	public String getName() {
-		return name;
-	}
-
-	private Timestamp customStartDate = null;
-	private Timestamp customEndDate = null;
-
-	public void setStartDate(Timestamp ts) {
-		this.customStartDate = ts;
-	}
-
-	public void setEndDate(Timestamp ts) {
-		this.customEndDate = ts;
-	}
-
-	public Timestamp getStartDate() {
-		if (customStartDate != null) return customStartDate;
-		return startDate != null ? new Timestamp(startDate.toGregorianCalendar().getTimeInMillis()) : new Timestamp(0);
-	}
-
-	public Timestamp getEndDate() {
-		if (customEndDate != null) return customEndDate;
-		return endDate != null ? new Timestamp(endDate.toGregorianCalendar().getTimeInMillis()) : new Timestamp(Long.MAX_VALUE);
+	public String themeFor(String lang) {
+		return "BRA".equalsIgnoreCase(lang) && themePt != null && !themePt.isEmpty() ? themePt : themeEn;
 	}
 }

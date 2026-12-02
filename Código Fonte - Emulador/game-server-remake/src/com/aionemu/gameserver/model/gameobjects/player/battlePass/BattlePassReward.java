@@ -19,35 +19,15 @@ public class BattlePassReward {
 		this.id = id;
 		this.rewarded = rewarded;
 		this.unlockReward = unlockReward;
-		this.template = DataManager.BATTLE_PASS_REWARD_DATA != null ? DataManager.BATTLE_PASS_REWARD_DATA.getRewardById(this.id) : null;
+		this.template = DataManager.BATTLE_PASS_DATA != null ? DataManager.BATTLE_PASS_DATA.getRewardById(this.id) : null;
 		this.level = level > 0 ? level : (this.template != null ? this.template.getLevel() : 0);
 	}
 
-	public int getId() {
-		return id;
-	}
-
-	public int getLevel() {
-		return level;
-	}
-
-	public BattlePassRewardTemplate getTemplate() {
-		return template;
-	}
-
-	public boolean isUnlockReward() {
-		return unlockReward;
-	}
-
-	public void setUnlockReward(boolean unlockReward) {
-		this.unlockReward = unlockReward;
-	}
-
-	public boolean isRewarded() {
-		return rewarded;
-	}
-
-	public void setRewarded(boolean rewarded) {
-		this.rewarded = rewarded;
-	}
+	public int getId() { return id; }
+	public int getLevel() { return level; }
+	public BattlePassRewardTemplate getTemplate() { return template; }
+	public boolean isUnlockReward() { return unlockReward; }
+	public void setUnlockReward(boolean unlockReward) { this.unlockReward = unlockReward; }
+	public boolean isRewarded() { return rewarded; }
+	public void setRewarded(boolean rewarded) { this.rewarded = rewarded; }
 }

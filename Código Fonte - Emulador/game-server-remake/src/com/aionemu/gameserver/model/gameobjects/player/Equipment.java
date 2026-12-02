@@ -305,6 +305,10 @@ public class Equipment implements Persistable {
 			owner.getGameStats().updateStatsAndSpeedVisually();
 			setPersistentState(PersistentState.UPDATE_REQUIRED);
 			QuestEngine.getInstance().onEquipItem(new QuestEnv(null, owner, 0), item.getItemId());
+			com.aionemu.gameserver.services.player.BattlePassService.getInstance().onEquipSkin(owner, item.getItemId());
+			if (item.getItemSkinTemplate() != null && item.getItemSkinTemplate().getTemplateId() != item.getItemId()) {
+				com.aionemu.gameserver.services.player.BattlePassService.getInstance().onEquipSkin(owner, item.getItemSkinTemplate().getTemplateId());
+			}
 
 			return item;
 		}

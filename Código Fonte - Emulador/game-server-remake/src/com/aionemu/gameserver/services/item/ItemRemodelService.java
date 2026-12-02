@@ -120,5 +120,6 @@ public class ItemRemodelService {
 		// Notify Player
 		ItemPacketService.updateItemAfterInfoChange(player, keepItem);
 		PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_CHANGE_ITEM_SKIN_SUCCEED(keepItem.getItemTemplate().getL10n()));
+		com.aionemu.gameserver.services.player.BattlePassService.getInstance().onEquipSkin(player, skin.getTemplateId());
 	}
 }

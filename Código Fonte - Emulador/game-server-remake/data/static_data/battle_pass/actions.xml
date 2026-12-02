@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<battle_pass_data xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="battle_pass.xsd">
+    <!--
+        ===========================================================================
+        CATALOGO OFICIAL DE ACTIONS DO DAEVA PASS — SERVIDORES MMORPG (GF / REMAKE)
+        ===========================================================================
+        Todas as Actions abaixo sao suportadas pelo motor ortogonal
+        (BattlePassEventDispatcher) e validadas no boot (zero Actions inativas).
+    -->
+    <actions>
+        <!--
+            Action ID: 101 | Codigo: PVP_KILL_ANY
+            Descricao: Contabiliza eliminacoes legitimas de jogadores da faccao oposta em qualquer mapa.
+            Parametros: target (quantidade de abates). Protegido contra duelo, mesma conta, mesmo grupo e anti-feed.
+            Utilizacao: Missoes diarias, semanais e sazonais de combate PvP geral.
+        -->
+        <action id="101" code="PVP_KILL_ANY" trigger="PVP_KILL" mode="SUM"
+                description="Abates PvP legitimos contra faccao oposta em qualquer mapa"/>
+
+        <!--
+            Action ID: 102 | Codigo: PVP_KILL_MAP
+            Descricao: Contabiliza abates PvP dentro de um ou mais mapas especificos.
+            Parametros: <bind map_ids="..."/> na missao; target (quantidade de abates).
+            Utilizacao: Missoes regionais de PvP (Reshanta, Inggison, Gelkmaros, Silentera, Kaldor, Levinshor).
+        -->
+        <action id="102" code="PVP_KILL_MAP" trigger="PVP_KILL" mode="SUM"
+                description="Abates PvP em mapas especificos definidos via bind map_ids"/>
+
+        <!--
+            Action ID: 103 | Codigo: PVP_KILL_RACE
+            Descricao: Contabiliza abates PvP filtrados por raca alvo (OPPOSING, ELYOS ou ASMODIANS).
+            Parametros: <bind target_race="OPPOSING"/> na missao; target (quantidade).
+            Utilizacao: Missoes de rivalidade de faccao em guerra aberta.
+        -->
+        <action id="103" code="PVP_KILL_RACE" trigger="PVP_KILL" mode="SUM"
+                description="Abates PvP contra raca alvo especificada via target_race"/>
+
+        <!--
+            Action ID: 104 | Codigo: PVP_KILL_STREAK
+            Descricao: Contabiliza sequencia continua de abates PvP sem morrer (reseta em TRUE_DEATH).
+            Parametros: target (tamanho da sequencia sem morrer).
+            Utilizacao: Desafios sazonais de dominio e sobrevivencia em PvP.
+        -->
+        <action id="104" code="PVP_KILL_STREAK" trigger="PVP_KILL" mode="SUM" reset_on="TRUE_DEATH"
+                description="Sequencia de abates PvP consecutivos sem morrer"/>
+
+        <!--
+            Action ID: 105 | Codigo: PVP_TIMED_HUNT
+            Descricao: Contabiliza abates PvP realizados dentro de uma janela deslizante de tempo.
+            Parametros: window_sec (duracao em segundos na missao/action), target (abates na janela).
+            Utilizacao: Missoes rapidas de cacada PvP (ex: 3 abates em 10 minutos).
+        -->
+        <action id="105" code="PVP_TIMED_HUNT" trigger="PVP_KILL" mode="SLIDING_WINDOW" window_sec="600"
+                description="Abates PvP dentro de janela deslizante de tempo"/>
+
+        <!--
+            Action ID: 106 | Codigo: PVP_UNIQUE_VICTIMS
+            Descricao: Contabiliza eliminacoes de jogadores inimigos distintos (sem repetir vitima).
+            Parametros: target (numero de rivais unicos). Persiste chaves no campo meta da missao.
+            Utilizacao: Missoes semanais e sazonais de enfrentamento variado em PvP.
+        -->
+        <action id="106" code="PVP_UNIQUE_VICTIMS" trigger="PVP_KILL" mode="DISTINCT" distinct_by="VICTIM_ID"
+                description="Eliminacao de jogadores inimigos distintos"/>
+
+        <!--
+            Action ID: 107 | Codigo: PVP_DAMAGE_DEALT
+            Descricao: Acumula dano direto causado a jogadores inimigos em combate PvP legitimo.
+            Parametros: target (dano total acumulado).
+            Utilizacao: Missoes de participacao ofensiva em PvP (nao exige golpe final).
+        -->
+        <action id="107" code="PVP_DAMAGE_DEALT" trigger="DAMAGE_DEALT" mode="SUM"
+                description="Dano acumulado causado a jogadores inimigos em PvP">
+            <filter damage_source="PVP"/>
+        </action>
+
+        <!--
+            Action ID: 108 | Codigo: PVP_KILL_WITH_SKIN
+            Descricao: Contabiliza abates PvP enquanto o jogador veste ou remodela uma skin comemorativa da temporada.
+            Parametros: <bind required_skins="id1,id2,..."/> na missao; target (quantidade de abates).
+            Utilizacao: Missoes comemorativas especiais ligadas aos visuais da temporada.
+        -->
+        <action id="108" code="PVP_KILL_WITH_SKIN" trigger="PVP_KILL" mode="SUM"
+                description="Abates PvP vestindo skin tematica da temporada"/>
+
+        <!--
+            Action ID: 201 | Codigo: PVE_KILL_ANY
+            Descricao: Contabiliza abates de monstros hostis em qualquer regiao de Atreia.
+            Parametros: target (quantidade de monstros). Ignora pets, flags e objetos de housing.
+            Utilizacao: Missoes diarias e semanais de cacada PvE.
+        -->
+        <action id="201" code="PVE_KILL_ANY" trigger="PVE_KILL" mode="SUM"
+                description="Abates de monstros hostis em qualquer mapa"/>
+
+        <!--
+            Action ID: 202 | Codigo: PVE_KILL_MAP
+            Descricao: Contabiliza abates de monstros hostis em mapa(s) especifico(s).
+            Parametros: <bind map_ids="..."/> na missao; target (quantidade).
+            Utilizacao: Missoes de expedicao PvE em territorios especificos.
+        -->
+        <action id="202" code="PVE_KILL_MAP" trigger="PVE_KILL" mode="SUM"
+                description="Abates de monstros em mapa especifico definido via map_ids"/>
+
+        <!--
+            Action ID: 203 | Codigo: PVE_KILL_RATING
+            Descricao: Contabiliza abates de monstros por classificacao (ELITE, HERO, LEGENDARY).
+            Parametros: <bind npc_ratings="ELITE,HERO,LEGENDARY"/>; target (quantidade).
+            Utilizacao: Missoes de cacada a elites e chefes de campo/instancia.
+        -->
+        <action id="203" code="PVE_KILL_RATING" trigger="PVE_KILL" mode="SUM"
+                description="Abates de monstros Elite, Hero ou Legendary"/>
+
+        <!--
+            Action ID: 204 | Codigo: PVE_FAST_CLEAR
+            Descricao: Contabiliza abates rapidos de monstros dentro de uma janela de tempo.
+            Parametros: window_sec (janela em segundos), target (quantidade de monstros na janela).
+            Utilizacao: Desafios de ritmo de farm PvE (ex: 15 monstros em 5 minutos).
+        -->
+        <action id="204" code="PVE_FAST_CLEAR" trigger="PVE_KILL" mode="SLIDING_WINDOW" window_sec="300"
+                description="Abates rapidos de monstros dentro de janela de tempo"/>
+
+        <!--
+            Action ID: 205 | Codigo: PVE_KILL_WITH_SKIN
+            Descricao: Contabiliza abates de monstros vestindo uma skin comemorativa da temporada.
+            Parametros: <bind required_skins="..."/> na missao; target (quantidade).
+            Utilizacao: Missoes festivas de PvE tematico da temporada.
+        -->
+        <action id="205" code="PVE_KILL_WITH_SKIN" trigger="PVE_KILL" mode="SUM"
+                description="Abates PvE vestindo skin tematica da temporada"/>
+
+        <!--
+            Action ID: 301 | Codigo: ITEM_COLLECT_GAMEPLAY
+            Descricao: Contabiliza itens obtidos de fontes legitimas de gameplay (drop, craft, gather, quest).
+            Parametros: target (quantidade). Nunca contabiliza Aion Look Shop, trade, broker, correio ou armazem.
+            Utilizacao: Missoes diarias e semanais de coleta e saque.
+        -->
+        <action id="301" code="ITEM_COLLECT_GAMEPLAY" trigger="ITEM_ACQUIRE" mode="SUM"
+                description="Coleta de itens por drop, craft, gather ou quest">
+            <filter sources="MONSTER_DROP,CRAFT,GATHER,QUEST"/>
+        </action>
+
+        <!--
+            Action ID: 302 | Codigo: ITEM_COLLECT_QUALITY
+            Descricao: Contabiliza itens de raridade especifica obtidos em gameplay legitimo.
+            Parametros: <bind item_qualities="RARE,LEGEND,UNIQUE,EPIC,MYTHIC"/>; target (quantidade).
+            Utilizacao: Missoes de caca a tesouros e equipamentos raros.
+        -->
+        <action id="302" code="ITEM_COLLECT_QUALITY" trigger="ITEM_ACQUIRE" mode="SUM"
+                description="Obtencao de itens de raridade especifica em gameplay">
+            <filter sources="MONSTER_DROP,CRAFT,QUEST"/>
+        </action>
+
+        <!--
+            Action ID: 303 | Codigo: NPC_MERCHANT_BUY
+            Descricao: Contabiliza compras legitimas em mercadores NPC (TradeService).
+            Parametros: target (quantidade de compras/unidades). Ignora Aion Look Shop e eventos de criacao.
+            Utilizacao: Missoes diarias de abastecimento em mercadores.
+        -->
+        <action id="303" code="NPC_MERCHANT_BUY" trigger="NPC_BUY" mode="SUM"
+                description="Compras legitimas em mercadores NPC">
+            <filter sources="NPC_MERCHANT"/>
+        </action>
+
+        <!--
+            Action ID: 401 | Codigo: EXPLORE_MAP
+            Descricao: Contabiliza a chegada do jogador em um mapa especifico de Atreia.
+            Parametros: <bind map_ids="..."/> na missao; target (visitas).
+            Utilizacao: Missoes de exploracao territorial.
+        -->
+        <action id="401" code="EXPLORE_MAP" trigger="ZONE_ENTER" mode="SUM"
+                description="Visita a um mapa especifico de Atreia"/>
+
+        <!--
+            Action ID: 402 | Codigo: EXPLORE_DISTINCT_MAPS
+            Descricao: Contabiliza a exploracao de multiplos mapas distintos de Atreia.
+            Parametros: target (numero de mapas diferentes visitados).
+            Utilizacao: Missoes semanais de explorador de Atreia.
+        -->
+        <action id="402" code="EXPLORE_DISTINCT_MAPS" trigger="ZONE_ENTER" mode="DISTINCT" distinct_by="MAP_ID"
+                description="Exploracao de mapas distintos de Atreia"/>
+
+        <!--
+            Action ID: 403 | Codigo: STAY_IN_MAP
+            Descricao: Contabiliza minutos permanecidos ativo dentro de um mapa especifico.
+            Parametros: <bind map_ids="..."/> na missao; target (minutos ativos no mapa).
+            Utilizacao: Missoes de patrulha e presenca em zonas de guerra.
+        -->
+        <action id="403" code="STAY_IN_MAP" trigger="TIME_TICK" mode="SUM"
+                description="Minutos ativo dentro de um mapa especifico"/>
+
+        <!--
+            Action ID: 404 | Codigo: EXPLORE_WITH_SKIN
+            Descricao: Contabiliza a visita a um territorio vestindo uma skin comemorativa da temporada.
+            Parametros: <bind map_ids="..." required_skins="..."/>; target="1".
+            Utilizacao: Missoes festivas de celebracao sazonal em Atreia.
+        -->
+        <action id="404" code="EXPLORE_WITH_SKIN" trigger="ZONE_ENTER" mode="SUM"
+                description="Visita a territorio vestindo skin comemorativa da temporada"/>
+
+        <!--
+            Action ID: 501 | Codigo: CRAFT_ITEMS
+            Descricao: Contabiliza fabricacoes bem-sucedidas via CraftService.
+            Parametros: target (quantidade de itens fabricados).
+            Utilizacao: Missoes diarias e semanais de artesanato.
+        -->
+        <action id="501" code="CRAFT_ITEMS" trigger="CRAFT" mode="SUM"
+                description="Fabricacao de itens atraves do sistema de Crafting"/>
+
+        <!--
+            Action ID: 502 | Codigo: GATHER_NODES
+            Descricao: Contabiliza coletas bem-sucedidas em nodulos de Essencetapping/Aethertapping.
+            Parametros: target (quantidade de coletas).
+            Utilizacao: Missoes diarias e semanais de coleta de recursos.
+        -->
+        <action id="502" code="GATHER_NODES" trigger="GATHER" mode="SUM"
+                description="Coleta de recursos em nodulos de Gathering"/>
+
+        <!--
+            Action ID: 503 | Codigo: QUEST_COMPLETE
+            Descricao: Contabiliza conclusoes reais de missoes/quests via QuestService.
+            Parametros: target (quantidade de quests concluidas).
+            Utilizacao: Missoes diarias e semanais de progressao de historias e tarefas.
+        -->
+        <action id="503" code="QUEST_COMPLETE" trigger="QUEST_COMPLETE" mode="SUM"
+                description="Conclusao legitima de quests em Atreia"/>
+
+        <!--
+            Action ID: 504 | Codigo: ONLINE_TIME
+            Descricao: Contabiliza minutos de permanencia ativa (vivo e online) em Atreia.
+            Parametros: target (minutos online).
+            Utilizacao: Missoes diarias de presenca e engajamento.
+        -->
+        <action id="504" code="ONLINE_TIME" trigger="TIME_TICK" mode="SUM"
+                description="Minutos ativo online em Atreia"/>
+
+        <!--
+            Action ID: 505 | Codigo: EQUIP_SEASON_SKIN
+            Descricao: Contabiliza o ato de equipar ou aplicar (Wardrobe/Remodel) uma skin comemorativa da temporada.
+            Parametros: <bind required_skins="id1,id2,..."/> na missao; target="1".
+            Utilizacao: Missoes comemorativas de estreia do visual da temporada.
+        -->
+        <action id="505" code="EQUIP_SEASON_SKIN" trigger="EQUIP_SKIN" mode="SUM"
+                description="Equipar ou aplicar skin comemorativa da temporada"/>
+
+        <!--
+            Action ID: 601 | Codigo: COMPOSITE_SEASONAL_ALL
+            Descricao: Missao composta que exige a conclusao de todas as <sub_action> definidas na missao.
+            Parametros: target igual ao numero de sub_actions; cada <sub_action> possui action_id, target e bind proprios.
+            Utilizacao: Grandes desafios semanais e sazonais com multiplos objetivos combinados.
+        -->
+        <action id="601" code="COMPOSITE_SEASONAL_ALL" mode="COMPOSITE" logic="ALL"
+                description="Missao composta que exige concluir todos os sub-objetivos combinados"/>
+    </actions>
+</battle_pass_data>

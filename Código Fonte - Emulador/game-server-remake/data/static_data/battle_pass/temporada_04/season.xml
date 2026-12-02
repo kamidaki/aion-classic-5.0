@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<battle_pass_data xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../battle_pass.xsd">
+    <season month="4"
+            client_season_id="2023"
+            name_en="Season 04: Easter Moon"
+            name_pt="Temporada 04: Festival da Pascoa"
+            theme_en="Easter Bunnies &amp; Moon Renewal"
+            theme_pt="Pascoa e Renovacao Lunar"
+            category="STANDARD"
+            min_level="1"
+            max_level="40"/>
+</battle_pass_data>

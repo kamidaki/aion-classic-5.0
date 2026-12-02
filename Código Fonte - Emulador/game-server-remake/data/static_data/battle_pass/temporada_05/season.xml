@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<battle_pass_data xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../battle_pass.xsd">
+    <season month="5"
+            client_season_id="2024"
+            name_en="Season 05: Guardians&apos; Valor"
+            name_pt="Temporada 05: Honra dos Guerreiros"
+            theme_en="Tribute to Mothers &amp; Atreia Defenders"
+            theme_pt="Homenagem as Maes e Guardioes"
+            category="STANDARD"
+            min_level="1"
+            max_level="40"/>
+</battle_pass_data>

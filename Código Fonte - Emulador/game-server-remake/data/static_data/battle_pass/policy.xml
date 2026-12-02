@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<battle_pass_data xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="battle_pass.xsd">
+    <!--
+        Politica global do Daeva Pass para os servidores MMORPG (GameForge e Remake).
+        - Fuso horario real America/Sao_Paulo (virada automatica no dia 01 00:00:00 BRT)
+        - Apenas categoria STANDARD (nivel 1 ao 40, sem Premium/Deluxe/compras)
+        - PvP exige faccao oposta + protecao anti-feed (300s por par killer->victim)
+        - Exclusividade de 3 meses para cosmeticos sazonais no Aion Look Shop
+    -->
+    <policy profile="MMORPG"
+            timezone="America/Sao_Paulo"
+            allow_same_race_pvp="false"
+            pvp_antifeed_cooldown_sec="300"
+            required_context="ANY"
+            min_unique_skins_per_season="0"
+            wings_only_final_tier="false"
+            exclusivity_months="3"/>
+</battle_pass_data>

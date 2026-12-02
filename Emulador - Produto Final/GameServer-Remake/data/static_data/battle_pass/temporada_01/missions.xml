@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<battle_pass_data xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../battle_pass.xsd">
+    <!-- Missoes da Temporada 01: Alvorada de Ano-Novo (Ano-Novo e Celebracao Lunar) -->
+    <season_missions month="1">
+        <mission event_id="1" category="DAILY" action_id="504" target="25" exp="30" title_en="[New Year &amp; Lunar Celebration] Active Daeva" desc_en="Stay active online in Atreia for 25 minutes." title_pt="[Ano-Novo e Celebracao Lunar] Daeva Ativo" desc_pt="Permaneca ativo online em Atreia por 25 minutos."/>
+        <mission event_id="2" category="DAILY" action_id="201" target="25" exp="35" title_en="Hunt in Atreia" desc_en="Defeat 25 hostile monsters across Atreia." title_pt="Cacada em Atreia" desc_pt="Derrote 25 monstros hostis em Atreia."/>
+        <mission event_id="3" category="DAILY" action_id="303" target="3" exp="25" title_en="Merchant Provisions" desc_en="Purchase 3 item(s) from a legitimate NPC merchant." title_pt="Suprimentos do Mercador" desc_pt="Compre 3 item(ns) em um mercador NPC legitimo."/>
+        <mission event_id="4" category="DAILY" action_id="502" target="6" exp="30" title_en="Natural Harvest" desc_en="Gather 6 resource nodes in Atreia." title_pt="Colheita Natural" desc_pt="Colete 6 nodulos de recursos em Atreia."/>
+        <mission event_id="5" category="DAILY" action_id="501" target="4" exp="30" title_en="Artisan Craft" desc_en="Craft 4 items using any crafting profession." title_pt="Oficio do Artesao" desc_pt="Fabrique 4 itens em qualquer profissao de Craft."/>
+        <mission event_id="6" category="DAILY" action_id="503" target="3" exp="35" title_en="Daily Duty" desc_en="Complete 3 quests anywhere in Atreia." title_pt="Dever Diario" desc_pt="Conclua 3 quests em Atreia."/>
+        <mission event_id="7" category="WEEKLY" action_id="202" target="45" exp="60" title_en="Expedition: Reshanta" desc_en="Defeat 45 monsters in Reshanta." title_pt="Expedicao: Reshanta" desc_pt="Derrote 45 monstros em Reshanta.">
+            <bind map_ids="400010000"/>
+        </mission>
+        <mission event_id="8" category="WEEKLY" action_id="203" target="12" exp="65" title_en="Elite Hunter" desc_en="Defeat 12 Elite, Hero, or Legendary monsters." title_pt="Cacador de Elites" desc_pt="Derrote 12 monstros Elite, Hero ou Legendary.">
+            <bind npc_ratings="ELITE,HERO,LEGENDARY"/>
+        </mission>
+        <mission event_id="9" category="WEEKLY" action_id="204" target="15" exp="55" window_sec="300" title_en="Blitz Clear" desc_en="Defeat 15 hostile monsters within a 5-minute window." title_pt="Limpeza Relampago" desc_pt="Derrote 15 monstros hostis em uma janela de 5 minutos."/>
+        <mission event_id="10" category="WEEKLY" action_id="301" target="30" exp="50" title_en="Spoils of Adventure" desc_en="Collect 30 items from drops, crafting, gathering, or quests." title_pt="Espolios de Aventura" desc_pt="Colete 30 itens por drops, craft, coleta ou quests."/>
+        <mission event_id="11" category="WEEKLY" action_id="402" target="4" exp="55" title_en="Atreia Pathfinder" desc_en="Explore 4 distinct maps across Atreia." title_pt="Desbravador de Atreia" desc_pt="Explore 4 mapas distintos em Atreia."/>
+        <mission event_id="12" category="WEEKLY" action_id="101" target="6" exp="70" title_en="Frontline Skirmish" desc_en="Eliminate 6 opposing-faction players in PvP." title_pt="Escaramuca na Linha de Frente" desc_pt="Elimine 6 jogadores da faccao oposta em PvP."/>
+        <mission event_id="13" category="SEASON" action_id="102" target="14" exp="120" title_en="Warlord of Reshanta" desc_en="Defeat 14 opposing players in Reshanta." title_pt="Senhor da Guerra em Reshanta" desc_pt="Elimine 14 inimigos em Reshanta.">
+            <bind map_ids="400010000"/>
+        </mission>
+        <mission event_id="14" category="SEASON" action_id="104" target="4" exp="130" reset_on="TRUE_DEATH" title_en="Unbroken Streak" desc_en="Achieve a 4-kill PvP streak without dying." title_pt="Sequencia Implacavel" desc_pt="Alcance uma sequencia de 4 abates PvP sem morrer."/>
+        <mission event_id="15" category="SEASON" action_id="106" target="8" exp="120" title_en="Rival Nemesis" desc_en="Eliminate 8 unique opposing players in PvP." title_pt="Inimigo dos Rivais" desc_pt="Elimine 8 jogadores inimigos diferentes em PvP."/>
+        <mission event_id="16" category="SEASON" action_id="107" target="55000" exp="110" title_en="Relentless Assault" desc_en="Deal 55000 total PvP damage to enemy players." title_pt="Ataque Implacavel" desc_pt="Cause 55000 de dano acumulado em PvP."/>
+        <mission event_id="17" category="SEASON" action_id="108" target="3" exp="115" title_en="[New Year &amp; Lunar Celebration] Dressed to Conquer" desc_en="Score 3 PvP kills while wearing a seasonal commemorative skin." title_pt="[Ano-Novo e Celebracao Lunar] Vestido para Vencer" desc_pt="Elimine 3 inimigos em PvP vestindo uma skin comemorativa da temporada.">
+            <bind required_skins="110900059,110900125,110900299,110900321,110900337,187060051"/>
+        </mission>
+        <mission event_id="18" category="SEASON" action_id="601" target="3" exp="150" title_en="Champion of New Year Dawn" desc_en="Complete 3 seasonal feats: visit Reshanta, defeat 25 monsters, and score 5 PvP kills." title_pt="Campeao de Alvorada de Ano-Novo" desc_pt="Complete 3 feitos sazonais: visite Reshanta, derrote 25 monstros e faca 5 abates PvP.">
+            <sub_action action_id="401" target="1">
+                <bind map_ids="400010000"/>
+            </sub_action>
+            <sub_action action_id="201" target="25"/>
+            <sub_action action_id="101" target="5"/>
+        </mission>
+    </season_missions>
+</battle_pass_data>

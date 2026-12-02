@@ -3,67 +3,65 @@ package com.aionemu.gameserver.model.templates.battle_pass;
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlAttribute;
-import javax.xml.bind.annotation.XmlElement;
+import javax.xml.bind.annotation.XmlTransient;
 import javax.xml.bind.annotation.XmlType;
-import java.util.List;
 
+/**
+ * Standard-only Battle Pass tier reward (Levels 1..40).
+ * No Premium/Unlock track exists; {@code item_id} (and optional {@code item_id2}) are delivered
+ * exclusively upon reaching {@code level} through legitimate mission progression.
+ */
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "battlepass_reward")
+@XmlType(name = "BattlePassRewardTemplate")
 public class BattlePassRewardTemplate {
 
-	@XmlElement(name = "light_basic_reward")
-	protected List<PassReward> lightBasic;
-
-	@XmlElement(name = "light_unlock_reward")
-	protected List<PassReward> lightUnlock;
-
-	@XmlElement(name = "dark_basic_reward")
-	protected List<PassReward> darkBasic;
-
-	@XmlElement(name = "dark_unlock_reward")
-	protected List<PassReward> darkUnlock;
-
-	@XmlAttribute(name = "id", required = true)
-	protected int id;
-
-	@XmlAttribute(name = "season_id", required = true)
-	protected int seasonId;
-
-	@XmlAttribute(name = "point_reward", required = true)
-	protected int pointReward;
+	@XmlAttribute(name = "reward_id", required = true)
+	private int rewardId;
 
 	@XmlAttribute(name = "level", required = true)
-	protected int level;
+	private int level;
 
-	public List<PassReward> getLightBasic() {
-		return lightBasic;
-	}
+	@XmlAttribute(name = "item_id", required = true)
+	private int itemId;
 
-	public List<PassReward> getLightUnlock() {
-		return lightUnlock;
-	}
+	@XmlAttribute(name = "count")
+	private int count = 1;
 
-	public List<PassReward> getDarkBasic() {
-		return darkBasic;
-	}
+	@XmlAttribute(name = "item_id2")
+	private int itemId2 = 0;
 
-	public List<PassReward> getDarkUnlock() {
-		return darkUnlock;
-	}
+	@XmlAttribute(name = "count2")
+	private int count2 = 0;
 
-	public int getId() {
-		return id;
-	}
+	@XmlAttribute(name = "exclusive")
+	private boolean exclusive = false;
 
-	public int getSeasonId() {
-		return seasonId;
-	}
+	@XmlAttribute(name = "is_skin")
+	private boolean skin = false;
 
-	public int getPointReward() {
-		return pointReward;
-	}
+	@XmlAttribute(name = "is_wings")
+	private boolean wings = false;
 
-	public int getLevel() {
-		return level;
-	}
+	@XmlTransient
+	private int seasonMonth;
+
+	@XmlTransient
+	private int clientSeasonId;
+
+	public int getRewardId() { return rewardId; }
+	public int getId() { return rewardId; }
+	public int getLevel() { return level; }
+	public int getItemId() { return itemId; }
+	public int getCount() { return Math.max(0, count); }
+	public int getItemId2() { return itemId2; }
+	public int getCount2() { return Math.max(0, count2); }
+	public boolean isExclusive() { return exclusive; }
+	public boolean isSkin() { return skin; }
+	public boolean isWings() { return wings; }
+
+	public int getSeasonMonth() { return seasonMonth; }
+	public void setSeasonMonth(int seasonMonth) { this.seasonMonth = seasonMonth; }
+
+	public int getClientSeasonId() { return clientSeasonId; }
+	public void setClientSeasonId(int clientSeasonId) { this.clientSeasonId = clientSeasonId; }
 }

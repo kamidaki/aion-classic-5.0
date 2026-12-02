@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<battle_pass_data xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../battle_pass.xsd">
+    <season month="6"
+            client_season_id="2025"
+            name_en="Season 06: Midsummer Gala"
+            name_pt="Temporada 06: Arraial de Atreia"
+            theme_en="June Festival &amp; Starlit Bonfire"
+            theme_pt="Festas Juninas e Fogueira Estrelada"
+            category="STANDARD"
+            min_level="1"
+            max_level="40"/>
+</battle_pass_data>

@@ -2,24 +2,26 @@ package com.aionemu.gameserver.network.aion.serverpackets;
 
 import java.util.List;
 
-import com.aionemu.gameserver.dao.DaevaPassDAO.MissionDef;
-import com.aionemu.gameserver.dao.DaevaPassDAO.RewardDef;
-import com.aionemu.gameserver.dao.DaevaPassDAO.SeasonDef;
+import com.aionemu.gameserver.model.templates.battle_pass.BattlePassMissionTemplate;
+import com.aionemu.gameserver.model.templates.battle_pass.BattlePassRewardTemplate;
+import com.aionemu.gameserver.model.templates.battle_pass.BattlePassSeasonTemplate;
 import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.AionServerPacket;
 
 /**
  * Custom server packet {@code SM_DAEVAPASS_SYNC} (dec {@code 0x01E5}, wire {@code 0x027D}).
- * Intercepted by {@code version.dll} ({@code daevapass_sync.h}) to patch live Daeva Pass
+ * Intercepted by {@code Version.dll} ({@code daevapass_sync.h}) to patch live Daeva Pass
  * client tables ({@code BattlePassSeason}, {@code BattlePassReward}, {@code ScheduledMissionEvent},
  * {@code ScheduledMissionAction}) and localized ENG/BRA mission titles & descriptions directly
- * in {@code Game.dll} memory.
+ * in {@code Game.dll} memory from {@code /data/static_data/battle_pass/}.
+ * <p>
+ * Strictly STANDARD-only: Premium/Unlock reward slots are ALWAYS zeroed.
  */
 public class SM_DAEVAPASS_SYNC extends AionServerPacket {
 
-	private final List<SeasonDef> seasons;
-	private final List<RewardDef> rewards;
-	private final List<MissionDef> missions;
+	private final List<BattlePassSeasonTemplate> seasons;
+	private final List<BattlePassRewardTemplate> rewards;
+	private final List<BattlePassMissionTemplate> missions;
 	private final long passStartSec;
 	private final long missionEndSec;
 	private final long rewardTimeSec;
@@ -27,9 +29,9 @@ public class SM_DAEVAPASS_SYNC extends AionServerPacket {
 	private final String clientLang;
 
 	public SM_DAEVAPASS_SYNC(
-		List<SeasonDef> seasons,
-		List<RewardDef> rewards,
-		List<MissionDef> missions,
+		List<BattlePassSeasonTemplate> seasons,
+		List<BattlePassRewardTemplate> rewards,
+		List<BattlePassMissionTemplate> missions,
 		long passStartSec,
 		long missionEndSec,
 		long rewardTimeSec,
@@ -50,41 +52,41 @@ public class SM_DAEVAPASS_SYNC extends AionServerPacket {
 	protected void writeImpl(AionConnection con) {
 		writeC(1); // protocol version
 
-		// 1. Active seasons (dates in Unix seconds, matching Game.dll _mktime64)
+		// 1. Active monthly Standard season (dates in Unix seconds from America/Sao_Paulo)
 		writeH(seasons.size());
-		for (SeasonDef s : seasons) {
-			writeD(s.seasonId());
-			writeD(s.maxLevel());
+		for (BattlePassSeasonTemplate s : seasons) {
+			writeD(s.getClientSeasonId());
+			writeD(s.getMaxLevel());
 			writeQ(passStartSec);
 			writeQ(missionEndSec);
 			writeQ(rewardTimeSec);
 			writeQ(passEndSec);
 		}
 
-		// 2. Reward rows (Kinah + Quna for BOTH Basic and Unlocked tracks, both races)
+		// 2. Standard-only reward rows (unlock slots permanently 0 — zero Premium track)
 		writeH(rewards.size());
-		for (RewardDef r : rewards) {
-			writeD(r.rewardId());
-			writeD(r.seasonId());
-			writeD(r.passLevel());
-			writeD(r.basicItem1());
-			writeD(r.basicCount1());
-			writeD(r.basicItem2());
-			writeD(r.basicCount2());
-			writeD(r.unlockItem1());
-			writeD(r.unlockCount1());
-			writeD(r.unlockItem2());
-			writeD(r.unlockCount2());
+		for (BattlePassRewardTemplate r : rewards) {
+			writeD(r.getRewardId());
+			writeD(r.getClientSeasonId());
+			writeD(r.getLevel());
+			writeD(r.getItemId());
+			writeD(r.getCount());
+			writeD(r.getItemId2());
+			writeD(r.getCount2());
+			writeD(0); // unlockItem1 = 0 (STANDARD ONLY)
+			writeD(0); // unlockCount1 = 0
+			writeD(0); // unlockItem2 = 0
+			writeD(0); // unlockCount2 = 0
 		}
 
-		// 3. Missions (period, targetCount/maxprogress, completeExp, localized title & description)
+		// 3. Missions (period, target, completeExp, localized ENG/BRA title & description)
 		writeH(missions.size());
-		for (MissionDef m : missions) {
-			writeD(m.eventId());
-			writeD(m.seasonId());
-			writeC(m.clientPeriod());
-			writeD(m.targetCount());
-			writeD(m.completeExp());
+		for (BattlePassMissionTemplate m : missions) {
+			writeD(m.getEventId());
+			writeD(m.getClientSeasonId());
+			writeC(m.getClientPeriod());
+			writeD(m.getTarget());
+			writeD(m.getExp());
 			writeS(m.titleFor(clientLang));
 			writeS(m.descFor(clientLang));
 		}
