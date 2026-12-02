@@ -19,6 +19,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <math.h>
+#include "br_black_smoke_tex.h"
 
 struct BrNativeMapRect {
     int   visible;
@@ -802,6 +803,61 @@ static IDirect3DTexture9* LoadDdsTextureA8R8G8B8(IDirect3DDevice9* dev, const wc
     return defTex;
 }
 
+static IDirect3DTexture9* UploadArgb32Texture(IDirect3DDevice9* dev, uint32_t w, uint32_t h, const uint32_t* pixels) {
+    if (!dev || !pixels || w < 16 || h < 16) return nullptr;
+    IDirect3DTexture9* sysTex = nullptr;
+    IDirect3DTexture9* defTex = nullptr;
+    if (SUCCEEDED(dev->CreateTexture(w, h, 1, 0, D3DFMT_A8R8G8B8, D3DPOOL_SYSTEMMEM, &sysTex, nullptr)) && sysTex) {
+        D3DLOCKED_RECT lr = {};
+        if (SUCCEEDED(sysTex->LockRect(0, &lr, nullptr, 0))) {
+            for (uint32_t y = 0; y < h; ++y) {
+                memcpy((BYTE*)lr.pBits + y * lr.Pitch, pixels + y * w, w * 4);
+            }
+            sysTex->UnlockRect(0);
+            if (SUCCEEDED(dev->CreateTexture(w, h, 1, 0, D3DFMT_A8R8G8B8, D3DPOOL_DEFAULT, &defTex, nullptr)) && defTex) {
+                dev->UpdateTexture(sysTex, defTex);
+            }
+        }
+        sysTex->Release();
+    }
+    return defTex;
+}
+
+static bool LoadOfficialBlackSmokeFromClientPak(IDirect3DDevice9* dev) {
+    if (!dev) return false;
+    wchar_t pakPath[MAX_PATH] = {};
+    if (!GetModuleFileNameW(nullptr, pakPath, MAX_PATH)) return false;
+    wchar_t* slash = wcsrchr(pakPath, L'\\');
+    if (slash) *slash = L'\0';
+    slash = wcsrchr(pakPath, L'\\');
+    if (slash) *slash = L'\0';
+    wcsncat_s(pakPath, MAX_PATH, L"\\Objects\\npc\\event_object\\deva\\deva_Textures.pak", _TRUNCATE);
+
+    size_t ddsSize = 0;
+    uint8_t* ddsBuf = BrSmokeAsset::ExtractEntryFromAionPak(pakPath, "deva_fountainwave01a.dds", &ddsSize);
+    if (!ddsBuf) return false;
+
+    static constexpr size_t kMaxPix = 512u * 512u;
+    uint8_t*  lumBuf   = (uint8_t*) VirtualAlloc(nullptr, kMaxPix,     MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
+    uint32_t* smokeBuf = (uint32_t*)VirtualAlloc(nullptr, kMaxPix * 4, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
+    uint32_t* vigBuf   = (uint32_t*)VirtualAlloc(nullptr, kMaxPix * 4, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
+    bool ok = false;
+    if (lumBuf && smokeBuf && vigBuf) {
+        uint32_t w = 0, h = 0;
+        if (BrSmokeAsset::DecodeDxt1DdsLuminance(ddsBuf, ddsSize, &w, &h, lumBuf, kMaxPix)) {
+            BrSmokeAsset::BuildVolumetricBlackSmokeBuffers(lumBuf, w, h, smokeBuf, vigBuf);
+            s_stormWallTex     = UploadArgb32Texture(dev, w, h, smokeBuf);
+            s_stormVignetteTex = UploadArgb32Texture(dev, w, h, vigBuf);
+            ok = (s_stormWallTex != nullptr);
+        }
+    }
+    if (vigBuf)   VirtualFree(vigBuf,   0, MEM_RELEASE);
+    if (smokeBuf) VirtualFree(smokeBuf, 0, MEM_RELEASE);
+    if (lumBuf)   VirtualFree(lumBuf,   0, MEM_RELEASE);
+    VirtualFree(ddsBuf, 0, MEM_RELEASE);
+    return ok;
+}
+
 static void EnsureBrAssetTextures(IDirect3DDevice9* dev) {
     if (!dev) return;
     if (s_brAssetsDev && s_brAssetsDev != dev) {
@@ -813,9 +869,15 @@ static void EnsureBrAssetTextures(IDirect3DDevice9* dev) {
     if (s_brAssetsAttempted) return;
     s_brAssetsAttempted = true;
     s_brAssetsDev = dev;
-    s_stormWallTex     = LoadDdsTextureA8R8G8B8(dev, L"BR_Assets\\Textures\\br_storm_wall.dds");
-    s_stormVignetteTex = LoadDdsTextureA8R8G8B8(dev, L"BR_Assets\\Textures\\br_storm_vignette.dds");
-    s_busMarkerTex     = LoadDdsTextureA8R8G8B8(dev, L"BR_Assets\\Textures\\br_bus_marker.dds");
+    // Prioritize official LC1a/DC1a Sanctum Gate black smoke texture (deva_fountainwave01a.dds from deva_Textures.pak)
+    LoadOfficialBlackSmokeFromClientPak(dev);
+    if (!s_stormWallTex) {
+        s_stormWallTex = LoadDdsTextureA8R8G8B8(dev, L"BR_Assets\\Textures\\br_storm_wall.dds");
+    }
+    if (!s_stormVignetteTex) {
+        s_stormVignetteTex = LoadDdsTextureA8R8G8B8(dev, L"BR_Assets\\Textures\\br_storm_vignette.dds");
+    }
+    s_busMarkerTex = LoadDdsTextureA8R8G8B8(dev, L"BR_Assets\\Textures\\br_bus_marker.dds");
 }
 
 static inline void OnDeviceReset() {
@@ -1115,6 +1177,7 @@ static void Draw3DStormCanopySkirt(
     IDirect3DDevice9* dev,
     float cx, float cy, float innerR, float outerR,
     float zPlane, int segments,
+    float uTiles, float vTiles,
     float uScroll, float vScroll,
     DWORD colInner, DWORD colOuter
 ) {
@@ -1125,11 +1188,37 @@ static void Draw3DStormCanopySkirt(
         float frac = (float)i / (float)segments;
         float a = frac * 2.0f * BR_PI;
         float ca = cosf(a), sa = sinf(a);
-        float u = frac * 18.0f + uScroll;
+        float u = frac * uTiles + uScroll;
         strip[i * 2]     = { cx + ca * innerR, cy + sa * innerR, zPlane, colInner, u, vScroll };
-        strip[i * 2 + 1] = { cx + ca * outerR, cy + sa * outerR, zPlane, colOuter, u, 4.0f + vScroll };
+        strip[i * 2 + 1] = { cx + ca * outerR, cy + sa * outerR, zPlane, colOuter, u, vTiles + vScroll };
     }
     dev->DrawPrimitiveUP(D3DPT_TRIANGLESTRIP, segments * 2, strip, sizeof(Vertex3DTex));
+}
+
+static void Draw3DStormOverheadDisc(
+    IDirect3DDevice9* dev,
+    float cx, float cy, float radius,
+    float zPlane, int segments,
+    float uScroll, float vScroll,
+    DWORD colCenter, DWORD colEdge
+) {
+    if (radius < 4.0f || segments < 16) return;
+    if (segments > 64) segments = 64;
+    static Vertex3DTex fan[68];
+    fan[0] = { cx, cy, zPlane, colCenter, 0.5f + uScroll, 0.5f + vScroll };
+    for (int i = 0; i <= segments; ++i) {
+        float a = ((float)i / (float)segments) * 2.0f * BR_PI;
+        float ca = cosf(a), sa = sinf(a);
+        fan[i + 1] = {
+            cx + ca * radius,
+            cy + sa * radius,
+            zPlane,
+            colEdge,
+            0.5f + ca * 2.2f + uScroll,
+            0.5f + sa * 2.2f + vScroll
+        };
+    }
+    dev->DrawPrimitiveUP(D3DPT_TRIANGLEFAN, segments, fan, sizeof(Vertex3DTex));
 }
 
 static inline void RenderVolumetricStormWorld3D(
@@ -1177,7 +1266,7 @@ static inline void RenderVolumetricStormWorld3D(
     dev->SetTransform(D3DTS_PROJECTION, &projMat);
     dev->SetFVF(BR_FVF_3D);
 
-    // Hardware depth test ENABLED, depth write DISABLED -> mountains, fortresses & trees occlude gas realistically!
+    // Hardware depth test ENABLED, depth write DISABLED -> mountains, fortresses & terrain occlude black smoke naturally!
     dev->SetRenderState(D3DRS_ZENABLE, TRUE);
     dev->SetRenderState(D3DRS_ZWRITEENABLE, FALSE);
     dev->SetRenderState(D3DRS_ZFUNC, D3DCMP_LESSEQUAL);
@@ -1221,92 +1310,136 @@ static inline void RenderVolumetricStormWorld3D(
 
     float zBottom = st.pz - 220.0f;
     if (zBottom > 0.0f) zBottom = 0.0f;
-    float zMid = st.pz + 185.0f;
-    float zTop = st.pz + 560.0f;
-    if (zTop < 780.0f) zTop = 780.0f;
+    float zMid = st.pz + 195.0f;
+    float zTop = st.pz + 580.0f;
+    if (zTop < 820.0f) zTop = 820.0f;
 
+    // Official AION_BG_OpacityShift black-smoke vertical scroll cadence (shiftspeedY = -0.20)
+    // adapted across staggered volumetric depth layers for thick, rolling, non-flat dark gas!
     bool isShrinking = (strcmp(st.phaseState, "SHRINKING") == 0 || strcmp(st.phaseState, "FINAL_CLOSING") == 0);
-    float pulse = 0.88f + 0.12f * sinf(animSec * (isShrinking ? 3.8f : 1.9f));
+    float pulse = 0.92f + 0.08f * sinf(animSec * (isShrinking ? 3.2f : 1.6f));
 
     if (smoothR >= 2.0f) {
-        float uTiles = smoothR * 0.045f;
-        if (uTiles < 8.0f) uTiles = 8.0f;
-        if (uTiles > 96.0f) uTiles = 96.0f;
+        float uTiles = smoothR * 0.055f;
+        if (uTiles < 10.0f) uTiles = 10.0f;
+        if (uTiles > 110.0f) uTiles = 110.0f;
 
-        // Layer 3 (Outer Dense Gas Wall @ R + 28m): deep violet-indigo storm body
-        Draw3DCylinderLayer(
-            dev, smoothX, smoothY, smoothR + 28.0f, zBottom, zMid + 40.0f, zTop + 80.0f, 96,
-            uTiles * 0.7f, 2.5f, -animSec * 0.035f, animSec * 0.028f,
-            D3DCOLOR_ARGB((BYTE)(125.0f * pulse), 68, 22, 138),
-            D3DCOLOR_ARGB((BYTE)(88.0f * pulse), 52, 16, 112),
-            D3DCOLOR_ARGB(0, 38, 12, 84)
-        );
+        // 5 staggered concentric billowing black-smoke fronts (outer -> inner back-to-front order)
+        // Gives rich 3D depth & billowing parallax instead of a thin flat plane!
+        struct SmokeShell {
+            float radiusOff;
+            float uMul;
+            float vTiles;
+            float uSpeed;
+            float vSpeed; // centered around official shiftspeedY = -0.20
+            float zMidOff;
+            float zTopOff;
+            BYTE  aBot, aMid;
+            BYTE  r, g, b;
+        };
+        const SmokeShell kShells[5] = {
+            // Deep back obsidian bank @ R+96m (solid dark wall mass behind front)
+            { 96.0f, 0.58f, 2.2f,  0.012f, -0.14f,  75.0f, 120.0f, 232, 198,  8,  9, 13 },
+            // Heavy core smoke body @ R+52m
+            { 52.0f, 0.72f, 2.7f, -0.018f, -0.18f,  48.0f,  85.0f, 224, 186, 12, 14, 18 },
+            // Mid billowing plume @ R+24m (counter-drift for dense volumetric depth)
+            { 24.0f, 0.92f, 3.2f,  0.026f, -0.23f,  22.0f,  45.0f, 208, 168, 18, 20, 26 },
+            // Near leading smoke billows @ R+9m
+            {  9.0f, 1.15f, 3.8f, -0.032f, -0.17f,   6.0f,  15.0f, 192, 148, 24, 27, 34 },
+            // Exact Safe Zone boundary front @ R+0m (clear ash-charcoal edge for crisp spatial readability)
+            {  0.0f, 1.40f, 4.4f,  0.038f, -0.20f, -12.0f, -35.0f,
+              (BYTE)(isShrinking ? 196 : 178),
+              (BYTE)(isShrinking ? 146 : 128),
+              (BYTE)(isShrinking ? 52 : 36),
+              (BYTE)(isShrinking ? 38 : 42),
+              (BYTE)(isShrinking ? 44 : 52) }
+        };
 
-        // Layer 2 (Mid Volumetric Gas Plume @ R + 11m): swirling toxic mist counter-drift for 3D parallax
-        Draw3DCylinderLayer(
-            dev, smoothX, smoothY, smoothR + 11.0f, zBottom, zMid, zTop, 96,
-            uTiles * 1.0f, 3.2f, animSec * 0.055f, -animSec * 0.045f,
-            D3DCOLOR_ARGB((BYTE)(155.0f * pulse), 122, 42, 215),
-            D3DCOLOR_ARGB((BYTE)(110.0f * pulse), 96, 30, 185),
-            D3DCOLOR_ARGB(0, 62, 18, 125)
-        );
+        for (int i = 0; i < 5; ++i) {
+            const SmokeShell& sh = kShells[i];
+            BYTE aBot = (BYTE)((float)sh.aBot * pulse);
+            BYTE aMid = (BYTE)((float)sh.aMid * pulse);
+            Draw3DCylinderLayer(
+                dev, smoothX, smoothY, smoothR + sh.radiusOff,
+                zBottom, zMid + sh.zMidOff, zTop + sh.zTopOff, 84,
+                uTiles * sh.uMul, sh.vTiles,
+                animSec * sh.uSpeed, animSec * sh.vSpeed,
+                D3DCOLOR_ARGB(aBot, sh.r, sh.g, sh.b),
+                D3DCOLOR_ARGB(aMid, sh.r, sh.g, sh.b),
+                D3DCOLOR_ARGB(0,    sh.r, sh.g, sh.b)
+            );
+        }
 
-        // Layer 1 (Inner Luminous Storm Curtain @ exact Safe Zone R): crisp glowing edge (Fortnite / Nightreign style)
-        dev->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_ONE); // Additive luminous curtain rim!
-        Draw3DCylinderLayer(
-            dev, smoothX, smoothY, smoothR, zBottom, zMid - 25.0f, zTop - 80.0f, 96,
-            uTiles * 1.35f, 4.0f, -animSec * 0.085f, animSec * 0.070f,
-            isShrinking ? D3DCOLOR_ARGB((BYTE)(168.0f * pulse), 198, 72, 255)
-                        : D3DCOLOR_ARGB((BYTE)(142.0f * pulse), 115, 165, 255),
-            isShrinking ? D3DCOLOR_ARGB((BYTE)(96.0f * pulse), 156, 52, 240)
-                        : D3DCOLOR_ARGB((BYTE)(78.0f * pulse), 92, 118, 235),
-            D3DCOLOR_ARGB(0, 60, 40, 140)
-        );
-        dev->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA);
-
-        // Ground-level & elevated volumetric gas canopy extending outward into the storm zone
+        // 3 stacked horizontal rolling black-smoke canopies blanketing the ENTIRE gas-dominated territory
+        // (visible from elevated hills, terrain, and the Battle Bus overhead!)
         Draw3DStormCanopySkirt(
-            dev, smoothX, smoothY, smoothR, smoothR + 260.0f, st.pz - 1.5f, 72,
-            animSec * 0.04f, animSec * 0.03f,
-            D3DCOLOR_ARGB((BYTE)(95.0f * pulse), 108, 36, 188),
-            D3DCOLOR_ARGB(0, 45, 14, 92)
+            dev, smoothX, smoothY, smoothR, smoothR + 480.0f, st.pz - 1.5f, 72,
+            24.0f, 6.5f, animSec * 0.028f, -animSec * 0.16f,
+            D3DCOLOR_ARGB((BYTE)(185.0f * pulse), 14, 16, 20),
+            D3DCOLOR_ARGB((BYTE)(140.0f * pulse),  8,  9, 12)
         );
         Draw3DStormCanopySkirt(
-            dev, smoothX, smoothY, smoothR + 6.0f, smoothR + 340.0f, st.pz + 24.0f, 72,
-            -animSec * 0.03f, -animSec * 0.025f,
-            D3DCOLOR_ARGB((BYTE)(68.0f * pulse), 84, 28, 162),
-            D3DCOLOR_ARGB(0, 32, 10, 74)
+            dev, smoothX, smoothY, smoothR + 5.0f, smoothR + 480.0f, st.pz + 15.0f, 72,
+            19.0f, 5.2f, -animSec * 0.022f, -animSec * 0.20f,
+            D3DCOLOR_ARGB((BYTE)(155.0f * pulse), 18, 20, 26),
+            D3DCOLOR_ARGB((BYTE)(112.0f * pulse), 10, 11, 15)
+        );
+        Draw3DStormCanopySkirt(
+            dev, smoothX, smoothY, smoothR + 14.0f, smoothR + 500.0f, st.pz + 42.0f, 72,
+            14.0f, 4.0f, animSec * 0.016f, -animSec * 0.13f,
+            D3DCOLOR_ARGB((BYTE)(118.0f * pulse), 22, 25, 32),
+            D3DCOLOR_ARGB(0, 10, 12, 16)
         );
     }
 
-    // In-world 3D swirling volumetric gas shells around the player when approaching (<35m) or inside the gas!
+    // Dense 3D camera-enclosing volumetric black-smoke immersion when approaching (<32m) or inside the gas!
+    // Keeps a clear ~7.5m close-range combat radius while completely filling surrounding environment & sky.
     float distOutside = sqrtf((st.px - smoothX) * (st.px - smoothX) + (st.py - smoothY) * (st.py - smoothY)) - smoothR;
-    if (!st.onboardBus && (st.inStorm || distOutside > -35.0f)) {
-        float prox = (distOutside + 35.0f) / 60.0f;
+    if (!st.onboardBus && (st.inStorm || distOutside > -32.0f)) {
+        float prox = (distOutside + 32.0f) / 56.0f;
         if (prox < 0.0f) prox = 0.0f;
         if (prox > 1.0f) prox = 1.0f;
-        if (st.inStorm && prox < 0.45f) prox = 0.45f;
-        float expBoost = st.exposureSec / 25.0f;
-        if (expBoost > 0.45f) expBoost = 0.45f;
-        float density = prox * (0.65f + expBoost);
+        if (st.inStorm && prox < 0.58f) prox = 0.58f;
+        float expBoost = st.exposureSec / 22.0f;
+        if (expBoost > 0.35f) expBoost = 0.35f;
+        float density = prox * (0.76f + expBoost);
         if (density > 1.0f) density = 1.0f;
 
-        // 3 concentric world-space drifting mist shells surrounding camera (8m, 19m, 34m)
-        const float shellRadii[3] = { 8.5f, 19.0f, 34.0f };
-        const float shellSpeed[3] = { 0.11f, -0.075f, 0.05f };
-        const float shellAlpha[3] = { 46.0f, 68.0f, 84.0f };
-        for (int s = 0; s < 3; ++s) {
-            BYTE aMid = (BYTE)(shellAlpha[s] * density);
-            BYTE aBot = (BYTE)((shellAlpha[s] * 1.15f) * density);
+        // 4 concentric billowing black-smoke cylinders surrounding the player (7.5m, 15.5m, 27m, 44m)
+        const float shellRadii[4]  = {  7.5f,  15.5f,  27.0f,  44.0f };
+        const float shellUSpd[4]   = {  0.075f, -0.055f, 0.040f, -0.028f };
+        const float shellVSpd[4]   = { -0.22f, -0.18f, -0.24f, -0.15f };
+        const float shellAlpha[4]  = {  64.0f, 118.0f, 156.0f, 188.0f };
+        const BYTE  shellRgb[4][3] = { { 26, 29, 36 }, { 18, 20, 26 }, { 13, 15, 20 }, { 9, 10, 14 } };
+
+        for (int s = 0; s < 4; ++s) {
+            float aBotF = shellAlpha[s] * 1.12f * density;
+            float aMidF = shellAlpha[s] * density;
+            if (aBotF > 235.0f) aBotF = 235.0f;
+            if (aMidF > 220.0f) aMidF = 220.0f;
             Draw3DCylinderLayer(
                 dev, st.px, st.py, shellRadii[s],
-                st.pz - 12.0f, st.pz + 14.0f, st.pz + 42.0f, 36,
-                4.0f + (float)s * 2.0f, 1.5f,
-                animSec * shellSpeed[s], animSec * (0.04f + 0.015f * (float)s),
-                D3DCOLOR_ARGB(aBot, 108, 34, 186),
-                D3DCOLOR_ARGB(aMid, 82, 24, 154),
-                D3DCOLOR_ARGB(0, 48, 16, 102)
+                st.pz - 14.0f, st.pz + 18.0f, st.pz + 54.0f, 36,
+                4.0f + (float)s * 2.2f, 2.0f,
+                animSec * shellUSpd[s], animSec * shellVSpd[s],
+                D3DCOLOR_ARGB((BYTE)aBotF, shellRgb[s][0], shellRgb[s][1], shellRgb[s][2]),
+                D3DCOLOR_ARGB((BYTE)aMidF, shellRgb[s][0], shellRgb[s][1], shellRgb[s][2]),
+                D3DCOLOR_ARGB(0,           shellRgb[s][0], shellRgb[s][1], shellRgb[s][2])
             );
+        }
+
+        // Overhead rolling dark-smoke canopy when inside the gas (fills sky view cleanly)
+        if (st.inStorm || distOutside > -8.0f) {
+            float skyD = st.inStorm ? density : ((distOutside + 8.0f) / 14.0f) * 0.65f;
+            if (skyD > 1.0f) skyD = 1.0f;
+            if (skyD > 0.05f) {
+                Draw3DStormOverheadDisc(
+                    dev, st.px, st.py, 58.0f, st.pz + 19.0f, 36,
+                    animSec * 0.035f, -animSec * 0.18f,
+                    D3DCOLOR_ARGB((BYTE)(162.0f * skyD), 12, 14, 18),
+                    D3DCOLOR_ARGB(0, 8, 9, 13)
+                );
+            }
         }
     }
 
@@ -1474,14 +1607,14 @@ static void DrawSafeZoneAndBusOnMapRect(
     float scNxtY = toScreenY(st.nxtY);
     float scNxtR = st.nxtR * scaleAvg;
 
-    // 1. Subtle storm exterior tint (rectangular maps M/N use scissor-clipped storm ring; circular radar skips outer box bleed!)
+    // 1. Dark-smoke storm exterior tint (rectangular maps M/N use scissor-clipped storm ring; circular radar skips outer box bleed!)
     if (!clipCircle) {
-        DrawStormExteriorRing(dev, scCurX, scCurY, scCurR, (mapW + mapH) * 1.1f, D3DCOLOR_ARGB(62, 125, 32, 195), 64);
+        DrawStormExteriorRing(dev, scCurX, scCurY, scCurR, (mapW + mapH) * 1.1f, D3DCOLOR_ARGB(108, 12, 14, 20), 64);
     }
 
-    // 2. Current Safe Zone solid glowing ring
+    // 2. Current Safe Zone solid glowing ring (crisp cyan while waiting, intense crimson-amber while closing)
     bool isShrinking = (strcmp(st.phaseState, "SHRINKING") == 0 || strcmp(st.phaseState, "FINAL_CLOSING") == 0);
-    DWORD curColor = isShrinking ? D3DCOLOR_ARGB(240, 210, 95, 255) : D3DCOLOR_ARGB(240, 70, 220, 255);
+    DWORD curColor = isShrinking ? D3DCOLOR_ARGB(245, 255, 92, 72) : D3DCOLOR_ARGB(240, 70, 220, 255);
     DrawCircleSolidClipped(dev, scCurX, scCurY, scCurR, drawFullStyle ? 2.4f : 1.7f, curColor, 72,
         clipCircle, clipCx, clipCy, clipR);
 
@@ -1600,14 +1733,18 @@ static inline void RenderBattleRoyaleOverlay(IDirect3DDevice9* dev, bool allowLo
     float smoothR = st.prevCurR + (st.curR - st.prevCurR) * alpha;
     float animSec = (float)(now % 60000) * 0.001f;
 
-    // 1. Subtle radial atmospheric mist vignette ONLY when exposed inside the gas (coupled with 3D world mist!)
-    if (st.inStorm && !st.onboardBus && s_stormVignetteTex) {
-        float expRamp = 0.55f + (st.exposureSec / 30.0f);
+    // 1. Dense billowing black-smoke screen immersion when approaching (<18m) or inside the gas (coupled with 3D world black smoke!)
+    float distOutside2D = sqrtf((st.px - smoothX) * (st.px - smoothX) + (st.py - smoothY) * (st.py - smoothY)) - smoothR;
+    if (!st.onboardBus && (st.inStorm || distOutside2D > -18.0f)) {
+        float enterFrac = (distOutside2D + 18.0f) / 34.0f;
+        if (enterFrac < 0.0f) enterFrac = 0.0f;
+        if (enterFrac > 1.0f) enterFrac = 1.0f;
+        if (st.inStorm && enterFrac < 0.65f) enterFrac = 0.65f;
+        float expRamp = 0.72f + (st.exposureSec / 28.0f);
         if (expRamp > 1.0f) expRamp = 1.0f;
-        float breath = 0.86f + 0.14f * sinf(animSec * 3.2f);
-        BYTE vigA = (BYTE)(115.0f * expRamp * breath);
-        DWORD vigCol = D3DCOLOR_ARGB(vigA, 255, 255, 255);
-        dev->SetTexture(0, s_stormVignetteTex);
+        float breath = 0.90f + 0.10f * sinf(animSec * 2.6f);
+        float intensity = enterFrac * expRamp * breath;
+
         dev->SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_MODULATE);
         dev->SetTextureStageState(0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
         dev->SetTextureStageState(0, D3DTSS_COLORARG2, D3DTA_DIFFUSE);
@@ -1617,13 +1754,40 @@ static inline void RenderBattleRoyaleOverlay(IDirect3DDevice9* dev, bool allowLo
         dev->SetSamplerState(0, D3DSAMP_MINFILTER, D3DTEXF_LINEAR);
         dev->SetSamplerState(0, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR);
         dev->SetFVF(BR_FVF_TEX);
-        Vertex2DTex fv[4] = {
-            { 0.0f, 0.0f, 0.0f, 1.0f, vigCol, 0.0f, 0.0f },
-            { W,    0.0f, 0.0f, 1.0f, vigCol, 1.0f, 0.0f },
-            { 0.0f, H,    0.0f, 1.0f, vigCol, 0.0f, 1.0f },
-            { W,    H,    0.0f, 1.0f, vigCol, 1.0f, 1.0f }
-        };
-        dev->DrawPrimitiveUP(D3DPT_TRIANGLESTRIP, 2, fv, sizeof(Vertex2DTex));
+
+        // Pass A: radial obsidian-smoke edge vignette (keeps center sightline readable for combat)
+        if (s_stormVignetteTex) {
+            BYTE vigA = (BYTE)(178.0f * intensity);
+            DWORD vigCol = D3DCOLOR_ARGB(vigA, 255, 255, 255);
+            dev->SetTexture(0, s_stormVignetteTex);
+            dev->SetSamplerState(0, D3DSAMP_ADDRESSU, D3DTADDRESS_CLAMP);
+            dev->SetSamplerState(0, D3DSAMP_ADDRESSV, D3DTADDRESS_CLAMP);
+            Vertex2DTex fv[4] = {
+                { 0.0f, 0.0f, 0.0f, 1.0f, vigCol, 0.0f, 0.0f },
+                { W,    0.0f, 0.0f, 1.0f, vigCol, 1.0f, 0.0f },
+                { 0.0f, H,    0.0f, 1.0f, vigCol, 0.0f, 1.0f },
+                { W,    H,    0.0f, 1.0f, vigCol, 1.0f, 1.0f }
+            };
+            dev->DrawPrimitiveUP(D3DPT_TRIANGLESTRIP, 2, fv, sizeof(Vertex2DTex));
+        }
+
+        // Pass B: animated upward-rising billowing black smoke wisps across the viewport (official shiftspeedY = -0.20)
+        if (s_stormWallTex && st.inStorm) {
+            BYTE wispA = (BYTE)(72.0f * intensity);
+            DWORD wispCol = D3DCOLOR_ARGB(wispA, 14, 16, 22);
+            float uOff = animSec * 0.045f;
+            float vOff = -animSec * 0.20f;
+            dev->SetTexture(0, s_stormWallTex);
+            dev->SetSamplerState(0, D3DSAMP_ADDRESSU, D3DTADDRESS_WRAP);
+            dev->SetSamplerState(0, D3DSAMP_ADDRESSV, D3DTADDRESS_WRAP);
+            Vertex2DTex wv[4] = {
+                { 0.0f, 0.0f, 0.0f, 1.0f, wispCol, uOff,        vOff        },
+                { W,    0.0f, 0.0f, 1.0f, wispCol, uOff + 2.4f, vOff        },
+                { 0.0f, H,    0.0f, 1.0f, wispCol, uOff,        vOff + 1.8f },
+                { W,    H,    0.0f, 1.0f, wispCol, uOff + 2.4f, vOff + 1.8f }
+            };
+            dev->DrawPrimitiveUP(D3DPT_TRIANGLESTRIP, 2, wv, sizeof(Vertex2DTex));
+        }
         dev->SetTexture(0, nullptr);
         dev->SetFVF(BR_FVF);
     }

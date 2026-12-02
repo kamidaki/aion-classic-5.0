@@ -412,8 +412,8 @@ static bool BrHandleLobbyHudPacket(const BYTE* p, const BYTE* end) {
     const int      modeCount  = (int)p[10];
     p += 11;
 
-    BrOnServerActivated();
     BrApplyServerCapabilities(brFlags);
+    BrOnServerActivated();
     BrApplyChatInputLock((brFlags & 0x04) != 0);
 
     DWORD now = GetTickCount();

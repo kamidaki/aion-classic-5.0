@@ -443,7 +443,47 @@ static void BrReflowStartBar(void* dlg) {
             if (curX < 2.0 * scale) curX = 2.0 * scale;
         }
     } else {
-        // GameForge / Remake: keep visible icons (excluding default_quna), packed right-to-left with live UI scale!
+        // GameForge / Remake: restore BR-hidden icons (Global Auction House, Siel's Anvil, etc.)
+        // as BOTH visible AND enabled (Game.dll FUN_180321dd0 only toggles bit 1 VISIBLE and never
+        // re-sets bit 2 ENABLED after Battle Royale cleared it!), while keeping default_quna hidden.
+        static const char* const kStdAlwaysActive[] = {
+            "default_game_menu",
+            "default_aionlook",
+            "default_devapass",
+            "default_exchange",
+            "default_highcraft"
+        };
+        for (size_t i = 0; i < sizeof(kStdAlwaysActive) / sizeof(kStdAlwaysActive[0]); ++i) {
+            void* btn = BrUiFindChild(dlg, kStdAlwaysActive[i]);
+            if (btn) {
+                BrUiSetVisible(btn, true);
+                BrUiSetEnabled(btn, true);
+            }
+        }
+        static const char* const kStdReenableOnly[] = {
+            "user_01",
+            "user_02",
+            "user_03",
+            "etc_indun",
+            "etc_indun_reg",
+            "etc_indun_wait",
+            "etc_gatha",
+            "etc_poll",
+            "etc_dice",
+            "etc_party_search",
+            "etc_dailyquest",
+            "etc_missionAchv",
+            "etc_attendance",
+            "prophet_button"
+        };
+        for (size_t i = 0; i < sizeof(kStdReenableOnly) / sizeof(kStdReenableOnly[0]); ++i) {
+            void* btn = BrUiFindChild(dlg, kStdReenableOnly[i]);
+            if (btn) {
+                BrUiSetEnabled(btn, true);
+            }
+        }
+
+        // Pack visible icons right-to-left with live UI scale (excluding default_quna)
         static const char* const kStdOrder[] = {
             "default_game_menu",
             "default_aionlook",
@@ -458,6 +498,7 @@ static void BrReflowStartBar(void* dlg) {
             void* btn = BrUiFindChild(dlg, kStdOrder[i]);
             if (!btn) continue;
             if (!BrUiIsVisible(btn)) continue;
+            BrUiSetEnabled(btn, true);
             BrUiRectD r;
             if (BrUiGetFrame(btn, &r)) {
                 r.x = curX;
@@ -690,6 +731,8 @@ static void BrApplyChatInputLock(bool lockChat) {
         BrSetChildListVisibility(dlg, kChatChildren, sizeof(kChatChildren) / sizeof(kChatChildren[0]), !lockChat);
         if (lockChat) {
             BrUiSetVisible(dlg, false);
+        } else {
+            BrUiSetEnabled(dlg, true);
         }
     } __except (EXCEPTION_EXECUTE_HANDLER) {}
 }
@@ -766,6 +809,8 @@ static void __fastcall HookBrChatInputOnInit(BYTE* dlg) {
     if (s_origChatInputOnInit) s_origChatInputOnInit(dlg);
     if (BrIsServerActive() && InterlockedCompareExchange(&s_brDisableChatInput, 0, 0) != 0) {
         BrApplyChatInputLock(true);
+    } else {
+        BrApplyChatInputLock(false);
     }
 }
 

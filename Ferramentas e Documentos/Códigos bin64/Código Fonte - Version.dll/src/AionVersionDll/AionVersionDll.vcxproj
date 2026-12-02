@@ -231,6 +231,7 @@
     <ClInclude Include="battle-royale\br_module.h" />
     <ClInclude Include="battle-royale\hud\aion_today_fix.h" />
     <ClInclude Include="battle-royale\hud\battleroyale_hud.h" />
+    <ClInclude Include="battle-royale\hud\br_black_smoke_tex.h" />
     <ClInclude Include="battle-royale\hud\br_ui_cleanup.h" />
     <ClInclude Include="battle-royale\restrictions\br_packet_suppress.h" />
     <ClInclude Include="battle-royale\restrictions\br_restrictions_fix.h" />

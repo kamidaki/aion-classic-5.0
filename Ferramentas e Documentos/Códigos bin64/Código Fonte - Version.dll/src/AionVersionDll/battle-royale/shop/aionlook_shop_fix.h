@@ -461,12 +461,11 @@ static bool AionLookOnServerPacket(const BYTE* body, int length) {
 
     // ONLY activate full Battle Royale restrictions when bit 0x08 (BR full restrictions) is set!
     // GameForge & Remake send capFlags = 0x31 (FreeFly 0x01 | Unified AionLook 0x10 | L10n Sync 0x20).
-    if (brCapFlags & 0x08) {
-        BrOnServerActivated();
-    }
     BrApplyServerCapabilities(brCapFlags);
     if (brCapFlags & 0x08) {
+        BrOnServerActivated();
         BrApplyUiCleanupNow();
+        BrApplyChatInputLock((brCapFlags & 0x04) != 0);
     } else {
         GlobalApplyUiCleanupNow();
     }

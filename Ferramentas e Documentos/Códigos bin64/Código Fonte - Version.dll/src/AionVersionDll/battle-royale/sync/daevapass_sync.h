@@ -146,6 +146,13 @@ static bool DaevaPassOnServerPacket(const BYTE* body, int length) {
         const uint16_t seasonCount = *(const uint16_t*)p;
         p += 2;
         if (seasonCount > 0) {
+            // Clear stale Daeva Pass string overrides ONCE at the start of a sync batch (seasons packet),
+            // never on subsequent multi-chunk mission packets so earlier chunks keep their localized titles/descriptions!
+            AcquireSRWLockExclusive(&s_brSyncDataLock);
+            BrSyncEnsureTables();
+            DpClearStringOverridesLocked();
+            ReleaseSRWLockExclusive(&s_brSyncDataLock);
+
             // Expire all static seasons first (eliminates Return Pass 42004 & Novice Pass 32002 in client memory)
             uint32_t allSeasonsCount = 0;
             BYTE* allSeasonsBase = DpResolveTableData(s_dpSeasonTablePtr, &allSeasonsCount);
@@ -241,7 +248,6 @@ static bool DaevaPassOnServerPacket(const BYTE* body, int length) {
         if (missionCount > 0) {
             AcquireSRWLockExclusive(&s_brSyncDataLock);
             BrSyncEnsureTables();
-            DpClearStringOverridesLocked();
             for (uint16_t i = 0; i < missionCount; ++i) {
                 if (p + 17 > end) break;
                 const uint32_t eventId     = *(const uint32_t*)(p + 0);
