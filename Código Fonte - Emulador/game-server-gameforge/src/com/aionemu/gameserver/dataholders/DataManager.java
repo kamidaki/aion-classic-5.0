@@ -26,10 +26,10 @@ public final class DataManager {
 	public static AssemblyItemsData ASSEMBLY_ITEM_DATA;
 	public static AutoGroupData AUTO_GROUP;
 	public static BaseData BASE_DATA;
-	public static BattlePassSeasonData BATTLE_PASS_DATA;
-	public static BattlePassQuestData BATTLE_PASS_QUEST_DATA;
-	public static BattlePassRewardData BATTLE_PASS_REWARD_DATA;
-	public static BattlePassActionData BATTLE_PASS_ACTION_DATA;
+	public static BattlePassData BATTLE_PASS_DATA;
+	public static AionLookShopData AION_LOOK_SHOP_DATA;
+	public static com.aionemu.gameserver.services.shop.CosmeticExclusivityIndex EXCLUSIVITY_INDEX =
+		com.aionemu.gameserver.services.shop.CosmeticExclusivityIndex.EMPTY;
 	public static BindPointData BIND_POINT_DATA;
 	public static ChestData CHEST_DATA;
 	public static CosmeticItemsData COSMETIC_ITEMS_DATA;
@@ -192,9 +192,7 @@ public final class DataManager {
 		FLY_PATH = data.flyPath;
 		WINDSTREAM_DATA = data.windstreamsData;
 		BATTLE_PASS_DATA = data.battlePassData;
-		BATTLE_PASS_QUEST_DATA = data.battlePassQuestData;
-		BATTLE_PASS_REWARD_DATA = data.battlePassRewardData;
-		BATTLE_PASS_ACTION_DATA = data.battlePassActionData;
+		AION_LOOK_SHOP_DATA = data.aionLookShopData;
 		ASSEMBLED_NPC_DATA = data.assembledNpcData;
 		COSMETIC_ITEMS_DATA = data.cosmeticItemsData;
 		SPAWNS_DATA = data.spawnsData;
@@ -240,6 +238,16 @@ public final class DataManager {
 
 		// subsequent data processing (must be called after initializing DataManager fields)
 		ITEM_DATA.cleanup();
+		if (BATTLE_PASS_DATA != null) {
+			BATTLE_PASS_DATA.linkAndValidate(ITEM_DATA);
+		}
+		if (AION_LOOK_SHOP_DATA != null) {
+			AION_LOOK_SHOP_DATA.linkAndValidate(ITEM_DATA);
+		}
+		int exclMonths = (AION_LOOK_SHOP_DATA != null && AION_LOOK_SHOP_DATA.getRotation() != null)
+			? AION_LOOK_SHOP_DATA.getRotation().getDaevaPassExclusivityMonths()
+			: (BATTLE_PASS_DATA != null ? BATTLE_PASS_DATA.getPolicy().getExclusivityMonths() : 3);
+		EXCLUSIVITY_INDEX = com.aionemu.gameserver.services.shop.CosmeticExclusivityIndex.build(BATTLE_PASS_DATA, exclMonths);
 		Collection<NpcTemplate> npcTemplates = NPC_DATA.getNpcData();
 		GLOBAL_DROP_DATA.processRules(npcTemplates);
 		TRADE_LIST_DATA.validateBuyLists(npcTemplates);

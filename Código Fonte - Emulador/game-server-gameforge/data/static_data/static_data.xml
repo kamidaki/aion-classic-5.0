@@ -154,8 +154,6 @@
 	<import file="zones" singleRootTag="true" />
 	<import file="skills/alias_locations.xml" />
 	<import file="skills/signet_data_templates.xml" />
-	<import file="battle_pass/battlepass_season.xml" />
-	<import file="battle_pass/battlepass_quests.xml" />
-	<import file="battle_pass/battlepass_reward.xml" />
-	<import file="battle_pass/battlepass_actions.xml" />
+	<import file="battle_pass" singleRootTag="true" />
+	<import file="aion_look_shop" singleRootTag="true" />
 </static_data>

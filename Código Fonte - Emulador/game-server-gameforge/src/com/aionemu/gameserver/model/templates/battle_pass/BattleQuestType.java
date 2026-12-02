@@ -1,11 +1,16 @@
 package com.aionemu.gameserver.model.templates.battle_pass;
 
+import javax.xml.bind.annotation.XmlEnum;
+import javax.xml.bind.annotation.XmlType;
+
+@XmlType(name = "BattleQuestType")
+@XmlEnum
 public enum BattleQuestType {
 	DAILY(1),
 	WEEKLY(2),
 	SEASON(3);
 
-	private int value;
+	private final int value;
 
 	BattleQuestType(int value) {
 		this.value = value;
@@ -15,9 +20,16 @@ public enum BattleQuestType {
 		return value;
 	}
 
+	public int getClientPeriod() {
+		return value;
+	}
+
 	public static BattleQuestType getAchievementTypeByString(String fieldName) {
+		if (fieldName == null) {
+			return null;
+		}
 		for (BattleQuestType at : values()) {
-			if (at.toString().equals(fieldName)) {
+			if (at.name().equalsIgnoreCase(fieldName.trim())) {
 				return at;
 			}
 		}

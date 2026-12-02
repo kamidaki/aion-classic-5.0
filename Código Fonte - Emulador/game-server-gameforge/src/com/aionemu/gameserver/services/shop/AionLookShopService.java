@@ -1,18 +1,21 @@
 package com.aionemu.gameserver.services.shop;
 
+import java.time.Clock;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
 import java.util.concurrent.ScheduledFuture;
+import java.util.function.BiConsumer;
+import java.util.function.ToIntFunction;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.aionemu.gameserver.configs.main.CustomConfig;
+import com.aionemu.gameserver.dataholders.AionLookShopData;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.ChatType;
 import com.aionemu.gameserver.model.Gender;
@@ -20,22 +23,31 @@ import com.aionemu.gameserver.model.PlayerClass;
 import com.aionemu.gameserver.model.Race;
 import com.aionemu.gameserver.model.gameobjects.LetterType;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
+import com.aionemu.gameserver.model.templates.aion_look_shop.AionLookCategoryTemplate;
+import com.aionemu.gameserver.model.templates.aion_look_shop.AionLookRotationTemplate;
 import com.aionemu.gameserver.model.templates.item.ItemTemplate;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_AIONLOOK_SHOP_LIST;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_MESSAGE;
 import com.aionemu.gameserver.services.item.ItemService;
-import com.aionemu.gameserver.services.l10n.ClientL10n;
 import com.aionemu.gameserver.services.mail.SystemMailService;
+import com.aionemu.gameserver.services.player.BattlePassSeasonCalendar;
+import com.aionemu.gameserver.services.player.BattlePassSeasonCalendar.ShopCycleWindow;
 import com.aionemu.gameserver.services.player.QunaService;
-import com.aionemu.gameserver.services.shop.AionLookGoods.ShopSubType;
-import com.aionemu.gameserver.services.sync.ClientTemplateSyncService;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 import com.aionemu.gameserver.world.World;
 
 /**
- * Unified database-backed Aion Look (SHIFT+R -> SHOP) catalog & 12-hour rotation service.
- * Identical catalog, tabs, prices, race/gender/class rules and 12h rotation across all GameServers.
+ * Unified Static-Data Aion Look Shop (SHIFT+R -> SHOP) catalog & deterministic rotation service.
+ * <ul>
+ *   <li>Single Source of Truth: categories, rotation schedule, and all shop goods load strictly from
+ *       {@code /data/static_data/aion_look_shop/} — ZERO database catalog/rotation tables.</li>
+ *   <li>Deterministic 12-hour rotation anchored in {@code America/Sao_Paulo}.</li>
+ *   <li>Dynamic 3-month exclusivity enforcement via {@link CosmeticExclusivityIndex} against
+ *       {@code /data/static_data/battle_pass/} in BOTH catalog filtering AND purchase validation.</li>
+ *   <li>100% identical class across GameForge, Remake, and Battle Royale (server-specific capability
+ *       flags and template sync callbacks are injected at boot).</li>
+ * </ul>
  */
 public final class AionLookShopService {
 
@@ -48,11 +60,16 @@ public final class AionLookShopService {
 
 	public record PurchaseOrder(int goodsId, int quantity) {}
 
+	private volatile Clock clock = Clock.system(BattlePassSeasonCalendar.DEFAULT_ZONE);
+	private volatile ToIntFunction<Player> capabilityFlagsProvider = AionLookShopService::defaultCapabilityFlags;
+	private volatile BiConsumer<Player, List<Integer>> templateSyncCallback = null;
+
 	private volatile List<AionLookGoods> fullCatalog = Collections.emptyList();
 	private volatile Map<Integer, AionLookGoods> goodsById = Collections.emptyMap();
-	private volatile long currentCycleIndex = -1L;
-	private volatile long currentCycleStartMs = 0L;
-	private volatile long currentSeed = 0L;
+	private volatile List<AionLookCategoryTemplate> categories = Collections.emptyList();
+	private volatile AionLookRotationTemplate rotationConfig = new AionLookRotationTemplate();
+	private volatile CosmeticExclusivityIndex exclusivityIndex = CosmeticExclusivityIndex.EMPTY;
+	private volatile ShopCycleWindow activeCycle;
 	private ScheduledFuture<?> maintenanceTask;
 
 	private AionLookShopService() {
@@ -62,19 +79,53 @@ public final class AionLookShopService {
 		return INSTANCE;
 	}
 
+	public void setClock(Clock clock) {
+		this.clock = clock != null ? clock : Clock.system(BattlePassSeasonCalendar.DEFAULT_ZONE);
+	}
+
+	public void configureRuntimeHooks(
+		ToIntFunction<Player> capabilityFlagsProvider,
+		BiConsumer<Player, List<Integer>> templateSyncCallback
+	) {
+		if (capabilityFlagsProvider != null) {
+			this.capabilityFlagsProvider = capabilityFlagsProvider;
+		}
+		if (templateSyncCallback != null) {
+			this.templateSyncCallback = templateSyncCallback;
+		}
+	}
+
 	public synchronized void start() {
-		AionLookShopDAO.ensureTables();
-		refreshCatalogAndRotation(false);
+		AionLookShopData shopData = DataManager.AION_LOOK_SHOP_DATA;
+		if (shopData == null) {
+			log.error("[AionLookShop] DataManager.AION_LOOK_SHOP_DATA is null — check /data/static_data/aion_look_shop/");
+			return;
+		}
+		loadFromStaticData(shopData, DataManager.EXCLUSIVITY_INDEX);
+		refreshRotation(false);
+
 		if (maintenanceTask != null) {
 			maintenanceTask.cancel(false);
 		}
 		maintenanceTask = ThreadPoolManager.getInstance().scheduleAtFixedRate(
-			() -> refreshCatalogAndRotation(true), TICK_INTERVAL_MS, TICK_INTERVAL_MS);
-		log.info("[AionLookShop] Started: {} DB items loaded, rotation={}h (skins={}, candies={}, pets={})",
-			fullCatalog.size(), CustomConfig.AIONLOOK_SHOP_ROTATION_HOURS,
-			CustomConfig.AIONLOOK_SHOP_SKINS_PER_ROTATION,
-			CustomConfig.AIONLOOK_SHOP_CANDIES_PER_ROTATION,
-			CustomConfig.AIONLOOK_SHOP_PETS_PER_ROTATION);
+			() -> refreshRotation(true), TICK_INTERVAL_MS, TICK_INTERVAL_MS);
+
+		log.info("[AionLookShop] Started from static_data: {} items across {} categories, rotation={}h ({}), exclusivity={}m ({} tracked cosmetics).",
+			fullCatalog.size(), categories.size(), rotationConfig.getHours(), rotationConfig.getZoneId(),
+			rotationConfig.getDaevaPassExclusivityMonths(), exclusivityIndex.getTrackedItemCount());
+	}
+
+	public synchronized void loadFromStaticData(AionLookShopData shopData, CosmeticExclusivityIndex exclusivity) {
+		this.rotationConfig = shopData.getRotation() != null ? shopData.getRotation() : new AionLookRotationTemplate();
+		this.categories = shopData.getCategories();
+		this.fullCatalog = shopData.getAllGoods();
+		Map<Integer, AionLookGoods> byId = new HashMap<>(this.fullCatalog.size() * 2);
+		for (AionLookGoods g : this.fullCatalog) {
+			byId.put(g.getId(), g);
+		}
+		this.goodsById = Collections.unmodifiableMap(byId);
+		this.exclusivityIndex = exclusivity != null ? exclusivity : CosmeticExclusivityIndex.EMPTY;
+		this.clock = Clock.system(this.rotationConfig.getZoneId());
 	}
 
 	public synchronized void stop() {
@@ -84,146 +135,111 @@ public final class AionLookShopService {
 		}
 	}
 
-	public long getRotationPeriodMs() {
-		return Math.max(1, CustomConfig.AIONLOOK_SHOP_ROTATION_HOURS) * 3_600_000L;
-	}
-
 	public int getRotationEndEpochSec() {
-		long endMs = currentCycleStartMs + getRotationPeriodMs();
-		return (int) Math.max(0L, endMs / 1000L);
+		ShopCycleWindow cycle = this.activeCycle;
+		if (cycle == null) {
+			cycle = computeCurrentCycle();
+		}
+		return cycle.cycleEndEpochSec();
 	}
 
-	public synchronized void refreshCatalogAndRotation(boolean broadcastOnRotate) {
-		long now = System.currentTimeMillis();
-		long periodMs = getRotationPeriodMs();
-		long targetCycle = now / periodMs;
+	public int getCurrentMonth() {
+		ShopCycleWindow cycle = this.activeCycle;
+		return cycle != null ? cycle.currentMonth() : computeCurrentCycle().currentMonth();
+	}
 
-		if (currentCycleIndex < 0) {
-			AionLookShopDAO.RotationState saved = AionLookShopDAO.loadRotationState();
-			if (saved != null && saved.cycleIndex() == targetCycle) {
-				currentCycleIndex = saved.cycleIndex();
-				currentCycleStartMs = saved.cycleStartMs();
-				currentSeed = saved.seed();
-			}
-		}
+	public ShopCycleWindow computeCurrentCycle() {
+		ZoneId tz = rotationConfig.getZoneId();
+		return BattlePassSeasonCalendar.activeShopCycle(clock, tz, rotationConfig.getHours());
+	}
 
-		boolean rotated = false;
-		if (currentCycleIndex != targetCycle) {
-			currentCycleIndex = targetCycle;
-			currentCycleStartMs = targetCycle * periodMs;
-			currentSeed = deriveSeed(targetCycle);
-			AionLookShopDAO.saveRotationState(currentCycleIndex, currentCycleStartMs, currentSeed);
-			rotated = true;
-			log.info("[AionLookShop] Rotated Aion Look Shop to 12h cycle #{} (seed={})", currentCycleIndex, currentSeed);
-		}
+	public synchronized void refreshRotation(boolean broadcastOnRotate) {
+		ShopCycleWindow next = computeCurrentCycle();
+		boolean rotated = (activeCycle == null || activeCycle.cycleIndex() != next.cycleIndex()
+			|| activeCycle.currentMonth() != next.currentMonth());
+		this.activeCycle = next;
 
-		List<AionLookGoods> raw = AionLookShopDAO.loadVisibleGoods();
-		applyCatalog(raw, currentSeed);
-
-		if (rotated && broadcastOnRotate) {
-			for (Player p : World.getInstance().getAllPlayers()) {
-				if (p != null && p.isOnline() && p.isSpawned()) {
-					sendShopCatalog(p);
+		if (rotated) {
+			log.info("[AionLookShop] Active rotation cycle #{} (month={}, seed={}, tz={})",
+				next.cycleIndex(), next.currentMonth(), next.seed(), rotationConfig.getZoneId());
+			if (broadcastOnRotate) {
+				for (Player p : World.getInstance().getAllPlayers()) {
+					if (p != null && p.isOnline() && p.isSpawned()) {
+						sendShopCatalog(p);
+					}
 				}
 			}
 		}
 	}
 
-	private static final java.util.regex.Pattern EXCLUDED_KEYWORDS = java.util.regex.Pattern.compile(
-		"(test|teste|event|evento|special|especial)", java.util.regex.Pattern.CASE_INSENSITIVE);
-
-	private static boolean hasExcludedKeyword(String text) {
-		return text != null && !text.isEmpty() && EXCLUDED_KEYWORDS.matcher(text).find();
-	}
-
-	public synchronized void applyCatalog(List<AionLookGoods> rawGoods, long seed) {
-		List<AionLookGoods> validated = new ArrayList<>();
-		Map<Integer, AionLookGoods> byId = new HashMap<>();
-
-		for (AionLookGoods g : rawGoods) {
-			if (!g.isVisible() || g.getItemId() <= 0 || g.getPrice() <= 0) {
-				continue;
-			}
-			if (hasExcludedKeyword(g.getDisplayName())) {
-				continue;
-			}
-			if (DataManager.ITEM_DATA != null) {
-				ItemTemplate tpl = DataManager.ITEM_DATA.getItemTemplate(g.getItemId());
-				if (tpl == null) {
-					continue;
-				}
-				if (hasExcludedKeyword(tpl.getName(true)) || hasExcludedKeyword(tpl.getName(false))) {
-					continue;
-				}
-			}
-			validated.add(g);
-			byId.put(g.getId(), g);
-		}
-
-		this.fullCatalog = Collections.unmodifiableList(validated);
-		this.goodsById = Collections.unmodifiableMap(byId);
-		this.currentSeed = seed;
-	}
-
-	private static List<AionLookGoods> selectRotated(List<AionLookGoods> pool, int limit, long seed) {
-		if (pool == null || pool.isEmpty() || limit <= 0) {
-			return Collections.emptyList();
-		}
-		if (pool.size() <= limit) {
-			return new ArrayList<>(pool);
-		}
-		List<AionLookGoods> copy = new ArrayList<>(pool);
-		Collections.shuffle(copy, new Random(seed));
-		return new ArrayList<>(copy.subList(0, limit));
+	/**
+	 * Returns {@code true} if the item is currently blocked by the dynamic 3-month Daeva Pass exclusivity rule.
+	 */
+	public boolean isBlockedByDaevaPassExclusivity(int itemId, int currentMonth) {
+		int months = rotationConfig.getDaevaPassExclusivityMonths();
+		return exclusivityIndex.isLocked(itemId, currentMonth, months);
 	}
 
 	public List<AionLookGoods> getActiveCatalogFor(Race race, Gender gender, PlayerClass playerClass) {
+		ShopCycleWindow cycle = this.activeCycle != null ? this.activeCycle : computeCurrentCycle();
+		return getActiveCatalogFor(race, gender, playerClass, cycle);
+	}
+
+	public List<AionLookGoods> getActiveCatalogFor(Race race, Gender gender, PlayerClass playerClass, ShopCycleWindow cycle) {
 		List<AionLookGoods> catalog = this.fullCatalog;
-		if (catalog == null || catalog.isEmpty() || race == null || gender == null) {
+		if (catalog == null || catalog.isEmpty() || race == null || gender == null || cycle == null) {
 			return Collections.emptyList();
 		}
 
-		EnumMap<ShopSubType, List<AionLookGoods>> byType = new EnumMap<>(ShopSubType.class);
-		for (ShopSubType st : ShopSubType.values()) {
-			byType.put(st, new ArrayList<>());
+		final int currentMonth = cycle.currentMonth();
+		final long seed = cycle.seed();
+		final long rgHash = bucketKey(race, gender).hashCode();
+		final long rgcHash = (bucketKey(race, gender) + ":" + (playerClass == null ? "ALL" : playerClass.name())).hashCode();
+
+		Map<Integer, List<AionLookGoods>> byCategory = new HashMap<>(categories.size() * 2);
+		for (AionLookCategoryTemplate cat : categories) {
+			byCategory.put(cat.getId(), new ArrayList<>());
 		}
 
 		for (AionLookGoods g : catalog) {
+			if (isBlockedByDaevaPassExclusivity(g.getItemId(), currentMonth)) {
+				continue;
+			}
+			List<AionLookGoods> bucket = byCategory.get(g.getCategory());
+			if (bucket == null) {
+				continue;
+			}
 			ItemTemplate tpl = DataManager.ITEM_DATA != null ? DataManager.ITEM_DATA.getItemTemplate(g.getItemId()) : null;
 			if (g.isUsableBy(race, gender, playerClass, tpl)) {
-				byType.get(g.getSubType()).add(g);
+				bucket.add(g);
 			}
 		}
 
-		long seed = this.currentSeed;
-		long rgHash = bucketKey(race, gender).hashCode();
-		long rgcHash = (bucketKey(race, gender) + ":" + (playerClass == null ? "ALL" : playerClass.name())).hashCode();
-
 		List<AionLookGoods> active = new ArrayList<>();
-		active.addAll(selectRotated(byType.get(ShopSubType.SKIN), CustomConfig.AIONLOOK_SHOP_SKINS_PER_ROTATION, seed ^ rgcHash ^ 0x1111L));
-		active.addAll(byType.get(ShopSubType.STIGMA));
-		active.addAll(selectRotated(byType.get(ShopSubType.CANDY), CustomConfig.AIONLOOK_SHOP_CANDIES_PER_ROTATION, seed ^ rgHash ^ 0x3333L));
-		active.addAll(selectRotated(byType.get(ShopSubType.PET), CustomConfig.AIONLOOK_SHOP_PETS_PER_ROTATION, seed ^ rgHash ^ 0x5555L));
-		active.addAll(byType.get(ShopSubType.FOOD));
-		active.addAll(byType.get(ShopSubType.SCROLL));
+		for (AionLookCategoryTemplate cat : categories) {
+			List<AionLookGoods> pool = byCategory.getOrDefault(cat.getId(), Collections.emptyList());
+			if (cat.isRotating() && cat.getPerRotation() > 0) {
+				long bucketHash = cat.isFilterByClass() ? rgcHash : rgHash;
+				active.addAll(selectRotated(pool, cat.getPerRotation(), seed ^ bucketHash ^ (long) cat.getSeedSalt()));
+			} else {
+				active.addAll(pool);
+			}
+		}
 		return active;
 	}
 
 	public List<AionLookGoods> getActiveCatalogFor(Player player) {
-		if (player == null) return Collections.emptyList();
+		if (player == null) {
+			return Collections.emptyList();
+		}
 		return getActiveCatalogFor(player.getRace(), player.getGender(), player.getPlayerClass());
 	}
 
-	/**
-	 * Sends the unified DB Aion Look Shop catalog + non-BR server capability flags
-	 * (bit 0 = FreeFly, bit 4 = DB Aion Look Shop, bit 5 = Template L10n Sync).
-	 */
 	public void sendShopCatalog(Player player) {
-		if (player == null || !player.isOnline()) return;
-
-		int capFlags = 0x10 | 0x20; // DB Aion Look Shop + Template L10n Sync
-		if (CustomConfig.FREE_FLY_EVERYWHERE) capFlags |= 0x01;
-
+		if (player == null || !player.isOnline()) {
+			return;
+		}
+		int capFlags = capabilityFlagsProvider.applyAsInt(player);
 		List<AionLookGoods> items = getActiveCatalogFor(player);
 		int rotationEnd = getRotationEndEpochSec();
 
@@ -246,7 +262,10 @@ public final class AionLookShopService {
 				shopItemIds.add(g.getItemId());
 			}
 		}
-		ClientTemplateSyncService.getInstance().syncItemsByIds(player, shopItemIds);
+		BiConsumer<Player, List<Integer>> sync = this.templateSyncCallback;
+		if (sync != null && !shopItemIds.isEmpty()) {
+			sync.accept(player, shopItemIds);
+		}
 	}
 
 	public void handlePurchase(Player player, List<PurchaseOrder> orders) {
@@ -254,13 +273,14 @@ public final class AionLookShopService {
 			return;
 		}
 		if (player.isDead() || player.isTrading()) {
-			PacketSendUtility.sendMessage(player, ClientL10n.pick(player,
+			PacketSendUtility.sendMessage(player, pickLang(player,
 				"Cannot purchase items in your current state.",
 				"Nao e possivel comprar itens neste estado."));
 			return;
 		}
 
-		List<AionLookGoods> active = getActiveCatalogFor(player);
+		ShopCycleWindow cycle = this.activeCycle != null ? this.activeCycle : computeCurrentCycle();
+		List<AionLookGoods> active = getActiveCatalogFor(player.getRace(), player.getGender(), player.getPlayerClass(), cycle);
 		Map<Integer, AionLookGoods> allowed = new HashMap<>(active.size() * 2);
 		for (AionLookGoods g : active) {
 			allowed.put(g.getId(), g);
@@ -272,14 +292,22 @@ public final class AionLookShopService {
 
 		for (PurchaseOrder order : orders) {
 			if (order == null || order.quantity() < 1 || order.quantity() > 100) {
-				PacketSendUtility.sendMessage(player, ClientL10n.pick(player,
+				PacketSendUtility.sendMessage(player, pickLang(player,
 					"Invalid quantity.",
 					"Quantidade invalida."));
 				return;
 			}
+			AionLookGoods rawGoods = goodsById.get(order.goodsId());
+			if (rawGoods != null && isBlockedByDaevaPassExclusivity(rawGoods.getItemId(), cycle.currentMonth())) {
+				PacketSendUtility.sendMessage(player, pickLang(player,
+					"This item is currently exclusive to the Daeva Pass.",
+					"Este item esta atualmente exclusivo do Daeva Pass."));
+				sendShopCatalog(player);
+				return;
+			}
 			AionLookGoods goods = allowed.get(order.goodsId());
 			if (goods == null) {
-				PacketSendUtility.sendMessage(player, ClientL10n.pick(player,
+				PacketSendUtility.sendMessage(player, pickLang(player,
 					"Item unavailable in the current rotation or incompatible with your race/gender/class.",
 					"Item indisponivel na rotacao atual ou incompativel com sua raca/genero/classe."));
 				sendShopCatalog(player);
@@ -321,8 +349,8 @@ public final class AionLookShopService {
 					SystemMailService.sendMail(
 						"AION Look",
 						player.getName(),
-						ClientL10n.pick(player, "AION Look Purchase", "Compra AION Look"),
-						ClientL10n.pick(player,
+						pickLang(player, "AION Look Purchase", "Compra AION Look"),
+						pickLang(player,
 							"Your inventory was full. Your AION Look item has been delivered by express mail.",
 							"Seu inventario estava cheio. O item comprado no AION Look foi entregue por correio expresso."),
 						g.getItemId(),
@@ -331,31 +359,39 @@ public final class AionLookShopService {
 						LetterType.EXPRESS);
 				}
 				delivered++;
-				final int goodsId = g.getId();
-				final int soldQty = qty;
-				ThreadPoolManager.getInstance().execute(() -> AionLookShopDAO.incrementSold(goodsId, soldQty));
 			}
 
-			log.info("[AionLookShop] {} purchased {} line(s) for {} Quna", player.getName(), delivered, totalQuna);
+			log.info("[AionLookShop] {} purchased {} line(s) for {} Quna (cycle={})",
+				player.getName(), delivered, totalQuna, cycle.cycleIndex());
 		}
 	}
 
-	public int getTotalCatalogSize() {
-		return fullCatalog.size();
+	public int getTotalCatalogSize() { return fullCatalog.size(); }
+	public AionLookGoods getGoodsById(int id) { return goodsById.get(id); }
+	public List<AionLookCategoryTemplate> getCategories() { return categories; }
+	public AionLookRotationTemplate getRotationConfig() { return rotationConfig; }
+
+	private static int defaultCapabilityFlags(Player player) {
+		return 0x10 | 0x20; // Aion Look Shop + Template L10n Sync
 	}
 
-	public AionLookGoods getGoodsById(int id) {
-		return goodsById.get(id);
+	private static List<AionLookGoods> selectRotated(List<AionLookGoods> pool, int limit, long seed) {
+		if (pool == null || pool.isEmpty() || limit <= 0) {
+			return Collections.emptyList();
+		}
+		if (pool.size() <= limit) {
+			return new ArrayList<>(pool);
+		}
+		List<AionLookGoods> copy = new ArrayList<>(pool);
+		Collections.shuffle(copy, new Random(seed));
+		return new ArrayList<>(copy.subList(0, limit));
+	}
+
+	private static String pickLang(Player player, String en, String pt) {
+		return (player != null && "BRA".equalsIgnoreCase(player.getClientLanguage())) ? pt : en;
 	}
 
 	private static String bucketKey(Race race, Gender gender) {
 		return (race == null ? "NONE" : race.name()) + ":" + (gender == null ? "NONE" : gender.name());
-	}
-
-	private static long deriveSeed(long cycleIndex) {
-		long z = cycleIndex * 0x9E3779B97F4A7C15L + 0x517CC1B727220A95L;
-		z = (z ^ (z >>> 30)) * 0xBF58476D1CE4E5B9L;
-		z = (z ^ (z >>> 27)) * 0x94D049BB133111EBL;
-		return z ^ (z >>> 31);
 	}
 }

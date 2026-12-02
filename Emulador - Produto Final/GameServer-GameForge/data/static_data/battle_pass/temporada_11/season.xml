@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<battle_pass_data xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../battle_pass.xsd">
+    <season month="11"
+            client_season_id="2030"
+            name_en="Season 11: Shadow Eclipse"
+            name_pt="Temporada 11: Eclipse Sombrio"
+            theme_en="Eclipse of Shadows &amp; Fallen Knights"
+            theme_pt="Eclipse Sombrio e Cavaleiros Caidos"
+            category="STANDARD"
+            min_level="1"
+            max_level="40"/>
+</battle_pass_data>

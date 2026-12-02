@@ -184,7 +184,9 @@ public class XmlMerger {
 				boolean skipRootStartElement = singleRootTag && startElement != null;
 				startElement = importFile(file2, skipRootStartElement, singleRootTag, writer, metadata);
 			}
-			writer.writeEndElement();
+			if (singleRootTag && startElement != null) {
+				writer.writeEndElement();
+			}
 		}
 	}
 

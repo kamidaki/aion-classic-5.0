@@ -1,0 +1,492 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<aion_look_shop_data xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../aion_look_shop.xsd">
+    <items category="2" sub_type="STIGMA">
+        <goods id="1154" item_id="140005082" item_count="1" price="50" player_class="ASSASSIN" display_name="Ambush VII/VII"/>
+        <goods id="1155" item_id="140000179" item_count="1" price="120" race="ASMODIANS" player_class="ASSASSIN" display_name="Ancestral Darkness Rune I"/>
+        <goods id="1156" item_id="140000178" item_count="1" price="120" race="ELYOS" player_class="ASSASSIN" display_name="Ancestral Radiant Rune I"/>
+        <goods id="1157" item_id="140001075" item_count="1" price="50" player_class="ASSASSIN" display_name="Apply Deadly Poison I/I"/>
+        <goods id="1158" item_id="140001342" item_count="1" price="50" player_class="ASSASSIN" display_name="Assassin’s Step I/I"/>
+        <goods id="1159" item_id="140001082" item_count="1" price="50" player_class="ASSASSIN" display_name="Blinding Burst I/I"/>
+        <goods id="1160" item_id="140001189" item_count="1" price="50" player_class="ASSASSIN" display_name="Deadly Abandon I/I"/>
+        <goods id="1161" item_id="140001175" item_count="1" price="50" player_class="ASSASSIN" display_name="Divine Rune I/I"/>
+        <goods id="1162" item_id="140000095" item_count="1" price="50" player_class="ASSASSIN" display_name="Escape I"/>
+        <goods id="1163" item_id="140001081" item_count="1" price="50" player_class="ASSASSIN" display_name="Eye of Wrath I/I"/>
+        <goods id="1164" item_id="140005277" item_count="1" price="50" player_class="ASSASSIN" display_name="Fighting Spirit"/>
+        <goods id="1165" item_id="140001295" item_count="1" price="50" player_class="ASSASSIN" display_name="Flash of Speed I/I"/>
+        <goods id="1166" item_id="140005009" item_count="1" price="50" player_class="ASSASSIN" display_name="Fleeing Posture I/I"/>
+        <goods id="1167" item_id="140001071" item_count="1" price="50" player_class="ASSASSIN" display_name="Flurry I/I"/>
+        <goods id="1168" item_id="140001211" item_count="1" price="50" player_class="ASSASSIN" display_name="Oath of Accuracy I/I"/>
+        <goods id="1169" item_id="140005084" item_count="1" price="50" player_class="ASSASSIN" display_name="Rune Burst VII/VII"/>
+        <goods id="1170" item_id="140005083" item_count="1" price="50" player_class="ASSASSIN" display_name="Rune Knife VI/VI"/>
+        <goods id="1171" item_id="140001176" item_count="1" price="50" player_class="ASSASSIN" display_name="Rune Swipe I/I"/>
+        <goods id="1172" item_id="140001174" item_count="1" price="50" player_class="ASSASSIN" display_name="Shadow Walk I/I"/>
+        <goods id="1173" item_id="140000685" item_count="1" price="50" player_class="ASSASSIN" display_name="Shadowfall I/I"/>
+        <goods id="1174" item_id="140000606" item_count="1" price="50" player_class="ASSASSIN" display_name="Sigil Strike VIII/VIII"/>
+        <goods id="1175" item_id="140000604" item_count="1" price="50" race="ELYOS" player_class="ASSASSIN" display_name="Slayer Form II/II"/>
+        <goods id="1176" item_id="140000605" item_count="1" price="50" race="ASMODIANS" player_class="ASSASSIN" display_name="Slayer Form II/II"/>
+        <goods id="1177" item_id="140000577" item_count="1" price="50" player_class="ASSASSIN" display_name="Throw Shuriken III/III"/>
+        <goods id="1178" item_id="140000607" item_count="1" price="50" player_class="ASSASSIN" display_name="Venomous Strike II/II"/>
+        <goods id="1179" item_id="140005215" item_count="1" price="50" player_class="ASSASSIN" display_name="[Meta Stigma] Agonising Slash VI/VI"/>
+        <goods id="1180" item_id="140005217" item_count="1" price="50" player_class="ASSASSIN" display_name="[Meta Stigma] Apply Lethal Venom VI/VI"/>
+        <goods id="1181" item_id="140005214" item_count="1" price="50" player_class="ASSASSIN" display_name="[Meta Stigma] Beastly Scar VI/VI"/>
+        <goods id="1182" item_id="140005216" item_count="1" price="80" player_class="ASSASSIN" display_name="[Meta Stigma] Explosive Burst III/III"/>
+        <goods id="1183" item_id="140005218" item_count="1" price="50" player_class="ASSASSIN" display_name="[Meta Stigma] Lightning Slash VI/VI"/>
+        <goods id="1184" item_id="140000803" item_count="1" price="80" player_class="ASSASSIN" display_name="[Meta Stigma] Sensory Boost I/I"/>
+        <goods id="1185" item_id="140005256" item_count="1" price="50" player_class="ASSASSIN" display_name="[Reboot] Additional Attack Boost I (Assassin)"/>
+        <goods id="1186" item_id="140005257" item_count="1" price="50" player_class="ASSASSIN" display_name="[Reboot] Additional Attack Boost II (Assassin)"/>
+        <goods id="1187" item_id="140005258" item_count="1" price="50" player_class="ASSASSIN" display_name="[Reboot] Additional Attack Boost III (Assassin)"/>
+        <goods id="1188" item_id="140005259" item_count="1" price="50" player_class="ASSASSIN" display_name="[Reboot] Additional Defence Boost I (Assassin)"/>
+        <goods id="1189" item_id="140005260" item_count="1" price="50" player_class="ASSASSIN" display_name="[Reboot] Additional Defence Boost II (Assassin)"/>
+        <goods id="1190" item_id="140005261" item_count="1" price="50" player_class="ASSASSIN" display_name="[Reboot] Additional Defence Boost III (Assassin)"/>
+        <goods id="1191" item_id="140005248" item_count="1" price="50" player_class="ASSASSIN" display_name="[Reboot] Aethertwisting I"/>
+        <goods id="1192" item_id="140005247" item_count="1" price="50" player_class="ASSASSIN" display_name="[Reboot] Ambush I"/>
+        <goods id="1193" item_id="140005255" item_count="1" price="50" player_class="ASSASSIN" display_name="[Reboot] Attack Speed Boost III"/>
+        <goods id="1194" item_id="140005245" item_count="1" price="50" player_class="ASSASSIN" display_name="[Reboot] Flash of Speed I"/>
+        <goods id="1195" item_id="140005250" item_count="1" price="50" player_class="ASSASSIN" display_name="[Reboot] Fleeing Posture I"/>
+        <goods id="1196" item_id="140005262" item_count="1" price="50" player_class="ASSASSIN" display_name="[Reboot] Physical Attack/HP Boost I (Assassin)"/>
+        <goods id="1197" item_id="140005263" item_count="1" price="50" player_class="ASSASSIN" display_name="[Reboot] Physical Attack/HP Boost II (Assassin)"/>
+        <goods id="1198" item_id="140005264" item_count="1" price="50" player_class="ASSASSIN" display_name="[Reboot] Physical Attack/HP Boost III (Assassin)"/>
+        <goods id="1199" item_id="140005246" item_count="1" price="50" player_class="ASSASSIN" display_name="[Reboot] Shadow Walk I"/>
+        <goods id="1200" item_id="140005251" item_count="1" price="50" race="ELYOS" player_class="ASSASSIN" display_name="[Reboot] Slayer Form I"/>
+        <goods id="1201" item_id="140005252" item_count="1" price="50" race="ASMODIANS" player_class="ASSASSIN" display_name="[Reboot] Slayer Form I"/>
+        <goods id="1202" item_id="140005249" item_count="1" price="50" player_class="ASSASSIN" display_name="[Reboot] Venomous Strike I"/>
+        <goods id="1203" item_id="140005079" item_count="1" price="120" label="1" player_class="ASSASSIN" display_name="Agonising Slash VI/VI"/>
+        <goods id="1204" item_id="140005076" item_count="1" price="120" label="1" player_class="ASSASSIN" display_name="Agony Rune IV/IV"/>
+        <goods id="1205" item_id="140005078" item_count="1" price="120" label="1" player_class="ASSASSIN" display_name="Apply Lethal Venom VI/VI"/>
+        <goods id="1206" item_id="140005081" item_count="1" price="120" label="1" player_class="ASSASSIN" display_name="Beastly Scar VI/VI"/>
+        <goods id="1207" item_id="140005077" item_count="1" price="120" label="1" player_class="ASSASSIN" display_name="Dash and Slash IV/IV"/>
+        <goods id="1208" item_id="140005075" item_count="1" price="120" label="1" player_class="ASSASSIN" display_name="Explosive Burst III/III"/>
+        <goods id="1209" item_id="140005080" item_count="1" price="120" label="1" player_class="ASSASSIN" display_name="Lightning Slash VI/VI"/>
+        <goods id="1210" item_id="140005073" item_count="1" price="120" label="1" player_class="ASSASSIN" display_name="Quickening Doom II/II"/>
+        <goods id="1211" item_id="140000400" item_count="1" price="120" label="1" player_class="ASSASSIN" display_name="Sensory Boost I/I"/>
+        <goods id="1212" item_id="140005074" item_count="1" price="120" label="1" player_class="ASSASSIN" display_name="Signet Silence II/II"/>
+        <goods id="1213" item_id="140005407" item_count="1" price="50" player_class="BRAWLER" display_name="Battle-Ready I/I"/>
+        <goods id="1214" item_id="140000731" item_count="1" price="50" player_class="BRAWLER" display_name="Boost Movement Speed VI/VI"/>
+        <goods id="1215" item_id="140000707" item_count="1" price="50" player_class="BRAWLER" display_name="Boost Parry VI/VI"/>
+        <goods id="1216" item_id="140001356" item_count="1" price="50" player_class="BRAWLER" display_name="Combat Stance I/I"/>
+        <goods id="1217" item_id="140000719" item_count="1" price="50" player_class="BRAWLER" display_name="Elemental Defence Boost VI/VI"/>
+        <goods id="1218" item_id="140005315" item_count="1" price="50" player_class="BRAWLER" display_name="Executioner’s Stance"/>
+        <goods id="1219" item_id="140005005" item_count="1" price="50" player_class="BRAWLER" display_name="Five-Star Kick I/I"/>
+        <goods id="1220" item_id="140005039" item_count="1" price="50" player_class="BRAWLER" display_name="Max HP Boost VII/VII"/>
+        <goods id="1221" item_id="140000697" item_count="1" price="50" player_class="BRAWLER" display_name="Quick Dodge II/II"/>
+        <goods id="1222" item_id="140005044" item_count="1" price="50" player_class="BRAWLER" display_name="Roundhouse Kick VII/VII"/>
+        <goods id="1223" item_id="140000695" item_count="1" price="50" player_class="BRAWLER" display_name="Silence Strike I/I"/>
+        <goods id="1224" item_id="140005269" item_count="1" price="50" player_class="BRAWLER" display_name="Spiral Strike"/>
+        <goods id="1225" item_id="140000737" item_count="1" price="50" player_class="BRAWLER" display_name="Stunning Breakthrough VI/VI"/>
+        <goods id="1226" item_id="140000698" item_count="1" price="50" player_class="BRAWLER" display_name="Wall of Steel I/I"/>
+        <goods id="1227" item_id="140005038" item_count="1" price="50" player_class="BRAWLER" display_name="Whirling Blow VII/VII"/>
+        <goods id="1228" item_id="140000845" item_count="1" price="50" player_class="BRAWLER" display_name="[Meta Stigma] Advancing Strike VI/VI"/>
+        <goods id="1229" item_id="140005240" item_count="1" price="50" player_class="BRAWLER" display_name="[Meta Stigma] Fist of Death Break VII/VII"/>
+        <goods id="1230" item_id="140005241" item_count="1" price="50" player_class="BRAWLER" display_name="[Meta Stigma] Lightning Stance VII/VII"/>
+        <goods id="1231" item_id="140005242" item_count="1" price="50" player_class="BRAWLER" display_name="[Meta Stigma] Ultrarapid VII/VII"/>
+        <goods id="1232" item_id="140000766" item_count="1" price="120" label="1" player_class="BRAWLER" display_name="Advancing Strike VI/VI"/>
+        <goods id="1233" item_id="140005040" item_count="1" price="120" label="1" player_class="BRAWLER" display_name="Eclipse Strike V/V"/>
+        <goods id="1234" item_id="140005047" item_count="1" price="120" label="1" player_class="BRAWLER" display_name="Eternal Corridor III/III"/>
+        <goods id="1235" item_id="140000776" item_count="1" price="120" label="1" player_class="BRAWLER" display_name="Existence &amp; Oblivion IV/IV"/>
+        <goods id="1236" item_id="140005045" item_count="1" price="120" label="1" player_class="BRAWLER" display_name="Fist of Death Break VII/VII"/>
+        <goods id="1237" item_id="140005042" item_count="1" price="120" label="1" player_class="BRAWLER" display_name="Great Bear Strike III/III"/>
+        <goods id="1238" item_id="140005043" item_count="1" price="120" label="1" player_class="BRAWLER" display_name="Lightning Stance VII/VII"/>
+        <goods id="1239" item_id="140005041" item_count="1" price="120" label="1" player_class="BRAWLER" display_name="Ultrarapid VII/VII"/>
+        <goods id="1240" item_id="140000183" item_count="1" price="120" race="ASMODIANS" player_class="CHANTER" display_name="Ancestral Aetheric Field I"/>
+        <goods id="1241" item_id="140000182" item_count="1" price="120" race="ELYOS" player_class="CHANTER" display_name="Ancestral Word of Spellstopping I"/>
+        <goods id="1242" item_id="140000661" item_count="1" price="50" player_class="CHANTER" display_name="Annihilation I (Burst I) I/I"/>
+        <goods id="1243" item_id="140001110" item_count="1" price="50" player_class="CHANTER" display_name="Binding Word I/I"/>
+        <goods id="1244" item_id="140000589" item_count="1" price="50" player_class="CHANTER" display_name="Curtain of Aether II/II"/>
+        <goods id="1245" item_id="140000588" item_count="1" price="50" player_class="CHANTER" display_name="Divine Curtain II/II"/>
+        <goods id="1246" item_id="140001118" item_count="1" price="50" player_class="CHANTER" display_name="Enhancement Mantra I/I"/>
+        <goods id="1247" item_id="140001288" item_count="1" price="50" player_class="CHANTER" display_name="Healing Conduit VII/VII"/>
+        <goods id="1248" item_id="140000660" item_count="1" price="50" player_class="CHANTER" display_name="Hit Mantra II/II"/>
+        <goods id="1249" item_id="140000657" item_count="1" price="50" player_class="CHANTER" display_name="Increase Stamina II/II"/>
+        <goods id="1250" item_id="140005267" item_count="1" price="50" player_class="CHANTER" display_name="Master of Fate"/>
+        <goods id="1251" item_id="140001273" item_count="1" price="50" player_class="CHANTER" display_name="Promise of Aether IV/IV"/>
+        <goods id="1252" item_id="140001105" item_count="1" price="50" player_class="CHANTER" display_name="Rage Spell I/I"/>
+        <goods id="1253" item_id="140005360" item_count="1" price="50" player_class="CHANTER" display_name="Raging Encouragement I/I"/>
+        <goods id="1254" item_id="140005144" item_count="1" price="50" player_class="CHANTER" display_name="Recovery Spell IV/IV"/>
+        <goods id="1255" item_id="140001346" item_count="1" price="50" player_class="CHANTER" display_name="Safeguard I/I"/>
+        <goods id="1256" item_id="140005136" item_count="1" price="50" player_class="CHANTER" display_name="Safer Ward VII/VII"/>
+        <goods id="1257" item_id="140000659" item_count="1" price="50" player_class="CHANTER" display_name="Soul Crush III/III"/>
+        <goods id="1258" item_id="140001298" item_count="1" price="50" player_class="CHANTER" display_name="Soul Lock II/II"/>
+        <goods id="1259" item_id="140005145" item_count="1" price="50" player_class="CHANTER" display_name="Splash Swing V/V"/>
+        <goods id="1260" item_id="140001116" item_count="1" price="50" player_class="CHANTER" display_name="Word of Inspiration I/I"/>
+        <goods id="1261" item_id="140005146" item_count="1" price="50" player_class="CHANTER" display_name="Word of Life VI/VI"/>
+        <goods id="1262" item_id="140000832" item_count="1" price="50" player_class="CHANTER" display_name="[Meta Stigma] Blessing of Stone I/I"/>
+        <goods id="1263" item_id="140005235" item_count="1" price="50" player_class="CHANTER" display_name="[Meta Stigma] Blessing of Wind VI/VI"/>
+        <goods id="1264" item_id="140005236" item_count="1" price="80" player_class="CHANTER" display_name="[Meta Stigma] Disorientating Blow IV/IV"/>
+        <goods id="1265" item_id="140005233" item_count="1" price="80" player_class="CHANTER" display_name="[Meta Stigma] Healing Burst IV/IV"/>
+        <goods id="1266" item_id="140005232" item_count="1" price="50" player_class="CHANTER" display_name="[Meta Stigma] Magic Recovery VI/VI"/>
+        <goods id="1267" item_id="140005234" item_count="1" price="50" player_class="CHANTER" display_name="[Meta Stigma] Stamina Restoration VI/VI"/>
+        <goods id="1268" item_id="140000282" item_count="1" price="120" label="1" player_class="CHANTER" display_name="Blessing of Stone I/I"/>
+        <goods id="1269" item_id="140005138" item_count="1" price="120" label="1" player_class="CHANTER" display_name="Blessing of Wind VI/VI"/>
+        <goods id="1270" item_id="140005141" item_count="1" price="120" label="1" player_class="CHANTER" display_name="Disorientating Blow IV/IV"/>
+        <goods id="1271" item_id="140005135" item_count="1" price="120" label="1" player_class="CHANTER" display_name="Elemental Screen II/II"/>
+        <goods id="1272" item_id="140005142" item_count="1" price="120" label="1" player_class="CHANTER" display_name="Healing Burst IV/IV"/>
+        <goods id="1273" item_id="140000286" item_count="1" price="120" label="1" player_class="CHANTER" display_name="Invincibility Mantra I/I"/>
+        <goods id="1274" item_id="140005139" item_count="1" price="120" label="1" player_class="CHANTER" display_name="Magic Recovery VI/VI"/>
+        <goods id="1275" item_id="140005137" item_count="1" price="120" label="1" player_class="CHANTER" display_name="Mountain Crash IV/IV"/>
+        <goods id="1276" item_id="140005143" item_count="1" price="120" label="1" player_class="CHANTER" display_name="Numbing Blow III/III"/>
+        <goods id="1277" item_id="140005140" item_count="1" price="120" label="1" player_class="CHANTER" display_name="Stamina Restoration VI/VI"/>
+        <goods id="1278" item_id="140000181" item_count="1" price="120" race="ASMODIANS" player_class="CLERIC" display_name="Ancestral Marchutan&apos;s Light I"/>
+        <goods id="1279" item_id="140000180" item_count="1" price="120" race="ELYOS" player_class="CLERIC" display_name="Ancestral Yustiel&apos;s Light I"/>
+        <goods id="1280" item_id="140001092" item_count="1" price="50" player_class="CLERIC" display_name="Blinding Light I/I"/>
+        <goods id="1281" item_id="140005134" item_count="1" price="50" player_class="CLERIC" display_name="Earth’s Wrath VII/VII"/>
+        <goods id="1282" item_id="140001091" item_count="1" price="50" player_class="CLERIC" display_name="Empyrean Lord’s Favour I/I"/>
+        <goods id="1283" item_id="140001094" item_count="1" price="50" player_class="CLERIC" display_name="Festering Wound I/I"/>
+        <goods id="1284" item_id="140005128" item_count="1" price="50" player_class="CLERIC" display_name="Flash of Recovery VII/VII"/>
+        <goods id="1285" item_id="140001344" item_count="1" price="50" player_class="CLERIC" display_name="Hand of Concentration I/I"/>
+        <goods id="1286" item_id="140000647" item_count="1" price="50" player_class="CLERIC" display_name="Hand of Regeneration II/II"/>
+        <goods id="1287" item_id="140005270" item_count="1" price="50" player_class="CLERIC" display_name="Life Blessing"/>
+        <goods id="1288" item_id="140005003" item_count="1" price="50" player_class="CLERIC" display_name="Lightning Bolt of Retaliation I/I"/>
+        <goods id="1289" item_id="140005133" item_count="1" price="50" player_class="CLERIC" display_name="Marchutan’s Splendour III/III"/>
+        <goods id="1290" item_id="140001296" item_count="1" price="50" player_class="CLERIC" display_name="Noble Grace I/I"/>
+        <goods id="1291" item_id="140005317" item_count="1" price="50" player_class="CLERIC" display_name="Powerful Flash of Recovery"/>
+        <goods id="1292" item_id="140000690" item_count="1" price="50" player_class="CLERIC" display_name="Prayer of Destruction I/I"/>
+        <goods id="1293" item_id="140000649" item_count="1" price="50" player_class="CLERIC" display_name="Punishing Earth II/II"/>
+        <goods id="1294" item_id="140001095" item_count="1" price="50" player_class="CLERIC" display_name="Reverse Condition I/I"/>
+        <goods id="1295" item_id="140001101" item_count="1" price="50" player_class="CLERIC" display_name="Splendour of Purification I/I"/>
+        <goods id="1296" item_id="140005131" item_count="1" price="50" player_class="CLERIC" display_name="Splendour of Recovery V/V"/>
+        <goods id="1297" item_id="140005359" item_count="1" price="50" player_class="CLERIC" display_name="Sprint Skill I/I"/>
+        <goods id="1298" item_id="140001266" item_count="1" price="50" player_class="CLERIC" display_name="Stability II/II"/>
+        <goods id="1299" item_id="140000648" item_count="1" price="50" player_class="CLERIC" display_name="Sympathetic Heal III/III"/>
+        <goods id="1300" item_id="140005132" item_count="1" price="50" player_class="CLERIC" display_name="Yustiel’s Splendour III/III"/>
+        <goods id="1301" item_id="140005230" item_count="1" price="50" player_class="CLERIC" display_name="[Meta Stigma] Chain of Suffering VI/VI"/>
+        <goods id="1302" item_id="140005231" item_count="1" price="80" player_class="CLERIC" display_name="[Meta Stigma] Enfeebling Burst IV/IV"/>
+        <goods id="1303" item_id="140000829" item_count="1" price="50" player_class="CLERIC" display_name="[Meta Stigma] Hand of Reincarnation I/I"/>
+        <goods id="1304" item_id="140000825" item_count="1" price="50" player_class="CLERIC" display_name="[Meta Stigma] Shatter Memory V/V"/>
+        <goods id="1305" item_id="140005227" item_count="1" price="50" player_class="CLERIC" display_name="[Meta Stigma] Splendour of Rebirth VI/VI"/>
+        <goods id="1306" item_id="140005228" item_count="1" price="80" race="ELYOS" player_class="CLERIC" display_name="[Meta Stigma] Summon Healing Servant III/III"/>
+        <goods id="1307" item_id="140005229" item_count="1" price="80" race="ASMODIANS" player_class="CLERIC" display_name="[Meta Stigma] Summon Healing Servant III/III"/>
+        <goods id="1308" item_id="140000442" item_count="1" price="120" label="1" player_class="CLERIC" display_name="Benevolence I/I"/>
+        <goods id="1309" item_id="140005130" item_count="1" price="120" label="1" player_class="CLERIC" display_name="Call Lightning III/III"/>
+        <goods id="1310" item_id="140005127" item_count="1" price="120" label="1" player_class="CLERIC" display_name="Chain of Suffering VI/VI"/>
+        <goods id="1311" item_id="140005129" item_count="1" price="120" label="1" player_class="CLERIC" display_name="Enfeebling Burst IV/IV"/>
+        <goods id="1312" item_id="140000269" item_count="1" price="120" label="1" player_class="CLERIC" display_name="Hand of Reincarnation I/I"/>
+        <goods id="1313" item_id="140005125" item_count="1" price="120" label="1" player_class="CLERIC" display_name="Ripple of Purification IV/IV"/>
+        <goods id="1314" item_id="140000643" item_count="1" price="120" label="1" player_class="CLERIC" display_name="Shatter Memory V/V"/>
+        <goods id="1315" item_id="140005126" item_count="1" price="120" label="1" player_class="CLERIC" display_name="Splendour of Rebirth VI/VI"/>
+        <goods id="1316" item_id="140005123" item_count="1" price="120" label="1" race="ELYOS" player_class="CLERIC" display_name="Summon Healing Servant III/III"/>
+        <goods id="1317" item_id="140005124" item_count="1" price="120" label="1" race="ASMODIANS" player_class="CLERIC" display_name="Summon Healing Servant III/III"/>
+        <goods id="1318" item_id="140005121" item_count="1" price="120" label="1" race="ELYOS" player_class="CLERIC" display_name="Summon Noble Energy III/III"/>
+        <goods id="1319" item_id="140005122" item_count="1" price="120" label="1" race="ASMODIANS" player_class="CLERIC" display_name="Summon Noble Energy III/III"/>
+        <goods id="1320" item_id="140001001" item_count="1" price="50" player_class="GLADIATOR" display_name="Advanced Dual-Wielding II/II"/>
+        <goods id="1321" item_id="140000172" item_count="1" price="120" race="ELYOS" player_class="GLADIATOR" display_name="Ancestral Force Blast I"/>
+        <goods id="1322" item_id="140000173" item_count="1" price="120" race="ASMODIANS" player_class="GLADIATOR" display_name="Ancestral Piercing Wave I"/>
+        <goods id="1323" item_id="140001005" item_count="1" price="50" player_class="GLADIATOR" display_name="Ankle Snare I/I"/>
+        <goods id="1324" item_id="140000624" item_count="1" price="50" player_class="GLADIATOR" display_name="Counter Armour II/II"/>
+        <goods id="1325" item_id="140005029" item_count="1" price="50" player_class="GLADIATOR" display_name="Crippling Cut VIII/VIII"/>
+        <goods id="1326" item_id="140000006" item_count="1" price="50" player_class="GLADIATOR" display_name="Crisis Management: Increase Defence I/I"/>
+        <goods id="1327" item_id="140005016" item_count="1" price="50" player_class="GLADIATOR" display_name="Dauntless Spirit V/V"/>
+        <goods id="1328" item_id="140005025" item_count="1" price="50" player_class="GLADIATOR" display_name="Draining Blow IV/IV"/>
+        <goods id="1329" item_id="140005026" item_count="1" price="50" player_class="GLADIATOR" display_name="Earthquake Wave IV/IV"/>
+        <goods id="1330" item_id="140000688" item_count="1" price="50" player_class="GLADIATOR" display_name="Exhausting Wave I (Revival Wave I) I/I"/>
+        <goods id="1331" item_id="140001002" item_count="1" price="50" player_class="GLADIATOR" display_name="Improved Stamina I/I"/>
+        <goods id="1332" item_id="140005024" item_count="1" price="50" player_class="GLADIATOR" display_name="Lockdown VI/VI"/>
+        <goods id="1333" item_id="140005008" item_count="1" price="50" player_class="GLADIATOR" display_name="Magic Defence I/I"/>
+        <goods id="1334" item_id="140005028" item_count="1" price="50" player_class="GLADIATOR" display_name="Piercing Rupture III/III"/>
+        <goods id="1335" item_id="140001261" item_count="1" price="50" player_class="GLADIATOR" display_name="Second Wind I/I"/>
+        <goods id="1336" item_id="140005030" item_count="1" price="50" player_class="GLADIATOR" display_name="Shattering Wave III/III"/>
+        <goods id="1337" item_id="140001262" item_count="1" price="50" player_class="GLADIATOR" display_name="Siegebreaker III/V"/>
+        <goods id="1338" item_id="140001017" item_count="1" price="50" player_class="GLADIATOR" display_name="Slaughter I/I"/>
+        <goods id="1339" item_id="140001339" item_count="1" price="50" player_class="GLADIATOR" display_name="Vault Slash I/I"/>
+        <goods id="1340" item_id="140005015" item_count="1" price="50" player_class="GLADIATOR" display_name="Vengeful Strike VI/VI"/>
+        <goods id="1341" item_id="140005022" item_count="1" price="50" player_class="GLADIATOR" display_name="Weakening Blow VII/VII"/>
+        <goods id="1342" item_id="140000787" item_count="1" price="50" player_class="GLADIATOR" display_name="[Meta Stigma] Berserking I/I"/>
+        <goods id="1343" item_id="140005203" item_count="1" price="50" player_class="GLADIATOR" display_name="[Meta Stigma] Precision Cut VI/VI"/>
+        <goods id="1344" item_id="140005206" item_count="1" price="50" player_class="GLADIATOR" display_name="[Meta Stigma] Sharp Strike VI/VI"/>
+        <goods id="1345" item_id="140005205" item_count="1" price="50" player_class="GLADIATOR" display_name="[Meta Stigma] Spite Strike VI/VI"/>
+        <goods id="1346" item_id="140005204" item_count="1" price="80" player_class="GLADIATOR" display_name="[Meta Stigma] Tendon Slice IV/IV"/>
+        <goods id="1347" item_id="140005207" item_count="1" price="80" player_class="GLADIATOR" display_name="[Meta Stigma] Whirling Strike IV/IV"/>
+        <goods id="1348" item_id="140005161" item_count="1" price="50" player_class="GLADIATOR" display_name="[Reboot] Additional Attack Boost I (Gladiator)"/>
+        <goods id="1349" item_id="140005162" item_count="1" price="50" player_class="GLADIATOR" display_name="[Reboot] Additional Attack Boost II (Gladiator)"/>
+        <goods id="1350" item_id="140005163" item_count="1" price="50" player_class="GLADIATOR" display_name="[Reboot] Additional Attack Boost III (Gladiator)"/>
+        <goods id="1351" item_id="140005164" item_count="1" price="50" player_class="GLADIATOR" display_name="[Reboot] Additional Defence Boost I (Gladiator)"/>
+        <goods id="1352" item_id="140005165" item_count="1" price="50" player_class="GLADIATOR" display_name="[Reboot] Additional Defence Boost II (Gladiator)"/>
+        <goods id="1353" item_id="140005166" item_count="1" price="50" player_class="GLADIATOR" display_name="[Reboot] Additional Defence Boost III (Gladiator)"/>
+        <goods id="1354" item_id="140005160" item_count="1" price="50" player_class="GLADIATOR" display_name="[Reboot] Attack Speed/Movement Speed Boost III"/>
+        <goods id="1355" item_id="140005157" item_count="1" price="50" player_class="GLADIATOR" display_name="[Reboot] Draining Blow I"/>
+        <goods id="1356" item_id="140005155" item_count="1" price="50" player_class="GLADIATOR" display_name="[Reboot] Exhausting Wave I/I"/>
+        <goods id="1357" item_id="140005172" item_count="1" price="50" player_class="GLADIATOR" display_name="[Reboot] Movement Restriction Resistance Boost III"/>
+        <goods id="1358" item_id="140005167" item_count="1" price="50" player_class="GLADIATOR" display_name="[Reboot] Physical Attack/HP Boost I (Gladiator)"/>
+        <goods id="1359" item_id="140005168" item_count="1" price="50" player_class="GLADIATOR" display_name="[Reboot] Physical Attack/HP Boost II (Gladiator)"/>
+        <goods id="1360" item_id="140005169" item_count="1" price="50" player_class="GLADIATOR" display_name="[Reboot] Physical Attack/HP Boost III (Gladiator)"/>
+        <goods id="1361" item_id="140005156" item_count="1" price="50" player_class="GLADIATOR" display_name="[Reboot] Piercing Rupture I"/>
+        <goods id="1362" item_id="140005020" item_count="1" price="120" label="1" player_class="GLADIATOR" display_name="Draining Sword III/III"/>
+        <goods id="1363" item_id="140005017" item_count="1" price="120" label="1" player_class="GLADIATOR" display_name="Precision Cut VI/VI"/>
+        <goods id="1364" item_id="140005311" item_count="1" price="120" label="1" player_class="GLADIATOR" display_name="Rage Stance"/>
+        <goods id="1365" item_id="140005013" item_count="1" price="120" label="1" player_class="GLADIATOR" display_name="Severe Precision Cut IV/IV"/>
+        <goods id="1366" item_id="140000222" item_count="1" price="120" label="1" player_class="GLADIATOR" display_name="Shadow Rage I/I"/>
+        <goods id="1367" item_id="140005018" item_count="1" price="120" label="1" player_class="GLADIATOR" display_name="Sharp Strike VI/VI"/>
+        <goods id="1368" item_id="140005019" item_count="1" price="120" label="1" player_class="GLADIATOR" display_name="Spite Strike VI/VI"/>
+        <goods id="1369" item_id="140000629" item_count="1" price="120" label="1" player_class="GLADIATOR" display_name="Sure Strike II/II"/>
+        <goods id="1370" item_id="140005023" item_count="1" price="120" label="1" player_class="GLADIATOR" display_name="Tendon Slice IV/IV"/>
+        <goods id="1371" item_id="140005014" item_count="1" price="120" label="1" player_class="GLADIATOR" display_name="Vicious Blow IV/IV"/>
+        <goods id="1372" item_id="140005021" item_count="1" price="120" label="1" player_class="GLADIATOR" display_name="Whirling Strike IV/IV"/>
+        <goods id="1373" item_id="140000853" item_count="1" price="50" player_class="LUMINESS" display_name="Additional Attack Boost I/VII (Luminess)"/>
+        <goods id="1374" item_id="140001358" item_count="1" price="50" player_class="LUMINESS" display_name="Additional Attack Boost II/VII (Luminess)"/>
+        <goods id="1375" item_id="140000855" item_count="1" price="50" player_class="LUMINESS" display_name="Additional Attack Boost III/VII (Luminess)"/>
+        <goods id="1376" item_id="140000856" item_count="1" price="50" player_class="LUMINESS" display_name="Additional Attack Boost IV/VII (Luminess)"/>
+        <goods id="1377" item_id="140000857" item_count="1" price="50" player_class="LUMINESS" display_name="Additional Attack Boost V/VII (Luminess)"/>
+        <goods id="1378" item_id="140000858" item_count="1" price="50" player_class="LUMINESS" display_name="Additional Attack Boost VI/VII (Luminess)"/>
+        <goods id="1379" item_id="140005060" item_count="1" price="50" player_class="LUMINESS" display_name="Additional Attack Boost VII/VII (Luminess)"/>
+        <goods id="1380" item_id="140000859" item_count="1" price="50" player_class="LUMINESS" display_name="Additional Defence Boost I/VII (Luminess)"/>
+        <goods id="1381" item_id="140000860" item_count="1" price="50" player_class="LUMINESS" display_name="Additional Defence Boost II/VII (Luminess)"/>
+        <goods id="1382" item_id="140000861" item_count="1" price="50" player_class="LUMINESS" display_name="Additional Defence Boost III/VII (Luminess)"/>
+        <goods id="1383" item_id="140000862" item_count="1" price="50" player_class="LUMINESS" display_name="Additional Defence Boost IV/VII (Luminess)"/>
+        <goods id="1384" item_id="140000863" item_count="1" price="50" player_class="LUMINESS" display_name="Additional Defence Boost V/VII (Luminess)"/>
+        <goods id="1385" item_id="140000864" item_count="1" price="50" player_class="LUMINESS" display_name="Additional Defence Boost VI/VII (Luminess)"/>
+        <goods id="1386" item_id="140005059" item_count="1" price="50" player_class="LUMINESS" display_name="Additional Defence Boost VII/VII (Luminess)"/>
+        <goods id="1387" item_id="140005058" item_count="1" price="50" player_class="LUMINESS" display_name="Attack Speed Boost VII/VII"/>
+        <goods id="1388" item_id="140000900" item_count="1" price="50" player_class="LUMINESS" display_name="Crescent Slash VI/VI"/>
+        <goods id="1389" item_id="140000912" item_count="1" price="50" player_class="LUMINESS" display_name="Deathly Prophecy VI/VI"/>
+        <goods id="1390" item_id="140005057" item_count="1" price="50" player_class="LUMINESS" display_name="Fear/Sleep Resistance Boost VII/VII"/>
+        <goods id="1391" item_id="140000906" item_count="1" price="50" player_class="LUMINESS" display_name="Instant Leap VI/VI"/>
+        <goods id="1392" item_id="140005054" item_count="1" price="50" player_class="LUMINESS" display_name="Magic Boost/Stun Resistance Boost VII/VII"/>
+        <goods id="1393" item_id="140005055" item_count="1" price="50" player_class="LUMINESS" display_name="Magical Accuracy/Max HP Boost VII/VII"/>
+        <goods id="1394" item_id="140005051" item_count="1" price="50" player_class="LUMINESS" display_name="Silence/Paralyse Resistance Boost VII/VII"/>
+        <goods id="1395" item_id="140005056" item_count="1" price="50" player_class="LUMINESS" display_name="Stumble/Knockback Resistance Boost VII/VII"/>
+        <goods id="1396" item_id="140005244" item_count="1" price="50" player_class="LUMINESS" display_name="[Meta Stigma] Celestial Image I/I"/>
+        <goods id="1397" item_id="140005243" item_count="1" price="50" player_class="LUMINESS" display_name="[Meta Stigma] Holy Deluge V/V"/>
+        <goods id="1398" item_id="140000926" item_count="1" price="120" label="1" player_class="LUMINESS" display_name="Astral Blessing I/II"/>
+        <goods id="1399" item_id="140005052" item_count="1" price="120" label="1" player_class="LUMINESS" display_name="Astral Blessing II/II (Astral Wrath II/II)"/>
+        <goods id="1400" item_id="140000917" item_count="1" price="120" label="1" player_class="LUMINESS" display_name="Celestial Image I/I"/>
+        <goods id="1401" item_id="140005050" item_count="1" price="120" label="1" player_class="LUMINESS" display_name="Cosmic Acceleration V/V"/>
+        <goods id="1402" item_id="140005048" item_count="1" price="120" label="1" player_class="LUMINESS" display_name="Holy Deluge V/V"/>
+        <goods id="1403" item_id="140005271" item_count="1" price="120" label="1" player_class="LUMINESS" display_name="Illustrious Blessing"/>
+        <goods id="1404" item_id="140005053" item_count="1" price="120" label="1" player_class="LUMINESS" display_name="Mezzo Forte II/II"/>
+        <goods id="1405" item_id="140005319" item_count="1" price="120" label="1" player_class="LUMINESS" display_name="Molto Forte"/>
+        <goods id="1406" item_id="140005049" item_count="1" price="120" label="1" player_class="LUMINESS" display_name="Proof of Knowledge V/V"/>
+        <goods id="1407" item_id="140005303" item_count="1" price="50" player_class="PHOENIX" display_name="Additional Attack Boost I/II (Phoenix)"/>
+        <goods id="1408" item_id="140005304" item_count="1" price="50" player_class="PHOENIX" display_name="Additional Attack Boost II/II (Phoenix)"/>
+        <goods id="1409" item_id="140005305" item_count="1" price="50" player_class="PHOENIX" display_name="Additional Defence Boost I/II (Phoenix)"/>
+        <goods id="1410" item_id="140005306" item_count="1" price="50" player_class="PHOENIX" display_name="Additional Defence Boost II/II (Phoenix)"/>
+        <goods id="1411" item_id="140005309" item_count="1" price="50" player_class="PHOENIX" display_name="Crit Spell/Max HP Boost III/III"/>
+        <goods id="1412" item_id="140005285" item_count="1" price="50" player_class="PHOENIX" display_name="Fissure Cannonball I/I"/>
+        <goods id="1413" item_id="140005288" item_count="1" price="50" race="ELYOS" player_class="PHOENIX" display_name="Gravity Bomb I/I"/>
+        <goods id="1414" item_id="140005289" item_count="1" price="50" race="ASMODIANS" player_class="PHOENIX" display_name="Gravity Bomb I/I"/>
+        <goods id="1415" item_id="140005278" item_count="1" price="50" player_class="PHOENIX" display_name="Load Magic Projectile I/I"/>
+        <goods id="1416" item_id="140005279" item_count="1" price="50" player_class="PHOENIX" display_name="Materialised Magic Form I/I"/>
+        <goods id="1417" item_id="140005292" item_count="1" price="50" player_class="PHOENIX" display_name="Overcharged Shot III/III"/>
+        <goods id="1418" item_id="140005408" item_count="1" price="50" player_class="PHOENIX" display_name="Rapid Fire Posture I/I"/>
+        <goods id="1419" item_id="140005323" item_count="1" price="50" player_class="PHOENIX" display_name="Rapid Fire Readiness"/>
+        <goods id="1420" item_id="140005284" item_count="1" price="50" player_class="PHOENIX" display_name="Spirit Cannon II/II"/>
+        <goods id="1421" item_id="140005286" item_count="1" price="50" race="ELYOS" player_class="PHOENIX" display_name="Summon Auto-Cannons I/I"/>
+        <goods id="1422" item_id="140005287" item_count="1" price="50" race="ASMODIANS" player_class="PHOENIX" display_name="Summon Auto-Cannons I/I"/>
+        <goods id="1423" item_id="140005282" item_count="1" price="50" player_class="PHOENIX" display_name="Trueshot Magic Eye II/II"/>
+        <goods id="1424" item_id="140005301" item_count="1" price="50" player_class="PHOENIX" display_name="[Meta Stigma] Binding Cannonball I/I"/>
+        <goods id="1425" item_id="140005302" item_count="1" price="50" player_class="PHOENIX" display_name="[Meta Stigma] Lifeline Penetration I/I"/>
+        <goods id="1426" item_id="140005295" item_count="1" price="120" label="1" player_class="PHOENIX" display_name="Between the Eyes I/I"/>
+        <goods id="1427" item_id="140005293" item_count="1" price="120" label="1" player_class="PHOENIX" display_name="Binding Cannonball I/I"/>
+        <goods id="1428" item_id="140005296" item_count="1" price="120" label="1" player_class="PHOENIX" display_name="Enhance Magic Projectile I/I"/>
+        <goods id="1429" item_id="140005294" item_count="1" price="120" label="1" player_class="PHOENIX" display_name="Lifeline Penetration I/I"/>
+        <goods id="1430" item_id="140005321" item_count="1" price="120" label="1" player_class="PHOENIX" display_name="Magic Salvo"/>
+        <goods id="1431" item_id="140005297" item_count="1" price="120" label="1" player_class="PHOENIX" display_name="Wild Magic Projectile I/I"/>
+        <goods id="1432" item_id="140000176" item_count="1" price="120" race="ELYOS" player_class="RANGER" display_name="Ancestral Brightwing Arrow I"/>
+        <goods id="1433" item_id="140000177" item_count="1" price="120" race="ASMODIANS" player_class="RANGER" display_name="Ancestral Darkwing Arrow I"/>
+        <goods id="1434" item_id="140005035" item_count="1" price="50" player_class="RANGER" display_name="Arrow Deluge VIII/VIII"/>
+        <goods id="1435" item_id="140001173" item_count="1" price="50" race="ASMODIANS" player_class="RANGER" display_name="Arrow of Virago I/I"/>
+        <goods id="1436" item_id="140000612" item_count="1" price="50" player_class="RANGER" display_name="Arrow of the Destroyer II/II"/>
+        <goods id="1437" item_id="140001341" item_count="1" price="50" player_class="RANGER" display_name="Bloodlust Arrow I/I"/>
+        <goods id="1438" item_id="140001203" item_count="1" price="50" player_class="RANGER" display_name="Bow of Blessing I/I"/>
+        <goods id="1439" item_id="140000580" item_count="1" price="50" player_class="RANGER" display_name="Breath of Nature V/V"/>
+        <goods id="1440" item_id="140001268" item_count="1" price="50" race="ELYOS" player_class="RANGER" display_name="Call Gryphu I/I"/>
+        <goods id="1441" item_id="140001269" item_count="1" price="50" race="ASMODIANS" player_class="RANGER" display_name="Call Gryphu I/I"/>
+        <goods id="1442" item_id="140000614" item_count="1" price="50" player_class="RANGER" display_name="Determination of Absorption II/II"/>
+        <goods id="1443" item_id="140001172" item_count="1" price="50" race="ELYOS" player_class="RANGER" display_name="Griffonix Arrow I/I"/>
+        <goods id="1444" item_id="140005358" item_count="1" price="50" player_class="RANGER" display_name="Instant Sprint I/I"/>
+        <goods id="1445" item_id="140001068" item_count="1" price="50" player_class="RANGER" display_name="Nature’s Resolve I/I"/>
+        <goods id="1446" item_id="140001043" item_count="1" price="50" player_class="RANGER" display_name="Retreating Slash I/I"/>
+        <goods id="1447" item_id="140005006" item_count="1" price="50" player_class="RANGER" display_name="Seal Arrow I/I"/>
+        <goods id="1448" item_id="140000613" item_count="1" price="50" player_class="RANGER" display_name="Silence Arrow VII/VII"/>
+        <goods id="1449" item_id="140000686" item_count="1" price="50" race="ELYOS" player_class="RANGER" display_name="Skybound Trap I/I"/>
+        <goods id="1450" item_id="140000687" item_count="1" price="50" race="ASMODIANS" player_class="RANGER" display_name="Skybound Trap I/I"/>
+        <goods id="1451" item_id="140001042" item_count="1" price="50" player_class="RANGER" display_name="Sleep Arrow I/I"/>
+        <goods id="1452" item_id="140001274" item_count="1" price="50" race="ELYOS" player_class="RANGER" display_name="Snare Trap V/V"/>
+        <goods id="1453" item_id="140001275" item_count="1" price="50" race="ASMODIANS" player_class="RANGER" display_name="Snare Trap V/V"/>
+        <goods id="1454" item_id="140001057" item_count="1" price="50" player_class="RANGER" display_name="Sniper Stance I/I"/>
+        <goods id="1455" item_id="140001050" item_count="1" price="50" race="ELYOS" player_class="RANGER" display_name="Trap of Clairvoyance I/I"/>
+        <goods id="1456" item_id="140001051" item_count="1" price="50" race="ASMODIANS" player_class="RANGER" display_name="Trap of Clairvoyance I/I"/>
+        <goods id="1457" item_id="140001242" item_count="1" price="50" race="ELYOS" player_class="RANGER" display_name="Trap of Slowing IV/IV"/>
+        <goods id="1458" item_id="140001243" item_count="1" price="50" race="ASMODIANS" player_class="RANGER" display_name="Trap of Slowing IV/IV"/>
+        <goods id="1459" item_id="140000806" item_count="1" price="80" race="ELYOS" player_class="RANGER" display_name="[Meta Stigma] Blazing Trap II/II"/>
+        <goods id="1460" item_id="140000807" item_count="1" price="80" race="ASMODIANS" player_class="RANGER" display_name="[Meta Stigma] Blazing Trap II/II"/>
+        <goods id="1461" item_id="140005220" item_count="1" price="50" player_class="RANGER" display_name="[Meta Stigma] Explosive Arrow VI/VI"/>
+        <goods id="1462" item_id="140005219" item_count="1" price="50" player_class="RANGER" display_name="[Meta Stigma] Gale Arrow VI/VI"/>
+        <goods id="1463" item_id="140000809" item_count="1" price="50" player_class="RANGER" display_name="[Meta Stigma] Hunter’s Might I/I"/>
+        <goods id="1464" item_id="140000810" item_count="1" price="80" player_class="RANGER" display_name="[Meta Stigma] Sharpen Arrows I/I"/>
+        <goods id="1465" item_id="140000805" item_count="1" price="50" player_class="RANGER" display_name="[Meta Stigma] Speed of the Wind I/I"/>
+        <goods id="1466" item_id="140005037" item_count="1" price="120" label="1" player_class="RANGER" display_name="Agonising Arrow III/III"/>
+        <goods id="1467" item_id="140000379" item_count="1" price="120" label="1" race="ELYOS" player_class="RANGER" display_name="Blazing Trap II/II"/>
+        <goods id="1468" item_id="140000380" item_count="1" price="120" label="1" race="ASMODIANS" player_class="RANGER" display_name="Blazing Trap II/II"/>
+        <goods id="1469" item_id="140005033" item_count="1" price="120" label="1" player_class="RANGER" display_name="Explosive Arrow VI/VI"/>
+        <goods id="1470" item_id="140005034" item_count="1" price="120" label="1" player_class="RANGER" display_name="Gale Arrow VI/VI"/>
+        <goods id="1471" item_id="140000247" item_count="1" price="120" label="1" player_class="RANGER" display_name="Hunter’s Might I/I"/>
+        <goods id="1472" item_id="140005032" item_count="1" price="120" label="1" player_class="RANGER" display_name="Lethal Arrow IV/IV"/>
+        <goods id="1473" item_id="140005036" item_count="1" price="120" label="1" player_class="RANGER" display_name="Lightning Arrow III/III"/>
+        <goods id="1474" item_id="140005031" item_count="1" price="120" label="1" player_class="RANGER" display_name="Raging Wind Arrow IV/IV"/>
+        <goods id="1475" item_id="140000368" item_count="1" price="120" label="1" player_class="RANGER" display_name="Sharpen Arrows I/I"/>
+        <goods id="1476" item_id="140000245" item_count="1" price="120" label="1" player_class="RANGER" display_name="Speed of the Wind I/I"/>
+        <goods id="1477" item_id="140001312" item_count="1" price="50" player_class="REVENANT" display_name="Amped Armour I/I"/>
+        <goods id="1478" item_id="140000681" item_count="1" price="50" player_class="REVENANT" display_name="Electric Armour II/II"/>
+        <goods id="1479" item_id="140001323" item_count="1" price="50" player_class="REVENANT" display_name="Electric Boost I/I"/>
+        <goods id="1480" item_id="140001324" item_count="1" price="50" player_class="REVENANT" display_name="Electric Charge I/I"/>
+        <goods id="1481" item_id="140001347" item_count="1" price="50" player_class="REVENANT" display_name="Electric Descent I/I"/>
+        <goods id="1482" item_id="140005268" item_count="1" price="50" player_class="REVENANT" display_name="Extreme Electric Descent"/>
+        <goods id="1483" item_id="140005119" item_count="1" price="50" player_class="REVENANT" display_name="Flash Shield III/III"/>
+        <goods id="1484" item_id="140000694" item_count="1" price="50" player_class="REVENANT" display_name="Massive Thunderstrike (Massive Thundertide) I/I"/>
+        <goods id="1485" item_id="140005276" item_count="1" price="50" player_class="REVENANT" display_name="Overcharge Explosion"/>
+        <goods id="1486" item_id="140005110" item_count="1" price="50" player_class="REVENANT" display_name="Plasma Discharge VI/VI"/>
+        <goods id="1487" item_id="140005115" item_count="1" price="50" player_class="REVENANT" display_name="Thunder Ray VI/VI"/>
+        <goods id="1488" item_id="140001307" item_count="1" price="50" player_class="REVENANT" display_name="Thunderstrike III/III"/>
+        <goods id="1489" item_id="140001310" item_count="1" price="50" player_class="REVENANT" display_name="Thundertide III/III"/>
+        <goods id="1490" item_id="140005117" item_count="1" price="50" player_class="REVENANT" display_name="Thunder’s Lament VI/VI"/>
+        <goods id="1491" item_id="140005238" item_count="1" price="80" player_class="REVENANT" display_name="[Meta Stigma] Lightning Strike III/III"/>
+        <goods id="1492" item_id="140005237" item_count="1" price="50" player_class="REVENANT" display_name="[Meta Stigma] Loaded Slash III/III"/>
+        <goods id="1493" item_id="140005239" item_count="1" price="50" player_class="REVENANT" display_name="[Meta Stigma] Primed Strike III/III"/>
+        <goods id="1494" item_id="140000840" item_count="1" price="50" player_class="REVENANT" display_name="[Meta Stigma] Reserve Mode I/I"/>
+        <goods id="1495" item_id="140000842" item_count="1" price="80" player_class="REVENANT" display_name="[Meta Stigma] Split Thunder III/III"/>
+        <goods id="1496" item_id="140000838" item_count="1" price="50" player_class="REVENANT" display_name="[Meta Stigma] Tonic Flash I/I"/>
+        <goods id="1497" item_id="140005116" item_count="1" price="120" label="1" player_class="REVENANT" display_name="Electric Shock III/III"/>
+        <goods id="1498" item_id="140005112" item_count="1" price="120" label="1" player_class="REVENANT" display_name="Heavenly Judgement III/III"/>
+        <goods id="1499" item_id="140005120" item_count="1" price="120" label="1" player_class="REVENANT" display_name="Ion Flux Concentration III/III"/>
+        <goods id="1500" item_id="140005313" item_count="1" price="120" label="1" player_class="REVENANT" display_name="Ion Flux Overload"/>
+        <goods id="1501" item_id="140005118" item_count="1" price="120" label="1" player_class="REVENANT" display_name="Lightning Strike III/III"/>
+        <goods id="1502" item_id="140005114" item_count="1" price="120" label="1" player_class="REVENANT" display_name="Loaded Slash III/III"/>
+        <goods id="1503" item_id="140005111" item_count="1" price="120" label="1" player_class="REVENANT" display_name="Primed Strike III/III"/>
+        <goods id="1504" item_id="140000540" item_count="1" price="120" label="1" player_class="REVENANT" display_name="Reserve Mode I/I"/>
+        <goods id="1505" item_id="140005113" item_count="1" price="120" label="1" player_class="REVENANT" display_name="Rev Up IV/IV"/>
+        <goods id="1506" item_id="140000678" item_count="1" price="120" label="1" player_class="REVENANT" display_name="Split Thunder III/III"/>
+        <goods id="1507" item_id="140000539" item_count="1" price="120" label="1" player_class="REVENANT" display_name="Tonic Flash I/I"/>
+        <goods id="1508" item_id="140000185" item_count="1" price="120" race="ASMODIANS" player_class="SORCERER" display_name="Ancestral Lava Tsunami I"/>
+        <goods id="1509" item_id="140000184" item_count="1" price="120" race="ELYOS" player_class="SORCERER" display_name="Ancestral Magma Eruption I"/>
+        <goods id="1510" item_id="140001137" item_count="1" price="50" player_class="SORCERER" display_name="Barrier of Severance I/I"/>
+        <goods id="1511" item_id="140005070" item_count="1" price="50" race="ELYOS" player_class="SORCERER" display_name="Big Magma Eruption III/III"/>
+        <goods id="1512" item_id="140001135" item_count="1" price="50" race="ASMODIANS" player_class="SORCERER" display_name="Boon of Quickness I/I"/>
+        <goods id="1513" item_id="140001134" item_count="1" price="50" race="ELYOS" player_class="SORCERER" display_name="Boon of Strength I/I"/>
+        <goods id="1514" item_id="140001123" item_count="1" price="50" player_class="SORCERER" display_name="Curse of Roots I/I"/>
+        <goods id="1515" item_id="140005072" item_count="1" price="50" player_class="SORCERER" display_name="Curse of Weakness IV/IV"/>
+        <goods id="1516" item_id="140001343" item_count="1" price="50" player_class="SORCERER" display_name="Dark Illusions I/I"/>
+        <goods id="1517" item_id="140001258" item_count="1" price="50" player_class="SORCERER" display_name="Exchange Vitality I/I"/>
+        <goods id="1518" item_id="140000584" item_count="1" price="50" player_class="SORCERER" display_name="Fire Burst IV/IV"/>
+        <goods id="1519" item_id="140000668" item_count="1" price="50" player_class="SORCERER" display_name="Hurricane Strike II/II"/>
+        <goods id="1520" item_id="140000785" item_count="1" price="50" player_class="SORCERER" display_name="Ice Harpoon IV/IV"/>
+        <goods id="1521" item_id="140005066" item_count="1" price="50" race="ELYOS" player_class="SORCERER" display_name="Ice Sheet V/V"/>
+        <goods id="1522" item_id="140005067" item_count="1" price="50" race="ASMODIANS" player_class="SORCERER" display_name="Ice Sheet V/V"/>
+        <goods id="1523" item_id="140005071" item_count="1" price="50" race="ASMODIANS" player_class="SORCERER" display_name="Lava Tempest III/III"/>
+        <goods id="1524" item_id="140001124" item_count="1" price="50" player_class="SORCERER" display_name="Lumiel’s Wisdom I/I"/>
+        <goods id="1525" item_id="140000692" item_count="1" price="50" player_class="SORCERER" display_name="Meteorite I/I"/>
+        <goods id="1526" item_id="140001303" item_count="1" price="50" race="ELYOS" player_class="SORCERER" display_name="Summon Whirlwind II/II"/>
+        <goods id="1527" item_id="140001304" item_count="1" price="50" race="ASMODIANS" player_class="SORCERER" display_name="Summon Whirlwind II/II"/>
+        <goods id="1528" item_id="140005068" item_count="1" price="50" player_class="SORCERER" display_name="Wind Cut Down VI/VI"/>
+        <goods id="1529" item_id="140001128" item_count="1" price="50" player_class="SORCERER" display_name="Zikel’s Wisdom I/I"/>
+        <goods id="1530" item_id="140005223" item_count="1" price="80" player_class="SORCERER" display_name="[Meta Stigma] Arcane Thunderbolt IV/IV"/>
+        <goods id="1531" item_id="140000813" item_count="1" price="80" player_class="SORCERER" display_name="[Meta Stigma] Elemental Ward I/I"/>
+        <goods id="1532" item_id="140000812" item_count="1" price="50" player_class="SORCERER" display_name="[Meta Stigma] Illusion I/I"/>
+        <goods id="1533" item_id="140005221" item_count="1" price="50" player_class="SORCERER" display_name="[Meta Stigma] Illusion Storm VI/VI"/>
+        <goods id="1534" item_id="140005222" item_count="1" price="50" player_class="SORCERER" display_name="[Meta Stigma] Summon Stone VI/VI"/>
+        <goods id="1535" item_id="140000815" item_count="1" price="50" player_class="SORCERER" display_name="[Meta Stigma] Supplication of Focus I/I"/>
+        <goods id="1536" item_id="140005069" item_count="1" price="120" label="1" player_class="SORCERER" display_name="Arcane Thunderbolt IV/IV"/>
+        <goods id="1537" item_id="140000465" item_count="1" price="120" label="1" player_class="SORCERER" display_name="Elemental Ward I/I"/>
+        <goods id="1538" item_id="140005062" item_count="1" price="120" label="1" player_class="SORCERER" display_name="Flame Spray IV/IV"/>
+        <goods id="1539" item_id="140005065" item_count="1" price="120" label="1" player_class="SORCERER" display_name="Glacial Shard III/III"/>
+        <goods id="1540" item_id="140000291" item_count="1" price="120" label="1" player_class="SORCERER" display_name="Illusion I/I"/>
+        <goods id="1541" item_id="140005063" item_count="1" price="120" label="1" player_class="SORCERER" display_name="Illusion Storm VI/VI"/>
+        <goods id="1542" item_id="140000295" item_count="1" price="120" label="1" player_class="SORCERER" display_name="Sleeping Storm I/I"/>
+        <goods id="1543" item_id="140005064" item_count="1" price="120" label="1" player_class="SORCERER" display_name="Summon Stone VI/VI"/>
+        <goods id="1544" item_id="140000293" item_count="1" price="120" label="1" player_class="SORCERER" display_name="Supplication of Focus I/I"/>
+        <goods id="1545" item_id="140005061" item_count="1" price="120" label="1" player_class="SORCERER" display_name="Winter Armour II/II"/>
+        <goods id="1546" item_id="140005403" item_count="1" price="50" player_class="SOUL_REAPER" display_name="Additional Attack Boost I/I (Soul Reaper)"/>
+        <goods id="1547" item_id="140005405" item_count="1" price="50" player_class="SOUL_REAPER" display_name="Additional Defence Boost I/I (Soul Reaper)"/>
+        <goods id="1548" item_id="140005342" item_count="1" price="50" player_class="SOUL_REAPER" display_name="Blade Oath II/II"/>
+        <goods id="1549" item_id="140005348" item_count="1" price="50" player_class="SOUL_REAPER" display_name="Blood and Runes II/II"/>
+        <goods id="1550" item_id="140005341" item_count="1" price="50" player_class="SOUL_REAPER" display_name="Breath of Life II/II"/>
+        <goods id="1551" item_id="140005339" item_count="1" price="50" player_class="SOUL_REAPER" display_name="Final Vengeance II/II"/>
+        <goods id="1552" item_id="140005345" item_count="1" price="50" player_class="SOUL_REAPER" display_name="Life Oath II/II"/>
+        <goods id="1553" item_id="140005402" item_count="1" price="50" player_class="SOUL_REAPER" display_name="Rocksteady I/I"/>
+        <goods id="1554" item_id="140005357" item_count="1" price="50" player_class="SOUL_REAPER" display_name="Sardonic Laughter II/II"/>
+        <goods id="1555" item_id="140005340" item_count="1" price="50" player_class="SOUL_REAPER" display_name="Spirit Weave II/II"/>
+        <goods id="1556" item_id="140005400" item_count="1" price="120" player_class="SOUL_REAPER" display_name="[Meta Stigma] Covenant of Silence I/II"/>
+        <goods id="1557" item_id="140005401" item_count="1" price="120" player_class="SOUL_REAPER" display_name="[Meta Stigma] No Escape I/II"/>
+        <goods id="1558" item_id="140005347" item_count="1" price="120" label="1" race="ASMODIANS" player_class="SOUL_REAPER" display_name="Baleful Whisper II/II"/>
+        <goods id="1559" item_id="140005346" item_count="1" price="120" label="1" player_class="SOUL_REAPER" display_name="Covenant of Silence II/II"/>
+        <goods id="1560" item_id="140005344" item_count="1" price="120" label="1" player_class="SOUL_REAPER" display_name="Impregnable II/II"/>
+        <goods id="1561" item_id="140005349" item_count="1" price="120" label="1" player_class="SOUL_REAPER" display_name="No Escape II/II"/>
+        <goods id="1562" item_id="140005350" item_count="1" price="120" label="1" player_class="SOUL_REAPER" display_name="Soul Strike II/II"/>
+        <goods id="1563" item_id="140005343" item_count="1" price="120" label="1" player_class="SOUL_REAPER" display_name="Spirit Light II/II"/>
+        <goods id="1564" item_id="140005265" item_count="1" price="50" player_class="SPIRIT_MASTER" display_name="Absolute Abyss"/>
+        <goods id="1565" item_id="140005108" item_count="1" price="50" player_class="SPIRIT_MASTER" display_name="Absorb Vitality IX/IX"/>
+        <goods id="1566" item_id="140000186" item_count="1" price="120" race="ELYOS" player_class="SPIRIT_MASTER" display_name="Ancestral Spirit Flow I"/>
+        <goods id="1567" item_id="140000187" item_count="1" price="120" race="ASMODIANS" player_class="SPIRIT_MASTER" display_name="Ancestral Spirit Self Destruct I"/>
+        <goods id="1568" item_id="140005106" item_count="1" price="50" player_class="SPIRIT_MASTER" display_name="Blessing of Fire VI/VI"/>
+        <goods id="1569" item_id="140001141" item_count="1" price="50" player_class="SPIRIT_MASTER" display_name="Body Root I/I"/>
+        <goods id="1570" item_id="140001190" item_count="1" price="50" player_class="SPIRIT_MASTER" display_name="Cloaking Word I/I"/>
+        <goods id="1571" item_id="140001187" item_count="1" price="50" race="ELYOS" player_class="SPIRIT_MASTER" display_name="Command: Burn-to-Ashes I/I"/>
+        <goods id="1572" item_id="140005007" item_count="1" price="50" player_class="SPIRIT_MASTER" display_name="Command: Protection I/I"/>
+        <goods id="1573" item_id="140001149" item_count="1" price="50" player_class="SPIRIT_MASTER" display_name="Command: Wall of Protection I/I"/>
+        <goods id="1574" item_id="140005109" item_count="1" price="50" player_class="SPIRIT_MASTER" display_name="Cyclone of Wrath IV/IV"/>
+        <goods id="1575" item_id="140001345" item_count="1" price="50" player_class="SPIRIT_MASTER" display_name="Dark Fetter I/I"/>
+        <goods id="1576" item_id="140005010" item_count="1" price="50" player_class="SPIRIT_MASTER" display_name="Earth Protection I/I"/>
+        <goods id="1577" item_id="140001142" item_count="1" price="50" player_class="SPIRIT_MASTER" display_name="Enmity Swap I/I"/>
+        <goods id="1578" item_id="140001152" item_count="1" price="50" player_class="SPIRIT_MASTER" display_name="Fear Shriek I/I"/>
+        <goods id="1579" item_id="140000673" item_count="1" price="50" player_class="SPIRIT_MASTER" display_name="Ignite Aether VII/VII"/>
+        <goods id="1580" item_id="140000693" item_count="1" price="50" player_class="SPIRIT_MASTER" display_name="Soul Torrent I/I"/>
+        <goods id="1581" item_id="140001188" item_count="1" price="50" race="ASMODIANS" player_class="SPIRIT_MASTER" display_name="Spirit Explosion I/I"/>
+        <goods id="1582" item_id="140001156" item_count="1" price="50" player_class="SPIRIT_MASTER" display_name="Spirit Recovery I/I"/>
+        <goods id="1583" item_id="140000675" item_count="1" price="50" player_class="SPIRIT_MASTER" display_name="Spiritual Bond II/II"/>
+        <goods id="1584" item_id="140000587" item_count="1" price="50" player_class="SPIRIT_MASTER" display_name="Transference III/III"/>
+        <goods id="1585" item_id="140005107" item_count="1" price="50" player_class="SPIRIT_MASTER" display_name="Weaken Spirit VI/VI"/>
+        <goods id="1586" item_id="140000674" item_count="1" price="50" player_class="SPIRIT_MASTER" display_name="Withering Gloom II/II"/>
+        <goods id="1587" item_id="140000823" item_count="1" price="80" player_class="SPIRIT_MASTER" display_name="[Meta Stigma] Hand of Torpor I/I"/>
+        <goods id="1588" item_id="140000820" item_count="1" price="80" player_class="SPIRIT_MASTER" display_name="[Meta Stigma] Healing Spirit I/I"/>
+        <goods id="1589" item_id="140005226" item_count="1" price="50" player_class="SPIRIT_MASTER" display_name="[Meta Stigma] Magic Implosion VI/VI"/>
+        <goods id="1590" item_id="140000821" item_count="1" price="50" player_class="SPIRIT_MASTER" display_name="[Meta Stigma] Shackle of Vulnerability I/I"/>
+        <goods id="1591" item_id="140000819" item_count="1" price="50" player_class="SPIRIT_MASTER" display_name="[Meta Stigma] Strengthening Spirit: Spirit Armour I/I"/>
+        <goods id="1592" item_id="140005224" item_count="1" price="50" race="ELYOS" player_class="SPIRIT_MASTER" display_name="[Meta Stigma] Summon Cyclone Servant V/V"/>
+        <goods id="1593" item_id="140005225" item_count="1" price="50" race="ASMODIANS" player_class="SPIRIT_MASTER" display_name="[Meta Stigma] Summon Cyclone Servant V/V"/>
+        <goods id="1594" item_id="140000306" item_count="1" price="120" label="1" player_class="SPIRIT_MASTER" display_name="Command: Ruinous Offensive I/I"/>
+        <goods id="1595" item_id="140000488" item_count="1" price="120" label="1" player_class="SPIRIT_MASTER" display_name="Hand of Torpor I/I"/>
+        <goods id="1596" item_id="140000486" item_count="1" price="120" label="1" player_class="SPIRIT_MASTER" display_name="Healing Spirit I/I"/>
+        <goods id="1597" item_id="140005105" item_count="1" price="120" label="1" player_class="SPIRIT_MASTER" display_name="Infernal Blight III/III"/>
+        <goods id="1598" item_id="140005103" item_count="1" price="120" label="1" player_class="SPIRIT_MASTER" display_name="Infernal Pain IV/IV"/>
+        <goods id="1599" item_id="140005104" item_count="1" price="120" label="1" player_class="SPIRIT_MASTER" display_name="Magic Implosion VI/VI"/>
+        <goods id="1600" item_id="140000303" item_count="1" price="120" label="1" player_class="SPIRIT_MASTER" display_name="Shackle of Vulnerability I/I"/>
+        <goods id="1601" item_id="140000493" item_count="1" price="120" label="1" player_class="SPIRIT_MASTER" display_name="Spirit Hypnosis I/I"/>
+        <goods id="1602" item_id="140005325" item_count="1" price="120" label="1" player_class="SPIRIT_MASTER" display_name="Strengthening Spirit: Improved Armour"/>
+        <goods id="1603" item_id="140000302" item_count="1" price="120" label="1" player_class="SPIRIT_MASTER" display_name="Strengthening Spirit: Spirit Armour I/I"/>
+        <goods id="1604" item_id="140005101" item_count="1" price="120" label="1" race="ELYOS" player_class="SPIRIT_MASTER" display_name="Summon Cyclone Servant V/V"/>
+        <goods id="1605" item_id="140005102" item_count="1" price="120" label="1" race="ASMODIANS" player_class="SPIRIT_MASTER" display_name="Summon Cyclone Servant V/V"/>
+        <goods id="1606" item_id="140000174" item_count="1" price="120" race="ELYOS" player_class="TEMPLAR" display_name="Ancestral Holy Punishment I"/>
+        <goods id="1607" item_id="140000175" item_count="1" price="120" race="ASMODIANS" player_class="TEMPLAR" display_name="Ancestral Righteous Punishment I"/>
+        <goods id="1608" item_id="140005090" item_count="1" price="50" player_class="TEMPLAR" display_name="Barricade of Steel II/II"/>
+        <goods id="1609" item_id="140005088" item_count="1" price="50" player_class="TEMPLAR" display_name="Bodyguard III/III"/>
+        <goods id="1610" item_id="140005100" item_count="1" price="50" player_class="TEMPLAR" display_name="Break Power VI/VI"/>
+        <goods id="1611" item_id="140005099" item_count="1" price="50" player_class="TEMPLAR" display_name="Chastise VII/VII"/>
+        <goods id="1612" item_id="140005000" item_count="1" price="50" player_class="TEMPLAR" display_name="Elimination Strike I/I"/>
+        <goods id="1613" item_id="140001340" item_count="1" price="50" player_class="TEMPLAR" display_name="Focused Capture I/I"/>
+        <goods id="1614" item_id="140001250" item_count="1" price="50" player_class="TEMPLAR" display_name="Holy Shield IV/IV"/>
+        <goods id="1615" item_id="140000689" item_count="1" price="50" player_class="TEMPLAR" display_name="Illusion Chains I/I"/>
+        <goods id="1616" item_id="140005096" item_count="1" price="50" player_class="TEMPLAR" display_name="Incur Wrath VII/VII"/>
+        <goods id="1617" item_id="140005098" item_count="1" price="50" player_class="TEMPLAR" display_name="Inquisitor’s Blow IV/IV"/>
+        <goods id="1618" item_id="140001040" item_count="1" price="50" player_class="TEMPLAR" display_name="Power of Restoration II/II"/>
+        <goods id="1619" item_id="140005085" item_count="1" price="50" player_class="TEMPLAR" display_name="Punishment of Darkness II/II"/>
+        <goods id="1620" item_id="140005086" item_count="1" price="50" player_class="TEMPLAR" display_name="Punishment of Light II/II"/>
+        <goods id="1621" item_id="140001263" item_count="1" price="50" player_class="TEMPLAR" display_name="Siegebreaker III/V"/>
+        <goods id="1622" item_id="140005097" item_count="1" price="50" player_class="TEMPLAR" display_name="Snickering Roar VII/VII"/>
+        <goods id="1623" item_id="140001038" item_count="1" price="50" player_class="TEMPLAR" display_name="Terrible Howl I/I"/>
+        <goods id="1624" item_id="140000637" item_count="1" price="50" player_class="TEMPLAR" display_name="Unyielding Armour II/II"/>
+        <goods id="1625" item_id="140005211" item_count="1" price="50" player_class="TEMPLAR" display_name="[Meta Stigma] Divine Justice VI/VI"/>
+        <goods id="1626" item_id="140005212" item_count="1" price="50" player_class="TEMPLAR" display_name="[Meta Stigma] Magic Smash VI/VI"/>
+        <goods id="1627" item_id="140005208" item_count="1" price="50" player_class="TEMPLAR" display_name="[Meta Stigma] Prayer of Resilience VI/VI"/>
+        <goods id="1628" item_id="140005209" item_count="1" price="50" player_class="TEMPLAR" display_name="[Meta Stigma] Prayer of Victory VI/VI"/>
+        <goods id="1629" item_id="140005213" item_count="1" price="80" player_class="TEMPLAR" display_name="[Meta Stigma] Punishing Wave IV/IV"/>
+        <goods id="1630" item_id="140005210" item_count="1" price="80" player_class="TEMPLAR" display_name="[Meta Stigma] Threatening Taunt IV/IV"/>
+        <goods id="1631" item_id="140005087" item_count="1" price="120" label="1" player_class="TEMPLAR" display_name="Divine Justice VI/VI"/>
+        <goods id="1632" item_id="140000238" item_count="1" price="120" label="1" player_class="TEMPLAR" display_name="Empyrean Fury I/I"/>
+        <goods id="1633" item_id="140000354" item_count="1" price="120" label="1" player_class="TEMPLAR" display_name="Empyrean Providence I/I"/>
+        <goods id="1634" item_id="140005091" item_count="1" price="120" label="1" player_class="TEMPLAR" display_name="Magic Smash VI/VI"/>
+        <goods id="1635" item_id="140005092" item_count="1" price="120" label="1" player_class="TEMPLAR" display_name="Prayer of Resilience VI/VI"/>
+        <goods id="1636" item_id="140005089" item_count="1" price="120" label="1" player_class="TEMPLAR" display_name="Prayer of Victory VI/VI"/>
+        <goods id="1637" item_id="140005095" item_count="1" price="120" label="1" player_class="TEMPLAR" display_name="Punishing Wave IV/IV"/>
+        <goods id="1638" item_id="140005093" item_count="1" price="120" label="1" player_class="TEMPLAR" display_name="Shield Blast III/III"/>
+        <goods id="1639" item_id="140000237" item_count="1" price="120" label="1" player_class="TEMPLAR" display_name="Shield of Faith I/I"/>
+        <goods id="1640" item_id="140005094" item_count="1" price="120" label="1" player_class="TEMPLAR" display_name="Threatening Taunt IV/IV"/>
+    </items>
+</aion_look_shop_data>

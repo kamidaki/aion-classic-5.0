@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<battle_pass_data xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../battle_pass.xsd">
+    <season month="1"
+            client_season_id="2020"
+            name_en="Season 01: New Year Dawn"
+            name_pt="Temporada 01: Alvorada de Ano-Novo"
+            theme_en="New Year &amp; Lunar Celebration"
+            theme_pt="Ano-Novo e Celebracao Lunar"
+            category="STANDARD"
+            min_level="1"
+            max_level="40"/>
+</battle_pass_data>

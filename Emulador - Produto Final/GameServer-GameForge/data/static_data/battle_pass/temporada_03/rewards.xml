@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<battle_pass_data xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../battle_pass.xsd">
+    <!-- Recompensas STANDARD (Niveis 1..40) — Temporada 03: Brisa de Outono (Equinocio de Outono Dourado) -->
+    <season_rewards month="3">
+        <reward reward_id="1112" level="1" item_id="182400001" count="52500"/>
+        <reward reward_id="1113" level="2" item_id="182499000" count="5"/>
+        <reward reward_id="1114" level="3" item_id="182400001" count="57500"/>
+        <reward reward_id="1115" level="4" item_id="182499000" count="5"/>
+        <reward reward_id="1116" level="5" item_id="182499000" count="13"/>
+        <reward reward_id="1117" level="6" item_id="182499000" count="5"/>
+        <reward reward_id="1118" level="7" item_id="182400001" count="67500"/>
+        <reward reward_id="1119" level="8" item_id="110900301" count="1" exclusive="true" is_skin="true"/>
+        <reward reward_id="1120" level="9" item_id="182400001" count="72500"/>
+        <reward reward_id="1121" level="10" item_id="182499000" count="16"/>
+        <reward reward_id="1122" level="11" item_id="182400001" count="77500"/>
+        <reward reward_id="1123" level="12" item_id="182499000" count="6"/>
+        <reward reward_id="1124" level="13" item_id="182400001" count="82500"/>
+        <reward reward_id="1125" level="14" item_id="182499000" count="6"/>
+        <reward reward_id="1126" level="15" item_id="182499000" count="19"/>
+        <reward reward_id="1127" level="16" item_id="110900303" count="1" exclusive="true" is_skin="true"/>
+        <reward reward_id="1128" level="17" item_id="182400001" count="92500"/>
+        <reward reward_id="1129" level="18" item_id="182499000" count="7"/>
+        <reward reward_id="1130" level="19" item_id="182400001" count="97500"/>
+        <reward reward_id="1131" level="20" item_id="182499000" count="22"/>
+        <reward reward_id="1132" level="21" item_id="182400001" count="102500"/>
+        <reward reward_id="1133" level="22" item_id="182499000" count="7"/>
+        <reward reward_id="1134" level="23" item_id="182400001" count="107500"/>
+        <reward reward_id="1135" level="24" item_id="110900340" count="1" exclusive="true" is_skin="true"/>
+        <reward reward_id="1136" level="25" item_id="182499000" count="25"/>
+        <reward reward_id="1137" level="26" item_id="182499000" count="8"/>
+        <reward reward_id="1138" level="27" item_id="182400001" count="117500"/>
+        <reward reward_id="1139" level="28" item_id="182499000" count="8"/>
+        <reward reward_id="1140" level="29" item_id="182400001" count="122500"/>
+        <reward reward_id="1141" level="30" item_id="182499000" count="28"/>
+        <reward reward_id="1142" level="31" item_id="182400001" count="127500"/>
+        <reward reward_id="1143" level="32" item_id="110900330" count="1" exclusive="true" is_skin="true"/>
+        <reward reward_id="1144" level="33" item_id="182400001" count="132500"/>
+        <reward reward_id="1145" level="34" item_id="182499000" count="9"/>
+        <reward reward_id="1146" level="35" item_id="182499000" count="31"/>
+        <reward reward_id="1147" level="36" item_id="110900375" count="1" exclusive="true" is_skin="true"/>
+        <reward reward_id="1148" level="37" item_id="182400001" count="142500"/>
+        <reward reward_id="1149" level="38" item_id="182499000" count="9"/>
+        <reward reward_id="1150" level="39" item_id="182400001" count="147500"/>
+        <reward reward_id="1151" level="40" item_id="187060131" count="1" item_id2="182499000" count2="25" exclusive="true" is_wings="true"/>
+    </season_rewards>
+</battle_pass_data>

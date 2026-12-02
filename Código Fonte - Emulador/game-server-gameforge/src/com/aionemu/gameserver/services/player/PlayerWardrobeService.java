@@ -490,6 +490,7 @@ public class PlayerWardrobeService {
 		item.setItemColor(entry.getColor());
 		item.setColorExpireTime(0);
 		afterSkinChange(player, item, MSG_CHANGE_SKIN_SUCCEED);
+		BattlePassService.getInstance().onEquipSkin(player, skin.getTemplateId());
 		log.info("Wardrobe: {} aplicou {} (entrada {}) em {} por {} kinah", player.getName(), skin.getTemplateId(), entry.getObjectId(),
 			item.getObjectId(), cost);
 	}

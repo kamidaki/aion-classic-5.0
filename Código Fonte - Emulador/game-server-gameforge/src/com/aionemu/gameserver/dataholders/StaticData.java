@@ -182,17 +182,11 @@ public class StaticData {
 	@XmlElement(name = "windstreams")
 	public WindstreamData windstreamsData;
 
-	@XmlElement(name = "battlepass_seasons")
-	public BattlePassSeasonData battlePassData;
+	@XmlElement(name = "battle_pass_data")
+	public BattlePassData battlePassData;
 
-	@XmlElement(name = "battlepass_quests")
-	public BattlePassQuestData battlePassQuestData;
-
-	@XmlElement(name = "battlepass_rewards")
-	public BattlePassRewardData battlePassRewardData;
-
-	@XmlElement(name = "battlepass_actions")
-	public BattlePassActionData battlePassActionData;
+	@XmlElement(name = "aion_look_shop_data")
+	public AionLookShopData aionLookShopData;
 
 	@XmlElement(name = "item_restriction_cleanups")
 	public ItemRestrictionCleanupData itemCleanup;
@@ -409,6 +403,12 @@ public class StaticData {
 		log.info("Loaded " + legionGrowthData.size() + " legion growth levels");
 		log.info("Loaded " + skillAliasLocationData.size() + " skill alias locations");
 		log.info("Loaded " + signetDataTemplates.size() + " signet data templates");
+		if (battlePassData != null) {
+			log.info("Loaded " + battlePassData.size() + " battle pass seasons (" + battlePassData.getActionsById().size() + " actions)");
+		}
+		if (aionLookShopData != null) {
+			log.info("Loaded " + aionLookShopData.size() + " aion look shop goods across " + aionLookShopData.getCategories().size() + " categories");
+		}
 	}
 
 	public void setValidationTask(Future<?> validationTask) {

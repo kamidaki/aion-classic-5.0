@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<battle_pass_data xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../battle_pass.xsd">
+    <season month="2"
+            client_season_id="2021"
+            name_en="Season 02: Summer Carnival"
+            name_pt="Temporada 02: Carnaval de Verao"
+            theme_en="Brazilian Carnival &amp; Summer Sun"
+            theme_pt="Carnaval Brasileiro e Sol de Verao"
+            category="STANDARD"
+            min_level="1"
+            max_level="40"/>
+</battle_pass_data>

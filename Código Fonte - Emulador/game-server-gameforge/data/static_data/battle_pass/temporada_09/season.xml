@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<battle_pass_data xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../battle_pass.xsd">
+    <season month="9"
+            client_season_id="2028"
+            name_en="Season 09: Spring Blossom"
+            name_pt="Temporada 09: Despertar da Primavera"
+            theme_en="Spring Blossoms &amp; Floral Awakening"
+            theme_pt="Flores da Primavera e Despertar"
+            category="STANDARD"
+            min_level="1"
+            max_level="40"/>
+</battle_pass_data>

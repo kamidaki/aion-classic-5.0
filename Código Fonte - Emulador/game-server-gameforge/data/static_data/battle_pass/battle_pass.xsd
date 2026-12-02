@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<xs:schema version="1.0" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:include schemaLocation="../global_types.xsd"/>
+
+    <xs:element name="battle_pass_data">
+        <xs:complexType>
+            <xs:choice minOccurs="0" maxOccurs="unbounded">
+                <xs:element name="policy" type="BattlePassPolicyTemplate"/>
+                <xs:element name="actions" type="BattlePassActionsBlock"/>
+                <xs:element name="season" type="BattlePassSeasonTemplate"/>
+                <xs:element name="season_missions" type="BattlePassMissionsBlock"/>
+                <xs:element name="season_rewards" type="BattlePassRewardsBlock"/>
+            </xs:choice>
+        </xs:complexType>
+        <xs:unique name="bpUniqueSeasonMonth">
+            <xs:selector xpath="season"/>
+            <xs:field xpath="@month"/>
+        </xs:unique>
+        <xs:unique name="bpUniqueSeasonClientId">
+            <xs:selector xpath="season"/>
+            <xs:field xpath="@client_season_id"/>
+        </xs:unique>
+        <xs:unique name="bpUniqueActionId">
+            <xs:selector xpath="actions/action"/>
+            <xs:field xpath="@id"/>
+        </xs:unique>
+        <xs:unique name="bpUniqueMissionEventId">
+            <xs:selector xpath="season_missions/mission"/>
+            <xs:field xpath="@event_id"/>
+        </xs:unique>
+        <xs:unique name="bpUniqueRewardId">
+            <xs:selector xpath="season_rewards/reward"/>
+            <xs:field xpath="@reward_id"/>
+        </xs:unique>
+    </xs:element>
+
+    <xs:complexType name="BattlePassPolicyTemplate">
+        <xs:attribute name="profile" type="BattlePassProfile" use="required"/>
+        <xs:attribute name="timezone" type="xs:string" default="America/Sao_Paulo"/>
+        <xs:attribute name="allow_same_race_pvp" type="xs:boolean" default="false"/>
+        <xs:attribute name="pvp_antifeed_cooldown_sec" type="xs:int" default="300"/>
+        <xs:attribute name="required_context" type="BattlePassPlayContext" default="ANY"/>
+        <xs:attribute name="forbidden_triggers" type="xs:string" use="optional"/>
+        <xs:attribute name="min_unique_skins_per_season" type="xs:int" default="0"/>
+        <xs:attribute name="wings_only_final_tier" type="xs:boolean" default="false"/>
+        <xs:attribute name="exclusivity_months" type="xs:int" default="3"/>
+    </xs:complexType>
+
+    <xs:complexType name="BattlePassActionsBlock">
+        <xs:sequence>
+            <xs:element name="action" type="BattlePassActionTemplate" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="BattlePassActionTemplate">
+        <xs:sequence>
+            <xs:element name="filter" type="BattlePassFilterTemplate" minOccurs="0" maxOccurs="1"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:int" use="required"/>
+        <xs:attribute name="code" type="xs:string" use="required"/>
+        <xs:attribute name="trigger" type="BattlePassTrigger" use="optional"/>
+        <xs:attribute name="mode" type="BattlePassAccumulatorMode" default="SUM"/>
+        <xs:attribute name="distinct_by" type="BattlePassDistinctKey" default="NONE"/>
+        <xs:attribute name="reset_on" type="BattlePassResetTrigger" default="NONE"/>
+        <xs:attribute name="logic" type="BattlePassCompositeLogic" default="ALL"/>
+        <xs:attribute name="window_sec" type="xs:int" default="0"/>
+        <xs:attribute name="description" type="xs:string" use="optional"/>
+    </xs:complexType>
+
+    <xs:complexType name="BattlePassFilterTemplate">
+        <xs:attribute name="context" type="BattlePassPlayContext" use="optional"/>
+        <xs:attribute name="map_ids" type="xs:string" use="optional"/>
+        <xs:attribute name="zone_names" type="xs:string" use="optional"/>
+        <xs:attribute name="target_race" type="xs:string" use="optional"/>
+        <xs:attribute name="npc_ids" type="xs:string" use="optional"/>
+        <xs:attribute name="npc_ratings" type="xs:string" use="optional"/>
+        <xs:attribute name="item_ids" type="xs:string" use="optional"/>
+        <xs:attribute name="item_qualities" type="xs:string" use="optional"/>
+        <xs:attribute name="sources" type="xs:string" use="optional"/>
+        <xs:attribute name="chest_tiers" type="xs:string" use="optional"/>
+        <xs:attribute name="damage_source" type="xs:string" use="optional"/>
+        <xs:attribute name="required_skins" type="xs:string" use="optional"/>
+        <xs:attribute name="storm_phase_min" type="xs:int" use="optional"/>
+        <xs:attribute name="in_safe_zone" type="xs:boolean" use="optional"/>
+        <xs:attribute name="max_placement" type="xs:int" use="optional"/>
+        <xs:attribute name="no_true_death" type="xs:boolean" use="optional"/>
+        <xs:attribute name="min_kills_in_match" type="xs:int" use="optional"/>
+        <xs:attribute name="min_chests_in_match" type="xs:int" use="optional"/>
+        <xs:attribute name="min_regions_in_match" type="xs:int" use="optional"/>
+    </xs:complexType>
+
+    <xs:complexType name="BattlePassSeasonTemplate">
+        <xs:attribute name="month" type="xs:int" use="required"/>
+        <xs:attribute name="client_season_id" type="xs:int" use="required"/>
+        <xs:attribute name="name_en" type="xs:string" use="required"/>
+        <xs:attribute name="name_pt" type="xs:string" use="required"/>
+        <xs:attribute name="theme_en" type="xs:string" use="required"/>
+        <xs:attribute name="theme_pt" type="xs:string" use="required"/>
+        <xs:attribute name="category" type="BattlePassCategory" default="STANDARD"/>
+        <xs:attribute name="min_level" type="xs:int" default="1"/>
+        <xs:attribute name="max_level" type="xs:int" default="40"/>
+    </xs:complexType>
+
+    <xs:complexType name="BattlePassMissionsBlock">
+        <xs:sequence>
+            <xs:element name="mission" type="BattlePassMissionTemplate" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+        <xs:attribute name="month" type="xs:int" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="BattlePassMissionTemplate">
+        <xs:sequence>
+            <xs:element name="bind" type="BattlePassFilterTemplate" minOccurs="0" maxOccurs="1"/>
+            <xs:element name="sub_action" type="BattlePassSubActionTemplate" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+        <xs:attribute name="event_id" type="xs:int" use="required"/>
+        <xs:attribute name="category" type="BattleQuestType" use="required"/>
+        <xs:attribute name="action_id" type="xs:int" use="required"/>
+        <xs:attribute name="target" type="xs:int" default="1"/>
+        <xs:attribute name="exp" type="xs:int" default="30"/>
+        <xs:attribute name="window_sec" type="xs:int" use="optional"/>
+        <xs:attribute name="reset_on" type="BattlePassResetTrigger" use="optional"/>
+        <xs:attribute name="title_en" type="xs:string" use="required"/>
+        <xs:attribute name="desc_en" type="xs:string" use="required"/>
+        <xs:attribute name="title_pt" type="xs:string" use="required"/>
+        <xs:attribute name="desc_pt" type="xs:string" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="BattlePassSubActionTemplate">
+        <xs:sequence>
+            <xs:element name="bind" type="BattlePassFilterTemplate" minOccurs="0" maxOccurs="1"/>
+        </xs:sequence>
+        <xs:attribute name="action_id" type="xs:int" use="required"/>
+        <xs:attribute name="target" type="xs:int" default="1"/>
+        <xs:attribute name="window_sec" type="xs:int" use="optional"/>
+    </xs:complexType>
+
+    <xs:complexType name="BattlePassRewardsBlock">
+        <xs:sequence>
+            <xs:element name="reward" type="BattlePassRewardTemplate" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+        <xs:attribute name="month" type="xs:int" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="BattlePassRewardTemplate">
+        <xs:attribute name="reward_id" type="xs:int" use="required"/>
+        <xs:attribute name="level" type="xs:int" use="required"/>
+        <xs:attribute name="item_id" type="xs:int" use="required"/>
+        <xs:attribute name="count" type="xs:int" default="1"/>
+        <xs:attribute name="item_id2" type="xs:int" default="0"/>
+        <xs:attribute name="count2" type="xs:int" default="0"/>
+        <xs:attribute name="exclusive" type="xs:boolean" default="false"/>
+        <xs:attribute name="is_skin" type="xs:boolean" default="false"/>
+        <xs:attribute name="is_wings" type="xs:boolean" default="false"/>
+    </xs:complexType>
+
+    <xs:simpleType name="BattlePassProfile">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="MMORPG"/>
+            <xs:enumeration value="BATTLE_ROYALE"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="BattlePassCategory">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="STANDARD"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="BattleQuestType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="DAILY"/>
+            <xs:enumeration value="WEEKLY"/>
+            <xs:enumeration value="SEASON"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="BattlePassPlayContext">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="ANY"/>
+            <xs:enumeration value="OPEN_WORLD"/>
+            <xs:enumeration value="INSTANCE"/>
+            <xs:enumeration value="BR_LOBBY"/>
+            <xs:enumeration value="BR_MATCH"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="BattlePassTrigger">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="PVP_KILL"/>
+            <xs:enumeration value="PVE_KILL"/>
+            <xs:enumeration value="DAMAGE_DEALT"/>
+            <xs:enumeration value="DAMAGE_TAKEN"/>
+            <xs:enumeration value="ITEM_ACQUIRE"/>
+            <xs:enumeration value="EQUIP_SKIN"/>
+            <xs:enumeration value="NPC_BUY"/>
+            <xs:enumeration value="CRAFT"/>
+            <xs:enumeration value="GATHER"/>
+            <xs:enumeration value="QUEST_COMPLETE"/>
+            <xs:enumeration value="ZONE_ENTER"/>
+            <xs:enumeration value="TIME_TICK"/>
+            <xs:enumeration value="CHEST_OPEN"/>
+            <xs:enumeration value="BR_PHASE_SURVIVE"/>
+            <xs:enumeration value="BR_MATCH_END"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="BattlePassAccumulatorMode">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="SUM"/>
+            <xs:enumeration value="SLIDING_WINDOW"/>
+            <xs:enumeration value="DISTINCT"/>
+            <xs:enumeration value="COMPOSITE"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="BattlePassDistinctKey">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="NONE"/>
+            <xs:enumeration value="VICTIM_ID"/>
+            <xs:enumeration value="REGION_NAME"/>
+            <xs:enumeration value="MAP_ID"/>
+            <xs:enumeration value="NPC_ID"/>
+            <xs:enumeration value="ITEM_ID"/>
+            <xs:enumeration value="CHEST_TIER"/>
+            <xs:enumeration value="STORM_PHASE"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="BattlePassResetTrigger">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="NONE"/>
+            <xs:enumeration value="TRUE_DEATH"/>
+            <xs:enumeration value="MATCH_END"/>
+            <xs:enumeration value="MATCH_LOSS"/>
+            <xs:enumeration value="ZONE_LEAVE"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="BattlePassCompositeLogic">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="ALL"/>
+            <xs:enumeration value="ANY"/>
+        </xs:restriction>
+    </xs:simpleType>
+</xs:schema>

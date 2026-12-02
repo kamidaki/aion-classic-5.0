@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<battle_pass_data xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../battle_pass.xsd">
+    <season month="12"
+            client_season_id="2031"
+            name_en="Season 12: Solorius Festival"
+            name_pt="Temporada 12: Luz de Solorius"
+            theme_en="Christmas &amp; Solorius Winter Lights"
+            theme_pt="Natal e Luzes de Solorius"
+            category="STANDARD"
+            min_level="1"
+            max_level="40"/>
+</battle_pass_data>

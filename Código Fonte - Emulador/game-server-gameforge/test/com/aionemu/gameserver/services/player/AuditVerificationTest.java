@@ -12,13 +12,10 @@ import java.util.stream.Collectors;
 import org.junit.jupiter.api.Test;
 
 import com.aionemu.gameserver.dao.AppearanceCooldownDAO;
-import com.aionemu.gameserver.dao.DaevaPassDAO.MissionDef;
-import com.aionemu.gameserver.dao.DaevaPassDAO.RewardDef;
 import com.aionemu.gameserver.model.account.Account;
-import com.aionemu.gameserver.model.templates.battle_pass.BattleQuestType;
 import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.network.aion.clientpackets.CM_AIONLOOK_SHOP_BUY;
-import com.aionemu.gameserver.services.player.DaevaPassGenerator.GeneratedSeason;
+import com.aionemu.gameserver.network.aion.serverpackets.S_BATTLEPASS_LIST;
 import com.aionemu.gameserver.services.shop.AionLookShopService.PurchaseOrder;
 
 /**
@@ -26,7 +23,7 @@ import com.aionemu.gameserver.services.shop.AionLookShopService.PurchaseOrder;
  * <ul>
  *   <li>Separate 5-hour Modify Appearance &amp; Change Gender cooldowns</li>
  *   <li>Hardcoded Membership 5 with VIP/Premium removed</li>
- *   <li>Daeva Pass 30-day automatic Standard Pass generator (Kinah XOR Quna + PvP-only Season missions)</li>
+ *   <li>Daeva Pass strictly STANDARD-only protocol ({@code passType = 1})</li>
  *   <li>CM_AIONLOOK_SHOP_BUY prototype isolation (no cart accumulation across purchases)</li>
  * </ul>
  */
@@ -52,55 +49,9 @@ class AuditVerificationTest {
 	}
 
 	@Test
-	void daevaPassGeneratorCreatesSingleStandardPassWithExclusiveKinahOrQunaAndPvpSeasons() {
-		long start1 = 1_704_067_200L;
-		long end1 = start1 + 30L * 86_400L;
-		GeneratedSeason s1 = DaevaPassGenerator.generate(1L, start1, end1, false);
-		GeneratedSeason s2 = DaevaPassGenerator.generate(2L, end1, end1 + 30L * 86_400L, false);
-
-		assertEquals(DaevaPassGenerator.STANDARD_SEASON_ID, s1.season().seasonId());
-		assertEquals(40, s1.rewards().size());
-		assertFalse(s1.missions().isEmpty());
-
-		int kinahOnlyTiers = 0;
-		int qunaOnlyTiers = 0;
-		for (RewardDef r : s1.rewards()) {
-			assertEquals(DaevaPassGenerator.STANDARD_SEASON_ID, r.seasonId());
-			boolean hasKinah = isKinah(r.basicItem1()) || isKinah(r.basicItem2()) || isKinah(r.unlockItem1()) || isKinah(r.unlockItem2());
-			boolean hasQuna = isQuna(r.basicItem1()) || isQuna(r.basicItem2()) || isQuna(r.unlockItem1()) || isQuna(r.unlockItem2());
-			assertTrue(hasKinah ^ hasQuna, "Tier " + r.passLevel() + " must offer Kinah XOR Quna, never both!");
-			if (hasKinah) {
-				kinahOnlyTiers++;
-				long totalKinah = kinahSum(r);
-				assertTrue(totalKinah >= 50_000L && totalKinah <= 100_000L,
-					"Tier " + r.passLevel() + " Kinah out of [50k, 100k]: " + totalKinah);
-			} else {
-				qunaOnlyTiers++;
-				long totalQuna = qunaSum(r);
-				assertTrue(totalQuna >= 2L && totalQuna <= 5L,
-					"Tier " + r.passLevel() + " Quna out of [2, 5]: " + totalQuna);
-			}
-		}
-		assertTrue(kinahOnlyTiers > 0 && qunaOnlyTiers > 0, "Pass must contain both Kinah-only and Quna-only categories");
-
-		List<MissionDef> seasonMissions1 = s1.missions().stream()
-			.filter(m -> m.category() == BattleQuestType.SEASON)
-			.toList();
-		assertFalse(seasonMissions1.isEmpty(), "Season missions must be generated");
-		for (MissionDef m : seasonMissions1) {
-			assertTrue(DaevaPassGenerator.PVP_MISSION_TYPES.contains(m.missionType()),
-				"Season mission must be strictly PvP, got: " + m.missionType());
-		}
-		for (MissionDef m : s1.missions()) {
-			assertFalse(DaevaPassGenerator.DEPRECATED_MISSION_TYPES.contains(m.missionType()),
-				"Deprecated spend/exploit mission type found: " + m.missionType());
-		}
-
-		// Consecutive 30-day seasons produce different randomized seeds / combinations
-		assertNotEquals(s1.state().seed(), s2.state().seed());
-		Set<String> sig1 = s1.missions().stream().map(m -> m.missionType() + ":" + m.mapId() + ":" + m.targetCount()).collect(Collectors.toSet());
-		Set<String> sig2 = s2.missions().stream().map(m -> m.missionType() + ":" + m.mapId() + ":" + m.targetCount()).collect(Collectors.toSet());
-		assertNotEquals(sig1, sig2, "Season N and Season N+1 should vary generated missions");
+	void daevaPassProtocolEnforcesStandardOnlyTrack() {
+		assertEquals(1, S_BATTLEPASS_LIST.STANDARD_PASS_TYPE,
+			"S_BATTLEPASS_LIST must advertise passType=1 (Standard track only, verified in Game.dll 0x48D27D)");
 	}
 
 	@Test
@@ -141,31 +92,5 @@ class AuditVerificationTest {
 		bb.putShort((short) qty);
 		bb.flip();
 		return bb;
-	}
-
-	private static boolean isKinah(int itemId) {
-		return itemId == DaevaPassGenerator.KINAH_ITEM_ID;
-	}
-
-	private static boolean isQuna(int itemId) {
-		return itemId == DaevaPassGenerator.QUNA_ITEM_ID || itemId == 182499001;
-	}
-
-	private static long kinahSum(RewardDef r) {
-		long sum = 0;
-		if (isKinah(r.basicItem1())) sum += r.basicCount1();
-		if (isKinah(r.basicItem2())) sum += r.basicCount2();
-		if (isKinah(r.unlockItem1())) sum += r.unlockCount1();
-		if (isKinah(r.unlockItem2())) sum += r.unlockCount2();
-		return sum;
-	}
-
-	private static long qunaSum(RewardDef r) {
-		long sum = 0;
-		if (isQuna(r.basicItem1())) sum += r.basicCount1();
-		if (isQuna(r.basicItem2())) sum += r.basicCount2();
-		if (isQuna(r.unlockItem1())) sum += r.unlockCount1();
-		if (isQuna(r.unlockItem2())) sum += r.unlockCount2();
-		return sum;
 	}
 }

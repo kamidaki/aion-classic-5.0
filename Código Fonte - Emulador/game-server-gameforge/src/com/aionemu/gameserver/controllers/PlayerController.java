@@ -200,8 +200,10 @@ public class PlayerController extends CreatureController<Player> {
 		ZoneName zoneName = zone.getAreaTemplate().getZoneName();
 		if (zoneName == null)
             log.warn("No name found for a zone in map {} with xml name {}", zone.getAreaTemplate().getWorldId(), zone.getZoneTemplate().getXmlName());
-		else
+		else {
 			QuestEngine.getInstance().onEnterZone(new QuestEnv(null, player, 0), zoneName);
+			com.aionemu.gameserver.services.player.BattlePassService.getInstance().onEnterZone(player, zoneName.name());
+		}
 	}
 
 	@Override
@@ -211,8 +213,10 @@ public class PlayerController extends CreatureController<Player> {
 		ZoneName zoneName = zone.getAreaTemplate().getZoneName();
 		if (zoneName == null)
             log.warn("No name found for a zone in map {} with xml name {}", zone.getAreaTemplate().getWorldId(), zone.getZoneTemplate().getXmlName());
-		else
+		else {
 			QuestEngine.getInstance().onLeaveZone(new QuestEnv(null, player, 0), zoneName);
+			com.aionemu.gameserver.services.player.BattlePassService.getInstance().onLeaveZone(player, zoneName.name());
+		}
 	}
 
 	/**
@@ -452,6 +456,10 @@ public class PlayerController extends CreatureController<Player> {
 
 		cancelUseItem();
 		super.onAttack(attacker, effect, type, damage, notifyAttack, logId, attackStatus, hopType);
+
+		if (damage > 0 && attacker != null && attacker.getMaster() instanceof Player pvpAttacker && !pvpAttacker.equals(getOwner())) {
+			com.aionemu.gameserver.services.player.BattlePassService.getInstance().onPvpDamageDealt(pvpAttacker, getOwner(), damage);
+		}
 
 		if (attacker instanceof Npc) {
 			ShoutEventHandler.onAttack((NpcAI) attacker.getAi(), getOwner());

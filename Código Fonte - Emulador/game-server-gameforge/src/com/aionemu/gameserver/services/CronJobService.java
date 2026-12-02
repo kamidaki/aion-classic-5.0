@@ -5,7 +5,6 @@ import com.aionemu.gameserver.configs.main.SiegeConfig;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.templates.spawns.SpawnTemplate;
 import com.aionemu.gameserver.services.cron.CronService;
-import com.aionemu.gameserver.services.player.BattlePassService;
 import com.aionemu.gameserver.spawnengine.SpawnEngine;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 
@@ -18,7 +17,6 @@ public class CronJobService {
 
 	private CronJobService() {
 		scheduleMoltenusSpawn();
-		scheduleBattlePassReset();
 	}
 
 	public static CronJobService getInstance() {
@@ -50,9 +48,5 @@ public class CronJobService {
 				}, 3600 * 1000);
 			}
 		}, SiegeConfig.MOLTENUS_SPAWN_SCHEDULE);
-	}
-
-	private void scheduleBattlePassReset() {
-		CronService.getInstance().schedule(() -> BattlePassService.getInstance().onRestart(), "0 0 9 ? * * *");
 	}
 }

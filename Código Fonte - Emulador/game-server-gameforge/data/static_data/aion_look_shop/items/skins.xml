@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<aion_look_shop_data xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../aion_look_shop.xsd">
+    <items category="1" sub_type="SKIN">
+        <goods id="1" item_id="110101407" item_count="1" price="400" label="2" display_name="Ocean Tunic"/>
+        <goods id="2" item_id="110101408" item_count="1" price="400" label="2" display_name="Ocean Waves Tunic"/>
+        <goods id="273" item_id="115001361" item_count="1" price="350" display_name="Purra’s Shield"/>
+        <goods id="274" item_id="115001368" item_count="1" price="350" display_name="Snowman’s Shield"/>
+        <goods id="275" item_id="115001375" item_count="1" price="490" gender="MALE" display_name="Fire Dragon King’s Shield"/>
+        <goods id="276" item_id="115001376" item_count="1" price="560" gender="MALE" display_name="Noble Fire Dragon King’s Shield"/>
+        <goods id="277" item_id="115001384" item_count="1" price="350" display_name="Small Crystal Clear Shield"/>
+        <goods id="278" item_id="115001387" item_count="1" price="350" display_name="Halloween Pumpkin Shield"/>
+        <goods id="279" item_id="115001389" item_count="1" price="490" gender="MALE" display_name="Lightning Dragon King’s Shield"/>
+        <goods id="280" item_id="115001390" item_count="1" price="560" gender="MALE" display_name="Noble Lightning Dragon King’s Shield"/>
+        <goods id="281" item_id="115001391" item_count="1" price="490" gender="MALE" display_name="Water Dragon King’s Shield"/>
+        <goods id="282" item_id="115001392" item_count="1" price="560" gender="MALE" display_name="Noble Water Dragon King’s Shield"/>
+        <goods id="283" item_id="115001393" item_count="1" price="490" gender="MALE" display_name="Dark Dragon King’s Shield"/>
+        <goods id="284" item_id="115001394" item_count="1" price="560" gender="MALE" display_name="Noble Dark Dragon King’s Shield"/>
+        <goods id="285" item_id="115001395" item_count="1" price="490" gender="MALE" display_name="Wise Dragon King’s Shield"/>
+        <goods id="286" item_id="115001396" item_count="1" price="560" gender="MALE" display_name="Noble Wise Dragon King’s Shield"/>
+        <goods id="287" item_id="115001397" item_count="1" price="350" display_name="Valentine’s Shield"/>
+        <goods id="288" item_id="115001403" item_count="1" price="350" display_name="Octopal Shield"/>
+        <goods id="289" item_id="115001418" item_count="1" price="350" display_name="Occult High Secret Shield"/>
+        <goods id="290" item_id="115001421" item_count="1" price="350" display_name="Dokkaebi Shield"/>
+        <goods id="291" item_id="115001422" item_count="1" price="350" display_name="Lollipop Shield"/>
+        <goods id="292" item_id="115001433" item_count="1" price="700" display_name="Sunstorm Dragon’s Shield"/>
+        <goods id="293" item_id="115001436" item_count="1" price="700" display_name="Aeon Temple Guard’s Shield"/>
+        <goods id="294" item_id="115001437" item_count="1" price="560" display_name="Guardian Admiral’s Ceremonial Shield"/>
+        <goods id="295" item_id="115001438" item_count="1" price="560" race="ASMODIANS" display_name="Archon Admiral’s Ceremonial Shield"/>
+        <goods id="296" item_id="115001449" item_count="1" price="350" display_name="Urban Dragon Bag Shield"/>
+        <goods id="297" item_id="115001450" item_count="1" price="350" display_name="Luminess Cutscene Companion Longsword 1"/>
+        <goods id="298" item_id="115001459" item_count="1" price="350" display_name="Vernal Shield"/>
+        <goods id="299" item_id="115001478" item_count="1" price="350" display_name="Rabbit Shield"/>
+        <goods id="300" item_id="115001479" item_count="1" price="350" display_name="Cat Shield"/>
+    </items>
+</aion_look_shop_data>

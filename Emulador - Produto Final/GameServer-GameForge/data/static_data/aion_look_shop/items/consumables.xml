@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<aion_look_shop_data xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../aion_look_shop.xsd">
+    <items category="5" sub_type="FOOD">
+        <goods id="301" item_id="160000014" item_count="1" price="5" race="ASMODIANS" display_name="Jackdaw&apos;s Rum"/>
+        <goods id="302" item_id="160001133" item_count="1" price="5" display_name="Griffon Aether Pasta"/>
+        <goods id="303" item_id="160001134" item_count="1" price="5" display_name="Klaw Aether Sausage"/>
+        <goods id="304" item_id="160001135" item_count="1" price="5" display_name="Esosa Aether Sushi"/>
+        <goods id="305" item_id="160001136" item_count="1" price="5" display_name="Triora Aether Sandwich"/>
+        <goods id="306" item_id="160001137" item_count="1" price="5" display_name="Rynoce Aether Steak"/>
+        <goods id="307" item_id="160001138" item_count="1" price="5" display_name="Pleuro Aether Dumpling"/>
+        <goods id="308" item_id="160001139" item_count="1" price="5" display_name="Rynoce Aether Bulgogi"/>
+        <goods id="309" item_id="160001140" item_count="1" price="5" display_name="Litrea Aether Cream Pasta"/>
+        <goods id="310" item_id="160001141" item_count="1" price="5" display_name="Frillneck Aether Sausage"/>
+        <goods id="311" item_id="160001142" item_count="1" price="5" display_name="Moonflower Aether Sushi Roll"/>
+        <goods id="312" item_id="160001143" item_count="1" price="5" display_name="Basilisk Aether Sandwich"/>
+        <goods id="313" item_id="160001144" item_count="1" price="5" display_name="Starturtle Aether Steak"/>
+        <goods id="314" item_id="160001145" item_count="1" price="5" display_name="Perer Aether Dumpling"/>
+        <goods id="315" item_id="160001146" item_count="1" price="5" display_name="Frillneck Aether Bulgogi"/>
+        <goods id="316" item_id="160001179" item_count="1" price="5" display_name="Tasty Griffon Aether Pasta"/>
+        <goods id="317" item_id="160001180" item_count="1" price="5" display_name="Tasty Klaw Aether Sausage"/>
+        <goods id="318" item_id="160001181" item_count="1" price="5" display_name="Tasty Esosa Aether Sushi"/>
+        <goods id="319" item_id="160001182" item_count="1" price="5" display_name="Tasty Triora Aether Sandwich"/>
+        <goods id="320" item_id="160001183" item_count="1" price="5" display_name="Tasty Rynoce Aether Steak"/>
+        <goods id="321" item_id="160001184" item_count="1" price="5" display_name="Tasty Pleuro Aether Dumpling"/>
+        <goods id="322" item_id="160001185" item_count="1" price="5" display_name="Tasty Rynoce Aether Bulgogi"/>
+        <goods id="323" item_id="160001186" item_count="1" price="5" display_name="Tasty Litrea Aether Cream Pasta"/>
+        <goods id="324" item_id="160001187" item_count="1" price="5" display_name="Tasty Frillneck Aether Sausage"/>
+        <goods id="325" item_id="160001188" item_count="1" price="5" display_name="Tasty Moonflower Aether Sushi Roll"/>
+        <goods id="326" item_id="160001189" item_count="1" price="5" display_name="Tasty Basilisk Aether Sandwich"/>
+        <goods id="327" item_id="160001190" item_count="1" price="5" display_name="Tasty Starturtle Aether Steak"/>
+        <goods id="328" item_id="160001191" item_count="1" price="5" display_name="Tasty Perer Aether Dumpling"/>
+        <goods id="329" item_id="160001192" item_count="1" price="5" display_name="Tasty Frillneck Aether Bulgogi"/>
+        <goods id="330" item_id="160001217" item_count="1" price="5" gender="MALE" display_name="White Dragon King Spicy Meat"/>
+        <goods id="331" item_id="160001218" item_count="1" price="5" gender="MALE" display_name="White Dragon King Fried Meat"/>
+        <goods id="332" item_id="160001219" item_count="1" price="5" gender="MALE" display_name="White Dragon King Salad"/>
+        <goods id="333" item_id="160001220" item_count="1" price="5" gender="MALE" display_name="White Dragon King Curry"/>
+        <goods id="334" item_id="160001221" item_count="1" price="5" gender="MALE" display_name="White Dragon King Broiled Meat"/>
+        <goods id="335" item_id="160001222" item_count="1" price="5" gender="MALE" display_name="White Dragon King Omelette"/>
+        <goods id="336" item_id="160001223" item_count="1" price="5" gender="MALE" display_name="White Dragon King Savoury Food"/>
+        <goods id="337" item_id="160001224" item_count="1" price="5" gender="MALE" display_name="White Dragon King Roast Meat"/>
+        <goods id="338" item_id="160001225" item_count="1" price="5" gender="MALE" display_name="Wise Dragon King Spicy Meat"/>
+        <goods id="339" item_id="160001226" item_count="1" price="5" gender="MALE" display_name="Wise Dragon King Fried Meat"/>
+        <goods id="340" item_id="160001227" item_count="1" price="5" gender="MALE" display_name="Wise Dragon King Salad"/>
+        <goods id="341" item_id="160001228" item_count="1" price="5" gender="MALE" display_name="Wise Dragon King Curry"/>
+        <goods id="342" item_id="160001229" item_count="1" price="5" gender="MALE" display_name="Wise Dragon King Broiled Meat"/>
+        <goods id="343" item_id="160001230" item_count="1" price="5" gender="MALE" display_name="Wise Dragon King Omelette"/>
+        <goods id="344" item_id="160001231" item_count="1" price="5" gender="MALE" display_name="Wise Dragon King Savoury Food"/>
+        <goods id="345" item_id="160001232" item_count="1" price="5" gender="MALE" display_name="Wise Dragon King Roast Meat"/>
+        <goods id="346" item_id="160001257" item_count="1" price="5" gender="MALE" display_name="Tasty White Dragon King Spicy Meat"/>
+        <goods id="347" item_id="160001258" item_count="1" price="5" gender="MALE" display_name="Tasty White Dragon King Fried Meat"/>
+        <goods id="348" item_id="160001259" item_count="1" price="5" gender="MALE" display_name="Tasty White Dragon King Salad"/>
+        <goods id="349" item_id="160001260" item_count="1" price="5" gender="MALE" display_name="Tasty White Dragon King Curry"/>
+        <goods id="350" item_id="160001261" item_count="1" price="5" gender="MALE" display_name="Tasty White Dragon King Broiled Meat"/>
+        <goods id="351" item_id="160001262" item_count="1" price="5" gender="MALE" display_name="Tasty White Dragon King Omelette"/>
+        <goods id="352" item_id="160001263" item_count="1" price="5" gender="MALE" display_name="Tasty White Dragon King Savoury Food"/>
+        <goods id="353" item_id="160001264" item_count="1" price="5" gender="MALE" display_name="Tasty White Dragon King Roast Meat"/>
+        <goods id="354" item_id="160001265" item_count="1" price="5" gender="MALE" display_name="Tasty Wise Dragon King Spicy Meat"/>
+        <goods id="355" item_id="160001266" item_count="1" price="5" gender="MALE" display_name="Tasty Wise Dragon King Fried Meat"/>
+        <goods id="356" item_id="160001267" item_count="1" price="5" gender="MALE" display_name="Tasty Wise Dragon King Salad"/>
+        <goods id="357" item_id="160001268" item_count="1" price="5" gender="MALE" display_name="Tasty Wise Dragon King Curry"/>
+        <goods id="358" item_id="160001269" item_count="1" price="5" gender="MALE" display_name="Tasty Wise Dragon King Broiled Meat"/>
+        <goods id="359" item_id="160001270" item_count="1" price="5" gender="MALE" display_name="Tasty Wise Dragon King Omelette"/>
+        <goods id="360" item_id="160001271" item_count="1" price="5" gender="MALE" display_name="Tasty Wise Dragon King Savoury Food"/>
+        <goods id="361" item_id="160001272" item_count="1" price="5" gender="MALE" display_name="Tasty Wise Dragon King Roast Meat"/>
+        <goods id="362" item_id="160001273" item_count="1" price="5" display_name="Triora Aether Jelly"/>
+        <goods id="363" item_id="160001274" item_count="1" price="5" display_name="Perer Aether Jelly"/>
+        <goods id="364" item_id="160001286" item_count="1" price="5" display_name="Taloc Fruit"/>
+        <goods id="365" item_id="160001324" item_count="1" price="5" display_name="Anevra Aether Cream Pasta"/>
+        <goods id="366" item_id="160001325" item_count="1" price="5" display_name="Crestlich Aether Sausage"/>
+        <goods id="367" item_id="160001326" item_count="1" price="5" display_name="Feena Aether Sushi Roll"/>
+        <goods id="368" item_id="160001327" item_count="1" price="5" display_name="Crestlich Aether Sandwich"/>
+        <goods id="369" item_id="160001328" item_count="1" price="5" display_name="Innesi Aether Steak"/>
+        <goods id="370" item_id="160001329" item_count="1" price="5" display_name="Entrin Aether Dumpling"/>
+        <goods id="371" item_id="160001330" item_count="1" price="5" display_name="Plindit Aether Bulgogi"/>
+        <goods id="372" item_id="160001331" item_count="1" price="5" display_name="Tasty Anevra Aether Cream Pasta"/>
+        <goods id="373" item_id="160001332" item_count="1" price="5" display_name="Tasty Crestlich Aether Sausage"/>
+        <goods id="374" item_id="160001333" item_count="1" price="5" display_name="Tasty Feena Aether Sushi Roll"/>
+        <goods id="375" item_id="160001334" item_count="1" price="5" display_name="Tasty Crestlich Aether Sandwich"/>
+        <goods id="376" item_id="160001335" item_count="1" price="5" display_name="Tasty Innesi Aether Steak"/>
+        <goods id="377" item_id="160001336" item_count="1" price="5" display_name="Tasty Entrin Aether Dumpling"/>
+        <goods id="378" item_id="160001337" item_count="1" price="5" display_name="Tasty Plindit Aether Bulgogi"/>
+        <goods id="379" item_id="160001338" item_count="1" price="8" display_name="Crestlich Herb Sausage"/>
+        <goods id="380" item_id="160001339" item_count="1" price="8" display_name="Feena Herb Sushi Roll"/>
+        <goods id="381" item_id="160001340" item_count="1" price="8" display_name="Crestlich Herb Sandwich"/>
+        <goods id="382" item_id="160001341" item_count="1" price="8" display_name="Innesi Herb Dumpling"/>
+        <goods id="383" item_id="160001343" item_count="1" price="8" display_name="Plindit Herb Bulgogi"/>
+        <goods id="384" item_id="160001344" item_count="1" price="8" display_name="Tasty Crestlich Herb Sausage"/>
+        <goods id="385" item_id="160001345" item_count="1" price="8" display_name="Tasty Feena Herb Sushi Roll"/>
+        <goods id="386" item_id="160001346" item_count="1" price="8" display_name="Tasty Crestlich Herb Sandwich"/>
+        <goods id="387" item_id="160001347" item_count="1" price="8" display_name="Tasty Innesi Herb Dumpling"/>
+        <goods id="388" item_id="160001348" item_count="1" price="8" display_name="Tasty Entrin Herb Dumpling"/>
+        <goods id="389" item_id="160001349" item_count="1" price="8" display_name="Tasty Plindit Herb Bulgogi"/>
+        <goods id="390" item_id="160001370" item_count="1" price="5" gender="MALE" display_name="Sky Dragon King&apos;s Spicy Meat"/>
+        <goods id="391" item_id="160001371" item_count="1" price="5" gender="MALE" display_name="Sky Dragon King&apos;s Fried Meat"/>
+        <goods id="392" item_id="160001372" item_count="1" price="5" gender="MALE" display_name="Sky Dragon King&apos;s Salad"/>
+        <goods id="393" item_id="160001373" item_count="1" price="5" gender="MALE" display_name="Sky Dragon King&apos;s Curry"/>
+        <goods id="394" item_id="160001374" item_count="1" price="5" gender="MALE" display_name="Sky Dragon King&apos;s Broiled Meat"/>
+        <goods id="395" item_id="160001375" item_count="1" price="5" gender="MALE" display_name="Sky Dragon King&apos;s Omelette"/>
+        <goods id="396" item_id="160001376" item_count="1" price="5" gender="MALE" display_name="Sky Dragon King&apos;s Savoury Food"/>
+        <goods id="397" item_id="160001377" item_count="1" price="5" gender="MALE" display_name="Sky Dragon King&apos;s Roast Meat"/>
+        <goods id="398" item_id="160001378" item_count="1" price="5" gender="MALE" display_name="Tasty Sky Dragon King&apos;s Spicy Meat"/>
+        <goods id="399" item_id="160001379" item_count="1" price="5" gender="MALE" display_name="Tasty Sky Dragon King&apos;s Fried Meat"/>
+        <goods id="400" item_id="160001380" item_count="1" price="5" gender="MALE" display_name="Tasty Sky Dragon King&apos;s Salad"/>
+        <goods id="401" item_id="160001381" item_count="1" price="5" gender="MALE" display_name="Tasty Sky Dragon King&apos;s Curry"/>
+        <goods id="402" item_id="160001382" item_count="1" price="5" gender="MALE" display_name="Tasty Sky Dragon King&apos;s Broiled Meat"/>
+        <goods id="403" item_id="160001383" item_count="1" price="5" gender="MALE" display_name="Tasty Sky Dragon King&apos;s Omelette"/>
+        <goods id="404" item_id="160001384" item_count="1" price="5" gender="MALE" display_name="Tasty Sky Dragon King&apos;s Savoury Food"/>
+        <goods id="405" item_id="160001385" item_count="1" price="5" gender="MALE" display_name="Tasty Sky Dragon King&apos;s Roast Meat"/>
+        <goods id="406" item_id="160001386" item_count="1" price="8" display_name="Sky Dragon Emperor&apos;s Fried Meat"/>
+        <goods id="407" item_id="160001387" item_count="1" price="8" display_name="Sky Dragon Emperor&apos;s Salad"/>
+        <goods id="408" item_id="160001388" item_count="1" price="8" display_name="Sky Dragon Emperor&apos;s Curry"/>
+        <goods id="409" item_id="160001389" item_count="1" price="8" display_name="Sky Dragon Emperor&apos;s Broiled Meat"/>
+        <goods id="410" item_id="160001390" item_count="1" price="8" display_name="Sky Dragon Emperor&apos;s Omelette"/>
+        <goods id="411" item_id="160001391" item_count="1" price="8" display_name="Sky Dragon Emperor&apos;s Savoury Food"/>
+        <goods id="412" item_id="160001392" item_count="1" price="8" display_name="Sky Dragon Emperor&apos;s Roast Meat"/>
+        <goods id="413" item_id="160001393" item_count="1" price="8" display_name="Tasty Sky Dragon Emperor&apos;s Fried Meat"/>
+        <goods id="414" item_id="160001394" item_count="1" price="8" display_name="Tasty Sky Dragon Emperor&apos;s Salad"/>
+        <goods id="415" item_id="160001395" item_count="1" price="8" display_name="Tasty Sky Dragon Emperor&apos;s Curry"/>
+        <goods id="416" item_id="160001396" item_count="1" price="8" display_name="Tasty Sky Dragon Emperor&apos;s Broiled Meat"/>
+        <goods id="417" item_id="160001397" item_count="1" price="8" display_name="Tasty Sky Dragon Emperor&apos;s Omelette"/>
+        <goods id="418" item_id="160001398" item_count="1" price="8" display_name="Tasty Sky Dragon Emperor&apos;s Savoury Food"/>
+        <goods id="419" item_id="160001399" item_count="1" price="8" display_name="Tasty Sky Dragon Emperor&apos;s Roast Meat"/>
+        <goods id="420" item_id="160002133" item_count="1" price="5" race="ASMODIANS" display_name="Granker Aether Pasta"/>
+        <goods id="421" item_id="160002134" item_count="1" price="5" race="ASMODIANS" display_name="Tipolid Aether Sausage"/>
+        <goods id="422" item_id="160002135" item_count="1" price="5" race="ASMODIANS" display_name="Almeha Aether Egg-rolled Sushi"/>
+        <goods id="423" item_id="160002136" item_count="1" price="5" race="ASMODIANS" display_name="Sour Crestlich Aether Sandwich"/>
+        <goods id="424" item_id="160002137" item_count="1" price="5" race="ASMODIANS" display_name="Grilled Monitor Aether Steak"/>
+        <goods id="425" item_id="160002138" item_count="1" price="5" race="ASMODIANS" display_name="Monitor Aether Dumpling"/>
+        <goods id="426" item_id="160002139" item_count="1" price="5" race="ASMODIANS" display_name="Tipolid Aether Bulgogi"/>
+        <goods id="427" item_id="160002140" item_count="1" price="5" race="ASMODIANS" display_name="Lobnite Aether Cream Pasta"/>
+        <goods id="428" item_id="160002141" item_count="1" price="5" race="ASMODIANS" display_name="Snuffler Aether Sausage"/>
+        <goods id="429" item_id="160002142" item_count="1" price="5" race="ASMODIANS" display_name="Carpen Aether Sushi"/>
+        <goods id="430" item_id="160002143" item_count="1" price="5" race="ASMODIANS" display_name="Cippo Aether Sandwich"/>
+        <goods id="431" item_id="160002144" item_count="1" price="5" race="ASMODIANS" display_name="Tayga Aether Wine Steak"/>
+        <goods id="432" item_id="160002145" item_count="1" price="5" race="ASMODIANS" display_name="Snuffler Aether Dumpling"/>
+        <goods id="433" item_id="160002146" item_count="1" price="5" race="ASMODIANS" display_name="Tayga Aether Bulgogi"/>
+        <goods id="434" item_id="160002179" item_count="1" price="5" race="ASMODIANS" display_name="Tasty Granker Aether Pasta"/>
+        <goods id="435" item_id="160002180" item_count="1" price="5" race="ASMODIANS" display_name="Tasty Tipolid Aether Sausage"/>
+        <goods id="436" item_id="160002181" item_count="1" price="5" race="ASMODIANS" display_name="Tasty Almeha Aether Egg-rolled Sushi"/>
+        <goods id="437" item_id="160002182" item_count="1" price="5" race="ASMODIANS" display_name="Tasty Sour Crestlich Aether Sandwich"/>
+        <goods id="438" item_id="160002183" item_count="1" price="5" race="ASMODIANS" display_name="Tasty Grilled Monitor Aether Steak"/>
+        <goods id="439" item_id="160002184" item_count="1" price="5" race="ASMODIANS" display_name="Tasty Monitor Aether Dumpling"/>
+        <goods id="440" item_id="160002185" item_count="1" price="5" race="ASMODIANS" display_name="Tasty Tipolid Aether Bulgogi"/>
+        <goods id="441" item_id="160002186" item_count="1" price="5" race="ASMODIANS" display_name="Tasty Lobnite Aether Cream Pasta"/>
+        <goods id="442" item_id="160002187" item_count="1" price="5" race="ASMODIANS" display_name="Tasty Snuffler Aether Sausage"/>
+        <goods id="443" item_id="160002188" item_count="1" price="5" race="ASMODIANS" display_name="Tasty Carpen Aether Sushi"/>
+        <goods id="444" item_id="160002189" item_count="1" price="5" race="ASMODIANS" display_name="Tasty Cippo Aether Sandwich"/>
+        <goods id="445" item_id="160002190" item_count="1" price="5" race="ASMODIANS" display_name="Tasty Tayga Aether Wine Steak"/>
+        <goods id="446" item_id="160002191" item_count="1" price="5" race="ASMODIANS" display_name="Tasty Snuffler Aether Dumpling"/>
+        <goods id="447" item_id="160002192" item_count="1" price="5" race="ASMODIANS" display_name="Tasty Tayga Aether Bulgogi"/>
+        <goods id="448" item_id="160002217" item_count="1" price="5" race="ASMODIANS" gender="MALE" display_name="Black Dragon King Spicy Meat"/>
+        <goods id="449" item_id="160002218" item_count="1" price="5" race="ASMODIANS" gender="MALE" display_name="Black Dragon King Fried Meat"/>
+        <goods id="450" item_id="160002219" item_count="1" price="5" race="ASMODIANS" gender="MALE" display_name="Black Dragon King Salad"/>
+        <goods id="451" item_id="160002220" item_count="1" price="5" race="ASMODIANS" gender="MALE" display_name="Black Dragon King Curry"/>
+        <goods id="452" item_id="160002221" item_count="1" price="5" race="ASMODIANS" gender="MALE" display_name="Black Dragon King Broiled Meat"/>
+        <goods id="453" item_id="160002222" item_count="1" price="5" race="ASMODIANS" gender="MALE" display_name="Black Dragon King Omelette"/>
+        <goods id="454" item_id="160002223" item_count="1" price="5" race="ASMODIANS" gender="MALE" display_name="Black Dragon King Savoury Food"/>
+        <goods id="455" item_id="160002224" item_count="1" price="5" race="ASMODIANS" gender="MALE" display_name="Black Dragon King Roast Meat"/>
+        <goods id="456" item_id="160002225" item_count="1" price="5" race="ASMODIANS" gender="MALE" display_name="Dark Dragon King Spicy Meat"/>
+        <goods id="457" item_id="160002226" item_count="1" price="5" race="ASMODIANS" gender="MALE" display_name="Dark Dragon King Fried Meat"/>
+        <goods id="458" item_id="160002227" item_count="1" price="5" race="ASMODIANS" gender="MALE" display_name="Dark Dragon King Salad"/>
+        <goods id="459" item_id="160002228" item_count="1" price="5" race="ASMODIANS" gender="MALE" display_name="Dark Dragon King Curry"/>
+        <goods id="460" item_id="160002229" item_count="1" price="5" race="ASMODIANS" gender="MALE" display_name="Dark Dragon King Broiled Meat"/>
+        <goods id="461" item_id="160002230" item_count="1" price="5" race="ASMODIANS" gender="MALE" display_name="Dark Dragon King Omelette"/>
+        <goods id="462" item_id="160002231" item_count="1" price="5" race="ASMODIANS" gender="MALE" display_name="Dark Dragon King Savoury Food"/>
+        <goods id="463" item_id="160002232" item_count="1" price="5" race="ASMODIANS" gender="MALE" display_name="Dark Dragon King Roast Meat"/>
+        <goods id="464" item_id="160002257" item_count="1" price="5" race="ASMODIANS" gender="MALE" display_name="Tasty Black Dragon King Spicy Meat"/>
+        <goods id="465" item_id="160002258" item_count="1" price="5" race="ASMODIANS" gender="MALE" display_name="Tasty Black Dragon King Fried Meat"/>
+        <goods id="466" item_id="160002259" item_count="1" price="5" race="ASMODIANS" gender="MALE" display_name="Tasty Black Dragon King Salad"/>
+        <goods id="467" item_id="160002260" item_count="1" price="5" race="ASMODIANS" gender="MALE" display_name="Tasty Black Dragon King Curry"/>
+        <goods id="468" item_id="160002261" item_count="1" price="5" race="ASMODIANS" gender="MALE" display_name="Tasty Black Dragon King Broiled Meat"/>
+        <goods id="469" item_id="160002262" item_count="1" price="5" race="ASMODIANS" gender="MALE" display_name="Tasty Black Dragon King Omelette"/>
+        <goods id="470" item_id="160002263" item_count="1" price="5" race="ASMODIANS" gender="MALE" display_name="Tasty Black Dragon King Savoury Food"/>
+        <goods id="471" item_id="160002264" item_count="1" price="5" race="ASMODIANS" gender="MALE" display_name="Tasty Black Dragon King Roast Meat"/>
+        <goods id="472" item_id="160002265" item_count="1" price="5" race="ASMODIANS" gender="MALE" display_name="Tasty Dark Dragon King Spicy Meat"/>
+        <goods id="473" item_id="160002266" item_count="1" price="5" race="ASMODIANS" gender="MALE" display_name="Tasty Dark Dragon King Fried Meat"/>
+        <goods id="474" item_id="160002267" item_count="1" price="5" race="ASMODIANS" gender="MALE" display_name="Tasty Dark Dragon King Salad"/>
+        <goods id="475" item_id="160002268" item_count="1" price="5" race="ASMODIANS" gender="MALE" display_name="Tasty Dark Dragon King Curry"/>
+        <goods id="476" item_id="160002269" item_count="1" price="5" race="ASMODIANS" gender="MALE" display_name="Tasty Dark Dragon King Broiled Meat"/>
+        <goods id="477" item_id="160002270" item_count="1" price="5" race="ASMODIANS" gender="MALE" display_name="Tasty Dark Dragon King Omelette"/>
+        <goods id="478" item_id="160002271" item_count="1" price="5" race="ASMODIANS" gender="MALE" display_name="Tasty Dark Dragon King Savoury Food"/>
+        <goods id="479" item_id="160002272" item_count="1" price="5" race="ASMODIANS" gender="MALE" display_name="Tasty Dark Dragon King Roast Meat"/>
+        <goods id="480" item_id="160002273" item_count="1" price="5" race="ASMODIANS" display_name="Zeller Aether Jelly"/>
+        <goods id="481" item_id="160002274" item_count="1" price="5" race="ASMODIANS" display_name="Cippo Aether Jelly"/>
+        <goods id="482" item_id="160002322" item_count="1" price="5" race="ASMODIANS" display_name="Gorocle Aether Cream Pasta"/>
+        <goods id="483" item_id="160002323" item_count="1" price="5" race="ASMODIANS" display_name="Sour Crestlich Aether Sausage"/>
+        <goods id="484" item_id="160002324" item_count="1" price="5" race="ASMODIANS" display_name="Nokara Aether Sushi"/>
+        <goods id="485" item_id="160002325" item_count="1" price="5" race="ASMODIANS" display_name="Chersnip Aether Sandwich"/>
+        <goods id="486" item_id="160002326" item_count="1" price="5" race="ASMODIANS" display_name="Poma Aether Wine Steak"/>
+        <goods id="487" item_id="160002327" item_count="1" price="5" race="ASMODIANS" display_name="Crestlich Aether Dumpling"/>
+        <goods id="488" item_id="160002328" item_count="1" price="5" race="ASMODIANS" display_name="Poma Aether Bulgogi"/>
+        <goods id="489" item_id="160002329" item_count="1" price="5" race="ASMODIANS" display_name="Tasty Gorocle Aether Cream Pasta"/>
+        <goods id="490" item_id="160002330" item_count="1" price="5" race="ASMODIANS" display_name="Tasty Sour Crestlich Aether Sausage"/>
+        <goods id="491" item_id="160002331" item_count="1" price="5" race="ASMODIANS" display_name="Tasty Nokara Aether Sushi"/>
+        <goods id="492" item_id="160002332" item_count="1" price="5" race="ASMODIANS" display_name="Tasty Chersnip Aether Sandwich"/>
+        <goods id="493" item_id="160002333" item_count="1" price="5" race="ASMODIANS" display_name="Tasty Poma Aether Wine Steak"/>
+        <goods id="494" item_id="160002334" item_count="1" price="5" race="ASMODIANS" display_name="Tasty Crestlich Aether Dumpling"/>
+        <goods id="495" item_id="160002335" item_count="1" price="5" race="ASMODIANS" display_name="Tasty Poma Aether Bulgogi"/>
+        <goods id="496" item_id="160002336" item_count="1" price="8" race="ASMODIANS" display_name="Sour Crestlich Foamwort Sausage"/>
+        <goods id="497" item_id="160002337" item_count="1" price="8" race="ASMODIANS" display_name="Nokara Herb Sushi"/>
+        <goods id="498" item_id="160002338" item_count="1" price="8" race="ASMODIANS" display_name="Chersnip Herb Sandwich"/>
+        <goods id="499" item_id="160002339" item_count="1" price="8" race="ASMODIANS" display_name="Poma Wine Herb Dumpling"/>
+        <goods id="500" item_id="160002340" item_count="1" price="8" race="ASMODIANS" display_name="Crestlich Herb Dumpling"/>
+        <goods id="501" item_id="160002341" item_count="1" price="8" race="ASMODIANS" display_name="Poma Herb Bulgogi"/>
+        <goods id="502" item_id="160002342" item_count="1" price="8" race="ASMODIANS" display_name="Tasty Sour Crestlich Foamwort Sausage"/>
+        <goods id="503" item_id="160002343" item_count="1" price="8" race="ASMODIANS" display_name="Tasty Nokara Herb Sushi"/>
+        <goods id="504" item_id="160002344" item_count="1" price="8" race="ASMODIANS" display_name="Tasty Chersnip Herb Sandwich"/>
+        <goods id="505" item_id="160002345" item_count="1" price="8" race="ASMODIANS" display_name="Tasty Poma Wine Herb Dumpling"/>
+        <goods id="506" item_id="160002346" item_count="1" price="8" race="ASMODIANS" display_name="Tasty Crestlich Herb Dumpling"/>
+        <goods id="507" item_id="160002347" item_count="1" price="8" race="ASMODIANS" display_name="Tasty Poma Herb Bulgogi"/>
+        <goods id="508" item_id="160002368" item_count="1" price="5" race="ASMODIANS" gender="MALE" display_name="Horned Dragon King&apos;s Spicy Meat"/>
+        <goods id="509" item_id="160002369" item_count="1" price="5" race="ASMODIANS" gender="MALE" display_name="Horned Dragon King&apos;s Fried Meat"/>
+        <goods id="510" item_id="160002370" item_count="1" price="5" race="ASMODIANS" gender="MALE" display_name="Horned Dragon King&apos;s Salad"/>
+        <goods id="511" item_id="160002371" item_count="1" price="5" race="ASMODIANS" gender="MALE" display_name="Horned Dragon King&apos;s Curry"/>
+        <goods id="512" item_id="160002372" item_count="1" price="5" race="ASMODIANS" gender="MALE" display_name="Horned Dragon King&apos;s Broiled Meat"/>
+        <goods id="513" item_id="160002373" item_count="1" price="5" race="ASMODIANS" gender="MALE" display_name="Horned Dragon King&apos;s Omelette"/>
+        <goods id="514" item_id="160002374" item_count="1" price="5" race="ASMODIANS" gender="MALE" display_name="Horned Dragon King&apos;s Savoury Food"/>
+        <goods id="515" item_id="160002375" item_count="1" price="5" race="ASMODIANS" gender="MALE" display_name="Horned Dragon King&apos;s Roast Meat"/>
+        <goods id="516" item_id="160002376" item_count="1" price="5" race="ASMODIANS" gender="MALE" display_name="Tasty Horned Dragon King&apos;s Spicy Meat"/>
+        <goods id="517" item_id="160002377" item_count="1" price="5" race="ASMODIANS" gender="MALE" display_name="Tasty Horned Dragon King&apos;s Fried Meat"/>
+        <goods id="518" item_id="160002378" item_count="1" price="5" race="ASMODIANS" gender="MALE" display_name="Tasty Horned Dragon King&apos;s Salad"/>
+        <goods id="519" item_id="160002379" item_count="1" price="5" race="ASMODIANS" gender="MALE" display_name="Tasty Horned Dragon King&apos;s Curry"/>
+        <goods id="520" item_id="160002380" item_count="1" price="5" race="ASMODIANS" gender="MALE" display_name="Tasty Horned Dragon King&apos;s Broiled Meat"/>
+        <goods id="521" item_id="160002381" item_count="1" price="5" race="ASMODIANS" gender="MALE" display_name="Tasty Horned Dragon King&apos;s Omelette"/>
+        <goods id="522" item_id="160002382" item_count="1" price="5" race="ASMODIANS" gender="MALE" display_name="Tasty Horned Dragon King&apos;s Savoury Food"/>
+        <goods id="523" item_id="160002383" item_count="1" price="5" race="ASMODIANS" gender="MALE" display_name="Tasty Horned Dragon King&apos;s Roast Meat"/>
+        <goods id="524" item_id="160002384" item_count="1" price="8" race="ASMODIANS" display_name="Horned Dragon Emperor&apos;s Fried Meat"/>
+        <goods id="525" item_id="160002385" item_count="1" price="8" race="ASMODIANS" display_name="Horned Dragon Emperor&apos;s Salad"/>
+        <goods id="526" item_id="160002386" item_count="1" price="8" race="ASMODIANS" display_name="Horned Dragon Emperor&apos;s Curry"/>
+        <goods id="527" item_id="160002387" item_count="1" price="8" race="ASMODIANS" display_name="Horned Dragon Emperor&apos;s Broiled Meat"/>
+        <goods id="528" item_id="160002388" item_count="1" price="8" race="ASMODIANS" display_name="Horned Dragon Emperor&apos;s Omelette"/>
+        <goods id="529" item_id="160002389" item_count="1" price="8" race="ASMODIANS" display_name="Horned Dragon Emperor&apos;s Savoury Food"/>
+        <goods id="530" item_id="160002390" item_count="1" price="8" race="ASMODIANS" display_name="Horned Dragon Emperor&apos;s Roast Meat"/>
+        <goods id="531" item_id="160002391" item_count="1" price="8" race="ASMODIANS" display_name="Tasty Horned Dragon Emperor&apos;s Fried Meat"/>
+        <goods id="532" item_id="160002392" item_count="1" price="8" race="ASMODIANS" display_name="Tasty Horned Dragon Emperor&apos;s Salad"/>
+        <goods id="533" item_id="160002393" item_count="1" price="8" race="ASMODIANS" display_name="Tasty Horned Dragon Emperor&apos;s Curry"/>
+        <goods id="534" item_id="160002394" item_count="1" price="8" race="ASMODIANS" display_name="Tasty Horned Dragon Emperor&apos;s Broiled Meat"/>
+        <goods id="535" item_id="160002395" item_count="1" price="8" race="ASMODIANS" display_name="Tasty Horned Dragon Emperor&apos;s Omelette"/>
+        <goods id="536" item_id="160002396" item_count="1" price="8" race="ASMODIANS" display_name="Tasty Horned Dragon Emperor&apos;s Savoury Food"/>
+        <goods id="537" item_id="160002397" item_count="1" price="8" race="ASMODIANS" display_name="Tasty Horned Dragon Emperor&apos;s Roast Meat"/>
+        <goods id="538" item_id="160005036" item_count="1" price="8" display_name="Heroic Longsword"/>
+        <goods id="539" item_id="160005037" item_count="1" price="8" display_name="Hero’s Warhammer"/>
+        <goods id="540" item_id="160005038" item_count="1" price="8" display_name="Heroic Dagger"/>
+        <goods id="541" item_id="160005039" item_count="1" price="8" display_name="Hero’s Tome"/>
+        <goods id="542" item_id="160005040" item_count="1" price="8" display_name="Hero’s Longbow"/>
+        <goods id="543" item_id="160005041" item_count="1" price="8" display_name="Hero’s Spear"/>
+        <goods id="544" item_id="160005042" item_count="1" price="8" display_name="Hero’s Staff"/>
+        <goods id="1030" item_id="160009056" item_count="1" price="8" display_name="Blazing Aura"/>
+        <goods id="1031" item_id="160009057" item_count="1" price="8" display_name="Scorching Aura"/>
+        <goods id="1032" item_id="160009059" item_count="1" price="5" display_name="[Supply] Prismatic Aether Marmalade"/>
+        <goods id="1033" item_id="160009060" item_count="1" price="5" display_name="[Supply] Master’s Sushi Set"/>
+        <goods id="1034" item_id="160009061" item_count="1" price="5" display_name="[Supply] Master’s Sausage Set"/>
+    </items>
+    <items category="5" sub_type="SCROLL">
+        <goods id="712" item_id="164000033" item_count="1" price="5" label="1" display_name="Movement Speed Scroll"/>
+        <goods id="713" item_id="164000039" item_count="1" price="5" label="1" race="ASMODIANS" gender="MALE" display_name="King of Beasts&apos; Shield Scroll"/>
+        <goods id="714" item_id="164000048" item_count="1" price="5" label="1" display_name="Lesser Fireproof Scroll"/>
+        <goods id="715" item_id="164000049" item_count="1" price="5" label="1" display_name="Fireproof Scroll"/>
+        <goods id="716" item_id="164000050" item_count="1" price="8" label="1" display_name="Greater Fireproof Scroll"/>
+        <goods id="717" item_id="164000051" item_count="1" price="8" label="1" display_name="Major Fireproof Scroll"/>
+        <goods id="718" item_id="164000052" item_count="1" price="5" label="1" display_name="Lesser Earthproof Scroll"/>
+        <goods id="719" item_id="164000053" item_count="1" price="5" label="1" display_name="Earthproof Scroll"/>
+        <goods id="720" item_id="164000054" item_count="1" price="8" label="1" display_name="Greater Earthproof Scroll"/>
+        <goods id="721" item_id="164000055" item_count="1" price="8" label="1" display_name="Major Earthproof Scroll"/>
+        <goods id="722" item_id="164000056" item_count="1" price="5" label="1" display_name="Lesser Waterproof Scroll"/>
+        <goods id="723" item_id="164000057" item_count="1" price="5" label="1" display_name="Waterproof Scroll"/>
+        <goods id="724" item_id="164000058" item_count="1" price="8" label="1" display_name="Greater Waterproof Scroll"/>
+        <goods id="725" item_id="164000059" item_count="1" price="8" label="1" display_name="Major Waterproof Scroll"/>
+        <goods id="726" item_id="164000060" item_count="1" price="5" label="1" display_name="Lesser Windproof Scroll"/>
+        <goods id="727" item_id="164000061" item_count="1" price="5" label="1" display_name="Windproof Scroll"/>
+        <goods id="728" item_id="164000062" item_count="1" price="8" label="1" display_name="Greater Windproof Scroll"/>
+        <goods id="729" item_id="164000063" item_count="1" price="8" label="1" display_name="Major Windproof Scroll"/>
+        <goods id="730" item_id="164000064" item_count="1" price="5" label="1" display_name="Lesser Crit Strike Scroll"/>
+        <goods id="731" item_id="164000065" item_count="1" price="5" label="1" display_name="Crit Strike Scroll"/>
+        <goods id="732" item_id="164000066" item_count="1" price="8" label="1" display_name="Greater Crit Strike Scroll"/>
+        <goods id="733" item_id="164000067" item_count="1" price="5" label="1" display_name="Lesser Anti-Shock Scroll"/>
+        <goods id="734" item_id="164000068" item_count="1" price="5" label="1" display_name="Anti-Shock Scroll"/>
+        <goods id="735" item_id="164000069" item_count="1" price="8" label="1" display_name="Greater Anti-Shock Scroll"/>
+        <goods id="736" item_id="164000070" item_count="1" price="8" label="1" display_name="Major Anti-Shock Scroll"/>
+        <goods id="737" item_id="164000071" item_count="1" price="5" label="1" display_name="Lesser Courage Scroll"/>
+        <goods id="738" item_id="164000072" item_count="1" price="5" label="1" display_name="Common Courage Scroll"/>
+        <goods id="739" item_id="164000073" item_count="1" price="8" label="1" display_name="Greater Courage Scroll"/>
+        <goods id="740" item_id="164000074" item_count="1" price="5" label="1" display_name="Lesser Running Scroll"/>
+        <goods id="741" item_id="164000075" item_count="1" price="5" label="1" display_name="Common Running Scroll"/>
+        <goods id="742" item_id="164000076" item_count="1" price="8" label="1" display_name="Greater Running Scroll"/>
+        <goods id="743" item_id="164000077" item_count="1" price="5" label="1" display_name="Lesser Raging Wind Scroll"/>
+        <goods id="744" item_id="164000078" item_count="1" price="5" label="1" display_name="Raging Wind Scroll"/>
+        <goods id="745" item_id="164000079" item_count="1" price="8" label="1" display_name="Greater Raging Wind Scroll"/>
+        <goods id="746" item_id="164000108" item_count="1" price="8" label="1" display_name="Fine Life Potion"/>
+        <goods id="747" item_id="164000109" item_count="1" price="8" label="1" display_name="Fine Mana Potion"/>
+        <goods id="748" item_id="164000110" item_count="1" price="8" label="1" display_name="Fine Life Serum"/>
+        <goods id="749" item_id="164000111" item_count="1" price="8" label="1" display_name="Fine Mana Serum"/>
+        <goods id="750" item_id="164000112" item_count="1" price="8" label="1" display_name="Fine Wind Serum"/>
+        <goods id="751" item_id="164000113" item_count="1" price="8" label="1" display_name="Fine Recovery Serum"/>
+        <goods id="752" item_id="164000114" item_count="1" price="8" label="1" display_name="Fine Fireproof Scroll"/>
+        <goods id="753" item_id="164000115" item_count="1" price="8" label="1" display_name="Fine Earthproof Scroll"/>
+        <goods id="754" item_id="164000116" item_count="1" price="8" label="1" display_name="Fine Waterproof Scroll"/>
+        <goods id="755" item_id="164000117" item_count="1" price="8" label="1" display_name="Fine Windproof Scroll"/>
+        <goods id="756" item_id="164000118" item_count="1" price="8" label="1" display_name="Major Crit Strike Scroll"/>
+        <goods id="757" item_id="164000119" item_count="1" price="5" label="1" display_name="Lesser Crit Spell Scroll"/>
+        <goods id="758" item_id="164000120" item_count="1" price="5" label="1" display_name="Crit Spell Scroll"/>
+        <goods id="759" item_id="164000121" item_count="1" price="8" label="1" display_name="Greater Crit Spell Scroll"/>
+        <goods id="760" item_id="164000122" item_count="1" price="8" label="1" display_name="Major Crit Spell Scroll"/>
+        <goods id="761" item_id="164000131" item_count="1" price="8" label="1" display_name="Fine Anti-Shock Scroll"/>
+        <goods id="762" item_id="164000132" item_count="1" price="5" label="1" display_name="Lesser Awakening Scroll"/>
+        <goods id="763" item_id="164000133" item_count="1" price="5" label="1" display_name="Common Awakening Scroll"/>
+        <goods id="764" item_id="164000134" item_count="1" price="8" label="1" display_name="Greater Awakening Scroll"/>
+        <goods id="765" item_id="164000135" item_count="1" price="8" label="1" display_name="Fine Recovery Potion"/>
+        <goods id="766" item_id="164000154" item_count="1" price="5" label="1" race="ELYOS" display_name="Courage in the Face of Danger Scroll"/>
+        <goods id="767" item_id="164000155" item_count="1" price="5" label="1" race="ASMODIANS" display_name="Courage in the Face of Danger Scroll"/>
+        <goods id="768" item_id="164000156" item_count="1" price="5" label="1" race="ELYOS" display_name="Running into Danger Scroll"/>
+        <goods id="769" item_id="164000157" item_count="1" price="5" label="1" race="ASMODIANS" display_name="Running into Danger Scroll"/>
+        <goods id="770" item_id="164000164" item_count="1" price="8" label="1" display_name="Fine Crucible Coliseum Explosion Water"/>
+        <goods id="771" item_id="164000165" item_count="1" price="8" label="1" display_name="Fine Crucible Coliseum Restraint Water"/>
+        <goods id="772" item_id="164000166" item_count="1" price="8" label="1" display_name="Fine Crucible Coliseum Invincibility Water"/>
+        <goods id="773" item_id="164000167" item_count="1" price="8" label="1" display_name="Fine Crucible Coliseum Courage Water"/>
+        <goods id="774" item_id="164000168" item_count="1" price="8" label="1" display_name="Fine Crucible Coliseum Ascension Water"/>
+        <goods id="775" item_id="164000169" item_count="1" price="8" label="1" display_name="Fine Crucible Coliseum Recovery Water"/>
+        <goods id="776" item_id="164000189" item_count="1" price="5" label="1" display_name="Coliseum Training Courage Scroll"/>
+        <goods id="777" item_id="164000190" item_count="1" price="5" label="1" display_name="Coliseum Training Running Scroll"/>
+        <goods id="778" item_id="164000191" item_count="1" price="5" label="1" display_name="Coliseum Training Awakening Scroll"/>
+        <goods id="779" item_id="164000215" item_count="1" price="5" label="1" display_name="Extraordinary Daeva’s Anti-Shock Scroll"/>
+        <goods id="780" item_id="164000219" item_count="1" price="5" label="1" display_name="[Supply] Lesser Courage Scroll"/>
+        <goods id="781" item_id="164000220" item_count="1" price="5" label="1" display_name="[Supply] Common Courage Scroll"/>
+        <goods id="782" item_id="164000221" item_count="1" price="8" label="1" display_name="[Supply] Greater Courage Scroll"/>
+        <goods id="783" item_id="164000225" item_count="1" price="5" label="1" display_name="[Supply] Lesser Raging Wind Scroll"/>
+        <goods id="784" item_id="164000226" item_count="1" price="5" label="1" display_name="[Supply] Common Raging Wind Scroll"/>
+        <goods id="785" item_id="164000227" item_count="1" price="8" label="1" display_name="[Supply] Greater Raging Wind Scroll"/>
+        <goods id="786" item_id="164000228" item_count="1" price="5" label="1" display_name="[Supply] Lesser Awakening Scroll"/>
+        <goods id="787" item_id="164000229" item_count="1" price="5" label="1" display_name="[Supply] Common Awakening Scroll"/>
+        <goods id="788" item_id="164000230" item_count="1" price="8" label="1" display_name="[Supply] Greater Awakening Scroll"/>
+        <goods id="789" item_id="164000236" item_count="1" price="8" label="1" display_name="[Supply] Fine Life Potion"/>
+        <goods id="790" item_id="164000242" item_count="1" price="8" label="1" display_name="[Supply] Fine Mana Potion"/>
+        <goods id="791" item_id="164000248" item_count="1" price="8" label="1" display_name="[Supply] Fine Life Serum"/>
+        <goods id="792" item_id="164000254" item_count="1" price="8" label="1" display_name="[Supply] Fine Mana Serum"/>
+        <goods id="793" item_id="164000260" item_count="1" price="8" label="1" display_name="[Supply] Fine Recovery Potion"/>
+        <goods id="794" item_id="164000266" item_count="1" price="8" label="1" display_name="[Supply] Fine Recovery Serum"/>
+        <goods id="795" item_id="164000280" item_count="1" price="5" label="1" display_name="Running Scroll"/>
+        <goods id="796" item_id="164000281" item_count="1" price="5" label="1" display_name="Courage Scroll"/>
+        <goods id="797" item_id="164000282" item_count="1" price="5" label="1" display_name="Awakening Scroll"/>
+        <goods id="798" item_id="164001001" item_count="1" price="5" label="1" display_name="[Legion Reward] Lesser Courage Scroll"/>
+        <goods id="799" item_id="164001002" item_count="1" price="5" label="1" display_name="[Legion Reward] Lesser Running Scroll"/>
+        <goods id="800" item_id="164001003" item_count="1" price="5" label="1" display_name="[Legion Reward] Lesser Raging Wind Scroll"/>
+        <goods id="801" item_id="164001004" item_count="1" price="5" label="1" display_name="[Legion Reward] Lesser Anti-Shock Scroll"/>
+        <goods id="802" item_id="164001005" item_count="1" price="5" label="1" display_name="[Legion Reward] Lesser Crit Strike Scroll"/>
+        <goods id="803" item_id="164002101" item_count="1" price="8" label="1" display_name="[Supply] Icy Major Crit Strike Scroll"/>
+        <goods id="804" item_id="164002102" item_count="1" price="8" label="1" display_name="[Supply] Major Crit Spell Scroll"/>
+        <goods id="805" item_id="164002103" item_count="1" price="8" label="1" display_name="[Supply] Fine Anti-Shock Scroll"/>
+        <goods id="806" item_id="164002104" item_count="1" price="8" label="1" display_name="[Supply] Fine Fireproof Scroll"/>
+        <goods id="807" item_id="164002105" item_count="1" price="8" label="1" display_name="[Supply] Fine Earthproof Scroll"/>
+        <goods id="808" item_id="164002106" item_count="1" price="8" label="1" display_name="[Supply] Fine Waterproof Scroll"/>
+        <goods id="809" item_id="164002107" item_count="1" price="8" label="1" display_name="[Supply] Fine Windproof Scroll"/>
+        <goods id="1151" item_id="164006015" item_count="1" price="8" label="1" display_name="Fine Crucible Coliseum Fixing Water"/>
+        <goods id="1152" item_id="164006016" item_count="1" price="8" label="1" display_name="Fine Crucible Coliseum Invisibility Water"/>
+        <goods id="1153" item_id="164006018" item_count="1" price="8" label="1" display_name="Fine Crucible Coliseum Ascent Water"/>
+    </items>
+</aion_look_shop_data>

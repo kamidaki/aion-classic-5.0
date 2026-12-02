@@ -99,19 +99,15 @@
 	<xs:include schemaLocation="zones/zones.xsd" />
 	<xs:include schemaLocation="skills/alias_locations.xsd" />
 	<xs:include schemaLocation="skills/signet_data_templates.xsd" />
-	<xs:include schemaLocation="battle_pass/battlepass_actions.xsd" />
-	<xs:include schemaLocation="battle_pass/battlepass_quests.xsd" />
-	<xs:include schemaLocation="battle_pass/battlepass_reward.xsd" />
-	<xs:include schemaLocation="battle_pass/battlepass_season.xsd" />
+	<xs:include schemaLocation="battle_pass/battle_pass.xsd" />
+	<xs:include schemaLocation="aion_look_shop/aion_look_shop.xsd" />
 	<xs:element name="static_data">
 		<xs:complexType>
 			<xs:sequence>
 				<xs:choice maxOccurs="unbounded">
 					<xs:element ref="import" minOccurs="0" maxOccurs="unbounded" />
-					<xs:element ref="battlepass_seasons" minOccurs="0" />
-					<xs:element ref="battlepass_quests" minOccurs="0" />
-					<xs:element ref="battlepass_rewards" minOccurs="0" />
-					<xs:element ref="battlepass_actions" minOccurs="0" />
+					<xs:element ref="battle_pass_data" minOccurs="0" />
+					<xs:element ref="aion_look_shop_data" minOccurs="0" />
 					<xs:element ref="absolute_stats" minOccurs="0" />
 					<xs:element ref="ai_templates" minOccurs="0" />
 					<xs:element ref="assembled_npcs" minOccurs="0" />

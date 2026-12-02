@@ -4,8 +4,9 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.Collection;
-import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -18,60 +19,203 @@ import com.aionemu.gameserver.model.gameobjects.player.battlePass.BattlePassQues
 import com.aionemu.gameserver.model.gameobjects.player.battlePass.BattlePassReward;
 import com.aionemu.gameserver.model.gameobjects.player.battlePass.BattlePassSeason;
 import com.aionemu.gameserver.model.gameobjects.player.battlePass.BattleQuestState;
+import com.aionemu.gameserver.model.templates.battle_pass.BattlePassMissionTemplate;
+import com.aionemu.gameserver.model.templates.battle_pass.BattlePassRewardTemplate;
+import com.aionemu.gameserver.model.templates.battle_pass.BattlePassSeasonTemplate;
 import com.aionemu.gameserver.model.templates.battle_pass.BattleQuestType;
 
 /**
- * High-performance batched DAO for player Daeva Pass progress (seasons, rewards, quests).
- * Eliminates the legacy ~168 sequential per-row INSERTs on first login (~24s -> <15ms).
+ * High-performance batched DAO strictly for individual player Daeva Pass state
+ * (progress, missions, claimed rewards), strictly isolated per calendar {@code season_cycle}
+ * ({@code year * 100 + month}, e.g. {@code 202612 -> 202701}).
+ * <p>
+ * Static season/mission/reward definitions NEVER reside in the database — they come
+ * exclusively from {@code /data/static_data/battle_pass/}.
  */
-public class PlayerBattlePassDAO {
+public final class PlayerBattlePassDAO {
 
 	private static final Logger log = LoggerFactory.getLogger(PlayerBattlePassDAO.class);
 
 	public static final String UPSERT_SEASON =
-		"INSERT INTO player_battle_pass (id, player_id, level, exp) VALUES (?, ?, ?, ?) "
+		"INSERT INTO player_battle_pass (id, player_id, season_cycle, level, exp) VALUES (?, ?, ?, ?, ?) "
 		+ "ON DUPLICATE KEY UPDATE level = VALUES(level), exp = VALUES(exp)";
-	public static final String LOAD_SEASON = "SELECT id, level, exp FROM player_battle_pass WHERE player_id = ?";
-	public static final String UPDATE_SEASON = "UPDATE player_battle_pass SET level = ?, exp = ? WHERE player_id = ? AND id = ?";
+	public static final String LOAD_SEASON =
+		"SELECT id, level, exp FROM player_battle_pass WHERE player_id = ? AND season_cycle = ?";
+	public static final String UPDATE_SEASON =
+		"UPDATE player_battle_pass SET level = ?, exp = ? WHERE player_id = ? AND id = ? AND season_cycle = ?";
 
 	public static final String UPSERT_REWARD =
-		"INSERT INTO player_battle_pass_reward (id, player_id, rewarded, unlockReward, season_id) VALUES (?, ?, ?, ?, ?) "
+		"INSERT INTO player_battle_pass_reward (id, player_id, rewarded, unlockReward, season_id, season_cycle) VALUES (?, ?, ?, ?, ?, ?) "
 		+ "ON DUPLICATE KEY UPDATE rewarded = VALUES(rewarded), unlockReward = VALUES(unlockReward)";
 	public static final String LOAD_ALL_REWARDS =
-		"SELECT id, rewarded, unlockReward, season_id FROM player_battle_pass_reward WHERE player_id = ?";
+		"SELECT id, rewarded, unlockReward, season_id FROM player_battle_pass_reward WHERE player_id = ? AND season_cycle = ?";
 	public static final String UPDATE_REWARD =
-		"UPDATE player_battle_pass_reward SET rewarded = ?, unlockReward = ? WHERE player_id = ? AND id = ?";
+		"UPDATE player_battle_pass_reward SET rewarded = ?, unlockReward = ? WHERE player_id = ? AND id = ? AND season_cycle = ?";
 
 	public static final String UPSERT_QUEST =
-		"INSERT INTO player_battle_pass_quest (object_id, id, player_id, state, step, start_date, end_date, type) VALUES (?, ?, ?, ?, ?, ?, ?, ?) "
-		+ "ON DUPLICATE KEY UPDATE state = VALUES(state), step = VALUES(step), start_date = VALUES(start_date), end_date = VALUES(end_date), type = VALUES(type)";
+		"INSERT INTO player_battle_pass_quest (object_id, id, player_id, season_cycle, state, step, meta, start_date, end_date, type) "
+		+ "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) "
+		+ "ON DUPLICATE KEY UPDATE state = VALUES(state), step = VALUES(step), meta = VALUES(meta), "
+		+ "start_date = VALUES(start_date), end_date = VALUES(end_date), type = VALUES(type)";
 	public static final String LOAD_QUEST =
-		"SELECT object_id, id, state, step, start_date, end_date, type FROM player_battle_pass_quest WHERE player_id = ?";
+		"SELECT object_id, id, state, step, meta, start_date, end_date, type "
+		+ "FROM player_battle_pass_quest WHERE player_id = ? AND season_cycle = ?";
 	public static final String UPDATE_QUEST =
-		"UPDATE player_battle_pass_quest SET state = ?, step = ? WHERE player_id = ? AND object_id = ?";
+		"UPDATE player_battle_pass_quest SET state = ?, step = ?, meta = ? WHERE player_id = ? AND object_id = ?";
 
-	public static final String DELETE_QUEST_BY_TYPE = "DELETE FROM player_battle_pass_quest WHERE type = ?";
-	public static final String DELETE_PLAYER_QUESTS_BY_IDS = "DELETE FROM player_battle_pass_quest WHERE player_id = ? AND object_id = ?";
-	public static final String DELETE_ALL_SEASON = "DELETE FROM player_battle_pass";
-	public static final String DELETE_ALL_REWARD = "DELETE FROM player_battle_pass_reward";
-	public static final String SELECT_USED_IDS = "SELECT object_id FROM player_battle_pass_quest";
+	public static final String DELETE_QUEST_BY_TYPE_AND_CYCLE =
+		"DELETE FROM player_battle_pass_quest WHERE type = ? AND season_cycle = ?";
+	public static final String DELETE_PLAYER_QUESTS_BY_IDS =
+		"DELETE FROM player_battle_pass_quest WHERE player_id = ? AND object_id = ?";
+	public static final String SELECT_USED_IDS =
+		"SELECT object_id FROM player_battle_pass_quest";
 
-	public static boolean storeSeason(Player player, BattlePassSeason season) {
-		try (Connection con = DatabaseFactory.getConnection();
-		     PreparedStatement stmt = con.prepareStatement(UPSERT_SEASON)) {
-			stmt.setInt(1, season.getId());
-			stmt.setInt(2, player.getObjectId());
-			stmt.setInt(3, season.getLevel());
-			stmt.setLong(4, season.getExp());
-			stmt.executeUpdate();
-			return true;
+	private PlayerBattlePassDAO() {
+	}
+
+	/**
+	 * Ensures player progress tables exist and idempotently migrates legacy tables to include
+	 * {@code season_cycle} isolation and {@code meta} persistence without deleting historical rows.
+	 */
+	public static void ensurePlayerTables() {
+		try (Connection con = DatabaseFactory.getConnection()) {
+			String product = con.getMetaData().getDatabaseProductName();
+			boolean isSqlite = product != null && product.toLowerCase(Locale.ROOT).contains("sqlite");
+			if (isSqlite) {
+				ensureSqliteTables(con);
+			} else {
+				ensureMysqlTables(con);
+			}
 		} catch (SQLException e) {
-			log.error("storeSeason failed for player " + player.getName() + ": " + e.getMessage(), e);
-			return false;
+			log.error("PlayerBattlePassDAO: failed to ensure/migrate player tables: {}", e.getMessage(), e);
 		}
 	}
 
-	public static void storeSeasonsBatch(Player player, Collection<BattlePassSeason> seasons) {
+	private static void ensureMysqlTables(Connection con) throws SQLException {
+		try (Statement st = con.createStatement()) {
+			st.execute("""
+				CREATE TABLE IF NOT EXISTS player_battle_pass (
+				  id INT NOT NULL,
+				  player_id INT NOT NULL,
+				  season_cycle INT NOT NULL DEFAULT 0,
+				  level INT NOT NULL DEFAULT 1,
+				  exp BIGINT NOT NULL DEFAULT 0,
+				  PRIMARY KEY (id, player_id, season_cycle),
+				  KEY idx_pbp_player_cycle (player_id, season_cycle)
+				) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+				""");
+			st.execute("""
+				CREATE TABLE IF NOT EXISTS player_battle_pass_reward (
+				  id INT NOT NULL,
+				  player_id INT NOT NULL,
+				  rewarded TINYINT(1) NOT NULL DEFAULT 0,
+				  unlockReward TINYINT(1) NOT NULL DEFAULT 0,
+				  season_id INT NOT NULL,
+				  season_cycle INT NOT NULL DEFAULT 0,
+				  PRIMARY KEY (id, player_id, season_id, season_cycle),
+				  KEY idx_pbpr_player_cycle (player_id, season_cycle)
+				) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+				""");
+			st.execute("""
+				CREATE TABLE IF NOT EXISTS player_battle_pass_quest (
+				  object_id INT NOT NULL,
+				  id INT NOT NULL,
+				  player_id INT NOT NULL,
+				  season_cycle INT NOT NULL DEFAULT 0,
+				  state INT NOT NULL DEFAULT 0,
+				  step INT NOT NULL DEFAULT 0,
+				  meta VARCHAR(512) NOT NULL DEFAULT '',
+				  start_date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+				  end_date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+				  type INT NOT NULL DEFAULT 0,
+				  PRIMARY KEY (object_id),
+				  KEY idx_pbpq_player_cycle (player_id, season_cycle)
+				) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+				""");
+		}
+
+		// Idempotent column + PK upgrades for pre-existing tables
+		if (!mysqlColumnExists(con, "player_battle_pass", "season_cycle")) {
+			try (Statement st = con.createStatement()) {
+				st.execute("ALTER TABLE player_battle_pass ADD COLUMN season_cycle INT NOT NULL DEFAULT 0 AFTER player_id");
+				st.execute("ALTER TABLE player_battle_pass DROP PRIMARY KEY, ADD PRIMARY KEY (id, player_id, season_cycle)");
+			}
+			log.info("PlayerBattlePassDAO: migrated player_battle_pass with season_cycle isolation.");
+		}
+		if (!mysqlColumnExists(con, "player_battle_pass_reward", "season_cycle")) {
+			try (Statement st = con.createStatement()) {
+				st.execute("ALTER TABLE player_battle_pass_reward ADD COLUMN season_cycle INT NOT NULL DEFAULT 0 AFTER season_id");
+				st.execute("ALTER TABLE player_battle_pass_reward DROP PRIMARY KEY, ADD PRIMARY KEY (id, player_id, season_id, season_cycle)");
+			}
+			log.info("PlayerBattlePassDAO: migrated player_battle_pass_reward with season_cycle isolation.");
+		}
+		if (!mysqlColumnExists(con, "player_battle_pass_quest", "season_cycle")) {
+			try (Statement st = con.createStatement()) {
+				st.execute("ALTER TABLE player_battle_pass_quest ADD COLUMN season_cycle INT NOT NULL DEFAULT 0 AFTER player_id");
+			}
+			log.info("PlayerBattlePassDAO: migrated player_battle_pass_quest with season_cycle column.");
+		}
+		if (!mysqlColumnExists(con, "player_battle_pass_quest", "meta")) {
+			try (Statement st = con.createStatement()) {
+				st.execute("ALTER TABLE player_battle_pass_quest ADD COLUMN meta VARCHAR(512) NOT NULL DEFAULT '' AFTER step");
+			}
+			log.info("PlayerBattlePassDAO: migrated player_battle_pass_quest with meta column.");
+		}
+	}
+
+	private static boolean mysqlColumnExists(Connection con, String table, String column) throws SQLException {
+		String sql = "SELECT 1 FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND COLUMN_NAME = ?";
+		try (PreparedStatement ps = con.prepareStatement(sql)) {
+			ps.setString(1, table);
+			ps.setString(2, column);
+			try (ResultSet rs = ps.executeQuery()) {
+				return rs.next();
+			}
+		}
+	}
+
+	private static void ensureSqliteTables(Connection con) throws SQLException {
+		try (Statement st = con.createStatement()) {
+			st.execute("""
+				CREATE TABLE IF NOT EXISTS "player_battle_pass" (
+				  "id" INTEGER NOT NULL,
+				  "player_id" INTEGER NOT NULL,
+				  "season_cycle" INTEGER NOT NULL DEFAULT 0,
+				  "level" INTEGER NOT NULL DEFAULT 1,
+				  "exp" INTEGER NOT NULL DEFAULT 0,
+				  PRIMARY KEY ("id", "player_id", "season_cycle")
+				)
+				""");
+			st.execute("""
+				CREATE TABLE IF NOT EXISTS "player_battle_pass_reward" (
+				  "id" INTEGER NOT NULL,
+				  "player_id" INTEGER NOT NULL,
+				  "rewarded" INTEGER NOT NULL DEFAULT 0,
+				  "unlockReward" INTEGER NOT NULL DEFAULT 0,
+				  "season_id" INTEGER NOT NULL,
+				  "season_cycle" INTEGER NOT NULL DEFAULT 0,
+				  PRIMARY KEY ("id", "player_id", "season_id", "season_cycle")
+				)
+				""");
+			st.execute("""
+				CREATE TABLE IF NOT EXISTS "player_battle_pass_quest" (
+				  "object_id" INTEGER NOT NULL,
+				  "id" INTEGER NOT NULL,
+				  "player_id" INTEGER NOT NULL,
+				  "season_cycle" INTEGER NOT NULL DEFAULT 0,
+				  "state" INTEGER NOT NULL DEFAULT 0,
+				  "step" INTEGER NOT NULL DEFAULT 0,
+				  "meta" TEXT NOT NULL DEFAULT '',
+				  "start_date" TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+				  "end_date" TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+				  "type" INTEGER NOT NULL DEFAULT 0,
+				  PRIMARY KEY ("object_id")
+				)
+				""");
+		}
+	}
+
+	public static void storeSeasonsBatch(Player player, int seasonCycle, Collection<BattlePassSeason> seasons) {
 		if (seasons == null || seasons.isEmpty()) {
 			return;
 		}
@@ -82,8 +226,9 @@ public class PlayerBattlePassDAO {
 				for (BattlePassSeason s : seasons) {
 					stmt.setInt(1, s.getId());
 					stmt.setInt(2, pid);
-					stmt.setInt(3, s.getLevel());
-					stmt.setLong(4, s.getExp());
+					stmt.setInt(3, seasonCycle);
+					stmt.setInt(4, s.getLevel());
+					stmt.setLong(5, s.getExp());
 					stmt.addBatch();
 				}
 				stmt.executeBatch();
@@ -95,42 +240,27 @@ public class PlayerBattlePassDAO {
 				con.setAutoCommit(true);
 			}
 		} catch (SQLException e) {
-			log.error("storeSeasonsBatch failed for player " + player.getName() + ": " + e.getMessage(), e);
+			log.error("storeSeasonsBatch failed for player {}: {}", player.getName(), e.getMessage(), e);
 		}
 	}
 
-	public static boolean updateSeason(Player player, BattlePassSeason season) {
+	public static boolean updateSeason(Player player, int seasonCycle, BattlePassSeason season) {
 		try (Connection con = DatabaseFactory.getConnection();
 		     PreparedStatement stmt = con.prepareStatement(UPDATE_SEASON)) {
 			stmt.setInt(1, season.getLevel());
 			stmt.setLong(2, season.getExp());
 			stmt.setInt(3, player.getObjectId());
 			stmt.setInt(4, season.getId());
+			stmt.setInt(5, seasonCycle);
 			stmt.executeUpdate();
 			return true;
 		} catch (SQLException e) {
-			log.error("updateSeason failed for player " + player.getName() + ": " + e.getMessage(), e);
+			log.error("updateSeason failed for player {}: {}", player.getName(), e.getMessage(), e);
 			return false;
 		}
 	}
 
-	public static boolean storeReward(Player player, BattlePassReward reward, int seasonId) {
-		try (Connection con = DatabaseFactory.getConnection();
-		     PreparedStatement stmt = con.prepareStatement(UPSERT_REWARD)) {
-			stmt.setInt(1, reward.getId());
-			stmt.setInt(2, player.getObjectId());
-			stmt.setBoolean(3, reward.isRewarded());
-			stmt.setBoolean(4, reward.isUnlockReward());
-			stmt.setInt(5, seasonId);
-			stmt.executeUpdate();
-			return true;
-		} catch (SQLException e) {
-			log.error("storeReward failed for player " + player.getName() + ": " + e.getMessage(), e);
-			return false;
-		}
-	}
-
-	public static void storeRewardsBatch(Player player, Map<Integer, Collection<BattlePassReward>> rewardsBySeason) {
+	public static void storeRewardsBatch(Player player, int seasonCycle, Map<Integer, Collection<BattlePassReward>> rewardsBySeason) {
 		if (rewardsBySeason == null || rewardsBySeason.isEmpty()) {
 			return;
 		}
@@ -147,6 +277,7 @@ public class PlayerBattlePassDAO {
 						stmt.setBoolean(3, r.isRewarded());
 						stmt.setBoolean(4, r.isUnlockReward());
 						stmt.setInt(5, sid);
+						stmt.setInt(6, seasonCycle);
 						stmt.addBatch();
 						count++;
 					}
@@ -162,11 +293,11 @@ public class PlayerBattlePassDAO {
 				con.setAutoCommit(true);
 			}
 		} catch (SQLException e) {
-			log.error("storeRewardsBatch failed for player " + player.getName() + ": " + e.getMessage(), e);
+			log.error("storeRewardsBatch failed for player {}: {}", player.getName(), e.getMessage(), e);
 		}
 	}
 
-	public static void updateRewardsBatch(Player player, Collection<BattlePassReward> rewards) {
+	public static void updateRewardsBatch(Player player, int seasonCycle, Collection<BattlePassReward> rewards) {
 		if (rewards == null || rewards.isEmpty()) {
 			return;
 		}
@@ -179,6 +310,7 @@ public class PlayerBattlePassDAO {
 					stmt.setBoolean(2, r.isUnlockReward());
 					stmt.setInt(3, pid);
 					stmt.setInt(4, r.getId());
+					stmt.setInt(5, seasonCycle);
 					stmt.addBatch();
 				}
 				stmt.executeBatch();
@@ -190,45 +322,11 @@ public class PlayerBattlePassDAO {
 				con.setAutoCommit(true);
 			}
 		} catch (SQLException e) {
-			log.error("updateRewardsBatch failed for player " + player.getName() + ": " + e.getMessage(), e);
+			log.error("updateRewardsBatch failed for player {}: {}", player.getName(), e.getMessage(), e);
 		}
 	}
 
-	public static boolean updateReward(Player player, BattlePassReward reward) {
-		try (Connection con = DatabaseFactory.getConnection();
-		     PreparedStatement stmt = con.prepareStatement(UPDATE_REWARD)) {
-			stmt.setBoolean(1, reward.isRewarded());
-			stmt.setBoolean(2, reward.isUnlockReward());
-			stmt.setInt(3, player.getObjectId());
-			stmt.setInt(4, reward.getId());
-			stmt.executeUpdate();
-			return true;
-		} catch (SQLException e) {
-			log.error("updateReward failed for player " + player.getName() + ": " + e.getMessage(), e);
-			return false;
-		}
-	}
-
-	public static boolean storeQuest(Player player, BattlePassQuest quest) {
-		try (Connection con = DatabaseFactory.getConnection();
-		     PreparedStatement stmt = con.prepareStatement(UPSERT_QUEST)) {
-			stmt.setInt(1, quest.getObjectId());
-			stmt.setInt(2, quest.getId());
-			stmt.setInt(3, player.getObjectId());
-			stmt.setInt(4, quest.getState().getValue());
-			stmt.setInt(5, quest.getStep());
-			stmt.setTimestamp(6, quest.getStartDate());
-			stmt.setTimestamp(7, quest.getEndateDate());
-			stmt.setInt(8, quest.getType().getValue());
-			stmt.executeUpdate();
-			return true;
-		} catch (SQLException e) {
-			log.error("storeQuest failed for player " + player.getName() + ": " + e.getMessage(), e);
-			return false;
-		}
-	}
-
-	public static void storeQuestsBatch(Player player, Collection<BattlePassQuest> quests) {
+	public static void storeQuestsBatch(Player player, int seasonCycle, Collection<BattlePassQuest> quests) {
 		if (quests == null || quests.isEmpty()) {
 			return;
 		}
@@ -240,11 +338,13 @@ public class PlayerBattlePassDAO {
 					stmt.setInt(1, q.getObjectId());
 					stmt.setInt(2, q.getId());
 					stmt.setInt(3, pid);
-					stmt.setInt(4, q.getState().getValue());
-					stmt.setInt(5, q.getStep());
-					stmt.setTimestamp(6, q.getStartDate());
-					stmt.setTimestamp(7, q.getEndateDate());
-					stmt.setInt(8, q.getType().getValue());
+					stmt.setInt(4, seasonCycle);
+					stmt.setInt(5, q.getState().getValue());
+					stmt.setInt(6, q.getStep());
+					stmt.setString(7, q.getMeta());
+					stmt.setTimestamp(8, q.getStartDate());
+					stmt.setTimestamp(9, q.getEndateDate());
+					stmt.setInt(10, q.getType().getValue());
 					stmt.addBatch();
 				}
 				stmt.executeBatch();
@@ -256,7 +356,7 @@ public class PlayerBattlePassDAO {
 				con.setAutoCommit(true);
 			}
 		} catch (SQLException e) {
-			log.error("storeQuestsBatch failed for player " + player.getName() + ": " + e.getMessage(), e);
+			log.error("storeQuestsBatch failed for player {}: {}", player.getName(), e.getMessage(), e);
 		}
 	}
 
@@ -271,8 +371,9 @@ public class PlayerBattlePassDAO {
 				for (BattlePassQuest q : quests) {
 					stmt.setInt(1, q.getState().getValue());
 					stmt.setInt(2, q.getStep());
-					stmt.setInt(3, pid);
-					stmt.setInt(4, q.getObjectId());
+					stmt.setString(3, q.getMeta());
+					stmt.setInt(4, pid);
+					stmt.setInt(5, q.getObjectId());
 					stmt.addBatch();
 				}
 				stmt.executeBatch();
@@ -284,22 +385,7 @@ public class PlayerBattlePassDAO {
 				con.setAutoCommit(true);
 			}
 		} catch (SQLException e) {
-			log.error("updateQuestsBatch failed for player " + player.getName() + ": " + e.getMessage(), e);
-		}
-	}
-
-	public static boolean updateQuest(Player player, BattlePassQuest quest) {
-		try (Connection con = DatabaseFactory.getConnection();
-		     PreparedStatement stmt = con.prepareStatement(UPDATE_QUEST)) {
-			stmt.setInt(1, quest.getState().getValue());
-			stmt.setInt(2, quest.getStep());
-			stmt.setInt(3, player.getObjectId());
-			stmt.setInt(4, quest.getObjectId());
-			stmt.executeUpdate();
-			return true;
-		} catch (SQLException e) {
-			log.error("updateQuest failed for player " + player.getName() + ": " + e.getMessage(), e);
-			return false;
+			log.error("updateQuestsBatch failed for player {}: {}", player.getName(), e.getMessage(), e);
 		}
 	}
 
@@ -325,30 +411,31 @@ public class PlayerBattlePassDAO {
 				con.setAutoCommit(true);
 			}
 		} catch (SQLException e) {
-			log.error("deletePlayerQuestsBatch failed for player " + player.getName() + ": " + e.getMessage(), e);
+			log.error("deletePlayerQuestsBatch failed for player {}: {}", player.getName(), e.getMessage(), e);
 		}
 	}
 
-	/**
-	 * Loads all Daeva Pass seasons AND all reward rows for a player in just 2 SQL queries on 1 connection.
-	 */
 	public static Map<Integer, BattlePassSeason> loadPlayerBattlePass(
 		Player player,
-		Map<Integer, DaevaPassDAO.SeasonDef> seasonDefs,
-		Map<Integer, DaevaPassDAO.RewardDef> rewardDefsById
+		int seasonCycle,
+		BattlePassSeasonTemplate activeSeason,
+		Map<Integer, BattlePassRewardTemplate> rewardDefsById
 	) {
 		Map<Integer, BattlePassSeason> seasonMap = new ConcurrentHashMap<>();
+		if (activeSeason == null) {
+			return seasonMap;
+		}
 		try (Connection con = DatabaseFactory.getConnection()) {
 			try (PreparedStatement stmt = con.prepareStatement(LOAD_SEASON)) {
 				stmt.setInt(1, player.getObjectId());
+				stmt.setInt(2, seasonCycle);
 				try (ResultSet rs = stmt.executeQuery()) {
 					while (rs.next()) {
 						int sid = rs.getInt("id");
-						DaevaPassDAO.SeasonDef def = seasonDefs.get(sid);
-						if (def == null) {
+						if (sid != activeSeason.getClientSeasonId()) {
 							continue;
 						}
-						BattlePassSeason s = new BattlePassSeason(sid, rs.getInt("level"), rs.getLong("exp"), def.maxLevel());
+						BattlePassSeason s = new BattlePassSeason(sid, seasonCycle, rs.getInt("level"), rs.getLong("exp"), activeSeason.getMaxLevel());
 						seasonMap.put(sid, s);
 					}
 				}
@@ -356,46 +443,54 @@ public class PlayerBattlePassDAO {
 			if (!seasonMap.isEmpty()) {
 				try (PreparedStatement stmt = con.prepareStatement(LOAD_ALL_REWARDS)) {
 					stmt.setInt(1, player.getObjectId());
+					stmt.setInt(2, seasonCycle);
 					try (ResultSet rs = stmt.executeQuery()) {
 						while (rs.next()) {
 							int rid = rs.getInt("id");
 							int sid = rs.getInt("season_id");
 							BattlePassSeason s = seasonMap.get(sid);
-							DaevaPassDAO.RewardDef rdef = rewardDefsById.get(rid);
+							BattlePassRewardTemplate rdef = rewardDefsById.get(rid);
 							if (s == null || rdef == null) {
 								continue;
 							}
-							BattlePassReward r = new BattlePassReward(rid, rdef.passLevel(), rs.getBoolean("rewarded"), rs.getBoolean("unlockReward"));
-							s.getRewards().put(rdef.passLevel(), r);
+							BattlePassReward r = new BattlePassReward(rid, rdef.getLevel(), rs.getBoolean("rewarded"), false);
+							s.getRewards().put(rdef.getLevel(), r);
 						}
 					}
 				}
 			}
 		} catch (SQLException e) {
-			log.error("loadPlayerBattlePass failed for player " + player.getName() + ": " + e.getMessage(), e);
+			log.error("loadPlayerBattlePass failed for player {}: {}", player.getName(), e.getMessage(), e);
 		}
 		return seasonMap;
 	}
 
-	public static Map<Integer, BattlePassQuest> loadPlayerBattleQuest(Player player, Map<Integer, DaevaPassDAO.MissionDef> missionDefsById) {
+	public static Map<Integer, BattlePassQuest> loadPlayerBattleQuest(
+		Player player,
+		int seasonCycle,
+		Map<Integer, BattlePassMissionTemplate> activeMissionsByEventId
+	) {
 		Map<Integer, BattlePassQuest> questMap = new ConcurrentHashMap<>();
 		try (Connection con = DatabaseFactory.getConnection();
 		     PreparedStatement stmt = con.prepareStatement(LOAD_QUEST)) {
 			stmt.setInt(1, player.getObjectId());
+			stmt.setInt(2, seasonCycle);
 			try (ResultSet rset = stmt.executeQuery()) {
 				while (rset.next()) {
 					int eventId = rset.getInt("id");
-					DaevaPassDAO.MissionDef def = missionDefsById.get(eventId);
+					BattlePassMissionTemplate def = activeMissionsByEventId.get(eventId);
 					if (def == null) {
 						continue;
 					}
 					BattlePassQuest quest = new BattlePassQuest(
 						rset.getInt("object_id"),
 						eventId,
-						def.seasonId(),
-						def.category(),
+						def.getClientSeasonId(),
+						seasonCycle,
+						def.getCategory(),
 						BattleQuestState.getPlayerClassById(rset.getInt("state")),
 						rset.getInt("step"),
+						rset.getString("meta"),
 						rset.getTimestamp("start_date"),
 						rset.getTimestamp("end_date")
 					);
@@ -403,36 +498,19 @@ public class PlayerBattlePassDAO {
 				}
 			}
 		} catch (SQLException e) {
-			log.error("loadPlayerBattleQuest failed for player " + player.getName() + ": " + e.getMessage(), e);
+			log.error("loadPlayerBattleQuest failed for player {}: {}", player.getName(), e.getMessage(), e);
 		}
 		return questMap;
 	}
 
-	public static void deleteQuest(BattleQuestType type) {
+	public static void deleteQuestForCycle(BattleQuestType type, int seasonCycle) {
 		try (Connection con = DatabaseFactory.getConnection();
-		     PreparedStatement stmt = con.prepareStatement(DELETE_QUEST_BY_TYPE)) {
+		     PreparedStatement stmt = con.prepareStatement(DELETE_QUEST_BY_TYPE_AND_CYCLE)) {
 			stmt.setInt(1, type.getValue());
+			stmt.setInt(2, seasonCycle);
 			stmt.executeUpdate();
 		} catch (SQLException e) {
-			log.error("deleteQuest failed for type " + type + ": " + e.getMessage(), e);
-		}
-	}
-
-	public static void deleteSeason() {
-		try (Connection con = DatabaseFactory.getConnection();
-		     PreparedStatement stmt = con.prepareStatement(DELETE_ALL_SEASON)) {
-			stmt.executeUpdate();
-		} catch (SQLException e) {
-			log.error("deleteSeason failed: " + e.getMessage(), e);
-		}
-	}
-
-	public static void deleteReward() {
-		try (Connection con = DatabaseFactory.getConnection();
-		     PreparedStatement stmt = con.prepareStatement(DELETE_ALL_REWARD)) {
-			stmt.executeUpdate();
-		} catch (SQLException e) {
-			log.error("deleteReward failed: " + e.getMessage(), e);
+			log.error("deleteQuestForCycle failed for type={} cycle={}: {}", type, seasonCycle, e.getMessage(), e);
 		}
 	}
 

@@ -9,7 +9,7 @@ import com.aionemu.gameserver.services.shop.AionLookGoods;
 
 /**
  * Unified server packet (opcode 0x1E2, wire 0x272) intercepted by version.dll
- * to populate the native Classic 5.0 AION Look (SHIFT+R -> SHOP) catalog from DB.
+ * to populate the native Classic 5.0 AION Look (SHIFT+R -> SHOP) catalog from static_data.
  */
 public class SM_AIONLOOK_SHOP_LIST extends AionServerPacket {
 

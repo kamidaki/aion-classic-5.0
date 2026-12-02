@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<battle_pass_data xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../battle_pass.xsd">
+    <season month="10"
+            client_season_id="2029"
+            name_en="Season 10: Harvest Haunting"
+            name_pt="Temporada 10: Noite de Halloween"
+            theme_en="Halloween Masquerade &amp; Witchcraft"
+            theme_pt="Baile de Halloween e Feiticaria"
+            category="STANDARD"
+            min_level="1"
+            max_level="40"/>
+</battle_pass_data>

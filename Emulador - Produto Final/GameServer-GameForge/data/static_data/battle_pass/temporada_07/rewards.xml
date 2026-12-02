@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<battle_pass_data xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../battle_pass.xsd">
+    <!-- Recompensas STANDARD (Niveis 1..40) — Temporada 07: Frio de Inverno (Inverno Austral e Cristais Glaciais) -->
+    <season_rewards month="7">
+        <reward reward_id="1354" level="1" item_id="182400001" count="52500"/>
+        <reward reward_id="1355" level="2" item_id="182499000" count="5"/>
+        <reward reward_id="1356" level="3" item_id="182400001" count="57500"/>
+        <reward reward_id="1357" level="4" item_id="182499000" count="5"/>
+        <reward reward_id="1358" level="5" item_id="182499000" count="13"/>
+        <reward reward_id="1359" level="6" item_id="182499000" count="5"/>
+        <reward reward_id="1360" level="7" item_id="182400001" count="67500"/>
+        <reward reward_id="1361" level="8" item_id="110900166" count="1" exclusive="true" is_skin="true"/>
+        <reward reward_id="1362" level="9" item_id="182400001" count="72500"/>
+        <reward reward_id="1363" level="10" item_id="182499000" count="16"/>
+        <reward reward_id="1364" level="11" item_id="182400001" count="77500"/>
+        <reward reward_id="1365" level="12" item_id="182499000" count="6"/>
+        <reward reward_id="1366" level="13" item_id="182400001" count="82500"/>
+        <reward reward_id="1367" level="14" item_id="182499000" count="6"/>
+        <reward reward_id="1368" level="15" item_id="182499000" count="19"/>
+        <reward reward_id="1369" level="16" item_id="110900249" count="1" exclusive="true" is_skin="true"/>
+        <reward reward_id="1370" level="17" item_id="182400001" count="92500"/>
+        <reward reward_id="1371" level="18" item_id="182499000" count="7"/>
+        <reward reward_id="1372" level="19" item_id="182400001" count="97500"/>
+        <reward reward_id="1373" level="20" item_id="182499000" count="22"/>
+        <reward reward_id="1374" level="21" item_id="182400001" count="102500"/>
+        <reward reward_id="1375" level="22" item_id="182499000" count="7"/>
+        <reward reward_id="1376" level="23" item_id="182400001" count="107500"/>
+        <reward reward_id="1377" level="24" item_id="110900312" count="1" exclusive="true" is_skin="true"/>
+        <reward reward_id="1378" level="25" item_id="182499000" count="25"/>
+        <reward reward_id="1379" level="26" item_id="182499000" count="8"/>
+        <reward reward_id="1380" level="27" item_id="182400001" count="117500"/>
+        <reward reward_id="1381" level="28" item_id="182499000" count="8"/>
+        <reward reward_id="1382" level="29" item_id="182400001" count="122500"/>
+        <reward reward_id="1383" level="30" item_id="182499000" count="28"/>
+        <reward reward_id="1384" level="31" item_id="182400001" count="127500"/>
+        <reward reward_id="1385" level="32" item_id="110900318" count="1" exclusive="true" is_skin="true"/>
+        <reward reward_id="1386" level="33" item_id="182400001" count="132500"/>
+        <reward reward_id="1387" level="34" item_id="182499000" count="9"/>
+        <reward reward_id="1388" level="35" item_id="182499000" count="31"/>
+        <reward reward_id="1389" level="36" item_id="110900404" count="1" exclusive="true" is_skin="true"/>
+        <reward reward_id="1390" level="37" item_id="182400001" count="142500"/>
+        <reward reward_id="1391" level="38" item_id="182499000" count="9"/>
+        <reward reward_id="1392" level="39" item_id="182400001" count="147500"/>
+        <reward reward_id="1393" level="40" item_id="187060138" count="1" item_id2="182499000" count2="25" exclusive="true" is_wings="true"/>
+    </season_rewards>
+</battle_pass_data>

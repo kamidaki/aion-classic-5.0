@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<aion_look_shop_data xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../aion_look_shop.xsd">
+    <items category="1" sub_type="FASHION">
+        <goods id="3" item_id="110101554" item_count="1" price="400" label="2" display_name="Fanatical Mage’s Cloth Robe"/>
+        <goods id="4" item_id="110101555" item_count="1" price="400" label="2" display_name="Fanatical Spiritmaster’s Cloth Robe"/>
+        <goods id="5" item_id="110900010" item_count="1" price="400" label="2" gender="FEMALE" display_name="Female Solorius Costume"/>
+        <goods id="6" item_id="110900011" item_count="1" price="400" label="2" gender="MALE" display_name="Male Solorius Costume"/>
+        <goods id="7" item_id="110900026" item_count="1" price="400" label="2" display_name="Solorius Costume"/>
+        <goods id="8" item_id="110900027" item_count="1" price="400" label="2" display_name="Basic Korean Costume"/>
+        <goods id="9" item_id="110900028" item_count="1" price="400" label="2" display_name="Fur Vest Korean Costume"/>
+        <goods id="10" item_id="110900029" item_count="1" price="400" label="2" display_name="Striped Korean Costume"/>
+        <goods id="11" item_id="110900030" item_count="1" price="400" label="2" display_name="Kimono"/>
+        <goods id="12" item_id="110900031" item_count="1" price="400" label="2" display_name="Taiwanese Imperial Costume"/>
+        <goods id="13" item_id="110900032" item_count="1" price="400" label="2" display_name="Chipao/Changpao"/>
+        <goods id="14" item_id="110900033" item_count="1" price="400" label="2" display_name="Monk&apos;s Robe"/>
+        <goods id="15" item_id="110900048" item_count="1" price="400" label="2" display_name="Dynasty Heavy Armour"/>
+        <goods id="16" item_id="110900049" item_count="1" price="400" label="2" display_name="Dynasty Light Armour"/>
+        <goods id="17" item_id="110900050" item_count="1" price="400" label="2" display_name="Dynasty Robes"/>
+        <goods id="18" item_id="110900059" item_count="1" price="400" label="2" display_name="Hanbok"/>
+        <goods id="19" item_id="110900060" item_count="1" price="400" label="2" display_name="Wedding Dress/Tuxedo"/>
+        <goods id="20" item_id="110900061" item_count="1" price="400" label="2" display_name="Porgus Costume"/>
+        <goods id="21" item_id="110900062" item_count="1" price="400" label="2" display_name="Ribbit Costume"/>
+        <goods id="22" item_id="110900063" item_count="1" price="400" label="2" race="ELYOS" display_name="Andu&apos;s Party Dress"/>
+        <goods id="23" item_id="110900064" item_count="1" price="400" label="2" race="ASMODIANS" display_name="Daskin&apos;s Party Suit"/>
+        <goods id="24" item_id="110900065" item_count="1" price="400" label="2" race="ELYOS" display_name="Glamorous High Class Costume (Elyos)"/>
+        <goods id="25" item_id="110900066" item_count="1" price="400" label="2" race="ASMODIANS" display_name="Marra&apos;s Party Dress"/>
+        <goods id="26" item_id="110900067" item_count="1" price="400" label="2" race="ELYOS" display_name="Palentine&apos;s Party Dress"/>
+        <goods id="27" item_id="110900068" item_count="1" price="400" label="2" race="ASMODIANS" display_name="High Class Costume Lolita (Asmodian)"/>
+        <goods id="28" item_id="110900069" item_count="1" price="640" label="2" display_name="Raiments of Mastery"/>
+        <goods id="29" item_id="110900079" item_count="1" price="400" label="2" gender="FEMALE" display_name="Dandy/Bustle"/>
+        <goods id="30" item_id="110900080" item_count="1" price="400" label="2" display_name="Caftan/Sarafan"/>
+        <goods id="31" item_id="110900081" item_count="1" price="400" label="2" display_name="Himation/Chiton"/>
+        <goods id="32" item_id="110900099" item_count="1" price="400" label="2" race="ELYOS" display_name="Andu&apos;s Party Outfit"/>
+        <goods id="33" item_id="110900100" item_count="1" price="400" label="2" race="ASMODIANS" display_name="Daskin&apos;s Party Outfit"/>
+        <goods id="34" item_id="110900101" item_count="1" price="400" label="2" race="ASMODIANS" display_name="Marra&apos;s Party Outfit"/>
+        <goods id="35" item_id="110900102" item_count="1" price="400" label="2" race="ELYOS" display_name="Palentine&apos;s Party Outfit"/>
+        <goods id="36" item_id="110900103" item_count="1" price="400" label="2" display_name="Cute Swimwear"/>
+        <goods id="37" item_id="110900104" item_count="1" price="400" label="2" display_name="Cool Swimwear"/>
+        <goods id="38" item_id="110900105" item_count="1" price="400" label="2" display_name="Hot Swimsuit"/>
+        <goods id="39" item_id="110900110" item_count="1" price="400" label="2" display_name="Truelove Outfit"/>
+        <goods id="40" item_id="110900111" item_count="1" price="400" label="2" display_name="Sincere Lovers&apos; Outfit"/>
+        <goods id="41" item_id="110900112" item_count="1" price="400" label="2" display_name="Jester Tunic"/>
+        <goods id="42" item_id="110900117" item_count="1" price="400" label="2" display_name="Hot Swimwear"/>
+        <goods id="43" item_id="110900125" item_count="1" price="400" label="2" display_name="Antique Silk Hanbok"/>
+        <goods id="44" item_id="110900126" item_count="1" price="400" label="2" race="ELYOS" display_name="Cinna&apos;s Leather Chic"/>
+        <goods id="45" item_id="110900127" item_count="1" price="400" label="2" race="ASMODIANS" display_name="Gabrez&apos;s Cocktail Scales"/>
+        <goods id="46" item_id="110900128" item_count="1" price="400" label="2" race="ELYOS" display_name="Portia&apos;s Formalwear"/>
+        <goods id="47" item_id="110900129" item_count="1" price="400" label="2" race="ASMODIANS" display_name="Rillard&apos;s Celebrity Line"/>
+        <goods id="48" item_id="110900135" item_count="1" price="400" label="2" display_name="Blessed Wedding Dress/Tuxedo"/>
+        <goods id="49" item_id="110900136" item_count="1" price="400" label="2" gender="FEMALE" display_name="Foxtail Hot Pants Outfit"/>
+        <goods id="50" item_id="110900138" item_count="1" price="400" label="2" gender="MALE" display_name="Wild Leather Trousers and Vest"/>
+        <goods id="51" item_id="110900139" item_count="1" price="400" label="2" display_name="Sorcerer&apos;s Robe"/>
+        <goods id="52" item_id="110900140" item_count="1" price="400" label="2" display_name="Joyful Festival Costume"/>
+        <goods id="53" item_id="110900151" item_count="1" price="400" label="2" race="ASMODIANS" display_name="Joyful Festival Costume"/>
+        <goods id="54" item_id="110900160" item_count="1" price="400" label="2" display_name="Streaming Happi"/>
+        <goods id="55" item_id="110900166" item_count="1" price="400" label="2" display_name="Daru Fur Waistcoat"/>
+        <goods id="56" item_id="110900171" item_count="1" price="400" label="2" display_name="Enchanting Sorcerer Robe"/>
+        <goods id="57" item_id="110900178" item_count="1" price="400" label="2" display_name="Crab Fest Outfit"/>
+        <goods id="58" item_id="110900184" item_count="1" price="400" label="2" display_name="Blue Sailor Uniform"/>
+        <goods id="59" item_id="110900190" item_count="1" price="400" label="2" display_name="White Sailor Uniform"/>
+        <goods id="60" item_id="110900211" item_count="1" price="400" label="2" display_name="Divine Perfection Wardrobe"/>
+        <goods id="61" item_id="110900212" item_count="1" price="400" label="2" display_name="Taboo Heart Attire"/>
+        <goods id="62" item_id="110900214" item_count="1" price="400" label="2" display_name="&quot;My Other Half&quot; T-Shirt"/>
+        <goods id="63" item_id="110900215" item_count="1" price="400" label="2" display_name="Chic School Uniform"/>
+        <goods id="64" item_id="110900216" item_count="1" price="400" label="2" display_name="Uptown Apparel"/>
+        <goods id="65" item_id="110900217" item_count="1" price="400" label="2" display_name="&apos;I-Can-Hear-Only-You&apos; Matching T-Shirt"/>
+        <goods id="66" item_id="110900218" item_count="1" price="400" label="2" display_name="&apos;I-Am-Yours&apos; Matching T-Shirt"/>
+        <goods id="67" item_id="110900223" item_count="1" price="400" label="2" display_name="Tracksuit"/>
+        <goods id="68" item_id="110900230" item_count="1" price="400" label="2" display_name="Neat Marine Look"/>
+        <goods id="69" item_id="110900231" item_count="1" price="400" label="2" display_name="Refreshing Marine Look"/>
+        <goods id="70" item_id="110900242" item_count="1" price="400" label="2" display_name="&quot;My Other Half&quot; Couple&apos;s Shirt"/>
+        <goods id="71" item_id="110900243" item_count="1" price="400" label="2" display_name="&quot;I Can Hear Only You&quot; Couple&apos;s Shirt"/>
+        <goods id="72" item_id="110900244" item_count="1" price="400" label="2" display_name="&quot;I Am Yours&quot; Couple&apos;s Shirt"/>
+        <goods id="73" item_id="110900245" item_count="1" price="400" label="2" race="ELYOS" display_name="Modern Flying Daeva Dress"/>
+        <goods id="74" item_id="110900246" item_count="1" price="400" label="2" race="ASMODIANS" display_name="Modern Flying Daeva Dress"/>
+        <goods id="75" item_id="110900249" item_count="1" price="400" label="2" display_name="Daru Fur Robe"/>
+        <goods id="76" item_id="110900250" item_count="1" price="400" label="2" display_name="Animal Pyjamas"/>
+        <goods id="77" item_id="110900251" item_count="1" price="400" label="2" display_name="Dress for the Red Carpet"/>
+        <goods id="78" item_id="110900252" item_count="1" price="400" label="2" display_name="Firm Leather Robe"/>
+        <goods id="79" item_id="110900253" item_count="1" price="400" label="2" display_name="Kitty Costume"/>
+        <goods id="80" item_id="110900254" item_count="1" price="400" label="2" display_name="Little Red Riding Hood and Wolf Cub Outfit"/>
+        <goods id="81" item_id="110900255" item_count="1" price="400" label="2" display_name="Black See-Through Costume"/>
+        <goods id="82" item_id="110900256" item_count="1" price="400" label="2" display_name="Masquerade Robe"/>
+        <goods id="83" item_id="110900257" item_count="1" price="400" label="2" display_name="Hidden Warrior Uniform"/>
+        <goods id="84" item_id="110900258" item_count="1" price="400" label="2" display_name="Navy Admiral’s Costume"/>
+        <goods id="85" item_id="110900259" item_count="1" price="400" label="2" display_name="Fantasy Dress"/>
+        <goods id="86" item_id="110900260" item_count="1" price="400" label="2" display_name="Oz’s Witch’s Dress"/>
+        <goods id="87" item_id="110900261" item_count="1" price="400" label="2" display_name="Cherry Blossom Robe"/>
+        <goods id="88" item_id="110900262" item_count="1" price="400" label="2" display_name="Moon Rabbit Costume"/>
+        <goods id="89" item_id="110900263" item_count="1" price="400" label="2" display_name="Romantic Outfit"/>
+        <goods id="90" item_id="110900264" item_count="1" price="400" label="2" display_name="Cowboy Outfit"/>
+        <goods id="91" item_id="110900265" item_count="1" price="400" label="2" display_name="Happy Wedding Attire"/>
+        <goods id="92" item_id="110900267" item_count="1" price="400" label="2" display_name="Dapper Swimwear"/>
+        <goods id="93" item_id="110900269" item_count="1" price="400" label="2" display_name="Valiant Guard Robe"/>
+        <goods id="94" item_id="110900270" item_count="1" price="400" label="2" display_name="Sporty Bathing Suit"/>
+        <goods id="95" item_id="110900272" item_count="1" price="400" label="2" display_name="Cheeky Minke Costume"/>
+        <goods id="96" item_id="110900273" item_count="1" price="400" label="2" display_name="Illusion Dress"/>
+        <goods id="97" item_id="110900274" item_count="1" price="400" label="2" gender="FEMALE" display_name="Flowery Dress"/>
+        <goods id="98" item_id="110900296" item_count="1" price="400" label="2" display_name="Beach Hero Costume"/>
+        <goods id="99" item_id="110900297" item_count="1" price="400" label="2" display_name="Nautical Suit"/>
+        <goods id="100" item_id="110900299" item_count="1" price="400" label="2" display_name="Moonbeam Hanbok"/>
+        <goods id="101" item_id="110900300" item_count="1" price="400" label="2" display_name="Hipster Dragon Robe"/>
+        <goods id="102" item_id="110900301" item_count="1" price="400" label="2" display_name="Autumn Leaf Jumpsuit"/>
+        <goods id="103" item_id="110900303" item_count="1" price="400" label="2" display_name="Autumnal-Golden Picnic Dress"/>
+        <goods id="104" item_id="110900304" item_count="1" price="400" label="2" display_name="Purra’s Costume"/>
+        <goods id="105" item_id="110900305" item_count="1" price="400" label="2" display_name="Classy Mafia Clothing"/>
+        <goods id="106" item_id="110900306" item_count="1" price="400" label="2" display_name="Taegeuk Uniform"/>
+        <goods id="107" item_id="110900307" item_count="1" price="400" label="2" display_name="Wedding Costume"/>
+        <goods id="108" item_id="110900308" item_count="1" price="400" label="2" display_name="Snowman Costume"/>
+        <goods id="109" item_id="110900309" item_count="1" price="400" label="2" display_name="Snowman’s Solorius Tree"/>
+        <goods id="110" item_id="110900310" item_count="1" price="400" label="2" display_name="Snowman’s Candlelight"/>
+        <goods id="111" item_id="110900311" item_count="1" price="400" label="2" display_name="Warm Bunny Padding Costume"/>
+        <goods id="112" item_id="110900312" item_count="1" price="400" label="2" display_name="Warm Cat Padding Costume"/>
+        <goods id="113" item_id="110900318" item_count="1" price="400" label="2" display_name="Warm Panda Padding Costume"/>
+        <goods id="114" item_id="110900319" item_count="1" price="400" label="2" display_name="Zip Tracksuit"/>
+        <goods id="115" item_id="110900321" item_count="1" price="400" label="2" display_name="Rustling Hanbok"/>
+        <goods id="116" item_id="110900322" item_count="1" price="400" label="2" display_name="Bunny Sweater"/>
+        <goods id="117" item_id="110900323" item_count="1" price="400" label="2" display_name="Golden Hero Outfit"/>
+        <goods id="118" item_id="110900324" item_count="1" price="400" label="2" display_name="Punk Outfit"/>
+        <goods id="119" item_id="110900325" item_count="1" price="400" label="2" display_name="Back to School Uniform"/>
+        <goods id="120" item_id="110900326" item_count="1" price="400" label="2" display_name="Dream Star Bunny Costume"/>
+        <goods id="121" item_id="110900327" item_count="1" price="400" label="2" display_name="Wonderland Outfit"/>
+        <goods id="122" item_id="110900328" item_count="1" price="400" label="2" display_name="Chocolate Party Costume"/>
+        <goods id="123" item_id="110900329" item_count="1" price="400" label="2" display_name="Dating Outfit"/>
+        <goods id="124" item_id="110900330" item_count="1" price="400" label="2" display_name="Riverbank Reverie Costume"/>
+        <goods id="125" item_id="110900333" item_count="1" price="400" label="2" display_name="Disco Ball Look"/>
+        <goods id="126" item_id="110900334" item_count="1" price="400" label="2" display_name="Summer School Uniform"/>
+        <goods id="127" item_id="110900335" item_count="1" price="400" label="2" display_name="Sundae Outfit"/>
+        <goods id="128" item_id="110900336" item_count="1" price="400" label="2" display_name="Music Festival Outfit"/>
+        <goods id="129" item_id="110900337" item_count="1" price="400" label="2" display_name="Street Style Hanbok"/>
+        <goods id="130" item_id="110900338" item_count="1" price="400" label="2" display_name="Summer Love Outfit"/>
+        <goods id="131" item_id="110900339" item_count="1" price="400" label="2" display_name="Peacock Dance Costume"/>
+        <goods id="132" item_id="110900340" item_count="1" price="400" label="2" display_name="Autumnal Outfit"/>
+        <goods id="133" item_id="110900344" item_count="1" price="400" label="2" display_name="Hip &amp; Fit Look"/>
+        <goods id="134" item_id="110900345" item_count="1" price="400" label="2" display_name="Star Witch’s Robe"/>
+        <goods id="135" item_id="110900347" item_count="1" price="400" label="2" display_name="Calorie Burner Look"/>
+        <goods id="136" item_id="110900350" item_count="1" price="400" label="2" display_name="Luxury Robe"/>
+        <goods id="137" item_id="110900352" item_count="1" price="400" label="2" display_name="Raccoon Pyjamas"/>
+        <goods id="138" item_id="110900354" item_count="1" price="400" label="2" display_name="Daeva Ranger Costume"/>
+        <goods id="139" item_id="110900355" item_count="1" price="400" label="2" display_name="Comfy Tracksuit"/>
+        <goods id="140" item_id="110900356" item_count="1" price="400" label="2" gender="FEMALE" display_name="Wonderland Costume"/>
+        <goods id="141" item_id="110900357" item_count="1" price="400" label="2" display_name="Black Swan Costume"/>
+        <goods id="142" item_id="110900366" item_count="1" price="400" label="2" gender="FEMALE" display_name="Casual Shirt"/>
+        <goods id="143" item_id="110900367" item_count="1" price="400" label="2" gender="FEMALE" display_name="Elly’s Outfit"/>
+        <goods id="144" item_id="110900368" item_count="1" price="400" label="2" display_name="Kumiho Costume"/>
+        <goods id="145" item_id="110900375" item_count="1" price="400" label="2" display_name="Vintage Denim Outfit"/>
+        <goods id="146" item_id="110900376" item_count="1" price="400" label="2" display_name="Elegant Wedding Clothes"/>
+        <goods id="147" item_id="110900377" item_count="1" price="400" label="2" display_name="Gift Ribbon"/>
+        <goods id="148" item_id="110900378" item_count="1" price="400" label="2" display_name="Snow Robe"/>
+        <goods id="149" item_id="110900379" item_count="1" price="400" label="2" display_name="Cat Cape"/>
+        <goods id="150" item_id="110900380" item_count="1" price="400" label="2" display_name="Rabbit Cape"/>
+        <goods id="151" item_id="110900387" item_count="1" price="400" label="2" display_name="Luminariae Costume Ball Dress"/>
+        <goods id="152" item_id="110900388" item_count="1" price="400" label="2" display_name="Costume of Enchantment"/>
+        <goods id="153" item_id="110900389" item_count="1" price="400" label="2" display_name="Tattoo Swimwear"/>
+        <goods id="154" item_id="110900390" item_count="1" price="400" label="2" gender="FEMALE" display_name="Casual Sweater"/>
+        <goods id="155" item_id="110900391" item_count="1" price="400" label="2" display_name="Business Casual"/>
+        <goods id="156" item_id="110900392" item_count="1" price="400" label="2" gender="FEMALE" display_name="Weda’s Sunday Suit"/>
+        <goods id="157" item_id="110900393" item_count="1" price="400" label="2" display_name="See-through Garment"/>
+        <goods id="158" item_id="110900400" item_count="1" price="400" label="2" display_name="Lord of the Warren Costume"/>
+        <goods id="159" item_id="110900401" item_count="1" price="400" label="2" display_name="Victor’s Baseball Uniform"/>
+        <goods id="160" item_id="110900402" item_count="1" price="400" label="2" display_name="Victor’s Football Kit"/>
+        <goods id="161" item_id="110900404" item_count="1" price="400" label="2" display_name="Hot Chocolate Costume"/>
+        <goods id="162" item_id="110900406" item_count="1" price="400" label="2" display_name="Octopal Costume"/>
+        <goods id="163" item_id="110900408" item_count="1" price="400" label="2" display_name="Ocean Wave Gown"/>
+        <goods id="164" item_id="110900412" item_count="1" price="400" label="2" gender="MALE" display_name="My Cutie Look"/>
+        <goods id="165" item_id="110900413" item_count="1" price="400" label="2" gender="FEMALE" display_name="Lady Curly Curls Costume"/>
+        <goods id="166" item_id="110900415" item_count="1" price="400" label="2" gender="MALE" display_name="Fashion Fatale Look"/>
+        <goods id="167" item_id="110900416" item_count="1" price="400" label="2" gender="FEMALE" display_name="Fabulous Fascinator Style"/>
+        <goods id="168" item_id="110900418" item_count="1" price="400" label="2" display_name="Brave Bear Costume"/>
+        <goods id="169" item_id="110900419" item_count="1" price="400" label="2" display_name="Fantastic Fox Costume"/>
+        <goods id="170" item_id="110900423" item_count="1" price="400" label="2" display_name="Inquin Costume"/>
+        <goods id="171" item_id="110900425" item_count="1" price="400" label="2" display_name="Elite Guardian Squad Leader’s Cloth Outfit"/>
+        <goods id="172" item_id="110900426" item_count="1" price="400" label="2" display_name="Elite Guardian Squad Leader’s Leather Outfit"/>
+        <goods id="173" item_id="110900427" item_count="1" price="400" label="2" display_name="Elite Guardian Squad Leader’s Chain Outfit"/>
+        <goods id="174" item_id="110900428" item_count="1" price="400" label="2" display_name="Elite Guardian Squad Leader’s Plate Outfit"/>
+        <goods id="175" item_id="110900429" item_count="1" price="400" label="2" display_name="Elite Guardian Centurion’s Cloth Outfit"/>
+        <goods id="176" item_id="110900430" item_count="1" price="400" label="2" display_name="Elite Guardian Centurion’s Leather Outfit"/>
+        <goods id="177" item_id="110900431" item_count="1" price="400" label="2" display_name="Elite Guardian Centurion’s Chain Outfit"/>
+        <goods id="178" item_id="110900432" item_count="1" price="400" label="2" display_name="Elite Guardian Centurion’s Plate Outfit"/>
+        <goods id="179" item_id="110900433" item_count="1" price="400" label="2" display_name="Elite Guardian Tribunus’s Cloth Outfit"/>
+        <goods id="180" item_id="110900434" item_count="1" price="400" label="2" display_name="Elite Guardian Tribunus’s Leather Outfit"/>
+        <goods id="181" item_id="110900435" item_count="1" price="400" label="2" display_name="Elite Guardian Tribunus’s Chain Outfit"/>
+        <goods id="182" item_id="110900436" item_count="1" price="400" label="2" display_name="Elite Guardian Tribunus’s Plate Outfit"/>
+        <goods id="183" item_id="110900437" item_count="1" price="400" label="2" display_name="Elite Guardian Primus Pilus’s Cloth Outfit"/>
+        <goods id="184" item_id="110900438" item_count="1" price="400" label="2" display_name="Elite Guardian Primus Pilus’s Leather Outfit"/>
+        <goods id="185" item_id="110900439" item_count="1" price="400" label="2" display_name="Elite Guardian Primus Pilus’s Chain Outfit"/>
+        <goods id="186" item_id="110900440" item_count="1" price="400" label="2" display_name="Elite Guardian Primus Pilus’s Outfit"/>
+        <goods id="187" item_id="110900441" item_count="1" price="400" label="2" race="ASMODIANS" display_name="Elite Archon Squad Leader’s Cloth Outfit"/>
+        <goods id="188" item_id="110900442" item_count="1" price="400" label="2" race="ASMODIANS" display_name="Elite Archon Squad Leader’s Leather Outfit"/>
+        <goods id="189" item_id="110900443" item_count="1" price="400" label="2" race="ASMODIANS" display_name="Elite Archon Squad Leader’s Chain Outfit"/>
+        <goods id="190" item_id="110900444" item_count="1" price="400" label="2" race="ASMODIANS" display_name="Elite Archon Squad Leader’s Plate Outfit"/>
+        <goods id="191" item_id="110900445" item_count="1" price="400" label="2" race="ASMODIANS" display_name="Elite Archon Centurion’s Cloth Outfit"/>
+        <goods id="192" item_id="110900446" item_count="1" price="400" label="2" race="ASMODIANS" display_name="Elite Archon Centurion’s Leather Outfit"/>
+        <goods id="193" item_id="110900447" item_count="1" price="400" label="2" race="ASMODIANS" display_name="Elite Archon Centurion’s Chain Outfit"/>
+        <goods id="194" item_id="110900448" item_count="1" price="400" label="2" race="ASMODIANS" display_name="Elite Archon Centurion’s Plate Outfit"/>
+        <goods id="195" item_id="110900449" item_count="1" price="400" label="2" race="ASMODIANS" display_name="Elite Archon Tribunus’s Cloth Outfit"/>
+        <goods id="196" item_id="110900450" item_count="1" price="400" label="2" race="ASMODIANS" display_name="Elite Archon Tribunus’s Leather Outfit"/>
+        <goods id="197" item_id="110900451" item_count="1" price="400" label="2" race="ASMODIANS" display_name="Elite Archon Tribunus’s Chain Outfit"/>
+        <goods id="198" item_id="110900452" item_count="1" price="400" label="2" race="ASMODIANS" display_name="Elite Archon Tribunus’s Plate Outfit"/>
+        <goods id="199" item_id="110900453" item_count="1" price="400" label="2" race="ASMODIANS" display_name="Elite Archon Primus Pilus’s Cloth Outfit"/>
+        <goods id="200" item_id="110900454" item_count="1" price="400" label="2" race="ASMODIANS" display_name="Elite Archon Primus Pilus’s Leather Outfit"/>
+        <goods id="201" item_id="110900455" item_count="1" price="400" label="2" race="ASMODIANS" display_name="Elite Archon Primus Pilus’s Chain Outfit"/>
+        <goods id="202" item_id="110900456" item_count="1" price="400" label="2" race="ASMODIANS" display_name="Elite Archon Primus Pilus’s Plate Outfit"/>
+        <goods id="203" item_id="110900457" item_count="1" price="400" label="2" display_name="Smart Office Attire"/>
+        <goods id="204" item_id="110900460" item_count="1" price="400" label="2" display_name="Goodnight Pyjamas"/>
+        <goods id="205" item_id="110900461" item_count="1" price="400" label="2" display_name="Occult High Secret Uniform"/>
+        <goods id="206" item_id="110900463" item_count="1" price="400" label="2" display_name="Abyssal Knight"/>
+        <goods id="207" item_id="110900465" item_count="1" price="400" label="2" display_name="Seven Seas Bathing Costume"/>
+        <goods id="208" item_id="110900489" item_count="1" price="400" label="2" display_name="Racing Overalls"/>
+        <goods id="209" item_id="110900514" item_count="1" price="400" label="2" display_name="Kitten Costume"/>
+        <goods id="210" item_id="110900522" item_count="1" price="400" label="2" display_name="Terrifying Spandex Clothing"/>
+        <goods id="211" item_id="110900523" item_count="1" price="400" label="2" display_name="APL Uniform"/>
+        <goods id="212" item_id="110900531" item_count="1" price="800" label="2" display_name="Aeon Temple Guard’s Coat"/>
+        <goods id="213" item_id="110900532" item_count="1" price="400" label="2" display_name="Dino Costume"/>
+        <goods id="214" item_id="110900535" item_count="1" price="400" label="2" display_name="Cool Shugo Shirt"/>
+        <goods id="215" item_id="110900536" item_count="1" price="400" label="2" display_name="Soft Knitted Uniform"/>
+        <goods id="216" item_id="110900537" item_count="1" price="400" label="2" display_name="Teddy Bear Costume"/>
+        <goods id="217" item_id="110900561" item_count="1" price="400" label="2" display_name="Golden Rose Costume"/>
+        <goods id="218" item_id="110900566" item_count="1" price="400" label="2" display_name="Water Festival Outfit"/>
+        <goods id="219" item_id="110900569" item_count="1" price="400" label="2" gender="FEMALE" display_name="Heartthrob Shirt"/>
+        <goods id="220" item_id="110900570" item_count="1" price="400" label="2" display_name="Cop Uniform"/>
+        <goods id="221" item_id="110900571" item_count="1" price="400" label="2" display_name="Urban Dragon Costume"/>
+        <goods id="222" item_id="110900573" item_count="1" price="400" label="2" display_name="Luminess Cutscene Heroic Top"/>
+        <goods id="223" item_id="110900574" item_count="1" price="400" label="2" display_name="Luminess Cutscene Companion Top 1"/>
+        <goods id="224" item_id="110900575" item_count="1" price="400" label="2" display_name="Luminess Cutscene Companion Top 2"/>
+        <goods id="225" item_id="110900576" item_count="1" price="400" label="2" display_name="Luminess Cutscene Companion Top 3"/>
+        <goods id="226" item_id="110900577" item_count="1" price="400" label="2" display_name="Luminess Cutscene Companion Top 4"/>
+        <goods id="227" item_id="110900578" item_count="1" price="400" label="2" display_name="Luminess Cutscene Companion Top 5"/>
+        <goods id="228" item_id="110900579" item_count="1" price="400" label="2" display_name="Bloodthirster Clothing"/>
+        <goods id="229" item_id="110900580" item_count="1" price="400" label="2" display_name="Furious Shadow Clothing"/>
+        <goods id="230" item_id="110900584" item_count="1" price="400" label="2" display_name="Gothic Lolita Outfit"/>
+        <goods id="231" item_id="110900585" item_count="1" price="400" label="2" display_name="Kindergarten Outfit"/>
+        <goods id="232" item_id="110900586" item_count="1" price="400" label="2" display_name="Cute Denim Dungarees Outfit"/>
+        <goods id="233" item_id="110900598" item_count="1" price="400" label="2" display_name="Dokkaebi Ninja Robe"/>
+        <goods id="234" item_id="110900599" item_count="1" price="400" label="2" display_name="Cobra Blue Hanbok"/>
+        <goods id="235" item_id="110900600" item_count="1" price="400" label="2" display_name="Soft Pink Snake Costume"/>
+        <goods id="236" item_id="110900601" item_count="1" price="400" label="2" display_name="Vivid Snake Costume"/>
+        <goods id="237" item_id="110900602" item_count="1" price="400" label="2" display_name="Sea Green Snake Costume"/>
+        <goods id="238" item_id="110900605" item_count="1" price="400" label="2" gender="FEMALE" display_name="Cute Housemaid Outfit"/>
+        <goods id="239" item_id="110900606" item_count="1" price="400" label="2" gender="MALE" display_name="Cute Butler Outfit"/>
+        <goods id="240" item_id="110900607" item_count="1" price="400" label="2" gender="FEMALE" display_name="Spring Leaf Outfit"/>
+        <goods id="241" item_id="110900608" item_count="1" price="400" label="2" race="ASMODIANS" display_name="Daskin’s Party Suit"/>
+        <goods id="242" item_id="110900641" item_count="1" price="400" label="2" display_name="Fox Costume"/>
+        <goods id="243" item_id="110900642" item_count="1" price="400" label="2" display_name="Immortal Revenant’s Outfit"/>
+        <goods id="244" item_id="110900643" item_count="1" price="400" label="2" display_name="Brawler Outfit of Eternity"/>
+        <goods id="245" item_id="110900644" item_count="1" price="400" label="2" gender="FEMALE" display_name="Luminess’ Dimensional Outfit"/>
+        <goods id="246" item_id="110900648" item_count="1" price="400" label="2" display_name="Sincere Lovers’ Outfit"/>
+        <goods id="247" item_id="110900650" item_count="1" price="400" label="2" race="ASMODIANS" display_name="Gabrez’s Cocktail Scales"/>
+        <goods id="248" item_id="110900651" item_count="1" price="400" label="2" race="ASMODIANS" display_name="Rillard’s Celebrity Line"/>
+        <goods id="249" item_id="110900652" item_count="1" price="400" label="2" display_name="Sorcerer’s Robe"/>
+        <goods id="250" item_id="110900678" item_count="1" price="400" label="2" display_name="Creatures of the Night Robe"/>
+        <goods id="251" item_id="110900679" item_count="1" price="400" label="2" display_name="Creatures of the Light Robe"/>
+        <goods id="252" item_id="110900683" item_count="1" price="400" label="2" display_name="Cargo Outfit"/>
+        <goods id="253" item_id="110900684" item_count="1" price="400" label="2" display_name="Magnificent Sukajan Jacket"/>
+        <goods id="254" item_id="110900691" item_count="1" price="560" label="2" gender="MALE" display_name="Fire Dragon King’s Dragon Knight"/>
+        <goods id="255" item_id="110900692" item_count="1" price="640" label="2" gender="MALE" display_name="Noble Fire Dragon King’s Dragon Knight"/>
+        <goods id="256" item_id="110900693" item_count="1" price="400" label="2" display_name="Seductive Summer Swimwear"/>
+        <goods id="257" item_id="110900694" item_count="1" price="400" label="2" display_name="Pungti Demon Costume"/>
+        <goods id="258" item_id="110900698" item_count="1" price="400" label="2" display_name="Complete Kumiho Hanbok"/>
+        <goods id="259" item_id="110900699" item_count="1" price="400" label="2" display_name="Cozy Hanbok"/>
+        <goods id="260" item_id="110900700" item_count="1" price="400" label="2" display_name="Shimmering Hanbok"/>
+        <goods id="261" item_id="110900701" item_count="1" price="400" label="2" display_name="Steampunk Outfit"/>
+        <goods id="262" item_id="110900705" item_count="1" price="400" label="2" display_name="[Premium] Enchanting Arabian Robe"/>
+        <goods id="263" item_id="110900706" item_count="1" price="400" label="2" gender="FEMALE" display_name="[Premium] Casual Shirt"/>
+        <goods id="264" item_id="110900707" item_count="1" price="400" label="2" display_name="Body-hugging Marine Uniform"/>
+        <goods id="265" item_id="110900708" item_count="1" price="400" label="2" display_name="Plague Doctor’s Outfit"/>
+        <goods id="266" item_id="110900709" item_count="1" price="560" label="2" gender="MALE" display_name="Dark Dragon King’s Knight"/>
+        <goods id="267" item_id="110900710" item_count="1" price="640" label="2" gender="MALE" display_name="Noble Dark Dragon King’s Knight"/>
+        <goods id="268" item_id="110900713" item_count="1" price="400" label="2" display_name="Rolling Snowman Costume"/>
+        <goods id="269" item_id="110900714" item_count="1" price="640" label="2" gender="MALE" display_name="Dark Dragon King’s Dragon Knight Costume"/>
+        <goods id="270" item_id="110900715" item_count="1" price="400" label="2" display_name="Alluring Leopard Spot Outfit"/>
+        <goods id="271" item_id="110900721" item_count="1" price="400" label="2" display_name="[Transformation] Garment of the Brave Heart"/>
+        <goods id="272" item_id="110900722" item_count="1" price="400" label="2" gender="FEMALE" display_name="Alluring Nurse’s Outfit"/>
+    </items>
+</aion_look_shop_data>

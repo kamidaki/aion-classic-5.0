@@ -173,7 +173,15 @@ public class GameServer {
 		// Local Web Server (porta 8080)
 		com.aionemu.gameserver.web.LocalWebServer.getInstance().start(8080);
 
-		// Unified Aion Look DB Shop (12h rotation) & 30-day Inactive Account Cleaner
+		// Unified Static-Data Aion Look Shop (12h BRT rotation + 3-month Daeva Pass exclusivity) & Inactive Account Cleaner
+		com.aionemu.gameserver.services.shop.AionLookShopService.getInstance().configureRuntimeHooks(
+			p -> {
+				int flags = 0x10 | 0x20;
+				if (CustomConfig.FREE_FLY_EVERYWHERE) flags |= 0x01;
+				return flags;
+			},
+			(p, ids) -> com.aionemu.gameserver.services.sync.ClientTemplateSyncService.getInstance().syncItemsByIds(p, ids)
+		);
 		com.aionemu.gameserver.services.shop.AionLookShopService.getInstance().start();
 		com.aionemu.gameserver.services.InactiveAccountCleaner.getInstance().start(
 			CleaningConfig.CLEANING_ENABLE, CleaningConfig.MIN_ACCOUNT_INACTIVITY_DAYS);
