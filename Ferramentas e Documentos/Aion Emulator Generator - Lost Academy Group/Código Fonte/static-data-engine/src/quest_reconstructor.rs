@@ -1094,7 +1094,7 @@ pub fn remove_surplus_quests_in_generated(
     let mut java_handlers_removed = Vec::new();
     let handlers_dir = gameserver_dir.join("data").join("handlers").join("quest");
     if handlers_dir.is_dir() {
-        let super_re = Regex::new(r"super\s*\(\s*(\d+)\s*\)").unwrap();
+        let super_re = Regex::new(r"super\s*\(\s*(\d+)\s*(?:,|\))").unwrap();
         let files: Vec<PathBuf> = WalkDir::new(&handlers_dir)
             .into_iter()
             .flatten()
@@ -1656,7 +1656,7 @@ fn scan_server_java_quest_handlers(emulator_root: &Path) -> HashMap<u32, ParsedJ
     if !dir.is_dir() {
         return map;
     }
-    let super_re = Regex::new(r"super\s*\(\s*(\d+)\s*\)").unwrap();
+    let super_re = Regex::new(r"super\s*\(\s*(\d+)\s*(?:,|\))").unwrap();
     let start_npc_re = Regex::new(r"registerQuestNpc\s*\(\s*(\d+)\s*\)\s*\.addOnQuestStart").unwrap();
     let talk_npc_re = Regex::new(r"registerQuestNpc\s*\(\s*(\d+)\s*\)\s*\.addOnTalkEvent").unwrap();
     let kill_npc_re = Regex::new(r"registerQuestNpc\s*\(\s*(\d+)\s*\)\s*\.addOnKillEvent").unwrap();
@@ -1710,11 +1710,13 @@ fn scan_server_java_quest_handlers(emulator_root: &Path) -> HashMap<u32, ParsedJ
         let has_item_override = src.contains("onItemUseEvent(");
 
         let mut issues = Vec::new();
-        let has_register = src.contains("void register()");
+        let is_campaign_handler = src.contains("extends CampaignQuestHandler");
+        let has_register = src.contains("void register()") || is_campaign_handler;
         let has_todo = src.contains("TODO") || src.contains("FIXME") || src.contains("UnsupportedOperationException");
-        let is_stub = !has_register
-            || (!has_dialog_override && !has_kill_override && !has_zone_override && !has_item_override)
-            || src.lines().count() < 20;
+        let is_stub = !is_campaign_handler
+            && (!has_register
+                || (!has_dialog_override && !has_kill_override && !has_zone_override && !has_item_override)
+                || src.lines().count() < 20);
         if is_stub {
             issues.push("Handler Java possivelmente incompleto ou stub (poucas linhas ou sem eventos de diálogo/progresso).".into());
         }

@@ -102,6 +102,14 @@ mod tests {
     }
 
     #[test]
+    fn pak_xor_table_index_958_matches_official_classic50() {
+        // Regression test: index 958 must be 0xA0 (required by WorldId.xml & client_instance_cooltime.xml)
+        let mut buf = [0u8; 1];
+        pak_xor_prefix_in_place(&mut buf, 958);
+        assert_eq!(buf[0], 0xA0);
+    }
+
+    #[test]
     fn crc32_ieee_standard_check_value() {
         assert_eq!(crc32_ieee(b"123456789"), 0xCBF43926);
     }

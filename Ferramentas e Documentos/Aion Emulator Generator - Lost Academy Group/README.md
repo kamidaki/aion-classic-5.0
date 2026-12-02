@@ -1,8 +1,8 @@
-# Aion Emulator Generator — Lost Academy Group (v3.0.0)
+# Aion Emulator Generator — Lost Academy Group (v3.1.0)
 
-Plataforma universal desktop e CLI em **Rust** (com camada nativa **C11 ABI**, indexação **MSVC RTTI/VTable + Ghidra 12.1.4 Headless v3**, **Auditoria Granular de 30 Domínios + Grafo de Dependências**, **Reconstrução de Quests & Instances verificada via JDK 25 `javac`**, **Agente Autônomo Gemini AI** e **Construtor de Runtime Independente com Validação Real de Boot `0 ERROR / 0 WARN`**).
+Plataforma universal desktop e CLI em **Rust** (com camada nativa **C11 ABI**, indexação **MSVC RTTI/VTable + Ghidra 12.1.4 Headless v3**, **Auditoria Granular de 30 Domínios + Auditoria Profunda Classic 5.0 (`audit-deep` / `compare-clients`) + Grafo de Dependências**, **Reconstrução de Quests & Instances verificada via JDK 25 `javac`**, **Agente Autônomo Gemini AI** e **Construtor de Runtime Independente com Validação Real de Boot `0 ERROR / 0 WARN`**).
 
-## Principais Recursos (v3.0.0)
+## Principais Recursos (v3.1.0)
 
 - **Proteção Absoluta de Pastas Originais**: Bloqueio estrutural impedindo qualquer escrita, exclusão ou movimentação em `Emulador - Produto Final` e `Código Fonte - Emulador`. Todas as reconstruções e artefatos gravam exclusivamente em `Produto Compilado/runtime/generated/`.
 - **Auditoria Granular por Domínio (30 Domínios) + Diff Multi-Atributo**: Navegação dedicada por domínio (`Items`, `NPCs`, `Skills`, `Classes`, `Maps`, `Regions`, `Spawns`, `Teleports`, `Flypaths`, `Windstreams`, `Shops` com override `*_europe.xml`, `Menus`, 6 subdomínios de `Quests`, 4 de `Instances`, e sistemas Classic 5.0), detecção de atributos divergentes, IDs duplicados e validação XSD via JDK 25 `SchemaFactory`.
@@ -30,6 +30,8 @@ Plataforma universal desktop e CLI em **Rust** (com camada nativa **C11 ABI**, i
 & "Produto Compilado\Aion Emulator Generator - Lost Academy Group.exe" --cli doctor
 & "Produto Compilado\Aion Emulator Generator - Lost Academy Group.exe" --cli index-re --ghidra
 & "Produto Compilado\Aion Emulator Generator - Lost Academy Group.exe" --cli audit-domains
+& "Produto Compilado\Aion Emulator Generator - Lost Academy Group.exe" --cli compare-clients --official-path <client-oficial> --modified-path <client-modificado> --output-json client_diff.json
+& "Produto Compilado\Aion Emulator Generator - Lost Academy Group.exe" --cli audit-deep --client-path <client-oficial> --emulator-path <gameserver> --output-json deep_audit.json
 & "Produto Compilado\Aion Emulator Generator - Lost Academy Group.exe" --cli build-runtime --reconstruct-quests 1053,1057 --reconstruct-instances 300500000,300490000
 & "Produto Compilado\Aion Emulator Generator - Lost Academy Group.exe" --cli validate-boot --timeout 180
 & "Produto Compilado\Aion Emulator Generator - Lost Academy Group.exe" --cli pipeline

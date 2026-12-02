@@ -1,9 +1,15 @@
+pub mod deep_audit;
 pub mod dependency_graph;
 pub mod instance_reconstructor;
 pub mod quest_reconstructor;
 pub mod terrain;
 pub mod xml_reconstructor;
 
+pub use deep_audit::{
+    ClientComparisonReport, ClientDatasetDiff, DeepAuditReport, DialogDeepAudit,
+    DuplicateSpawnFinding, InstanceDeepSummary, NpcDeepAudit, QuestDeepSummary, ShopDeepAudit,
+    SpawnDeepAudit, SpawnZIssue, WalkerDeepAudit, compare_clients, run_deep_audit,
+};
 pub use dependency_graph::{
     BrokenReference, DependencyEdge, DependencyEdgeKind, DependencyGraph, DependencyGraphReport,
     DuplicateIdFinding, EntityNodeKind, ImpactAnalysis, NodeKey,

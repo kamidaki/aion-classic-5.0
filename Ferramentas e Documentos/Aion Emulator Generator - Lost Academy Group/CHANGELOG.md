@@ -2,6 +2,19 @@
 
 Todas as alterações verificadas do projeto são registradas neste arquivo.
 
+## [3.1.0] — Auditoria Profunda Classic 5.0 (`audit-deep` / `compare-clients`), Correção da Tabela XOR `.pak` e Detecção Completa de Quest Handlers
+
+### Correção Crítica no Decodificador Nativo `.pak` (`eg-native`)
+- **Tabela XOR 32-bit (`native/csrc/eg_native.c`)**: Corrigido o índice `EG_PAK_XOR_TABLE[958]` (`0x0a` -> `0xa0`, com teste de regressão em `native/src/lib.rs`), restaurando a decodificação integral de `WorldId.xml` (151/151 mapas), `client_instance_cooltime.xml` (94/94) e `client_instance_init.xml` (94/94) dos arquivos `.pak` oficiais do Classic 5.0.
+
+### Motor de Auditoria Profunda (`deep_audit.rs`) e Novos Subcomandos CLI
+- **`--cli compare-clients`**: Comparação completa entre o client oficial e o client modificado em 14 datasets (`npcs_europe`, `npcs_base`, `goodslist_europe`, `trade_in_europe`, `purchase_base`, `items_europe`, `items_base`, `skills_base`, `quests_europe`, `quests_base`, `instance_cooltime_europe`, `instance_init_europe`, `world_ids`, `pc_classes`).
+- **`--cli audit-deep`**: Auditoria cruzada completa cobrindo NPCs/IA/atributos/tribos/títulos/velocidades, Spawns (duplicados `< 2m`, preservação de `walker_id`, Z vs. terreno), Walk Templates (`waypoint.csv`), Lojas (`goodslist`, `trade_in`, `purchase`, `npc_trade_list`), Diálogos/Teleporters/Portals, Quests (handlers Java+XML, propriedades e dependências) e Instâncias (cooltimes, exits, mapas e `@InstanceID`).
+
+### Precisão na Detecção de Quest Handlers (`quest_reconstructor.rs`)
+- Atualizado o scanner Java para reconhecer construtores com múltiplos argumentos `super(questId, ...)` e subclasses diretas de `CampaignQuestHandler`, eliminando 40 falsos negativos em campanhas do Classic 5.0.
+- Build release compilado com **0 warnings** e `cargo test --workspace` 100% aprovado.
+
 ## [3.0.0] — Evolução Completa: Auditoria Granular de 30 Domínios, Reconstrução de Quests & Instances, Indexação ScriptDLL64/Ghidra, Grafo de Dependências, Proteção de Pastas Originais & Runtime Independente Validado (0 ERROR / 0 WARN)
 
 ### Proteção Absoluta de Pastas Originais (Read-Only Guard)

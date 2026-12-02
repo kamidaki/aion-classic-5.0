@@ -60,7 +60,32 @@ pub enum CliCommand {
         ghidra: bool,
     },
     /// Executa auditoria granular v3 de todos os 30 domínios + Quests + Instances + Grafo de Dependências
-    AuditDomains,
+    AuditDomains {
+        #[arg(long)]
+        client_path: Option<PathBuf>,
+        #[arg(long)]
+        emulator_path: Option<PathBuf>,
+        #[arg(long)]
+        output_json: Option<PathBuf>,
+    },
+    /// Compara dados estáticos PAK/BXML entre o cliente oficial e o cliente modificado
+    CompareClients {
+        #[arg(long)]
+        official: PathBuf,
+        #[arg(long)]
+        modified: PathBuf,
+        #[arg(long)]
+        output_json: Option<PathBuf>,
+    },
+    /// Executa auditoria profunda completa (NPCs, IA, Spawns/Duplicados/Z, Walkers, Lojas, Diálogos, Quests, Instâncias)
+    AuditDeep {
+        #[arg(long)]
+        client_path: Option<PathBuf>,
+        #[arg(long)]
+        emulator_path: Option<PathBuf>,
+        #[arg(long)]
+        output_json: Option<PathBuf>,
+    },
     /// Constrói runtime independente completo em Produto Compilado/runtime/generated + INICIAR EMULADOR.bat
     BuildRuntime {
         #[arg(long)]
@@ -359,8 +384,31 @@ pub fn run_cli(cmd: CliCommand) -> anyhow::Result<()> {
                 println!("  [LIMITAÇÃO HONESTA] {lim}");
             }
         }
-        CliCommand::AuditDomains => {
-            let rep = engine.run_static_data_audit(None)?;
+        CliCommand::AuditDomains {
+            client_path,
+            emulator_path,
+            output_json,
+        } => {
+            let rep = if client_path.is_some() || emulator_path.is_some() {
+                let c_dir = client_path.unwrap_or_else(|| PathBuf::from(&cfg.paths.client_path));
+                let e_dir = emulator_path.unwrap_or_else(|| PathBuf::from(&cfg.paths.emulator_path));
+                eg_static_data_engine::StaticDataEngine::classic_50_eu().audit_with_db(
+                    &c_dir,
+                    &e_dir,
+                    "europe",
+                    Some(&engine.db),
+                    None,
+                    None,
+                )?
+            } else {
+                engine.run_static_data_audit(None)?
+            };
+            if let Some(ref out_p) = output_json {
+                if let Some(parent) = out_p.parent() {
+                    let _ = std::fs::create_dir_all(parent);
+                }
+                std::fs::write(out_p, serde_json::to_string_pretty(&rep)?)?;
+            }
             println!(
                 "=== Auditoria Granular v3 ({}/{} domínios mapeados) ===",
                 rep.domains_mapped, rep.total_domains
@@ -431,6 +479,160 @@ pub fn run_cli(cmd: CliCommand) -> anyhow::Result<()> {
                     st.spots_checked,
                     st.anomalies.len()
                 );
+            }
+        }
+        CliCommand::CompareClients {
+            official,
+            modified,
+            output_json,
+        } => {
+            let rep = eg_static_data_engine::compare_clients(&official, &modified)?;
+            println!("=== Comparação de Clientes: Oficial vs Modificado ===");
+            for d in &rep.datasets {
+                println!(
+                    "  - {:24} | off={:6} | mod={:6} | +add={:5} | -rem={:5} | ~chg={:5}",
+                    d.dataset,
+                    d.official_count,
+                    d.modified_count,
+                    d.added_in_modified_count,
+                    d.removed_in_modified_count,
+                    d.changed_records_count
+                );
+            }
+            if let Some(ref out_p) = output_json {
+                if let Some(parent) = out_p.parent() {
+                    let _ = std::fs::create_dir_all(parent);
+                }
+                std::fs::write(out_p, serde_json::to_string_pretty(&rep)?)?;
+                println!("Relatório salvo em: {}", out_p.display());
+            }
+        }
+        CliCommand::AuditDeep {
+            client_path,
+            emulator_path,
+            output_json,
+        } => {
+            let c_dir = client_path.unwrap_or_else(|| PathBuf::from(&cfg.paths.client_path));
+            let e_dir = emulator_path.unwrap_or_else(|| PathBuf::from(&cfg.paths.emulator_path));
+            let rep = eg_static_data_engine::run_deep_audit(&c_dir, &e_dir, Some(&engine.db))?;
+            println!("=== Auditoria Profunda Classic 5.0 ===");
+            println!("Client  : {}", rep.client_root);
+            println!("Emulator: {}", rep.emulator_root);
+            println!(
+                "NPCs/AI : cli={} srv={} miss={} extra={} | AIs={} (aggro={}) invalid_ai={} | missing_spawned_tpl={} missing_handler_tpl={} | reassigned={} (spawned={}) | title_diff={} speed_diff={} range_diff={} tribe_diff={} ai_diff={} zero_hp_lvl={}",
+                rep.npcs.total_client_npcs,
+                rep.npcs.total_server_npcs,
+                rep.npcs.missing_in_server_count,
+                rep.npcs.surplus_in_server_count,
+                rep.npcs.registered_ai_names_count,
+                rep.npcs.aggro_ai_names_count,
+                rep.npcs.invalid_ai_count,
+                rep.npcs.missing_template_for_spawned_count,
+                rep.npcs.missing_template_for_handler_spawned.len(),
+                rep.npcs.reassigned_name_id_count,
+                rep.npcs.reassigned_name_id_spawned_count,
+                rep.npcs.title_id_mismatch_count,
+                rep.npcs.speed_mismatch_count,
+                rep.npcs.range_or_hpgauge_mismatch_count,
+                rep.npcs.tribe_mismatch_count,
+                rep.npcs.ai_mismatch_vs_client_count,
+                rep.npcs.suspicious_zero_hp_or_lvl_count
+            );
+            println!(
+                "Spawns  : files={} spots={} walker_spots={} | dup_pairs(<2m)={} | invalid_npc={} | terrain_maps={} buried_z={} | cli_world_maps={} cli_spots={} cli_miss={} cli_mispos={}",
+                rep.spawns.total_spawn_files,
+                rep.spawns.total_spots,
+                rep.spawns.total_walker_spots,
+                rep.spawns.duplicate_pairs_count,
+                rep.spawns.invalid_npc_id_spawns_count,
+                rep.spawns.terrain_maps_loaded,
+                rep.spawns.buried_spots_count,
+                rep.spawns.client_world_maps_parsed,
+                rep.spawns.client_world_spots_total,
+                rep.spawns.client_spots_missing_in_server_count,
+                rep.spawns.client_spots_mispositioned_count
+            );
+            println!(
+                "Walkers : cli_routes={} srv_routes={} miss_routes={} | broken_spawn_wid={} broken_handler_wid={} | both_wid_and_rw={} | div_steps={} step_z_buried={} | stationary_near_start={}",
+                rep.walkers.client_waypoint_routes_count,
+                rep.walkers.server_walker_routes_count,
+                rep.walkers.missing_client_routes_in_server,
+                rep.walkers.broken_walker_ids_in_spawns_count,
+                rep.walkers.broken_walker_ids_in_handlers_count,
+                rep.walkers.spawns_with_walker_and_random_walk_count,
+                rep.walkers.divergent_route_steps_count,
+                rep.walkers.route_step_z_buried_count,
+                rep.walkers.stationary_spawns_matching_route_start_count
+            );
+            println!(
+                "Shops   : cli_gl_eu={} srv_gl_eu={} miss={} extra={} div={} | ti={}/{} pu={}/{} | trade_npcs cli={} srv={} miss={} extra={} div={} | bad_items={} bad_npcs={}",
+                rep.shops.client_goodslists_europe,
+                rep.shops.server_goodslists_europe,
+                rep.shops.missing_goodslists_europe.len(),
+                rep.shops.surplus_goodslists_europe.len(),
+                rep.shops.divergent_goodslists_europe_count,
+                rep.shops.client_trade_in_lists_europe,
+                rep.shops.server_trade_in_lists_europe,
+                rep.shops.client_purchase_lists,
+                rep.shops.server_purchase_lists,
+                rep.shops.client_trade_npcs_count,
+                rep.shops.server_tradelist_templates_count,
+                rep.shops.missing_npc_tradelists_count,
+                rep.shops.surplus_npc_tradelists_count,
+                rep.shops.divergent_npc_tradelists_count,
+                rep.shops.invalid_shop_item_ids_count,
+                rep.shops.invalid_shop_npc_ids_count
+            );
+            println!(
+                "Dialogs : cli_talk_cursor={} cli_gov_funcs={} | func_mismatch={} obsolete_103={} missing_is_dialog={} dist_diff={} | broken_tele_npc={} broken_tele_loc={} broken_portal_npc={} broken_portal_loc={} | client_htmls={}",
+                rep.dialogs.client_npcs_with_talk_or_trade_cursor,
+                rep.dialogs.client_npcs_with_governed_funcs,
+                rep.dialogs.server_npcs_with_func_dialog_mismatch,
+                rep.dialogs.server_npcs_with_obsolete_code_103,
+                rep.dialogs.server_npcs_missing_is_dialog,
+                rep.dialogs.server_npcs_talk_distance_mismatch,
+                rep.dialogs.broken_teleporter_npcs_count,
+                rep.dialogs.broken_teleporter_locs_count,
+                rep.dialogs.broken_portal_npcs_count,
+                rep.dialogs.broken_portal_locs_count,
+                rep.dialogs.client_dialog_html_entries_count
+            );
+            println!(
+                "Quests  : cli={} srv={} match={} miss={} extra={} | cli_no_handler={} cli_incomplete={} cli_dup={} | prop_diffs={} miss_deps={} broken_prereq={} unspawned_start={}",
+                rep.quests.total_client_quests,
+                rep.quests.total_server_quests,
+                rep.quests.matched_quests,
+                rep.quests.missing_in_server_count,
+                rep.quests.surplus_in_server_count,
+                rep.quests.client_missing_handler_total,
+                rep.quests.client_incomplete_handler_count,
+                rep.quests.client_duplicate_handler_count,
+                rep.quests.client_property_diffs_count,
+                rep.quests.client_missing_deps_count,
+                rep.quests.client_prereq_broken_count,
+                rep.quests.client_unspawned_start_npc_quests_count
+            );
+            println!(
+                "Insts   : cli_worlds={} cli_cooltimes={} cli_inits={} | srv_total={} complete_h={} incomplete_h={} cli_missing_h={} | miss_maps={} cooltime_div={} legacy_surplus={} no_spawns={} no_portals={}",
+                rep.instances.client_world_instances_count,
+                rep.instances.client_cooltimes_count,
+                rep.instances.client_inits_count,
+                rep.instances.server_instances_total,
+                rep.instances.server_with_complete_handler,
+                rep.instances.server_with_incomplete_handler,
+                rep.instances.server_missing_handler,
+                rep.instances.client_instances_missing_in_server_maps.len(),
+                rep.instances.cooltime_divergences.len(),
+                rep.instances.surplus_legacy_cooltime_ids.len(),
+                rep.instances.instances_without_spawns.len(),
+                rep.instances.instances_without_portals.len()
+            );
+            if let Some(ref out_p) = output_json {
+                if let Some(parent) = out_p.parent() {
+                    let _ = std::fs::create_dir_all(parent);
+                }
+                std::fs::write(out_p, serde_json::to_string_pretty(&rep)?)?;
+                println!("Relatório salvo em: {}", out_p.display());
             }
         }
         CliCommand::BuildRuntime {
