@@ -237,6 +237,7 @@
     <ClInclude Include="battle-royale\restrictions\br_restrictions_fix.h" />
     <ClInclude Include="battle-royale\shop\aionlook_shop_fix.h" />
     <ClInclude Include="battle-royale\sync\br_template_sync.h" />
+    <ClInclude Include="battle-royale\sync\daevapass_sync.h" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="version.rc" />
