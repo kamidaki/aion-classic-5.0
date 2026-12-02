@@ -616,6 +616,7 @@
 	</portal_dialog>
 	<portal_dialog npc_id="730462">
 		<portal_path dialog="10000" loc_id="3003200" race="ASMODIANS" />
+		<portal_path dialog="10002" loc_id="3003200" />
 	</portal_dialog>
 	<portal_dialog npc_id="730430">
 		<portal_path dialog="10000" loc_id="3003000" race="ELYOS" />
@@ -793,7 +794,7 @@
 		<portal_path dialog="10000" loc_id="3002200" race="ASMODIANS" />
 	</portal_dialog>
 	<portal_dialog npc_id="730660" teleport_dialog_id="1011">
-		<portal_path dialog="10000" loc_id="8000400" race="ASMODIANS" />
+		<portal_path dialog="10000" loc_id="8000400" race="ASMODIANS" min_level="60" kinah="5000" err_level="27" />
 	</portal_dialog>
 	<portal_dialog npc_id="801994" teleport_dialog_id="1011">
 		<portal_path dialog="10000" loc_id="8000402" race="ELYOS" kinah="5000" />
@@ -803,6 +804,100 @@
 	</portal_dialog>
 	<portal_dialog npc_id="802950" teleport_dialog_id="1011">
 		<portal_path dialog="104" loc_id="8000705" race="ASMODIANS" />
+	</portal_dialog>
+	<portal_dialog npc_id="730399" teleport_dialog_id="1011">
+		<portal_path dialog="10000" loc_id="3002800" err_level="27" />
+	</portal_dialog>
+	<portal_dialog npc_id="730652" teleport_dialog_id="1011">
+		<portal_path dialog="104" loc_id="1100300" race="ELYOS" err_level="27" />
+	</portal_dialog>
+	<portal_dialog npc_id="730653" teleport_dialog_id="1011">
+		<portal_path dialog="104" loc_id="1200300" race="ASMODIANS" err_level="27" />
+	</portal_dialog>
+	<portal_dialog npc_id="730659" teleport_dialog_id="1011">
+		<portal_path dialog="10000" loc_id="8000402" race="ELYOS" min_level="60" kinah="5000" err_level="27" />
+	</portal_dialog>
+	<portal_dialog npc_id="730661" teleport_dialog_id="1011">
+		<portal_path dialog="10000" loc_id="8000704" race="ELYOS" min_level="65" kinah="5000" err_level="27" />
+	</portal_dialog>
+	<portal_dialog npc_id="730662" teleport_dialog_id="1011">
+		<portal_path dialog="10000" loc_id="8000705" race="ASMODIANS" min_level="65" kinah="5000" err_level="27" />
+	</portal_dialog>
+	<portal_dialog npc_id="730669" teleport_dialog_id="1011">
+		<portal_path dialog="104" loc_id="4000100" race="ELYOS" min_level="25" err_level="27" />
+	</portal_dialog>
+	<portal_dialog npc_id="730670" teleport_dialog_id="1011">
+		<portal_path dialog="104" loc_id="4000101" race="ASMODIANS" min_level="25" err_level="27" />
+	</portal_dialog>
+	<portal_dialog npc_id="750035" teleport_dialog_id="1011">
+		<portal_path dialog="104" loc_id="8000901" race="ELYOS" err_level="27" />
+	</portal_dialog>
+	<portal_dialog npc_id="750036" teleport_dialog_id="1011">
+		<portal_path dialog="104" loc_id="8000901" race="ELYOS" err_level="27" />
+	</portal_dialog>
+	<portal_dialog npc_id="750037" teleport_dialog_id="1011">
+		<portal_path dialog="104" loc_id="8000902" race="ASMODIANS" err_level="27" />
+	</portal_dialog>
+	<portal_dialog npc_id="750038" teleport_dialog_id="1011">
+		<portal_path dialog="104" loc_id="8000902" race="ASMODIANS" err_level="27" />
+	</portal_dialog>
+	<portal_dialog npc_id="750041" teleport_dialog_id="1011">
+		<portal_path dialog="104" loc_id="8000903" err_level="27" />
+	</portal_dialog>
+	<portal_dialog npc_id="800967" teleport_dialog_id="1011">
+		<portal_path dialog="10000" loc_id="3005800" min_level="55" err_level="27" />
+	</portal_dialog>
+	<portal_dialog npc_id="801125" teleport_dialog_id="1011">
+		<portal_path dialog="10000" loc_id="3003100" race="ELYOS" min_level="55" err_level="27" />
+	</portal_dialog>
+	<portal_dialog npc_id="801126" teleport_dialog_id="1011">
+		<portal_path dialog="10000" loc_id="3003100" race="ASMODIANS" min_level="55" err_level="27" />
+	</portal_dialog>
+	<portal_dialog npc_id="801129" teleport_dialog_id="1011">
+		<portal_path dialog="10000" loc_id="3003100" race="ELYOS" min_level="55" err_level="27" />
+	</portal_dialog>
+	<portal_dialog npc_id="801130" teleport_dialog_id="1011">
+		<portal_path dialog="10000" loc_id="3003100" race="ASMODIANS" min_level="55" err_level="27" />
+	</portal_dialog>
+	<portal_dialog npc_id="801163" teleport_dialog_id="1011">
+		<portal_path dialog="10000" loc_id="8000301" race="ELYOS" kinah="8000" err_level="27" />
+	</portal_dialog>
+	<portal_dialog npc_id="801164" teleport_dialog_id="1011">
+		<portal_path dialog="10000" loc_id="8000302" race="ELYOS" kinah="8000" err_level="27" />
+	</portal_dialog>
+	<portal_dialog npc_id="801168" teleport_dialog_id="1011">
+		<portal_path dialog="10000" loc_id="8000303" race="ASMODIANS" kinah="8000" err_level="27" />
+	</portal_dialog>
+	<portal_dialog npc_id="801169" teleport_dialog_id="1011">
+		<portal_path dialog="10000" loc_id="8000304" race="ASMODIANS" kinah="8000" err_level="27" />
+	</portal_dialog>
+	<portal_dialog npc_id="801743" teleport_dialog_id="1011">
+		<portal_path dialog="10000" loc_id="3006700" min_level="55" err_level="27" />
+	</portal_dialog>
+	<portal_dialog npc_id="802415" teleport_dialog_id="1011">
+		<portal_path dialog="104" loc_id="8000403" kinah="30000" err_level="27" />
+	</portal_dialog>
+	<portal_dialog npc_id="802416" teleport_dialog_id="1011">
+		<portal_path dialog="104" loc_id="8000404" kinah="30000" err_level="27" />
+	</portal_dialog>
+	<portal_dialog npc_id="802417" teleport_dialog_id="1011">
+		<portal_path dialog="104" loc_id="8000405" kinah="30000" err_level="27" />
+	</portal_dialog>
+	<portal_dialog npc_id="802418" teleport_dialog_id="1011">
+		<portal_path dialog="104" loc_id="8000406" kinah="30000" err_level="27" />
+	</portal_dialog>
+	<portal_dialog npc_id="802447" teleport_dialog_id="1011">
+		<portal_path dialog="104" loc_id="3002801" err_level="27" />
+	</portal_dialog>
+	<portal_dialog npc_id="804460" teleport_dialog_id="1011">
+		<portal_path dialog="104" loc_id="6000100" race="ELYOS" err_level="27" />
+		<portal_path dialog="104" loc_id="6000102" race="ASMODIANS" err_level="27" />
+	</portal_dialog>
+	<portal_dialog npc_id="804487" teleport_dialog_id="1011">
+		<portal_path dialog="104" loc_id="3001702" err_level="27" />
+	</portal_dialog>
+	<portal_dialog npc_id="804488" teleport_dialog_id="1011">
+		<portal_path dialog="104" loc_id="3001703" err_level="27" />
 	</portal_dialog>
 	<portal_scroll name="LC1_RETURN_AREA_1">
 		<portal_path loc_id="1100100" race="ELYOS" />

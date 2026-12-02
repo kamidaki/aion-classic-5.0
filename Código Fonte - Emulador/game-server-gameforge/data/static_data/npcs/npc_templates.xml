@@ -330632,14 +330632,14 @@
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
 		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="730652" level="1" name_en="Sanctum Teleporter Entrance Area" name_pt="Área de Entrada do Teletransportador de Sanctum" name_id="465373" height="2" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="FIELD_OBJECT_LIGHT" type="GENERAL" ai="general" srange="20" arange="2" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="730652" level="1" name_en="Sanctum Teleporter Entrance Area" name_pt="Área de Entrada do Teletransportador de Sanctum" name_id="465373" height="2" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="FIELD_OBJECT_LIGHT" type="GENERAL" ai="portal_dialog" srange="20" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="172">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
 		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="730653" level="65" name_en="Pandaemonium Teleporter Entrance Area" name_pt="Área de Entrada do Teletransportador de Pandaemonium" name_id="465374" height="1.8" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="FIELD_OBJECT_DARK" type="GENERAL" ai="general" srange="20" arange="2" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="730653" level="65" name_en="Pandaemonium Teleporter Entrance Area" name_pt="Área de Entrada do Teletransportador de Pandaemonium" name_id="465374" height="1.8" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="FIELD_OBJECT_DARK" type="GENERAL" ai="portal_dialog" srange="20" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="26116">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
@@ -330681,7 +330681,7 @@
 		<bound_radius front="0.25" side="0.35" upper="2" />
 		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="730659" level="70" name_en="Rishien" name_pt="Não -linha" name_id="465409" height="2" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="USEALL" type="GENERAL" ai="general" srange="20" arange="2" attack_speed="2000" hpgauge="3" race="ELYOS" attack_anims="529,529">
+	<npc_template npc_id="730659" level="70" name_en="Rishien" name_pt="Não -linha" name_id="465409" height="2" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="USEALL" type="GENERAL" ai="portal_dialog" srange="20" arange="2" attack_speed="2000" hpgauge="3" race="ELYOS" attack_anims="529,529">
 		<stats maxHp="23568">
 			<speeds walk="1.3" group_walk="1.3" run="6" run_fight="4.2" group_run_fight="4.2" />
 		</stats>
@@ -330711,7 +330711,7 @@
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
 		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="730661" level="70" name_en="Resina" name_pt="Adereno" name_id="465411" height="2" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL" type="GENERAL" ai="general" srange="20" arange="2" attack_speed="2000" hpgauge="3" race="ELYOS" attack_anims="529,396">
+	<npc_template npc_id="730661" level="70" name_en="Resina" name_pt="Adereno" name_id="465411" height="2" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL" type="GENERAL" ai="portal_dialog" srange="20" arange="2" attack_speed="2000" hpgauge="3" race="ELYOS" attack_anims="529,396">
 		<stats maxHp="23568">
 			<speeds walk="1.3" group_walk="1.3" run="6" run_fight="4.2" group_run_fight="4.2" />
 		</stats>
@@ -330726,7 +330726,7 @@
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
 		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="730662" level="70" name_en="Pitarina" name_pt="Perechinerk" name_id="465412" height="2" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL_DARK" type="GENERAL" ai="general" srange="20" arange="2" attack_speed="2000" hpgauge="3" race="ASMODIANS" attack_anims="529,396">
+	<npc_template npc_id="730662" level="70" name_en="Pitarina" name_pt="Perechinerk" name_id="465412" height="2" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL_DARK" type="GENERAL" ai="portal_dialog" srange="20" arange="2" attack_speed="2000" hpgauge="3" race="ASMODIANS" attack_anims="529,396">
 		<stats maxHp="23568">
 			<speeds walk="1.3" group_walk="1.3" run="6" run_fight="4.2" group_run_fight="4.2" />
 		</stats>
@@ -330783,14 +330783,14 @@
 		<bound_radius front="0.25" side="0.35" upper="2" />
 		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="730669" level="70" name_en="Renoios" name_pt="Sobre" name_id="465450" height="1.8" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL" type="GENERAL" ai="general" sangle="0" attack_speed="2000" hpgauge="3" race="ELYOS" arange="2" srange="20" attack_anims="429">
+	<npc_template npc_id="730669" level="70" name_en="Renoios" name_pt="Sobre" name_id="465450" height="1.8" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL" type="GENERAL" ai="portal_dialog" sangle="0" attack_speed="2000" hpgauge="3" race="ELYOS" arange="2" srange="20" attack_anims="429">
 		<stats maxHp="23568">
 			<speeds walk="1.5" group_walk="1.5" run="6" run_fight="4.2" group_run_fight="4.2" />
 		</stats>
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
 		<talk_info distance="5" delay="3" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="730670" level="70" name_en="Reitzman" name_pt="Minas" name_id="465451" height="1.8" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL_DARK" type="GENERAL" ai="general" sangle="0" attack_speed="2000" hpgauge="3" race="ASMODIANS" arange="2" srange="20" attack_anims="429,496">
+	<npc_template npc_id="730670" level="70" name_en="Reitzman" name_pt="Minas" name_id="465451" height="1.8" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL_DARK" type="GENERAL" ai="portal_dialog" sangle="0" attack_speed="2000" hpgauge="3" race="ASMODIANS" arange="2" srange="20" attack_anims="429,496">
 		<stats maxHp="23568">
 			<speeds walk="1.5" group_walk="1.5" run="6" run_fight="4.2" group_run_fight="4.2" />
 		</stats>
@@ -332496,25 +332496,25 @@
 		</stats>
 		<bound_radius front="1.2" side="3.456" upper="3" />
 	</npc_template>
-	<npc_template npc_id="750035" level="1" name_id="465314" title_id="465316" name_en="General Teleportation Portal" name_pt="n archit portal Geral de Teletransporte" height="1.00" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL" type="GENERAL" ai="portal" hpgauge="3" attack_speed="2000">
+	<npc_template npc_id="750035" level="1" name_id="465314" title_id="465316" name_en="General Teleportation Portal" name_pt="n archit portal Geral de Teletransporte" height="1.00" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL" type="GENERAL" ai="portal_dialog" hpgauge="3" attack_speed="2000">
 		<stats maxHp="1000">
 			<speeds walk="2.0" run="6.0" run_fight="6.0" />
 		</stats>
 		<bound_radius front="0.25" side="0.35" upper="2" />
 	</npc_template>
-	<npc_template npc_id="750036" level="1" name_id="465315" title_id="465316" name_en="Portal (with Entry Ticket)" name_pt="n archit portal (com Bilhete de Entrada)" height="1.00" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL" type="GENERAL" ai="portal" hpgauge="3" attack_speed="2000">
+	<npc_template npc_id="750036" level="1" name_id="465315" title_id="465316" name_en="Portal (with Entry Ticket)" name_pt="n archit portal (com Bilhete de Entrada)" height="1.00" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL" type="GENERAL" ai="portal_dialog" hpgauge="3" attack_speed="2000">
 		<stats maxHp="1000">
 			<speeds walk="2.0" run="6.0" run_fight="6.0" />
 		</stats>
 		<bound_radius front="0.25" side="0.35" upper="2" />
 	</npc_template>
-	<npc_template npc_id="750037" level="70" name_id="465314" title_id="465316" name_en="General Teleportation Portal" name_pt="n archit portal Geral de Teletransporte" height="2" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL_DARK" type="GENERAL" ai="portal" hpgauge="3" attack_speed="2000">
+	<npc_template npc_id="750037" level="70" name_id="465314" title_id="465316" name_en="General Teleportation Portal" name_pt="n archit portal Geral de Teletransporte" height="2" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL_DARK" type="GENERAL" ai="portal_dialog" hpgauge="3" attack_speed="2000">
 		<stats maxHp="23568">
 			<speeds walk="2.0" run="6.0" run_fight="6.0" />
 		</stats>
 		<bound_radius front="0.25" side="0.35" upper="2" />
 	</npc_template>
-	<npc_template npc_id="750038" level="70" name_id="465315" title_id="465316" name_en="Portal (with Entry Ticket)" name_pt="n archit portal (com Bilhete de Entrada)" height="2" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL_DARK" type="GENERAL" ai="portal" hpgauge="3" attack_speed="2000">
+	<npc_template npc_id="750038" level="70" name_id="465315" title_id="465316" name_en="Portal (with Entry Ticket)" name_pt="n archit portal (com Bilhete de Entrada)" height="2" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL_DARK" type="GENERAL" ai="portal_dialog" hpgauge="3" attack_speed="2000">
 		<stats maxHp="23568">
 			<speeds walk="2.0" run="6.0" run_fight="6.0" />
 		</stats>
@@ -332532,7 +332532,7 @@
 		</stats>
 		<bound_radius front="0.5" side="0.7" upper="2" />
 	</npc_template>
-	<npc_template npc_id="750041" level="70" name_id="465317" name_en="Portal to the Raid Area" name_pt="n archit portal para a Área de Incursão" height="2" rank="DISCIPLINED" rating="NORMAL" tribe="FIELD_OBJECT_ALL" type="GENERAL" ai="portal" hpgauge="3" attack_speed="2000">
+	<npc_template npc_id="750041" level="70" name_id="465317" name_en="Portal to the Raid Area" name_pt="n archit portal para a Área de Incursão" height="2" rank="DISCIPLINED" rating="NORMAL" tribe="FIELD_OBJECT_ALL" type="GENERAL" ai="portal_dialog" hpgauge="3" attack_speed="2000">
 		<stats maxHp="23568">
 			<speeds walk="2.0" run="6.0" run_fight="6.0" />
 		</stats>
@@ -361133,7 +361133,7 @@
 		<bound_radius front="0.25" side="0.35" upper="2" />
 		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="800861" level="65" name_en="Abyss Rift" name_pt="Abisma Fenda" name_id="462911" height="1" group_drop="DARK" rank="DISCIPLINED" rating="ELITE" race="ASMODIANS" tribe="FIELD_OBJECT_LIGHT" type="GENERAL" ai="general" srange="20" sangle="300" arange="2" attack_speed="2000" hpgauge="3" cancel_level="40">
+	<npc_template npc_id="800861" level="65" name_en="Abyss Rift" name_pt="Abisma Fenda" name_id="462911" height="1" group_drop="DARK" rank="DISCIPLINED" rating="ELITE" race="ASMODIANS" tribe="FIELD_OBJECT_LIGHT" type="GENERAL" ai="obelisk_return_portal" srange="20" sangle="300" arange="2" attack_speed="2000" hpgauge="3" cancel_level="40">
 		<stats maxHp="334868">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
@@ -361148,7 +361148,7 @@
 		<bound_radius front="0.25" side="0.35" upper="2" />
 		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="800862" level="65" name_en="Abyss Rift" name_pt="Abisma Fenda" name_id="462912" height="2.2" group_drop="DARK" rank="DISCIPLINED" rating="ELITE" race="ASMODIANS" tribe="FIELD_OBJECT_DARK" type="GENERAL" ai="general" srange="20" sangle="300" arange="2" attack_speed="2000" hpgauge="3" cancel_level="40">
+	<npc_template npc_id="800862" level="65" name_en="Abyss Rift" name_pt="Abisma Fenda" name_id="462912" height="2.2" group_drop="DARK" rank="DISCIPLINED" rating="ELITE" race="ASMODIANS" tribe="FIELD_OBJECT_DARK" type="GENERAL" ai="obelisk_return_portal" srange="20" sangle="300" arange="2" attack_speed="2000" hpgauge="3" cancel_level="40">
 		<stats maxHp="334868">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
@@ -362447,7 +362447,7 @@
 		<bound_radius front="0.595" side="0.3774" upper="1.1687" />
 		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="800967" level="1" name_en="Abyss Rift" name_pt="Fenda do Abismo" name_id="463005" height="0.7" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="BROWNIE" tribe="FIELD_OBJECT_ALL" type="GENERAL" ai="general" srange="15" arange="2" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="800967" level="1" name_en="Abyss Rift" name_pt="Fenda do Abismo" name_id="463005" height="0.7" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="BROWNIE" tribe="FIELD_OBJECT_ALL" type="GENERAL" ai="portal_dialog" srange="15" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="172">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
@@ -364551,14 +364551,14 @@
 		<bound_radius front="0.25" side="0.35" upper="2" />
 		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="801125" level="1" name_en="Abyss Rift" name_pt="&lt;Guilda Armazém Cartaker&gt;" name_id="463212" height="0.7" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ELYOS" tribe="GENERAL" type="GENERAL" ai="general" srange="20" arange="37" attack_speed="2000" hpgauge="3" cancel_level="20">
+	<npc_template npc_id="801125" level="1" name_en="Abyss Rift" name_pt="&lt;Guilda Armazém Cartaker&gt;" name_id="463212" height="0.7" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ELYOS" tribe="GENERAL" type="GENERAL" ai="portal_dialog" srange="20" arange="37" attack_speed="2000" hpgauge="3" cancel_level="20">
 		<stats maxHp="172" msup="817">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
 		<bound_radius front="0.0875" side="0.1225" upper="0.7" />
 		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="801126" level="1" name_en="Abyss Rift" name_pt="&lt;Guilda Armazém Cartaker&gt;" name_id="463212" height="0.7" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="GENERAL_DARK" type="GENERAL" ai="general" srange="20" arange="37" attack_speed="2000" hpgauge="3" cancel_level="20">
+	<npc_template npc_id="801126" level="1" name_en="Abyss Rift" name_pt="&lt;Guilda Armazém Cartaker&gt;" name_id="463212" height="0.7" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="GENERAL_DARK" type="GENERAL" ai="portal_dialog" srange="20" arange="37" attack_speed="2000" hpgauge="3" cancel_level="20">
 		<stats maxHp="172" msup="817">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
@@ -364593,14 +364593,14 @@
 		<bound_radius front="0.0875" side="0.1225" upper="0.7" />
 		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="801129" level="1" name_en="Abyss Rift" name_pt="&lt;Guilda Armazém Cartaker&gt;" name_id="463212" height="0.7" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ELYOS" tribe="GENERAL" type="GENERAL" ai="general" srange="20" arange="37" attack_speed="2000" hpgauge="3" cancel_level="20">
+	<npc_template npc_id="801129" level="1" name_en="Abyss Rift" name_pt="&lt;Guilda Armazém Cartaker&gt;" name_id="463212" height="0.7" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ELYOS" tribe="GENERAL" type="GENERAL" ai="portal_dialog" srange="20" arange="37" attack_speed="2000" hpgauge="3" cancel_level="20">
 		<stats maxHp="172" msup="817">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
 		<bound_radius front="0.0875" side="0.1225" upper="0.7" />
 		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="801130" level="1" name_en="Abyss Rift" name_pt="&lt;Guilda Armazém Cartaker&gt;" name_id="463212" height="0.7" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="GENERAL_DARK" type="GENERAL" ai="general" srange="20" arange="2" attack_speed="2000" hpgauge="3" cancel_level="20">
+	<npc_template npc_id="801130" level="1" name_en="Abyss Rift" name_pt="&lt;Guilda Armazém Cartaker&gt;" name_id="463212" height="0.7" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="GENERAL_DARK" type="GENERAL" ai="portal_dialog" srange="20" arange="2" attack_speed="2000" hpgauge="3" cancel_level="20">
 		<stats maxHp="172" msup="817">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
@@ -364886,7 +364886,7 @@
 		<bound_radius front="0.25" side="0.35" upper="2" />
 		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="801161" level="1" name_en="Abyss Rift" name_pt="Abisma Fenda" name_id="463292" height="1" group_drop="DARK" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="FIELD_OBJECT_LIGHT" type="GENERAL" ai="general" srange="20" sangle="300" arange="2" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="801161" level="1" name_en="Abyss Rift" name_pt="Abisma Fenda" name_id="463292" height="1" group_drop="DARK" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="FIELD_OBJECT_LIGHT" type="GENERAL" ai="obelisk_return_portal" srange="20" sangle="300" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="9426">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
@@ -364916,7 +364916,7 @@
 		<bound_radius front="0.25" side="0.35" upper="2" />
 		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="801163" level="40" name_en="Landing Site Teleport Statue" name_pt="Estátua de teletransporte do local de pouso" name_id="463294" height="2" title_id="463303" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="FIELD_OBJECT_LIGHT" type="GENERAL" ai="general" srange="20" sangle="300" arange="2" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="801163" level="40" name_en="Landing Site Teleport Statue" name_pt="Estátua de teletransporte do local de pouso" name_id="463294" height="2" title_id="463303" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="FIELD_OBJECT_LIGHT" type="GENERAL" ai="portal_dialog" srange="20" sangle="300" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="9426">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
@@ -364931,7 +364931,7 @@
 		<bound_radius front="0.25" side="0.35" upper="2" />
 		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="801164" level="40" name_en="Landing Site Teleport Statue" name_pt="Estátua de teletransporte do local de pouso" name_id="463295" height="2" title_id="463304" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="FIELD_OBJECT_LIGHT" type="GENERAL" ai="general" srange="20" sangle="300" arange="2" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="801164" level="40" name_en="Landing Site Teleport Statue" name_pt="Estátua de teletransporte do local de pouso" name_id="463295" height="2" title_id="463304" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="FIELD_OBJECT_LIGHT" type="GENERAL" ai="portal_dialog" srange="20" sangle="300" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="9426">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
@@ -364963,7 +364963,7 @@
 		<bound_radius front="0.25" side="0.35" upper="2" />
 		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="801166" level="1" name_en="Abyss Rift" name_pt="Abisma Fenda" name_id="463297" height="2" group_drop="DARK" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="FIELD_OBJECT_DARK" type="GENERAL" ai="general" srange="20" sangle="300" arange="2" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="801166" level="1" name_en="Abyss Rift" name_pt="Abisma Fenda" name_id="463297" height="2" group_drop="DARK" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="FIELD_OBJECT_DARK" type="GENERAL" ai="obelisk_return_portal" srange="20" sangle="300" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="9426">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
@@ -364993,7 +364993,7 @@
 		<bound_radius front="0.25" side="0.35" upper="2" />
 		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="801168" level="1" name_en="Landing Site Teleport Statue" name_pt="Estátua de teletransporte do local de pouso" name_id="463299" height="2" title_id="463305" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="FIELD_OBJECT_DARK" type="GENERAL" ai="general" srange="20" sangle="300" arange="2" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="801168" level="1" name_en="Landing Site Teleport Statue" name_pt="Estátua de teletransporte do local de pouso" name_id="463299" height="2" title_id="463305" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="FIELD_OBJECT_DARK" type="GENERAL" ai="portal_dialog" srange="20" sangle="300" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="9426">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
@@ -365009,7 +365009,7 @@
 		<bound_radius front="0.25" side="0.35" upper="2" />
 		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="801169" level="1" name_en="Landing Site Teleport Statue" name_pt="Estátua de teletransporte do local de pouso" name_id="463300" height="2" title_id="463306" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="FIELD_OBJECT_DARK" type="GENERAL" ai="general" srange="20" sangle="300" arange="2" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="801169" level="1" name_en="Landing Site Teleport Statue" name_pt="Estátua de teletransporte do local de pouso" name_id="463300" height="2" title_id="463306" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="FIELD_OBJECT_DARK" type="GENERAL" ai="portal_dialog" srange="20" sangle="300" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="9426">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
@@ -371436,7 +371436,7 @@
 		<bound_radius front="0.25" side="0.35" upper="2" />
 		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="801743" level="1" name_en="Dokkaebi Rift" name_pt="&lt;3000 pontos&gt;" name_id="463909" height="0.8" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="USEALL" type="GENERAL" ai="general" srange="15" arange="2" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="801743" level="1" name_en="Dokkaebi Rift" name_pt="&lt;3000 pontos&gt;" name_id="463909" height="0.8" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="USEALL" type="GENERAL" ai="portal_dialog" srange="15" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="172">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
@@ -378735,28 +378735,28 @@
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
 		<talk_info distance="5" is_dialog="true" func_dialogs="47" subdialog_type="FORT_CAPTURE" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="802415" level="65" name_en="Monoportinerk" name_pt="Larson" name_id="464664" height="1.8" group_drop="LIGHT" rank="DISCIPLINED" rating="ELITE" race="BROWNIE" tribe="USEALL" type="GENERAL" ai="general" srange="20" arange="2" attack_speed="2000" hpgauge="3" cancel_level="40" attack_anims="0,0">
+	<npc_template npc_id="802415" level="65" name_en="Monoportinerk" name_pt="Larson" name_id="464664" height="1.8" group_drop="LIGHT" rank="DISCIPLINED" rating="ELITE" race="BROWNIE" tribe="USEALL" type="GENERAL" ai="portal_dialog" srange="20" arange="2" attack_speed="2000" hpgauge="3" cancel_level="40" attack_anims="0,0">
 		<stats maxHp="21107">
 			<speeds walk="1.5" group_walk="1.5" run="6" run_fight="4.2" group_run_fight="4.2" />
 		</stats>
 		<bound_radius front="0.25" side="0.35" upper="2" />
 		<talk_info distance="5" is_dialog="true" subdialog_type="FORT_CAPTURE" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="802416" level="65" name_en="Duoportinerk" name_pt="Holtia" name_id="464665" height="1.8" group_drop="DARK" rank="DISCIPLINED" rating="ELITE" race="BROWNIE" tribe="USEALL" type="GENERAL" ai="general" srange="20" arange="2" attack_speed="2000" hpgauge="3" cancel_level="40" attack_anims="0,0">
+	<npc_template npc_id="802416" level="65" name_en="Duoportinerk" name_pt="Holtia" name_id="464665" height="1.8" group_drop="DARK" rank="DISCIPLINED" rating="ELITE" race="BROWNIE" tribe="USEALL" type="GENERAL" ai="portal_dialog" srange="20" arange="2" attack_speed="2000" hpgauge="3" cancel_level="40" attack_anims="0,0">
 		<stats maxHp="21107">
 			<speeds walk="1.5" group_walk="1.5" run="6" run_fight="4.2" group_run_fight="4.2" />
 		</stats>
 		<bound_radius front="0.25" side="0.35" upper="2" />
 		<talk_info distance="5" is_dialog="true" subdialog_type="FORT_CAPTURE" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="802417" level="65" name_en="Triportinerk" name_pt="Sensor" name_id="464666" height="1.8" group_drop="LIGHT" rank="DISCIPLINED" rating="ELITE" race="BROWNIE" tribe="USEALL" type="GENERAL" ai="general" srange="20" arange="2" attack_speed="2000" hpgauge="3" cancel_level="40" attack_anims="0,0">
+	<npc_template npc_id="802417" level="65" name_en="Triportinerk" name_pt="Sensor" name_id="464666" height="1.8" group_drop="LIGHT" rank="DISCIPLINED" rating="ELITE" race="BROWNIE" tribe="USEALL" type="GENERAL" ai="portal_dialog" srange="20" arange="2" attack_speed="2000" hpgauge="3" cancel_level="40" attack_anims="0,0">
 		<stats maxHp="21107">
 			<speeds walk="1.5" group_walk="1.5" run="6" run_fight="4.2" group_run_fight="4.2" />
 		</stats>
 		<bound_radius front="0.25" side="0.35" upper="2" />
 		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="802418" level="65" name_en="Quatroportinerk" name_pt="Lua" name_id="464667" height="1.8" group_drop="DARK" rank="DISCIPLINED" rating="ELITE" race="BROWNIE" tribe="USEALL" type="GENERAL" ai="general" srange="20" arange="2" attack_speed="2000" hpgauge="3" cancel_level="40" attack_anims="0,0">
+	<npc_template npc_id="802418" level="65" name_en="Quatroportinerk" name_pt="Lua" name_id="464667" height="1.8" group_drop="DARK" rank="DISCIPLINED" rating="ELITE" race="BROWNIE" tribe="USEALL" type="GENERAL" ai="portal_dialog" srange="20" arange="2" attack_speed="2000" hpgauge="3" cancel_level="40" attack_anims="0,0">
 		<stats maxHp="21107">
 			<speeds walk="1.5" group_walk="1.5" run="6" run_fight="4.2" group_run_fight="4.2" />
 		</stats>
@@ -379060,7 +379060,7 @@
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
 		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="802447" level="1" name_en="Buronerk" name_pt="Ailun" name_id="464708" height="1.8" title_id="464709" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="USEALL" type="GENERAL" ai="general" srange="20" arange="2" attack_speed="2000" hpgauge="3" race="BROWNIE" attack_anims="0,0">
+	<npc_template npc_id="802447" level="1" name_en="Buronerk" name_pt="Ailun" name_id="464708" height="1.8" title_id="464709" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="USEALL" type="GENERAL" ai="portal_dialog" srange="20" arange="2" attack_speed="2000" hpgauge="3" race="BROWNIE" attack_anims="0,0">
 		<stats maxHp="142">
 			<speeds walk="1.5" group_walk="1.5" run="6" run_fight="4.2" group_run_fight="4.2" />
 		</stats>
@@ -390397,7 +390397,7 @@
 		<bound_radius front="0.25" side="0.35" upper="2" />
 		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="804460" level="1" name_en="Teleport Statue (Starting Point)" name_pt="Relíquia oculta" name_id="465861" height="2" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="GENERAL_DARK" type="GENERAL" ai="general" srange="20" arange="2" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="804460" level="1" name_en="Teleport Statue (Starting Point)" name_pt="Relíquia oculta" name_id="465861" height="2" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="GENERAL_DARK" type="GENERAL" ai="portal_dialog" srange="20" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="107">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
@@ -390752,14 +390752,14 @@
 		<bound_radius front="0.25" side="0.35" upper="2" />
 		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="804487" level="1" name_en="Lockinerk" name_pt="Balaur Cadse" name_id="465866" height="1.8" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="USEALL" type="GENERAL" ai="general" srange="20" arange="2" attack_speed="2000" hpgauge="3" race="BROWNIE" attack_anims="0,0">
+	<npc_template npc_id="804487" level="1" name_en="Lockinerk" name_pt="Balaur Cadse" name_id="465866" height="1.8" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="USEALL" type="GENERAL" ai="portal_dialog" srange="20" arange="2" attack_speed="2000" hpgauge="3" race="BROWNIE" attack_anims="0,0">
 		<stats maxHp="104">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
 		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="804488" level="65" name_en="Bossrinerk" name_pt="Kronac" name_id="465868" height="1.375" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="BROWNIE" tribe="USEALL" type="GENERAL" ai="general" srange="20" arange="2" attack_speed="2000" hpgauge="3" attack_anims="0,0">
+	<npc_template npc_id="804488" level="65" name_en="Bossrinerk" name_pt="Kronac" name_id="465868" height="1.375" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="BROWNIE" tribe="USEALL" type="GENERAL" ai="portal_dialog" srange="20" arange="2" attack_speed="2000" hpgauge="3" attack_anims="0,0">
 		<stats maxHp="26116">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>

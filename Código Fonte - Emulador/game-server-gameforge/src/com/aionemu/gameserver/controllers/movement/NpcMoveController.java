@@ -47,7 +47,7 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 	private static final float MOVE_OFFSET = 0.05f;
 	private static final float ARRIVAL_MAX_Z_DIFF = 1.5f;
 	// destino de moveToLocation já ajustado ao piso do geo (consulta uma vez por destino)
-	private float pisoOrigemX = Float.NaN, pisoOrigemY = Float.NaN, pisoOrigemZ = Float.NaN, pisoZ;
+	private float pisoOrigemX = Float.NaN, pisoOrigemY = Float.NaN, pisoOrigemZ = Float.NaN, pisoAnchorOwnerZ = Float.NaN, pisoZ;
 	private static final int MAX_GEO_POINT_DISTANCE = 5;
 
 	private Destination destination = Destination.TARGET_OBJECT;
@@ -485,14 +485,18 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 
 		// O destino vai ao cliente com o mesmo piso (geo) em que o NPC é colado a cada tick. Com o z cru do passo (o das capturas
 		// oficiais fica ~0,2 m acima do piso) ou o da navmesh, o cliente subia o NPC até o destino e o pacote seguinte o
-		// baixava de volta: um degrau a cada passo.
-		if (!owner.isFlying() && GeoDataConfig.GEO_ENABLE && !pelaGrade) {
-			if (targetX != pisoOrigemX || targetY != pisoOrigemY || targetZ != pisoOrigemZ) {
+		// baixava de volta: um degrau a cada passo. Também resolve estruturalmente waypoints elevados acima do chão sem nunca
+		// puxar NPCs terrestres para cornijas/tetos e preservando elevadores verticais e NPCs voadores.
+		boolean verticalRoute = isVerticalRoute();
+		if (!owner.isFlying() && GeoDataConfig.GEO_ENABLE && !pelaGrade && !verticalRoute) {
+			boolean needResolve = targetX != pisoOrigemX || targetY != pisoOrigemY || targetZ != pisoOrigemZ
+				|| (Float.isNaN(pisoAnchorOwnerZ) || (Math.abs(ownerZ - pisoAnchorOwnerZ) > 2.0f && Math.abs(pisoZ - targetZ) > 0.5f));
+			if (needResolve) {
 				pisoOrigemX = targetX;
 				pisoOrigemY = targetY;
 				pisoOrigemZ = targetZ;
-				float piso = GeoService.getInstance().getZ(owner.getWorldId(), targetX, targetY, targetZ + 1.0f, targetZ - 2.0f, owner.getInstanceId());
-				pisoZ = Float.isNaN(piso) ? targetZ : piso;
+				pisoAnchorOwnerZ = ownerZ;
+				pisoZ = resolveGroundTargetZ(ownerX, ownerY, ownerZ, targetX, targetY, targetZ);
 			}
 			targetZ = pisoZ;
 		}
@@ -555,8 +559,8 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 		// Clamping de Z contínuo a cada tick para impedir flutuação ou afundamento sob o relevo/pontes.
 		// Primeiro o chão exato do geo (até um degrau de 0,6 m acima): a navmesh é uma aproximação com erro de até meio metro e,
 		// usada aqui, fazia o NPC subir e descer "degraus invisíveis" a cada tick. A navmesh fica para onde o geo não acha chão.
-		if (pelaGrade) {
-			// na grade o z segue a reta até o ponto (como o cliente desenha); numa queda o NPC desce da borda até o pé
+		if (pelaGrade || verticalRoute) {
+			// na grade ou rota vertical (elevador) o z segue a reta até o ponto
 		} else if (!owner.isFlying()) {
 			float surfaceZ = Float.NaN;
 			if (GeoDataConfig.GEO_ENABLE)
@@ -564,8 +568,9 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 					owner.getInstanceId());
 			if (Float.isNaN(surfaceZ))
 				surfaceZ = NavService.getInstance().getNavSurfaceZ(owner.getWorldId(), newX, newY, newZ);
-			if (Float.isNaN(surfaceZ)) {
-				float highZ = Math.max(ownerZ, newZ) + 5.0f;
+			if (Float.isNaN(surfaceZ) && GeoDataConfig.GEO_ENABLE) {
+				// Busca de fallback limitada a +1.6m acima (nunca puxa NPC terrestre para tetos/pilares/pontes acima)
+				float highZ = Math.max(ownerZ, newZ) + 1.6f;
 				float lowZ = Math.min(ownerZ, newZ) - 10.0f;
 				surfaceZ = GeoService.getInstance().getZ(owner.getWorldId(), newX, newY, highZ, lowZ, owner.getInstanceId());
 			}
@@ -721,14 +726,67 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 		return currentStep;
 	}
 
+	public boolean isVerticalRoute() {
+		if (walkerTemplate == null || walkerTemplate.getRouteSteps() == null || walkerTemplate.getRouteSteps().size() < 2)
+			return false;
+		List<RouteStep> steps = walkerTemplate.getRouteSteps();
+		float minX = Float.MAX_VALUE, maxX = -Float.MAX_VALUE;
+		float minY = Float.MAX_VALUE, maxY = -Float.MAX_VALUE;
+		float minZ = Float.MAX_VALUE, maxZ = -Float.MAX_VALUE;
+		for (RouteStep s : steps) {
+			if (s.getX() < minX) minX = s.getX();
+			if (s.getX() > maxX) maxX = s.getX();
+			if (s.getY() < minY) minY = s.getY();
+			if (s.getY() > maxY) maxY = s.getY();
+			if (s.getZ() < minZ) minZ = s.getZ();
+			if (s.getZ() > maxZ) maxZ = s.getZ();
+		}
+		float horizSpan = Math.max(maxX - minX, maxY - minY);
+		return horizSpan < 2.5f && (maxZ - minZ) > 4.0f;
+	}
+
+	/**
+	 * Resolves a safe walkable floor Z at (targetX, targetY) anchored to the NPC's current elevation,
+	 * preventing ground walkers from floating on elevated waypoints or snapping upward onto roofs/pillars.
+	 */
+	private float resolveGroundTargetZ(float ownerX, float ownerY, float ownerZ, float targetX, float targetY, float targetZ) {
+		int worldId = owner.getWorldId();
+		int instId = owner.getInstanceId();
+		float dist2D = (float) PositionUtil.getDistance(ownerX, ownerY, targetX, targetY);
+		float maxClimb = Math.min(10.0f, Math.max(1.8f, dist2D * 0.85f));
+		float refZ = (targetZ > ownerZ + maxClimb) ? ownerZ : targetZ;
+
+		// 1. Tight floor search near reference elevation (avoids overhead cornices/roofs)
+		float piso = GeoService.getInstance().getZ(worldId, targetX, targetY, refZ + 1.0f, refZ - 2.5f, instId);
+		if (!Float.isNaN(piso))
+			return piso;
+
+		// 2. Downward floor recovery (handles waypoints stored +2m..+15m above terrain/plaza)
+		float cappedHigh = Math.min(targetZ, ownerZ + maxClimb) + 1.0f;
+		float deepLow = Math.min(ownerZ, targetZ) - 15.0f;
+		if (cappedHigh > deepLow) {
+			piso = GeoService.getInstance().getZ(worldId, targetX, targetY, cappedHigh, deepLow, instId);
+			if (!Float.isNaN(piso))
+				return piso;
+		}
+
+		// 3. NavMesh surface fallback anchored at owner elevation
+		if (GeoDataConfig.GEO_NAV_ENABLE) {
+			piso = NavService.getInstance().getNavSurfaceZ(worldId, targetX, targetY, refZ);
+			if (!Float.isNaN(piso) && piso <= ownerZ + maxClimb + 1.0f)
+				return piso;
+		}
+		return targetZ;
+	}
+
 	public boolean isReachedPoint() {
-		if (owner.isFlying())
+		if (owner.isFlying() || isVerticalRoute())
 			return PositionUtil.isInRange(owner, pointX, pointY, pointZ, MOVE_OFFSET);
-		// No chão o z do NPC é sempre o da superfície (navmesh/geo) e o z do passo da rota é o oficial; os dois diferem alguns
-		// centímetros. Comparar em 3D com 5 cm deixava o NPC parado em cima do passo recebendo SM_MOVE para o mesmo ponto.
-		// Chegou = x/y do passo, no mesmo andar.
+		// No chão o z do NPC é sempre o da superfície (navmesh/geo) e o destino efetivo resolvido fica em targetDestZ.
+		// Chegou = x/y do passo, no mesmo andar (usando targetDestZ quando o passo foi ancorado ao piso real).
+		float expectedZ = (targetDestX == pointX && targetDestY == pointY && targetDestZ != 0) ? targetDestZ : pointZ;
 		return PositionUtil.getDistance(owner.getX(), owner.getY(), pointX, pointY) < MOVE_OFFSET
-			&& Math.abs(owner.getZ() - pointZ) < ARRIVAL_MAX_Z_DIFF;
+			&& Math.abs(owner.getZ() - expectedZ) < ARRIVAL_MAX_Z_DIFF;
 	}
 
 	public boolean isNextRouteStepChosen() {
