@@ -115,15 +115,18 @@ public class SM_ALLIANCE_INFO extends AionServerPacket {
 				AllianceInfo info = new AllianceInfo();
 				PlayerAlliance captainAlliance = captain.getPlayerAlliance();
 				if (captainAlliance != null) {
-					info.setAlliancePosition(league.getMember(captainAlliance.getObjectId()).getLeaguePosition());
+					var leagueMember = league.getMember(captainAlliance.getObjectId());
+					if (leagueMember == null)
+						continue;
+					info.setAlliancePosition(leagueMember.getLeaguePosition());
 					info.setAllianceObjectId(captainAlliance.getObjectId());
 					info.setMemberCount(captainAlliance.size());
 					if (!captainAlliance.equals(skipped)) {
 						info.setCaptainName(captain.getName());
 						info.setCaptainWorldId(captain.getWorldId());
 					}
+					leagueData.add(info);
 				}
-				leagueData.add(info);
 			}
 		}
 	}
@@ -170,7 +173,9 @@ public class SM_ALLIANCE_INFO extends AionServerPacket {
 			writeD(lootLeagueRules.getFabledItemAbove());
 			writeD(lootLeagueRules.getEternalItemAbove());
 			writeD(lootLeagueRules.getMythicItemAbove());
+			writeD(lootLeagueRules.getDivinityItemAbove());
 			writeD(0x02);
+			writeC(0x00);
 			for (AllianceInfo info : leagueData) {
 				writeD(info.getAlliancePosition());
 				writeD(info.getAllianceObjectId());

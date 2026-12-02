@@ -36,26 +36,26 @@ public class PlayerGroupLeavedEvent extends PlayerLeavedEvent<PlayerGroupMember,
 			team.onEvent(new PlayerGroupStopMentoringEvent(team, leavedPlayer));
 		}
 
-		team.forEach(member -> {
-			PacketSendUtility.sendPacket(member, new SM_GROUP_MEMBER_INFO(team, leavedPlayer, GroupEvent.LEAVE));
+		if (reason != LeaveReson.DISBAND) {
+			team.forEach(member -> {
+				PacketSendUtility.sendPacket(member, new SM_GROUP_MEMBER_INFO(team, leavedPlayer, GroupEvent.LEAVE));
 
-			switch (reason) {
-				case LEAVE -> PacketSendUtility.sendPacket(member, SM_SYSTEM_MESSAGE.STR_PARTY_HE_LEAVE_PARTY(leavedPlayer.getName()));
-				case LEAVE_TIMEOUT -> PacketSendUtility.sendPacket(member, SM_SYSTEM_MESSAGE.STR_PARTY_HE_BECOME_OFFLINE_TIMEOUT(leavedPlayer.getName()));
-				case BAN -> PacketSendUtility.sendPacket(member, SM_SYSTEM_MESSAGE.STR_PARTY_HE_IS_BANISHED(leavedPlayer.getName()));
-				case DISBAND -> PacketSendUtility.sendPacket(member, SM_SYSTEM_MESSAGE.STR_PARTY_IS_DISPERSED());
-			}
-		});
+				switch (reason) {
+					case LEAVE -> PacketSendUtility.sendPacket(member, SM_SYSTEM_MESSAGE.STR_PARTY_HE_LEAVE_PARTY(leavedPlayer.getName()));
+					case LEAVE_TIMEOUT -> PacketSendUtility.sendPacket(member, SM_SYSTEM_MESSAGE.STR_PARTY_HE_BECOME_OFFLINE_TIMEOUT(leavedPlayer.getName()));
+					case BAN -> PacketSendUtility.sendPacket(member, SM_SYSTEM_MESSAGE.STR_PARTY_HE_IS_BANISHED(leavedPlayer.getName()));
+					default -> {}
+				}
+			});
+		}
 
 		switch (reason) {
 			case BAN:
 			case LEAVE:
 				if (team.getTeamType() != TeamType.AUTO_GROUP && team.shouldDisband()) {
 					PlayerGroupService.disband(team);
-				} else {
-					if (leavedPlayer.equals(team.getLeader().getObject())) {
-						team.onEvent(new ChangeGroupLeaderEvent(team));
-					}
+				} else if (team.getLeader() != null && leavedPlayer.equals(team.getLeader().getObject())) {
+					team.onEvent(new ChangeGroupLeaderEvent(team));
 				}
 				if (reason == LeaveReson.BAN) {
 					PacketSendUtility.sendPacket(leavedPlayer, SM_SYSTEM_MESSAGE.STR_PARTY_YOU_ARE_BANISHED());
@@ -64,6 +64,8 @@ public class PlayerGroupLeavedEvent extends PlayerLeavedEvent<PlayerGroupMember,
 			case LEAVE_TIMEOUT:
 				if (team.getTeamType() != TeamType.AUTO_GROUP && team.shouldDisband()) {
 					PlayerGroupService.disband(team);
+				} else if (team.getLeader() != null && leavedPlayer.equals(team.getLeader().getObject())) {
+					team.onEvent(new ChangeGroupLeaderEvent(team));
 				}
 				break;
 			case DISBAND:

@@ -35,15 +35,13 @@ public class PlayerDisconnectedEvent implements TeamEvent {
 		if (group.getOnlineMembers().isEmpty()) {
 			PlayerGroupService.disband(group);
 		} else {
-			if (player.equals(group.getLeader().getObject())) {
+			if (group.getLeader() != null && player.equals(group.getLeader().getObject())) {
 				group.onEvent(new ChangeGroupLeaderEvent(group));
 			}
 			group.forEach(member -> {
 				if (!member.equals(player)) {
 					PacketSendUtility.sendPacket(member, SM_SYSTEM_MESSAGE.STR_PARTY_HE_BECOME_OFFLINE(player.getName()));
 					PacketSendUtility.sendPacket(member, new SM_GROUP_MEMBER_INFO(group, player, GroupEvent.DISCONNECTED));
-					// disconnect other group members on logout? check
-					PacketSendUtility.sendPacket(player, new SM_GROUP_MEMBER_INFO(group, member, GroupEvent.DISCONNECTED));
 				}
 			});
 		}

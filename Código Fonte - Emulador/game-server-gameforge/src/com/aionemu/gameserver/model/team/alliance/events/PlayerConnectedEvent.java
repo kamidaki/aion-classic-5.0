@@ -27,14 +27,18 @@ public class PlayerConnectedEvent extends AlwaysTrueTeamEvent {
 		alliance.removeMember(connected.getObjectId());
 		PlayerAllianceMember connectedMember = new PlayerAllianceMember(connected);
 		alliance.addMember(connectedMember);
+		if (alliance.getLeader() != null && connected.getObjectId() == alliance.getLeader().getObjectId()) {
+			alliance.updateLeader(connectedMember);
+		}
 
 		PacketSendUtility.sendPacket(connected, new SM_ALLIANCE_INFO(alliance));
 		PacketSendUtility.sendPacket(connected, new SM_ALLIANCE_MEMBER_INFO(connectedMember, PlayerAllianceEvent.RECONNECT));
+		alliance.sendBrands(connected);
 		alliance.forEachTeamMember(member -> {
 			Player player = member.getObject();
 			if (!connected.equals(player)) {
 				PacketSendUtility.sendPacket(player, new SM_ALLIANCE_MEMBER_INFO(connectedMember, PlayerAllianceEvent.RECONNECT));
-				PacketSendUtility.sendPacket(connected, new SM_ALLIANCE_MEMBER_INFO(member, PlayerAllianceEvent.RECONNECT));
+				PacketSendUtility.sendPacket(connected, new SM_ALLIANCE_MEMBER_INFO(member, PlayerAllianceEvent.ENTER));
 			}
 		});
 	}

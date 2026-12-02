@@ -539,6 +539,7 @@
 		<tradelist id="1843" />
 		<tradelist id="1768" />
 		<tradelist id="1851" />
+		<tradelist id="5329" />
 	</tradelist_template>
 	<tradelist_template npc_id="203736" buy_price_rate="50">
 		<tradelist id="155" />
@@ -836,6 +837,7 @@
 		<tradelist id="1854" />
 		<tradelist id="1769" />
 		<tradelist id="1862" />
+		<tradelist id="5330" />
 	</tradelist_template>
 	<tradelist_template npc_id="204203" buy_price_rate="50">
 		<tradelist id="290" />
@@ -1271,6 +1273,18 @@
 	<tradelist_template npc_id="205290" buy_price_rate="50" sell_price_rate="7200" save_count="true">
 		<tradelist id="5050" />
 	</tradelist_template>
+	<tradelist_template npc_id="205310" npc_type="REWARD">
+		<tradelist id="1167" />
+		<tradelist id="1168" />
+		<tradelist id="1169" />
+		<tradelist id="1170" />
+	</tradelist_template>
+	<tradelist_template npc_id="205311" npc_type="REWARD">
+		<tradelist id="1159" />
+		<tradelist id="1160" />
+		<tradelist id="1161" />
+		<tradelist id="1162" />
+	</tradelist_template>
 	<tradelist_template npc_id="205312" npc_type="REWARD">
 		<tradelist id="1171" />
 	</tradelist_template>
@@ -1283,6 +1297,18 @@
 	</tradelist_template>
 	<tradelist_template npc_id="205323" buy_price_rate="50" save_count="true">
 		<tradelist id="5095" />
+	</tradelist_template>
+	<tradelist_template npc_id="205324" npc_type="REWARD">
+		<tradelist id="1188" />
+		<tradelist id="1189" />
+		<tradelist id="1190" />
+		<tradelist id="1191" />
+	</tradelist_template>
+	<tradelist_template npc_id="205325" npc_type="REWARD">
+		<tradelist id="1180" />
+		<tradelist id="1181" />
+		<tradelist id="1182" />
+		<tradelist id="1183" />
 	</tradelist_template>
 	<tradelist_template npc_id="205326" npc_type="REWARD">
 		<tradelist id="1192" />
@@ -4042,6 +4068,7 @@
 	<tradelist_template npc_id="802086" buy_price_rate="50">
 		<tradelist id="1711" />
 	</tradelist_template>
+	<tradelist_template npc_id="802087" npc_type="NORMAL" buy_price_rate="50" />
 	<tradelist_template npc_id="802095" npc_type="REWARD">
 		<tradelist id="1714" />
 	</tradelist_template>
@@ -4369,10 +4396,6 @@
 	<trade_in_list_template npc_id="800177">
 		<tradelist id="43" />
 	</trade_in_list_template>
-	<trade_in_list_template npc_id="800178">
-		<tradelist id="65" />
-		<tradelist id="70" />
-	</trade_in_list_template>
 	<trade_in_list_template npc_id="800179">
 		<tradelist id="45" />
 	</trade_in_list_template>
@@ -4381,10 +4404,6 @@
 	</trade_in_list_template>
 	<trade_in_list_template npc_id="800181">
 		<tradelist id="47" />
-	</trade_in_list_template>
-	<trade_in_list_template npc_id="800182">
-		<tradelist id="66" />
-		<tradelist id="72" />
 	</trade_in_list_template>
 	<trade_in_list_template npc_id="800255">
 		<tradelist id="49" />
@@ -4427,6 +4446,12 @@
 		<tradelist id="60" />
 		<tradelist id="63" />
 		<tradelist id="64" />
+	</trade_in_list_template>
+	<trade_in_list_template npc_id="800502" npc_type="NORMAL">
+		<tradelist id="61" />
+	</trade_in_list_template>
+	<trade_in_list_template npc_id="800503" npc_type="NORMAL">
+		<tradelist id="62" />
 	</trade_in_list_template>
 	<trade_in_list_template npc_id="800600">
 		<tradelist id="103" />

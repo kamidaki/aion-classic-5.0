@@ -82,8 +82,8 @@ public class LootGroupRules {
 	}
 
 	public int getAutodistributionId() {
-		boolean isBid = mythicItemAbove == 3;
-		boolean isRoll = mythicItemAbove == 2;
+		boolean isBid = divinityItemAbove == 3 || mythicItemAbove == 3;
+		boolean isRoll = divinityItemAbove == 2 || mythicItemAbove == 2;
 		return isBid ? 3 : isRoll ? 2 : 0;
 	}
 

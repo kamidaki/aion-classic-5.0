@@ -82,7 +82,7 @@ public class LeagueService {
 		Objects.requireNonNull(alliance, "Alliance can not be null");
 		LeagueMember mainAlliance = new LeagueMember(alliance, 0);
 		League league = new League(mainAlliance);
-		league.setLootGroupRules(new LootGroupRules(LootRuleType.FREEFORALL, 0, 0, 2, 2, 2, 2, 2));
+		league.setLootGroupRules(new LootGroupRules(LootRuleType.FREEFORALL, 0, 0, 2, 2, 2, 2, 2, 2));
 		league.addMember(mainAlliance);
 		leagues.put(league.getTeamId(), league);
 		league.onEvent(new LeagueCreateEvent(league));
@@ -103,8 +103,9 @@ public class LeagueService {
 	public static void removeAlliance(PlayerAlliance alliance) {
 		if (alliance != null) {
 			League league = alliance.getLeague();
-			Objects.requireNonNull(league, "League should not be null");
-			league.onEvent(new LeagueLeftEvent(league, alliance, LeaveReson.LEAVE));
+			if (league != null) {
+				league.onEvent(new LeagueLeftEvent(league, alliance, LeaveReson.LEAVE));
+			}
 		}
 	}
 
@@ -112,12 +113,14 @@ public class LeagueService {
 	 * Remove alliance from league (expel)
 	 */
 	public static void expelAlliance(LeagueMember leagueAlliance, Player leagueLeader) {
+		if (leagueAlliance == null || leagueLeader == null)
+			return;
 		PlayerAlliance leagueLeaderAlliance = leagueLeader.getPlayerAlliance();
-		if (!leagueLeaderAlliance.isLeader(leagueLeader))
-			throw new IllegalArgumentException("Given player is not the league alliance leader");
+		if (leagueLeaderAlliance == null || !leagueLeaderAlliance.isLeader(leagueLeader))
+			return;
 		League league = leagueLeaderAlliance.getLeague();
-		if (!league.isLeader(leagueLeaderAlliance))
-			throw new IllegalArgumentException("Leader's alliance is not the league leader");
+		if (league == null || !league.isLeader(leagueLeaderAlliance))
+			return;
 		league.onEvent(new LeagueLeftEvent(league, leagueAlliance.getObject(), LeaveReson.EXPEL));
 	}
 
@@ -143,8 +146,11 @@ public class LeagueService {
 	}
 
 	public static void moveAlliance(Player player, int selectedId, int targetId) {
-		League league = player.getPlayerAlliance().getLeague();
-		if (league.getLeaderObject().getLeaderObject().equals(player)) {
+		PlayerAlliance alliance = player.getPlayerAlliance();
+		if (alliance == null)
+			return;
+		League league = alliance.getLeague();
+		if (league != null && league.getLeaderObject() != null && league.getLeaderObject().getLeaderObject().equals(player)) {
 			league.onEvent(new LeagueMoveEvent(league, selectedId, targetId));
 		}
 	}
@@ -154,7 +160,8 @@ public class LeagueService {
 	}
 
 	public static void distributeKinah(Player player, long amount) {
-		League league = player.getPlayerAlliance().getLeague();
+		PlayerAlliance alliance = player.getPlayerAlliance();
+		League league = alliance == null ? null : alliance.getLeague();
 		if (league != null) {
 			league.onEvent(new LeagueKinahDistributionEvent(player, amount));
 		}

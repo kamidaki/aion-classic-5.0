@@ -42,7 +42,10 @@ public class PlayerAlliance extends TemporaryPlayerTeam<PlayerAllianceMember> {
 
 	@Override
 	public void onRemoveMember(PlayerAllianceMember member) {
-		member.getPlayerAllianceGroup().removeMember(member);
+		PlayerAllianceGroup group = member.getPlayerAllianceGroup();
+		if (group != null && group.hasMember(member.getObjectId())) {
+			group.removeMember(member);
+		}
 	}
 
 	@Override

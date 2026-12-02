@@ -213,7 +213,7 @@ public enum AutoGroupType implements L10n {
 			return new AutoHarmonyInstance(this);
 		}
 	},
-	TIARKH_LAB(33, 420000) {
+	TIARKH_LAB(50, 420000) {
 
 		@Override
 		AutoInstance newAutoInstance() {

@@ -108,6 +108,7 @@ public class PlayerLifeStats extends CreatureLifeStats<Player> {
 			sendHpPacketUpdate();
 			sendMpPacketUpdate();
 			sendFpPacketUpdate();
+			sendGroupPacketUpdate();
 		}
 	}
 
@@ -123,6 +124,9 @@ public class PlayerLifeStats extends CreatureLifeStats<Player> {
 
 		if (owner.getFlyState() == 0)
 			triggerFpRestore();
+
+		if (owner.isSpawned())
+			sendGroupPacketUpdate();
 	}
 
 	private void sendHpPacketUpdate() {
@@ -220,12 +224,16 @@ public class PlayerLifeStats extends CreatureLifeStats<Player> {
 		if (value > 0) {
 			sendAttackStatusPacketUpdate(type, value, skillId, log);
 			sendFpPacketUpdate();
+			if (owner.isSpawned())
+				sendGroupPacketUpdate();
 		}
 	}
 
 	protected void onReduceFp(TYPE type, int value, int skillId, LOG log) {
 		sendAttackStatusPacketUpdate(type, value, skillId, log);
 		sendFpPacketUpdate();
+		if (owner.isSpawned())
+			sendGroupPacketUpdate();
 	}
 
 	public void sendFpPacketUpdate() {

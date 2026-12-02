@@ -179,6 +179,11 @@ public abstract class GeneralTeam<M extends AionObject, TM extends TeamMember<M>
 		this.leader = member;
 	}
 
+	public final void updateLeader(TM member) {
+		Objects.requireNonNull(member, "Leader should not be null");
+		this.leader = member;
+	}
+
 	protected final void setLeader(TM member) {
 		if (leader != null)
 			throw new IllegalStateException("Leader should be not initialized");

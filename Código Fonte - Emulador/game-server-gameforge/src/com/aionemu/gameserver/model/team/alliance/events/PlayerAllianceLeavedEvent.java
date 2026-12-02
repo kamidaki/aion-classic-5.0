@@ -38,28 +38,29 @@ public class PlayerAllianceLeavedEvent extends PlayerLeavedEvent<PlayerAllianceM
 
 		PlayerAllianceMember leavedTeamMember = team.removeMember(leavedPlayer.getObjectId());
 
-		SM_SYSTEM_MESSAGE leaveMsg = switch (reason) {
-			case LEAVE -> SM_SYSTEM_MESSAGE.STR_FORCE_LEAVE_HIM(leavedPlayer.getName());
-			case LEAVE_TIMEOUT -> SM_SYSTEM_MESSAGE.STR_PARTY_ALLIANCE_HE_LEAVED_PARTY_OFFLINE_TIMEOUT(leavedPlayer.getName());
-			case BAN -> SM_SYSTEM_MESSAGE.STR_FORCE_BAN_HIM(banPersonName, leavedPlayer.getName());
-			default -> SM_SYSTEM_MESSAGE.STR_PARTY_ALLIANCE_DISPERSED();
-		};
-		team.forEach(player -> {
-			PacketSendUtility.sendPacket(player, leaveMsg);
-			if (reason != LeaveReson.DISBAND) {
-				PacketSendUtility.sendPacket(player, new SM_ALLIANCE_MEMBER_INFO(leavedTeamMember, PlayerAllianceEvent.LEAVE));
+		if (reason != LeaveReson.DISBAND) {
+			SM_SYSTEM_MESSAGE leaveMsg = switch (reason) {
+				case LEAVE -> SM_SYSTEM_MESSAGE.STR_FORCE_LEAVE_HIM(leavedPlayer.getName());
+				case LEAVE_TIMEOUT -> SM_SYSTEM_MESSAGE.STR_PARTY_ALLIANCE_HE_LEAVED_PARTY_OFFLINE_TIMEOUT(leavedPlayer.getName());
+				case BAN -> SM_SYSTEM_MESSAGE.STR_FORCE_BAN_HIM(banPersonName, leavedPlayer.getName());
+				default -> SM_SYSTEM_MESSAGE.STR_PARTY_ALLIANCE_DISPERSED();
+			};
+			team.forEach(player -> {
+				PacketSendUtility.sendPacket(player, leaveMsg);
+				if (leavedTeamMember != null) {
+					PacketSendUtility.sendPacket(player, new SM_ALLIANCE_MEMBER_INFO(leavedTeamMember, PlayerAllianceEvent.LEAVE));
+				}
 				PacketSendUtility.sendPacket(player, new SM_ALLIANCE_INFO(team));
-			}
-		});
+			});
+		}
 		switch (reason) {
 			case BAN:
 			case LEAVE:
-				if (team.isInLeague()) {
-					// update general alliance info for all other alliances in league
-					team.getLeague().broadcast(team);
-				}
 				if (team.getTeamType() != TeamType.AUTO_ALLIANCE && team.shouldDisband()) {
 					PlayerAllianceService.disband(team, true);
+				} else if (team.isInLeague()) {
+					// update general alliance info for all other alliances in league
+					team.getLeague().broadcast(team);
 				}
 				if (reason == LeaveReson.BAN) {
 					PacketSendUtility.sendPacket(leavedPlayer, SM_SYSTEM_MESSAGE.STR_FORCE_BAN_ME(banPersonName));
@@ -68,6 +69,8 @@ public class PlayerAllianceLeavedEvent extends PlayerLeavedEvent<PlayerAllianceM
 			case LEAVE_TIMEOUT:
 				if (team.getTeamType() != TeamType.AUTO_ALLIANCE && team.shouldDisband()) {
 					PlayerAllianceService.disband(team, true);
+				} else if (team.isInLeague()) {
+					team.getLeague().broadcast(team);
 				}
 				break;
 			case DISBAND:
