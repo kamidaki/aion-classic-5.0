@@ -949,7 +949,27 @@ fn scan_server_instance_handlers(emulator_root: &Path) -> HashMap<u32, ParsedIns
         return map;
     }
     let id_re = Regex::new(r"@InstanceID\s*\(\s*(\d+)\s*\)").unwrap();
-    let class_re = Regex::new(r"public\s+class\s+([A-Za-z0-9_]+)").unwrap();
+    let class_re = Regex::new(r"public\s+(?:abstract\s+)?class\s+([A-Za-z0-9_]+)(?:\s+extends\s+([A-Za-z0-9_]+))?").unwrap();
+    let hook_names = [
+        "onInstanceCreate",
+        "onInstanceDestroy",
+        "onEnterInstance",
+        "onLeaveInstance",
+        "onDie",
+        "onOpenDoor",
+        "onEnterZone",
+        "onLeaveZone",
+        "onPlayMovieEnd",
+        "onReviveEvent",
+        "doReward",
+        "onDropRegistered",
+        "handleUseItemFinish",
+    ];
+
+    // Pass 1: collect all instance classes, their superclass, and direct hooks so subclasses inherit parent hooks.
+    let mut raw_files: Vec<(std::path::PathBuf, String, String, Option<String>, Vec<String>)> = Vec::new();
+    let mut class_super: HashMap<String, String> = HashMap::new();
+    let mut class_hooks: HashMap<String, Vec<String>> = HashMap::new();
 
     for entry in WalkDir::new(&dir).into_iter().flatten() {
         if !entry.file_type().is_file() {
@@ -967,6 +987,26 @@ fn scan_server_instance_handlers(emulator_root: &Path) -> HashMap<u32, ParsedIns
         let Ok(src) = std::fs::read_to_string(p) else {
             continue;
         };
+        let (class_name, parent_name) = match class_re.captures(&src) {
+            Some(c) => (
+                c.get(1).map(|m| m.as_str().to_string()).unwrap_or_else(|| "UnknownInstance".into()),
+                c.get(2).map(|m| m.as_str().to_string()),
+            ),
+            None => ("UnknownInstance".into(), None),
+        };
+        let direct_hooks: Vec<String> = hook_names
+            .iter()
+            .filter(|&&h| src.contains(h))
+            .map(|&h| h.to_string())
+            .collect();
+        if let Some(ref sup) = parent_name {
+            class_super.insert(class_name.clone(), sup.clone());
+        }
+        class_hooks.insert(class_name.clone(), direct_hooks.clone());
+        raw_files.push((p.to_path_buf(), src, class_name, parent_name, direct_hooks));
+    }
+
+    for (p, src, class_name, parent_name, direct_hooks) in raw_files {
         let Some(map_id) = id_re
             .captures(&src)
             .and_then(|c| c.get(1))
@@ -974,14 +1014,9 @@ fn scan_server_instance_handlers(emulator_root: &Path) -> HashMap<u32, ParsedIns
         else {
             continue;
         };
-        let class_name = class_re
-            .captures(&src)
-            .and_then(|c| c.get(1))
-            .map(|m| m.as_str().to_string())
-            .unwrap_or_else(|| "UnknownInstance".into());
         let rel_path = p
             .strip_prefix(emulator_root)
-            .unwrap_or(p)
+            .unwrap_or(&p)
             .display()
             .to_string()
             .replace('\\', "/");
@@ -993,32 +1028,34 @@ fn scan_server_instance_handlers(emulator_root: &Path) -> HashMap<u32, ParsedIns
         let has_valid_ctor = Regex::new(&ctor_pat)
             .map(|re| re.is_match(&src))
             .unwrap_or(false);
-        let hook_names = [
-            "onInstanceCreate",
-            "onInstanceDestroy",
-            "onEnterInstance",
-            "onLeaveInstance",
-            "onDie",
-            "onOpenDoor",
-            "onEnterZone",
-            "onLeaveZone",
-            "onPlayMovieEnd",
-            "onReviveEvent",
-            "doReward",
-            "onDropRegistered",
-            "handleUseItemFinish",
-        ];
-        let hooks: Vec<String> = hook_names
-            .iter()
-            .filter(|&&h| src.contains(h))
-            .map(|&h| h.to_string())
-            .collect();
+
+        // Merge direct hooks + inherited hooks from concrete parent instance handler chain (excluding GeneralInstanceHandler)
+        let mut hooks_set: BTreeSet<String> = direct_hooks.into_iter().collect();
+        let mut inherits_concrete_handler = false;
+        let mut cur_sup = parent_name;
+        let mut depth = 0usize;
+        while let Some(sup) = cur_sup {
+            if sup == "GeneralInstanceHandler" || depth >= 8 {
+                break;
+            }
+            if let Some(sh) = class_hooks.get(&sup) {
+                if !sh.is_empty() {
+                    inherits_concrete_handler = true;
+                    for h in sh {
+                        hooks_set.insert(h.clone());
+                    }
+                }
+            }
+            cur_sup = class_super.get(&sup).cloned();
+            depth += 1;
+        }
+        let hooks: Vec<String> = hooks_set.into_iter().collect();
 
         let mut issues = Vec::new();
         if !has_valid_ctor {
             issues.push("Construtor obrigatório (WorldMapInstance) não detectado — gera WARN no InstanceEngine!".into());
         }
-        let is_stub = hooks.is_empty() || src.lines().count() < 25;
+        let is_stub = hooks.is_empty() || (!inherits_concrete_handler && src.lines().count() < 25);
         if is_stub {
             issues.push("Handler de instância sem eventos de ciclo de vida/combate implementados (stub/incompleto).".into());
         }

@@ -2,6 +2,16 @@
 
 Todas as alterações verificadas do projeto são registradas neste arquivo.
 
+## [3.1.1] — Precisão Total em Quest Handlers (`_?questId` + Hooks de Evento) e Herança em 2 Passagens de Instance Handlers
+
+### Melhoria na Detecção de Quest Handlers (`static-data-engine/src/quest_reconstructor.rs`)
+- Adicionado reconhecimento dos callbacks de evento `onGetItemEvent(`, `onMovieEndEvent(`, `onEnterWorldEvent(`, `onLevelChangedEvent(`, `onKillInWorldEvent(`, `onAtDistanceEvent(` e `onDieEvent(`, eliminando falsos positivos de stub em handlers válidos de campanha e Steel Rake (`1000`, `2000`, `3219`, `3220`, `4219`, `4220`, `9615`).
+- Adicionado padrão de fallback `\bint\s+_?questId\s*=\s*(\d+)\s*;` para detectar handlers Java que declaram o ID da missão em campo `_questId` (`1719`, `1720`, `2719`, `2720`, `18600`), evitando duplicações falsas entre XML e Java.
+
+### Resolução de Herança em 2 Passagens de Instance Handlers (`static-data-engine/src/instance_reconstructor.rs`)
+- Implementada resolução em duas passagens de métodos de ciclo de vida e combate herdados de superclasses concretas (`AbstractClassic50Instance`, `ChaosTrainingGroundsInstance`, `DisciplineTrainingGroundsInstance`, `HarmonyTrainingGroundsInstance`, `ArenaOfGloryInstance`), eliminando 7 falsos positivos de stub em subclasses `@InstanceID`.
+- Build release compilado com **0 warnings**, `cargo test --workspace` 100% aprovado e executável atualizado em `Produto Compilado/Aion Emulator Generator - Lost Academy Group.exe`.
+
 ## [3.1.0] — Auditoria Profunda Classic 5.0 (`audit-deep` / `compare-clients`), Correção da Tabela XOR `.pak` e Detecção Completa de Quest Handlers
 
 ### Correção Crítica no Decodificador Nativo `.pak` (`eg-native`)

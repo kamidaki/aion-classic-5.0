@@ -1657,6 +1657,7 @@ fn scan_server_java_quest_handlers(emulator_root: &Path) -> HashMap<u32, ParsedJ
         return map;
     }
     let super_re = Regex::new(r"super\s*\(\s*(\d+)\s*(?:,|\))").unwrap();
+    let field_qid_re = Regex::new(r"\bint\s+_?questId\s*=\s*(\d+)\s*;").unwrap();
     let start_npc_re = Regex::new(r"registerQuestNpc\s*\(\s*(\d+)\s*\)\s*\.addOnQuestStart").unwrap();
     let talk_npc_re = Regex::new(r"registerQuestNpc\s*\(\s*(\d+)\s*\)\s*\.addOnTalkEvent").unwrap();
     let kill_npc_re = Regex::new(r"registerQuestNpc\s*\(\s*(\d+)\s*\)\s*\.addOnKillEvent").unwrap();
@@ -1679,6 +1680,7 @@ fn scan_server_java_quest_handlers(emulator_root: &Path) -> HashMap<u32, ParsedJ
         };
         let Some(qid) = super_re
             .captures(&src)
+            .or_else(|| field_qid_re.captures(&src))
             .and_then(|c| c.get(1))
             .and_then(|m| m.as_str().parse::<u32>().ok())
         else {
@@ -1707,7 +1709,13 @@ fn scan_server_java_quest_handlers(emulator_root: &Path) -> HashMap<u32, ParsedJ
         let has_dialog_override = src.contains("onDialogEvent(");
         let has_kill_override = src.contains("onKillEvent(");
         let has_zone_override = src.contains("onEnterZoneEvent(");
-        let has_item_override = src.contains("onItemUseEvent(");
+        let has_item_override = src.contains("onItemUseEvent(") || src.contains("onGetItemEvent(");
+        let has_other_event_override = src.contains("onMovieEndEvent(")
+            || src.contains("onEnterWorldEvent(")
+            || src.contains("onLevelChangedEvent(")
+            || src.contains("onKillInWorldEvent(")
+            || src.contains("onAtDistanceEvent(")
+            || src.contains("onDieEvent(");
 
         let mut issues = Vec::new();
         let is_campaign_handler = src.contains("extends CampaignQuestHandler");
@@ -1715,7 +1723,7 @@ fn scan_server_java_quest_handlers(emulator_root: &Path) -> HashMap<u32, ParsedJ
         let has_todo = src.contains("TODO") || src.contains("FIXME") || src.contains("UnsupportedOperationException");
         let is_stub = !is_campaign_handler
             && (!has_register
-                || (!has_dialog_override && !has_kill_override && !has_zone_override && !has_item_override)
+                || (!has_dialog_override && !has_kill_override && !has_zone_override && !has_item_override && !has_other_event_override)
                 || src.lines().count() < 20);
         if is_stub {
             issues.push("Handler Java possivelmente incompleto ou stub (poucas linhas ou sem eventos de diálogo/progresso).".into());
