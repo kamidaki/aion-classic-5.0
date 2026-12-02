@@ -1,21 +1,23 @@
 #pragma once
 // =========================================================================
-//  Aion Classic 5.0 (x64) — Battle Royale AION Look [SHIFT+R] -> SHOP Bridge
+//  Aion Classic 5.0 (x64) — Unified Static-Data AION Look [SHIFT+R] -> SHOP Bridge
 // =========================================================================
-//  Drives native DlgAionLook / AionLookShopPage directly from our MySQL DB
-//  with ZERO external web/STS dependencies, strictly gated on Battle Royale:
+//  Drives native DlgAionLook / AionLookShopPage directly from GameServer
+//  /data/static_data/aion_look_shop/ XML definitions with deterministic 12h
+//  America/Sao_Paulo rotation and dynamic 3-month Daeva Pass exclusivity,
+//  with ZERO external web/STS or database catalog dependencies:
 //
 //  - 5 distinct tabs:
-//      1. Skins            (15/12h pure 0-stat fashion: Torso/Wings/Shield + 3D preview + top filters)
-//      2. Stigmas          (ALL class stigmas, full-width 4-col Foods&Scrolls style + top filters)
+//      1. Skins            (15/12h rotated fashion/skins/wings + 3D preview + top filters)
+//      2. Stigmas          (ALL class stigmas, full-width 4-col style + top filters)
 //      3. Candies          (5/12h rotated candies, full-width 4-col style + top filter bar)
 //      4. Pets             (5/12h rotated pets, full-width 4-col style + top filter bar)
 //      5. Foods & Scrolls  (combat foods & scrolls, full-width 4-col style + top filters)
 //  - Immediate Quna balance refresh in DlgAionLook (my_money) on every S 0x11B!
-//  - BR-only UI cleanup: hides Home (defaults straight to SHOP), Class/Faction
+//  - Global UI cleanup: hides Home (defaults straight to SHOP), Class/Faction
 //    Change, AION Shop, bulk purchase, and purple '+' charge button.
 //  - Keeps Modify Appearance & Change Gender visible and enabled (free, 5h CD).
-//  - 100% dormant on GameForge & Remake (both ENG and BRA).
+//  - Active uniformly across GameForge, Remake & Battle Royale (ENG & BRA).
 //
 //  Zero C++ exceptions (_HAS_EXCEPTIONS=0).
 // =========================================================================
@@ -25,7 +27,7 @@
 static constexpr WORD kAionLookListWire = 0x272; // (0x1E2 + 0xC4) ^ 0xD4
 static constexpr WORD kAionLookReqWire  = 0x493; // (0x3E1 + 0xC4) ^ 0x36
 static constexpr WORD kAionLookBuyWire  = 0x490; // (0x3E2 + 0xC4) ^ 0x36
-static constexpr int  kAionLookMaxItems = 1024;
+static constexpr int  kAionLookMaxItems = 2048;
 
 #pragma pack(push, 1)
 struct AionLookSubItemRaw {

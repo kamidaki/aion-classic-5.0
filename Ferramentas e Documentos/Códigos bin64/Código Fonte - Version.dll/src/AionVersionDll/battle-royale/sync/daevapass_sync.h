@@ -1,21 +1,26 @@
 #pragma once
 // =========================================================================
-//  Aion Classic 5.0 (x64) — Unified Daeva Pass Memory Sync & Monetization Cleanup
+//  Aion Classic 5.0 (x64) — Unified Static-Data Daeva Pass Sync & Standard-Only UI
 // =========================================================================
 //  Active across ALL 3 GameServers (GameForge, Remake, Battle Royale):
-//  1. Intercepts SM_DAEVAPASS_SYNC (dec 0x1E5, wire 0x27D) and patches live
-//     CDataTable entries in Game.dll memory:
-//     - BattlePassSeasonTable        (stride 0x78): Pass_Type=0, Start_Limit_Lv=0,
-//       costs=0, active live Unix timestamps (+0x28..+0x40).
-//     - BattlePassRewardTable        (stride 0x54): Kinah + Quna rewards on BOTH
-//       Basic and Unlocked tracks for BOTH Elyos & Asmodian races.
+//  1. Intercepts SM_DAEVAPASS_SYNC (dec 0x1E5, wire 0x27D) populated exclusively
+//     from /data/static_data/battle_pass/ (12 monthly America/Sao_Paulo seasons)
+//     and patches live CDataTable entries in Game.dll memory:
+//     - BattlePassSeasonTable        (stride 0x78): Pass_Type=0 (Standard),
+//       Start_Limit_Lv=0 (Level 1+), costs=0, active monthly Unix timestamps.
+//     - BattlePassRewardTable        (stride 0x54): Strictly STANDARD track
+//       rewards for BOTH Elyos & Asmodian races (Premium/Unlock slots zeroed).
 //     - ScheduledMissionEventTable   (stride 0x210): active=1, event_period,
 //       minlevel=1, maxlevel=80, completepoint.
 //     - ScheduledMissionActionTable  (stride 0x430): maxprogress + localized
 //       ENG/BRA mission title, desc & indicator_desc via StringTable hook!
-//  2. Hooks DlgBattlePass::Refresh (0x48B5A0) to ALWAYS hide & disable ALL
-//     monetization / VIP buttons (buy_level_popup_btn, buy_personalpass_popup_btn,
-//     btn_open_advanced, bp_charge).
+//  2. Hooks DlgBattlePass::Refresh (0x48B5A0) and recursively walks the full
+//     UIWidget hierarchy (UIWidget::GetChildren @ vtable +0x2F8) to ALWAYS hide
+//     and disable ALL Premium/Deluxe/monetization widgets at any nesting depth:
+//     btn_open_advanced, STR_DEVAPASS_DIALOG_UNLOCK_ACTIVATION, reward_list_p,
+//     buy_level_popup_btn, buy_personalpass_popup_btn, bp_charge, end_buypass_*,
+//     bp_tab_2..6, path_tab_new_2..6, badge_event_2..6, badge_hot_2..6, and
+//     monetization popups (popup_buyexp, popup_advanced, popup_buypersonalpass).
 //
 //  Zero C++ exceptions (_HAS_EXCEPTIONS=0).
 // =========================================================================
@@ -88,38 +93,94 @@ static bool DpReadUtf16String(const BYTE*& p, const BYTE* end, wchar_t* outBuf, 
     return false;
 }
 
-static void DpHideMonetizationWidgets(void* dlg) {
-    if (!dlg) return;
-    __try {
-        static const char* const kHideNames[] = {
-            "buy_level_popup_btn",
-            "buy_personalpass_popup_btn",
-            "btn_open_advanced",
-            "bp_charge",
-            "bp_tab_2",
-            "bp_tab_3",
-            "bp_tab_4",
-            "bp_tab_5",
-            "bp_tab_6"
-        };
-        BrSetChildListVisibility(dlg, kHideNames, sizeof(kHideNames) / sizeof(kHideNames[0]), false);
+static bool DpIsForbiddenMonetizationWidgetName(const char* name) {
+    if (!name || !name[0]) return false;
+    static const char* const kExactHide[] = {
+        "buy_level_popup_btn",
+        "buy_personalpass_popup_btn",
+        "btn_open_advanced",
+        "bp_charge",
+        "reward_list_p",
+        "end_buypass_time",
+        "end_buypass_title",
+        "bp_tab_2", "bp_tab_3", "bp_tab_4", "bp_tab_5", "bp_tab_6",
+        "path_tab_new_2", "path_tab_new_3", "path_tab_new_4", "path_tab_new_5", "path_tab_new_6",
+        "badge_event_2", "badge_event_3", "badge_event_4", "badge_event_5", "badge_event_6",
+        "badge_hot_2", "badge_hot_3", "badge_hot_4", "badge_hot_5", "badge_hot_6",
+        "popup_buyexp",
+        "popup_advanced",
+        "popup_buypersonalpass",
+        "buy_level_btn",
+        "open_advanced",
+        "buy_personalpass"
+    };
+    for (size_t i = 0; i < sizeof(kExactHide) / sizeof(kExactHide[0]); ++i) {
+        if (strcmp(name, kExactHide[i]) == 0) {
+            return true;
+        }
+    }
+    return false;
+}
 
-        // Also hide bp_charge inside popup_container / popup_buyexp / popup_advanced if instantiated
-        void* popCon = BrUiFindChild(dlg, "popup_container");
-        if (popCon) {
-            void* popExp = BrUiFindChild(popCon, "popup_buyexp");
-            if (popExp) {
-                void* b = BrUiFindChild(popExp, "bp_charge");
-                if (b) { BrUiSetVisible(b, false); BrUiSetEnabled(b, false); }
+static void DpHideStandardOnlyRecursive(void* widget, bool inLevelContainer, int depth) {
+    if (!widget || depth > 10) return;
+    __try {
+        const char* name = BrUiGetName(widget);
+        if (DpIsForbiddenMonetizationWidgetName(name)) {
+            BrUiSetVisible(widget, false);
+            BrUiSetEnabled(widget, false);
+            return;
+        }
+
+        // Hide unnamed STR_DEVAPASS_DIALOG_UNLOCK_ACTIVATION static inside level_container (frame 140,204,182,39)
+        if (inLevelContainer && (!name || !name[0])) {
+            BrUiRectD rect{};
+            if (BrUiGetFrame(widget, &rect)) {
+                if (rect.x >= 134.0 && rect.x <= 146.0 &&
+                    rect.y >= 198.0 && rect.y <= 210.0 &&
+                    rect.w >= 174.0 && rect.w <= 192.0) {
+                    BrUiSetVisible(widget, false);
+                    BrUiSetEnabled(widget, false);
+                    return;
+                }
             }
-            void* popAdv = BrUiFindChild(popCon, "popup_advanced");
-            if (popAdv) {
-                void* b = BrUiFindChild(popAdv, "bp_charge");
-                if (b) { BrUiSetVisible(b, false); BrUiSetEnabled(b, false); }
+        }
+
+        // Keep "Accept All" neatly centered inside level_container when Buy Level button is removed
+        if (inLevelContainer && name && strcmp(name, "receiv_all") == 0) {
+            BrUiRectD rect{};
+            if (BrUiGetFrame(widget, &rect) && rect.x != 166.0) {
+                rect.x = 166.0;
+                BrUiSetFrame(widget, &rect);
             }
+        }
+
+        const bool nextInLevelCon = inLevelContainer || (name && strcmp(name, "level_container") == 0);
+
+        // Traverse child widgets via UIWidget::GetChildren() (vtable +0x2F8 -> std::list<UIWidget*>*)
+        void** vt = *(void***)widget;
+        using GetChildrenFn = void* (__fastcall*)(void*);
+        void* listObj = ((GetChildrenFn)vt[0x2F8 / 8])(widget);
+        if (!listObj) return;
+        void* head = *(void**)listObj;
+        if (!head) return;
+        void* node = *(void**)head;
+        int guard = 0;
+        while (node && node != head && guard < 256) {
+            void* child = *(void**)((BYTE*)node + 0x10);
+            if (child) {
+                DpHideStandardOnlyRecursive(child, nextInLevelCon, depth + 1);
+            }
+            node = *(void**)node;
+            ++guard;
         }
     } __except (EXCEPTION_EXECUTE_HANDLER) {
     }
+}
+
+static void DpHideMonetizationWidgets(void* dlg) {
+    if (!dlg) return;
+    DpHideStandardOnlyRecursive(dlg, false, 0);
 }
 
 static void __fastcall HookDlgBattlePassRefresh(BYTE* dlg) {
@@ -226,16 +287,18 @@ static bool DaevaPassOnServerPacket(const BYTE* body, int length) {
                 *(uint32_t*)(row + 0x08) = seasonId;
                 *(uint32_t*)(row + 0x0C) = passLevel;
                 // Layout verified @ Game.dll 0x4357DA: +0x14 + (race*4 + track*2 + slot)*8
+                // Strictly STANDARD-only pass: Premium/Unlock slots are unconditionally zeroed.
+                (void)unlockItem1; (void)unlockCount1; (void)unlockItem2; (void)unlockCount2;
                 for (int race = 0; race < 2; ++race) {
                     const size_t baseOff = 0x14 + (size_t)(race * 4) * 8;
                     *(uint32_t*)(row + baseOff + 0x00) = basicItem1;
                     *(uint32_t*)(row + baseOff + 0x04) = basicCount1;
                     *(uint32_t*)(row + baseOff + 0x08) = basicItem2;
                     *(uint32_t*)(row + baseOff + 0x0C) = basicCount2;
-                    *(uint32_t*)(row + baseOff + 0x10) = unlockItem1;
-                    *(uint32_t*)(row + baseOff + 0x14) = unlockCount1;
-                    *(uint32_t*)(row + baseOff + 0x18) = unlockItem2;
-                    *(uint32_t*)(row + baseOff + 0x1C) = unlockCount2;
+                    *(uint32_t*)(row + baseOff + 0x10) = 0u;
+                    *(uint32_t*)(row + baseOff + 0x14) = 0u;
+                    *(uint32_t*)(row + baseOff + 0x18) = 0u;
+                    *(uint32_t*)(row + baseOff + 0x1C) = 0u;
                 }
             }
         }
