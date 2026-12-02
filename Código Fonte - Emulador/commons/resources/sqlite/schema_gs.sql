@@ -662,32 +662,36 @@ CREATE TABLE IF NOT EXISTS "player_equipment_setting" (
 CREATE TABLE IF NOT EXISTS "player_battle_pass" (
   "id" INTEGER NOT NULL,
   "player_id" INTEGER NOT NULL,
+  "season_cycle" INTEGER NOT NULL DEFAULT '0',
   "level" INTEGER NOT NULL DEFAULT '1',
   "exp" INTEGER NOT NULL DEFAULT '0',
-  PRIMARY KEY ("id", "player_id")
+  PRIMARY KEY ("id", "player_id", "season_cycle")
 );
-CREATE INDEX IF NOT EXISTS "idx_player_battle_pass_player_id_1" ON "player_battle_pass" ("player_id");
+CREATE INDEX IF NOT EXISTS "idx_player_battle_pass_player_id_1" ON "player_battle_pass" ("player_id", "season_cycle");
 CREATE TABLE IF NOT EXISTS "player_battle_pass_quest" (
   "object_id" INTEGER NOT NULL,
   "id" INTEGER NOT NULL,
   "player_id" INTEGER NOT NULL,
+  "season_cycle" INTEGER NOT NULL DEFAULT '0',
   "state" INTEGER NOT NULL DEFAULT '0',
   "step" INTEGER NOT NULL DEFAULT '0',
+  "meta" TEXT NOT NULL DEFAULT '',
   "start_date" TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
   "end_date" TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
   "type" INTEGER NOT NULL DEFAULT '0',
   PRIMARY KEY ("object_id")
 );
-CREATE INDEX IF NOT EXISTS "idx_player_battle_pass_quest_player_id_1" ON "player_battle_pass_quest" ("player_id");
+CREATE INDEX IF NOT EXISTS "idx_player_battle_pass_quest_player_id_1" ON "player_battle_pass_quest" ("player_id", "season_cycle");
 CREATE TABLE IF NOT EXISTS "player_battle_pass_reward" (
   "id" INTEGER NOT NULL,
   "player_id" INTEGER NOT NULL,
   "rewarded" INTEGER NOT NULL DEFAULT '0',
   "unlockReward" INTEGER NOT NULL DEFAULT '0',
   "season_id" INTEGER NOT NULL,
-  PRIMARY KEY ("id", "player_id", "season_id")
+  "season_cycle" INTEGER NOT NULL DEFAULT '0',
+  PRIMARY KEY ("id", "player_id", "season_id", "season_cycle")
 );
-CREATE INDEX IF NOT EXISTS "idx_player_battle_pass_reward_player_id_1" ON "player_battle_pass_reward" ("player_id");
+CREATE INDEX IF NOT EXISTS "idx_player_battle_pass_reward_player_id_1" ON "player_battle_pass_reward" ("player_id", "season_cycle");
 CREATE TABLE IF NOT EXISTS "player_siel_anvil" (
   "player_id" INTEGER NOT NULL,
   "recipe_id" INTEGER NOT NULL,
@@ -699,81 +703,6 @@ CREATE TABLE IF NOT EXISTS "appearance_cooldown" (
   "last_appearance_ms" INTEGER NOT NULL DEFAULT 0,
   "last_gender_ms" INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY ("player_id")
-);
-CREATE TABLE IF NOT EXISTS "daeva_pass_season_state" (
-  "id" INTEGER NOT NULL,
-  "cycle_index" INTEGER NOT NULL,
-  "season_id" INTEGER NOT NULL,
-  "seed" INTEGER NOT NULL,
-  "start_sec" INTEGER NOT NULL,
-  "end_sec" INTEGER NOT NULL,
-  "generated_at" INTEGER NOT NULL,
-  PRIMARY KEY ("id")
-);
-CREATE TABLE IF NOT EXISTS "daeva_pass_seasons" (
-  "season_id" INTEGER NOT NULL,
-  "name" TEXT NOT NULL,
-  "max_level" INTEGER NOT NULL DEFAULT 40,
-  "duration_days" INTEGER NOT NULL DEFAULT 30,
-  "enabled" INTEGER NOT NULL DEFAULT 1,
-  PRIMARY KEY ("season_id")
-);
-CREATE TABLE IF NOT EXISTS "daeva_pass_missions" (
-  "event_id" INTEGER NOT NULL,
-  "season_id" INTEGER NOT NULL,
-  "category" TEXT NOT NULL,
-  "mission_type" TEXT NOT NULL,
-  "target_count" INTEGER NOT NULL DEFAULT 1,
-  "window_seconds" INTEGER NOT NULL DEFAULT 0,
-  "map_id" INTEGER NOT NULL DEFAULT 0,
-  "target_item_id" INTEGER NOT NULL DEFAULT 0,
-  "complete_exp" INTEGER NOT NULL DEFAULT 25,
-  "title_en" TEXT NOT NULL,
-  "desc_en" TEXT NOT NULL,
-  "title_pt" TEXT NOT NULL,
-  "desc_pt" TEXT NOT NULL,
-  "enabled" INTEGER NOT NULL DEFAULT 1,
-  PRIMARY KEY ("event_id")
-);
-CREATE INDEX IF NOT EXISTS "idx_daeva_pass_missions_idx_dp_missions_season_1" ON "daeva_pass_missions" ("season_id", "category", "enabled");
-CREATE TABLE IF NOT EXISTS "daeva_pass_rewards" (
-  "reward_id" INTEGER NOT NULL,
-  "season_id" INTEGER NOT NULL,
-  "pass_level" INTEGER NOT NULL,
-  "basic_item1" INTEGER NOT NULL DEFAULT 0,
-  "basic_count1" INTEGER NOT NULL DEFAULT 0,
-  "basic_item2" INTEGER NOT NULL DEFAULT 0,
-  "basic_count2" INTEGER NOT NULL DEFAULT 0,
-  "unlock_item1" INTEGER NOT NULL DEFAULT 0,
-  "unlock_count1" INTEGER NOT NULL DEFAULT 0,
-  "unlock_item2" INTEGER NOT NULL DEFAULT 0,
-  "unlock_count2" INTEGER NOT NULL DEFAULT 0,
-  PRIMARY KEY ("reward_id")
-);
-CREATE UNIQUE INDEX IF NOT EXISTS "idx_daeva_pass_rewards_uk_dp_rewards_season_lvl_1" ON "daeva_pass_rewards" ("season_id", "pass_level");
-CREATE TABLE IF NOT EXISTS "aionlook_shop" (
-  "id" INTEGER PRIMARY KEY AUTOINCREMENT,
-  "item_id" INTEGER NOT NULL,
-  "item_count" INTEGER NOT NULL DEFAULT 1,
-  "price" INTEGER NOT NULL DEFAULT 100,
-  "category" INTEGER NOT NULL DEFAULT 1,
-  "sub_type" TEXT NOT NULL DEFAULT 'SKIN',
-  "label" INTEGER NOT NULL DEFAULT 0,
-  "race" TEXT NOT NULL DEFAULT 'ALL',
-  "gender" TEXT NOT NULL DEFAULT 'ALL',
-  "player_class" TEXT NOT NULL DEFAULT 'ALL',
-  "display_name" TEXT NOT NULL DEFAULT '',
-  "visible" INTEGER NOT NULL DEFAULT 1,
-  "sold" INTEGER NOT NULL DEFAULT 0
-);
-CREATE INDEX IF NOT EXISTS "idx_aionlook_shop_idx_shop_visible_cat_1" ON "aionlook_shop" ("visible", "category", "sub_type");
-CREATE INDEX IF NOT EXISTS "idx_aionlook_shop_idx_shop_race_gender_2" ON "aionlook_shop" ("race", "gender");
-CREATE TABLE IF NOT EXISTS "aionlook_shop_rotation" (
-  "id" INTEGER NOT NULL,
-  "cycle_index" INTEGER NOT NULL,
-  "cycle_start_ms" INTEGER NOT NULL,
-  "seed" INTEGER NOT NULL,
-  PRIMARY KEY ("id")
 );
 CREATE TABLE IF NOT EXISTS "player_combat_power" (
   "player_id" INTEGER NOT NULL,

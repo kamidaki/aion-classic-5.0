@@ -60,10 +60,20 @@ class HaSqliteDialectsAndFailoverTest {
 		assertTrue(SqlDialectTranslator.getPkManifest().containsKey("account_quna"));
 		assertTrue(SqlDialectTranslator.getPkManifest().containsKey("player_appearance_cooldown"));
 		assertTrue(SqlDialectTranslator.getPkManifest().containsKey("br_appearance_cooldown"));
-		assertTrue(SqlDialectTranslator.getPkManifest().containsKey("daeva_pass_seasons"));
-		assertTrue(SqlDialectTranslator.getPkManifest().containsKey("daeva_pass_missions"));
-		assertTrue(SqlDialectTranslator.getPkManifest().containsKey("daeva_pass_rewards"));
-		assertTrue(SqlDialectTranslator.getPkManifest().containsKey("daeva_pass_season_state"));
+		assertTrue(SqlDialectTranslator.getPkManifest().containsKey("player_battle_pass"));
+		assertTrue(SqlDialectTranslator.getPkManifest().containsKey("player_battle_pass_reward"));
+		assertTrue(SqlDialectTranslator.getPkManifest().containsKey("player_battle_pass_quest"));
+		assertEquals(java.util.List.of("id", "player_id", "season_cycle"),
+			SqlDialectTranslator.getPkManifest().get("player_battle_pass"));
+		assertEquals(java.util.List.of("id", "player_id", "season_id", "season_cycle"),
+			SqlDialectTranslator.getPkManifest().get("player_battle_pass_reward"));
+		// Retired static-content tables moved strictly to /data/static_data/ must NOT exist in pk_manifest
+		assertFalse(SqlDialectTranslator.getPkManifest().containsKey("daeva_pass_seasons"));
+		assertFalse(SqlDialectTranslator.getPkManifest().containsKey("daeva_pass_missions"));
+		assertFalse(SqlDialectTranslator.getPkManifest().containsKey("daeva_pass_rewards"));
+		assertFalse(SqlDialectTranslator.getPkManifest().containsKey("daeva_pass_season_state"));
+		assertFalse(SqlDialectTranslator.getPkManifest().containsKey("aionlook_shop"));
+		assertFalse(SqlDialectTranslator.getPkManifest().containsKey("aionlook_shop_rotation"));
 	}
 
 	@Test

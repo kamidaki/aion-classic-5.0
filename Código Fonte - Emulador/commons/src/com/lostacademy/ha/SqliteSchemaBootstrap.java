@@ -250,9 +250,7 @@ public final class SqliteSchemaBootstrap {
 				new String[]{"last_appearance_ms", "\"last_appearance_ms\" INTEGER NOT NULL DEFAULT 0"},
 				new String[]{"last_gender_ms", "\"last_gender_ms\" INTEGER NOT NULL DEFAULT 0"}
 			));
-			ensureColumns(conn, "daeva_pass_missions", List.<String[]>of(
-				new String[]{"target_item_id", "\"target_item_id\" INTEGER NOT NULL DEFAULT 0"}
-			));
+			migratePlayerBattlePassTables(conn);
 			ensureColumns(conn, "player_life_stats", List.of(
 				new String[]{"sp", "\"sp\" INTEGER NOT NULL DEFAULT 0"},
 				new String[]{"ep", "\"ep\" INTEGER NOT NULL DEFAULT 0"}
@@ -264,6 +262,61 @@ public final class SqliteSchemaBootstrap {
 			ensureColumns(conn, "inventory", List.<String[]>of(
 				new String[]{"wardrobe_skin", "\"wardrobe_skin\" INTEGER NOT NULL DEFAULT 0"}
 			));
+		}
+	}
+
+	private static void migratePlayerBattlePassTables(Connection conn) throws SQLException {
+		Set<String> bpCols = getTableColumns(conn, "player_battle_pass");
+		if (!bpCols.isEmpty() && !bpCols.contains("season_cycle")) {
+			try (Statement st = conn.createStatement()) {
+				st.execute("ALTER TABLE \"player_battle_pass\" RENAME TO \"player_battle_pass_legacy\"");
+				st.execute("""
+					CREATE TABLE "player_battle_pass" (
+					  "id" INTEGER NOT NULL,
+					  "player_id" INTEGER NOT NULL,
+					  "season_cycle" INTEGER NOT NULL DEFAULT 0,
+					  "level" INTEGER NOT NULL DEFAULT 1,
+					  "exp" INTEGER NOT NULL DEFAULT 0,
+					  PRIMARY KEY ("id", "player_id", "season_cycle")
+					)""");
+				st.execute("INSERT INTO \"player_battle_pass\" (\"id\", \"player_id\", \"season_cycle\", \"level\", \"exp\") "
+					+ "SELECT \"id\", \"player_id\", 0, \"level\", \"exp\" FROM \"player_battle_pass_legacy\"");
+				st.execute("DROP TABLE \"player_battle_pass_legacy\"");
+				st.execute("CREATE INDEX IF NOT EXISTS \"idx_player_battle_pass_player_id_1\" ON \"player_battle_pass\" (\"player_id\", \"season_cycle\")");
+			}
+		}
+		Set<String> rewardCols = getTableColumns(conn, "player_battle_pass_reward");
+		if (!rewardCols.isEmpty() && !rewardCols.contains("season_cycle")) {
+			try (Statement st = conn.createStatement()) {
+				st.execute("ALTER TABLE \"player_battle_pass_reward\" RENAME TO \"player_battle_pass_reward_legacy\"");
+				st.execute("""
+					CREATE TABLE "player_battle_pass_reward" (
+					  "id" INTEGER NOT NULL,
+					  "player_id" INTEGER NOT NULL,
+					  "rewarded" INTEGER NOT NULL DEFAULT 0,
+					  "unlockReward" INTEGER NOT NULL DEFAULT 0,
+					  "season_id" INTEGER NOT NULL,
+					  "season_cycle" INTEGER NOT NULL DEFAULT 0,
+					  PRIMARY KEY ("id", "player_id", "season_id", "season_cycle")
+					)""");
+				st.execute("INSERT INTO \"player_battle_pass_reward\" (\"id\", \"player_id\", \"rewarded\", \"unlockReward\", \"season_id\", \"season_cycle\") "
+					+ "SELECT \"id\", \"player_id\", \"rewarded\", \"unlockReward\", \"season_id\", 0 FROM \"player_battle_pass_reward_legacy\"");
+				st.execute("DROP TABLE \"player_battle_pass_reward_legacy\"");
+				st.execute("CREATE INDEX IF NOT EXISTS \"idx_player_battle_pass_reward_player_id_1\" ON \"player_battle_pass_reward\" (\"player_id\", \"season_cycle\")");
+			}
+		}
+		ensureColumns(conn, "player_battle_pass_quest", List.of(
+			new String[]{"season_cycle", "\"season_cycle\" INTEGER NOT NULL DEFAULT 0"},
+			new String[]{"meta", "\"meta\" TEXT NOT NULL DEFAULT ''"}
+		));
+		// Drop retired static-content config tables (migrated to /data/static_data/)
+		try (Statement st = conn.createStatement()) {
+			st.execute("DROP TABLE IF EXISTS \"daeva_pass_season_state\"");
+			st.execute("DROP TABLE IF EXISTS \"daeva_pass_seasons\"");
+			st.execute("DROP TABLE IF EXISTS \"daeva_pass_missions\"");
+			st.execute("DROP TABLE IF EXISTS \"daeva_pass_rewards\"");
+			st.execute("DROP TABLE IF EXISTS \"aionlook_shop\"");
+			st.execute("DROP TABLE IF EXISTS \"aionlook_shop_rotation\"");
 		}
 	}
 
