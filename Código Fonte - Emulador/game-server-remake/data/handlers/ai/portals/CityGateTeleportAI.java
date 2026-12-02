@@ -39,21 +39,23 @@ public class CityGateTeleportAI extends GeneralNpcAI {
 			return true;
 		}
 
-		if (dialogActionId == DialogAction.NULL || dialogActionId == 0) {
+		if (dialogActionId == DialogAction.NULL || dialogActionId == 0 || dialogActionId == DialogAction.FINISH_DIALOG) {
 			PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(getObjectId(), 0));
 			return true;
 		}
 
-		if (getNpcId() == 730648) {
-			// Sanctum Gate (110030000) -> Sanctum (110010000)
-			PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(getObjectId(), 0));
-			TeleportService.teleportTo(player, 110010000, 1313.25f, 1512.011f, 568.107f, (byte) 58, TeleportAnimation.FADE_OUT_BEAM);
-			return true;
-		} else if (getNpcId() == 730649) {
-			// Pandaemonium Entrance (120030000) -> Pandaemonium (120010000)
-			PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(getObjectId(), 0));
-			TeleportService.teleportTo(player, 120010000, 1657.5f, 1398.7f, 194.7f, (byte) 0, TeleportAnimation.FADE_OUT_BEAM);
-			return true;
+		if (dialogActionId == DialogAction.TELEPORT_SIMPLE || dialogActionId == DialogAction.SETPRO1) {
+			if (getNpcId() == 730648) {
+				// Sanctum Gate (110030000) -> Sanctum (110010000)
+				PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(getObjectId(), 0));
+				TeleportService.teleportTo(player, 110010000, 1313.25f, 1512.011f, 568.107f, (byte) 58, TeleportAnimation.FADE_OUT_BEAM);
+				return true;
+			} else if (getNpcId() == 730649) {
+				// Pandaemonium Entrance (120030000) -> Pandaemonium (120010000)
+				PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(getObjectId(), 0));
+				TeleportService.teleportTo(player, 120010000, 1657.5f, 1398.7f, 194.7f, (byte) 0, TeleportAnimation.FADE_OUT_BEAM);
+				return true;
+			}
 		}
 
 		return super.onDialogSelect(player, dialogActionId, questId, extendedRewardIndex);

@@ -150,7 +150,16 @@ public class WalkManager {
 	 * @return
 	 */
 	protected static RouteStep findNextRouteStepAfterPause(Npc owner, RouteStep currentStep) {
-		if (PositionUtil.isInRange(owner, currentStep.getX(), currentStep.getY(), currentStep.getZ(), 1)) {
+		boolean atStep;
+		if (owner.isFlying() || owner.getMoveController().isVerticalRoute()) {
+			atStep = PositionUtil.isInRange(owner, currentStep.getX(), currentStep.getY(), currentStep.getZ(), 1);
+		} else {
+			double dist2D = PositionUtil.getDistance(owner.getX(), owner.getY(), currentStep.getX(), currentStep.getY());
+			float targetZ = owner.getMoveController().getTargetZ2();
+			float refZ = targetZ != 0 ? targetZ : currentStep.getZ();
+			atStep = dist2D <= 1.0 && (Math.abs(owner.getZ() - refZ) < 2.5f || Math.abs(owner.getZ() - currentStep.getZ()) < 2.5f);
+		}
+		if (atStep) {
 			List<RouteStep> route = owner.getMoveController().getWalkerTemplate().getRouteSteps();
 			if (currentStep.isLastStep())
 				return route.get(0);

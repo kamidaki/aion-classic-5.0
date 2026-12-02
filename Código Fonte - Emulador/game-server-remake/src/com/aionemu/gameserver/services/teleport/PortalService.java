@@ -114,7 +114,10 @@ public class PortalService {
 			if (!checkAndRemoveRequiredItems(player, npc, portalPath)) {
 				return;
 			}
-			if (mapId == player.getWorldId()) { // teleport within this instance
+			if (mapId == player.getWorldId()) { // teleport within this instance/map
+				if (npc != null && npc.getObjectTemplate().isDialogNpc()) {
+					PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(npc.getObjectId(), 0));
+				}
 				TeleportService.teleportTo(player, mapId, player.getInstanceId(), loc.getX(), loc.getY(), loc.getZ(), loc.getH());
 				return;
 			}

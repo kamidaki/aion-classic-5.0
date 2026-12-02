@@ -287,6 +287,19 @@ public class DialogService {
 			if (QuestEngine.getInstance().onDialog(env))
 				return;
 		}
+		if (questId == 0) {
+			var portalPath = DataManager.PORTAL2_DATA.getPortalDialogPath(npc.getNpcId(), dialogActionId, player);
+			if (portalPath != null) {
+				com.aionemu.gameserver.services.teleport.PortalService.port(portalPath, player, npc);
+				return;
+			}
+			// DialogAction.TELEPORT_SIMPLE (104) and SETPRO* (10000+) are action codes, never valid client HtmlPageIds.
+			// Echoing them in SM_DIALOG_WINDOW triggers a client "load fail!" popup; close the window cleanly instead.
+			if (dialogActionId == TELEPORT_SIMPLE || dialogActionId >= SETPRO1) {
+				PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(npc.getObjectId(), 0));
+				return;
+			}
+		}
 		// action id = next page id
 		PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(npc.getObjectId(), dialogActionId, questId));
 	}
