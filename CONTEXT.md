@@ -1,6 +1,6 @@
-# Aion Classic 5.0 EU — Java Emulator (Java 25 LTS)
+# Aion Classic 5.0 EU — Emulador Java (Java 25 LTS)
 
-O **melhor e único emulador Aion Classic 5.0 do mundo**, totalmente construído e operando em **Java 25 (LTS)**. Projetado para máxima estabilidade, fluidez absoluta, ausência de gargalos de concorrência e alto throughput, integrando protocolos oficiais Gameforge, criptografia Blowfish/RSA, dados estáticos 5.0 extraídos diretamente do cliente oficial, subsistema nativo de Firewall GeoIP e motor de navegação tridimensional CryEngine Native-Path.
+Ecossistema multi-servidor **Aion Classic 5.0 EU** do **Lost Academy Group**, construído em **Java 25 (LTS)** com supervisor nativo em **Rust**, conector de cliente **`Version.dll` (C++/MASM x64/x86)**, protocolo alinhado ao binário oficial `Game.dll` e capturas Wireshark Classic 5.0, dados estáticos 5.0 validados por XSD, alta disponibilidade com fallback automático para SQLite, Firewall GeoIP e navegação 3D (`PathDat` + `NavMesh` + `GeoEngine`).
 
 ---
 
@@ -10,32 +10,33 @@ O **melhor e único emulador Aion Classic 5.0 do mundo**, totalmente construído
 > **QUALQUER VIOLAÇÃO OU WORKAROUND QUEBRA A ARQUITETURA E NÃO SERÁ TOLERADA.**
 
 ### 1. Isolamento Absoluto entre GameServers (Regra Inegociável de Servidores)
-* **Validação Prévia Obrigatória:** Antes de qualquer alteração ou leitura relacionada a um GameServer, é OBRIGATÓRIO validar em qual GameServer específico será efetuada a ação (<code>game-server-gameforge</code>, <code>game-server-remake</code> ou <code>game-server-battleroyale</code>). **É inaceitável ler ou alterar todos os GameServers genericamente.**
+* **Validação Prévia Obrigatória:** Antes de qualquer alteração ou leitura relacionada a um GameServer, é OBRIGATÓRIO validar em qual GameServer específico será efetuada a ação (`game-server-gameforge`, `game-server-remake` ou `game-server-battleroyale`). **É inaceitável ler ou alterar todos os GameServers genericamente.**
 * **Servidores Totalmente Isolados e Independentes:** Cada GameServer é um servidor totalmente isolado e independente. Eles possuem e possuirão sistemas, regras de negócio e mecânicas diferentes um do outro.
 * **Proibição Absoluta de Consulta Cruzada:** NUNCA corrigir um problema de um GameServer consultando outro GameServer, exceto quando isso for estritamente solicitado pelo usuário.
 * **Pergunta Obrigatória ao Usuário:** Sempre pergunte ao usuário em qual servidor será feita a alteração caso não tenha sido explicitamente fornecido, **mesmo sob permissão máxima de autonomia e alterações**.
 * **Auditoria de Integridade ao Fim de Cada Tarefa:** No encerramento de cada tarefa, confirme formalmente se não alterou ou excluiu arquivos de outros GameServers sem autorização.
-* **Arquitetura de Serviços Compartilhados (ChatServer, LoginServer e Version.dll):** Toda e qualquer alteração no <code>chat-server</code>, <code>login-server</code> e <code>version.dll</code> deve ser arquitetada pensando sempre no funcionamento em conjunto com cada GameServer isoladamente, garantindo que uma alteração não cause o mau funcionamento de outros GameServers. Se uma alteração for afetar outros GameServers, este é o **único momento autorizado** em que se pode alterar os outros GameServers para compatibilizá-los também, **desde que a alteração afete apenas conectividade e comunicação, NUNCA gameplay**.
+* **Arquitetura de Serviços Compartilhados (`chat-server`, `login-server` e `Version.dll`):** Toda e qualquer alteração no `chat-server`, `login-server` e `Version.dll` deve ser arquitetada pensando sempre no funcionamento em conjunto com cada GameServer isoladamente, garantindo que uma alteração não cause o mau funcionamento de outros GameServers. Se uma alteração for afetar outros GameServers, este é o **único momento autorizado** em que se pode alterar os outros GameServers para compatibilizá-los também, **desde que a alteração afete apenas conectividade e comunicação, NUNCA gameplay**.
 * **Proibição de Commits Globais de GameServers:** NUNCA subir alterações em todos os GameServers simultaneamente. Cada alteração deve ser isolada, atômica e direcionada ao servidor correto.
+* **Regra de Privacidade Git do Battle Royale (`.gitignore` regra 10):** As pastas `Código Fonte - Emulador/game-server-battleroyale/*` e `Emulador - Produto Final/GameServer-BattleRoyale/*` são mantidas privadas fora do Git (exceto seus respectivos `README.md`).
 
 ---
 
 ### 2. Evidência Concreta com Servidor Oficial, Ghidra e Wireshark
-* **Proibição de Pull Requests sem Testes e Imagens:** Não são aceitos Pull Requests sem testes práticos e imagens/capturas comprovando o funcionamento real (seguindo o padrão de excelência de documentação de engenharia reversa).
-* **Validação Obrigatória no Servidor Oficial Aion Classic Gameforge:** Toda mecânica, pacote, fórmula de dano, cálculo ou comportamento deve ser testado e validado contra o **servidor oficial Gameforge** (em vez de emuladores secundários ou ROMs).
+* **Proibição de Pull Requests sem Testes e Imagens:** Não são aceitos Pull Requests sem testes práticos e imagens/capturas comprovando o funcionamento real (seguindo o padrão de documentação de engenharia reversa).
+* **Validação Obrigatória no Servidor Oficial Aion Classic Gameforge:** Toda mecânica, pacote, fórmula de dano, cálculo ou comportamento deve ser testado e validado contra o **servidor oficial Gameforge** (em vez de emuladores secundários ou conjecturas).
 * **Evidências Concretas Obrigatórias:** É inaceitável qualquer correção ou ajuste sem evidências concretas de que o valor e a lógica estão idênticos ao oficial.
-* **Ferramentas Mandatórias de Engenharia Reversa:** É obrigatório utilizar **Ghidra** (análise e descompilação de módulos PE32+ de 64 bits em <code>bin64</code>) e **Wireshark** (capturas oficiais de pacotes em <code>Ferramentas e Documentos/Client e Coletas/Wireshark - Oficial Classic 5.0/</code>) para confirmação de opcodes, estruturas e dados.
+* **Ferramentas Mandatórias de Engenharia Reversa:** É obrigatório utilizar **Ghidra** / **REA** (análise e descompilação de módulos PE32+ de 64 bits em `bin64`) e **Wireshark** (capturas oficiais de pacotes em `Ferramentas e Documentos/Client e Coletas/Wireshark - Oficial Classic 5.0/`) para confirmação de opcodes, estruturas e dados.
 * **Pull Requests Pequenos, Mínimos e Atômicos:** Cada Pull Request deve ser pequeno e mínimo, com escopo único. **Não misture diversas alterações em sistemas e mecânicas diferentes num único Pull Request.**
 
 ---
 
 ### 3. Portabilidade Absoluta e Proibição de Caminhos Hardcoded
 * **Este repositório é compartilhado e executado em múltiplos ambientes, computadores, discos e sistemas operacionais.**
-* **É TERMINANTEMENTE PROIBIDO fixar letras de unidade de disco (ex: C:\, D:\, E:\) ou caminhos absolutos locais em qualquer arquivo do projeto** (seja código Java, C++, Rust, scripts Python, arquivos .bat, .ps1, .json, .xml ou documentos .md).
-* Todas as referências devem ser **estritamente relativas** ou dinamicamente resolvidas via raiz do projeto (ex: <code>Código Fonte - Emulador</code>, <code>Emulador - Produto Final</code>, <code>Ferramentas e Documentos</code>).
+* **É TERMINANTEMENTE PROIBIDO fixar letras de unidade de disco (ex.: `<unidade>:\...`) ou caminhos absolutos locais em qualquer arquivo do projeto** (código Java, C++, Rust, scripts Python, arquivos `.bat`, `.ps1`, `.json`, `.xml` ou documentos `.md`).
+* Todas as referências devem ser **estritamente relativas** ou dinamicamente resolvidas via raiz do projeto (ex.: `Código Fonte - Emulador`, `Emulador - Produto Final`, `Ferramentas e Documentos`).
 * **NUNCA FAZER WORKAROUND (GAMBIARRAS OU ATALHOS TEMPORÁRIOS).**
-* O estado atual do projeto em **Java 25 LTS** é definitivo e consolidado. **NUNCA recupere arquivos, dados ou referências a versões legadas obsoletas**.
-* Use exclusivamente as capturas de rede de <code>Ferramentas e Documentos/Client e Coletas/Wireshark - Oficial Classic 5.0/</code> e dados extraídos em <code>Ferramentas e Documentos/Client e Coletas/Client 5.0 - Dados Extraidos/</code>.
+* O estado atual do projeto em **Java 25 LTS** é definitivo e consolidado. **NUNCA recupere arquivos, dados ou referências a versões legadas obsoletas.**
+* Use exclusivamente as capturas de rede de `Ferramentas e Documentos/Client e Coletas/Wireshark - Oficial Classic 5.0/` e dados extraídos em `Ferramentas e Documentos/Client e Coletas/Client 5.0 - Dados Extraidos/`.
 
 ---
 
@@ -43,14 +44,14 @@ O **melhor e único emulador Aion Classic 5.0 do mundo**, totalmente construído
 
 O desenvolvimento e a evolução do emulador seguem rigorosamente a cadeia causal de eventos:
 
-\\mathbf{Captura\\ (PCAP)} \\longrightarrow \\mathbf{Protocolo\\ (Wire)} \\longrightarrow \\mathbf{Evento} \\longrightarrow \\mathbf{Estado\\ (World/Entity)} \\longrightarrow \\mathbf{Sistema\\ (Gameplay\\ Service)} \\longrightarrow \\mathbf{Resposta\\ (Broadcast)}
+$$\mathbf{Captura\ (PCAP)} \longrightarrow \mathbf{Protocolo\ (Wire)} \longrightarrow \mathbf{Evento} \longrightarrow \mathbf{Estado\ (World/Entity)} \longrightarrow \mathbf{Sistema\ (Gameplay\ Service)} \longrightarrow \mathbf{Resposta\ (Broadcast)}$$
 
 > [!IMPORTANT]
 > ### Princípios Inegociáveis de Engenharia:
-> 1. **Não implementar pacotes isoladamente**: Cada pacote recebido do cliente deve alimentar um evento de domínio, atualizar o estado persistente/em memória e acionar o sistema correspondente, que por sua vez gera as respostas e broadcasts necessários.
-> 2. **Evidência Real Baseada em PCAPs e Memória**: Não fazer suposições quando a informação puder ser extraída diretamente das capturas oficiais (<code>Ferramentas e Documentos/Client e Coletas/Wireshark - Oficial Classic 5.0/</code>) ou dos dados extraídos do cliente oficial (<code>Ferramentas e Documentos/Client e Coletas/Client 5.0 - Dados Extraidos/</code>).
-> 3. **Purga Completa do Javolution e Adoção Nativa Java 25**: Toda a stack do emulador utiliza coleções nativas do Java 25 (<code>java.util</code>, <code>java.util.concurrent</code>), eliminando por completo classes legadas (<code>javolution.*</code>) para máxima eficiência de memória e concorrência nativa.
-> 4. **Sincronização Código-Fonte $\\leftrightarrow$ Produto Final**: Sempre que uma alteração for realizada no GameServer específico em <code>Código Fonte - Emulador</code>, deve-se compilar e sincronizar os respectivos arquivos em <code>Emulador - Produto Final</code> para aquela instância.
+> 1. **Não implementar pacotes isoladamente:** Cada pacote recebido do cliente deve alimentar um evento de domínio, atualizar o estado persistente/em memória e acionar o sistema correspondente, que por sua vez gera as respostas e broadcasts necessários.
+> 2. **Evidência Real Baseada em PCAPs e Memória:** Não fazer suposições quando a informação puder ser extraída diretamente das capturas oficiais (`Ferramentas e Documentos/Client e Coletas/Wireshark - Oficial Classic 5.0/`) ou dos dados extraídos do cliente oficial (`Ferramentas e Documentos/Client e Coletas/Client 5.0 - Dados Extraidos/`).
+> 3. **Purga Completa do Javolution e Adoção Nativa Java 25:** Toda a stack do emulador utiliza coleções nativas do Java 25 (`java.util`, `java.util.concurrent`), eliminando classes legadas (`javolution.*`).
+> 4. **Sincronização Código-Fonte <-> Produto Final:** Sempre que uma alteração for realizada no GameServer específico em `Código Fonte - Emulador`, deve-se compilar, testar e sincronizar o respectivo JAR (`game-server-LostAcademyGroup.jar` no GameForge, `game-server-remake-LostAcademyGroup.jar` no Remake, `game-server-battleroyale-LostAcademyGroup.jar` no BattleRoyale) e os arquivos de `data/` / `sql/` em `Emulador - Produto Final` para aquela instância.
 
 ---
 
@@ -60,396 +61,345 @@ O desenvolvimento e a evolução do emulador seguem rigorosamente a cadeia causa
 > Quando não houver definição de item, NPC, monstros, magias, skills ou atributos nos XMLs:
 > - **NÃO crie fallbacks hardcoded, valores mágicos fictícios ou pontes que ignoram os templates.**
 > - **A ÚNICA abordagem correta e obrigatória é CORRIGIR OS XMLs.**
-> - Todas as correções de XML devem ser feitas utilizando os scripts e utilitários em:
->   <code>Ferramentas e Documentos/Ferramentas Python e PowerShell/parsersXML</code> e <code>Ferramentas e Documentos/Ferramentas Python e PowerShell/Ferramentas Python/aion_bxml.py</code>
+> - Todas as correções de XML devem utilizar os scripts e utilitários reais em:
+>   `Ferramentas e Documentos/Programas e Automações/parsersXML/` e `Ferramentas e Documentos/Programas e Automações/Ferramentas Python/aion_bxml.py`
 > - A fonte canônica de dados oficiais do cliente 5.0 está em:
->   <code>Ferramentas e Documentos/Client e Coletas/Client 5.0 - Dados Extraidos/data</code>
+>   `Ferramentas e Documentos/Client e Coletas/Client 5.0 - Dados Extraidos/data`
 > - Os templates do Java devem permanecer sincronizados na pasta do GameServer específico:
->   <code>Código Fonte - Emulador/game-server-<instancia>/data/static_data</code>
->   e
->   <code>Emulador - Produto Final/GameServer-<Instancia>/data/static_data</code>
+>   `Código Fonte - Emulador/game-server-<instancia>/data/static_data` e `Emulador - Produto Final/GameServer-<Instancia>/data/static_data`
 
 ---
 
 ### 6. Padrão Obrigatório de Commits
-
-Para manter o histórico do repositório organizado, rastreável e padronizado entre os desenvolvedores:
-
-- **Idioma Estritamente em Português**: Mensagens de commit nunca devem ser escritas em inglês.
-- **Formato de Uma Linha por Alteração**: Cada modificação relevante deve ser descrita em uma linha individual, de forma concisa, técnica e objetiva, sem emojis.
-- **Escopo Explícito**: Commits de GameServers devem especificar o servidor afetado (ex: <code>fix(gameforge): ...</code>, <code>feat(remake): ...</code>, <code>fix(battleroyale): ...</code>). NUNCA agrupar alterações de múltiplos GameServers no mesmo commit.
+Para manter o histórico do repositório organizado, rastreável e padronizado:
+- **Idioma Estritamente em Português:** Mensagens de commit nunca devem ser escritas em inglês.
+- **Formato de Uma Linha por Alteração:** Cada modificação relevante deve ser descrita de forma concisa, técnica e objetiva, sem emojis.
+- **Escopo Explícito:** Commits de GameServers devem especificar o servidor afetado (ex.: `fix(gameforge): ...`, `feat(remake): ...`, `docs: ...`). NUNCA agrupar alterações de múltiplos GameServers no mesmo commit.
 
 ---
 
-## Estrutura Oficial de Diretórios do Projeto
+## Estrutura Oficial do Repositório
 
 ```text
-+-- Código Fonte - Emulador/              # Código-fonte Java multi-módulo em Java 25 (LTS)
-|   +-- commons/                          # Núcleo de rede (NIO), criptografia Blowfish/RSA, GeoIP e threads
-|   +-- chat-server/                      # Servidor de chat e canais em tempo real (Concurrent Multi-GS)
-|   +-- game-server-gameforge/            # GameServer 1: GameForge (GSID 1, Porta 7777, Telemetria 2130)
-|   +-- game-server-remake/               # GameServer 2: Remake (GSID 2, Porta 7778, Telemetria 2131)
-|   +-- game-server-battleroyale/         # GameServer 3: BattleRoyale (GSID 3, Porta 7779, Telemetria 2132)
-|   +-- login-server/                     # Autenticação RSA, seleção de múltiplos servidores e sessões
-|   \-- pom.xml                           # POM Maven agregador (compilador Java 25)
-+-- Emulador - Produto Final/             # Distribuição de produção executável e pronta para uso
-|   +-- Aion Classic - EMULADOR.exe       # Executável compilado do Supervisor e Inicializador nativo (Rust)
-|   +-- Config/                           # Diretório unificado de configurações, GeoIP e runtime
-|   |   +-- config-example.json           # Modelo público versionado com credenciais genéricas de referência
-|   |   +-- config.json                   # [LOCAL / GITIGNORED] Credenciais privadas de fallback e parâmetros do supervisor
-|   |   +-- GeoIP/                        # Tabelas de prefixos IP por país do Firewall GeoIP
-|   |   \-- java-deployment/              # Runtime Java 25 LTS compilado/embutido para execução determinística
-|   +-- ChatServer/                       # Servidor de chat em produção (libs, logs, sql)
-|   +-- GameServer-GameForge/             # GameServer GameForge em produção (GSID 1, Porta 7777, DB aionclassic_gs)
-|   +-- GameServer-Remake/                # GameServer Remake em produção (GSID 2, Porta 7778, DB aionclassic_gs2)
-|   +-- GameServer-BattleRoyale/          # GameServer BattleRoyale em produção (GSID 3, Porta 7779, DB aionclassic_gs3)
-
-|   \-- LoginServer/                      # Servidor de autenticação em produção (libs, logs, sql)
-\-- Ferramentas e Documentos/             # Hub consolidado de ferramentas, DLLs, patch e documentação
-    +-- Client e Coletas/                 # PCAPs oficiais, dados extraídos e referências canônicas
-    |   +-- Client 5.0 - Dados Extraidos/ # Dados oficiais extraídos do cliente (levels, data, etc.)
-    |   +-- Outros/                       # Assets visuais e ícones
-    |   |   \-- Icones/                   # Ícones de bandeja e Banner oficial Aion Classic
-    |   |       \-- Banner/               # Imagem splash_banner.png para documentação
-    |   +-- Tradução - Português Brasil/  # Textos e traduções oficiais PT-BR
-    |   \-- Wireshark - Oficial Classic 5.0/ # Capturas reais de tráfego de rede do cliente 5.0
-    +-- Códigos bin64/                    # Suíte de módulos nativos reconstruídos (Ghidra & REA MCP)
-    |   +-- README.md                     # Documentação e regras mandatórias de paridade da pasta bin64
-    |   +-- Código Fonte - Version.dll/   # Conector Client-Emulador oficial, bypass oficial e hub de customs
-    |   +-- Código Fonte - Game.dll/      # [INCOMPLETO - NUNCA USAR NO JOGO ATÉ 100% IDÊNTICA AOS 31 MB]
-    |   +-- Código Fonte - Crysystem.dll/ # Reconstrução CryEngine 5.0 via Ghidra/REA [SÓ USAR SE 100% IDÊNTICA]
-    |   +-- Código Fonte - Cry3DEngine.dll/ # Reconstrução CryEngine 5.0 via Ghidra/REA [SÓ USAR SE 100% IDÊNTICA]
-    |   +-- Código Fonte - CryAnimation.dll/ # Reconstrução CryEngine 5.0 via Ghidra/REA [SÓ USAR SE 100% IDÊNTICA]
-    |   +-- Código Fonte - CryEntitySystem.dll/ # Reconstrução CryEngine 5.0 via Ghidra/REA [SÓ USAR SE 100% IDÊNTICA]
-    |   +-- Código Fonte - CryFont.dll/   # Reconstrução CryEngine 5.0 via Ghidra/REA [SÓ USAR SE 100% IDÊNTICA]
-    |   +-- Código Fonte - CryInput.dll/  # Reconstrução CryEngine 5.0 via Ghidra/REA [SÓ USAR SE 100% IDÊNTICA]
-    |   +-- Código Fonte - CryMovie.dll/  # Reconstrução CryEngine 5.0 via Ghidra/REA [SÓ USAR SE 100% IDÊNTICA]
-    |   +-- Código Fonte - CryPhysics.dll/ # Reconstrução CryEngine 5.0 via Ghidra/REA [SÓ USAR SE 100% IDÊNTICA]
-    |   +-- Código Fonte - CryScriptSystem.dll/ # Reconstrução CryEngine 5.0 via Ghidra/REA [SÓ USAR SE 100% IDÊNTICA]
-    |   \-- Código Fonte - CrySoundSystem.dll/ # Reconstrução CryEngine 5.0 via Ghidra/REA [SÓ USAR SE 100% IDÊNTICA]
-    +-- Ferramentas Python e PowerShell/  # Utilitários, scripts de dados, reduções de ping e inicializadores
-    |   +-- Código Fonte - Academy NoLag/ # Sistema de roteamento inteligente e tunelamento de latência (.NET 9)
-    |   +-- Código Fonte - Executável Rust do Emulador/ # Código-fonte Rust do supervisor e launcher nativo
-    |   +-- Ferramentas Python/           # Decodificadores BXML, extratores PAK e analisadores de PCAP
-    |   \-- parsersXML/                   # Suíte de parsers para geração e sincronização de static_data
-    \-- Patch final - Client 5.0/         # Patch consolidado pronto para o cliente (bin32, bin64, l10n, Start scripts)
+./
+├── .github/                                   # Governança, templates e automação GitHub Actions
+│   ├── workflows/                             # ci-backend.yml, commitlint.yml, pr-autofix.yml, pr-bot-reviewer.yml, pr-review-checks.yml, release.yml
+│   ├── scripts/                               # pr_analyzer.py, pr_autofix.py, pr_bot.js
+│   ├── ISSUE_TEMPLATE/                        # bug_report.yml, feature_request.yml, security_vulnerability.yml, config.yml
+│   └── CODEOWNERS, dependabot.yml, pull_request_template.md
+├── Código Fonte - Emulador/                   # Código-fonte multi-módulo Maven (Java 25 LTS)
+│   ├── pom.xml                                # POM pai (default: commons, chat-server, login-server, game-server-gameforge; perfis: -Premake, -Pbattleroyale, -Pall-servers)
+│   ├── commons/                               # 99 .java | 4 testes — NIO, Blowfish/RSA, GeoIPFilterService, DatabaseFactory, HA SQLite (com.lostacademy.ha)
+│   ├── login-server/                          # 91 .java — Autenticação RSA/Blowfish, HWID telemetry (porta 2107), lista de servidores
+│   ├── chat-server/                           # 65 .java — Canais de chat em tempo real multi-GS (cliente 10241, GS 9021)
+│   ├── game-server-gameforge/                 # 2.586 .java | 45 testes | 699 XMLs — GameServer 1: GameForge (GSID 1, porta 7777, WS 2130)
+│   ├── game-server-remake/                    # 2.586 .java | 44 testes | 699 XMLs — GameServer 2: Remake (GSID 2, porta 7778, WS 2131)
+│   └── game-server-battleroyale/              # 2.187 .java | 46 testes | 397 XMLs — GameServer 3: BattleRoyale (GSID 3, porta 7779, WS 2132) [PRIVADO no Git]
+├── Emulador - Produto Final/                  # Distribuição pronta para execução
+│   ├── Aion Classic - EMULADOR.exe            # Supervisor e inicializador nativo compilado em Rust (painel WebView/HTTP 18080)
+│   ├── Config/                                # Configurações centralizadas e runtime embutido
+│   │   ├── config-example.json                # Modelo versionado com credenciais genéricas e definição dos 5 serviços
+│   │   ├── config.json                        # [LOCAL / GITIGNORED] Credenciais privadas e overrides do supervisor
+│   │   ├── GeoIP/                             # Tabelas IPv4/IPv6 do Firewall GeoIP
+│   │   ├── java-deployment/                   # Runtime Java 25 LTS embutido para execução determinística
+│   │   └── sqlite_ha/                         # [LOCAL / GITIGNORED] Espelhos SQLite HA (auth_security, chat_messaging, gs1_gameforge, gs2_remake, gs3_battleroyale)
+│   ├── ChatServer/                            # config/, libs/, log/, sql/ (aion_cs.sql)
+│   ├── LoginServer/                           # config/, libs/, log/, sql/ (aion_ls.sql)
+│   ├── GameServer-GameForge/                  # config/, data/, libs/, log/, sql/ (aion_gs.sql + 12 scripts de migração/rollback)
+│   ├── GameServer-Remake/                     # config/, data/, libs/, log/, sql/ (aion_gs.sql + 12 scripts de migração/rollback)
+│   └── GameServer-BattleRoyale/               # config/, data/, libs/, log/, sql/ [PRIVADO no Git exceto README.md]
+└── Ferramentas e Documentos/                  # Hub de engenharia reversa, geradores, plugins, patches e relatórios
+    ├── Aion Emulator Generator - Lost Academy Group/  # Plataforma desktop/CLI em Rust v3.1.0 (16 crates) para auditoria 30 domínios, RTTI/Ghidra e geração isolada
+    ├── Auditorias e Relatórios/               # Relatórios consolidados, matrizes CSV e resumos JSON das auditorias Classic 5.0 e EGM
+    ├── Banner/                                # logo-512x512.png
+    ├── Blender - Plugins/                     # Add-ons Python nativos (Blender 4.0-5.2+): importador-mapas-lostacademy e importador-modelos3d-lostacademy (+ .zip)
+    ├── Client e Coletas/                      # [LOCAL / GITIGNORED] Client 5.0 - Dados Extraidos/, Tradução - Português Brasil/, Wireshark - Oficial Classic 5.0/, Wireshark - Emulador/, Outros/
+    ├── Códigos bin64/                         # Módulos nativos C++/MASM reconstruídos via Ghidra/REA
+    │   ├── README.md                          # Regras mandatórias de paridade binária da pasta bin64
+    │   ├── Código Fonte - Version.dll/        # Conector oficial Client-Emulador (AionVersionDll.sln/.vcxproj + suíte tests/)
+    │   ├── Código Fonte - Game.dll (INCOMPLETO - 3%)/  # [INCOMPLETO — NUNCA USAR NO CLIENTE ATÉ PARIDADE 100% COM 31,8 MB]
+    │   └── Código Fonte - Cry*.dll/ (10 DLLs) # Cry3DEngine, CryAnimation, CryEntitySystem, CryFont, CryInput, CryMovie, CryPhysics, CryScriptSystem, CrySoundSystem, Crysystem [SÓ USAR SE 100% IDÊNTICAS]
+    ├── Documentação/                          # guia_daeva_pass_e_aion_look_static_data.md
+    ├── Geo and Nav Builder - Official Client/ # Gerador nativo Java 25 + Recast4j + oxipng para .geo/.mesh/.png e .nav (sem Blender)
+    ├── Opcodes Oficiais - Classic 5.0/        # Referências históricas CSV/MD de opcodes (o código Java + Game.dll são a fonte autoritativa)
+    ├── Patch final - Client 5.0/              # bin32/, bin64/ (version.dll compilada) e README.md
+    └── Programas e Automações/                # Ferramentas de suporte e automação
+        ├── Código Fonte - Executável Rust do Emulador/  # Workspace Rust do supervisor (Cargo.toml, src/*.rs, Build.bat)
+        ├── Ferramentas Python/                # 73 itens (aion_bxml.py, aion_pak.py, aion_unpak.py, aion_pcap.py, pathdat/, etc.)
+        ├── parsersXML/                        # 223 scripts/utilitários de auditoria, sincronização e geração de static_data
+        └── scratch/                           # Scripts auxiliares de análise
 ```
 
 ---
 
-## Banco de Dados e Persistência (Segregação Relacional)
+## Compilação Maven (Java 25 LTS)
 
-O emulador opera com separação estrita de persistência em **3 schemas independentes** (MySQL 8.x / MariaDB 10.x):
-
-### 1. Banco do Login Server (`aion_ls`)
-- **Tabelas (8)**:
-  - `account_data`: Contas, hashes SHA-1, nível de permissão (0=Jogador, 1=VIP, 2=GM, 3=Admin) e créditos.
-  - `account_time`: Registro de tempo online acumulado e dias de assinatura ativa.
-  - `account_login_history`: Log de auditoria de acessos com IP, MAC e timestamps.
-  - `gameservers`: Registro dinâmico de GameServers autorizados, IPs de bind e status de capacidade.
-  - `banned_ip`, `banned_mac`, `banned_hdd`: Controle de segurança e banimentos por rede ou hardware.
-  - `player_transfers`: Controle de migração de personagens entre servidores.
-
-### 2. Banco do Chat Server (`aion_cs`)
-- **Tabelas (1)**:
-  - `chatlog`: Registro persistente de conversas de chat global, local, sussurros e canais para auditoria e moderação.
-
-### 3. Banco do Game Server (`aion_gs`)
-- **Tabelas (`60` tabelas base em `sql/aion_gs.sql` após remoção de `15` tabelas exclusivas/obsoletas do Retail 4.8)**:
-  - `players`: Dados de personagens (classe, gênero, nível, EXP, coordenadas mundiais X/Y/Z/H, HP, MP, DP, cubos).
-  - `inventory`: Itens equipados e na mochila, slots, manastones, fusões e níveis de encantamento.
-  - `player_skills`: Habilidades ativas e passivas, estigmas equipados e cooldowns.
-  - `player_quests`: Missões em andamento, passos concluídos e dados de campanhas 5.0.
-  - `legions` e `legion_members`: Guildas, cargos, direitos de armazém, brasões e histórico.
-  - **Sistemas 5.0 Exclusivos**:
-    - `player_life_stats_sp_ep`: Gestão dos pontos de energia SP e EP introduzidos na expansão 5.0.
-    - `siel_anvil` e `siel_hammer`: Forja de Siel e aprimoramento especial de equipamentos.
-    - `combat_talent_rewards`: Árvores de talentos de combate e marcos de recompensa.
-    - `blackcloud_goods`: Loja Nuvem Negra e produtos disponíveis para resgate in-game.
-    - `global_trade`: Sistema unificado de comércio global entre jogadores.
-    - `quna`: Carteira de moedas Quna e saldo de transações da loja.
-    - `wardrobe`: Guarda-roupa cosmético 5.0 (slots desbloqueados e skins equipadas).
-    - `player_participation_points` e `player_hits`: Concessão de 1 Ponto de Participação a cada 1.000 acertos em NPCs.
-
-### 4. Inicialização e Migração Automática
-- **Rust Database Manager**: O executável supervisor nativo possui rotina embutida que valida a existência dos bancos `aion_cs`, `aion_ls` e `aion_gs`, executando automaticamente os scripts SQL caso as tabelas ainda não existam.
-- **Java DatabaseSchemaService**: O GameServer valida e cria dinamicamente novas tabelas ou colunas necessárias em tempo de boot, garantindo que o servidor nunca falhe por ausência de tabelas recentes.
+O agregador `Código Fonte - Emulador/pom.xml` fixa `<maven.compiler.release>25</maven.compiler.release>`:
+- **Build padrão (`commons`, `chat-server`, `login-server`, `game-server-gameforge`):**
+  `mvn test package` dentro de `Código Fonte - Emulador/`
+- **Build isolado de um GameServer específico** (recomendado pela Regra 1):
+  - GameForge: `cd "Código Fonte - Emulador/game-server-gameforge" && mvn test package`
+  - Remake: `cd "Código Fonte - Emulador/game-server-remake" && mvn test package` (ou perfil `-Premake` na raiz)
+  - BattleRoyale: `cd "Código Fonte - Emulador/game-server-battleroyale" && mvn test package "-Dtest=!NpcAttackReplayTest"` (ou perfil `-Pbattleroyale` na raiz)
+- **Artefatos gerados por GameServer:** `target/game-server-LostAcademyGroup.jar` (GameForge), `target/game-server-remake-LostAcademyGroup.jar` (Remake) e `target/game-server-battleroyale-LostAcademyGroup.jar` (BattleRoyale), que devem ser copiados para `Emulador - Produto Final/GameServer-<Instancia>/libs/` com conferência de SHA-256.
 
 ---
 
-## Mapeamento de Portas e Serviços de Rede
+## Arquitetura Multi-GameServer e Mapeamento de Portas
 
-| Porta TCP | Serviço Responsável | Protocolo | Descrição Técnica |
+O ecossistema executa até **5 processos Java** orquestrados pelo Supervisor Rust (`Aion Classic - EMULADOR.exe`):
+
+| Porta TCP | Serviço / Origem | Protocolo | Finalidade |
 | :---: | :--- | :---: | :--- |
-| **2106** | LoginServer | Aion TCP | Porta primária de autenticação, validação GameGuard e seleção de reinos. |
-| **7777** | GameServer | Aion TCP | Porta do mundo, combate, movimentação, instâncias e sincronização de entidades. |
-| **10241** | ChatServer | Aion TCP | Serviço de comunicação em tempo real, canais e comandos de GM. |
-| **8080** | Cloud Web Engine | HTTP / WS | Gateway Aion Cloud Port, runtime WebGL2 e WebSockets. |
-| **18080** | Rust Supervisor | HTTP / WS | Painel web administrativo do inicializador (`Aion Classic - EMULADOR.exe`). |
+| **2106** | LoginServer (Cliente) | Aion TCP (Blowfish/RSA) | Autenticação de conta, handshake GameGuard e listagem/seleção de GameServers. |
+| **2107** | LoginServer (HWID) | TCP interno (`hwid_collector.h`) | Telemetria de fingerprint de hardware enviada pela `Version.dll` (`loginserver.security.hwid.port`). |
+| **9014** | LoginServer (GS -> LS) | TCP interno | Canal de controle e validação de sessões entre os GameServers e o LoginServer. |
+| **10241** | ChatServer (Cliente) | Aion TCP | Canais de chat em tempo real (região, comércio, LFG, classe) para todos os GameServers. |
+| **9021** | ChatServer (GS -> CS) | TCP interno | Canal de autenticação de tokens de chat e moderação (gag/logout) entre GameServers e ChatServer. |
+| **7777** | GameServer-GameForge (`GSID 1`) | Aion TCP (Rolling XOR) | Mundo principal oficial Classic 5.0 (`enabled: true` por padrão em `config-example.json`). |
+| **7778** | GameServer-Remake (`GSID 2`) | Aion TCP (Rolling XOR) | Servidor Remake balanceado (`enabled: false` por padrão em `config-example.json`). |
+| **7779** | GameServer-BattleRoyale (`GSID 3`) | Aion TCP (Rolling XOR) | Servidor Battle Royale competitivo em Tiamaranta Mesa (`enabled: false` por padrão). |
+| **2130** | Telemetria WebSocket — GameForge | WS | `gameserver.telemetry.websocket.port` em `GameServer-GameForge/config/main/custom.properties`. |
+| **2131** | Telemetria WebSocket — Remake | WS | `gameserver.telemetry.websocket.port` em `GameServer-Remake/config/main/custom.properties`. |
+| **2132** | Telemetria WebSocket — BattleRoyale | WS | `gameserver.telemetry.websocket.port` em `GameServer-BattleRoyale/config/main/custom.properties`. |
+| **18080** | Supervisor Rust (`Aion Classic - EMULADOR.exe`) | HTTP / WebView2 | Painel administrativo local e controle de processos (`gui.http_port`). |
+| **3306** | MySQL / MariaDB | SQL TCP | Banco relacional primário (com fallback automático para SQLite HA local). |
+
+### Ordem Estrita de Inicialização (Supervisor Rust)
+`ChatServer (10241/9021)` -> `LoginServer (2106/2107/9014)` -> `GameServer-GameForge (7777)` (e opcionalmente `Remake (7778)` e `BattleRoyale (7779)` quando habilitados).
 
 ---
 
-## Arquitetura de Módulos Nativos do Cliente (C/C++ — Códigos bin64)
+## Banco de Dados, Migrações e Alta Disponibilidade (MySQL + SQLite HA)
 
-### 1. Reconstrução da Suíte CryEngine (Crytek) via Ghidra & REA MCP
-A pasta `Ferramentas e Documentos/Códigos bin64` abriga os códigos-fonte da CryEngine e da lógica de jogo referente ao Aion Classic 5.0 obtidos por engenharia reversa via **Ghidra 12.1.4** e **REA MCP**:
-- **Regra Estrita para Módulos Crytek**: O desenvolvedor ou agente de automação **SÓ DEVE USAR qualquer DLL reconstruída da Crytek quando garantir que 100% de seu conteúdo é IDÊNTICO ao original, sem divergências**. No cliente de jogo operacional (`<caminho-do-cliente>`), **devem ser mantidas as DLLs originais** da pasta `bin64`.
-- **Regra Inviolável para a `Game.dll`**: A `Game.dll` **NÃO ESTÁ COMPLETA**. Apesar da catalogação de suas 1.977 classes RTTI e 1.833 VTables, as rotinas de seus **~31.8 MB** não estão finalizadas. Ela **NUNCA DEVE SER USADA** ou colocada no cliente operacional até paridade 100% comprovada com o binário original de 31.8 MB.
+O emulador opera com **5 schemas MySQL/MariaDB isolados** e **5 espelhos locais SQLite HA** (`Emulador - Produto Final/Config/sqlite_ha/`):
 
-### 2. `version.dll` (Conector Client-Emulador & Hub Homologado de Customs)
-- **Mecanismo e Conexão**: Carregada automaticamente pelo binário do cliente `Aion.bin` via técnicas de proxy DLL de sistema (`version.dll`). É a **responsável exclusiva por conectar o cliente oficial ao emulador**, realizando o bypass de validações e servidores oficiais (NCSoft / Gameforge) e direcionando as conexões WinSock para `127.0.0.1:2106` e `127.0.0.1:7777`.
-- **Hub Homologado de Customizações ("Customs")**: É o ponto arquitetural correto para implementar melhorias e customizações sem violar os binários originais:
-  - **Hook No-IP**: Intercepta a API WinSock (`connect`, `inet_ntoa`, `lstrcpynA`, `gethostbyname`), redirecionando silenciosamente chamadas para IPs externos para o emulador local (`127.0.0.1`) e tráfego HTTP/Shop para `127.0.0.1:8080`.
-  - **Injeção de Idioma PT-BR & Bypass de País**: Patch dinâmico de tabelas de idioma em módulos CryEngine para habilitar `BRA` e neutralizar restrições regionais.
-  - **Compatibilidade e Estabilidade Gráfica**: Desbloqueio de resolução até 4096×4096 no `crysystem`, correção de flickering de shaders, correção de afinidade de CPU para processadores com 32+ cores e correção de stack x64/VEH no Windows 11 (24H2+).
-  - **Gameplay Fixes 5.0**: Interceptor de exibição de saldo de Quna (`quna_fix`) e correção do diálogo de resultado de desmonte de itens (`siel_hammer_fix`).
-- **Independência Completa**: Opera de forma 100% autônoma e standalone para redirecionamento, idioma e estabilidade do cliente oficial.
+| Serviço | Schema MySQL | Espelho SQLite HA | Script Base (`Emulador - Produto Final/.../sql/`) | Tabelas Base (MySQL) / HA (SQLite) |
+| :--- | :--- | :--- | :--- | :---: |
+| **LoginServer** | `aionclassic_ls` | `auth_security.db` | `LoginServer/sql/aion_ls.sql` | **8** MySQL / **13** SQLite (`schema_ls.sql`) |
+| **ChatServer** | `aionclassic_cs` | `chat_messaging.db` | `ChatServer/sql/aion_cs.sql` | **1** MySQL / **5** SQLite (`schema_cs.sql`) |
+| **GameForge (`GSID 1`)** | `aionclassic_gs` | `gs1_gameforge.db` | `GameServer-GameForge/sql/aion_gs.sql` | **60** MySQL / **76** SQLite (`schema_gs.sql`) |
+| **Remake (`GSID 2`)** | `aionclassic_gs2` | `gs2_remake.db` | `GameServer-Remake/sql/aion_gs.sql` | **60** MySQL / **76** SQLite (`schema_gs.sql`) |
+| **BattleRoyale (`GSID 3`)** | `aionclassic_gs3` | `gs3_battleroyale.db` | `GameServer-BattleRoyale/sql/aion_gs.sql` | **60** MySQL / **76** SQLite (`schema_gs.sql`) |
 
----
-
-## Subsistema de Navegação e Pathfinding (CryEngine Native-Path)
-
-O emulador conta com um motor primário de navegação de alta fidelidade e resolução tridimensional (`com.lostacademy.nativepath`), consumindo diretamente os arquivos compilados da CryEngine (`*-path.dat`) extraídos das pastas de mapas do cliente oficial GameForge 5.0 (`Levels/`).
-
-### Cadeia de 4 Camadas de Fallback:
-1. **Camada 1: Native-Path (CryEngine `*-path.dat`)**:
-   - Resolução ultraprecisa de 0.5m por célula.
-   - Algoritmo A* heurístico tridimensional com fila de prioridade e suavização de trajetórias via *string-pulling raycasting*.
-   - Suporte nativo a desníveis verticais, pontes, túneis e conexões de adjacência pré-calculadas.
-2. **Camada 2: NavMesh (.nav Recast)**: Malhas trianguladas 3D carregadas sob demanda via `NavService` como primeira rota de contingência.
-3. **Camada 3: Eleanor (Geometria / Line-of-Sight)**: Rastreamento dinâmico ponto a ponto via `FollowMotor` com checagens de linha de visão e detecção de obstáculos.
-4. **Camada 4: Vanilla / Comportamento Direto**: Movimentação com ajuste de elevação Z via `GeoService.getZ`.
-
-### Configuração (`geodata.properties`):
-```properties
-gameserver.nativepath.enable = true
-gameserver.nativepath.dir = data/native-path/
-gameserver.nativepath.max_cached_maps = 15
-gameserver.nativepath.inactive_timeout_ms = 300000
-gameserver.nativepath.cleanup_interval_ms = 180000
-gameserver.nativepath.max_search_nodes = 4000
-gameserver.nativepath.debug = false
-```
+### Detalhamento Real dos Schemas
+1. **LoginServer (`aion_ls.sql` — 8 tabelas):** `account_data`, `account_login_history`, `account_time`, `banned_hdd`, `banned_ip`, `banned_mac`, `gameservers`, `player_transfers`. (SQLite `commons/resources/sqlite/schema_ls.sql` acrescenta `account_creation_log`, `local_outbox`, `reconcile_conflicts`, `schema_meta`, `sync_checkpoint`.)
+2. **ChatServer (`aion_cs.sql` — 1 tabela):** `chatlog`. (SQLite `schema_cs.sql` acrescenta as 4 tabelas de controle HA.)
+3. **GameServers (`aion_gs.sql` — 60 tabelas base):**
+   - **Núcleo:** `players`, `player_appearance`, `player_life_stats`, `inventory`, `item_stones`, `player_skills`, `player_quests`, `player_titles`, `player_recipes`, `player_settings`, `player_macrosses`, `player_motions`, `player_emotions`, `player_effects`, `player_cooldowns`, `item_cooldowns`, `craft_cooldowns`, `portal_cooldowns`, `player_bind_point`, `player_pets`, `player_punishments`, `player_passkey`, `player_equipment_setting`, `player_npc_factions`, `friends`, `blocks`, `mail`, `broker`, `abyss_rank`, `siege_locations`, `legions`, `legion_members`, `legion_emblems`, `legion_announcement_list`, `legion_history`, `legion_applicant`, `legion_craft`, `legion_donation`, `legion_growth`, `legion_mission`, `player_legion_donation`, `announcements`, `bookmark`, `commands_access`, `custom_instance`, `custom_instance_records`, `event`, `guides`, `old_names`, `server_variables`, `surveys`.
+   - **Sistemas Classic 5.0 no schema base:** `account_blackcloud_goods`, `account_quna`, `global_trade_listings`, `player_battle_pass`, `player_battle_pass_quest`, `player_battle_pass_reward`, `player_combat_talent_rewards`, `player_siel_anvil`, `player_wardrobe`.
+   - **Scripts de migração em `GameServer-*/sql/`:** `update_2026-09-14_player_life_stats_sp_ep.sql` (colunas SP/EP em `player_life_stats`), `update_2026-09-17_siel_anvil.sql`, `update_2026-09-19_combat_talent_rewards.sql`, `update_2026-09-21_blackcloud_goods.sql`, `update_2026-09-21_global_trade.sql`, `update_2026-09-21_quna.sql`, `update_2026-09-21_wardrobe.sql`, `update_2026-09-27_classic_titles.sql` (+ `rollback_2026-09-27_classic_titles.sql`), `update_2026-09-30_face_expression.sql`, `update_2026-10-01_custom_systems.sql` e `update_static_data_daevapass_shop.sql` (remove tabelas aposentadas `daeva_pass_*` e `aionlook_shop*`, preservando progresso individual dos jogadores).
+   - **Espelho SQLite HA (`commons/resources/sqlite/schema_gs.sql` — 76 tabelas):** consolida as `60` tabelas base + `12` tabelas de sistemas custom (`appearance_cooldown`, `br_appearance_cooldown`, `player_alter_stats`, `player_appearance_cooldown`, `player_combat_power`, `player_hairstyle`, `player_hits`, `player_moros`, `player_participation_points`, `player_secure_area_log`, `player_storybook_finished`, `player_storybook_items`) + `4` tabelas de controle HA (`local_outbox`, `reconcile_conflicts`, `schema_meta`, `sync_checkpoint`).
+4. **Fallback e Reconciliação Automática (`DatabaseFactory` + `com.lostacademy.ha` + Rust `db_manager.rs`):**
+   - Prioridade: `config/network/database.properties` -> fallback automático para `Emulador - Produto Final/Config/config.json` -> se o MySQL estiver indisponível, fallback transparente para SQLite HA com tradução de dialeto, journal ACID (`local_outbox`) e reconciliação idempotente ao retorno do MySQL.
 
 ---
 
-## Firewall GeoIP & Proteção de Fronteiras
+## Arquitetura de Módulos Nativos do Cliente (C/C++ — `Códigos bin64`)
 
-Integrado no pacote `com.aionemu.commons.network.GeoIPFilterService`:
+### 1. Reconstrução CryEngine & `Game.dll` via Ghidra 12.1.4 e REA
+- **Regra Estrita para as 10 DLLs CryEngine (`Cry3DEngine`, `CryAnimation`, `CryEntitySystem`, `CryFont`, `CryInput`, `CryMovie`, `CryPhysics`, `CryScriptSystem`, `CrySoundSystem`, `Crysystem`):** NUNCA substituir uma DLL CryEngine no cliente operacional enquanto não houver garantia de paridade binária/funcional 100% idêntica ao original.
+- **Regra Inviolável para `Código Fonte - Game.dll (INCOMPLETO - 3%)`:** Está apenas em ~3% de reconstrução em relação ao binário oficial de ~31,8 MB (`SHA-256: 26dc343465c976c0c0cb81e5fe274811f5cb1ba090fcf7e44f3c7768defbe8e2`). **NUNCA colocar no cliente operacional.**
 
-1. **Bloqueio no Socket**: Conexões oriundas de faixas IP fora dos países autorizados são rejeitadas instantaneamente no nível NIO TCP antes do handshake de criptografia.
-2. **Faixas IPv4 e IPv6**: Base de prefixos globais indexada em memória na inicialização.
-3. **Configuração (`geo_firewall.properties`)**:
-   - `geo.firewall.enable`: Ativa/desativa o firewall (`true` / `false`).
-   - `geo.firewall.allowed_countries`: Países liberados (ex: `BR,PT,US` ou `all`).
-   - `geo.firewall.manual_whitelist_ips`: IPs individuais autorizados que ignoram restrição geográfica.
-
----
-
-## Arquitetura de Rede e Opcodes (Classic 5.0)
-
-### 1. Fio de Rede (Wire Protocol) e Criptografia
-- **Enquadramento**: `[u16 length (inclusive)][corpo cifrado]`
-- **Corpo Cifrado**: `[u16 opcode_fio][1 byte staticServerPacketCode = 0x65][u16 checksum = ~opcode_fio][payload]`
-- **Handshake Inicial**: Primeiro pacote do servidor é `S_KEY` (11 bytes em claro). Os 4 bytes finais trazem o seed para cálculo da chave Blowfish/XOR de 8 bytes.
-- **Transformação Canônica de Opcodes (GameServer)**:
-  - **Cliente $\to$ Servidor**:
-    $$\text{decOp} = ((\text{wireOp} \oplus 0x36) - 0xC4) \pmod{0x10000}$$
-  - **Servidor $\to$ Cliente**:
-    $$\text{decOp} = ((\text{wireOp} \oplus 0xD4) - 0xC4) \pmod{0x10000}$$
+### 2. `Version.dll` (`Ferramentas e Documentos/Códigos bin64/Código Fonte - Version.dll/`)
+Proxy DLL de sistema (`AionVersionDll.sln` / `AionVersionDll.vcxproj`, compilável via `build.bat`, distribuída em `Ferramentas e Documentos/Patch final - Client 5.0/bin64/`). É o **único hub homologado** para conexão e customizações do cliente oficial:
+- **Núcleo de Rede & Estabilidade:** `ip_fix.cpp` (No-IP / redirecionamento WinSock), `multiserver_fix.h` (roteamento multi-GameServer preservando IPs de `SM_SERVER_LIST`), `hwid_collector.h` (telemetria HWID na porta `2107`), `shader_fix.cpp`, `stack_fix_x64.cpp` + `asmfix64.asm` (estabilidade x64/VEH Windows 11), `exports.cpp`/`version.cpp`.
+- **Correções Classic 5.0:** `charge_fix.h`, `globaltrade_fix.h`, `hair_color_fix.h`, `harp_fix.h`, `inventory_fix.h`, `quna_fix.h`, `siel_hammer_fix.h`.
+- **Módulo Battle Royale & Sync (`battle-royale/`):** `br_module.h`, `hud/aion_today_fix.h`, `hud/battleroyale_hud.h`, `hud/br_black_smoke_tex.h` (extração nativa de `deva_fountainwave01a.dds` de `deva_Textures.pak`), `hud/br_ui_cleanup.h` (reflow HUD + restauração de `default_exchange`/`default_highcraft` fora do BR), `restrictions/br_packet_suppress.h`, `restrictions/br_restrictions_fix.h` (`BrApplyChatInputLock` respeitando `isStaff`), `shop/aionlook_shop_fix.h`, `sync/br_template_sync.h`, `sync/daevapass_sync.h` (sincronização multi-chunk `SM_DAEVAPASS_SYNC` + ocultação recursiva de widgets Premium no Daeva Pass).
+- **Testes C++ em `tests/`:** `globaltrade_fix_checks.cpp`, `multiserver_fix_checks.cpp`, `quna_fix_checks.cpp`, `siel_hammer_fix_checks.cpp`.
 
 ---
 
-### 2. Opcodes Canônicos: Login Server
-| Direção | Opcode Fio | Nome do Pacote | Descrição Técnica |
-| :--- | :---: | :--- | :--- |
-| C $\to$ S | `0x07` | `CM_AUTH_GG` | Handshake de integridade do GameGuard |
-| C $\to$ S | `0x0B` | `CM_LOGIN` | Envio de credenciais criptografadas via RSA (Usuário/Senha) |
-| C $\to$ S | `0x05` | `CM_SERVER_LIST` | Requisição da lista de servidores disponíveis |
-| C $\to$ S | `0x02` | `CM_PLAY` | Seleção do servidor de jogo e solicitação de token |
-| C $\to$ S | `0x08` | `CM_UPDATE_SESSION` | Sincronização de identificador de sessão ativa |
-| C $\to$ S | `0x0E` | `CM_NP_LOGIN` | Autenticação unificada via token Web / Launcher |
-| S $\to$ C | `0x00` | `SM_INIT` | Handshake inicial (Chave RSA + Chave Blowfish + Session ID) |
-| S $\to$ C | `0x01` | `SM_LOGIN_FAIL` | Resposta de falha de autenticação |
-| S $\to$ C | `0x02` | `SM_LOGIN_OK` | Confirmação de login com chaves `loginOk1` e `loginOk2` |
-| S $\to$ C | `0x04` | `SM_SERVER_LIST` | Tabela oficial de servidores (ID, IP, Porta, Status, População) |
-| S $\to$ C | `0x06` | `SM_PLAY_FAIL` | Notificação de erro na entrada de servidor |
-| S $\to$ C | `0x07` | `SM_PLAY_OK` | Token de autorização para conexão ao GameServer |
-| S $\to$ C | `0x0B` | `SM_AUTH_GG` | Validação positiva GameGuard |
-| S $\to$ C | `0x0C` | `SM_UPDATE_SESSION` | Confirmação de sessão |
+## Subsistema de Navegação, Geodata e Pathfinding
+
+O emulador combina três camadas coordenadas diretamente em `NpcMoveController.java`, configuradas em `config/main/geodata.properties` (`GeoDataConfig.java`) e `NativePathConfig.java`:
+
+1. **Camada Primária — Grade Oficial CryEngine (`PathDatService` em `com.lostacademy.nativepath`):**
+   - Consome diretamente os arquivos `*-path.dat` extraídos do cliente oficial em `data/native-path/` (`118` mapas catalogados sob demanda com cache LRU e resolução de 0,5 m).
+   - Usada primariamente em perseguição e retorno ao spawn quando `gameserver.geodata.pathdat.enable = true` e o mapa possui grade (`usaGrade`).
+   - Parâmetros reais em `geodata.properties` (`GeoDataConfig`):
+     - `gameserver.geodata.pathdat.enable = true`
+     - `gameserver.geodata.pathdat.dir = data/native-path/`
+     - `gameserver.geodata.pathdat.follow_floor = true`
+     - `gameserver.geodata.pathdat.max_nodes = 100000`
+     - `gameserver.geodata.pathdat.max_path_length = 100`
+     - `gameserver.geodata.pathdat.allow_drop = false`
+   - Parâmetros de cache em `NativePathConfig`: `gameserver.nativepath.enable = true`, `dir = data/native-path/`, `inactive_timeout_ms = 180000`, `cleanup_interval_ms = 60000`, `max_search_nodes = 3000`, `debug = false`.
+2. **Camada de Fallback — NavMesh Recast4j (`NavService` / `NavData` em `com.lostacademy.nav`):**
+   - Malhas trianguladas `.nav` geradas sem Blender pelo `Ferramentas e Documentos/Geo and Nav Builder - Official Client/` (`data/nav/`, cache LRU de 15 mapas + cache negativo `missingNavMaps`).
+   - Atende mapas sem `*-path.dat`, cálculo de superfície `getNavSurfaceZ`, movimentos forçados (`gameserver.geodata.forced_move.nav_fallback = true`, Fear/Dash/Pull/Stumble) e fallback quando `pathdat.enable = false`.
+3. **Camada de Geometria e Colisão (`GeoService` em `com.aionemu.gameserver.world.geo` + `geoEngine/`):**
+   - Arquivos `.geo`, `models.mesh` e heightmaps `.png` (`gameserver.geodata.enable`, `cansee.enable`, `fear.enable`, `npc.move`, `materials.enable`, `shields.enable`) para linha de visão (`canSee`), altura Z, portas dinâmicas e escudos.
 
 ---
 
-### 3. Opcodes Canônicos: Chat Server
-| Direção | Opcode Fio | Nome do Pacote | Descrição Técnica |
-| :--- | :---: | :--- | :--- |
-| C $\to$ S | `0x00` | `CM_CHAT_INI` | Inicialização da conexão TCP de chat |
-| C $\to$ S | `0x05` | `CM_PLAYER_AUTH` | Autenticação do jogador com token do GameServer |
-| C $\to$ S | `0x10` | `CM_CHANNEL_REQUEST` | Requisição de ingresso ou saída de canal de chat |
-| C $\to$ S | `0x14` | `CM_CHANNEL_MESSAGE` | Envio de mensagem de texto para canal |
-| S $\to$ C | `0x00` | `SM_CHAT_INI` | Resposta de inicialização do serviço de chat |
-| S $\to$ C | `0x01` | `SM_PLAYER_AUTH_RESPONSE` | Validação da autenticação e liberação de canais |
-| S $\to$ C | `0x11` | `SM_CHANNEL_RESPONSE` | Confirmação de entrada no canal |
-| S $\to$ C | `0x15` | `SM_CHANNEL_MESSAGE` | Broadcast de mensagem de chat |
+## Firewall GeoIP (`commons`)
+
+Implementado em `com.aionemu.commons.network.GeoIPFilterService` (`GeoFirewallConfig`):
+- Bloqueia conexões TCP fora dos países permitidos ainda no handshake NIO antes da criptografia.
+- Carrega tabelas IPv4/IPv6 de `Emulador - Produto Final/Config/GeoIP/`.
+- Propriedades (`geo_firewall.properties`): `geo.firewall.enable`, `geo.firewall.allowed_countries`, `geo.firewall.manual_whitelist_ips`.
 
 ---
 
-### 4. Opcodes Canônicos: Game Server (Classic 5.0)
+## Arquitetura de Rede, Criptografia e Opcodes Reais (Classic 5.0)
 
-#### Pacotes de Cliente $\to$ Servidor (`CM_*`)
-| WireOp | DecOp | Nome do Pacote | Descrição / Payload |
+### 1. Criptografia Real por Servidor
+- **LoginServer (`CryptEngine.java`):** Cifra **Blowfish** com chave inicial estática + troca de chave de sessão + criptografia **RSA** para credenciais no `CM_LOGIN` + verificação de checksum 32-bit.
+- **GameServers (`Crypt.java` e `EncryptionKeyPair.java`):** **NÃO usam Blowfish.** Utilizam **cifra de fluxo Rolling XOR** com chave estática de 64 bytes (`staticKey`) + chaves dinâmicas de 8 bytes (`clientPacketKey` / `serverPacketKey`) inicializadas a partir do seed aleatório enviado em claro no `SM_KEY` (`(key ^ 0xCD92E451) + 0x3FF2CC87`).
+  - **Enquadramento:** `[u16 length (inclusive)][corpo cifrado]`
+  - **Cabeçalho decifrado (5 bytes):** `[u16 wireOp][1 byte staticCode][u16 ~wireOp]`
+  - **Código estático:** Cliente -> Servidor `staticClientPacketCode = 0x6F`; Servidor -> Cliente `staticServerPacketCode = 0x65`.
+- **Fórmulas Exatas de Ofuscação de Opcodes no GameServer (`Game.dll` Classic 5.0):**
+  - **Client -> Server (C -> S, fórmula exata do `Game.dll`):**
+    $$\text{wireOp} = (((( \text{nativeOp} + \text{0xC4} ) \oplus \text{0xE5}) + \text{0x0C}) \oplus \text{0xDF}) \bmod \text{0x10000}$$
+    *(Nota: `Crypt.decodeClientPacketOpcode` implementa `((op ^ 0x36) - 0xC4) & 0xFFFF` como aproximação herdada sem carry; o emulador despacha pacotes pelo `wireOp` exato registrado em `AionPacketHandlerFactory`.)*
+  - **Server -> Client (S -> C, exata em `Crypt.encodeOpcodec` e `Game.dll`, serializada em 16 bits no `writeH`):**
+    $$\text{wireOp} = (\text{op} + \text{0xC4}) \oplus \text{0xD4}$$
+
+---
+
+### 2. Opcodes Verificados: LoginServer (`login-server`)
+
+| Direção | Opcode | Classe | Descrição |
 | :---: | :---: | :--- | :--- |
-| `0x00F2` | `0x0000` | `CM_VERSION_CHECK` | Verificação de versão de build do cliente 5.0 |
-| `0x00E0` | `0x0012` | `CM_TIME_CHECK` | Sincronização de clock e ping do cliente |
-| `0x00F1` | `0x0003` | `CM_QUIT` | Confirmação de desconexão graciosa |
-| `0x00FE` | `0x0004` | `CM_MAY_QUIT` | Janela de contagem regressiva para saída |
-| `0x0182` | `0x00F0` | `CM_L2AUTH_LOGIN_CHECK` | Autenticação de credenciais transferidas do LoginServer |
-| `0x0114` | `0x005E` | `CM_CHARACTER_LIST` | Requisição de lista de personagens da conta |
-| `0x0115` | `0x005F` | `CM_CREATE_CHARACTER` | Criação de novo personagem e customização visual |
-| `0x01E9` | `0x011B` | `CM_DELETE_CHARACTER` | Marcação de personagem para exclusão |
-| `0x011A` | `0x0058` | `CM_RESTORE_CHARACTER` | Cancelamento de exclusão de personagem |
-| `0x00ED` | `0x0017` | `CM_CHARACTER_EDIT` | Modificação de aparência |
-| `0x0143` | `0x00B1` | `CM_CHECK_NICKNAME` | Verificação de disponibilidade de apelido |
-| `0x00EA` | `0x0018` | `CM_ENTER_WORLD` | Entrada no mundo de jogo com o personagem selecionado |
-| `0x01A0` | `0x00D2` | `CM_CHARACTER_PASSKEY` | Autenticação da senha secundária de segurança |
-| `0x0190` | `0x00E2` | `CM_AUTH_SUCCESS` | Notificação de sucesso de autorização |
-| `0x01AC` | `0x00D6` | `CM_MAC_ADDRESS` | Envio de endereço físico e hardware ID |
-| `0x00EB` | `0x0019` | `CM_LEVEL_READY` | Conclusão do carregamento de mapa/cena |
-| `0x00E8` | `0x001A` | `CM_UI_SETTINGS` | Configurações locais de interface e atalhos |
-| `0x00E9` | `0x001B` | `CM_CHAT_MESSAGE_PUBLIC` | Envio de mensagem de chat público |
-| `0x00D6` | `0x001C` | `CM_CHAT_MESSAGE_WHISPER`| Envio de mensagem de chat privado |
-| `0x00D2` | `0x0020` | `CM_ATTACK` | Desferimento de ataque básico físico |
-| `0x00D3` | `0x0021` | `CM_CASTSPELL` | Execução ou canalização de magia/habilidade |
-| `0x00D0` | `0x0022` | `CM_TOGGLE_SKILL_DEACTIVATE`| Desativação voluntária de skill toggle |
-| `0x00D1` | `0x0027` | `CM_REMOVE_ALTERED_STATE`| Cancelamento voluntário de buff/aura |
-| `0x00C7` | `0x002D` | `CM_USE_ITEM` | Consumo ou ativação de item do inventário |
-| `0x00C4` | `0x002E` | `CM_EQUIP_ITEM` | Equipar ou desequipar item/arma |
-| `0x00C2` | `0x0030` | `CM_MOVE` | Movimentação tridimensional e vetores de rotação |
-| `0x00C3` | `0x0031` | `CM_MOVE_IN_AIR` | Voo livre ou navegação em Windstream |
-| `0x00C0` | `0x0032` | `CM_QUESTION_RESPONSE` | Resposta a diálogo de confirmação/pergunta |
-| `0x00C1` | `0x0033` | `CM_BUY_ITEM` | Compra/venda direta em NPC comerciante |
-| `0x00CE` | `0x0034` | `CM_SHOW_DIALOG` | Abertura de diálogo com NPC |
-| `0x00CD` | `0x0037` | `CM_TARGET_SELECT` | Seleção ou troca de alvo em mira |
-| `0x00C8` | `0x003A` | `CM_GM_COMMAND_SEND` | Execução de comando administrativo |
-| `0x00C9` | `0x003B` | `CM_EMOTION` | Execução de emote, descanso ou sentar |
-| `0x0136` | `0x003C` | `CM_REMOVE_STIGMA`| Desequipar / remover pedra de estigma (4 bytes) |
-| `0x01F3` | `0x0101` | `CM_GLOBAL_TRADE` | Comércio global unificado 5.0 |
-| `0x0222` | `0x0150` | `CM_CLIENT_PING_STATE`| Heartbeat contínuo de latência do cliente |
+| C -> S | `0x00` / `0x0B` | `CM_LOGIN` | Envio de credenciais criptografadas via RSA |
+| C -> S | `0x02` | `CM_PLAY` | Seleção do GameServer e pedido de chave de entrada |
+| C -> S | `0x05` | `CM_SERVER_LIST` | Requisição da lista de GameServers |
+| C -> S | `0x07` | `CM_AUTH_GG` | Handshake GameGuard |
+| C -> S | `0x08` | `CM_UPDATE_SESSION` | Sincronização de sessão |
+| S -> C | `0x00` | `SM_INIT` | Handshake inicial (Session ID + chave RSA + chave Blowfish) |
+| S -> C | `0x01` | `SM_LOGIN_FAIL` | Falha de autenticação |
+| S -> C | `0x02` | `SM_ACCOUNT_BANNED` | Conta banida |
+| S -> C | `0x03` | `SM_LOGIN_OK` | Login aprovado (`loginOk1`, `loginOk2`) |
+| S -> C | `0x04` | `SM_SERVER_LIST` | Lista de GameServers (ID, IP, porta, população, status) |
+| S -> C | `0x06` | `SM_PLAY_FAIL` | Falha ao entrar no GameServer |
+| S -> C | `0x07` | `SM_PLAY_OK` | Autorização de entrada no GameServer (`playOk1`, `playOk2`) |
+| S -> C | `0x08` | `SM_ACCOUNT_KICK` | Expulsão de sessão duplicada |
+| S -> C | `0x09` | `SM_ACCOUNT_BANNED_2` | Notificação estendida de banimento |
+| S -> C | `0x0B` | `SM_AUTH_GG` | Confirmação GameGuard |
+| S -> C | `0x0C` | `SM_UPDATE_SESSION` | Confirmação de sessão |
 
-#### Pacotes de Servidor $\to$ Cliente (`SM_*`)
-| Opcode | Nome da Classe | Descrição / Payload |
+*(Canal interno GS <-> LS na porta `9014`: opcodes `0..13` em `GsPacketHandlerFactory`.)*
+
+---
+
+### 3. Opcodes Verificados: ChatServer (`chat-server`)
+
+| Direção | Opcode | Classe | Descrição |
+| :---: | :---: | :--- | :--- |
+| C -> S | `0x30` | `CM_CHAT_INI` | Inicialização de conexão TCP de chat |
+| C -> S | `0x05` | `CM_PLAYER_AUTH` | Autenticação do jogador com token do GameServer |
+| C -> S | `0x0B` | `CM_CHANNEL_CREATE` | Criação de canal |
+| C -> S | `0x0D` | `CM_CHANNEL_JOIN` | Ingresso em canal |
+| C -> S | `0x10` | `CM_CHANNEL_REQUEST` | Solicitação de canal aberto |
+| C -> S | `0x12` | `CM_CHANNEL_LEAVE` | Saída de canal |
+| C -> S | `0x18` | `CM_CHANNEL_MESSAGE` | Envio de mensagem em canal |
+| C -> S | `0x2C` | `CM_PLAYER_INFO` | Atualização de dados de jogo do usuário |
+| C -> S | `0xFF` | `CM_PING` | Keepalive de chat |
+| S -> C | `0x31` | `SM_CHAT_INI` | Resposta de inicialização do chat |
+| S -> C | `0x02` | `SM_PLAYER_AUTH_RESPONSE` | Resultado da autenticação de chat |
+| S -> C | `0x11` | `SM_CHANNEL_RESPONSE` | Confirmação de canal |
+| S -> C | `0x1A` | `SM_CHANNEL_MESSAGE` | Broadcast de mensagem em canal |
+
+*(Canal interno GS <-> CS na porta `9021`: `0x00 CM_CS_AUTH`, `0x01 CM_PLAYER_AUTH`, `0x02 CM_PLAYER_LOGOUT`, `0x03 CM_PLAYER_GAG`.)*
+
+---
+
+### 4. Opcodes Principais Verificados: GameServer (`game-server-gameforge` & `game-server-remake`)
+
+Totais reais auditados: **271 opcodes CM únicos** (`242` classes, `0` colisões de estado) e **359 SMs** em `ServerPacketsOpcodes` (incluindo extensões `Version.dll` `0x01E2`/`0x01E3`/`0x01E5`).
+
+#### Principais `CM_*` (Client -> Server, por `wireOp` registrado em `AionPacketHandlerFactory`)
+
+| WireOp | Classe | Estado(s) | Função |
+| :---: | :--- | :---: | :--- |
+| `0x00F2` | `CM_VERSION_CHECK` | `CONNECTED` | Validação de versão Classic 5.0 |
+| `0x00E0` | `CM_TIME_CHECK` | `CONNECTED`, `AUTHED`, `IN_GAME` | Sincronização de relógio (`C_SYNC_TIME`) |
+| `0x0182` | `CM_L2AUTH_LOGIN_CHECK` | `CONNECTED` | Autenticação de sessão vinda do LoginServer (`0x0117` alias) |
+| `0x01AC` | `CM_MAC_ADDRESS` | `CONNECTED`, `AUTHED` | Informações de máquina / MAC |
+| `0x0114` | `CM_CHARACTER_LIST` | `AUTHED` | Lista de personagens da conta |
+| `0x0115` | `CM_CREATE_CHARACTER` | `AUTHED` | Criação de personagem |
+| `0x011A` | `CM_DELETE_CHARACTER` | `AUTHED` | Exclusão de personagem |
+| `0x011B` | `CM_RESTORE_CHARACTER` | `AUTHED` | Restauração de personagem |
+| `0x00E5` | `CM_CHARACTER_EDIT` | `AUTHED` | Edição de aparência / gênero (`0x00ED` legado) |
+| `0x0143` | `CM_CHECK_NICKNAME` | `AUTHED` | Verificação de disponibilidade de nome |
+| `0x01A0` | `CM_CHARACTER_PASSKEY` | `AUTHED` | Senha secundária |
+| `0x00EA` | `CM_ENTER_WORLD` | `AUTHED` | Entrada no mundo com personagem |
+| `0x00EB` | `CM_LEVEL_READY` | `AUTHED`, `IN_GAME` | Conclusão do carregamento do mapa |
+| `0x00FE` | `CM_PING` | `AUTHED`, `IN_GAME` | Keepalive `C_ALIVE` (a cada 180s -> `SM_PONG`) |
+| `0x00F1` | `CM_QUIT` | `AUTHED`, `IN_GAME` | Saída do servidor (`C_ASK_QUIT`) |
+| `0x0099` | `CM_CHAT_MESSAGE_PUBLIC` | `IN_GAME` | Chat público (`C_SAY`) |
+| `0x00CE` | `CM_CHAT_MESSAGE_WHISPER` | `IN_GAME` | Sussurro privado |
+| `0x00C2` | `CM_MOVE` | `IN_GAME` | Movimentação 3D (`C_MOVE_NEW`) |
+| `0x00C3` | `CM_MOVE_IN_AIR` | `IN_GAME` | Voo / Windstream |
+| `0x0161` | `CM_SPIN` | `IN_GAME` | Rotação de heading no lugar (`C_SPIN`) |
+| `0x00D2` | `CM_ATTACK` | `IN_GAME` | Ataque básico |
+| `0x00D3` | `CM_CASTSPELL` | `IN_GAME` | Conjuração de habilidade (`C_USE_SKILL`) |
+| `0x00C6` | `CM_TURN_OFF_MAINTAIN_SKILL` | `IN_GAME` | Cancelamento de skill mantida por índice |
+| `0x0160` | `CM_REJECT_REVIVE` | `IN_GAME` | Recusa de ressurreição por outro jogador |
+| `0x00CD` | `CM_TARGET_SELECT` | `IN_GAME` | Seleção de alvo |
+| `0x00F6` | `CM_SHOW_DIALOG` | `IN_GAME` | Interação com NPC / objeto (`C_USE_OBJECT`) |
+| `0x00F4` | `CM_DIALOG_SELECT` | `IN_GAME` | Seleção de opção em diálogo HTML |
+| `0x00C1` | `CM_BUY_ITEM` | `IN_GAME` | Compra / venda em mercador NPC |
+| `0x011F` | `CM_CRAFT` | `IN_GAME` | Crafting / Morph Classic 5.0 (`C_COMBINE`) |
+| `0x0135` | `CM_PRIVATE_STORE` | `IN_GAME` | Loja pessoal (preço 4 bytes) |
+| `0x02DE` | `CM_LEGION_WH_KINAH` | `IN_GAME` | Depósito / saque de Kinah no Armazém de Legion |
+| `0x019C` | `CM_LEGION_BUY_BUFF` | `IN_GAME` | Compra de buffs da Legion Buff Tree 5.0 |
+| `0x0181` | `CM_RANKING_SUBSCRIBE` | `AUTHED`, `IN_GAME` | Inscrição no Combat Power Ranking |
+| `0x01B6` | `CM_RANKING_INFO` | `IN_GAME` | Consulta de ranking (abas `1000..1003`) |
+| `0x03DD` | `CM_CHANGE_SKILL_SKIN` | `IN_GAME` | Troca de Skill Skin 5.0 |
+
+#### Principais `SM_*` (Server -> Client, por `op` pré-ofuscação em `ServerPacketsOpcodes`)
+
+| Opcode (`op`) | Classe | Nome `Game.dll` / Função |
 | :---: | :--- | :--- |
-| `0x0000` | `S_VERSION_CHECK` | Validação de protocolo e confirmação de build |
-| `0x0001` | `S_STATUS` | Atributos gerais do personagem (HP, MP, DP, Ataque, Defesa) |
-| `0x0003` | `S_HIT_POINT` | Atualização instantânea de pontos de vida |
-| `0x0004` | `S_MANA_POINT` | Atualização instantânea de pontos de mana |
-| `0x0008` | `S_EXP` | Atualização de pontos de experiência e nível |
-| `0x000D` | `S_TUTORIAL_HINT` | Notificações contextuais de tutorial 5.0 |
-| `0x000E` | `S_PUT_NPC` | Spawn de NPC no mundo com coordenadas e templates |
-| `0x000F` | `S_WORLD` | Notificação de transição de mundo/mapa |
-| `0x0014` | `S_REQUEST_TELEPORT` | Execução de teleporte de coordenadas |
-| `0x0016` | `S_REMOVE_OBJECT` | Remoção de entidade da tela (despawn / distância) |
-| `0x0018` | `S_MESSAGE` | Mensagem de sistema com texto livre |
-| `0x0019` | `S_MESSAGE_CODE` | Mensagem de sistema via código estático de string |
-| `0x001A` | `S_LOAD_INVENTORY` | Carga inicial do inventário com slots e itens |
-| `0x0020` | `S_PUT_USER` | Spawn de outro jogador visível na tela |
-| `0x0021` | `S_USE_SKILL` | Notificação de início de conjuração de magia |
-| `0x0025` | `S_ACTION` | Efeitos de combate, golpes, acertos críticos e esquivas |
-| `0x0027` | `S_SYNC_TIME` | Resposta de sincronização temporal de alta precisão |
-| `0x0029` | `S_TARGET_INFO` | Informações do alvo (nível, vida, buffs visíveis) |
-| `0x0031` | `S_ABNORMAL_STATUS` | Efeito de buff, debuff, veneno ou controle aplicado |
-| `0x0033` | `S_LOAD_SKILL_COOLTIME` | Carga de tempos de recarga de habilidades |
-| `0x0036` | `S_ATTACK` | Execução de animação de ataque físico |
-| `0x0037` | `S_MOVE_NEW` | Atualização de posição e movimentação suave |
-| `0x0047` | `S_KEY` | Handshake criptográfico oficial com chave Blowfish |
-| `0x005F` | `S_ZONE_MAP_INFO` | Envio da geometria e dados vetoriais de mapas 5.0 |
-| `0x0102` | `S_SECURITY_TOKEN` | Token de segurança secundário da sessão 5.0 |
-| `0x0110` | `S_SEASON_PASS_INFO` | Informações de progresso do Season Pass / Daeva Pass |
-| `0x0114` | `S_ACHIEVEMENT_REWARD_NOTI`| Notificações de conquistas completadas |
-| `0x0133` | `S_ENTER_WORLD_CHECK` | Handshake confirmatório de entrada no mundo 5.0 |
-| `0x019F` | `S_DAEVA_PASS_DATA` | Dados completos de missões e recompensas do Daeva Pass |
+| `0x000E` (`14`) | `SM_NPC_INFO` | `S_PUT_NPC` — Spawn de NPC |
+| `0x000F` (`15`) | `SM_PLAYER_SPAWN` | `S_WORLD` — Transição/entrada de mundo |
+| `0x0018` (`24`) | `SM_MESSAGE` | `S_MESSAGE` — Mensagem de chat/sistema |
+| `0x0019` (`25`) | `SM_SYSTEM_MESSAGE` | `S_MESSAGE_CODE` — Mensagem por ID de string |
+| `0x0020` (`32`) | `SM_PLAYER_INFO` | `S_PUT_USER` — Spawn de jogador |
+| `0x0021` (`33`) | `SM_CASTSPELL` | `S_USE_SKILL` — Início de conjuração |
+| `0x002B` (`43`) | `SM_CASTSPELL_RESULT` | `S_SKILL_SUCCEDED` — Resultado da habilidade |
+| `0x002F` (`47`) | `SM_ADD_MAINTAIN_SKILL` | `S_ADD_MAINTAIN_SKILL` — Registra skill mantida (2B) |
+| `0x0030` (`48`) | `SM_DELETE_MAINTAIN_SKILL` | `S_DELETE_MAINTAIN_SKILL` — Remove skill mantida (3B) |
+| `0x0036` (`54`) | `SM_ATTACK` | `S_ATTACK` — Animação e resultado de ataque |
+| `0x0037` (`55`) | `SM_MOVE` | `S_MOVE_NEW` — Movimento de entidade |
+| `0x003C` (`60`) | `SM_DIALOG_WINDOW` | `S_NPC_HTML_MESSAGE` — Diálogo HTML de NPC |
+| `0x0047` (`71`) | `SM_KEY` | `S_KEY` — Seed criptográfico inicial (em claro) |
+| `0x005F` (`95`) | `SM_SPECIAL_CURRENCY_SLOTS` | `S_SPECIAL_CURRENCY_SLOTS` — Moedas especiais 5.0 |
+| `0x008D` (`141`) | `SM_PONG` | `S_ALIVE` — Resposta de keepalive |
+| `0x00C6` (`198`) | `SM_L2AUTH_LOGIN_CHECK` | `S_L2AUTH_LOGIN_CHECK` — Resposta de auth no GS |
+| `0x00C7` (`199`) | `SM_CHARACTER_LIST` | `S_CHARACTER_LIST` — Lista de personagens |
+| `0x0110` (`272`) | `S_PROGRESS_ACHIEVEMENT` | `S_PROGRESS_ACHIEVEMENT` — Progresso de conquistas/missões |
+| `0x0117` (`279`) | `S_BATTLEPASS_LIST` | `S_BATTLEPASS_LIST` — Estado da temporada do Daeva Pass |
+| `0x0118` (`280`) | `S_BATTLEPASS_UPDATED` | `S_BATTLEPASS_UPDATED` — Atualização de nível/EXP do Daeva Pass |
+| `0x0130` (`304`) | `SM_RANK_LIST` | `S_RANK_LIST` — Lista paginada do Combat Power Ranking |
+| `0x0131` (`305`) | `SM_RANK_INFO` | `S_RANK_INFO` — Posição do jogador no Ranking |
+| `0x0133` (`307`) | `SM_ENTER_WORLD_CHECK` | `S_ENTER_WORLD_CHECK` — Confirmação de entrada no mundo |
+| `0x019F` (`415`) | `S_DAEVA_PASS_DATA` | `S_COMBAT_POWER_BUFF_LIST` — Lista de buffs de Combat Power (nome legado de classe `S_DAEVA_PASS_DATA`) |
+| `0x01AC` (`428`) | `SM_MAP_ZONE_BOUNDS` | `S_COMBAT_POWER_TOP_USER_LIST` (`Game.dll 0x1808D5FE0`) — Lista de Top Users (nome legado de classe `SM_MAP_ZONE_BOUNDS` / comentário `[S_MAP_ZONE_BOUNDS]` em `ServerPacketsOpcodes`) |
+| `0x01BD` (`445`) | `SM_HUNT_OBJECTIVE_PROGRESS` | `S_HUNT_OBJECTIVE_PROGRESS` — Progresso de objetivo (27B exatos) |
+| `0x01E5` (`485`) | `SM_DAEVAPASS_SYNC` | Extensão `Version.dll` (wire `0x027D`) — Sync bilíngue do Daeva Pass |
 
 ---
 
-## Subsistema de Navegação e Pathfinding CryEngine (Native-Path)
+## Sistemas Consolidados Classic 5.0
 
-O emulador adota o subsistema `com.lostacademy.nativepath` como motor **autoritativo e exclusivo** de navegação e física tridimensional dos NPCs, consumindo diretamente as malhas `*-path.dat` do cliente CryEngine oficial.
-
-### Pilares Arquiteturais:
-1. **Autoridade Canônica Exclusiva (Zero Eleanor / Zero NavMesh)**:
-   - Os arquivos de navegação compilados CryEngine (`*-path.dat`) contêm nós de grade espacial com resolução de 0.5m, atributos de transitabilidade e camadas 3D originais do cliente.
-   - Eliminados completamente fallbacks em tempo de execução para Eleanor ou NavMesh genérico Recast. Se não houver rota válida, o movimento é cancelado deterministicamente pela IA (`abortMove()`).
-2. **Elevação Tridimensional Ancorada ao Terreno**:
-   - `NativePathMap.getSurfaceZ` e `NativePathSector.findBestLayer` consultam a elevação topográfica real do `GeoService.getZ(worldId, x, y)` para calcular altitudes absolutas e relativas de camadas naturais e sobrepostas (pontes, túneis, estruturas).
-   - Elimina o bug histórico de NPCs flutuando no ar ou afundando sob o relevo ao navegar em terreno inclinado.
-3. **Motor A* 3D de Alocação Zero (Zero-GC Heap Churn)**:
-   - Implementado via `ThreadLocal<AStarSearchContext>` com buffers primitivos planos (`long[]`, `float[]`, `int[]`).
-   - Min-heap binário primitivo e tabela hash aberta com reset geracional em $O(1)$ (`generation` stamp).
-   - Zero criação de objetos (`PriorityQueue`, `HashMap`, `HashSet`, boxing de `Long`/`Float`) por query de busca, eliminando centenas de MB/s de pressão de Garbage Collection em cenários de combate massivo.
-   - Validações cinemáticas estritas: subida máxima de 0.8m, queda máxima de 1.8m, anti-corner-cutting e alisamento por raycasting DDA (*string-pulling*).
-4. **Gerenciamento de Memória com Cache Bounded LRU**:
-   - `NativePathData` gerencia o carregamento sob demanda com limite estrito de 25 mapas simultâneos no heap.
-   - Rastreamento dinâmico de presença de jogadores (`onPlayerEnterMap` / `onPlayerLeaveMap`) e tarefa de limpeza periódica de mapas inativos a cada 3 minutos, reduzindo o uso de RAM de >2.5 GB para menos de 150 MB.
-5. **Movimentação Determinística em `NpcMoveController`**:
-   - Backoff determinístico de 1000ms após falhas no cálculo de rota, evitando recalcular A* desnecessariamente a cada tick.
-   - Verificação física rigorosa via `NativePathService.canWalkDirectly` antes de qualquer movimento em linha reta, abortando a perseguição em vez de atravessar paredes ou obstáculos de colisão.
+1. **Alta Disponibilidade de Banco (`com.lostacademy.ha`):** Fallback automático MySQL <-> SQLite por domínio (`auth_security`, `chat_messaging`, `gs1_gameforge`, `gs2_remake`, `gs3_battleroyale`) com outbox ACID e reconciliação automática.
+2. **Membership Unificado (Sem VIP/Premium):** `Account.DEFAULT_MEMBERSHIP = 5` em todos os servidores; remoção completa de camadas legadas VIP/Premium.
+3. **Daeva Pass (12 Temporadas) & Aion Look Shop 100% em `static_data`:** Fonte única de verdade em `data/static_data/battle_pass/` (`battle_pass.xsd`, `policy.xml`, `actions.xml`, `temporada_01..12/{season,missions,rewards}.xml`) e `data/static_data/aion_look_shop/` (`1.640` itens, rotação 12h em `America/Sao_Paulo`, bloqueio automático de 3 meses em `CosmeticExclusivityIndex`). Daeva Pass estritamente `STANDARD` desde o nível 1 (ocultação recursiva de controles Premium na `Version.dll` `daevapass_sync.h`) e perfil exclusivo no Battle Royale (zero PvE/craft/gather/mercador, 9 setores de Tiamaranta Mesa, 60 skins únicas, asas somente no nível 40, suporte a revive de grupo em `BR_WIN_NO_TRUE_DEATH`). Ver `Ferramentas e Documentos/Documentação/guia_daeva_pass_e_aion_look_static_data.md`.
+4. **Cooldowns Independentes de Edição de Personagem:** `Modify Appearance` e `Change Gender` com cooldowns separados de 5 horas (`last_appearance_ms` e `last_gender_ms`) validados em `CM_CHARACTER_EDIT`.
+5. **Interface, Localização BRA e Classe Bard:** Ajustes via XMLs oficiais de PAK e `Version.dll` (reflow HUD, aviso `WHITE_CENTER` de Quna, ocultação/ajuste de barras no BR).
+6. **Battle Royale (`game-server-battleroyale`):** Safe Zone e rota integradas aos mapas reais (`M`/`N`/Radar), gás 3D volumétrico usando a textura oficial `deva_fountainwave01a.dds` extraída em memória (`br_black_smoke_tex.h`), ônibus aéreo (`npc_id = 700639`), chat bloqueado para jogadores comuns e liberado exclusivamente para `isStaff = true`.
+7. **Auditoria Completa Classic 5.0 (GameForge & Remake):** Paridade 100% de NPCs (`40.723`), lojas (`1.015`), diálogos, `3.312` rotas de patrulha, `6.124` missões, `94` cooltimes, `103` handlers `@InstanceID`, `151/151` mapas em `WorldMapType`, recalibração `.geo` de `4.448` rotas `WALK_TEMPLATE`, saneamento de diálogos `Load Fail` e correção wire de Grupo/Aliança/Liga. Ver `Ferramentas e Documentos/Auditorias e Relatórios/relatorio_auditoria_completa_classic_50.md`.
+8. **Auditoria Completa de Protocolo CM / SM + Hardening de Segurança EGM:** Cobertura de 100% dos CMs ativos nomeados de gameplay EU 5.0 em GameForge e Remake (e subset compartilhado ativo no BR), incluindo hardening de segurança contra exploits em `LegionBuffService`, `CraftService`, `CM_LEGION_UPLOAD_EMBLEM`/`LegionService`, `CM_LEGION_WH_KINAH`, `RankingService`, `CM_CAPTCHA`, `CM_PRIVATE_STORE`, `CM_LEGION_CLEAN_LOBBY` e correções de ciclo de vida (`PlayerEffectController`, `PlayerReviveService`, `CM_REJECT_REVIVE`, `SkillSkinService`, `BlackCloudMailService`, `LegionApplicantService`). Ver `Ferramentas e Documentos/Auditorias e Relatórios/AUDITORIA_PACOTES_CM_SM_CLASSIC_5_0.md` e `Ferramentas e Documentos/Auditorias e Relatórios/AUDITORIA_EGM_CONSOLIDADA_CLASSIC_5_0.md`.
 
 ---
 
-## Procedimento de Push para o Repositório Remoto (Resolução HTTP 408)
+## Procedimento de Push para Repositórios com Delta Grande (Resolução HTTP 408)
 
-Em repositórios contendo conjuntos de dados de grande escala (como as pastas de extração do cliente com mais de 100.000 arquivos e 2.5 GB de dados já presentes no histórico remoto), a reorganização de pastas de nível raiz pode fazer com que o utilitário nativo `git pack-objects --revs` tente reempacotar todo o repositório histórico, gerando streams de 2.57 GB que ultrapassam o limite de tempo (timeout de ~120s) de requisições POST do GitHub (Erro `HTTP 408 Request Timeout`).
-
-### Solução Canônica: Push Direto de Delta via Git Smart HTTP
-Quando ocorrer essa situação:
-1. Obtenha a lista exata dos objetos pendentes de envio entre o commit local e o commit remoto atual:
-   ```cmd
-   git rev-list --objects HEAD ^origin/main
-   ```
-2. Empacote estritamente esses objetos via `git pack-objects --stdout` (resultando em pacote compacto de ~4 MB).
-3. Transmita o pacote diretamente ao endpoint `/git-receive-pack` utilizando o script utilitário em Python com credenciais do Git Credential Manager (`git credential fill`).
-4. Atualize a referência local com `git update-ref refs/remotes/origin/main <HEAD>`.
-
----
-
-## Arquitetura Multi-GameServer (Aion Classic 5.0)
-
-O ecossistema opera com **3 GameServers totalmente independentes** acoplados a um LoginServer e ChatServer compartilhados:
-
-1. **GameForge (GSID 1)**: Porta Jogo `7777`, Telemetria `2130`, Banco isolado `aionclassic_gs`. Representa a experiência oficial original.
-2. **Remake (GSID 2)**: Porta Jogo `7778`, Telemetria `2131`, Banco isolado `aionclassic_gs2`. Modalidade balanceada com progressão reformulada.
-3. **BattleRoyale (GSID 3)**: Porta Jogo `7779`, Telemetria `2132`, Banco isolado `aionclassic_gs3`. Modalidade competitiva de sobrevivência.
-
-### Orquestrador e Preparação Automatizada de Banco de Dados
-- **Ordem de Prioridade e Fallback Unificado**: Tanto os servidores Java (`commons/DatabaseFactory`) quanto o Supervisor Rust (`Aion Classic - EMULADOR.exe`) tentam primeiro `database.properties` e, em caso de ausência, campos incompletos ou falha de conexão/autenticação, executam fallback automático e isolado para `Emulador - Produto Final/Config/config.json` (criado localmente a partir de `config-example.json`, fora do Git).
-- **Criação Autônoma**: Caso os schemas configurados ainda não existam, o banco é criado (`CREATE DATABASE IF NOT EXISTS`) e o schema inicial correspondente é executado.
-- **Migrations Idempotentes**: Atualizações incrementais (`update_*.sql`) são registradas na tabela `__migration_history`, prevenindo duplicidade de execução.
-- **Registro no LoginServer**: O Supervisor garante que os identificadores GSID ativos estejam cadastrados na tabela `aionclassic_ls.gameservers`.
-- **Sequência Estrita de Boot**: ChatServer $\to$ LoginServer $\to$ GameForge (GSID 1, habilitado por padrão); Remake (GSID 2) e BattleRoyale (GSID 3) permanecem **desabilitados por padrão** no `config-example.json` / `config.json` e são omitidos na inicialização padrão.
-
-### Suporte do Cliente via `version.dll`
-- A DLL nativa intercepta as chamadas de socket do cliente (`connect`, `inet_ntoa`, `lstrcpynA`).
-- A resolução de endereços IP para múltiplos GameServers preserva os IPs candidatos durante o processamento de pacotes `SM_SERVER_LIST`, permitindo a seleção transparente de qualquer um dos 3 servidores sem desconexões ou spoofing prematuro.
-
-
-### Diretrizes Operacionais de Modificação e Isolamento de GameServers
-1. **Identificação Prévia Obrigatória**: Antes de iniciar qualquer leitura, inspeção de código ou modificação relacionada a um GameServer, o desenvolvedor ou agente deve obrigatoriamente validar em qual GameServer (game-server-gameforge, game-server-remake ou game-server-battleroyale) a alteração será aplicada. É expressamente inaceitável ler ou alterar todos os GameServers genericamente.
-2. **Independência Total e Mecânicas Próprias**: Cada GameServer é um servidor 100% isolado, possuindo mecânicas, regras de negócio e sistemas que divergem intencionalmente entre si.
-3. **Proibição de Consulta Cruzada**: Nunca corrigir um problema de um GameServer consultando outro GameServer, exceto quando isso for estritamente solicitado pelo usuário.
-4. **Consulta Obrigatória ao Usuário**: Caso o usuário não especifique em qual GameServer atuar, o agente deve SEMPRE perguntar antes de prosseguir, mesmo operando em modo de autonomia máxima.
-5. **Auditoria de Conclusão**: Ao finalizar qualquer tarefa, deve-se auditar e confirmar formalmente que arquivos de outros GameServers não foram modificados ou excluídos sem autorização.
-6. **Componentes Compartilhados**: Qualquer alteração em chat-server, login-server ou version.dll deve ser arquitetada para compatibilidade isolada com cada GameServer. Se for indispensável atualizar os GameServers para compatibilização de rede, essa alteração fica restrita à conectividade e comunicação, jamais afetando gameplay.
-
----
-
-## Sistemas Consolidados da Auditoria Técnica 5.0
-
-- **Alta Disponibilidade de Banco (Fallback Automático para SQLite)**: Integrado em `commons` (`com.lostacademy.ha`), LoginServer, ChatServer, os 3 GameServers e Supervisor Rust (`Aion Classic - EMULADOR.exe`). Espelhos locais por domínio (`Config/sqlite_ha/{auth_security,chat_messaging,gs1_gameforge,gs2_remake,gs3_battleroyale}.db`) com tradutor de dialeto MySQL -> SQLite, journal outbox ACID (`local_outbox`) e reconciliação idempotente automática via `sync_applied_ops` no retorno do MySQL.
-- **Membership Unificado (Sem VIP/Premium)**: `Account.DEFAULT_MEMBERSHIP = 5` fixo em código em todos os servidores; removidos sistemas legados de VIP/Premium, `membership.properties` e dependência da coluna `membership` em `account_data`.
-- **Daeva Pass 12 Temporadas & Aion Look Shop 100% em `static_data` (Fonte Única de Verdade)**: Migração completa eliminando gerador aleatório (`DaevaPassGenerator`), tabelas estáticas de catálogo/temporada no banco (`daeva_pass_*`, `aionlook_shop*`) e `.properties` de conteúdo. O Daeva Pass carrega exclusivamente de `/data/static_data/battle_pass/` (`battle_pass.xsd`, `policy.xml`, `actions.xml`, `temporada_01..12/{season,missions,rewards}.xml`) com calendário automático em `America/Sao_Paulo` (`BattlePassSeasonCalendar`, virada automática dia 01 `00:00:00` BRT e `12 -> 01`, estado individual isolado por `season_cycle = YYYYMM`), estritamente categoria `STANDARD` desde o nível 1 (`S_BATTLEPASS_LIST.STANDARD_PASS_TYPE = 1`, remoção recursiva de widgets Premium em `Version.dll` `daevapass_sync.h`) e perfil exclusivo de Battle Royale (zero PvE/craft/gather/mercador, 9 setores em Tiamaranta Mesa, 60 skins únicas sem repetição, asas exclusivamente no nível 40 e suporte a revive de grupo em `BR_WIN_NO_TRUE_DEATH`). O Aion Look Shop unificado carrega 1.640 itens validados de `/data/static_data/aion_look_shop/` com rotação determinística de 12h (`15` Skins / `5` Candies / `5` Pets) e bloqueio dinâmico automático de 3 meses (`CosmeticExclusivityIndex`) para cosméticos exclusivos do Daeva Pass. Documentação completa em `Ferramentas e Documentos/Documentação/guia_daeva_pass_e_aion_look_static_data.md`.
-- **Cooldowns Independentes de Edição**: `Modify Appearance` e `Change Gender` possuem cooldowns individuais de 5 horas (`last_appearance_ms` e `last_gender_ms`), com validação estrita em `CM_CHARACTER_EDIT`.
-- **Interface, Localização BRA e Classe Bard**: Correções aplicadas diretamente nos XMLs originais dos PAKs do cliente (`l10n/{ENG,BRA}/Data/data.pak` e `data/pc/pc.pak` com atributos oficiais da Bard) + `version.dll` x64/x86 para reflow escalável da HUD/Main Menu, substituição do popup de Quna por aviso `WHITE_CENTER`, correção de barras/ocultação da Bard no BR e ciclo de vida independente da HUD do Battle Royale.
-- **Battle Royale (Mapas Reais, Gás 3D Volumétrico e Ônibus Aéreo)**: Integração da Safe Zone e rota diretamente sobre os mapas reais do cliente (`M`, `N` e `Radar`), cortina cilíndrica volumétrica 3D depth-tested no mundo (`RenderVolumetricStormWorld3D`) com dano progressivo por exposição contínua ao gás e transporte aéreo via fortaleza voadora oficial (`npc_id = 700639`) com invisibilidade total a bordo, bloqueio de ações e salto/ejeção automática em voo planado.
-- **Auditoria Completa Classic 5.0 GameForge & Remake (Generator v3.1.1 + 100% Cobertura + Validação Ao Vivo Zero-ERROR/Zero-WARN)**: Paridade 100% de catálogo de NPCs (`40.723/40.723`, `invalid_ai=0`), lojas (`1.015/1.015`), diálogos (`func_dialog` e `is_dialog` `0` divergências), rotas de patrulha (`3.312` rotas / `64.087` pontos sincronizados com `waypoint.csv`), saneamento de spawns preservando 100% das formações `walker_id`, remoção integral de teleporters/portais quebrados, cobertura 100% das `6.124/6.124` missões do client (incluindo `+1.006` handlers restaurados em `classic50_restored_quests.xml`, `0` dependências quebradas e `+110` NPCs iniciais spawnados -> `unspawned_start=0`), `94` cooltimes oficiais EU 5.0, `103` handlers `@InstanceID` (`0` incompletos, `0` ausentes, `0` legados 4.8), `100%` das instâncias populadas (`+10` arquivos de spawn com `217` pontos calibrados em `.geo`), cobertura `151/151` em `WorldMapType` com `isPersonal(int)` null-safe, guarda `ServerPacketsOpcodes.hasOpcode` para `SM_QUEST_REPEAT`, cache negativo `missingNavMaps` em `NavData`, correção wire-level de Grupo/Aliança/Liga validada contra PCAP oficial e ao vivo com 2 clientes TCP criptografados Classic 5.0 (`30/30` asserções aprovadas, `0 ERROR / 0 WARN`), e relatório consolidado em `Ferramentas e Documentos/Auditorias e Relatórios/relatorio_auditoria_completa_classic_50.md`.
-- **Auditoria Integrada `Version.dll` + 3 GameServers (6 Correções Estruturais)**: (1) **Chat `isStaff` no Battle Royale**: `LobbyHudService.computeBrCapabilityFlags(Player)` limpa bit `0x04` apenas para `isStaff = true` (`CM_CHAT_*`/`CM_MEGAPHONE` e `Version.dll` `BrApplyChatInputLock(false)` reabilitando `dlg` e controles de chat, mantendo bloqueio total para jogadores comuns); (2) **Daeva Pass no BR sem falsas conclusões + Sync Multi-Chunk**: `CM_LEVEL_READY` e `BattlePassService` restringem progresso de eventos de jogo no modo BR a `player.isInBR()` (evitando disparo no lobby Somnium no mapa `800040000`), e `daevapass_sync.h` limpa overrides de strings somente quando `seasonCount > 0` (chunk 1), preservando títulos/descrições de todos os chunks; (3) **NPCs `730648`/`730649` + Fumaça Negra Volumétrica no BR**: paridade oficial Classic 5.0 de coordenadas/heading (`h=56` em `110030000`, `z=194.6654` em `120030000`) e extração nativa em `br_black_smoke_tex.h` da textura oficial `deva_fountainwave01a.dds` (`A_E_Start01a.cgf`, `shiftspeedY = -0.20`) direto do `deva_Textures.pak` para cortina 3D volumétrica multi-camada + cápsulas de imersão no gás do BR (0 arquivos extras em disco, buffers estáticos D3D9); (4) **Ícones HUD no GF/Remake**: `br_ui_cleanup.h` restaura explicitamente `VISIBLE` + `ENABLED` em `default_exchange` e `default_highcraft` fora do BR (validado via REA Ghidra em `0x180321dd0`), mantendo-os ocultos no BR; (5) **Calibração Estrutural `WALK_TEMPLATE`**: recalibração `.geo` de `4.448` rotas de solo (`89.432` passos) preservando voadores/elevadores verticais + ancoragem runtime em `NpcMoveController`/`WalkManager` nos 3 servidores; (6) **Correção Abrangente de Diálogos `Load Fail`**: `+19` `portal_loc`, `+31` `portal_dialog`, `34` AIs (`portal_dialog` / `obelisk_return_portal`), correção de `CityGateTeleportAI`, `PortalService` e salvaguarda estrutural em `DialogService`. Validado ao vivo em todos os 3 GameServers (`34/34 PASS`, `0 ERROR / 0 WARN` nos 5 servidores).
-- **Auditoria Completa do Protocolo CM / SM Classic 5.0 (REA `Game.dll` + PCAPs Oficiais)**: Auditoria integral contra os `406` handlers S->C e `274` emissores C->S ativos do `Game.dll` Classic 5.0 com paridade `100%` entre `game-server-gameforge` e `game-server-remake` (`271` opcodes CM únicos com `0` colisões de estado, `359` SMs registrados, `100%` dos CMs ativos nomeados de gameplay EU 5.0 cobertos) e propagação seletiva dos fluxos compartilhados ativos ao `game-server-battleroyale` (preservando `CM_BR_DISABLED_FEATURE` e hooks `version.dll`). Correções wire comprovadas em binário (`SM_SKILL_CANCEL` 8B, `SM_MANTRA_EFFECT` 12B, `SM_ACTION_ANIMATION` 14B, `SM_PLAYER_ZONES` 11B, `SM_HUNT_OBJECTIVE_PROGRESS` 27B, `CM_PRIVATE_STORE`/`SM_PRIVATE_STORE` preço 4B, `CM_CRAFT`/`CM_BUY_TRADE_IN_TRADE`/`CM_ITEM_REMODEL` sem bytes residuais 4.8, `CM_PING` `0x00FE` em `AUTHED`+`IN_GAME`), implementação de Maintain Skills (`0x002F`/`0x0030`/`0x00C6`), `CM_REJECT_REVIVE` (`0x0160`), `CM_SPIN` (`0x0161`), `PetitionService`, `LegionBuffService`, `SkillSkinService`, `ItemComposeService.cancel`, conclusão do Combat Power Ranking (substituindo blobs estáticos legados em `0x019F` e `0x01AC`) e validação automatizada (`219` testes GF, `215` RM, `199` BR) + teste TCP criptografado ao vivo nos 3 GameServers (`0` pacotes desconhecidos, `0 ERROR / 0 WARN` em LS/GF/RM). Relatório completo em `Ferramentas e Documentos/Auditorias e Relatórios/AUDITORIA_PACOTES_CM_SM_CLASSIC_5_0.md`.
+Se o `git push` padrão sofrer erro `HTTP 408 Request Timeout` ao reempacotar grandes deltas:
+1. Liste os objetos pendentes: `git rev-list --objects HEAD ^origin/main`
+2. Empacote apenas o delta com `git pack-objects --stdout`.
+3. Envie o pacote ao endpoint `/git-receive-pack` usando credenciais do Git Credential Manager (`git credential fill`) e atualize `refs/remotes/origin/main` com `git update-ref`.

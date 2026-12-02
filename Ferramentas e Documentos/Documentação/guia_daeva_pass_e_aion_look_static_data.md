@@ -61,9 +61,8 @@ Ambos os diretórios são importados automaticamente por `data/static_data/stati
     <policy profile="MMORPG"
             timezone="America/Sao_Paulo"
             allow_same_race_pvp="false"
-            pvp_antifeed_cooldown_sec="180"
+            pvp_antifeed_cooldown_sec="300"
             required_context="ANY"
-            forbidden_triggers=""
             min_unique_skins_per_season="0"
             wings_only_final_tier="false"
             exclusivity_months="3"/>
@@ -153,32 +152,32 @@ Toda Action não utilizada em nenhuma temporada causa erro de boot (zero Actions
 
 | Action ID | Código | Trigger | Mode | Reset | Parâmetros / Filtros | Utilização |
 |---:|---|---|---|---|---|---|
-| 101 | `PLAYTIME_MINUTES` | `TIME_TICK` | `SUM` | `NONE` | `target` (minutos online) | Tempo conectado no mundo |
-| 102 | `ENTER_WORLD_MAP` | `ZONE_ENTER` | `SUM` | `NONE` | `<bind map_ids="..."/>` | Chegada a mapa específico |
-| 103 | `VISIT_ZONE` | `ZONE_ENTER` | `SUM` | `NONE` | `<bind zone_names="..."/>` | Exploração de região/zona |
-| 104 | `STAY_IN_ZONE` | `TIME_TICK` | `SUM` | `ZONE_LEAVE` | `<bind zone_names="..."/>` ou `map_ids` | Permanência contínua em mapa/zona |
-| 105 | `PVE_KILL_ANY` | `PVE_KILL` | `SUM` | `NONE` | `target` (abates) | Caça PvE geral |
-| 106 | `PVE_KILL_ELITE` | `PVE_KILL` | `SUM` | `NONE` | `npc_ratings="ELITE,HERO,LEGENDARY"` | Caça a monstros Elite/Hero/Legendary |
-| 107 | `PVE_KILL_BOSS` | `PVE_KILL` | `SUM` | `NONE` | `npc_ratings="HERO,LEGENDARY"` | Chefes e Nameds |
-| 108 | `PVE_KILL_IN_MAP` | `PVE_KILL` | `SUM` | `NONE` | `<bind map_ids="..."/>` | Abates PvE em mapa específico |
-| 109 | `PVE_KILL_WITH_SKIN` | `PVE_KILL` | `SUM` | `NONE` | `<bind required_skins="..."/>` | Caça PvE vestindo skin da temporada |
-| 110 | `COMPLETE_QUEST` | `QUEST_COMPLETE` | `SUM` | `NONE` | `target` (quests) | Conclusão de missões/quests |
-| 111 | `GATHER_NODE` | `GATHER` | `SUM` | `NONE` | `target` (coletas) | Coleta de recursos (essencetapping/aethertapping) |
-| 112 | `CRAFT_ITEM` | `CRAFT` | `SUM` | `NONE` | `target` (itens) | Criação de itens via crafting |
-| 113 | `NPC_MERCHANT_BUY` | `NPC_BUY` | `SUM` | `NONE` | `target` (compras legítimas em mercador NPC) | Interação legítima de compra em NPC |
-| 114 | `ACQUIRE_ITEM_DROP` | `ITEM_ACQUIRE` | `SUM` | `NONE` | `sources="MONSTER_DROP"` | Saque de itens de monstros |
-| 115 | `ACQUIRE_RARE_ITEM` | `ITEM_ACQUIRE` | `SUM` | `NONE` | `<bind item_qualities="RARE,LEGEND,UNIQUE,EPIC,MYTHIC"/>` | Obtenção de itens raros/lendários |
-| 116 | `EQUIP_SEASON_SKIN` | `EQUIP_SKIN` | `SUM` | `NONE` | `<bind required_skins="..."/>` | Equipar ou remodelar skin/asa da temporada |
-| 201 | `PVP_KILL_ENEMY` | `PVP_KILL` | `SUM` | `NONE` | Anti-feed 180s, facção oposta, sem duelo/mesma conta | Eliminações PvP legítimas |
-| 202 | `PVP_KILL_AS_ELYOS_VS_ASMO` | `PVP_KILL` | `SUM` | `NONE` | `actor_race="ELYOS"`, `target_race="ASMODIANS"` | PvP de facção específica |
-| 203 | `PVP_KILL_IN_MAP` | `PVP_KILL` | `SUM` | `NONE` | `<bind map_ids="..."/>` | PvP em mapa/zona de conflito |
-| 204 | `PVP_KILL_WITH_SKIN` | `PVP_KILL` | `SUM` | `NONE` | `<bind required_skins="..."/>` | Abates PvP vestindo skin temática |
-| 205 | `PVP_KILL_STREAK` | `PVP_KILL` | `SUM` | `TRUE_DEATH` | `target` (sequência sem morrer) | Sequência de abates sem morte |
-| 206 | `PVP_KILL_DISTINCT_VICTIMS` | `PVP_KILL` | `DISTINCT` | `NONE` | `distinct_by="VICTIM_ID"` | Eliminar adversários distintos |
-| 207 | `PVP_KILL_FAST_WINDOW` | `PVP_KILL` | `SLIDING_WINDOW` | `NONE` | `window_sec="300"` (5 minutos) | Múltiplos abates em janela curta |
-| 208 | `PVP_DAMAGE_DEALT` | `DAMAGE_DEALT` | `SUM` | `NONE` | `damage_source="PVP"` | Dano PvP acumulado |
-| 301 | `COMPOSITE_PVE_ACTIVITY` | — | `COMPOSITE` (`ALL`) | `NONE` | Filhos `<sub_action>` | Objetivo combinado multi-etapa (ex: PvE + Coleta/Craft) |
-| 302 | `COMPOSITE_PVP_CAMPAIGN` | — | `COMPOSITE` (`ALL`) | `NONE` | Filhos `<sub_action>` | Campanha PvP combinada (ex: Abates + Dano + Exploração) |
+| 101 | `PVP_KILL_ANY` | `PVP_KILL` | `SUM` | `NONE` | Anti-feed 300s, facção oposta, sem duelo/mesma conta/grupo | Abates PvP legítimos em qualquer mapa |
+| 102 | `PVP_KILL_MAP` | `PVP_KILL` | `SUM` | `NONE` | `<bind map_ids="..."/>` | Abates PvP em mapas específicos (Reshanta, Inggison, Gelkmaros, etc.) |
+| 103 | `PVP_KILL_RACE` | `PVP_KILL` | `SUM` | `NONE` | `<bind target_race="OPPOSING\|ELYOS\|ASMODIANS"/>` | Abates PvP filtrados por raça alvo |
+| 104 | `PVP_KILL_STREAK` | `PVP_KILL` | `SUM` | `TRUE_DEATH` | `target` (sequência sem morrer) | Sequência de abates PvP consecutivos sem morrer |
+| 105 | `PVP_TIMED_HUNT` | `PVP_KILL` | `SLIDING_WINDOW` | `NONE` | `window_sec="600"` (10 minutos) | Múltiplos abates PvP dentro de janela deslizante |
+| 106 | `PVP_UNIQUE_VICTIMS` | `PVP_KILL` | `DISTINCT` | `NONE` | `distinct_by="VICTIM_ID"` | Eliminar jogadores inimigos distintos (sem repetir vítima) |
+| 107 | `PVP_DAMAGE_DEALT` | `DAMAGE_DEALT` | `SUM` | `NONE` | `<filter damage_source="PVP"/>` | Dano direto acumulado em combate PvP |
+| 108 | `PVP_KILL_WITH_SKIN` | `PVP_KILL` | `SUM` | `NONE` | `<bind required_skins="..."/>` | Abates PvP vestindo/remodelando skin da temporada |
+| 201 | `PVE_KILL_ANY` | `PVE_KILL` | `SUM` | `NONE` | `target` (abates; ignora pets/flags/housing) | Caça PvE geral em qualquer mapa |
+| 202 | `PVE_KILL_MAP` | `PVE_KILL` | `SUM` | `NONE` | `<bind map_ids="..."/>` | Expedições PvE em mapas específicos |
+| 203 | `PVE_KILL_RATING` | `PVE_KILL` | `SUM` | `NONE` | `<bind npc_ratings="ELITE,HERO,LEGENDARY"/>` | Caça a monstros Elite, Hero ou Legendary |
+| 204 | `PVE_FAST_CLEAR` | `PVE_KILL` | `SLIDING_WINDOW` | `NONE` | `window_sec="300"` (5 minutos) | Abates rápidos de monstros dentro de janela curta |
+| 205 | `PVE_KILL_WITH_SKIN` | `PVE_KILL` | `SUM` | `NONE` | `<bind required_skins="..."/>` | Caça PvE vestindo skin temática da temporada |
+| 301 | `ITEM_COLLECT_GAMEPLAY` | `ITEM_ACQUIRE` | `SUM` | `NONE` | `<filter sources="MONSTER_DROP,CRAFT,GATHER,QUEST"/>` | Coleta de itens de gameplay legítimo (exclui Shop/Trade/Broker/Mail) |
+| 302 | `ITEM_COLLECT_QUALITY` | `ITEM_ACQUIRE` | `SUM` | `NONE` | `<filter sources="MONSTER_DROP,CRAFT,QUEST"/>` + `<bind item_qualities="..."/>` | Obtenção de itens por raridade em gameplay |
+| 303 | `NPC_MERCHANT_BUY` | `NPC_BUY` | `SUM` | `NONE` | `<filter sources="NPC_MERCHANT"/>` | Compras legítimas em mercadores NPC (`TradeService`) |
+| 401 | `EXPLORE_MAP` | `ZONE_ENTER` | `SUM` | `NONE` | `<bind map_ids="..."/>` | Chegada a um mapa específico de Atreia |
+| 402 | `EXPLORE_DISTINCT_MAPS` | `ZONE_ENTER` | `DISTINCT` | `NONE` | `distinct_by="MAP_ID"` | Exploração de múltiplos mapas distintos de Atreia |
+| 403 | `STAY_IN_MAP` | `TIME_TICK` | `SUM` | `NONE` | `<bind map_ids="..."/>` | Minutos permanecidos ativo dentro de um mapa específico |
+| 404 | `EXPLORE_WITH_SKIN` | `ZONE_ENTER` | `SUM` | `NONE` | `<bind map_ids="..." required_skins="..."/>` | Visitar território vestindo skin comemorativa da temporada |
+| 501 | `CRAFT_ITEMS` | `CRAFT` | `SUM` | `NONE` | `target` (itens fabricados via `CraftService`) | Criação de itens por Crafting |
+| 502 | `GATHER_NODES` | `GATHER` | `SUM` | `NONE` | `target` (coletas Essencetapping/Aethertapping) | Coleta de recursos em nódulos de Gathering |
+| 503 | `QUEST_COMPLETE` | `QUEST_COMPLETE` | `SUM` | `NONE` | `target` (quests concluídas via `QuestService`) | Conclusão legítima de quests em Atreia |
+| 504 | `ONLINE_TIME` | `TIME_TICK` | `SUM` | `NONE` | `target` (minutos vivo e online) | Tempo ativo conectado em Atreia |
+| 505 | `EQUIP_SEASON_SKIN` | `EQUIP_SKIN` | `SUM` | `NONE` | `<bind required_skins="..."/>` | Equipar ou remodelar (Wardrobe/Remodel) skin da temporada |
+| 601 | `COMPOSITE_SEASONAL_ALL` | — | `COMPOSITE` (`ALL`) | `NONE` | Filhos `<sub_action>` com `action_id`, `target` e `<bind>` próprios | Desafios compostos semanais/sazonais multi-etapa |
 
 ### 3.2. Actions Exclusivas do Battle Royale (`game-server-battleroyale` — 27 Actions)
 
