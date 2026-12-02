@@ -51,10 +51,13 @@ public class CM_CAPTCHA extends AionClientPacket {
 	@Override
 	protected void runImpl() {
 		Player player = getConnection().getActivePlayer();
+		if (player == null) {
+			return;
+		}
 
 		switch (type) {
 			case 2:
-				if (player.getCaptchaWord().equalsIgnoreCase(word)) {
+				if (player.getCaptchaWord() != null && player.getCaptchaWord().equalsIgnoreCase(word)) {
 					PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_CAPTCHA_UNRESTRICT());
 					PacketSendUtility.sendPacket(player, new SM_CAPTCHA(true, 0));
 

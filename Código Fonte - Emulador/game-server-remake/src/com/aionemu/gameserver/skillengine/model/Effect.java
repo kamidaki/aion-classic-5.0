@@ -271,6 +271,10 @@ public class Effect implements StatOwner {
 		return skillTemplate.getActivationAttribute() == ActivationAttribute.TOGGLE;
 	}
 
+	public boolean isMaintain() {
+		return skillTemplate.isMaintain();
+	}
+
 	public boolean isChant() {
 		return skillTemplate.getTargetSlot() == SkillTargetSlot.CHANT;
 	}
@@ -639,6 +643,9 @@ public class Effect implements StatOwner {
 					duration = calculateEffectsDuration();
 				}
 			}
+			if (isMaintain() && effector instanceof Player player) {
+				player.getEffectController().addMaintainEffect(this);
+			}
 			if (duration == 0)
 				return;
 			endTime = System.currentTimeMillis() + duration;
@@ -697,6 +704,9 @@ public class Effect implements StatOwner {
 
 		if (isToggle() && effector instanceof Player) {
 			deactivateToggleSkill();
+		}
+		if (isMaintain() && effector instanceof Player player) {
+			player.getEffectController().removeMaintainEffect(this);
 		}
 		effected.getEffectController().clearEffect(this, broadcast);
 

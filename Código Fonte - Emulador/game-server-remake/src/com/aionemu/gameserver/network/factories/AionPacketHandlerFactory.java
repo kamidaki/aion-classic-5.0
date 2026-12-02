@@ -62,14 +62,18 @@ public class AionPacketHandlerFactory {
 		addPacket(CM_ENTER_WORLD.class, 0x18, State.AUTHED); // Raw alias
 		addPacket(CM_CHARACTER_PASSKEY.class, 0x1A0, State.AUTHED); // 0x00D2 SECOND_PASSWORD
 		addPacket(CM_CHARACTER_PASSKEY.class, 0xD2, State.AUTHED); // Raw alias
-		addPacket(CM_MAY_QUIT.class, 0xFE, State.AUTHED, State.IN_GAME); // 0x0004 READY_TO_QUIT
+		addPacket(CM_PING.class, 0xFE, State.AUTHED, State.IN_GAME); // 0x002C C_ALIVE (Game.dll 0x18019BB89, every 180s -> S_ALIVE)
 		addPacket(CM_MAY_QUIT.class, 0xEE, State.AUTHED, State.IN_GAME); // Legacy fallback
 		addPacket(CM_MAY_QUIT.class, 0x04, State.AUTHED, State.IN_GAME); // Raw alias
 		addPacket(CM_QUIT.class, 0xF1, State.AUTHED, State.IN_GAME); // 0x0003 ASK_QUIT
 		addPacket(CM_SHOW_BLOCKLIST.class, 0x14A, State.IN_GAME); // 0x00B8 SHOW_BLOCKLIST
 		addPacket(CM_SECURITY_TOKEN.class, 0x15A, State.AUTHED, State.IN_GAME); // 0x00A8 C_REQ_WEB_SESSIONKEY (5.0 Classic)
 		addPacket(CM_RECONNECT_AUTH.class, 0x17A, State.AUTHED); // 0x0088 C_RECONNECT_AUTH (Classic 5.0)
-		addPacket(CM_PING.class, 0xC6, State.AUTHED, State.IN_GAME); // 0x002C ALIVE / PING
+		addPacket(CM_TURN_OFF_MAINTAIN_SKILL.class, 0xC6, State.IN_GAME); // 0x0024 C_TURN_OFF_MAINTAIN_SKILL (Game.dll 0x18081C62D)
+		addPacket(CM_POSITION_SELF.class, 0xE3, State.IN_GAME); // 0x0011 C_BLINK (Game.dll 0x1808A048D)
+		addPacket(CM_CLIENTSIDE_NPC_BLINK.class, 0x15F, State.IN_GAME); // 0x00CD C_CLIENTSIDE_NPC_BLINK (Game.dll 0x1808BB5AF)
+		addPacket(CM_REJECT_REVIVE.class, 0x160, State.IN_GAME); // 0x0092 C_REJECT_RESURRECT_BY_OTHER (Game.dll 0x1809F5160)
+		addPacket(CM_SPIN.class, 0x161, State.IN_GAME); // 0x0093 C_SPIN (Game.dll 0x18091653D)
 		addPacket(CM_CLIENT_STAGE_CHANGE.class, 0x22B, State.AUTHED, State.IN_GAME); // 0x00AB troca de cena, sem resposta no oficial
 
 		// ==========================================
@@ -79,8 +83,20 @@ public class AionPacketHandlerFactory {
 		addPacket(CM_LEVEL_READY.class, 0x19, State.AUTHED, State.IN_GAME); // Alias dec opcode
 		addPacket(CM_LEVEL_READY.class, 0x09, State.AUTHED, State.IN_GAME); // Alias 4.8 opcode
 		addPacket(CM_UI_SETTINGS.class, 0xE8, State.IN_GAME); // 0x001A UI_SETTINGS
-		addPacket(CM_CHAT_MESSAGE_PUBLIC.class, 0xE9, State.IN_GAME); // 0x001B CHAT_MESSAGE_PUBLIC
-		addPacket(CM_CHAT_MESSAGE_PUBLIC.class, 0x99, State.IN_GAME); // Legacy fallback
+		addPacket(CM_FIND_NPC_POS.class, 0xE9, State.IN_GAME); // 0x000B C_FIND_NPC_POS (Game.dll 0x1808DCE80)
+		addPacket(CM_CHAT_MESSAGE_PUBLIC.class, 0x99, State.IN_GAME); // 0x001B C_SAY (Game.dll 0x18019FC73)
+		addPacket(CM_PETITION.class, 0x98, State.IN_GAME); // 0x001A C_PETITION (Game.dll 0x180784970)
+		addPacket(CM_CHAT_PLAYER_INFO.class, 0xC5, State.IN_GAME); // 0x0027 C_ASK_PC_INFO (Game.dll 0x180893670)
+		addPacket(CM_LEGION_MODIFY_EMBLEM.class, 0xF9, State.IN_GAME); // 0x003B C_CHANGE_EMBLEM_VER (Game.dll 0x180893FB0)
+		addPacket(CM_LOCATION.class, 0x11C, State.IN_GAME); // 0x008E C_LOCATION (/loc, Game.dll 0x1804C5795)
+		addPacket(CM_REMOVE_TITLE.class, 0x11E, State.IN_GAME); // 0x008C C_REMOVE_TITLE (Game.dll 0x18060FFBD)
+		addPacket(CM_GROUP_DISTRIBUTION.class, 0x13E, State.IN_GAME); // 0x006C C_SPLIT_GOLD (Game.dll 0x1807850E0)
+		addPacket(CM_QUEST_SHARE.class, 0x146, State.IN_GAME); // 0x00A4 C_SHARE_QUEST (Game.dll 0x180619FDC)
+		addPacket(CM_CHANGE_BLOCK_NAME.class, 0x14B, State.IN_GAME); // 0x00A9 C_CHANGE_BLOCK_NAME (Game.dll 0x1801A4576)
+		addPacket(CM_LEGION_UPLOAD_INFO.class, 0x152, State.IN_GAME); // 0x00A0 C_UPLOAD_GUILD_EMBLEM_IMG_BEGIN (Game.dll 0x180893C80)
+		addPacket(CM_LEGION_UPLOAD_EMBLEM.class, 0x153, State.IN_GAME); // 0x00A1 C_UPLOAD_GUILD_EMBLEM_IMG_DATA (Game.dll 0x180893DE0)
+		addPacket(CM_RECALLED_BY_OTHER_ANSWER.class, 0x1A6, State.IN_GAME); // 0x00C4 C_RECALLED_BY_OTHER_ANSWER (Game.dll 0x180892320)
+		addPacket(CM_REPORT_PLAYER.class, 0x1B2, State.IN_GAME); // 0x00C0 C_ACCUSE_CHARACTER (Game.dll 0x180893800)
 		addPacket(CM_CHAT_MESSAGE_WHISPER.class, 0xCE, State.IN_GAME); // 0x0034 [S nome][S mensagem] (capturas oficiais: "Magicarp-Tia" + "ty"); o 0x001C nunca aparece no 5.0
 		addPacket(CM_CHAT_MESSAGE_WHISPER.class, 0x96, State.IN_GAME); // Legacy fallback
 		addPacket(CM_ATTACK.class, 0xD2, State.IN_GAME); // 0x0020 ATTACK
@@ -103,7 +119,8 @@ public class AionPacketHandlerFactory {
 		addPacket(CM_QUESTION_RESPONSE.class, 0xC0, State.IN_GAME); // 0x0032 QUESTION_RESPONSE
 		addPacket(CM_BUY_ITEM.class, 0xC1, State.IN_GAME); // 0x0033 BUY_SELL
 		addPacket(CM_TARGET_SELECT.class, 0xCD, State.IN_GAME); // 0x0037 CHANGE_TARGET
-		addPacket(CM_TARGET_SELECT.class, 0x95, State.IN_GAME); // Legacy fallback
+		addPacket(CM_OPEN_STATICDOOR.class, 0x95, State.IN_GAME); // 0x0017 C_TOGGLE_DOOR (Game.dll 0x1801A0A5C)
+		addPacket(CM_INSTANCE_LEAVE.class, 0xFC, State.IN_GAME); // 0x002E C_LEAVE_INSTANTDUNGEON (Game.dll 0x180786D33)
 		addPacket(CM_PLAYER_LISTENER.class, 0xCA, State.IN_GAME); // 0x0038 MOVE_OBJECT
 		// Console de GM (Game.dll 0x76F460): o modo escolhe o pacote, todos com [S comando]. Modo 0 = fio 0xCB (dec 0x39), o "//" do chat
 		// (//wishid veio assim no log de 23/10); modo 1 = 0xC8 (dec 0x3A); modo 2 = 0x176 (dec 0xA8).
@@ -113,17 +130,18 @@ public class AionPacketHandlerFactory {
 		addPacket(CM_EMOTION.class, 0xC9, State.IN_GAME); // 0x003B EMOTION
 		addPacket(CM_REMOVE_STIGMA.class, 0x136, State.IN_GAME); // 0x003C REMOVE_STIGMA / DESTROY_ITEM ([D itemObjId], distinguished by equipped state)
 		addPacket(CM_BROKER_REGISTERED.class, 0x137, State.IN_GAME); // 0x003D BROKER_REGISTERED
-		addPacket(CM_BUY_BROKER_ITEM.class, 0x134, State.IN_GAME); // 0x003E BUY_BROKER_ITEM
-		addPacket(CM_REGISTER_BROKER_ITEM.class, 0x135, State.IN_GAME); // 0x003F REGISTER_BROKER_ITEM
-		addPacket(CM_EXCHANGE_ADD_ITEM.class, 0x132, State.IN_GAME); // 0x0040 EXCHANGE_ADD_ITEM
-		addPacket(CM_EXCHANGE_ADD_KINAH.class, 0x130, State.IN_GAME); // 0x0042 EXCHANGE_ADD_KINAH
-		addPacket(CM_EXCHANGE_LOCK.class, 0x131, State.IN_GAME); // 0x0043 EXCHANGE_LOCK
+		addPacket(CM_ABYSS_RANKING_LEGIONS.class, 0x134, State.IN_GAME); // 0x0076 C_REQUEST_ABYSS_GUILD_INFO (Game.dll 0x18078653F)
+		addPacket(CM_PRIVATE_STORE.class, 0x135, State.IN_GAME); // 0x0077 C_PERSONAL_SHOP (Game.dll 0x1805F64B3)
+		addPacket(CM_EXCHANGE_REQUEST.class, 0x12D, State.IN_GAME); // 0x003F C_ASK_XCHG (Game.dll 0x1801644F1)
+		addPacket(CM_EXCHANGE_ADD_ITEM.class, 0x132, State.IN_GAME); // 0x0040 C_ADD_XCHG
+		addPacket(CM_EXCHANGE_ADD_KINAH.class, 0x130, State.IN_GAME); // 0x0042 C_XCHG_GOLD
+		addPacket(CM_EXCHANGE_LOCK.class, 0x131, State.IN_GAME); // 0x0043 C_CHECK_XCHG
+		addPacket(CM_EXCHANGE_OK.class, 0x126, State.IN_GAME); // 0x0044 C_ACCEPT_XCHG (Game.dll 0x1804F37C1)
+		addPacket(CM_EXCHANGE_CANCEL.class, 0x127, State.IN_GAME); // 0x0045 C_CANCEL_XCHG (Game.dll 0x1804F39EC)
+		addPacket(CM_WINDSTREAM.class, 0x124, State.IN_GAME); // 0x0046 C_WIND_PATH (Game.dll 0x180782265)
 		// 0x0055 = C_ASK_INFO [S nome][D 0] (link "Recruit Group" do chat) -> S_ASK_INFO_RESULT 0x62 (captura oficial de 22/10 06:09).
-		// Estava como CM_EXCHANGE_CANCEL, que não lê nada; o 0x55 oficial sempre traz nome (16/24/26 b). O cancelar troca ainda não tem número provado.
 		addPacket(CM_CHAT_GROUP_INFO.class, 0x12F, State.IN_GAME);
-		addPacket(CM_EXCHANGE_OK.class, 0x12E, State.IN_GAME); // 0x0054 EXCHANGE_OK
-		// O cru 0xF5 (dec 0xFFFF) na 5.0 é [D página][C aba 0..3], o pedido de histórico da Legion (respondido com o S 0x0C da aba), e não pedido de
-		// troca: o CM_EXCHANGE_REQUEST respondia "no one to trade with" a cada um. O pedido de troca da 5.0 não aparece em nenhuma captura.
+		// O cru 0xF5 (dec 0xFFFF) na 5.0 é [D página][C aba 0..3], o pedido de histórico da Legion (respondido com o S 0x0C da aba).
 		addPacket(CM_LEGION_HISTORY.class, 0xF5, State.IN_GAME); // 0xFFFF C_REQUEST_GUILD_HISTORY
 		addPacket(CM_INIT_LEVEL.class, 0x12C, State.IN_GAME); // 0x0056 INIT_LEVEL (5.0 Classic)
 		// 5.0: o dec 0x0047 é o pedido de amizade [S nome] (captura 06_Sistemas_Novos 2026-10-20 00:30; 3/3 nas capturas), não a loja pessoal
@@ -131,7 +149,9 @@ public class AionPacketHandlerFactory {
 		addPacket(CM_PRIVATE_STORE_NAME.class, 0x13A, State.IN_GAME); // 0x0048 PRIVATE_STORE_NAME
 		addPacket(CM_SUMMON_COMMAND.class, 0x13B, State.IN_GAME); // 0x0049 SUMMON_COMMAND
 		addPacket(CM_BROKER_LIST.class, 0x139, State.IN_GAME); // 0x004B BROKER_LIST
-		addPacket(CM_LEGION_WH_KINAH.class, 0x126, State.IN_GAME); // 0x004C GUILD_WH_KINAH
+		addPacket(CM_LEGION_WH_KINAH.class, 0x2DE, State.IN_GAME); // 0x005C C_GUILD_FUND (Game.dll 0x1804E0260, [Q amount][C type])
+		addPacket(CM_ITEM_REMODEL.class, 0x2D8, State.IN_GAME); // 0x005A C_CHANGE_ITEM_SKIN (Game.dll 0x1805917D7)
+		addPacket(CM_BUY_TRADE_IN_TRADE.class, 0x2DA, State.IN_GAME); // 0x0058 C_TRADE_IN (Game.dll 0x180892F56)
 		addPacket(CM_PLAY_MOVIE_END.class, 0x123, State.IN_GAME); // 0x0051 PLAY_MOVIE_END
 		addPacket(CM_PLAYER_STATUS_INFO.class, 0x112, State.IN_GAME); // 0x0060 PARTY
 		addPacket(CM_INVITE_TO_GROUP.class, 0x113, State.IN_GAME); // 0x0061 PARTY_BY_NAME
@@ -148,18 +168,17 @@ public class AionPacketHandlerFactory {
 		addPacket(CM_BROKER_CANCEL_REGISTERED.class, 0x172, State.IN_GAME); // 0x0080 BROKER_CANCEL
 		addPacket(CM_BROKER_SETTLE_LIST.class, 0x173, State.IN_GAME); // 0x0081 BROKER_SETTLE_LIST
 		addPacket(CM_BROKER_SETTLE_ACCOUNT.class, 0x170, State.IN_GAME); // 0x0082 BROKER_SETTLE_ACCOUNT
-		addPacket(CM_SHOW_BRAND.class, 0x17F, State.IN_GAME); // 0x0085 SHOW_BRAND
+		addPacket(CM_SHOW_BRAND.class, 0x177, State.IN_GAME); // 0x00B5 C_TACTICS_SIGN (Game.dll 0x180894545)
 		addPacket(CM_CHAT_AUTH.class, 0x17C, State.IN_GAME); // 0x0086 SIGN_CLIENT
 		addPacket(CM_GROUP_LOOT.class, 0x17B, State.IN_GAME); // 0x0089 GROUP_LOOT
 		addPacket(CM_DISTRIBUTION_SETTINGS.class, 0x178, State.IN_GAME); // 0x008A DISTRIBUTION_SETTINGS
-		// 0x008D não é C_COMBINE na 5.0: é o C_MAIL_LIST (1 b, respondido pelo S_MAIL tipo 2) nas capturas Black Cloud Mail e express.
-		// O opcode do C_COMBINE na 5.0 ainda não apareceu em captura.
-		// addPacket(CM_CRAFT.class, 0x167, State.IN_GAME);
+		addPacket(CM_CRAFT.class, 0x11F, State.IN_GAME); // 0x008D C_COMBINE (Game.dll 0x180165632 & 0x1805AA3BA)
 		addPacket(CM_SIEL_ANVIL.class, 0x1FA, State.IN_GAME); // decoded 0x0108 Siel Anvil, Classic 5.0
 		addPacket(CM_SIEL_ANVIL_CANCEL.class, 0x1FB, State.IN_GAME);
 		addPacket(CM_SIEL_HAMMER.class, 0x1F5, State.IN_GAME);
 		addPacket(CM_SIEL_HAMMER_CANCEL.class, 0x220, State.IN_GAME);
-		addPacket(CM_SEND_MAIL.class, 0x17E, State.IN_GAME); // 0x0084 SEND_MAIL
+		addPacket(CM_SEND_MAIL.class, 0x166, State.IN_GAME); // 0x0084 C_MAIL_WRITE (Game.dll 0x1808949A2)
+		addPacket(CM_CHANGE_CHANNEL.class, 0x17E, State.IN_GAME); // 0x00AC C_CHANGE_CHANNEL (Game.dll 0x18089541B)
 		addPacket(CM_CHECK_MAIL_LIST.class, 0x167, State.IN_GAME); // 0x008D C_MAIL_LIST (5.0 Classic: [C só expresso], captura Black Cloud Mail)
 		addPacket(CM_READ_MAIL.class, 0x164, State.IN_GAME); // 0x008E C_MAIL_READ (5.0 Classic: [D carta], respondido pelo S_MAIL tipo 3)
 		addPacket(CM_GET_MAIL_ATTACHMENT.class, 0x16A, State.IN_GAME); // 0x0098 GET_MAIL_ATTACHMENT
@@ -181,17 +200,17 @@ public class AionPacketHandlerFactory {
 		addPacket(CM_BOARD_BUSINESS.class, 0x1BE, State.IN_GAME); // 0x00C4 BOARD_BUSINESS
 		addPacket(CM_QUEST_TELEPORT.class, 0x1B4, State.IN_GAME); // 0x00BE C_REQUEST_TELEPORT_TO_NPC (5.0 Classic Quest Teleport Icon)
 		addPacket(CM_QUEST_TELEPORT.class, 0x00BE, State.IN_GAME); // Raw alias dec 0x00BE
-		addPacket(CM_QUEST_TELEPORT.class, 0x1BF, State.IN_GAME); // 0x00C5 REQUEST_GUILD_HISTORY / Legacy fallback
+		addPacket(CM_CLIENT_PERF_METRICS.class, 0x1BF, State.IN_GAME); // 0x00ED C_UNNAMED_00ED (Game.dll 0x180783B30, 21B client telemetry)
 		addPacket(CM_SUMMON_ATTACK.class, 0x15E, State.IN_GAME); // 0x00A4 SUMMON_ATTACK (5.0 Classic: [D summon][D alvo][C][H tempo][C], 43 pacotes de 12 b nas capturas do Spirit Master)
 		addPacket(CM_SUMMON_CASTSPELL.class, 0x15C, State.IN_GAME); // 0x00A6 SUMMON_CASTSPELL (5.0 Classic: [D summon][H skill][C 1][D alvo][F], 25 pacotes de 15 b)
-		addPacket(CM_SHOW_MAP.class, 0x1AF, State.AUTHED, State.IN_GAME); // 0x00D5 SHOW_MAP (5.0: [C 0] logo depois do C_ENTER_WORLD, antes do LEVEL_READY)
+		addPacket(CM_ABYSS_RANKING_PLAYERS.class, 0x1AF, State.AUTHED, State.IN_GAME); // 0x00BD C_REQUEST_ABYSS_RANKER_INFO (Game.dll 0x1807866CF)
 		addPacket(CM_AUTO_GROUP.class, 0x1AB, State.IN_GAME); // 0x00D9 AUTO_GROUP
 		addPacket(CM_SUMMON_MOVE.class, 0x1A8, State.IN_GAME); // 0x00DA SUMMON_MOVE
 		addPacket(CM_SUMMON_EMOTION.class, 0x1A9, State.IN_GAME); // 0x00DB SUMMON_EMOTION
 		// sem CM_CUSTOM_SETTINGS no cru 0xE6: no 5.0 o dec 0x000C vem sempre vazio, antes dos dois C 0x1A que salvam a interface ao sair ou trocar
 		// de personagem (23 de 23 nas capturas, sem resposta); lido como [H display][H deny] zerava o esconder capacete/capa e as recusas.
-		addPacket(CM_UI_SETTINGS_BEGIN.class, 0xE6, State.IN_GAME); // 0x000C, vazio, antes do UI_SETTINGS
-		addPacket(CM_CAPTCHA.class, 0xE4, State.IN_GAME); // 0x000E CAPTCHA
+		addPacket(CM_UI_SETTINGS_BEGIN.class, 0xE6, State.IN_GAME); // 0x0004 C_READY_TO_QUIT, vazio, antes do UI_SETTINGS
+		addPacket(CM_CHECK_LEVEL_DATA_VERSION.class, 0xE4, State.AUTHED, State.IN_GAME); // 0x0006 C_CHECK_LEVEL_DATA_VERSION (Game.dll 0x18015D7DE)
 		addPacket(CM_SET_NOTE.class, 0xF8, State.IN_GAME); // 0x000A SAVE_CLIENT_SETTINGS
 		addPacket(CM_DIALOG_SELECT.class, 0xF4, State.IN_GAME); // 0xFFFE DIALOG_SELECT
 		addPacket(CM_TELEPORT_ANIMATION_DONE.class, 0x9D, State.IN_GAME); // 0xFFE7 TELEPORT_ANIMATION_DONE
@@ -211,13 +230,14 @@ public class AionPacketHandlerFactory {
 		addPacket(CM_TELEPORT_SELECT.class, 0x116, State.IN_GAME); // 0x005C TELEPORT_SELECT (5.0 Classic wire)
 		addPacket(CM_TELEPORT_SELECT.class, 0x005C, State.IN_GAME); // Raw alias dec 0x005C
 		addPacket(CM_TELEPORT_SELECT.class, 0x16E, State.IN_GAME); // 0x0094 TELEPORT_SELECT (Flight & Teleport NPCs)
-		addPacket(CM_TELEPORT_SELECT.class, 0x0094, State.IN_GAME); // Raw alias
+		addPacket(CM_PET.class, 0x94, State.IN_GAME); // 0x0016 C_FUNCTIONAL_PET (Game.dll 0x1801640D2)
+		addPacket(CM_PET_EMOTE.class, 0x97, State.IN_GAME); // 0x0015 C_FUNCTIONAL_PET_MOVE (Game.dll 0x1807878B3)
 		addPacket(CM_PLAYER_SEARCH.class, 0x14D, State.IN_GAME); // 0x00B7 busca de jogadores, 64 b -> S_SEARCH_USER_RESULT 0xD2 (capturas oficiais); o 0x009F é um pacote de 4 b do login
 		addPacket(CM_PING_REQUEST.class, 0x105, State.IN_GAME); // 0x006F vazio -> S_PING 0x7F [C 4], um por pedido (captura de combate de 14/09)
 		addPacket(CM_MOTION.class, 0x125, State.IN_GAME); // 0x004F MOTION (motion.pcapng; o 0x12D = dec 0x0057 nunca chega)
-		addPacket(CM_FUSION_WEAPONS.class, 0x1A5, State.IN_GAME); // FUSION_WEAPONS
-		addPacket(CM_BREAK_WEAPONS.class, 0x1A2, State.IN_GAME); // BREAK_WEAPONS
-		addPacket(CM_PET.class, 0x9C, State.IN_GAME); // PET
+		addPacket(CM_FUSION_WEAPONS.class, 0x15D, State.IN_GAME); // 0x00CF C_COMPOUND_2H_WEAPON (Game.dll 0x1804CFB2A)
+		addPacket(CM_BREAK_WEAPONS.class, 0x1A2, State.IN_GAME); // 0x00D0 C_REMOVE_COMPOUND
+		addPacket(CM_CAPTCHA.class, 0x9C, State.IN_GAME); // 0x000E C_CAPTCHA (Game.dll 0x1804B14FF)
 		// 5.0: o dec 0xFFE4 é o [H display][H deny] de esconder capacete/capa (2/2 nas capturas, S 0xB7 de volta), não o PET_EMOTE
 		addPacket(CM_CUSTOM_SETTINGS.class, 0x9E, State.IN_GAME); // 0xFFE4 CUSTOM_SETTINGS
 		addPacket(CM_CUBE_EXPAND.class, 0x1B8, State.IN_GAME); // decoded 0x00CA CUBE_EXPAND (Classic 5.0: [C type], no NPC id)
@@ -228,7 +248,7 @@ public class AionPacketHandlerFactory {
 		addPacket(CM_GATHER.class, 0xE1, State.IN_GAME); // GATHER
 		addPacket(CM_MACRO_DELETE.class, 0x142, State.IN_GAME); // MACRO_DELETE
 		// sem o CM_MACRO_CREATE no cru 0x145: no 5.0 é o desbloquear (0x00AF); a macro fica no 0x017D
-		addPacket(CM_ABYSS_RANKING_PLAYERS.class, 0x177, State.IN_GAME); // ABYSS_RANKING_PLAYERS
+		// CM_ABYSS_RANKING_PLAYERS movido para 0x1AF (C_REQUEST_ABYSS_RANKER_INFO); 0x177 é CM_SHOW_BRAND (C_TACTICS_SIGN)
 		// 5.0: o dec 0x0046 é o pedido da lista de amigos, sempre vazio (36/36 nas capturas; responde S 0x83), não o WINDSTREAM
 		addPacket(CM_SHOW_FRIENDLIST.class, 0x13C, State.IN_GAME); // 0x0046 QUERY_BUDDY
 		// 0x0226 Sanctification de um item pelo NPC (ação 75) [D npc][C nível][H n][n x D item]: 2 de 2 na captura de 2026-10-18 17:22. O cru 0x124
@@ -263,6 +283,21 @@ public class AionPacketHandlerFactory {
 		addPacket(CM_GLOBAL_TRADE_BUY.class, 0x1EC, State.IN_GAME); // 0x0116 C_GLOBAL_TRADE_BUY [Q anúncio]
 		addPacket(CM_GLOBAL_TRADE_COMMIT.class, 0x1ED, State.IN_GAME); // 0x0117 C_GLOBAL_TRADE_COMMIT [D objeto][Q preço][Q qtd][D moeda]
 		addPacket(CM_ITEM_COMPOSE.class, 0x22E, State.IN_GAME); // 0x0154 Altar of Transcendence [D receita][H n][n x (D item, D qtd)][D 0][C fusões]
+		addPacket(CM_ITEM_COMPOSE_CANCEL.class, 0x22F, State.IN_GAME); // 0x0155 C_CANCEL_ITEM_COMPOSE [D recipeId] (Game.dll 0x180231D5F)
+		addPacket(CM_ACCOUNT_INSTANTDUNGEON.class, 0x2D6, State.IN_GAME); // 0x0054 C_ACCOUNT_INSTANTDUNGEON (Game.dll 0x18018D854)
+		addPacket(CM_LEGION_CLEAN_LOBBY.class, 0x1E9, State.AUTHED, State.IN_GAME); // 0x010B C_CLEAN_GUILD_IN_LOBBY (Game.dll 0x180895BC0)
+		addPacket(CM_LEGION_OPEN_BUFF.class, 0x19F, State.IN_GAME); // 0x010D C_GUILD_REQUEST_OPEN_BUFF (Game.dll 0x18078E556)
+		addPacket(CM_LEGION_BUY_BUFF.class, 0x19C, State.IN_GAME); // 0x010E C_GUILD_USER_BUY_BUFF (Game.dll 0x180897F20)
+		addPacket(CM_LEGION_ACTIVE_TREE.class, 0x19D, State.IN_GAME); // 0x010F C_GUILD_REQUEST_ACTIVE_TREE (Game.dll 0x18078E786)
+		addPacket(CM_CHANGE_SKILL_SKIN.class, 0x3DD, State.IN_GAME); // 0x014D C_CHANGE_SKILL_SKIN (Game.dll 0x18078F440)
+		addPacket(CM_DISASSEMBLY_RETRY.class, 0x223, State.IN_GAME); // 0x0151 C_DISASSEMBLY_RETRY (Game.dll 0x180896EC0)
+		addPacket(CM_REQ_EXP_REWARD.class, 0x22A, State.IN_GAME); // 0x014A C_REQ_EXP_REWARD (Game.dll 0x1804F52D3)
+		addPacket(CM_REQ_LOGIN_EVENT_REWARD.class, 0x22D, State.IN_GAME); // C_REQ_LOGIN_EVENT_REWARD
+		addPacket(CM_REQ_LOGIN_EVENT_INAROW_REWARD.class, 0x232, State.IN_GAME); // C_REQ_LOGIN_EVENT_INAROW_REWARD
+		addPacket(CM_REQ_LOGIN_EVENT_REPLENISH_REWARD.class, 0x233, State.IN_GAME); // C_REQ_LOGIN_EVENT_REPLENISH_REWARD
+		addPacket(CM_CHARACTER_CHANGE_REQUEST.class, 0x228, State.AUTHED, State.IN_GAME); // C_CHARACTER_CHANGE_REQUEST
+		addPacket(CM_CHARACTER_CHANGE_APPLY.class, 0x229, State.AUTHED, State.IN_GAME); // C_CHARACTER_CHANGE_APPLY
+		addPacket(CM_CHARACTER_CHANGE_CANCEL.class, 0x3DE, State.AUTHED, State.IN_GAME); // C_CHARACTER_CHANGE_CANCEL
 		addPacket(CM_ITEM_SKILL_REASSIGN.class, 0x1FD, State.IN_GAME); // 0x0107 Reassign da skill de equipamento [D item]
 		addPacket(CM_COLLECT_OBJECT.class, 0x1C3, State.IN_GAME); // 0x0131 coleta de objeto craft_ui_always [D obj] -> S 0x195 (Balic Treasury 29/10)
 		addPacket(CM_ITEM_SKILL_REASSIGN_SELECT.class, 0x1C2, State.IN_GAME); // 0x0130 escolha do Reassign [D item][D skill, 0 mantém]
@@ -280,7 +315,7 @@ public class AionPacketHandlerFactory {
 		addPacket(CM_CLIENT_SYNC_ACTION.class, 0x00F0, State.IN_GAME, State.AUTHED); // 0x0002 CLIENT_SYNC_ACTION (5.0 Classic)
 		addPacket(CM_CLIENT_PING_SYNC.class, 0x0151, State.IN_GAME, State.AUTHED); // 0x00A3 CLIENT_PING_SYNC (5.0 Classic)
 		addPacket(CM_SPLIT_ITEM.class, 0x014F, State.IN_GAME); // 0x00B5 SPLIT_ITEM (5.0 Classic: [D origem][Q qtd][C armazem][D destino][C armazem][H slot], 20 b)
-		addPacket(CM_CLIENT_SCENE_ACK.class, 0x01A7, State.IN_GAME); // 0x00CD CLIENT_SCENE_ACK (5.0 Classic)
+		addPacket(CM_SERIAL_KILLER_LIST.class, 0x01A7, State.IN_GAME); // 0x00C5 C_REQUEST_SERIAL_KILLER_LIST (Game.dll 0x1805B5120)
 		addPacket(CM_CLIENT_WORLD_EVENT_ACK.class, 0x01E4, State.IN_GAME); // 0x010E CLIENT_WORLD_EVENT_ACK (5.0 Classic)
 		// 0x0225 = C_PARTY_MATCH (Find Group) [C ação]..., resposta S_PARTY_MATCH 0xA5 com a mesma ação (capturas oficiais de 22/09).
 		// Estava como CM_CLIENT_STATUS_HEARTBEAT (stub que lia 1 byte e descartava): a ação 0 que o cliente manda no login tem 1 byte.
@@ -289,17 +324,12 @@ public class AionPacketHandlerFactory {
 		addPacket(CM_FIND_GROUP.class, 0x02DF, State.AUTHED, State.IN_GAME);
 
 		// Session telemetry & aliases
-		addPacket(CM_UI_SETTINGS.class, 0x00E8, State.IN_GAME); // 0x001A SAVE_UI_SETTINGS
 		addPacket(CM_UI_SETTINGS.class, 0x001A, State.IN_GAME);
-		addPacket(CM_CHAT_AUTH.class, 0x017C, State.IN_GAME); // 0x0086 SIGN_CLIENT
 		addPacket(CM_CHAT_AUTH.class, 0x0086, State.IN_GAME);
-		addPacket(CM_INSTANCE_INFO.class, 0x01B3, State.IN_GAME); // 0x00C1 INSTANCE_DUNGEON_COOLTIMES
 		// sem alias em 0x00C1: esse e o cru do CM_BUY_ITEM (dec 0x0033) e o registro por ultimo apagava a compra e a venda
-		addPacket(CM_MAY_QUIT.class, 0x00FE, State.IN_GAME); // 0x0004 READY_TO_QUIT
-		addPacket(CM_MAY_QUIT.class, 0x0004, State.IN_GAME);
-		addPacket(CM_RECONNECT_AUTH.class, 0x017A, State.AUTHED);
-		addPacket(CM_CLIENT_PERF_METRICS.class, 0x00C5, State.IN_GAME);
-		addPacket(CM_CLIENT_PERF_METRICS.class, 0x03DC, State.IN_GAME, State.AUTHED); // 0x0326 client perf/window state telemetry
+		// 0x00FE (C_ALIVE), 0x0004 (CM_MAY_QUIT), 0x017A (CM_RECONNECT_AUTH), 0x00E8 (CM_UI_SETTINGS), 0x017C (CM_CHAT_AUTH), 0x01B3 (CM_INSTANCE_INFO) ja registrados acima
+		// 0x00C5 ja registrado acima como CM_CHAT_PLAYER_INFO (C_ASK_PC_INFO)
+		addPacket(CM_AWAY_STATE.class, 0x03DC, State.IN_GAME, State.AUTHED); // 0x014E C_AWAY_STATE_REQUEST (Game.dll 0x18089A534)
 		addPacket(CM_CLIENT_PERF_METRICS.class, 0x0326, State.IN_GAME, State.AUTHED);
 		addPacket(CM_CLIENT_PERF_METRICS.class, 0x03DF, State.IN_GAME, State.AUTHED); // 0x0325 client perf/window state ack
 		addPacket(CM_CLIENT_PERF_METRICS.class, 0x0325, State.IN_GAME, State.AUTHED);
@@ -320,7 +350,7 @@ public class AionPacketHandlerFactory {
 		addPacket(CM_MEMO_TOKEN_REQUEST.class, 0x01D2, State.IN_GAME); // 0x0120 MEMOPAD TOKEN REQ
 		addPacket(CM_MEMO_TOKEN_ACK.class, 0x01D3, State.IN_GAME); // 0x0121 MEMOPAD TOKEN ACK
 		addPacket(CM_MACRO_CREATE.class, 0x017D, State.IN_GAME); // 0x0087 SAVE_MACRO / MEMO
-		addPacket(CM_MACRO_DELETE.class, 0x0142, State.IN_GAME); // 0x00B0 DELETE_MACRO
+		// 0x0142 (CM_MACRO_DELETE) ja registrado acima
 		// dec 0xCE: uso de item de aparência [D tipo][D item] (+ [S nome] nos tipos 0 e 1): 0 renomear personagem, 1 renomear Legion, 2 cosmético
 		// (tintura de cabelo etc.). Game.dll 0x718440 (msgs EDIT_CHAR_NAME/EDIT_GUILD_NAME). Estava como CM_LOCATE_PLAYER, que respondia
 		// "alvo offline" à tintura.
@@ -328,8 +358,10 @@ public class AionPacketHandlerFactory {
 		addPacket(CM_AIONLOOK_EDIT_CHARACTER.class, 0x01E1, State.IN_GAME); // 0x0113 Aion Look: alterar aparencia/genero (captura oficial aionlook)
 		// 5.0: o dec 0x00FC é a compra do buff do ranking (4/4 nas capturas, 16 b); a lista da Auction House é o 0x0114 (cru 0x1EE)
 		addPacket(CM_COMBAT_POWER_RANK_BUFF.class, 0x01F6, State.IN_GAME); // 0x00FC buff do 1º lugar do ranking
+		addPacket(CM_COMBAT_POWER_RANK_COMMENT.class, 0x01F4, State.IN_GAME); // 0x0134 C_COMBAT_POWER_RANK_COMMENT (Game.dll 0x180899EF0)
 		addPacket(CM_RANKING_PLAYER_DETAIL.class, 0x01C1, State.IN_GAME); // 0x0133 lupa do ranking (S 0x02 + S 0x40)
 		addPacket(CM_RANKING_BADGE_DISPLAY.class, 0x01BA, State.IN_GAME); // 0x00C8 opção "mostrar ranking badge" (S 0x138 + S 0x139)
+		addPacket(CM_RANKING_BADGE_LIST.class, 0x01BB, State.IN_GAME); // 0x00F9 C_REQUEST_RANKING_BADGE_LIST (Game.dll 0x1801B7E81)
 
 		// Unified Aion Look DB Shop, Daeva Pass & Template L10n Sync (version.dll)
 		addPacket(CM_BATTLE_PASS_REWARD.class, 0x018F, State.IN_GAME);    // Classic 5.0 Daeva Pass reward claim (Game.dll 0x895290)

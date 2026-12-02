@@ -143,6 +143,7 @@ public class Player extends Creature {
 	private Kisk kisk;
 	private boolean isResByPlayer = false;
 	private int resurrectionSkill = 0;
+	private int resurrectorObjectId = 0;
 	private boolean isFlyingBeforeDeath = false;
 	private Npc postman = null;
 	private boolean isInResurrectPosState = false;
@@ -1162,6 +1163,14 @@ public class Player extends Creature {
 
 	public void setResurrectionSkill(int resurrectionSkill) {
 		this.resurrectionSkill = resurrectionSkill;
+	}
+
+	public int getResurrectorObjectId() {
+		return resurrectorObjectId;
+	}
+
+	public void setResurrectorObjectId(int resurrectorObjectId) {
+		this.resurrectorObjectId = resurrectorObjectId;
 	}
 
 	public void setIsFlyingBeforeDeath(boolean isActivated) {

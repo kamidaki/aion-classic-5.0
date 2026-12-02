@@ -23,6 +23,7 @@ public class ResurrectPositionalEffect extends ResurrectEffect {
 
 		effected.setPlayerResActivate(true);
 		effected.setResurrectionSkill(skillId);
+		effected.setResurrectorObjectId(effector != null ? effector.getObjectId() : 0);
 		PacketSendUtility.sendPacket(effected, new SM_RESURRECT(effect.getEffector(), effect.getSkillId()));
 		effected.setResPosState(true);
 		effected.setResPosX(effector.getX());

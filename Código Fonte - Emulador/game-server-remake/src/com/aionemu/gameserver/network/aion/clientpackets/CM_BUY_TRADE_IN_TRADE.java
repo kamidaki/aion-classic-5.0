@@ -28,13 +28,15 @@ public class CM_BUY_TRADE_IN_TRADE extends AionClientPacket {
 
 	@Override
 	protected void readImpl() {
+		// Classic 5.0 C_TRADE_IN (0x02DA, Game.dll 0x180892F26..0x180892F74):
+		// [D sellerObjId][D itemId][D count][H tradeInListCount] + n * [D tradeInItemObjId] (no 4.8 mask byte)
 		tradeInItemObjIds = new ArrayList<>();
 		sellerObjId = readD();
-		mask = readC(); // NEW - TODO find out what this is!
+		mask = 0;
 		itemId = readD();
 		count = readD();
 		tradeInListCount = readUH();
-		for (int i = 0; i < tradeInListCount; i++)
+		for (int i = 0; i < tradeInListCount && getRemainingBytes() >= 4; i++)
 			tradeInItemObjIds.add(readD());
 	}
 

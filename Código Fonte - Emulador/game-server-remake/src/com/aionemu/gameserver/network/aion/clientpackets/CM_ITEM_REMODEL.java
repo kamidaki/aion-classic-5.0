@@ -21,10 +21,13 @@ public class CM_ITEM_REMODEL extends AionClientPacket {
 
 	@Override
 	protected void readImpl() {
+		// Classic 5.0 C_CHANGE_ITEM_SKIN (0x02D8, Game.dll 0x1805917D7..0x18059180E): 12 bytes [D npcId][D keepItemId][D extractItemId]
 		readD(); // npcId
 		keepItemId = readD();
 		extractItemId = readD();
-		readD(); // unk 0
+		if (getRemainingBytes() >= 4) {
+			readD(); // legacy optional field
+		}
 	}
 
 	@Override

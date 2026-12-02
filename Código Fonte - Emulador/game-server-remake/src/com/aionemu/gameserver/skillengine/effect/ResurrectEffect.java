@@ -33,6 +33,7 @@ public class ResurrectEffect extends EffectTemplate {
 			Player effectedPlayer = (Player) effect.getEffected();
 			effectedPlayer.setPlayerResActivate(true);
 			effectedPlayer.setResurrectionSkill(skillId);
+			effectedPlayer.setResurrectorObjectId(effect.getEffector() != null ? effect.getEffector().getObjectId() : 0);
 			PacketSendUtility.sendPacket(effectedPlayer, new SM_RESURRECT(effect.getEffector(), effect.getSkillId()));
 		}
 	}

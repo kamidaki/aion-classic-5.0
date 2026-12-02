@@ -25,8 +25,10 @@ public class SM_ACTION_ANIMATION extends AionServerPacket {
 
 	@Override
 	protected void writeImpl(AionConnection con) {
+		// Classic 5.0 S_EFFECT (Game.dll 0x1808A1A3A): 14 bytes [D targetObjId][H animId][D levelOrObjId][D extra]
 		writeD(targetObjectId);
 		writeH(actionAnimation.getId());
 		writeD(levelOrObjectId);
+		writeD(0);
 	}
 }
