@@ -121,9 +121,9 @@
 	<item_collecting id="23743" start_npc_ids="802353"/>
 	
 	<!-- REPORTING QUESTS -->
-	<report_to id="13700" start_npc_ids="804699" end_npc_ids="802350"/>
+	<report_to id="13700" start_npc_ids="203700" end_npc_ids="802350"/>
 	<report_to id="13701" start_npc_ids="798926" end_npc_ids="802350"/>
-	<report_to id="23700" start_npc_ids="804719" end_npc_ids="802353"/>
+	<report_to id="23700" start_npc_ids="204050" end_npc_ids="802353"/>
 	<report_to id="23701" start_npc_ids="799225" end_npc_ids="802353"/>
 	
 	<!-- HUNTING QUESTS -->

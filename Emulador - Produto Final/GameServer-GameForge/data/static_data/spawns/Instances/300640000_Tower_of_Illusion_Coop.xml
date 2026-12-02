@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<spawns xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../spawns.xsd">
+	<!-- Tower of Illusion (Coop) (IDInfinity_Party - Official StartPoint/Arenas & IDInfinity NPCs) -->
+	<spawn_map map_id="300640000">
+		<!-- Inggril, Daeva of Time (Tower Coop Helper) -->
+		<spawn npc_id="220266">
+			<spot x="241.1624" y="253.4856" z="241.6338" h="0"/>
+		</spawn>
+		<!-- Inggness, Daeva of Time (Tower Coop Helper) -->
+		<spawn npc_id="220267">
+			<spot x="245.1624" y="253.4856" z="241.6338" h="0"/>
+		</spawn>
+		<!-- Inggril, Daeva of Time (Tower Coop Helper) -->
+		<spawn npc_id="220255">
+			<spot x="248.3624" y="253.4856" z="241.6338" h="0"/>
+		</spawn>
+		<!-- Illusion Syaroka (Floor 1 Boss) -->
+		<spawn npc_id="220193">
+			<spot x="256.1624" y="249.4856" z="241.6338" h="60"/>
+		</spawn>
+		<!-- Illusion Vulkan (Floor 1 Guard) -->
+		<spawn npc_id="220192">
+			<spot x="263.6624" y="249.4856" z="241.6338" h="0"/>
+		</spawn>
+		<!-- Ancient Summoned Tyrhund (Floor 1 Guard) -->
+		<spawn npc_id="220194">
+			<spot x="259.9124" y="255.9808" z="241.6338" h="20"/>
+		</spawn>
+		<!-- Tahabata of Illusion (Floor 1 Guard) -->
+		<spawn npc_id="220195">
+			<spot x="252.4124" y="255.9808" z="241.6338" h="40"/>
+		</spawn>
+		<!-- Illusion Kulik (Floor 1 Guard) -->
+		<spawn npc_id="220196">
+			<spot x="248.6624" y="249.4856" z="241.6338" h="60"/>
+		</spawn>
+		<!-- Kulik Beetle (Floor 1 Guard) -->
+		<spawn npc_id="220198">
+			<spot x="252.4124" y="242.9904" z="241.6338" h="80"/>
+		</spawn>
+		<!-- Eye of Truth (Floor 1 Guard) -->
+		<spawn npc_id="220200">
+			<spot x="259.9124" y="242.9904" z="241.6338" h="100"/>
+		</spawn>
+		<!-- Kulik Egg (Floor 2 Boss) -->
+		<spawn npc_id="220197">
+			<spot x="1244.4448" y="1249.6234" z="238.8351" h="60"/>
+		</spawn>
+		<!-- Illusion Garis (Floor 2 Guard) -->
+		<spawn npc_id="220202">
+			<spot x="1251.9448" y="1249.6234" z="238.8351" h="0"/>
+		</spawn>
+		<!-- Illusion Dynatum (Floor 2 Guard) -->
+		<spawn npc_id="220203">
+			<spot x="1248.1948" y="1256.1186" z="238.8351" h="20"/>
+		</spawn>
+		<!-- Goldsqueak (Floor 2 Guard) -->
+		<spawn npc_id="220204">
+			<spot x="1240.6948" y="1256.1186" z="238.8351" h="40"/>
+		</spawn>
+		<!-- defense corps shadecaster (Floor 2 Guard) -->
+		<spawn npc_id="220206">
+			<spot x="1236.9448" y="1249.6234" z="238.8351" h="60"/>
+		</spawn>
+		<!-- Illusion Cabal (Floor 2 Guard) -->
+		<spawn npc_id="220207">
+			<spot x="1240.6948" y="1243.1282" z="238.8351" h="80"/>
+		</spawn>
+		<!-- Shadow Kirrus (Floor 2 Guard) -->
+		<spawn npc_id="220208">
+			<spot x="1248.1948" y="1243.1282" z="238.8351" h="100"/>
+		</spawn>
+		<!-- Illusion Garem (Floor 3 Boss) -->
+		<spawn npc_id="220201">
+			<spot x="247.0293" y="1251.2363" z="240.8456" h="60"/>
+		</spawn>
+		<!-- Thorn Bomb (Floor 3 Guard) -->
+		<spawn npc_id="220210">
+			<spot x="254.5293" y="1251.2363" z="240.8456" h="0"/>
+		</spawn>
+		<!-- Super Beam Cannon (Floor 3 Guard) -->
+		<spawn npc_id="220212">
+			<spot x="250.7793" y="1257.7315" z="240.8456" h="20"/>
+		</spawn>
+		<!-- Illusion Kituku (Floor 3 Guard) -->
+		<spawn npc_id="220214">
+			<spot x="243.2793" y="1257.7315" z="240.8456" h="40"/>
+		</spawn>
+		<!-- Illusion Helgan (Floor 3 Guard) -->
+		<spawn npc_id="220216">
+			<spot x="239.5293" y="1251.2363" z="240.8456" h="60"/>
+		</spawn>
+		<!-- Blue Flame (Floor 3 Guard) -->
+		<spawn npc_id="220218">
+			<spot x="243.2793" y="1244.7411" z="240.8456" h="80"/>
+		</spawn>
+		<!-- Red Flame (Floor 3 Guard) -->
+		<spawn npc_id="220219">
+			<spot x="250.7793" y="1244.7411" z="240.8456" h="100"/>
+		</spawn>
+	</spawn_map>
+</spawns>

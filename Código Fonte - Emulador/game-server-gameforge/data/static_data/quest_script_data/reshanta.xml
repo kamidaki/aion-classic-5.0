@@ -677,6 +677,6 @@
 	<monster_hunt id="4714" start_npc_ids="279042"/>
 	<monster_hunt id="4716" start_npc_ids="279042"/>
 	<monster_hunt id="4733" start_npc_ids="800519"/>
-	<monster_hunt id="80212" start_npc_ids="831030"/>
-	<monster_hunt id="80221" start_npc_ids="831028"/>
+	<monster_hunt id="80212" start_npc_ids="801842"/>
+	<monster_hunt id="80221" start_npc_ids="801843"/>
 </quest_scripts>

@@ -122,7 +122,7 @@ public class InstanceService {
 	}
 
 	private static WorldMapInstance getOrCreatePersonalInstance(int worldId, int ownerId) {
-		if (ownerId == 0 || !WorldMapType.getWorld(worldId).isPersonal())
+		if (ownerId == 0 || !WorldMapType.isPersonal(worldId))
 			return null;
 
 		for (WorldMapInstance instance : World.getInstance().getWorldMap(worldId)) {

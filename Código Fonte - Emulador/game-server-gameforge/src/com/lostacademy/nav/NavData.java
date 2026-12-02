@@ -11,6 +11,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.StringJoiner;
 import java.util.concurrent.CompletableFuture;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
@@ -95,7 +96,12 @@ public class NavData {
 		return loadNavMapIfAbsent(worldId);
 	}
 
+	private final Set<Integer> missingNavMaps = ConcurrentHashMap.newKeySet();
+
 	private GeoMap loadNavMapIfAbsent(int worldId) {
+		if (missingNavMaps.contains(worldId)) {
+			return null;
+		}
 		CachedGeoMap cached = navMaps.get(worldId);
 		if (cached != null) {
 			cached.updateAccess();
@@ -149,7 +155,9 @@ public class NavData {
 		Path navFile = Path.of(navDirStr).resolve(worldId + ".nav");
 
 		if (!Files.exists(navFile)) {
-			LOG.warn("NAVMESH: Arquivo não encontrado: {}", navFile);
+			if (missingNavMaps.add(worldId)) {
+				LOG.info("NAVMESH: Mapa {} sem arquivo .nav opcional ({}) — usando fallback .geo.", formatWorldName(worldId), navFile);
+			}
 			return null;
 		}
 

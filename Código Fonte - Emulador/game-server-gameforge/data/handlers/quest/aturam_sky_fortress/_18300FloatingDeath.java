@@ -19,9 +19,9 @@ public class _18300FloatingDeath extends AbstractQuestHandler {
 
 	@Override
 	public void register() {
-		qe.registerQuestNpc(804699).addOnQuestStart(questId);
-		qe.registerQuestNpc(804699).addOnTalkEvent(questId);
-		qe.registerQuestNpc(804820).addOnTalkEvent(questId);
+		qe.registerQuestNpc(203700).addOnQuestStart(questId);
+		qe.registerQuestNpc(203700).addOnTalkEvent(questId);
+		qe.registerQuestNpc(203700).addOnTalkEvent(questId);
 		qe.registerQuestNpc(799530).addOnTalkEvent(questId);
 	}
 
@@ -33,7 +33,7 @@ public class _18300FloatingDeath extends AbstractQuestHandler {
 		int targetId = env.getTargetId();
 
 		if (qs == null || qs.isStartable()) {
-			if (targetId == 804699) {
+			if (targetId == 203700) {
 				switch (dialogActionId) {
 					case QUEST_SELECT:
 						return sendQuestDialog(env, 4762);
@@ -42,7 +42,7 @@ public class _18300FloatingDeath extends AbstractQuestHandler {
 				}
 			}
 		} else if (qs.getStatus() == QuestStatus.START && qs.getQuestVarById(0) == 0) {
-			if (targetId == 804820) {
+			if (targetId == 203700) {
 				switch (dialogActionId) {
 					case QUEST_SELECT:
 						return sendQuestDialog(env, 1011);

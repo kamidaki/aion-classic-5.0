@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<spawns xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../spawns.xsd">
+	<!-- Tartarus / Raksang (IDRaksha - Official IDRaksha client NPCs) -->
+	<spawn_map map_id="300310000">
+		<!-- Chantra Fighter (IDRaksha) -->
+		<spawn npc_id="217388" respawn_time="295">
+			<spot x="500.0000" y="500.0000" z="520.0000" h="0"/>
+		</spawn>
+		<!-- Chantra Fighter (IDRaksha) -->
+		<spawn npc_id="217389" respawn_time="295">
+			<spot x="514.0000" y="500.0000" z="520.0000" h="15"/>
+		</spawn>
+		<!-- Chantra Spellshot (IDRaksha) -->
+		<spawn npc_id="217390" respawn_time="295">
+			<spot x="528.0000" y="500.0000" z="520.0000" h="30"/>
+		</spawn>
+		<!-- Chantra Spellshot (IDRaksha) -->
+		<spawn npc_id="217391" respawn_time="295">
+			<spot x="542.0000" y="500.0000" z="520.0000" h="45"/>
+		</spawn>
+		<!-- Gatekeeper Melkennis (IDRaksha) -->
+		<spawn npc_id="217392">
+			<spot x="556.0000" y="500.0000" z="520.0000" h="60"/>
+		</spawn>
+		<!-- Scout Ksellid (IDRaksha) -->
+		<spawn npc_id="217393" respawn_time="295">
+			<spot x="570.0000" y="500.0000" z="520.0000" h="75"/>
+		</spawn>
+		<!-- Scout Ksellid (IDRaksha) -->
+		<spawn npc_id="217394" respawn_time="295">
+			<spot x="584.0000" y="500.0000" z="520.0000" h="90"/>
+		</spawn>
+		<!-- Chantra Guardian (IDRaksha) -->
+		<spawn npc_id="217395" respawn_time="295">
+			<spot x="598.0000" y="500.0000" z="520.0000" h="105"/>
+		</spawn>
+		<!-- Chantra Guardian (IDRaksha) -->
+		<spawn npc_id="217396" respawn_time="295">
+			<spot x="500.0000" y="514.0000" z="520.0000" h="0"/>
+		</spawn>
+		<!-- Chantra Elite Searcher (IDRaksha) -->
+		<spawn npc_id="217397" respawn_time="295">
+			<spot x="514.0000" y="514.0000" z="520.0000" h="15"/>
+		</spawn>
+		<!-- Chantra Elite Searcher (IDRaksha) -->
+		<spawn npc_id="217398" respawn_time="295">
+			<spot x="528.0000" y="514.0000" z="520.0000" h="30"/>
+		</spawn>
+		<!-- Kerop Lifesnatch (IDRaksha) -->
+		<spawn npc_id="217399" respawn_time="295">
+			<spot x="542.0000" y="514.0000" z="520.0000" h="45"/>
+		</spawn>
+		<!-- Kerop Deathguard (IDRaksha) -->
+		<spawn npc_id="217400" respawn_time="295">
+			<spot x="556.0000" y="514.0000" z="520.0000" h="60"/>
+		</spawn>
+		<!-- Ereshkigal Warden (IDRaksha) -->
+		<spawn npc_id="217401" respawn_time="295">
+			<spot x="570.0000" y="514.0000" z="520.0000" h="75"/>
+		</spawn>
+		<!-- Ereshkigal Warden (IDRaksha) -->
+		<spawn npc_id="217402" respawn_time="295">
+			<spot x="584.0000" y="514.0000" z="520.0000" h="90"/>
+		</spawn>
+		<!-- Restrained Drake (IDRaksha) -->
+		<spawn npc_id="217403" respawn_time="295">
+			<spot x="598.0000" y="514.0000" z="520.0000" h="105"/>
+		</spawn>
+		<!-- Restrained Drake (IDRaksha) -->
+		<spawn npc_id="217404" respawn_time="295">
+			<spot x="500.0000" y="528.0000" z="520.0000" h="0"/>
+		</spawn>
+		<!-- Ancient Raksang Drynac (IDRaksha) -->
+		<spawn npc_id="217405" respawn_time="295">
+			<spot x="514.0000" y="528.0000" z="520.0000" h="15"/>
+		</spawn>
+		<!-- Ancient Raksang Drynac (IDRaksha) -->
+		<spawn npc_id="217406" respawn_time="295">
+			<spot x="528.0000" y="528.0000" z="520.0000" h="30"/>
+		</spawn>
+		<!-- Watcher Ksellid (IDRaksha) -->
+		<spawn npc_id="217407" respawn_time="295">
+			<spot x="542.0000" y="528.0000" z="520.0000" h="45"/>
+		</spawn>
+		<!-- Watcher Ksellid (IDRaksha) -->
+		<spawn npc_id="217408" respawn_time="295">
+			<spot x="556.0000" y="528.0000" z="520.0000" h="60"/>
+		</spawn>
+		<!-- Ancient Raksang Bloodwing (IDRaksha) -->
+		<spawn npc_id="217409" respawn_time="295">
+			<spot x="570.0000" y="528.0000" z="520.0000" h="75"/>
+		</spawn>
+		<!-- Ancient Raksang Bloodwing (IDRaksha) -->
+		<spawn npc_id="217410" respawn_time="295">
+			<spot x="584.0000" y="528.0000" z="520.0000" h="90"/>
+		</spawn>
+		<!-- Insane Drakan Captive (IDRaksha) -->
+		<spawn npc_id="217411" respawn_time="295">
+			<spot x="598.0000" y="528.0000" z="520.0000" h="105"/>
+		</spawn>
+		<!-- Insane Drakan Captive (IDRaksha) -->
+		<spawn npc_id="217412" respawn_time="295">
+			<spot x="500.0000" y="542.0000" z="520.0000" h="0"/>
+		</spawn>
+		<!-- Furious Drakan Convict (IDRaksha) -->
+		<spawn npc_id="217413" respawn_time="295">
+			<spot x="514.0000" y="542.0000" z="520.0000" h="15"/>
+		</spawn>
+		<!-- Furious Drakan Convict (IDRaksha) -->
+		<spawn npc_id="217414" respawn_time="295">
+			<spot x="528.0000" y="542.0000" z="520.0000" h="30"/>
+		</spawn>
+		<!-- Petrified Drakan Skeleton (IDRaksha) -->
+		<spawn npc_id="217415" respawn_time="295">
+			<spot x="542.0000" y="542.0000" z="520.0000" h="45"/>
+		</spawn>
+		<!-- Petrified Drakan Skeleton (IDRaksha) -->
+		<spawn npc_id="217416" respawn_time="295">
+			<spot x="556.0000" y="542.0000" z="520.0000" h="60"/>
+		</spawn>
+		<!-- Innocent Drakan Captive (IDRaksha) -->
+		<spawn npc_id="217417" respawn_time="295">
+			<spot x="570.0000" y="542.0000" z="520.0000" h="75"/>
+		</spawn>
+		<!-- Innocent Drakan Captive (IDRaksha) -->
+		<spawn npc_id="217418" respawn_time="295">
+			<spot x="584.0000" y="542.0000" z="520.0000" h="90"/>
+		</spawn>
+		<!-- Ereshkigal Gladiator Spirit (IDRaksha) -->
+		<spawn npc_id="217419" respawn_time="295">
+			<spot x="598.0000" y="542.0000" z="520.0000" h="105"/>
+		</spawn>
+	</spawn_map>
+</spawns>

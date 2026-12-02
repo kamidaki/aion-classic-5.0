@@ -24,7 +24,7 @@ public class _28303JustAnIsland extends AbstractQuestHandler {
 		qe.registerQuestNpc(799530).addOnTalkEvent(questId);
 		qe.registerQuestNpc(730390).addOnTalkEvent(questId);
 		qe.registerQuestNpc(700980).addOnTalkEvent(questId);
-		qe.registerQuestNpc(804821).addOnTalkEvent(questId);
+		qe.registerQuestNpc(204050).addOnTalkEvent(questId);
 		qe.registerQuestNpc(217382).addOnKillEvent(questId);
 		qe.registerQuestNpc(217376).addOnKillEvent(questId);
 	}
@@ -64,7 +64,7 @@ public class _28303JustAnIsland extends AbstractQuestHandler {
 				return useQuestObject(env, 2, 3, true, true);
 			}
 		} else if (qs.getStatus() == QuestStatus.REWARD) {
-			if (targetId == 804821) {
+			if (targetId == 204050) {
 				switch (dialogActionId) {
 					case QUEST_SELECT:
 						return sendQuestDialog(env, 10002);

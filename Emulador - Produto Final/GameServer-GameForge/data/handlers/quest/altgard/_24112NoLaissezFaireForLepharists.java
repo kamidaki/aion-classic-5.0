@@ -15,7 +15,7 @@ import com.aionemu.gameserver.questEngine.model.QuestStatus;
 public class _24112NoLaissezFaireForLepharists extends AbstractQuestHandler {
 
 	private final static int questStartNpcId = 203631; // Nokir
-	private final static int questEndNpcId = 832821; // Brodir
+	private final static int questEndNpcId = 203557; // Brodir
 	private final static int questKillNpcId = 210510; // Comrade Sumarhon
 
 	public _24112NoLaissezFaireForLepharists() {

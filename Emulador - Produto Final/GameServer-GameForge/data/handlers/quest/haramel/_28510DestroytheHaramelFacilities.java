@@ -19,8 +19,8 @@ public class _28510DestroytheHaramelFacilities extends AbstractQuestHandler {
 
 	@Override
 	public void register() {
-		int[] npcs = { 804605, 700953, 203560 };
-		qe.registerQuestNpc(804605).addOnQuestStart(questId);
+		int[] npcs = { 204050, 700953, 203560 };
+		qe.registerQuestNpc(204050).addOnQuestStart(questId);
 		for (int npc : npcs) {
 			qe.registerQuestNpc(npc).addOnTalkEvent(questId);
 		}
@@ -40,7 +40,7 @@ public class _28510DestroytheHaramelFacilities extends AbstractQuestHandler {
 		QuestState qs = player.getQuestStateList().getQuestState(questId);
 
 		if (qs == null || qs.isStartable()) {
-			if (targetId == 804605) { // Shezen
+			if (targetId == 204050) { // Shezen
 				if (dialogActionId == QUEST_SELECT) {
 					return sendQuestDialog(env, 4762);
 				} else {

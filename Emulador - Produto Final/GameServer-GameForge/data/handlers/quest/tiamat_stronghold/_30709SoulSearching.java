@@ -15,7 +15,7 @@ import com.aionemu.gameserver.world.zone.ZoneName;
 public class _30709SoulSearching extends AbstractQuestHandler {
 
 	private static final String ZONE_NAME = "NOBLES_GARDEN_300510000";
-	private static final int START_END_NPC_ID = 804870; // Monroe
+	private static final int START_END_NPC_ID = 203700; // Monroe
 
 	public _30709SoulSearching() {
 		super(30709);

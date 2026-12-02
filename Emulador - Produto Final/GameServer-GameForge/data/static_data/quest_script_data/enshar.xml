@@ -7,7 +7,7 @@
 		<npc_infos npc_ids="804718" />
 	</report_to_many>
 	<report_to id="28970" start_npc_ids="804927" end_npc_ids="805216 805217 805218" />
-	<report_to id="25200" end_npc_ids="804719" />
+	<report_to id="25200" end_npc_ids="204050" />
 	<fountain_rewards id="25205" start_npc_ids="730557" />
 	<item_collecting id="25012" start_npc_ids="804906" end_npc_ids="804905" />
 	<item_collecting id="25020" start_npc_ids="804725" />
@@ -27,9 +27,9 @@
 	<kill_in_zone id="25220" start_npc_ids="804723" zones="WASHRUN_STRETCH_220080000 BROKEN_HIGHLANDS_220080000" amount="2" level_diff="5" />
 	<kill_in_zone id="25221" start_npc_ids="804730" zones="AURELIAN_TIMBERS_220080000 MOONTIDE_DIVE_220080000 LUNASHIN_CAVE_220080000" amount="2" level_diff="5" />
 	<kill_in_zone id="25222" start_npc_ids="804732" zones="BONECREAK_VALLEY_220080000 SCALEFANG_DALE_220080000 THE_SANGUISANDS_220080000 THE_BLOOD_GRAINS_220080000" amount="2" level_diff="5" />
-	<kill_in_zone id="25223" start_npc_ids="804719" zones="CRIMSON_HILLS_210070000 CORAL_RISE_210070000" amount="2" level_diff="5" />
-	<kill_in_zone id="25224" start_npc_ids="804719" zones="DRAGON_LORDS_CENTERPIECE_210070000 DRAGON_LORDS_GARDENS_210070000" amount="2" level_diff="5" />
-	<kill_in_zone id="25225" start_npc_ids="804719" zones="PERENNIAL_MOSSWOOD_210070000 TWILIGHT_TEMPLE_210070000" amount="2" level_diff="5" />
+	<kill_in_zone id="25223" start_npc_ids="204050" zones="CRIMSON_HILLS_210070000 CORAL_RISE_210070000" amount="2" level_diff="5" />
+	<kill_in_zone id="25224" start_npc_ids="204050" zones="DRAGON_LORDS_CENTERPIECE_210070000 DRAGON_LORDS_GARDENS_210070000" amount="2" level_diff="5" />
+	<kill_in_zone id="25225" start_npc_ids="204050" zones="PERENNIAL_MOSSWOOD_210070000 TWILIGHT_TEMPLE_210070000" amount="2" level_diff="5" />
 	<kill_in_world id="25204" start_npc_ids="804914" worlds="220080000" amount="5" level_diff="5" />
 	<monster_hunt id="25002" start_npc_ids="804903" />
 	<monster_hunt id="25010" start_npc_ids="804721" />

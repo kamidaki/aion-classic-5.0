@@ -19,8 +19,8 @@ public class _80275EventEmpiresPast extends AbstractQuestHandler {
 
 	@Override
 	public void register() {
-		qe.registerQuestNpc(831117).addOnQuestStart(questId);
-		qe.registerQuestNpc(831117).addOnTalkEvent(questId);
+		qe.registerQuestNpc(801843).addOnQuestStart(questId);
+		qe.registerQuestNpc(801843).addOnTalkEvent(questId);
 	}
 
 	@Override
@@ -31,7 +31,7 @@ public class _80275EventEmpiresPast extends AbstractQuestHandler {
 		int targetId = env.getTargetId();
 
 		if (qs == null || qs.isStartable()) {
-			if (targetId == 831117) {
+			if (targetId == 801843) {
 				if (dialogActionId == QUEST_SELECT)
 					return sendQuestDialog(env, 1011);
 				else
@@ -45,7 +45,7 @@ public class _80275EventEmpiresPast extends AbstractQuestHandler {
 		else if (qs.getStatus() == QuestStatus.START) {
 			int var = qs.getQuestVarById(0);
 			switch (targetId) {
-				case 831117:
+				case 801843:
 					switch (dialogActionId) {
 						case QUEST_SELECT: {
 							if (var == 0)
@@ -62,7 +62,7 @@ public class _80275EventEmpiresPast extends AbstractQuestHandler {
 					}
 			}
 		} else if (qs.getStatus() == QuestStatus.REWARD) {
-			if (targetId == 831117)
+			if (targetId == 801843)
 				return sendQuestEndDialog(env);
 		}
 		return false;

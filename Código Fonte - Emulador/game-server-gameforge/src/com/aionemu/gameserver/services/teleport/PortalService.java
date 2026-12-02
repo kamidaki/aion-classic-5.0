@@ -336,7 +336,7 @@ public class PortalService {
 	private static void port(Player requester, PortalLoc loc, boolean reenter, int maxPlayers) {
 		WorldMapTemplate worldTemplate = DataManager.WORLD_MAPS_DATA.getTemplate(loc.getWorldId());
 		if (worldTemplate.isInstance()) {
-			boolean isPersonal = WorldMapType.getWorld(loc.getWorldId()).isPersonal();
+			boolean isPersonal = WorldMapType.isPersonal(loc.getWorldId());
 			WorldMapInstance instance = InstanceService.getNextAvailableInstance(loc.getWorldId(), isPersonal ? requester.getObjectId() : 0, (byte) 0, maxPlayers, true);
 			instance.register(requester.getObjectId());
 			transfer(requester, loc, instance, reenter);

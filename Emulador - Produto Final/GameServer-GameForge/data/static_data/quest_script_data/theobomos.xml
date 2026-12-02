@@ -177,7 +177,7 @@
 	<item_collecting id="3112" start_npc_ids="798168"/>
 	<item_collecting id="3114" start_npc_ids="798170"/>
 	<item_collecting id="3115" start_npc_ids="798170"/>
-	<item_collecting id="80140" start_npc_ids="830243"/>
+	<item_collecting id="80140" start_npc_ids="203098"/>
 	
 	<!-- HUNTING QUESTS -->
 	<monster_hunt id="3002" start_npc_ids="798132"/>

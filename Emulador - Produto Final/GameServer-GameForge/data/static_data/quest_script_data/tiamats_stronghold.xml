@@ -52,7 +52,7 @@
 	-->
 	
 	<!-- REPORTING QUESTS -->
-	<report_to id="30714" start_npc_ids="730703" end_npc_ids="804870" />
+	<report_to id="30714" start_npc_ids="730703" end_npc_ids="203700" />
 	<report_to id="30717" start_npc_ids="800460" /><!-- Dialog is client-side broken -->
 	<report_to id="30719" start_npc_ids="800438" end_npc_ids="800462" />
 	<report_to id="30720" end_npc_ids="804897 804898" />
@@ -62,7 +62,7 @@
 	<report_to id="30769" start_npc_ids="800438" end_npc_ids="800462" />
 	<report_to_many id="30711" start_npc_ids="730701">
 		<npc_infos npc_ids="804868" />
-		<npc_infos npc_ids="804870" />
+		<npc_infos npc_ids="203700" />
 	</report_to_many>
 	<report_to_many id="30761" start_npc_ids="730701">
 		<npc_infos npc_ids="804869" />
@@ -70,12 +70,12 @@
 	</report_to_many>
 	
 	<!-- COLLECTION QUESTS -->
-	<item_collecting id="30706" start_npc_ids="800368" end_npc_ids="804870" />
+	<item_collecting id="30706" start_npc_ids="800368" end_npc_ids="203700" />
 	<item_collecting id="30756" start_npc_ids="800368" end_npc_ids="804871" />
 	
 	<!-- HUNTING QUESTS -->
 	<monster_hunt id="30702" start_npc_ids="800424" end_npc_ids="800461" end_dialog_id="2375" />
-	<monster_hunt id="30715" start_npc_ids="804870" end_dialog_id="2375" />
+	<monster_hunt id="30715" start_npc_ids="203700" end_dialog_id="2375" />
 	<monster_hunt id="30716" start_npc_ids="800423" end_npc_ids="800460" />
 	<monster_hunt id="30718" start_npc_ids="800424" end_npc_ids="800461" />
 	<monster_hunt id="30752" start_npc_ids="800424" end_npc_ids="800461" end_dialog_id="2375" />

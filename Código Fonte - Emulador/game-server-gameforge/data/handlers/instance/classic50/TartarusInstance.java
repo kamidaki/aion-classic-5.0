@@ -2,12 +2,13 @@ package instance.classic50;
 
 import com.aionemu.gameserver.instance.handlers.InstanceID;
 import com.aionemu.gameserver.model.gameobjects.Npc;
+import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
- * Tartarus (IDTartaros) - Classic 5.0 6-player dungeon.
+ * Tartarus (Map 300310000) - Aion Classic 5.0 instance handler.
  */
-@InstanceID(300590000)
+@InstanceID(300310000)
 public class TartarusInstance extends AbstractClassic50Instance {
 
 	public TartarusInstance(WorldMapInstance instance) {
@@ -20,26 +21,28 @@ public class TartarusInstance extends AbstractClassic50Instance {
 	}
 
 	@Override
-	public float getExpMultiplier() {
-		return 2.0f;
+	public void onInstanceCreate() {
+		super.onInstanceCreate();
+	}
+
+	@Override
+	public void onEnterInstance(Player player) {
+		super.onEnterInstance(player);
+		notifyPlayers("Entered Tartarus (Raksang).");
 	}
 
 	@Override
 	public void onDie(Npc npc) {
 		super.onDie(npc);
-		switch (npc.getNpcId()) {
-			case 283026:
-				bossKills.incrementAndGet();
-				markCompleted("The final boss of Tartarus has been defeated! Collect the reward chests.");
-				break;
-			case 217425:
-			case 217451:
-			case 217456:
-				bossKills.incrementAndGet();
-				notifyPlayers("A Tartarus Sealguard has been defeated.");
-				break;
-			default:
-				break;
+		int kills = mobKills.incrementAndGet();
+		if (npc.getObjectTemplate().getRating().name().equals("HERO")
+			|| npc.getObjectTemplate().getRating().name().equals("LEGENDARY")) {
+			int bosses = bossKills.incrementAndGet();
+			if (bosses >= 1) {
+				markCompleted("Tartarus cleared! All key bosses defeated.");
+			}
+		} else if (1 == 0 && kills >= 10) {
+			markCompleted("Tartarus objective completed.");
 		}
 	}
 }

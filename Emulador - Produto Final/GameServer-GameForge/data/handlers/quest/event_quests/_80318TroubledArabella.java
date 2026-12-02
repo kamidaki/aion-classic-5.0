@@ -13,7 +13,7 @@ import com.aionemu.gameserver.questEngine.model.QuestStatus;
  */
 public class _80318TroubledArabella extends AbstractQuestHandler {
 
-	private final static int[] npc_ids = { 831425, 831426 };
+	private final static int[] npc_ids = { 801842, 801843 };
 
 	public _80318TroubledArabella() {
 		super(80318);
@@ -21,7 +21,7 @@ public class _80318TroubledArabella extends AbstractQuestHandler {
 
 	@Override
 	public void register() {
-		qe.registerQuestNpc(831425).addOnQuestStart(questId);
+		qe.registerQuestNpc(801842).addOnQuestStart(questId);
 		qe.registerQuestItem(182215301, questId);
 		for (int npc_id : npc_ids)
 			qe.registerQuestNpc(npc_id).addOnTalkEvent(questId);
@@ -34,7 +34,7 @@ public class _80318TroubledArabella extends AbstractQuestHandler {
 		int targetId = env.getTargetId();
 		int dialogActionId = env.getDialogActionId();
 		if (qs == null || qs.isStartable()) {
-			if (targetId == 831425) {
+			if (targetId == 801842) {
 				if (dialogActionId == QUEST_SELECT) {
 					return sendQuestDialog(env, 1011);
 				} else {
@@ -46,7 +46,7 @@ public class _80318TroubledArabella extends AbstractQuestHandler {
 			return false;
 		if (qs.getStatus() == QuestStatus.START) {
 			switch (targetId) {
-				case 831425:// Arabella
+				case 801842:// Arabella
 					switch (dialogActionId) {
 						case USE_OBJECT:
 							return sendQuestDialog(env, 1011);
@@ -61,7 +61,7 @@ public class _80318TroubledArabella extends AbstractQuestHandler {
 					}
 			}
 		} else if (qs.getStatus() == QuestStatus.REWARD) {
-			if (targetId == 831426) {// ziba
+			if (targetId == 801843) {// ziba
 				switch (dialogActionId) {
 					case USE_OBJECT:
 						if (player.getInventory().getItemCountByItemId(182215301) == 1) {

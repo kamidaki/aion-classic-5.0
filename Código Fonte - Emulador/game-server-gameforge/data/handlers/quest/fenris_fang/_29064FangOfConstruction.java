@@ -19,7 +19,7 @@ public class _29064FangOfConstruction extends AbstractQuestHandler {
 
 	@Override
 	public void register() {
-		int[] npcs = { 798452, 204075, 204053 };
+		int[] npcs = { 204050, 204075, 204053 };
 		qe.registerQuestNpc(204053).addOnQuestStart(questId);
 		for (int npc : npcs)
 			qe.registerQuestNpc(npc).addOnTalkEvent(questId);
@@ -48,7 +48,7 @@ public class _29064FangOfConstruction extends AbstractQuestHandler {
 
 		if (qs.getStatus() == QuestStatus.START) {
 			switch (targetId) {
-				case 798452:
+				case 204050:
 					switch (dialogActionId) {
 						case QUEST_SELECT:
 							return sendQuestDialog(env, 1352);

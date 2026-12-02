@@ -26,8 +26,8 @@
 	<kill_in_world id="35505" end_npc_ids="799825 799826" worlds="220070000" amount="5"/>
 	<kill_in_world id="35508" end_npc_ids="799831" amount="5"/>
 	<kill_in_world id="35509" end_npc_ids="799825 799826" amount="5"/>
-	<kill_in_world id="35510" end_npc_ids="804940" amount="5"/>
-	<kill_in_world id="35511" end_npc_ids="804940" worlds="220080000" amount="5"/>
-	<kill_in_world id="35512" end_npc_ids="804940" amount="5"/>
-	<kill_in_world id="35513" end_npc_ids="804940" worlds="220080000" amount="5"/>
+	<kill_in_world id="35510" end_npc_ids="203700" amount="5"/>
+	<kill_in_world id="35511" end_npc_ids="203700" worlds="220080000" amount="5"/>
+	<kill_in_world id="35512" end_npc_ids="203700" amount="5"/>
+	<kill_in_world id="35513" end_npc_ids="203700" worlds="220080000" amount="5"/>
 </quest_scripts>

@@ -80,7 +80,7 @@
 	<item_collecting id="2128" start_npc_ids="203543"/>
 	<item_collecting id="2133" start_npc_ids="203519"/>
 	<item_collecting id="2134" start_npc_ids="203543"/>
-	<item_collecting id="80160" start_npc_ids="830534"/>
+	<item_collecting id="80160" start_npc_ids="203546"/>
 	
 	<!-- ITEM ORDERS QUESTS -->
 	<item_order id="2107" talk_npc_id1="203516" end_npc_id="203512"/>

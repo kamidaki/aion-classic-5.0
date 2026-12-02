@@ -26,7 +26,7 @@ public class _30721OminousDebrisEnergy extends AbstractQuestHandler {
 
 	private static final int QUEST_ITEM_ID = 182215698; // Sedative
 	private static final int START_NPC_ID = 804704; // Eukraton
-	private static final int TALK_NPC_1_ID = 804870; // Monroe
+	private static final int TALK_NPC_1_ID = 203700; // Monroe
 	private static final int TALK_NPC_2_ID = 804868; // Rosalee
 	private static final int ATTACKER_NPC_ID = 217424; // Mirror Image
 

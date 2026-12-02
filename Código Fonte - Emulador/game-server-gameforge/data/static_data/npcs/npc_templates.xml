@@ -26944,7 +26944,7 @@
 			<item>114501161</item>
 		</equipment>
 		<bound_radius front="0.3" side="0.42" upper="2.4" />
-		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
+		<talk_info distance="5" is_dialog="true" func_dialogs="2" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="205311" level="55" name_en="Voren" name_pt="Voren" name_id="354621" height="2.2" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="GENERAL" type="GENERAL" ai="general" srange="20" sangle="300" arange="2" attack_speed="2000" hpgauge="3" attack_anims="429,496" title_id="370017">
 		<stats maxHp="18756">
@@ -26957,7 +26957,7 @@
 			<item>114501161</item>
 		</equipment>
 		<bound_radius front="0.275" side="0.385" upper="2.2" />
-		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
+		<talk_info distance="5" is_dialog="true" func_dialogs="2" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="205312" level="55" name_en="Tanato" name_pt="Tanato" name_id="354622" height="2.4" title_id="370412" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="GENERAL" type="GENERAL" ai="general" srange="20" sangle="300" arange="2" attack_speed="2000" hpgauge="3" attack_anims="429,496">
 		<stats maxHp="18756">
@@ -27141,7 +27141,7 @@
 			<item>114501163</item>
 		</equipment>
 		<bound_radius front="0.3" side="0.42" upper="2.4" />
-		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
+		<talk_info distance="5" is_dialog="true" func_dialogs="2" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="205325" level="55" name_en="Verthen" name_pt="Verthen" name_id="354639" height="2.6" group_drop="DARK" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="GENERAL_DARK" type="GENERAL" ai="general" srange="20" sangle="300" arange="2" attack_speed="2000" hpgauge="3" attack_anims="429,496" title_id="370017">
 		<stats maxHp="18756">
@@ -27154,7 +27154,7 @@
 			<item>114501163</item>
 		</equipment>
 		<bound_radius front="0.325" side="0.455" upper="2.6" />
-		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
+		<talk_info distance="5" is_dialog="true" func_dialogs="2" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="205326" level="55" name_en="Ravenna" name_pt="Ravena" name_id="354640" height="2.4" title_id="370412" group_drop="DARK" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="GENERAL_DARK" type="GENERAL" ai="general" srange="20" sangle="300" arange="2" attack_speed="2000" hpgauge="3" attack_anims="529,396">
 		<stats maxHp="18756">
@@ -352273,7 +352273,7 @@
 			<speeds walk="1.5" group_walk="1.5" run="6" run_fight="4.2" group_run_fight="4.2" />
 		</stats>
 		<bound_radius front="0.3" side="0.42" upper="2.4" />
-		<talk_info distance="5" is_dialog="true" func_dialogs="78" can_talk_invisible="false" />
+		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="800179" level="1" name_en="Oriki" name_pt="Tereisa" name_id="462140" height="1.8" title_id="462266" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="GENERAL_DARK" type="GENERAL" ai="general" srange="20" sangle="240" arange="2" attack_speed="2000" hpgauge="3" attack_anims="429,496">
 		<stats maxHp="23691">
@@ -352328,7 +352328,7 @@
 			<item>125003058</item>
 		</equipment>
 		<bound_radius front="0.3" side="0.42" upper="2.4" />
-		<talk_info distance="5" is_dialog="true" func_dialogs="78" can_talk_invisible="false" />
+		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="800183" level="55" name_en="Locked Gate to the Empyrean Crucible" name_pt="Ceisar" name_id="462145" height="2.5" group_drop="LIGHT" rank="EXPERT" rating="HERO" race="BROWNIE" tribe="FIELD_OBJECT_LIGHT" type="GENERAL" ai="general" srange="20" sangle="240" arange="2" attack_speed="2000" hpgauge="3" cancel_level="0">
 		<stats maxHp="312304">
@@ -356121,7 +356121,7 @@
 			<item>114601270</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
-		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
+		<talk_info distance="5" is_dialog="true" func_dialogs="78" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="800503" level="60" name_en="Lamandi" name_pt="Lamandi" name_id="462503" height="1.8" group_drop="DARK" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="GENERAL_DARK" type="GENERAL" ai="general" srange="20" arange="2" attack_speed="2000" hpgauge="3" attack_anims="429,496" title_id="462505">
 		<stats maxHp="23691">
@@ -356136,7 +356136,7 @@
 			<item>125001508</item>
 		</equipment>
 		<bound_radius front="0.3" side="0.42" upper="2.4" />
-		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
+		<talk_info distance="5" is_dialog="true" func_dialogs="78" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="800504" level="60" name_en="nevma" name_pt="nevma" name_id="350000" height="2" group_drop="LIGHT" rank="VETERAN" rating="HERO" race="ELYOS" tribe="NONE" type="GENERAL" ai="aggressive" srange="30" arange="2" attack_speed="2000" hpgauge="3" cancel_level="0">
 		<stats maxHp="1583399" msup="207">
@@ -375108,7 +375108,7 @@
 			<item>114501420</item>
 		</equipment>
 		<bound_radius front="0.595" side="0.3774" upper="1.1687" />
-		<talk_info distance="5" is_dialog="true" func_dialogs="3" subdialog_type="FORT_CAPTURE" can_talk_invisible="false" />
+		<talk_info distance="5" is_dialog="true" func_dialogs="2 3" subdialog_type="FORT_CAPTURE" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="802088" level="65" name_en="lemus" name_pt="lemus" name_id="350000" height="2.5" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="USEALL" type="GENERAL" ai="general" srange="20" arange="2" attack_speed="2000" hpgauge="3" attack_anims="429,496">
 		<stats maxHp="26116">
@@ -390776,14 +390776,14 @@
 		<bound_radius front="0.25" side="0.35" upper="3.2" />
 		<talk_info distance="2" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="810002" level="1" name_en="butler" name_pt="butler" name_id="461461" height="1.16875" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL" type="HOUSING" ai="dummy" sangle="0" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="810002" level="1" name_en="butler" name_pt="butler" name_id="461461" height="1.16875" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL" type="HOUSING" ai="noaction" sangle="0" attack_speed="2000" hpgauge="3">
 		<stats maxHp="2256">
 			<speeds walk="1.5" group_walk="1.5" run="4.23" run_fight="4.23" group_run_fight="4.23" />
 		</stats>
 		<bound_radius front="0.595" side="0.3774" upper="1.16875" />
 		<talk_info distance="2" is_dialog="true" func_dialogs="88 84 85 86 87" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="810003" level="1" name_en="relationship crystal" name_pt="relationship crystal" name_id="461462" height="2" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL" type="HOUSING" ai="dummy" sangle="0" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="810003" level="1" name_en="relationship crystal" name_pt="relationship crystal" name_id="461462" height="2" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL" type="HOUSING" ai="noaction" sangle="0" attack_speed="2000" hpgauge="3">
 		<stats maxHp="172" />
 		<bound_radius front="0.25" side="0.35" upper="3.2" />
 		<talk_info distance="2" is_dialog="true" can_talk_invisible="false" />
@@ -390793,17 +390793,17 @@
 		<bound_radius front="0.25" side="0.35" upper="3.2" />
 		<talk_info distance="1" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="810005" level="1" name_en="&lt;bidding open&gt;" name_pt="&lt;bidding open&gt;" name_id="461464" height="2" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL" type="HOUSING" ai="dummy" sangle="0" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="810005" level="1" name_en="&lt;bidding open&gt;" name_pt="&lt;bidding open&gt;" name_id="461464" height="2" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL" type="HOUSING" ai="noaction" sangle="0" attack_speed="2000" hpgauge="3">
 		<stats maxHp="172" />
 		<bound_radius front="0.25" side="0.35" upper="3.2" />
 		<talk_info distance="1" is_dialog="true" func_dialogs="88 84 87" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="810006" level="1" name_en="&lt;bidding closed&gt;" name_pt="&lt;bidding closed&gt;" name_id="461465" height="2" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL" type="HOUSING" ai="dummy" sangle="0" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="810006" level="1" name_en="&lt;bidding closed&gt;" name_pt="&lt;bidding closed&gt;" name_id="461465" height="2" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL" type="HOUSING" ai="noaction" sangle="0" attack_speed="2000" hpgauge="3">
 		<stats maxHp="172" />
 		<bound_radius front="0.25" side="0.35" upper="3.2" />
 		<talk_info distance="1" is_dialog="true" func_dialogs="84" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="810007" level="1" name_en="&lt;resident information&gt;" name_pt="&lt;resident information&gt;" name_id="461466" height="2" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL" type="HOUSING" ai="dummy" sangle="0" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="810007" level="1" name_en="&lt;resident information&gt;" name_pt="&lt;resident information&gt;" name_id="461466" height="2" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL" type="HOUSING" ai="noaction" sangle="0" attack_speed="2000" hpgauge="3">
 		<stats maxHp="172" />
 		<bound_radius front="0.25" side="0.35" upper="3.2" />
 		<talk_info distance="1" is_dialog="true" func_dialogs="88 99 84 97 87" can_talk_invisible="false" />
@@ -390813,7 +390813,7 @@
 		<bound_radius front="0.25" side="0.35" upper="3.2" />
 		<talk_info distance="2" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="810009" level="1" name_en="test butler" name_pt="test butler" name_id="461854" height="2" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL" type="HOUSING" ai="dummy" sangle="0" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="810009" level="1" name_en="test butler" name_pt="test butler" name_id="461854" height="2" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL" type="HOUSING" ai="noaction" sangle="0" attack_speed="2000" hpgauge="3">
 		<stats maxHp="9426">
 			<speeds walk="1.5" group_walk="1.5" run="6" run_fight="4.2" group_run_fight="4.2" />
 		</stats>
@@ -390891,7 +390891,7 @@
 		<bound_radius front="0.63" side="0.3996" upper="1.2375" />
 		<talk_info distance="2" is_dialog="true" func_dialogs="26" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="810017" level="1" name_en="palace butler" name_pt="palace butler" name_id="461896" height="1.375" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL" type="HOUSING" ai="dummy" sangle="0" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="810017" level="1" name_en="palace butler" name_pt="palace butler" name_id="461896" height="1.375" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL" type="HOUSING" ai="noaction" sangle="0" attack_speed="2000" hpgauge="3">
 		<stats maxHp="2256">
 			<speeds walk="1.5" group_walk="1.5" run="4.23" run_fight="4.23" group_run_fight="4.23" />
 		</stats>
@@ -390902,7 +390902,7 @@
 		<bound_radius front="0.7" side="0.444" upper="1.375" />
 		<talk_info distance="2" is_dialog="true" func_dialogs="88 84 85 86 87 98" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="810018" level="15" name_en="estate butler" name_pt="estate butler" name_id="461897" height="1.375" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL" type="HOUSING" ai="dummy" sangle="0" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="810018" level="15" name_en="estate butler" name_pt="estate butler" name_id="461897" height="1.375" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL" type="HOUSING" ai="noaction" sangle="0" attack_speed="2000" hpgauge="3">
 		<stats maxHp="2256">
 			<speeds walk="1.5" group_walk="1.5" run="4.23" run_fight="4.23" group_run_fight="4.23" />
 		</stats>
@@ -390913,28 +390913,28 @@
 		<bound_radius front="0.7" side="0.444" upper="1.375" />
 		<talk_info distance="2" is_dialog="true" func_dialogs="88 84 85 86 87 98" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="810019" level="15" name_en="mansion butler" name_pt="mansion butler" name_id="461898" height="1.16875" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL" type="HOUSING" ai="dummy" sangle="0" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="810019" level="15" name_en="mansion butler" name_pt="mansion butler" name_id="461898" height="1.16875" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL" type="HOUSING" ai="noaction" sangle="0" attack_speed="2000" hpgauge="3">
 		<stats maxHp="2256">
 			<speeds walk="1.5" group_walk="1.5" run="4.23" run_fight="4.23" group_run_fight="4.23" />
 		</stats>
 		<bound_radius front="0.595" side="0.3774" upper="1.16875" />
 		<talk_info distance="2" is_dialog="true" func_dialogs="88 84 85 86 87 98" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="810020" level="15" name_en="house butler" name_pt="house butler" name_id="461899" height="1.16875" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL" type="HOUSING" ai="dummy" sangle="0" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="810020" level="15" name_en="house butler" name_pt="house butler" name_id="461899" height="1.16875" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL" type="HOUSING" ai="noaction" sangle="0" attack_speed="2000" hpgauge="3">
 		<stats maxHp="2256">
 			<speeds walk="1.5" group_walk="1.5" run="4.23" run_fight="4.23" group_run_fight="4.23" />
 		</stats>
 		<bound_radius front="0.595" side="0.3774" upper="1.16875" />
 		<talk_info distance="2" is_dialog="true" func_dialogs="88 84 85 86 87 98" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="810021" level="1" name_en="studio butler" name_pt="studio butler" name_id="461900" height="1.16875" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL" type="HOUSING" ai="dummy" sangle="0" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="810021" level="1" name_en="studio butler" name_pt="studio butler" name_id="461900" height="1.16875" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL" type="HOUSING" ai="noaction" sangle="0" attack_speed="2000" hpgauge="3">
 		<stats maxHp="2256">
 			<speeds walk="1.5" group_walk="1.5" run="4.23" run_fight="4.23" group_run_fight="4.23" />
 		</stats>
 		<bound_radius front="0.595" side="0.3774" upper="1.16875" />
 		<talk_info distance="2" is_dialog="true" func_dialogs="88 86 98" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="810022" level="1" name_en="palace butler" name_pt="palace butler" name_id="461901" height="1.375" group_drop="DARK" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL_DARK" type="HOUSING" ai="dummy" sangle="0" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="810022" level="1" name_en="palace butler" name_pt="palace butler" name_id="461901" height="1.375" group_drop="DARK" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL_DARK" type="HOUSING" ai="noaction" sangle="0" attack_speed="2000" hpgauge="3">
 		<stats maxHp="2256">
 			<speeds walk="1.5" group_walk="1.5" run="4.23" run_fight="4.23" group_run_fight="4.23" />
 		</stats>
@@ -390945,7 +390945,7 @@
 		<bound_radius front="0.7" side="0.444" upper="1.375" />
 		<talk_info distance="2" is_dialog="true" func_dialogs="88 84 85 86 87 98" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="810023" level="15" name_en="estate butler" name_pt="estate butler" name_id="461902" height="1.375" group_drop="DARK" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL_DARK" type="HOUSING" ai="dummy" sangle="0" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="810023" level="15" name_en="estate butler" name_pt="estate butler" name_id="461902" height="1.375" group_drop="DARK" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL_DARK" type="HOUSING" ai="noaction" sangle="0" attack_speed="2000" hpgauge="3">
 		<stats maxHp="2256">
 			<speeds walk="1.5" group_walk="1.5" run="4.23" run_fight="4.23" group_run_fight="4.23" />
 		</stats>
@@ -390956,21 +390956,21 @@
 		<bound_radius front="0.7" side="0.444" upper="1.375" />
 		<talk_info distance="2" is_dialog="true" func_dialogs="88 84 85 86 87 98" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="810024" level="15" name_en="mansion butler" name_pt="mansion butler" name_id="461903" height="1.16875" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL_DARK" type="HOUSING" ai="dummy" sangle="0" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="810024" level="15" name_en="mansion butler" name_pt="mansion butler" name_id="461903" height="1.16875" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL_DARK" type="HOUSING" ai="noaction" sangle="0" attack_speed="2000" hpgauge="3">
 		<stats maxHp="2256">
 			<speeds walk="1.5" group_walk="1.5" run="4.23" run_fight="4.23" group_run_fight="4.23" />
 		</stats>
 		<bound_radius front="0.595" side="0.3774" upper="1.16875" />
 		<talk_info distance="2" is_dialog="true" func_dialogs="88 84 85 86 87 98" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="810025" level="15" name_en="house butler" name_pt="house butler" name_id="461904" height="1.16875" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL_DARK" type="HOUSING" ai="dummy" sangle="0" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="810025" level="15" name_en="house butler" name_pt="house butler" name_id="461904" height="1.16875" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL_DARK" type="HOUSING" ai="noaction" sangle="0" attack_speed="2000" hpgauge="3">
 		<stats maxHp="2256">
 			<speeds walk="1.5" group_walk="1.5" run="4.23" run_fight="4.23" group_run_fight="4.23" />
 		</stats>
 		<bound_radius front="0.595" side="0.3774" upper="1.16875" />
 		<talk_info distance="2" is_dialog="true" func_dialogs="88 84 85 86 87 98" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="810026" level="15" name_en="studio butler" name_pt="studio butler" name_id="461905" height="1.16875" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL_DARK" type="HOUSING" ai="dummy" sangle="0" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="810026" level="15" name_en="studio butler" name_pt="studio butler" name_id="461905" height="1.16875" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL_DARK" type="HOUSING" ai="noaction" sangle="0" attack_speed="2000" hpgauge="3">
 		<stats maxHp="2256">
 			<speeds walk="1.5" group_walk="1.5" run="4.23" run_fight="4.23" group_run_fight="4.23" />
 		</stats>
@@ -390982,22 +390982,22 @@
 		<bound_radius front="0.25" side="0.35" upper="3.2" />
 		<talk_info distance="1" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="810028" level="1" name_en="&lt;bidding open&gt;" name_pt="&lt;bidding open&gt;" name_id="461464" height="2" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL_DARK" type="HOUSING" ai="dummy" sangle="0" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="810028" level="1" name_en="&lt;bidding open&gt;" name_pt="&lt;bidding open&gt;" name_id="461464" height="2" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL_DARK" type="HOUSING" ai="noaction" sangle="0" attack_speed="2000" hpgauge="3">
 		<stats maxHp="172" />
 		<bound_radius front="0.25" side="0.35" upper="3.2" />
 		<talk_info distance="1" is_dialog="true" func_dialogs="88 84 87" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="810029" level="1" name_en="&lt;bidding closed&gt;" name_pt="&lt;bidding closed&gt;" name_id="461465" height="2" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL_DARK" type="HOUSING" ai="dummy" sangle="0" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="810029" level="1" name_en="&lt;bidding closed&gt;" name_pt="&lt;bidding closed&gt;" name_id="461465" height="2" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL_DARK" type="HOUSING" ai="noaction" sangle="0" attack_speed="2000" hpgauge="3">
 		<stats maxHp="172" />
 		<bound_radius front="0.25" side="0.35" upper="3.2" />
 		<talk_info distance="1" is_dialog="true" func_dialogs="84" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="810030" level="1" name_en="&lt;resident information&gt;" name_pt="&lt;resident information&gt;" name_id="461466" height="2" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL_DARK" type="HOUSING" ai="dummy" sangle="0" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="810030" level="1" name_en="&lt;resident information&gt;" name_pt="&lt;resident information&gt;" name_id="461466" height="2" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL_DARK" type="HOUSING" ai="noaction" sangle="0" attack_speed="2000" hpgauge="3">
 		<stats maxHp="172" />
 		<bound_radius front="0.25" side="0.35" upper="3.2" />
 		<talk_info distance="1" is_dialog="true" func_dialogs="88 99 84 97 87" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="810031" level="1" name_en="relationship crystal" name_pt="relationship crystal" name_id="461462" height="2" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL_DARK" type="HOUSING" ai="dummy" sangle="0" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="810031" level="1" name_en="relationship crystal" name_pt="relationship crystal" name_id="461462" height="2" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL_DARK" type="HOUSING" ai="noaction" sangle="0" attack_speed="2000" hpgauge="3">
 		<stats maxHp="172" />
 		<bound_radius front="0.25" side="0.35" upper="3.2" />
 		<talk_info distance="2" is_dialog="true" can_talk_invisible="false" />

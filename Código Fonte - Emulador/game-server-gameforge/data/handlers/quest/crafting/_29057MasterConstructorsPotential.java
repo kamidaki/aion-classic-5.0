@@ -26,8 +26,8 @@ public class _29057MasterConstructorsPotential extends AbstractQuestHandler {
 
 	@Override
 	public void register() {
-		qe.registerQuestNpc(798452).addOnQuestStart(questId);
-		qe.registerQuestNpc(798452).addOnTalkEvent(questId);
+		qe.registerQuestNpc(204050).addOnQuestStart(questId);
+		qe.registerQuestNpc(204050).addOnTalkEvent(questId);
 		qe.registerQuestNpc(798453).addOnTalkEvent(questId);
 	}
 
@@ -43,7 +43,7 @@ public class _29057MasterConstructorsPotential extends AbstractQuestHandler {
 		}
 
 		if (qs == null || qs.isStartable()) {
-			if (targetId == 798452) {
+			if (targetId == 204050) {
 				if (dialogActionId == QUEST_SELECT)
 					return sendQuestDialog(env, 4762);
 				else
@@ -87,7 +87,7 @@ public class _29057MasterConstructorsPotential extends AbstractQuestHandler {
 								return sendQuestDialog(env, 4400);
 					}
 					return false;
-				case 798452:
+				case 204050:
 					switch (dialogActionId) {
 						case QUEST_SELECT:
 							return sendQuestDialog(env, 1352);
@@ -113,7 +113,7 @@ public class _29057MasterConstructorsPotential extends AbstractQuestHandler {
 					}
 			}
 		} else if (qs.getStatus() == QuestStatus.REWARD) {
-			if (targetId == 798452)
+			if (targetId == 204050)
 				return sendQuestEndDialog(env);
 		}
 		return false;

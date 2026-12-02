@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<spawns xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../spawns.xsd">
+	<!-- IDAbPro (Abyss Prologue - Official StartPoints/SeedPoints & IDAbPro NPCs) -->
+	<spawn_map map_id="300010000">
+		<!-- Belpartan (Abyss Prologue Guide) -->
+		<spawn npc_id="205000" respawn_time="295">
+			<spot x="225.0046" y="256.2495" z="210.2405" h="60"/>
+		</spawn>
+		<!-- Draconute Raider (IDAbPro Mob) -->
+		<spawn npc_id="215392" respawn_time="295">
+			<spot x="461.0965" y="421.7840" z="232.8963" h="0"/>
+		</spawn>
+		<!-- Draconute Legionary (IDAbPro Mob) -->
+		<spawn npc_id="215393" respawn_time="295">
+			<spot x="246.1284" y="270.1423" z="210.2405" h="15"/>
+		</spawn>
+		<!-- Draconute Archer (IDAbPro Mob) -->
+		<spawn npc_id="215394" respawn_time="295">
+			<spot x="454.4857" y="429.6625" z="232.8963" h="30"/>
+		</spawn>
+		<!-- Draconute Bloodbinder (IDAbPro Mob) -->
+		<spawn npc_id="215395" respawn_time="295">
+			<spot x="236.0000" y="271.9282" z="210.2405" h="45"/>
+		</spawn>
+		<!-- Draconute Raider (IDAbPro Mob) -->
+		<spawn npc_id="215396" respawn_time="295">
+			<spot x="445.5790" y="424.5202" z="232.8963" h="60"/>
+		</spawn>
+		<!-- Draconute Legionary (IDAbPro Mob) -->
+		<spawn npc_id="215397" respawn_time="295">
+			<spot x="232.4825" y="262.2638" z="210.2405" h="75"/>
+		</spawn>
+		<!-- Draconute Archer (IDAbPro Mob) -->
+		<spawn npc_id="215398" respawn_time="295">
+			<spot x="449.0965" y="414.8558" z="232.8963" h="90"/>
+		</spawn>
+		<!-- Draconute Bloodbinder (IDAbPro Mob) -->
+		<spawn npc_id="215399" respawn_time="295">
+			<spot x="241.3892" y="257.1215" z="210.2405" h="105"/>
+		</spawn>
+		<!-- Gruesome Oris (IDAbPro Mob) -->
+		<spawn npc_id="215400" respawn_time="295">
+			<spot x="459.2249" y="416.6417" z="232.8963" h="0"/>
+		</spawn>
+	</spawn_map>
+</spawns>

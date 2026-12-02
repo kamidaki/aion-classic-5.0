@@ -21,9 +21,9 @@ public class _30550MomentOfCrisis extends AbstractQuestHandler {
 	public void register() {
 		qe.registerQuestNpc(205864).addOnQuestStart(questId); // Skafir
 		qe.registerQuestNpc(205864).addOnTalkEvent(questId);
-		qe.registerQuestNpc(805156).addOnTalkEvent(questId); // Ekios
+		qe.registerQuestNpc(204050).addOnTalkEvent(questId); // Ekios
 		qe.registerQuestNpc(799592).addOnTalkEvent(questId); // Ariana
-		qe.registerQuestNpc(799666).addOnTalkEvent(questId); // Ariana
+		qe.registerQuestNpc(204050).addOnTalkEvent(questId); // Ariana
 	}
 
 	@Override
@@ -44,18 +44,18 @@ public class _30550MomentOfCrisis extends AbstractQuestHandler {
 		} else if (qs.getStatus() == QuestStatus.START) {
 			int var = qs.getQuestVarById(0);
 			switch (targetId) {
-
-				case 805156:
-					switch (dialogActionId) {
-						case QUEST_SELECT:
-							return sendQuestDialog(env, 1352);
-						case SETPRO1: {
-							return defaultCloseDialog(env, 0, 1);
+				case 204050:
+					if (var == 0) {
+						switch (dialogActionId) {
+							case QUEST_SELECT:
+								return sendQuestDialog(env, 1352);
+							case SETPRO1:
+								return defaultCloseDialog(env, 0, 1);
 						}
+						return false;
 					}
-					return false;
+					// fall-through for var == 1 reward transition
 				case 799592:
-				case 799666:
 					switch (dialogActionId) {
 						case QUEST_SELECT:
 							return sendQuestDialog(env, 2375);
@@ -72,7 +72,7 @@ public class _30550MomentOfCrisis extends AbstractQuestHandler {
 		} else if (qs.getStatus() == QuestStatus.REWARD) {
 			switch (targetId) {
 				case 799592:
-				case 799666:
+				case 204050:
 					return sendQuestEndDialog(env);
 			}
 		}

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<spawns xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../spawns.xsd">
+	<!-- Argent Manor (IDElemental_2) -->
+	<spawn_map map_id="300270000">
+		<!-- Venomous Laupede (Argent Manor) -->
+		<spawn npc_id="216129" respawn_time="295">
+			<spot x="980.0000" y="1210.0000" z="70.0000" h="0"/>
+		</spawn>
+		<!-- Venomous Sheluk (Argent Manor) -->
+		<spawn npc_id="216130" respawn_time="295">
+			<spot x="994.0000" y="1210.0000" z="70.0000" h="20"/>
+		</spawn>
+		<!-- Spotted Arachna (Argent Manor) -->
+		<spawn npc_id="216131" respawn_time="295">
+			<spot x="1008.0000" y="1210.0000" z="70.0000" h="40"/>
+		</spawn>
+		<!-- Snaketail Scolopen (Argent Manor) -->
+		<spawn npc_id="216132" respawn_time="295">
+			<spot x="1022.0000" y="1210.0000" z="70.0000" h="60"/>
+		</spawn>
+		<!-- Drudge Sheluk (Argent Manor) -->
+		<spawn npc_id="216133" respawn_time="295">
+			<spot x="1036.0000" y="1210.0000" z="70.0000" h="80"/>
+		</spawn>
+		<!-- Drudge Sheluk (Argent Manor) -->
+		<spawn npc_id="216134" respawn_time="295">
+			<spot x="1050.0000" y="1210.0000" z="70.0000" h="100"/>
+		</spawn>
+		<!-- Mask Arachna (Argent Manor) -->
+		<spawn npc_id="216135" respawn_time="295">
+			<spot x="980.0000" y="1224.0000" z="70.0000" h="0"/>
+		</spawn>
+		<!-- Mask Arachna (Argent Manor) -->
+		<spawn npc_id="216136" respawn_time="295">
+			<spot x="994.0000" y="1224.0000" z="70.0000" h="20"/>
+		</spawn>
+		<!-- Emerald Sparkle (Argent Manor) -->
+		<spawn npc_id="216137" respawn_time="295">
+			<spot x="1008.0000" y="1224.0000" z="70.0000" h="40"/>
+		</spawn>
+		<!-- Emerald Sparkle (Argent Manor) -->
+		<spawn npc_id="216138" respawn_time="295">
+			<spot x="1022.0000" y="1224.0000" z="70.0000" h="60"/>
+		</spawn>
+		<!-- Sheluk Drone (Argent Manor) -->
+		<spawn npc_id="216139" respawn_time="295">
+			<spot x="1036.0000" y="1224.0000" z="70.0000" h="80"/>
+		</spawn>
+		<!-- Sheluk Drone (Argent Manor) -->
+		<spawn npc_id="216140" respawn_time="295">
+			<spot x="1050.0000" y="1224.0000" z="70.0000" h="100"/>
+		</spawn>
+		<!-- Vampiric Arachna (Argent Manor) -->
+		<spawn npc_id="216141" respawn_time="295">
+			<spot x="980.0000" y="1238.0000" z="70.0000" h="0"/>
+		</spawn>
+		<!-- Vampiric Arachna (Argent Manor) -->
+		<spawn npc_id="216142" respawn_time="295">
+			<spot x="994.0000" y="1238.0000" z="70.0000" h="20"/>
+		</spawn>
+		<!-- Radiant Sparkle (Argent Manor) -->
+		<spawn npc_id="216143" respawn_time="295">
+			<spot x="1008.0000" y="1238.0000" z="70.0000" h="40"/>
+		</spawn>
+		<!-- Radiant Sparkle (Argent Manor) -->
+		<spawn npc_id="216144" respawn_time="295">
+			<spot x="1022.0000" y="1238.0000" z="70.0000" h="60"/>
+		</spawn>
+		<!-- Tree Crynac (Argent Manor) -->
+		<spawn npc_id="216145" respawn_time="295">
+			<spot x="1036.0000" y="1238.0000" z="70.0000" h="80"/>
+		</spawn>
+		<!-- Tree Crynac (Argent Manor) -->
+		<spawn npc_id="216146" respawn_time="295">
+			<spot x="1050.0000" y="1238.0000" z="70.0000" h="100"/>
+		</spawn>
+	</spawn_map>
+</spawns>

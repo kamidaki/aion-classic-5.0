@@ -21,8 +21,8 @@ public class _80227ASecondTestinDarkPoeta extends AbstractQuestHandler {
 
 	@Override
 	public void register() {
-		qe.registerQuestNpc(831027).addOnQuestStart(questId);
-		qe.registerQuestNpc(831027).addOnTalkEvent(questId);
+		qe.registerQuestNpc(801842).addOnQuestStart(questId);
+		qe.registerQuestNpc(801842).addOnTalkEvent(questId);
 		for (int mob : mobs)
 			qe.registerQuestNpc(mob).addOnKillEvent(questId);
 	}
@@ -32,7 +32,7 @@ public class _80227ASecondTestinDarkPoeta extends AbstractQuestHandler {
 		Player player = env.getPlayer();
 		QuestState qs = player.getQuestStateList().getQuestState(questId);
 		if (qs == null || qs.isStartable()) {
-			if (env.getTargetId() == 831027) {
+			if (env.getTargetId() == 801842) {
 				if (env.getDialogActionId() == QUEST_SELECT) {
 					return sendQuestDialog(env, 1011);
 				} else {
@@ -40,7 +40,7 @@ public class _80227ASecondTestinDarkPoeta extends AbstractQuestHandler {
 				}
 			}
 		} else if (qs.getStatus() == QuestStatus.REWARD) {
-			if (env.getTargetId() == 831027) {
+			if (env.getTargetId() == 801842) {
 				if (env.getDialogActionId() == USE_OBJECT) {
 					return sendQuestDialog(env, 1352);
 				} else {

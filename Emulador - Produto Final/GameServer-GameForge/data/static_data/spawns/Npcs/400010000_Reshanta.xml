@@ -7153,5 +7153,134 @@
 		<spawn npc_id="801553" respawn_time="295">
 			<spot x="2288.5" y="2473.5" z="2874.02" h="0" />
 		</spawn>
+		<spawn npc_id="260235" respawn_time="295">
+			<spot x="2136.3706" y="1956.8090" z="2309.7439" h="0" />
+		</spawn>
+		<spawn npc_id="260264" respawn_time="295">
+			<spot x="2197.9729" y="1931.0756" z="2303.2271" h="0" />
+		</spawn>
+		<spawn npc_id="263266" respawn_time="295">
+			<spot x="2758.4897" y="2612.3975" z="1490.6951" h="0" />
+		</spawn>
+		<spawn npc_id="263295" respawn_time="295">
+			<spot x="2969.5000" y="676.0000" z="1521.1600" h="0" />
+		</spawn>
+		<spawn npc_id="263296" respawn_time="295">
+			<spot x="2104.0000" y="593.4000" z="1567.1400" h="0" />
+		</spawn>
+		<spawn npc_id="263568" respawn_time="295">
+			<spot x="2605.1887" y="2823.0234" z="1500.2788" h="0" />
+		</spawn>
+		<spawn npc_id="263597" respawn_time="295">
+			<spot x="2967.7500" y="679.0311" z="1521.1600" h="0" />
+		</spawn>
+		<spawn npc_id="263598" respawn_time="295">
+			<spot x="2102.2500" y="596.4311" z="1567.1400" h="0" />
+		</spawn>
+		<spawn npc_id="264768" respawn_time="295">
+			<spot x="1357.5603" y="1170.3595" z="1508.4271" h="0" />
+		</spawn>
+		<spawn npc_id="264797" respawn_time="295">
+			<spot x="2964.2500" y="679.0311" z="1521.1600" h="0" />
+		</spawn>
+		<spawn npc_id="264798" respawn_time="295">
+			<spot x="2098.7500" y="596.4311" z="1567.1400" h="0" />
+		</spawn>
+		<spawn npc_id="266553" respawn_time="295">
+			<spot x="2709.1213" y="797.0386" z="2866.1794" h="0" />
+		</spawn>
+		<spawn npc_id="266567" respawn_time="295">
+			<spot x="2716.8252" y="755.2093" z="2855.2424" h="0" />
+		</spawn>
+		<spawn npc_id="268051" respawn_time="295">
+			<spot x="2061.2327" y="1245.0322" z="2957.2854" h="0" />
+		</spawn>
+		<spawn npc_id="268080" respawn_time="295">
+			<spot x="2962.5000" y="676.0000" z="1521.1600" h="0" />
+		</spawn>
+		<spawn npc_id="268081" respawn_time="295">
+			<spot x="2097.0000" y="593.4000" z="1567.1400" h="0" />
+		</spawn>
+		<spawn npc_id="269251" respawn_time="295">
+			<spot x="2533.3887" y="2114.8211" z="3043.7146" h="0" />
+		</spawn>
+		<spawn npc_id="269265" respawn_time="295">
+			<spot x="2964.2500" y="672.9689" z="1521.1600" h="0" />
+		</spawn>
+		<spawn npc_id="269266" respawn_time="295">
+			<spot x="2098.7500" y="590.3689" z="1567.1400" h="0" />
+		</spawn>
+		<spawn npc_id="270151" respawn_time="295">
+			<spot x="1771.4293" y="2312.0040" z="2943.4175" h="0" />
+		</spawn>
+		<spawn npc_id="270165" respawn_time="295">
+			<spot x="2967.7500" y="672.9689" z="1521.1600" h="0" />
+		</spawn>
+		<spawn npc_id="270166" respawn_time="295">
+			<spot x="2102.2500" y="590.3689" z="1567.1400" h="0" />
+		</spawn>
+		<spawn npc_id="271053" respawn_time="295">
+			<spot x="750.2029" y="2937.7542" z="2885.4202" h="0" />
+		</spawn>
+		<spawn npc_id="271067" respawn_time="295">
+			<spot x="711.1655" y="2923.9749" z="2878.1338" h="0" />
+		</spawn>
+		<spawn npc_id="278092" respawn_time="295">
+			<spot x="3467.9526" y="3012.2097" z="1551.0000" h="0" />
+		</spawn>
+		<spawn npc_id="278093" respawn_time="295">
+			<spot x="3460.1162" y="3018.5198" z="1551.0000" h="0" />
+		</spawn>
+		<spawn npc_id="278096" respawn_time="295">
+			<spot x="3475.5591" y="3020.0049" z="1551.0000" h="0" />
+		</spawn>
+		<spawn npc_id="278114" respawn_time="295">
+			<spot x="1746.1177" y="1738.8293" z="2901.5229" h="0" />
+		</spawn>
+		<spawn npc_id="278115" respawn_time="295">
+			<spot x="1737.7598" y="1747.7590" z="2901.5229" h="0" />
+		</spawn>
+		<spawn npc_id="278116" respawn_time="295">
+			<spot x="1753.0492" y="1746.7026" z="2901.5229" h="0" />
+		</spawn>
+		<spawn npc_id="278117" respawn_time="295">
+			<spot x="1751.8477" y="1732.2146" z="2901.5229" h="0" />
+		</spawn>
+		<spawn npc_id="278118" respawn_time="295">
+			<spot x="1738.9290" y="1732.6691" z="2901.5229" h="0" />
+		</spawn>
+		<spawn npc_id="278599" respawn_time="295">
+			<spot x="3148.9678" y="3398.0796" z="1545.4473" h="0" />
+		</spawn>
+		<spawn npc_id="278600" respawn_time="295">
+			<spot x="3139.9932" y="3398.4019" z="1545.4473" h="0" />
+		</spawn>
+		<spawn npc_id="278603" respawn_time="295">
+			<spot x="3149.1370" y="3408.9675" z="1545.4473" h="0" />
+		</spawn>
+		<spawn npc_id="278609" respawn_time="295">
+			<spot x="2376.4353" y="1600.5991" z="2895.0049" h="0" />
+		</spawn>
+		<spawn npc_id="278610" respawn_time="295">
+			<spot x="2374.8687" y="1592.1648" z="2895.0049" h="0" />
+		</spawn>
+		<spawn npc_id="278611" respawn_time="295">
+			<spot x="2368.4546" y="1602.3329" z="2895.0049" h="0" />
+		</spawn>
+		<spawn npc_id="278613" respawn_time="295">
+			<spot x="2390.7446" y="1599.2854" z="2895.0049" h="0" />
+		</spawn>
+		<spawn npc_id="278619" respawn_time="295">
+			<spot x="2307.6802" y="2639.8025" z="2884.9016" h="0" />
+		</spawn>
+		<spawn npc_id="278620" respawn_time="295">
+			<spot x="2308.4812" y="2629.6633" z="2884.9016" h="0" />
+		</spawn>
+		<spawn npc_id="278621" respawn_time="295">
+			<spot x="2318.4268" y="2639.7947" z="2884.9016" h="0" />
+		</spawn>
+		<spawn npc_id="278623" respawn_time="295">
+			<spot x="2307.8291" y="2652.5225" z="2884.9016" h="0" />
+		</spawn>
 	</spawn_map>
 </spawns>

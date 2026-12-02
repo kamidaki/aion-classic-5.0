@@ -179,6 +179,8 @@ public class PlayerController extends CreatureController<Player> {
 	}
 
 	public void updateRepeatableQuests() {
+		if (!com.aionemu.gameserver.network.aion.ServerPacketsOpcodes.hasOpcode(SM_QUEST_REPEAT.class))
+			return;
 		List<Integer> reapeatQuestList = new ArrayList<>();
 		for (int questId : getOwner().getPosition().getMapRegion().getParent().getQuestIds()) {
 			QuestTemplate template = DataManager.QUEST_DATA.getQuestById(questId);

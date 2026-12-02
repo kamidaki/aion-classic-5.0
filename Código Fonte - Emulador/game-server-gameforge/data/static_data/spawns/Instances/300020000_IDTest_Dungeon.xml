@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<spawns xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../spawns.xsd">
+	<!-- IDTest_Dungeon -->
+	<spawn_map map_id="300020000">
+		<!-- Fasimedes (Test Guide) -->
+		<spawn npc_id="203700" respawn_time="295">
+			<spot x="250.0000" y="250.0000" z="100.0000" h="0"/>
+		</spawn>
+		<!-- Draconute Raider (Test Mob 1) -->
+		<spawn npc_id="215392" respawn_time="295">
+			<spot x="262.0000" y="250.0000" z="100.0000" h="60"/>
+		</spawn>
+		<!-- Draconute Legionary (Test Mob 2) -->
+		<spawn npc_id="215393" respawn_time="295">
+			<spot x="262.0000" y="258.0000" z="100.0000" h="60"/>
+		</spawn>
+	</spawn_map>
+</spawns>

@@ -1,5 +1,94 @@
 <?xml version="1.0" encoding="utf-8"?>
 <spawns xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../spawns.xsd">
+	<!-- Sonsara (IDSunshara_Isle_War - Official mission_mission0.xml points) -->
 	<spawn_map map_id="300680000">
+		<!-- Blood Drana Production Supervisor (Sonsara War Commander) -->
+		<spawn npc_id="220000">
+			<spot x="808.8513" y="817.6702" z="437.4117" h="0"/>
+			<spot x="779.6981" y="797.5062" z="437.4117" h="60"/>
+		</spawn>
+		<!-- Blood Drana Production Labourer (Sonsara StartPointIDSunshara_Isle_War_World16) -->
+		<spawn npc_id="220001" respawn_time="295">
+			<spot x="799.0492" y="797.7949" z="437.4117" h="15"/>
+			<spot x="792.9597" y="783.5805" z="437.4117" h="75"/>
+		</spawn>
+		<!-- Blood Drana Production Supraklaw (Sonsara StartPointIDSunshara_Isle_War_World3) -->
+		<spawn npc_id="220002" respawn_time="295">
+			<spot x="809.2288" y="777.0948" z="437.4117" h="30"/>
+			<spot x="794.8305" y="768.6769" z="437.4117" h="90"/>
+		</spawn>
+		<!-- Blood Drana Production Scout (Sonsara StartPointIDSunshara_Isle_War_World30) -->
+		<spawn npc_id="220003" respawn_time="295">
+			<spot x="811.9957" y="769.1246" z="437.4117" h="45"/>
+			<spot x="805.7319" y="788.9057" z="437.4117" h="105"/>
+		</spawn>
+		<!-- 라크샤 튜닝 테스트 (기본) (Sonsara StartPointIDSunshara_Isle_War_World25) -->
+		<spawn npc_id="220004" respawn_time="295">
+			<spot x="814.4306" y="811.5792" z="437.4117" h="60"/>
+			<spot x="781.0586" y="804.7871" z="437.4117" h="0"/>
+		</spawn>
+		<!-- 라크샤 튜닝 테스트 (화룡) (Sonsara StartPointIDSunshara_Isle_War_World12) -->
+		<spawn npc_id="220005" respawn_time="295">
+			<spot x="812.7631" y="803.0023" z="437.4117" h="75"/>
+			<spot x="800.1195" y="785.4008" z="437.4117" h="15"/>
+		</spawn>
+		<!-- 라크샤 튜닝 테스트 (수룡) (Sonsara StartPointIDSunshara_Isle_War_World27) -->
+		<spawn npc_id="220006" respawn_time="295">
+			<spot x="786.2521" y="811.4849" z="437.4117" h="90"/>
+			<spot x="786.4844" y="799.5444" z="437.4117" h="30"/>
+		</spawn>
+		<!-- 라프스란 테스트 몬스터 4 (Sonsara StartPointIDSunshara_Isle_War_World7) -->
+		<spawn npc_id="220007" respawn_time="295">
+			<spot x="794.6065" y="807.5852" z="437.4117" h="105"/>
+			<spot x="788.9443" y="769.5134" z="437.4117" h="45"/>
+		</spawn>
+		<!-- 라프스란 테스트 몬스터 5 (Sonsara StartPointIDSunshara_Isle_War_World15) -->
+		<spawn npc_id="220008" respawn_time="295">
+			<spot x="790.2717" y="818.4772" z="437.4117" h="0"/>
+		</spawn>
+		<!-- 라프스란 테스트 몬스터 6 (Sonsara StartPointIDSunshara_Isle_War_World4) -->
+		<spawn npc_id="220009" respawn_time="295">
+			<spot x="779.0966" y="782.1726" z="437.4117" h="15"/>
+		</spawn>
+		<!-- 라프스란 테스트 몬스터 7 (Sonsara StartPointIDSunshara_Isle_War_World13) -->
+		<spawn npc_id="220010" respawn_time="295">
+			<spot x="779.7437" y="816.8572" z="437.4117" h="30"/>
+		</spawn>
+		<!-- 라프스란 테스트 몬스터 8 (Sonsara StartPointIDSunshara_Isle_War_World24) -->
+		<spawn npc_id="220011" respawn_time="295">
+			<spot x="809.9879" y="784.4936" z="437.4117" h="45"/>
+		</spawn>
+		<!-- 라프스란 테스트 몬스터 9 (Sonsara StartPointIDSunshara_Isle_War_World17) -->
+		<spawn npc_id="220012" respawn_time="295">
+			<spot x="813.4806" y="795.9923" z="437.4117" h="60"/>
+		</spawn>
+		<!-- 라프스란 테스트 몬스터 10 (Sonsara StartPointIDSunshara_Isle_War_World2) -->
+		<spawn npc_id="220013" respawn_time="295">
+			<spot x="801.8782" y="803.8917" z="437.4117" h="75"/>
+		</spawn>
+		<!-- 라프스란 테스트 몬스터 11 (Sonsara StartPointIDSunshara_Isle_War_World29) -->
+		<spawn npc_id="220014" respawn_time="295">
+			<spot x="793.4617" y="791.2385" z="437.4117" h="90"/>
+		</spawn>
+		<!-- 라프스란 테스트 몬스터 12 (Sonsara StartPointIDSunshara_Isle_War_World5) -->
+		<spawn npc_id="220015" respawn_time="295">
+			<spot x="796.1952" y="775.7282" z="437.4117" h="105"/>
+		</spawn>
+		<!-- 라프스란 테스트 몬스터 13 (Sonsara StartPointIDSunshara_Isle_War_World10) -->
+		<spawn npc_id="220016" respawn_time="295">
+			<spot x="801.8326" y="779.5748" z="437.4117" h="0"/>
+		</spawn>
+		<!-- 라프스란 테스트 몬스터 14 (Sonsara StartPointIDSunshara_Isle_War_World28) -->
+		<spawn npc_id="220017" respawn_time="295">
+			<spot x="806.3956" y="799.6327" z="437.4117" h="15"/>
+		</spawn>
+		<!-- 라프스란 테스트 몬스터 15 (Sonsara StartPointIDSunshara_Isle_War_World19) -->
+		<spawn npc_id="220018" respawn_time="295">
+			<spot x="786.2895" y="777.8665" z="437.4117" h="30"/>
+		</spawn>
+		<!-- Spirit of Darkness (Sonsara StartPointIDSunshara_Isle_War_World20) -->
+		<spawn npc_id="220019" respawn_time="295">
+			<spot x="780.6936" y="767.4929" z="437.4117" h="45"/>
+		</spawn>
 	</spawn_map>
 </spawns>

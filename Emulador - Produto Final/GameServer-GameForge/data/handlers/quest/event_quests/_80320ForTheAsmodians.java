@@ -13,7 +13,7 @@ import com.aionemu.gameserver.questEngine.model.QuestStatus;
  */
 public class _80320ForTheAsmodians extends AbstractQuestHandler {
 
-	private final static int[] npc_ids = { 831427 };
+	private final static int[] npc_ids = { 801843 };
 
 	public _80320ForTheAsmodians() {
 		super(80320);
@@ -21,7 +21,7 @@ public class _80320ForTheAsmodians extends AbstractQuestHandler {
 
 	@Override
 	public void register() {
-		qe.registerQuestNpc(831427).addOnQuestStart(questId);
+		qe.registerQuestNpc(801843).addOnQuestStart(questId);
 		for (int npc_id : npc_ids)
 			qe.registerQuestNpc(npc_id).addOnTalkEvent(questId);
 	}
@@ -33,7 +33,7 @@ public class _80320ForTheAsmodians extends AbstractQuestHandler {
 		int targetId = env.getTargetId();
 		int dialogActionId = env.getDialogActionId();
 		if (qs == null || qs.isStartable()) {
-			if (targetId == 831427) {
+			if (targetId == 801843) {
 				if (dialogActionId == QUEST_SELECT) {
 					return sendQuestDialog(env, 1011);
 				} else {
@@ -47,7 +47,7 @@ public class _80320ForTheAsmodians extends AbstractQuestHandler {
 
 		else if (qs.getStatus() == QuestStatus.START) {
 			switch (targetId) {
-				case 831427:
+				case 801843:
 					switch (dialogActionId) {
 						case QUEST_SELECT:
 							return sendQuestDialog(env, 1011);
@@ -64,7 +64,7 @@ public class _80320ForTheAsmodians extends AbstractQuestHandler {
 				updateQuestStatus(env);
 			}
 		} else if (qs.getStatus() == QuestStatus.REWARD) {
-			if (targetId == 831427) {
+			if (targetId == 801843) {
 				switch (dialogActionId) {
 					case QUEST_SELECT:
 						return sendQuestDialog(env, 2375);

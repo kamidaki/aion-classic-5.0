@@ -19,9 +19,9 @@ public class _28300FloatingDoom extends AbstractQuestHandler {
 
 	@Override
 	public void register() {
-		qe.registerQuestNpc(804719).addOnQuestStart(questId);
-		qe.registerQuestNpc(804719).addOnTalkEvent(questId);
-		qe.registerQuestNpc(804821).addOnTalkEvent(questId);
+		qe.registerQuestNpc(204050).addOnQuestStart(questId);
+		qe.registerQuestNpc(204050).addOnTalkEvent(questId);
+		qe.registerQuestNpc(204050).addOnTalkEvent(questId);
 		qe.registerQuestNpc(799530).addOnTalkEvent(questId);
 	}
 
@@ -33,7 +33,7 @@ public class _28300FloatingDoom extends AbstractQuestHandler {
 		int targetId = env.getTargetId();
 
 		if (qs == null || qs.isStartable()) {
-			if (targetId == 804719) {
+			if (targetId == 204050) {
 				switch (dialogActionId) {
 					case QUEST_SELECT:
 						return sendQuestDialog(env, 4762);
@@ -42,7 +42,7 @@ public class _28300FloatingDoom extends AbstractQuestHandler {
 				}
 			}
 		} else if (qs.getStatus() == QuestStatus.START && qs.getQuestVarById(0) == 0) {
-			if (targetId == 804821) {
+			if (targetId == 204050) {
 				switch (dialogActionId) {
 					case QUEST_SELECT:
 						return sendQuestDialog(env, 1011);

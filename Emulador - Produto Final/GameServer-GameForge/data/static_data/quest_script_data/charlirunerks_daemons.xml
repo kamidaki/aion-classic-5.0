@@ -69,9 +69,9 @@
 	<item_collecting id="46525" end_npc_ids="799882 799883"/>
 	<item_collecting id="46526" end_npc_ids="799882 799883"/>
 	<item_collecting id="46528" end_npc_ids="799882 799883"/>
-	<item_collecting id="46529" end_npc_ids="804955"/>
-	<item_collecting id="46530" end_npc_ids="804955"/>
-	<!-- Obsolete 4.8 quest disabled for Classic 5.0: <item_collecting id="46537" end_npc_ids="804956"/> -->
+	<item_collecting id="46529" end_npc_ids="204050"/>
+	<item_collecting id="46530" end_npc_ids="204050"/>
+	<!-- Obsolete 4.8 quest disabled for Classic 5.0: <item_collecting id="46537" end_npc_ids="204050"/> -->
 	<!-- Obsolete 4.8 quest disabled for Classic 5.0: <item_collecting id="46538" end_npc_ids="804957"/> -->
 	
 	<!-- HUNTING QUESTS -->
@@ -85,22 +85,22 @@
 	<monster_hunt id="46522" end_npc_ids="799882 799883"/>
 	<monster_hunt id="46523" end_npc_ids="799882 799883"/>
 	<monster_hunt id="46527" end_npc_ids="799882 799883"/>
-	<monster_hunt id="46531" end_npc_ids="804955"/>
-	<monster_hunt id="46532" end_npc_ids="804958"/>
-	<monster_hunt id="46533" end_npc_ids="804958"/>
-	<monster_hunt id="46534" end_npc_ids="804956"/>
-	<monster_hunt id="46535" end_npc_ids="804959"/>
-	<monster_hunt id="46536" end_npc_ids="804955"/>
+	<monster_hunt id="46531" end_npc_ids="204050"/>
+	<monster_hunt id="46532" end_npc_ids="204050"/>
+	<monster_hunt id="46533" end_npc_ids="204050"/>
+	<monster_hunt id="46534" end_npc_ids="204050"/>
+	<monster_hunt id="46535" end_npc_ids="204050"/>
+	<monster_hunt id="46536" end_npc_ids="204050"/>
 	<monster_hunt id="46539" end_npc_ids="804960"/>
 	<monster_hunt id="46540" end_npc_ids="804960"/>
 	<monster_hunt id="46541" end_npc_ids="804957"/>
 	<monster_hunt id="46542" end_npc_ids="804961"/>
 	<monster_hunt id="46543" end_npc_ids="804929"/>
 	<monster_hunt id="46544" end_npc_ids="804957"/>
-	<monster_hunt id="46545" end_npc_ids="804955"/>
-	<monster_hunt id="46546" end_npc_ids="804955"/>
-	<monster_hunt id="46547" end_npc_ids="804955"/>
-	<monster_hunt id="46548" end_npc_ids="804955"/>
+	<monster_hunt id="46545" end_npc_ids="204050"/>
+	<monster_hunt id="46546" end_npc_ids="204050"/>
+	<monster_hunt id="46547" end_npc_ids="204050"/>
+	<monster_hunt id="46548" end_npc_ids="204050"/>
 	
 	<!-- KILL SPAWN QUESTS -->
 	<kill_spawned id="46504" end_npc_ids="799882 799883">

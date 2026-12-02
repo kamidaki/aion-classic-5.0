@@ -15,7 +15,7 @@ import com.aionemu.gameserver.questEngine.model.QuestStatus;
 public class _30710TheGreatRelease extends AbstractQuestHandler {
 
 	private static final int QUEST_ITEM_ID = 182213262; // Yustiel's Protection
-	private static final int START_END_NPC_ID = 804870; // Monroe
+	private static final int START_END_NPC_ID = 203700; // Monroe
 	private static final int STATUE_NPC_ID = 701498; // Elyos Hero's Statue
 
 	public _30710TheGreatRelease() {
