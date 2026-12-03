@@ -479,6 +479,14 @@ public class StatFunctions {
 	 */
 	public static float adjustDamageByPvpOrPveModifiers(Creature attacker, Creature target, float baseDamage, int pvpDamage, boolean useTemplateDmg,
 		SkillElement element) {
+		return adjustDamageByPvpOrPveModifiers(attacker, target, baseDamage, pvpDamage, 0, useTemplateDmg, element);
+	}
+
+	/**
+	 * @return adjusted damage according to PVE or PVP modifiers (including Classic 5.0 {@code pve_damage_ratio})
+	 */
+	public static float adjustDamageByPvpOrPveModifiers(Creature attacker, Creature target, float baseDamage, int pvpDamage, int pveDamage,
+		boolean useTemplateDmg, SkillElement element) {
 		int attackBonus = 0;
 		int defenseBonus = 0;
 		float damage = baseDamage;
@@ -502,22 +510,26 @@ public class StatFunctions {
 						defenseBonus += target.getGameStats().getStat(StatEnum.PVP_DEFEND_RATIO_MAGICAL, 0).getCurrent();
 				}
 			}
-		} else if (!useTemplateDmg) {
-			if (attacker instanceof Player) { // npcs dmg is not reduced because of the level difference GF (4.9) 23.04.2016
-				damage *= 1f - getNpcLevelDiffMod(target, attacker);
-			}
-			attackBonus = attacker.getGameStats().getStat(StatEnum.PVE_ATTACK_RATIO, 0).getCurrent();
-			defenseBonus = target.getGameStats().getStat(StatEnum.PVE_DEFEND_RATIO, 0).getCurrent();
-			if (target instanceof Npc npcTarget && npcTarget.isBoss()) // PvEAttackRatio_BossTarget da sinergia de encantamento
-				attackBonus += attacker.getGameStats().getStat(StatEnum.PVE_ATTACK_RATIO_BOSS, 0).getCurrent();
-			switch (element) {
-				case NONE:
-					attackBonus += attacker.getGameStats().getStat(StatEnum.PVE_ATTACK_RATIO_PHYSICAL, 0).getCurrent();
-					defenseBonus += target.getGameStats().getStat(StatEnum.PVE_DEFEND_RATIO_PHYSICAL, 0).getCurrent();
-					break;
-				default:
-					attackBonus += attacker.getGameStats().getStat(StatEnum.PVE_ATTACK_RATIO_MAGICAL, 0).getCurrent();
-					defenseBonus += target.getGameStats().getStat(StatEnum.PVE_DEFEND_RATIO_MAGICAL, 0).getCurrent();
+		} else {
+			if (pveDamage > 0 && attacker instanceof Player)
+				damage *= pveDamage * 0.01f;
+			if (!useTemplateDmg) {
+				if (attacker instanceof Player) { // npcs dmg is not reduced because of the level difference GF (4.9) 23.04.2016
+					damage *= 1f - getNpcLevelDiffMod(target, attacker);
+				}
+				attackBonus = attacker.getGameStats().getStat(StatEnum.PVE_ATTACK_RATIO, 0).getCurrent();
+				defenseBonus = target.getGameStats().getStat(StatEnum.PVE_DEFEND_RATIO, 0).getCurrent();
+				if (target instanceof Npc npcTarget && npcTarget.isBoss()) // PvEAttackRatio_BossTarget da sinergia de encantamento
+					attackBonus += attacker.getGameStats().getStat(StatEnum.PVE_ATTACK_RATIO_BOSS, 0).getCurrent();
+				switch (element) {
+					case NONE:
+						attackBonus += attacker.getGameStats().getStat(StatEnum.PVE_ATTACK_RATIO_PHYSICAL, 0).getCurrent();
+						defenseBonus += target.getGameStats().getStat(StatEnum.PVE_DEFEND_RATIO_PHYSICAL, 0).getCurrent();
+						break;
+					default:
+						attackBonus += attacker.getGameStats().getStat(StatEnum.PVE_ATTACK_RATIO_MAGICAL, 0).getCurrent();
+						defenseBonus += target.getGameStats().getStat(StatEnum.PVE_DEFEND_RATIO_MAGICAL, 0).getCurrent();
+				}
 			}
 		}
 		CombatMode mode = pvpTarget ? CombatMode.PVP : CombatMode.PVE;

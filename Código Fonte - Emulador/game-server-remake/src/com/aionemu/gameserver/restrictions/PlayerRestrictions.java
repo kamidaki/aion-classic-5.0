@@ -86,6 +86,9 @@ public class PlayerRestrictions {
 		if (player.isSkillDisabled(template))
 			return false;
 
+		if (template.isGlideOnly() && !player.isInGlidingState())
+			return false;
+
 		// cannot use skills while transformed
 		if (player.getTransformModel().isActive()) {
 			if (player.getTransformModel().cantUseSkills()) {
