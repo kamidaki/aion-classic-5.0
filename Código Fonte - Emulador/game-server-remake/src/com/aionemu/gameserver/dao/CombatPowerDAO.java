@@ -31,17 +31,27 @@ public final class CombatPowerDAO {
 		int oldRank
 	) {}
 
+	private static final String CREATE_MYSQL = "CREATE TABLE IF NOT EXISTS `player_combat_power` (" +
+		"  `player_id` INT NOT NULL," +
+		"  `combat_power` INT NOT NULL DEFAULT 0," +
+		"  `last_update` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP," +
+		"  PRIMARY KEY (`player_id`)," +
+		"  CONSTRAINT `player_combat_power_player_fk` FOREIGN KEY (`player_id`)" +
+		"    REFERENCES `players` (`id`) ON DELETE CASCADE ON UPDATE CASCADE" +
+		") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;";
+
+	private static final String CREATE_SQLITE = "CREATE TABLE IF NOT EXISTS player_combat_power (" +
+		"  player_id INTEGER NOT NULL," +
+		"  combat_power INTEGER NOT NULL DEFAULT 0," +
+		"  last_update TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP," +
+		"  PRIMARY KEY (player_id)" +
+		")";
+
 	private static void ensureTable(Connection con) {
 		if (!tableChecked) {
 			try (var s = con.createStatement()) {
-				s.executeUpdate("CREATE TABLE IF NOT EXISTS `player_combat_power` (" +
-					"  `player_id` INT NOT NULL," +
-					"  `combat_power` INT NOT NULL DEFAULT 0," +
-					"  `last_update` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP," +
-					"  PRIMARY KEY (`player_id`)," +
-					"  CONSTRAINT `player_combat_power_player_fk` FOREIGN KEY (`player_id`)" +
-					"    REFERENCES `players` (`id`) ON DELETE CASCADE ON UPDATE CASCADE" +
-					") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;");
+				boolean isSqlite = con.getMetaData().getDatabaseProductName().toLowerCase(java.util.Locale.ROOT).contains("sqlite");
+				s.executeUpdate(isSqlite ? CREATE_SQLITE : CREATE_MYSQL);
 				tableChecked = true;
 			} catch (Exception e) {
 				log.warn("Could not ensure player_combat_power table: " + e.getMessage());
@@ -55,8 +65,7 @@ public final class CombatPowerDAO {
 	public static void storeCombatPower(int playerId, int combatPower) {
 		if (playerId <= 0)
 			return;
-		String query = "INSERT INTO player_combat_power (player_id, combat_power) VALUES (?, ?) " +
-			"ON DUPLICATE KEY UPDATE combat_power = VALUES(combat_power)";
+		String query = "REPLACE INTO player_combat_power (player_id, combat_power) VALUES (?, ?)";
 		try (Connection con = DatabaseFactory.getConnection()) {
 			ensureTable(con);
 			try (PreparedStatement stmt = con.prepareStatement(query)) {
