@@ -58,7 +58,8 @@ public class SkillLearnTemplate {
 		if (skillLevel != null) {
 			return skillLevel;
 		}
-		return DataManager.SKILL_DATA.getSkillTemplate(skillId).getLvl();
+		SkillTemplate template = DataManager.SKILL_DATA != null ? DataManager.SKILL_DATA.getSkillTemplate(skillId) : null;
+		return template != null ? template.getLvl() : 1;
 	}
 
 	public int getMinLevel() {
@@ -97,7 +98,8 @@ public class SkillLearnTemplate {
 			for (String group : combination.split(";")) {
 				boolean groupMatches = false;
 				for (String skillId : group.split(",")) {
-					if (skillList.isSkillPresent(Integer.parseInt(skillId))) {
+					String trimmed = skillId.trim();
+					if (!trimmed.isEmpty() && skillList.isSkillPresent(Integer.parseInt(trimmed))) {
 						groupMatches = true;
 						break;
 					}

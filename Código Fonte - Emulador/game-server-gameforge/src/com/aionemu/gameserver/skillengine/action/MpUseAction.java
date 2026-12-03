@@ -47,11 +47,10 @@ public class MpUseAction extends Action {
 	private int getCost(Skill skill) {
 		int valueWithDelta = value + delta * skill.getSkillLevel();
 		if (ratio)
-			valueWithDelta = skill.getEffector().getLifeStats().getMaxMp() * valueWithDelta / 100;
+			valueWithDelta = (int) ((long) skill.getEffector().getLifeStats().getMaxMp() * valueWithDelta / 100);
 		int changeMpPercent = skill.getBoostSkillCost();
 		if (changeMpPercent != 0) {
-			// changeMpPercent is negative
-			valueWithDelta = valueWithDelta - ((valueWithDelta / ((100 / changeMpPercent))));
+			valueWithDelta = Math.max(0, Math.round(valueWithDelta * (100 - changeMpPercent) / 100f));
 		}
 		return valueWithDelta;
 	}

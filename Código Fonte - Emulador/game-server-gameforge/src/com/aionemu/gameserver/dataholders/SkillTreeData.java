@@ -31,16 +31,13 @@ public class SkillTreeData {
 	private final List<SkillLearnTemplate> blendedSkillTemplates = new ArrayList<>();
 
 	void afterUnmarshal(Unmarshaller u, Object parent) {
+		if (skillTemplates == null)
+			return;
 		for (SkillLearnTemplate template : skillTemplates) {
 			if (template.isBlended())
 				blendedSkillTemplates.add(template);
-			if (template.getClassId() == null || template.getClassId() == PlayerClass.ALL) {
-				for (PlayerClass pClass: PlayerClass.values()) {
-					addTemplate(pClass, template);
-				}
-			} else {
-				addTemplate(template.getClassId(), template);
-			}
+			PlayerClass targetClass = template.getClassId() == null ? PlayerClass.ALL : template.getClassId();
+			addTemplate(targetClass, template);
 		}
 		skillTemplates = null;
 	}
