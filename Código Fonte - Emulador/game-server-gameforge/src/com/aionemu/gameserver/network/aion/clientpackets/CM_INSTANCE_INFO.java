@@ -31,9 +31,12 @@ public class CM_INSTANCE_INFO extends AionClientPacket {
 	@Override
 	protected void runImpl() {
 		Player player = getConnection().getActivePlayer();
-		Player firstObject = player.isInTeam() ? player.getCurrentTeam().getLeaderObject() : player; // always the team leader
+		if (player == null)
+			return;
+		Player firstObject = player.isInTeam() && player.getCurrentTeam() != null && player.getCurrentTeam().getLeaderObject() != null
+			? player.getCurrentTeam().getLeaderObject() : player; // always the team leader
 		sendPacket(new SM_INSTANCE_INFO(updateType, firstObject));
-		if (updateType == 1 && player.isInTeam()) {
+		if (updateType == 1 && player.isInTeam() && player.getCurrentTeam() != null) {
 			List<Player> filteredTeamMembers = player.getCurrentTeam().filterMembers(Predicates.Players.allExcept(firstObject));
 			SplitList<Player> playersSplitList = new FixedElementCountSplitList<>(filteredTeamMembers, false, 3);
 			playersSplitList.forEach(part -> sendPacket(new SM_INSTANCE_INFO((byte) 2, part)));

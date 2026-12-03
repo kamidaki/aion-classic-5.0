@@ -34,6 +34,8 @@ public class CM_AUTO_GROUP extends AionClientPacket {
 	@Override
 	protected void runImpl() {
 		Player player = getConnection().getActivePlayer();
+		if (player == null)
+			return;
 		if (!AutoGroupConfig.AUTO_GROUP_ENABLE) {
 			PacketSendUtility.sendMessage(player, "Auto Group is disabled");
 			return;
