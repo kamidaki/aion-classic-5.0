@@ -44,7 +44,10 @@ public class ChainCondition extends Condition {
 				if (currentSkill.getCategory().equalsIgnoreCase(preCategory)) {
 					if (currentSkill.getUseCount() < preCount) // preCategory skill must have been activated x times
 						return false;
-				} else if (!chain.getPreviousChainSkill().getCategory().equalsIgnoreCase(preCategory)) { // previously activated skill must match
+				} else if (chain.getPreviousChainSkill().getCategory().equalsIgnoreCase(preCategory)) {
+					if (chain.getPreviousChainSkill().getUseCount() < preCount)
+						return false;
+				} else { // previously activated skill must match
 					return false;
 				}
 			}
@@ -63,13 +66,20 @@ public class ChainCondition extends Condition {
 			if (chain.isChainExpired()) // check max allowed use time
 				return true;
 
-			if (preCategory == null && category.toUpperCase().contains("_1TH")) { // first skill of a chain
+			if (preCategory == null) { // first skill of a chain or self-multicast skill
 				if (!currentSkill.getCategory().equalsIgnoreCase(category)) // other skill
 					return true;
-				if (currentSkill.getUseCount() == selfCount) // same skill
+				int effectiveSelfCount = selfCount + com.aionemu.gameserver.skillengine.model.SkillBoosterService.getBonus(
+					env.getEffector(), env.getSkillId(), com.aionemu.gameserver.skillengine.model.SkillBoosterTemplate.EffectType.SELF_CHAIN_COUNT);
+				if (currentSkill.getUseCount() >= effectiveSelfCount) // same skill exhausted allowed activations
 					return true;
 				int maxActiveDuration = time > 0 ? time : env.getCooldown() * 100; // template cooldown is seconds * 10...
-				if (System.currentTimeMillis() > currentSkill.getLastUseTime() + maxActiveDuration)
+				if (maxActiveDuration > 0 && System.currentTimeMillis() > currentSkill.getLastUseTime() + maxActiveDuration)
+					return true;
+			} else if (currentSkill.getCategory().equalsIgnoreCase(category)) {
+				int effectiveSelfCount = selfCount + com.aionemu.gameserver.skillengine.model.SkillBoosterService.getBonus(
+					env.getEffector(), env.getSkillId(), com.aionemu.gameserver.skillengine.model.SkillBoosterTemplate.EffectType.SELF_CHAIN_COUNT);
+				if (currentSkill.getUseCount() >= effectiveSelfCount)
 					return true;
 			}
 		}
