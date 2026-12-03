@@ -160,7 +160,9 @@ public class SkillEngine {
 	 * @return affected targets
 	 */
 	public List<Creature> applyEffectsDirectly(int skillId, Creature effector, Creature firstTarget, float x, float y, float z) {
-		SkillTemplate skillTemplate = DataManager.SKILL_DATA.getSkillTemplate(skillId);
+		SkillTemplate skillTemplate = checkAndGetSkillTemplate(skillId);
+		if (skillTemplate == null)
+			return List.of();
 		Properties properties = skillTemplate.getProperties();
 		List<Creature> targets = new ArrayList<>();
 		targets.add(firstTarget);
