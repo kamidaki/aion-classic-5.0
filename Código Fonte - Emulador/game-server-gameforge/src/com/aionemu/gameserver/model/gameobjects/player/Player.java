@@ -1629,10 +1629,19 @@ public class Player extends Creature {
 	@Override
 	public boolean isSkillDisabled(SkillTemplate template) {
 		ChainCondition cond = template.getChainCondition();
-		if (cond != null && cond.getAllowedActivations() > 1) { // exception for multicast
-			int chainCount = getChainSkills().getCurrentChainCount(cond.getCategory());
-			if (chainCount > 0 && chainCount < cond.getAllowedActivations() && !getChainSkills().isChainExpired())
-				return false;
+		if (cond != null) { // exception for multicast (including Classic 5.0 SkillBooster Self_Chain_Count)
+			int allowed = cond.getAllowedActivations() + com.aionemu.gameserver.skillengine.model.SkillBoosterService.getBonus(
+				this, template.getSkillId(), com.aionemu.gameserver.skillengine.model.SkillBoosterTemplate.EffectType.SELF_CHAIN_COUNT);
+			if (allowed > 1) {
+				int chainCount = getChainSkills().getCurrentChainCount(cond.getCategory());
+				if (chainCount > 0 && chainCount < allowed && !getChainSkills().isChainExpired()) {
+					// When chain time == 0 (expireTime == 0), bound the multicast window by the template cooldown so it cannot persist forever.
+					if (cond.getTime() > 0
+						|| System.currentTimeMillis() <= getChainSkills().getCurrentChainSkill().getLastUseTime() + (template.getCooldown() * 100L)) {
+						return false;
+					}
+				}
+			}
 		}
 		if (super.isSkillDisabled(template)) {
 			PacketSendUtility.sendPacket(this, SM_SYSTEM_MESSAGE.STR_SKILL_NOT_READY());
