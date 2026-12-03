@@ -42,6 +42,8 @@ public class CM_COMBAT_POWER_RANK_BUFF extends AionClientPacket {
 	@Override
 	protected void runImpl() {
 		Player player = getConnection().getActivePlayer();
+		if (player == null || !player.isOnline() || !player.isSpawned() || player.isDead() || player.isTrading() || player.hasStore())
+			return;
 		RankingEntry entry = RankingService.getInstance().getEntry(rankingType, targetObjectId);
 		if (entry == null || entry.rank() != rank || (classId != -1 && entry.playerClassId() != classId))
 			return;

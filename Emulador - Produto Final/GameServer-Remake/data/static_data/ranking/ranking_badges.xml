@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ranking_badges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="ranking_badges.xsd">
+	<badge id="1" name="rank_id_1_badge_tier_01" rank_id="1" badge_tier="1" expire_time="1206000" preset="rank_icon_id1_01" />
+	<badge id="2" name="rank_id_1_badge_tier_02" rank_id="1" badge_tier="2" expire_time="1206000" preset="rank_icon_id1_02" />
+	<badge id="3" name="rank_id_1_badge_tier_03" rank_id="1" badge_tier="3" expire_time="1206000" preset="rank_icon_id1_03" />
+	<badge id="4" name="rank_id_1_badge_tier_04" rank_id="1" badge_tier="4" expire_time="1206000" preset="rank_icon_id1_04" />
+	<badge id="5" name="rank_id_1_badge_tier_05" rank_id="1" badge_tier="5" expire_time="1206000" preset="rank_icon_id1_05" />
+	<badge id="6" name="rank_id_1_badge_tier_06" rank_id="1" badge_tier="6" expire_time="1206000" preset="rank_icon_id1_06" />
+	<badge id="7" name="rank_id_2_badge_tier_01" rank_id="2" badge_tier="1" expire_time="1206000" preset="rank_icon_id2_01" />
+	<badge id="8" name="rank_id_2_badge_tier_02" rank_id="2" badge_tier="2" expire_time="1206000" preset="rank_icon_id2_02" />
+	<badge id="9" name="rank_id_2_badge_tier_03" rank_id="2" badge_tier="3" expire_time="1206000" preset="rank_icon_id2_03" />
+	<badge id="10" name="rank_id_2_badge_tier_04" rank_id="2" badge_tier="4" expire_time="1206000" preset="rank_icon_id2_04" />
+	<badge id="11" name="rank_id_2_badge_tier_05" rank_id="2" badge_tier="5" expire_time="1206000" preset="rank_icon_id2_05" />
+	<badge id="12" name="rank_id_2_badge_tier_06" rank_id="2" badge_tier="6" expire_time="1206000" preset="rank_icon_id2_06" />
+	<badge id="13" name="rank_id_3_badge_tier_01" rank_id="3" badge_tier="1" expire_time="2419200" preset="rank_icon_id3_01" />
+	<badge id="14" name="rank_id_3_badge_tier_02" rank_id="3" badge_tier="2" expire_time="2419200" preset="rank_icon_id3_02" />
+	<badge id="15" name="rank_id_3_badge_tier_03" rank_id="3" badge_tier="3" expire_time="2419200" preset="rank_icon_id3_03" />
+	<badge id="16" name="rank_id_3_badge_tier_04" rank_id="3" badge_tier="4" expire_time="2419200" preset="rank_icon_id3_04" />
+	<badge id="17" name="rank_id_3_badge_tier_05" rank_id="3" badge_tier="5" expire_time="2419200" preset="rank_icon_id3_05" />
+	<badge id="18" name="rank_id_3_badge_tier_06" rank_id="3" badge_tier="6" expire_time="2419200" preset="rank_icon_id3_06" />
+	<badge id="19" name="rank_id_4_badge_tier_01" rank_id="4" badge_tier="1" expire_time="1206000" preset="rank_icon_id4_01" />
+	<badge id="20" name="rank_id_4_badge_tier_02" rank_id="4" badge_tier="2" expire_time="1206000" preset="rank_icon_id4_02" />
+	<badge id="21" name="rank_id_4_badge_tier_03" rank_id="4" badge_tier="3" expire_time="1206000" preset="rank_icon_id4_03" />
+	<badge id="22" name="rank_id_4_badge_tier_04" rank_id="4" badge_tier="4" expire_time="1206000" preset="rank_icon_id4_04" />
+	<badge id="23" name="rank_id_4_badge_tier_05" rank_id="4" badge_tier="5" expire_time="1206000" preset="rank_icon_id4_05" />
+	<badge id="24" name="rank_id_4_badge_tier_06" rank_id="4" badge_tier="6" expire_time="1206000" preset="rank_icon_id4_06" />
+	<badge id="25" name="rank_id_5_badge_tier_01" rank_id="5" badge_tier="1" expire_time="2419200" preset="rank_icon_idinfinity_01" />
+	<badge id="26" name="rank_id_5_badge_tier_02" rank_id="5" badge_tier="2" expire_time="2419200" preset="rank_icon_idinfinity_02" />
+	<badge id="27" name="rank_id_5_badge_tier_03" rank_id="5" badge_tier="3" expire_time="2419200" preset="rank_icon_idinfinity_03" />
+	<badge id="28" name="rank_id_5_badge_tier_04" rank_id="5" badge_tier="4" expire_time="2419200" preset="rank_icon_idinfinity_04" />
+	<badge id="29" name="rank_id_5_badge_tier_05" rank_id="5" badge_tier="5" expire_time="2419200" preset="rank_icon_idinfinity_05" />
+	<badge id="30" name="rank_id_5_badge_tier_06" rank_id="5" badge_tier="6" expire_time="2419200" preset="rank_icon_idinfinity_06" />
+	<badge id="31" name="rank_id_1_realtime_tier_01" rank_id="6" badge_tier="1" expire_time="0" preset="realtime_icon_id1_01" realtime_tier_value="1" />
+	<badge id="32" name="rank_id_1_realtime_tier_02" rank_id="6" badge_tier="2" expire_time="0" preset="realtime_icon_id1_02" realtime_tier_value="30" />
+	<badge id="33" name="rank_id_1_realtime_tier_03" rank_id="6" badge_tier="3" expire_time="0" preset="realtime_icon_id1_03" realtime_tier_value="100" />
+	<badge id="34" name="rank_id_1_realtime_tier_04" rank_id="6" badge_tier="4" expire_time="0" preset="realtime_icon_id1_04" realtime_tier_value="500" />
+	<badge id="35" name="rank_id_1_realtime_tier_05" rank_id="6" badge_tier="5" expire_time="0" preset="realtime_icon_id1_05" realtime_tier_value="800" />
+	<badge id="36" name="rank_id_1_realtime_tier_06" rank_id="6" badge_tier="6" expire_time="0" preset="realtime_icon_id1_06" realtime_tier_value="1100" />
+	<badge id="37" name="rank_id_1_realtime_tier_07" rank_id="6" badge_tier="7" expire_time="0" preset="realtime_icon_id1_07" realtime_tier_value="1500" />
+	<badge id="38" name="rank_id_1_realtime_tier_08" rank_id="6" badge_tier="8" expire_time="0" preset="realtime_icon_id1_08" realtime_tier_value="1800" />
+	<badge id="39" name="rank_id_1_realtime_tier_09" rank_id="6" badge_tier="9" expire_time="0" preset="realtime_icon_id1_09" realtime_tier_value="2100" />
+	<badge id="40" name="rank_id_1_realtime_tier_10" rank_id="6" badge_tier="10" expire_time="0" preset="realtime_icon_id1_10" realtime_tier_value="3000" />
+	<badge id="41" name="rank_id_1_realtime_tier_11" rank_id="6" badge_tier="11" expire_time="0" preset="realtime_icon_id1_11" realtime_tier_value="4000" />
+	<badge id="42" name="rank_id_1_realtime_tier_12" rank_id="6" badge_tier="12" expire_time="0" preset="realtime_icon_id1_12" realtime_tier_value="5000" />
+	<badge id="43" name="rank_id_1_realtime_tier_0" rank_id="6" badge_tier="0" expire_time="0" preset="realtime_icon_id1_12" />
+	<badge id="44" name="test_id_1_realtime_tier_01" rank_id="7" badge_tier="1" expire_time="0" preset="rank_icon_idinfinity_01" realtime_tier_value="1" />
+	<badge id="45" name="test_id_1_realtime_tier_02" rank_id="7" badge_tier="2" expire_time="0" preset="rank_icon_idinfinity_02" realtime_tier_value="2" />
+	<badge id="46" name="test_id_1_realtime_tier_03" rank_id="7" badge_tier="3" expire_time="0" preset="rank_icon_idinfinity_03" realtime_tier_value="3" />
+	<badge id="47" name="test_id_1_realtime_tier_0" rank_id="7" badge_tier="0" expire_time="0" preset="rank_icon_idinfinity_03" />
+	<badge id="48" name="rank_id_8_badge_tier_01" rank_id="8" badge_tier="1" expire_time="2419200" preset="rank_icon_idinfinity_01" />
+	<badge id="49" name="rank_id_8_badge_tier_02" rank_id="8" badge_tier="2" expire_time="2419200" preset="rank_icon_idinfinity_02" />
+	<badge id="50" name="rank_id_8_badge_tier_03" rank_id="8" badge_tier="3" expire_time="2419200" preset="rank_icon_idinfinity_03" />
+	<badge id="51" name="rank_id_8_badge_tier_04" rank_id="8" badge_tier="4" expire_time="2419200" preset="rank_icon_idinfinity_04" />
+	<badge id="52" name="rank_id_8_badge_tier_08" rank_id="8" badge_tier="5" expire_time="2419200" preset="rank_icon_idinfinity_05" />
+	<badge id="53" name="rank_id_8_badge_tier_06" rank_id="8" badge_tier="6" expire_time="2419200" preset="rank_icon_idinfinity_06" />
+</ranking_badges>
