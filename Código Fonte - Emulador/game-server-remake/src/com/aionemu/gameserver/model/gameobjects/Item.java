@@ -524,7 +524,7 @@ public class Item extends AionObject implements Expirable, StatOwner, Persistabl
 	}
 
 	public void setGodStone(GodStone godStone) {
-		if (godStone == null) {
+		if (godStone == null && this.godStone != null) {
 			this.godStone.setPersistentState(PersistentState.DELETED);
 			ItemStoneListDAO.storeGodStones(this.godStone);
 		}

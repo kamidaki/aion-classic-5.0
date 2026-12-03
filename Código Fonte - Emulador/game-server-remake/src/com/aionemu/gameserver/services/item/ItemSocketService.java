@@ -24,6 +24,7 @@ import com.aionemu.gameserver.model.templates.item.OptionClearType;
 import com.aionemu.gameserver.model.templates.item.enums.ItemGroup;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_ITEM_USAGE_ANIMATION;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_UPDATE_PLAYER_APPEARANCE;
 import com.aionemu.gameserver.services.item.ItemPacketService.ItemAddType;
 import com.aionemu.gameserver.services.item.ItemPacketService.ItemUpdateType;
 import com.aionemu.gameserver.services.item.ItemService.ItemUpdatePredicate;
@@ -175,6 +176,7 @@ public class ItemSocketService {
 		}
 
 		Map<ManaStone, OptionClearTemplate> stonesToRemove = new LinkedHashMap<>();
+		Map<Integer, Long> returnedItems = new LinkedHashMap<>();
 		long price = 0;
 		for (ManaStone stone : itemStones) {
 			if (slots == null || !slots.contains(stone.getSlot()))
@@ -186,10 +188,16 @@ public class ItemSocketService {
 				return;
 			}
 			stonesToRemove.put(stone, rule);
-			price += rule.getKinah();
+			price = Math.addExact(price, rule.getKinah());
+			if (rule.getType() == OptionClearType.RETURN && rule.getReturnItemId() != 0)
+				returnedItems.merge(rule.getReturnItemId(), 1L, Long::sum);
 		}
 		if (stonesToRemove.isEmpty()) {
 			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_ITEM_OPTION_CLEAR_EQUIP_NOT_PROC());
+			return;
+		}
+		if (!returnedItems.isEmpty() && !hasInventorySpace(player.getInventory(), returnedItems)) {
+			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_FULL_INVENTORY());
 			return;
 		}
 		if (!player.getInventory().tryDecreaseKinah(price, ItemUpdateType.DEC_KINAH_MANASTONE_CLEAR)) {
@@ -276,6 +284,11 @@ public class ItemSocketService {
 			AuditLogger.log(player, "tried to remove godstone " + godstoneId + " without option clear rule from item " + item.getItemId());
 			return;
 		}
+		if (rule.getType() == OptionClearType.RETURN && rule.getReturnItemId() != 0
+			&& !hasInventorySpace(player.getInventory(), Map.of(rule.getReturnItemId(), 1L))) {
+			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_FULL_INVENTORY());
+			return;
+		}
 		if (!player.getInventory().tryDecreaseKinah(rule.getKinah(), ItemUpdateType.DEC_KINAH_GODSTONE_CLEAR)) {
 			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_GIVE_ITEM_PROC_CLEAR_HAVE_NOT_KINA(item.getL10n()));
 			return;
@@ -287,6 +300,37 @@ public class ItemSocketService {
 
 		PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_GIVE_ITEM_PROC_CLEAR_COMPLETE(item.getL10n()));
 		ItemPacketService.updateItemAfterInfoChange(player, item);
+		if (item.isEquipped() && player.getEquipment() != null) {
+			PacketSendUtility.broadcastPacket(player,
+				new SM_UPDATE_PLAYER_APPEARANCE(player.getObjectId(), player.getEquipment().getEquippedForAppearance()), true);
+		}
+	}
+
+	static boolean hasInventorySpace(Storage inventory, Map<Integer, Long> items) {
+		if (items == null || items.isEmpty())
+			return true;
+		Map<Integer, Long> slotsPerBag = new java.util.HashMap<>();
+		for (Map.Entry<Integer, Long> entry : items.entrySet()) {
+			ItemTemplate template = DataManager.ITEM_DATA.getItemTemplate(entry.getKey());
+			if (template == null)
+				return false;
+			long count = entry.getValue();
+			long slots = count;
+			if (template.isStackable()) {
+				long room = 0;
+				long maxStack = Math.max(1L, template.getMaxStackCount());
+				for (Item existing : inventory.getItemsByItemId(entry.getKey()))
+					room += Math.max(0L, maxStack - existing.getItemCount());
+				long remaining = Math.max(0L, count - room);
+				slots = remaining == 0 ? 0 : (remaining + maxStack - 1) / maxStack;
+			}
+			slotsPerBag.merge(template.getExtraInventoryId(), slots, Long::sum);
+		}
+		for (Map.Entry<Integer, Long> bag : slotsPerBag.entrySet()) {
+			if (bag.getValue() > inventory.getFreeSlots(bag.getKey()))
+				return false;
+		}
+		return true;
 	}
 
 	public static void removeAllManastone(Player player, Item item) {

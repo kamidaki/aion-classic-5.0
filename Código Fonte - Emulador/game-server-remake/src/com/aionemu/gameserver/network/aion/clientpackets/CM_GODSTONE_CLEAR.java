@@ -31,6 +31,8 @@ public class CM_GODSTONE_CLEAR extends AionClientPacket {
 	@Override
 	protected void runImpl() {
 		Player player = getConnection().getActivePlayer();
+		if (player == null || !player.isOnline() || !player.isSpawned() || player.isDead() || player.isTrading() || player.hasStore())
+			return;
 		Item item = player.getEquipment().getEquippedItemByObjId(itemObjectId);
 		if (item == null && (item = player.getInventory().getItemByObjId(itemObjectId)) == null) {
 			sendPacket(SM_SYSTEM_MESSAGE.STR_GIVE_ITEM_PROC_CLEAR_NOT_FIND());
