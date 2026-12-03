@@ -155,6 +155,17 @@ public final class SielAnvilService {
 
 	private record Debit(Item item, long count) { }
 
+	private static void refundDebits(Player player, List<Debit> debits) {
+		for (Debit debit : debits) {
+			if (player.getInventory().getItemByObjId(debit.item.getObjectId()) != null) {
+				// Stackable material was only partially deducted; add back by template id to avoid re-attaching an existing item instance.
+				ItemService.addItem(player, debit.item.getItemId(), debit.count, true, ItemService.DEFAULT_UPDATE_PREDICATE);
+			} else {
+				ItemService.addItem(player, debit.item, debit.count, true, ItemService.DEFAULT_UPDATE_PREDICATE);
+			}
+		}
+	}
+
 	private static List<Debit> consume(Player player, Map<Integer, Long> costs, List<Item> selected) {
 		List<Debit> plan = new ArrayList<>();
 		Map<Integer, Long> remainingCosts = new HashMap<>(costs);
@@ -182,15 +193,13 @@ public final class SielAnvilService {
 		for (Debit debit : plan) {
 			if (!player.getInventory().decreaseByObjectId(debit.item.getObjectId(), debit.count, ItemUpdateType.DEC_SIEL_ANVIL_MATERIAL)) {
 				// A concurrent inventory change must not leave a partially paid recipe.
-				for (Debit previous : applied)
-					ItemService.addItem(player, previous.item, previous.count, true, ItemService.DEFAULT_UPDATE_PREDICATE);
+				refundDebits(player, applied);
 				return null;
 			}
 			applied.add(debit);
 		}
 		if (!player.getInventory().tryDecreaseKinah(costs.getOrDefault(ItemId.KINAH, 0L), ItemUpdateType.DEC_KINAH_ENCHANT)) {
-			for (Debit previous : applied)
-				ItemService.addItem(player, previous.item, previous.count, true, ItemService.DEFAULT_UPDATE_PREDICATE);
+			refundDebits(player, applied);
 			return null;
 		}
 		return plan;
@@ -248,7 +257,7 @@ public final class SielAnvilService {
 				if (recipe.getCeilingMax() > 0) {
 					try { SielAnvilDAO.save(requester.getObjectId(), recipe.getId(), ceiling); }
 					catch (SQLException e) {
-						for (Debit debit : debits) ItemService.addItem(requester, debit.item, debit.count, true, ItemService.DEFAULT_UPDATE_PREDICATE);
+						refundDebits(requester, debits);
 						requester.getInventory().increaseKinah(costs.getOrDefault(ItemId.KINAH, 0L));
 						reject(requester, recipe.getId(), CRAFT_ERROR); return true;
 					}
@@ -265,7 +274,8 @@ public final class SielAnvilService {
 							it.remove(); count--;
 						}
 					}
-					ItemService.addItem(requester, reward.getItemId(), count, true);
+					if (count > 0)
+						ItemService.addItem(requester, reward.getItemId(), count, true);
 				}
 				return true;
 			}
