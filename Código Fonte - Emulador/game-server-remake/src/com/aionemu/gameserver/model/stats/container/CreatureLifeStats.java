@@ -238,16 +238,19 @@ public abstract class CreatureLifeStats<T extends Creature> {
 		synchronized (this) {
 			if (isDead())
 				return 0;
+			if (getOwner().getEffectController() != null && getOwner().getEffectController().isAbnormalSet(AbnormalState.CURSE))
+				return currentMp;
 
 			previousMp = currentMp;
-			currentMp = newMp = Math.max(currentMp, Math.min(currentMp + value, getMaxMp()));
+			long sum = (long) currentMp + value;
+			currentMp = newMp = (int) Math.max(currentMp, Math.min(sum, getMaxMp()));
 		}
 
 		if (newMp != previousMp || skillId != 0)
 			sendAttackStatusPacketUpdate(type, newMp - previousMp, skillId, log);
 		if (newMp != previousMp)
 			onMpChanged(previousMp, newMp);
-		return currentMp;
+		return newMp;
 	}
 
 	/**
