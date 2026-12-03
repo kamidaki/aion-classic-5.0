@@ -504,19 +504,25 @@ public class EffectController {
 		}
 	}
 
-	public void removeByDispelEffect(EffectType effectType, DispelSlotType dispelSlotType, int count, int dispelLevel, int power) {
-		removeByDispelEffect(abnormalEffectMap, effectType, dispelSlotType, count, dispelLevel, power);
+	public int removeByDispelEffect(EffectType effectType, DispelSlotType dispelSlotType, int count, int dispelLevel, int power) {
+		return removeByDispelEffect(abnormalEffectMap, effectType, dispelSlotType, count, dispelLevel, power);
 	}
 
 	private int removeByDispelEffect(Map<String, Effect> effectMap, EffectType effectType, DispelSlotType dispelSlotType, int count, int dispelLevel,
 		int power) {
+		boolean isShockBreak = effectType == EffectType.STUN || effectType == EffectType.STUMBLE || effectType == EffectType.SPIN
+			|| effectType == EffectType.OPENAERIAL || effectType == EffectType.STAGGER;
 		List<Effect> effectsToEnd = new ArrayList<>();
 		long stamp = lock.readLock();
 		try {
 			for (Effect effect : effectMap.values()) {
 				// check count
-				if (count == 0)
+				if (count <= 0)
 					break;
+				if (!isDispellable(effect))
+					continue;
+				if (!isShockBreak && effect.getDispelCategory() == DispelCategoryType.NEVER)
+					continue;
 				if (effectType != null) {
 					if (!effect.getSkillTemplate().hasAnyEffect(effectType))
 						continue;
@@ -532,10 +538,10 @@ public class EffectController {
 				if (effect.getReqDispelLevel() > dispelLevel)
 					continue;
 
-				if (removePower(effect, power))
+				if (removePower(effect, power)) {
 					effectsToEnd.add(effect);
-				// decrease count
-				count--;
+					count--;
+				}
 			}
 		} finally {
 			lock.unlockRead(stamp);
