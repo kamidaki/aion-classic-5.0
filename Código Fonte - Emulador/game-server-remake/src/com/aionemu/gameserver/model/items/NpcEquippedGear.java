@@ -17,7 +17,7 @@ import com.aionemu.gameserver.model.templates.item.ItemTemplate;
 @XmlJavaTypeAdapter(NpcEquippedGearAdapter.class)
 public class NpcEquippedGear implements Iterable<Entry<ItemSlot, ItemTemplate>> {
 
-	private Map<ItemSlot, ItemTemplate> items;
+	private volatile Map<ItemSlot, ItemTemplate> items;
 	private int mask;
 
 	private NpcEquipmentList v;
@@ -34,9 +34,12 @@ public class NpcEquippedGear implements Iterable<Entry<ItemSlot, ItemTemplate>> 
 
 	@Override
 	public Iterator<Entry<ItemSlot, ItemTemplate>> iterator() {
-		if (items == null)
+		Map<ItemSlot, ItemTemplate> loaded = items;
+		if (loaded == null) {
 			init();
-		return items.entrySet().iterator();
+			loaded = items;
+		}
+		return loaded.entrySet().iterator();
 	}
 
 	/**
@@ -46,7 +49,8 @@ public class NpcEquippedGear implements Iterable<Entry<ItemSlot, ItemTemplate>> 
 	public void init() {
 		synchronized (this) {
 			if (items == null) {
-				items = new TreeMap<>();
+				Map<ItemSlot, ItemTemplate> loaded = new TreeMap<>();
+				int loadedMask = 0;
 				if (v != null && v.items != null) {
 					for (int itemId : v.items) {
 						ItemTemplate item = com.aionemu.gameserver.dataholders.DataManager.ITEM_DATA.getItemTemplate(itemId);
@@ -55,21 +59,28 @@ public class NpcEquippedGear implements Iterable<Entry<ItemSlot, ItemTemplate>> 
 						}
 						ItemSlot[] itemSlots = ItemSlot.getSlotsFor(item.getItemSlot());
 						for (ItemSlot itemSlot : itemSlots) {
-							if (items.get(itemSlot) == null) {
-								items.put(itemSlot, item);
-								mask |= itemSlot.getSlotIdMask();
+							if (loaded.get(itemSlot) == null) {
+								loaded.put(itemSlot, item);
+								loadedMask |= itemSlot.getSlotIdMask();
 								break;
 							}
 						}
 					}
 				}
+				this.mask = loadedMask;
+				this.items = loaded;
+				v = null;
 			}
-			v = null;
 		}
 	}
 
 	public ItemTemplate getItem(ItemSlot itemSlot) {
-		return items != null ? items.get(itemSlot) : null;
+		Map<ItemSlot, ItemTemplate> loaded = items;
+		if (loaded == null) {
+			init();
+			loaded = items;
+		}
+		return loaded != null ? loaded.get(itemSlot) : null;
 	}
 
 }

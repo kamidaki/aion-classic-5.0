@@ -256,8 +256,8 @@ public final class PlayerEnterWorldService {
 			BattlePassService.getInstance().onEnterWorld(player);
 
 			// 3. Cooldowns
-			if (player.getSkillCoolDowns() != null) {
-				client.sendPacket(new SM_SKILL_COOLDOWN(player, player.getSkillCoolDowns(), false));
+			if (player.getSkillCoolDowns() != null && !player.getSkillCoolDowns().isEmpty()) {
+				SM_SKILL_COOLDOWN.sendActiveCooldowns(player);
 			} else {
 				client.sendPacket(new SM_SKILL_COOLDOWN(player, Collections.emptyMap(), false));
 			}
@@ -315,7 +315,7 @@ public final class PlayerEnterWorldService {
 				client.sendPacket(new SM_ITEM_COOLDOWN(player.getItemCoolDowns()));
 			}
 			if (player.getSkillCoolDowns() != null && !player.getSkillCoolDowns().isEmpty()) {
-				client.sendPacket(new SM_SKILL_COOLDOWN(player, player.getSkillCoolDowns(), false));
+				SM_SKILL_COOLDOWN.sendActiveCooldowns(player);
 			}
 
 			playerLoggedIn(player);

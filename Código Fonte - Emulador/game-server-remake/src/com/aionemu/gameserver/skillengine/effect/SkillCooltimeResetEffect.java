@@ -63,7 +63,7 @@ public class SkillCooltimeResetEffect extends EffectTemplate {
 			}
 		}
 		if (!resetSkillCoolDowns.isEmpty() && effected instanceof Player player)
-			PacketSendUtility.sendPacket(player, new SM_SKILL_COOLDOWN(player, resetSkillCoolDowns, true));
+			SM_SKILL_COOLDOWN.sendActiveCooldowns(player, resetSkillCoolDowns, true);
 	}
 
 	private boolean matches(int cooldownId) {

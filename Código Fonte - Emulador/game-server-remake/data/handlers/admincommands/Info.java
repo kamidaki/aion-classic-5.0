@@ -40,6 +40,7 @@ public class Info extends AdminCommand {
 		VisibleObject target = admin.getTarget() == null ? admin : admin.getTarget();
 
 		sendInfo(admin, "[Info about " + target.getClass().getSimpleName() + "]\n\tName: " + target.getName() + ", ObjectId: " + target.getObjectId()
+			+ String.format(" (0x%08X)", target.getObjectId())
 			+ "\n\tTemplateId: " + target.getObjectTemplate().getTemplateId());
 
 		if (target instanceof Creature creature) {

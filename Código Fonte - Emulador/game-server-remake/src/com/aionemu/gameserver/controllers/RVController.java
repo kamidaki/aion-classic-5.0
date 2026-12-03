@@ -3,6 +3,7 @@ package com.aionemu.gameserver.controllers;
 import java.util.HashMap;
 import java.util.Map;
 
+import com.aionemu.gameserver.configs.administration.AdminConfig;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.player.RequestResponseHandler;
@@ -160,8 +161,9 @@ public class RVController extends NpcController {
 			return false;
 		}
 
-		if (player.getLevel() > getMaxLevel() || player.getLevel() < getMinLevel()) {
+		if (!player.hasAccess(AdminConfig.INSTANCE_ENTER_ALL) && (player.getLevel() > getMaxLevel() || player.getLevel() < getMinLevel())) {
 			AuditLogger.log(player, "tried to use rift outside level restriction");
+			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_CANT_INSTANCE_ENTER_LEVEL());
 			return false;
 		}
 

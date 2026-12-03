@@ -59,6 +59,7 @@ import com.aionemu.gameserver.model.templates.item.ItemUseLimits;
 import com.aionemu.gameserver.model.templates.npc.NpcTemplateType;
 import com.aionemu.gameserver.model.templates.zone.ZoneType;
 import com.aionemu.gameserver.network.aion.AionConnection;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_SKILL_COOLDOWN;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_STATS_INFO;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.questEngine.model.QuestState;
@@ -156,6 +157,7 @@ public class Player extends Creature {
 	private BindPointPosition bindPoint;
 
 	private final Map<Integer, ItemCooldown> itemCoolDowns = new ConcurrentHashMap<>();
+	private final Map<Integer, Long> lastSkillCooldownResyncMillis = new ConcurrentHashMap<>();
 	private final PortalCooldownList portalCooldownList;
 	private final Cooldowns craftCooldowns;
 	private long nextSkillUse;
@@ -1645,6 +1647,16 @@ public class Player extends Creature {
 		}
 		if (super.isSkillDisabled(template)) {
 			PacketSendUtility.sendPacket(this, SM_SYSTEM_MESSAGE.STR_SKILL_NOT_READY());
+			int cooldownId = template.getCooldownId();
+			long now = System.currentTimeMillis();
+			long expiration = getSkillCoolDown(cooldownId);
+			if (expiration > now) {
+				Long lastSync = lastSkillCooldownResyncMillis.get(cooldownId);
+				if (lastSync == null || now - lastSync >= 1500L) {
+					lastSkillCooldownResyncMillis.put(cooldownId, now);
+					SM_SKILL_COOLDOWN.sendActiveCooldowns(this, Map.of(cooldownId, expiration), false);
+				}
+			}
 			return true;
 		}
 		return false;

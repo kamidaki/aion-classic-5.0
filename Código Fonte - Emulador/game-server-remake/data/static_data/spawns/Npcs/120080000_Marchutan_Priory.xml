@@ -146,13 +146,7 @@
 			<spot x="534.6518" y="313.1476" z="93.48" h="0"/>
 		</spawn>
 		<!-- Faerie do outro mundo -->
-		<spawn npc_id="730577" respawn_time="295">
-			<spot x="535.3947" y="314.2587" z="93.4828" h="0" static_id="256"/>
-		</spawn>
 		<!-- Tempestade do caos -->
-		<spawn npc_id="730645" respawn_time="295">
-			<spot x="563.1566" y="313.9923" z="93.48281" h="0" static_id="268"/>
-		</spawn>
 		<!-- Guarda cadinho -->
 		<spawn npc_id="799634" respawn_time="295">
 			<spot x="577.1282" y="236.6414" z="93.50441" h="60"/>
@@ -200,9 +194,6 @@
 			<spot x="469.5556" y="298.7238" z="93.43" h="0"/>
 		</spawn>
 		<!-- Chloyl -->
-		<spawn npc_id="800502" respawn_time="295">
-			<spot x="562.6069" y="204.0944" z="93.47958" h="60"/>
-		</spawn>
 		<!-- Lamandi -->
 		<spawn npc_id="800503" respawn_time="295">
 			<spot x="562.5295" y="211.6532" z="93.47958" h="60"/>
@@ -233,8 +224,5 @@
 			<spot x="395.3881" y="241.077" z="93.11252" h="0"/>
 		</spawn>
 		<!-- Goldrinyerk Overer -->
-		<spawn npc_id="802543" respawn_time="295">
-			<spot x="395.448" y="259.8458" z="93.11253" h="0"/>
-		</spawn>
 	</spawn_map>
 </spawns>

@@ -2,6 +2,7 @@ package com.aionemu.gameserver.network.aion;
 
 import com.aionemu.commons.utils.NetworkUtils;
 import com.aionemu.gameserver.configs.network.NetworkConfig;
+import com.aionemu.gameserver.network.Crypt;
 import com.aionemu.gameserver.network.aion.AionConnection.State;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -29,7 +30,7 @@ public class AionPacketHandler {
 		/* Skip 3 bytes (static byte + flipped opcode). */
 		data.position(data.position() + 3);
 
-		int decOp = ((id ^ 0x36) - 0xC4) & 0xFFFF;
+		int decOp = Crypt.decodeClientPacketOpcode(id);
 		log.debug(String.format("[REDE <- CLIENTE] Opcode=0x%04X (dec=0x%04X), State=%s, Bytes=%d", id, decOp, state, data.remaining()));
 
 		return getPacket(state, id, data, client);
@@ -57,7 +58,7 @@ public class AionPacketHandler {
 		if (res != null) {
 			res.setBuffer(buf);
 			res.setConnection(con);
-			log.debug(String.format("[REDE RECONHECIDO] %s (Opcode=0x%04X, dec=0x%04X, State=%s)", res.getClass().getSimpleName(), id, ((id ^ 0x36) - 0xC4) & 0xFFFF, state));
+			log.debug(String.format("[REDE RECONHECIDO] %s (Opcode=0x%04X, dec=0x%04X, State=%s)", res.getClass().getSimpleName(), id, Crypt.decodeClientPacketOpcode(id), state));
 		}
 		return res;
 	}
@@ -66,7 +67,7 @@ public class AionPacketHandler {
 	 * Logs unknown packet.
 	 */
 	private void unknownPacket(State state, int id, ByteBuffer data) {
-		int decOp = ((id ^ 0x36) - 0xC4) & 0xFFFF;
+		int decOp = Crypt.decodeClientPacketOpcode(id);
 		String msg = String.format("[REDE DESCONHECIDO] Opcode=0x%04X (dec=0x%04X), State=%s, Bytes=%d", id, decOp, state.toString(), data.remaining());
 		if (NetworkConfig.LOG_UNKNOWN_PACKETS)
 			log.warn(msg + System.lineSeparator() + NetworkUtils.toHex(data.duplicate()));

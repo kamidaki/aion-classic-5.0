@@ -6,40 +6,40 @@
         <reward reward_id="1173" level="2" item_id="182499000" count="5"/>
         <reward reward_id="1174" level="3" item_id="182400001" count="57500"/>
         <reward reward_id="1175" level="4" item_id="182499000" count="5"/>
-        <reward reward_id="1176" level="5" item_id="182499000" count="13"/>
-        <reward reward_id="1177" level="6" item_id="182499000" count="5"/>
+        <reward reward_id="1176" level="5" item_id="182499000" count="13" item_id2="141000001" count2="20"/>
+        <reward reward_id="1177" level="6" item_id="182499000" count="5" item_id2="186000153" count2="5"/>
         <reward reward_id="1178" level="7" item_id="182400001" count="67500"/>
         <reward reward_id="1179" level="8" item_id="110900262" count="1" exclusive="true" is_skin="true"/>
         <reward reward_id="1180" level="9" item_id="182400001" count="72500"/>
         <reward reward_id="1181" level="10" item_id="182499000" count="16"/>
         <reward reward_id="1182" level="11" item_id="182400001" count="77500"/>
-        <reward reward_id="1183" level="12" item_id="182499000" count="6"/>
+        <reward reward_id="1183" level="12" item_id="182499000" count="6" item_id2="141000001" count2="20"/>
         <reward reward_id="1184" level="13" item_id="182400001" count="82500"/>
-        <reward reward_id="1185" level="14" item_id="182499000" count="6"/>
+        <reward reward_id="1185" level="14" item_id="182499000" count="6" item_id2="186000153" count2="5"/>
         <reward reward_id="1186" level="15" item_id="182499000" count="19"/>
         <reward reward_id="1187" level="16" item_id="110900311" count="1" exclusive="true" is_skin="true"/>
         <reward reward_id="1188" level="17" item_id="182400001" count="92500"/>
-        <reward reward_id="1189" level="18" item_id="182499000" count="7"/>
+        <reward reward_id="1189" level="18" item_id="182499000" count="7" item_id2="141000001" count2="20"/>
         <reward reward_id="1190" level="19" item_id="182400001" count="97500"/>
         <reward reward_id="1191" level="20" item_id="182499000" count="22"/>
         <reward reward_id="1192" level="21" item_id="182400001" count="102500"/>
-        <reward reward_id="1193" level="22" item_id="182499000" count="7"/>
+        <reward reward_id="1193" level="22" item_id="182499000" count="7" item_id2="186000153" count2="10"/>
         <reward reward_id="1194" level="23" item_id="182400001" count="107500"/>
         <reward reward_id="1195" level="24" item_id="110900322" count="1" exclusive="true" is_skin="true"/>
-        <reward reward_id="1196" level="25" item_id="182499000" count="25"/>
+        <reward reward_id="1196" level="25" item_id="182499000" count="25" item_id2="141000001" count2="20"/>
         <reward reward_id="1197" level="26" item_id="182499000" count="8"/>
         <reward reward_id="1198" level="27" item_id="182400001" count="117500"/>
         <reward reward_id="1199" level="28" item_id="182499000" count="8"/>
         <reward reward_id="1200" level="29" item_id="182400001" count="122500"/>
-        <reward reward_id="1201" level="30" item_id="182499000" count="28"/>
+        <reward reward_id="1201" level="30" item_id="182499000" count="28" item_id2="186000153" count2="10"/>
         <reward reward_id="1202" level="31" item_id="182400001" count="127500"/>
         <reward reward_id="1203" level="32" item_id="110900326" count="1" exclusive="true" is_skin="true"/>
         <reward reward_id="1204" level="33" item_id="182400001" count="132500"/>
-        <reward reward_id="1205" level="34" item_id="182499000" count="9"/>
+        <reward reward_id="1205" level="34" item_id="182499000" count="9" item_id2="141000001" count2="20"/>
         <reward reward_id="1206" level="35" item_id="182499000" count="31"/>
         <reward reward_id="1207" level="36" item_id="115001478" count="1" exclusive="true" is_skin="true"/>
         <reward reward_id="1208" level="37" item_id="182400001" count="142500"/>
-        <reward reward_id="1209" level="38" item_id="182499000" count="9"/>
+        <reward reward_id="1209" level="38" item_id="182499000" count="9" item_id2="186000153" count2="15"/>
         <reward reward_id="1210" level="39" item_id="182400001" count="147500"/>
         <reward reward_id="1211" level="40" item_id="187060049" count="1" item_id2="182499000" count2="25" exclusive="true" is_wings="true"/>
     </season_rewards>

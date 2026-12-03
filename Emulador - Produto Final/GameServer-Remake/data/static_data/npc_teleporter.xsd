@@ -27,6 +27,7 @@
 		<xs:attribute name="price" type="xs:int"/>
 		<xs:attribute name="pricePvp" type="xs:int"/>
 		<xs:attribute name="required_quest" type="xs:int"/>
+		<xs:attribute name="min_level" type="xs:int" default="0"/>
 		<xs:attribute name="type" type="TeleportType" use="required"/>
 	</xs:complexType>
 	<xs:simpleType name="TeleportType">

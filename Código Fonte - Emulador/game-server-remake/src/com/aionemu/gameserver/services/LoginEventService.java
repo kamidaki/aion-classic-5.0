@@ -34,7 +34,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
  * Classic 5.0 Login Reward Event (Attendance) service.
  * <ul>
  *   <li>S 0x01AA ({@link SM_LOGIN_EVENT_INFO}): pushes active attendance events on enter world and after every claim.</li>
- *   <li>C 0x0235 ({@code C_REQ_LOGIN_EVENT_REWARD}, nat 0x013F): claims today's regular daily attendance reward.</li>
+ *   <li>C 0x022D ({@code C_REQ_LOGIN_EVENT_REWARD}, nat 0x013F): claims today's regular daily attendance reward.</li>
  *   <li>C 0x0232 ({@code C_REQ_LOGIN_EVENT_INAROW_REWARD}, nat 0x0140): claims consecutive-day milestone chests.</li>
  *   <li>C 0x0233 ({@code C_REQ_LOGIN_EVENT_REPLENISH_REWARD}, nat 0x0141): replenishes missed days for Kinah/Quna/item.</li>
  * </ul>

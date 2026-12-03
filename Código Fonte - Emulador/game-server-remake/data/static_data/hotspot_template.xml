@@ -86,13 +86,13 @@
 	<!-- HOTSPOT_DF4_15 -->
 	<hotspot_location id="42" worldId="220070000" x="574" y="1221" z="296" h="53" race="ASMODIANS" price="500" min_level="50"/>
 	<!-- HOTSPOT_LDF4_Teva_01 -->
-	<hotspot_location id="43" worldId="800060000" x="2274" y="1565" z="351" h="60" race="PC_ALL" price="3000" distance_price="1"/>
+	<hotspot_location id="43" worldId="800060000" x="2274" y="1565" z="351" h="60" race="PC_ALL" price="3000" distance_price="1" min_level="65"/>
 	<!-- HOTSPOT_LDF4_Teva_02 -->
-	<hotspot_location id="44" worldId="800060000" x="1571" y="1000" z="334" h="30" race="PC_ALL" price="6000" distance_price="1"/>
+	<hotspot_location id="44" worldId="800060000" x="1571" y="1000" z="334" h="30" race="PC_ALL" price="6000" distance_price="1" min_level="65"/>
 	<!-- HOTSPOT_LDF4_Teva_03 -->
-	<hotspot_location id="45" worldId="800060000" x="1636" y="2094" z="304" h="90" race="PC_ALL" price="6000" distance_price="1"/>
+	<hotspot_location id="45" worldId="800060000" x="1636" y="2094" z="304" h="90" race="PC_ALL" price="6000" distance_price="1" min_level="65"/>
 	<!-- HOTSPOT_LDF4_Teva_04 -->
-	<hotspot_location id="46" worldId="800060000" x="1087" y="1545" z="398" h="60" race="PC_ALL" price="15000" distance_price="1"/>
+	<hotspot_location id="46" worldId="800060000" x="1087" y="1545" z="398" h="60" race="PC_ALL" price="15000" distance_price="1" min_level="65"/>
 	<!-- HOTSPOT_LF4_16 -->
 	<hotspot_location id="47" worldId="210050000" x="2652" y="340" z="511" h="0" race="ELYOS" price="180" min_level="15"/>
 	<!-- HOTSPOT_LF4_17 -->

@@ -126,7 +126,7 @@ class Classic50ProtocolParityAndFlowTest {
 		assertEquals(CM_CHARACTER_CHANGE_REQUEST.class, inGame.get(0x0228).getClass());
 		assertEquals(CM_CHARACTER_CHANGE_APPLY.class, inGame.get(0x0229).getClass());
 		assertEquals(CM_REQ_EXP_REWARD.class, inGame.get(0x022A).getClass());
-		assertEquals(CM_REQ_LOGIN_EVENT_REWARD.class, inGame.get(0x0235).getClass());
+		assertEquals(CM_REQ_LOGIN_EVENT_REWARD.class, inGame.get(0x022D).getClass());
 		assertEquals(CM_ITEM_COMPOSE_CANCEL.class, inGame.get(0x022F).getClass());
 		assertEquals(CM_REQ_LOGIN_EVENT_INAROW_REWARD.class, inGame.get(0x0232).getClass());
 		assertEquals(CM_REQ_LOGIN_EVENT_REPLENISH_REWARD.class, inGame.get(0x0233).getClass());

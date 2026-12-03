@@ -58,16 +58,18 @@ public class ItemEquipmentListener {
 			ItemSkillService.onEquip(owner, item);
 		} else if (item.getBuffSkill() != 0) {
 			SkillTemplate buffSkill = DataManager.SKILL_DATA.getSkillTemplate(item.getBuffSkill());
-			SkillLearnService.learnTemporarySkill(owner, item.getBuffSkill(), 1);
-			long currTime = System.currentTimeMillis();
-			long oldCooldown = owner.getSkillCoolDown(buffSkill.getCooldownId());
-			long newCooldown;
-			if (oldCooldown - currTime > 15000) // cd active
-				newCooldown = oldCooldown;
-			else
-				newCooldown = currTime + 15000;
-			owner.setSkillCoolDown(buffSkill.getCooldownId(), newCooldown);
-			PacketSendUtility.sendPacket(owner, new SM_SKILL_COOLDOWN(buffSkill.getSkillId(), newCooldown));
+			if (buffSkill != null) {
+				SkillLearnService.learnTemporarySkill(owner, item.getBuffSkill(), 1);
+				long currTime = System.currentTimeMillis();
+				long oldCooldown = owner.getSkillCoolDown(buffSkill.getCooldownId());
+				long newCooldown;
+				if (oldCooldown - currTime > 15000) // cd active
+					newCooldown = oldCooldown;
+				else
+					newCooldown = currTime + 15000;
+				owner.setSkillCoolDown(buffSkill.getCooldownId(), newCooldown);
+				SM_SKILL_COOLDOWN.sendActiveCooldowns(owner, java.util.Map.of(buffSkill.getCooldownId(), newCooldown), true);
+			}
 		}
 		forEachBonusStats(bonusStats -> bonusStats.applyEffect(owner), item.getBonusStatsEffect(), item.getFusionedItemBonusStatsEffect());
 		if (item.getConditioningInfo() != null) {

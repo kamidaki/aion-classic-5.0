@@ -134,7 +134,7 @@ public class CM_LEVEL_READY extends AionClientPacket {
 		activePlayer.getEffectController().updatePlayerEffectIcons(null);
 		sendPacket(new SM_PLAYER_ZONES(0));
 		if (activePlayer.getSkillCoolDowns() != null && !activePlayer.getSkillCoolDowns().isEmpty()) {
-			sendPacket(new SM_SKILL_COOLDOWN(activePlayer, activePlayer.getSkillCoolDowns(), false));
+			SM_SKILL_COOLDOWN.sendActiveCooldowns(activePlayer);
 		}
 		if (activePlayer.getItemCoolDowns() != null && !activePlayer.getItemCoolDowns().isEmpty()) {
 			sendPacket(new SM_ITEM_COOLDOWN(activePlayer.getItemCoolDowns()));

@@ -8,11 +8,14 @@ import org.slf4j.LoggerFactory;
 import com.aionemu.commons.utils.Rnd;
 import com.aionemu.gameserver.controllers.observer.ItemUseObserver;
 import com.aionemu.gameserver.dataholders.DataManager;
+import com.aionemu.gameserver.model.PlayerClass;
 import com.aionemu.gameserver.model.TaskId;
 import com.aionemu.gameserver.model.gameobjects.Item;
 import com.aionemu.gameserver.model.gameobjects.Persistable.PersistentState;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.items.ItemSlot;
+import com.aionemu.gameserver.model.items.storage.StorageType;
+import com.aionemu.gameserver.model.templates.item.ItemTemplate;
 import com.aionemu.gameserver.model.templates.item.Stigma;
 import com.aionemu.gameserver.model.templates.item.Stigma.RequiredSkillGroup;
 import com.aionemu.gameserver.model.templates.item.Stigma.StigmaKind;
@@ -23,6 +26,7 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_ITEM_USAGE_ANIMATION
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.services.item.ItemPacketService;
 import com.aionemu.gameserver.services.item.ItemPacketService.ItemUpdateType;
+import com.aionemu.gameserver.services.item.ItemService;
 import com.aionemu.gameserver.skillengine.model.SkillLearnTemplate;
 import com.aionemu.gameserver.skillengine.model.SkillTemplate;
 import com.aionemu.gameserver.utils.PacketSendUtility;
@@ -45,8 +49,75 @@ public class StigmaService {
 
 	private static final Logger log = LoggerFactory.getLogger(StigmaService.class);
 
-	private static final int STIGMA_SHARD = 141000001;
+	public static final int STIGMA_SHARD = 141000001;
 	private static final int EVENT_STIGMA_SHARD = 141000002;
+
+	/**
+	 * Returns a verified Level 1 NORMAL starter Stigma item ID (zero prerequisite skills, PC_ALL) for each playable
+	 * Classic 5.0 class, used during the Stigma tutorial quests (10153 / 20153).
+	 */
+	public static int getTutorialStigmaItemId(PlayerClass playerClass) {
+		if (playerClass == null) {
+			return 140000001;
+		}
+		return switch (playerClass) {
+			case GLADIATOR -> 140000009; // Crippling Cut I/VIII
+			case TEMPLAR -> 140000016; // Unwavering Devotion I/I
+			case ASSASSIN -> 140000076; // Sigil Strike I/VIII
+			case RANGER -> 140000047; // Arrow Deluge I/VIII
+			case SORCERER -> 140000130; // Curse of Roots I/I
+			case SPIRIT_MASTER -> 140000147; // Absorb Vitality I/IX
+			case CLERIC -> 140000100; // Flash of Recovery I/VII
+			case CHANTER -> 140000112; // Rage Spell I/I
+			case THUNDERER, REVENANT -> 140000513; // Thunderstrike I/III
+			case BRAWLER -> 140000695; // Silence Strike I/I
+			case LUMINESS -> 140000847; // Attack Speed Boost I/VII
+			case PHOENIX, GUNNER -> 140005278; // Load Magic Projectile I/I
+			case SOUL_REAPER -> 140005398; // Blood and Runes I/II
+			case WARRIOR, SCOUT, MAGE, PRIEST, MONK, STRIKER, ORCHESTRATOR, ENGINEER, REAPER, ARTIST, BARD, ALL -> 140000001; // Healing Light II (universal Lv1)
+		};
+	}
+
+	/**
+	 * Idempotently grants the player's starter tutorial Stigma and enough Stigma Shards (141000001) to equip it during
+	 * quests 10153 / 20153. Checks both equipped stigmas, inventory, and regular warehouse to prevent soft-locks and shard farming.
+	 */
+	public static boolean grantTutorialStigmaAndShards(Player player) {
+		if (player == null) {
+			return false;
+		}
+		if (!player.getEquipment().getEquippedItemsAllStigma().isEmpty()) {
+			return false;
+		}
+		int stigmaItemId = getTutorialStigmaItemId(player.getPlayerClass());
+		ItemTemplate stigmaTpl = DataManager.ITEM_DATA.getItemTemplate(stigmaItemId);
+		if (stigmaTpl == null || stigmaTpl.getStigma() == null) {
+			log.warn("Missing tutorial stigma template {} for class {}", stigmaItemId, player.getPlayerClass());
+			return false;
+		}
+		boolean granted = false;
+		long ownedStigmas = player.getInventory().getItemCountByItemId(stigmaItemId);
+		if (player.getStorage(StorageType.REGULAR_WAREHOUSE.getId()) != null) {
+			ownedStigmas += player.getStorage(StorageType.REGULAR_WAREHOUSE.getId()).getItemCountByItemId(stigmaItemId);
+		}
+		if (ownedStigmas == 0) {
+			if (ItemService.addItem(player, stigmaItemId, 1, true) == 0) {
+				granted = true;
+			}
+		}
+		long neededShards = Math.max(1L, stigmaTpl.getStigma().getShard());
+		long ownedShards = getShardCount(player);
+		if (player.getStorage(StorageType.REGULAR_WAREHOUSE.getId()) != null) {
+			ownedShards += player.getStorage(StorageType.REGULAR_WAREHOUSE.getId()).getItemCountByItemId(STIGMA_SHARD)
+				+ player.getStorage(StorageType.REGULAR_WAREHOUSE.getId()).getItemCountByItemId(EVENT_STIGMA_SHARD);
+		}
+		if (ownedShards < neededShards) {
+			if (ItemService.addItem(player, STIGMA_SHARD, neededShards - ownedShards, true) == 0) {
+				granted = true;
+			}
+		}
+		return granted;
+	}
 
 	/**
 	 * Validates a stigma equip request before the item is moved. Non-stigma items are always accepted here.

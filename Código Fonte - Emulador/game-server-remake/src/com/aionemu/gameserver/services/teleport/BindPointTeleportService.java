@@ -5,6 +5,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import org.slf4j.LoggerFactory;
 
+import com.aionemu.gameserver.configs.administration.AdminConfig;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.Race;
 import com.aionemu.gameserver.model.TaskId;
@@ -59,6 +60,9 @@ public class BindPointTeleportService {
 
 			@Override
 			public void run() {
+				if (!player.isOnline() || player.isDead() || player.getLifeStats().isAboutToDie()) {
+					return;
+				}
 				if (!player.getInventory().tryDecreaseKinah(price, ItemPacketService.ItemUpdateType.DEC_KINAH_FLY)) {
 					PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_CANNOT_MOVE_TO_AIRPORT_NOT_ENOUGH_FEE());
 					return;
@@ -68,7 +72,7 @@ public class BindPointTeleportService {
 				ThreadPoolManager.getInstance().schedule(new Runnable() {
 					@Override
 					public void run() {
-						if (!player.getLifeStats().isAboutToDie() && !player.isDead())
+						if (player.isOnline() && !player.getLifeStats().isAboutToDie() && !player.isDead())
 							TeleportService.teleportTo(player, hotspot.getWorldId(), hotspot.getX(), hotspot.getY(), hotspot.getZ(), hotspot.getHeading());
 					}
 				}, ARRIVAL_DELAY_IN_MS);
@@ -104,9 +108,9 @@ public class BindPointTeleportService {
 			AuditLogger.log(player, "tried to use hotspot teleport " + hotspot.getId() + " for invalid race " + player.getRace() + ", expected " + hotspot.getRace());
 			return false;
 		}
-		if (player.getLevel() < hotspot.getMinLevel()) {
+		if (!player.hasAccess(AdminConfig.INSTANCE_ENTER_ALL) && player.getLevel() < hotspot.getMinLevel()) {
 			AuditLogger.log(player, "tried to use hotspot teleport " + hotspot.getId() + " below the required level " + hotspot.getMinLevel());
-			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_CANNOT_MOVE_TO_AIRPORT_NO_ROUTE());
+			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_CANT_INSTANCE_ENTER_LEVEL());
 			return false;
 		}
 		if (player.getInventory().getKinah() < price) {

@@ -420,7 +420,10 @@ public abstract class CampaignQuestHandler extends AbstractQuestHandler {
 				Step s = reply.step();
 				if (s.giveItemId != 0 && !giveQuestItem(env, s.giveItemId, s.giveItemCount))
 					return closeDialogWindow(env);
+				int fromVar = qs.getQuestVarById(0);
 				advance(env, qs, reply.value());
+				if (keepsDialogOpenOnAdvance(env, fromVar, reply.value()))
+					return true;
 				// objeto só avança; conversa fecha a janela (página 0), como no oficial
 				return s.kind == Kind.USE_OBJECT || s.kind == Kind.USE_OBJECTS || closeDialogWindow(env);
 			}
@@ -428,6 +431,14 @@ public abstract class CampaignQuestHandler extends AbstractQuestHandler {
 				return false;
 			}
 		}
+	}
+
+	/**
+	 * Hook para campanhas que abrem uma janela de serviço (ex.: janela de Stigma em 10153/20153) dentro de {@link #onAdvance}
+	 * e não querem que o fluxo padrão feche imediatamente a janela logo em seguida.
+	 */
+	protected boolean keepsDialogOpenOnAdvance(QuestEnv env, int fromVar, int next) {
+		return false;
 	}
 
 	private static boolean isDialogNpc(QuestEnv env) {
