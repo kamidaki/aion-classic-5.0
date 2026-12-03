@@ -13,6 +13,7 @@ import javax.xml.bind.annotation.XmlAttribute;
 import javax.xml.bind.annotation.XmlElement;
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlTransient;
+import javax.xml.bind.annotation.XmlType;
 
 /**
  * Canonical Classic 5.0 Login Reward Events imported from PC/client_login_event.xml (login_event/login_events.xml).
@@ -58,6 +59,7 @@ public class LoginEventData {
 	}
 
 	@XmlAccessorType(XmlAccessType.FIELD)
+	@XmlType(name = "LoginEventTemplate")
 	public static class LoginEventTemplate {
 
 		@XmlAttribute(required = true)
@@ -141,6 +143,7 @@ public class LoginEventData {
 	}
 
 	@XmlAccessorType(XmlAccessType.FIELD)
+	@XmlType(name = "LoginEventDayReward")
 	public static class DayReward {
 
 		@XmlAttribute(required = true)
@@ -173,6 +176,7 @@ public class LoginEventData {
 	}
 
 	@XmlAccessorType(XmlAccessType.FIELD)
+	@XmlType(name = "LoginEventInarowReward")
 	public static class InarowReward {
 
 		@XmlAttribute(required = true)

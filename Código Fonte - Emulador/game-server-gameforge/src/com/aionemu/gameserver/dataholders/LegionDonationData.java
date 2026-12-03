@@ -164,6 +164,7 @@ public class LegionDonationData {
 	}
 
 	@XmlAccessorType(XmlAccessType.FIELD)
+	@XmlType(name = "LegionDonationReward")
 	public static class Reward {
 
 		@XmlAttribute(required = true)
