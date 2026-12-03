@@ -41,7 +41,9 @@ public class ProvokerEffect extends ShieldEffect {
 
 	@Override
 	public void startEffect(Effect effect) {
-		Creature effector = effect.getEffector();
+		Creature bearer = effect.getEffected();
+		if (bearer == null)
+			return;
 		ObserverType observerType;
 		if (hitType == HitType.NMLATK || hitType == HitType.BACKATK || hitType == HitType.CRITICAL) {
 			observerType = ObserverType.ATTACK;
@@ -50,52 +52,66 @@ public class ProvokerEffect extends ShieldEffect {
 		} else {
 			observerType = ObserverType.ATTACKED;
 		}
-		effect.addObserver(effect.getEffected(), new ActionObserver(observerType) {
+		effect.addObserver(bearer, new ActionObserver(observerType) {
 
 			@Override
 			public void attack(Creature attacked, int attackSkillId) {
-				tryApplyEffect(attacked, attackSkillId, null, effector);
+				tryApplyEffect(attacked, attackSkillId, null, bearer);
 			}
 
 			@Override
 			public void attack(Creature attacked, int attackSkillId, AttackStatus status) {
-				tryApplyEffect(attacked, attackSkillId, status, effector);
+				tryApplyEffect(attacked, attackSkillId, status, bearer);
 			}
 
 			@Override
 			public void attacked(Creature attacker, int attackSkillId) {
-				tryApplyEffect(attacker, attackSkillId, null, effector);
+				tryApplyEffect(attacker, attackSkillId, null, bearer);
 			}
 
 			@Override
 			public void attacked(Creature attacker, int attackSkillId, AttackStatus status) {
-				tryApplyEffect(attacker, attackSkillId, status, effector);
+				tryApplyEffect(attacker, attackSkillId, status, bearer);
 			}
 
 			private void tryApplyEffect(Creature target, int attackSkillId, AttackStatus status, Creature effector) {
-				if (shouldApply(effector, target, attackSkillId, status)) {
+				SkillTemplate provoked = DataManager.SKILL_DATA.getSkillTemplate(skillId);
+				if (provoked == null)
+					return;
+				if (shouldApply(effector, target, attackSkillId, status, effect.getSkillId(), provoked)) {
 					if (effector instanceof Player player) {
 						PacketSendUtility.sendPacket(player,
-							SM_SYSTEM_MESSAGE.STR_SKILL_PROC_EFFECT_OCCURRED(DataManager.SKILL_DATA.getSkillTemplate(skillId).getL10n()));
+							SM_SYSTEM_MESSAGE.STR_SKILL_PROC_EFFECT_OCCURRED(provoked.getL10n()));
 					}
-					SkillEngine.getInstance().applyEffectDirectly(skillId, effector, getProvokeTarget(effector, target));
+					Creature provokeTargetCreature = getProvokeTarget(effector, target);
+					if (provokeTargetCreature != null)
+						SkillEngine.getInstance().applyEffectDirectly(skillId, effector, provokeTargetCreature);
 				}
 			}
 		});
 	}
 
-	private boolean shouldApply(Creature effector, Creature target, int attackSkillId, AttackStatus status) {
+	private boolean shouldApply(Creature effector, Creature target, int attackSkillId, AttackStatus status, int ownerSkillId, SkillTemplate provoked) {
 		if (provokeTarget == ProvokeTarget.OPPONENT && target == effector)
 			return false;
 		// target_race_restriction do proc (5.0): as passivas do Moreth só disparam contra Drakan, Lizardman e Naga
-		SkillTemplate provoked = DataManager.SKILL_DATA.getSkillTemplate(skillId);
-		if (provoked != null && !provoked.canTargetRace(provokeTarget == ProvokeTarget.ME ? effector : target))
+		if (!provoked.canTargetRace(provokeTarget == ProvokeTarget.ME ? effector : target))
 			return false;
 		if (radius > 0 && !PositionUtil.isInRange(effector, target, radius, false))
 			return false;
 		if (hitType == HitType.DODGEHIT && (status == null || AttackStatus.getBaseStatus(status) != AttackStatus.DODGE))
 			return false;
 		if (hitType == HitType.PARRYHIT && (status == null || AttackStatus.getBaseStatus(status) != AttackStatus.PARRY))
+			return false;
+		if (hitType == HitType.BLOCKHIT && (status == null || AttackStatus.getBaseStatus(status) != AttackStatus.BLOCK))
+			return false;
+		if (hitType == HitType.RESISTHIT && (status == null || AttackStatus.getBaseStatus(status) != AttackStatus.RESIST))
+			return false;
+		if (hitType == HitType.BLOCK_OR_RESIST
+			&& (status == null || (AttackStatus.getBaseStatus(status) != AttackStatus.BLOCK && AttackStatus.getBaseStatus(status) != AttackStatus.RESIST)))
+			return false;
+		if (hitType == HitType.PARRY_OR_RESIST
+			&& (status == null || (AttackStatus.getBaseStatus(status) != AttackStatus.PARRY && AttackStatus.getBaseStatus(status) != AttackStatus.RESIST)))
 			return false;
 		if (hitType == HitType.CRITICAL) {
 			if (attackSkillId == 0)
@@ -126,16 +142,18 @@ public class ProvokerEffect extends ShieldEffect {
 				return false;
 		}
 		// hittypeprob2 = effectN_reserved_cond1_prob2 do cliente, em por mil (Ariel Ring: 500 = 50%, 6 = 0,6%)
-		float chance = hitTypeProb / 10f;
+		int effectiveProb = hitTypeProb + com.aionemu.gameserver.skillengine.model.SkillBoosterService.getCondProbBonusPermille(effector, ownerSkillId, position);
+		float chance = effectiveProb / 10f;
 		if (Rnd.chance() >= chance)
 			return false;
 		if (hitType == null || hitType == HitType.EVERYHIT || hitType == HitType.CRITICAL)
 			return true;
 		return switch (hitType) {
+			case NMLATK -> attackSkillId == 0;
 			case PHHIT -> attackSkillId == 0 || (DataManager.SKILL_DATA.getSkillTemplate(attackSkillId) != null && DataManager.SKILL_DATA.getSkillTemplate(attackSkillId).getType() == SkillType.PHYSICAL);
 			case MAHIT -> attackSkillId != 0 && DataManager.SKILL_DATA.getSkillTemplate(attackSkillId) != null && DataManager.SKILL_DATA.getSkillTemplate(attackSkillId).getType() == SkillType.MAGICAL;
 			case BACKATK -> PositionUtil.isBehind(effector, target);
-			case DODGEHIT, PARRYHIT -> true;
+			case DODGEHIT, PARRYHIT, BLOCKHIT, RESISTHIT, BLOCK_OR_RESIST, PARRY_OR_RESIST -> true;
 			default -> true;
 		};
 	}
@@ -152,6 +170,8 @@ public class ProvokerEffect extends ShieldEffect {
 	}
 
 	private Creature getProvokeTarget(Creature effector, Creature target) {
+		if (provokeTarget == null)
+			return target;
 		return switch (provokeTarget) {
 			case ME -> effector;
 			case OPPONENT -> target;

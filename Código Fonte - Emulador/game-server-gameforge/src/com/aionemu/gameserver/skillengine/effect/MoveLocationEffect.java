@@ -48,24 +48,27 @@ public class MoveLocationEffect extends EffectTemplate {
 			return;
 		effect.setDashStatus(DashStatus.RANDOMMOVELOC); // 5.0 oficial: dash 1 no 0x2B, seguido de heading e x/y/z do destino
 		Creature effector = effect.getEffector();
-		Creature target = effect.getEffected();
-		boolean hasTarget = target != null && !target.equals(effector);
-		float x, y;
-		if (hasTarget) {
-			// 5.0 oficial (ST_tele_G1): na linha até o alvo, virado para ele
-			double radian = Math.toRadians(PositionUtil.calculateAngleFrom(target, effector));
-			float stop = stopDistance(target);
-			x = target.getX() + (float) Math.cos(radian) * stop;
-			y = target.getY() + (float) Math.sin(radian) * stop;
-		} else {
-			double radian = Math.toRadians(PositionUtil.convertHeadingToAngle(effector.getHeading()));
-			float dist = distance > 0 ? distance : 20f;
-			x = effector.getX() + (float) Math.cos(radian) * dist;
-			y = effector.getY() + (float) Math.sin(radian) * dist;
+		Creature firstTarget = skill.getFirstTarget();
+		if (firstTarget == null || firstTarget.equals(effect.getEffected())) {
+			Creature target = firstTarget != null ? firstTarget : effect.getEffected();
+			boolean hasTarget = target != null && !target.equals(effector);
+			float x, y;
+			if (hasTarget) {
+				// 5.0 oficial (ST_tele_G1): na linha até o alvo, virado para ele
+				double radian = Math.toRadians(PositionUtil.calculateAngleFrom(target, effector));
+				float stop = stopDistance(target);
+				x = target.getX() + (float) Math.cos(radian) * stop;
+				y = target.getY() + (float) Math.sin(radian) * stop;
+			} else {
+				double radian = Math.toRadians(PositionUtil.convertHeadingToAngle(effector.getHeading()));
+				float dist = distance > 0 ? distance : 20f;
+				x = effector.getX() + (float) Math.cos(radian) * dist;
+				y = effector.getY() + (float) Math.sin(radian) * dist;
+			}
+			Vector3f dest = GeoService.getInstance().getClosestCollision(effector, x, y, hasTarget ? target.getZ() : effector.getZ());
+			byte heading = hasTarget ? PositionUtil.getHeadingTowards(dest.getX(), dest.getY(), target.getX(), target.getY()) : effector.getHeading();
+			skill.setTargetPosition(dest.getX(), dest.getY(), dest.getZ(), heading);
 		}
-		Vector3f dest = GeoService.getInstance().getClosestCollision(effector, x, y, hasTarget ? target.getZ() : effector.getZ());
-		byte heading = hasTarget ? PositionUtil.getHeadingTowards(dest.getX(), dest.getY(), target.getX(), target.getY()) : effector.getHeading();
-		skill.setTargetPosition(dest.getX(), dest.getY(), dest.getZ(), heading);
 		// 5.0 oficial: um reserved de valor 0 no resultado
 		effect.setReserveds(new EffectReserved(position, 0, ResourceType.HP, false), false);
 	}
@@ -74,6 +77,9 @@ public class MoveLocationEffect extends EffectTemplate {
 	public void applyEffect(Effect effect) {
 		Skill skill = effect.getSkill();
 		if (skill == null)
+			return;
+		Creature firstTarget = skill.getFirstTarget();
+		if (firstTarget != null && !firstTarget.equals(effect.getEffected()))
 			return;
 		World.getInstance().updatePosition(effect.getEffector(), skill.getX(), skill.getY(), skill.getZ(), skill.getH());
 		if (effect.getEffector().getMoveController() instanceof PlayerMoveController pmc)
