@@ -5,9 +5,12 @@ import java.util.List;
 
 import com.aionemu.gameserver.dao.LegionApplicantDAO;
 import com.aionemu.gameserver.dao.LegionMemberDAO;
+import com.aionemu.gameserver.dao.PlayerDAO;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.dataholders.LegionSettingsData;
+import com.aionemu.gameserver.model.Race;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
+import com.aionemu.gameserver.model.gameobjects.player.PlayerCommonData;
 import com.aionemu.gameserver.model.team.legion.Legion;
 import com.aionemu.gameserver.model.team.legion.LegionApplicant;
 import com.aionemu.gameserver.model.team.legion.LegionMember;
@@ -76,11 +79,17 @@ public class LegionApplicantService {
 	}
 
 	public void apply(Player player, int legionId, String intro) {
-		if (player.isLegionMember() || intro == null || intro.length() > 32)
+		if (player == null || player.isLegionMember() || intro == null || intro.length() > 32)
 			return;
 		Legion legion = LegionService.getInstance().getLegion(legionId);
-		if (leaderOf(legion) == null) {
+		LegionMember leader = leaderOf(legion);
+		if (leader == null) {
 			PacketSendUtility.sendPacket(player, new SM_SYSTEM_MESSAGE(1300329)); // STR_GUILD_INVITE_CAN_NOT_JOIN_NOT_EXISTS
+			return;
+		}
+		Race legionRace = resolveLegionRace(legion, leader);
+		if (legionRace != null && legionRace != player.getRace()) {
+			PacketSendUtility.sendPacket(player, new SM_SYSTEM_MESSAGE(1401878)); // STR_MSG_GUILD_CANT_JOIN (cross-faction forbidden)
 			return;
 		}
 		if (legion.getJoinType() == 2) {
@@ -240,6 +249,26 @@ public class LegionApplicantService {
 
 	private static LegionMember leaderOf(Legion legion) {
 		return legion == null ? null : legion.streamMembers().filter(LegionMember::isBrigadeGeneral).findFirst().orElse(null);
+	}
+
+	private static Race resolveLegionRace(Legion legion, LegionMember leader) {
+		if (leader != null && leader.getRace() != null)
+			return leader.getRace();
+		if (legion != null) {
+			for (Player online : legion.getOnlinePlayers()) {
+				if (online != null && online.getRace() != null)
+					return online.getRace();
+			}
+		}
+		if (leader != null) {
+			try {
+				PlayerCommonData pcd = PlayerDAO.loadPlayerCommonData(leader.getObjectId());
+				if (pcd != null)
+					return pcd.getRace();
+			} catch (Exception ignored) {
+			}
+		}
+		return null;
 	}
 
 	private static boolean isFull(Legion legion) {
