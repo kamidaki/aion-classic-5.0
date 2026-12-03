@@ -26,13 +26,16 @@ public class DelayedSpellAttackInstantEffect extends DamageEffect {
 	public void applyEffect(Effect effect) {
 		int valueWithDelta = calculateBaseValue(effect);
 		if (element != SkillElement.NONE)
-			valueWithDelta *= effect.getEffector().getGameStats().getKnowledge().getCurrent() / 100;
+			valueWithDelta = Math.round(valueWithDelta * (effect.getEffector().getGameStats().getKnowledge().getCurrent() / 100f));
 
 		AttackUtil.calculateSkillResult(effect, valueWithDelta, this, true); // ignores shields on retail
 		final int finalPosition = this.position;
-		ThreadPoolManager.getInstance().schedule(() ->  {
-				effect.getEffected().getController().onAttack(effect, TYPE.DELAYDAMAGE, effect.getReserveds(finalPosition).getValue(), true,
-					LOG.DELAYEDSPELLATKINSTANT, hopType);
+		ThreadPoolManager.getInstance().schedule(() -> {
+			if (effect.getEffected() == null || effect.getEffected().isDead() || !effect.getEffected().isSpawned())
+				return;
+			effect.getEffected().getController().onAttack(effect, TYPE.DELAYDAMAGE, effect.getReserveds(finalPosition).getValue(), true,
+				LOG.DELAYEDSPELLATKINSTANT, hopType);
+			if (effect.getEffector() != null && effect.getEffector().isSpawned())
 				effect.getEffector().getObserveController().notifyAttackObservers(effect.getEffected(), effect.getSkillId(), effect.getAttackStatus());
 		}, delay);
 	}

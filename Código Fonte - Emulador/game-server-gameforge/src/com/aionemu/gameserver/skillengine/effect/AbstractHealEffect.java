@@ -80,12 +80,14 @@ public abstract class AbstractHealEffect extends EffectTemplate implements HealE
 
 	@Override
 	public int calculateBaseHealValue(Effect effect) {
-		return calculateBaseValue(effect);
+		return calculateBaseValue(effect) + com.aionemu.gameserver.skillengine.model.SkillBoosterService.getHealBonus(effect.getEffector(), effect.getSkillId(), this);
 	}
 
 	@Override
 	public int calculateHealValue(Effect effect, HealType type) {
 		if (type == HealType.HP && effect.getEffected().getEffectController().isAbnormalSet(AbnormalState.DISEASE))
+			return 0;
+		if (type == HealType.MP && effect.getEffected().getEffectController().isAbnormalSet(AbnormalState.CURSE))
 			return 0;
 		int cap = getMaxStatValue(effect) - getCurrentStatValue(effect);
 		int healValue = HealEffectTemplate.super.calculateHealValue(effect, type);
