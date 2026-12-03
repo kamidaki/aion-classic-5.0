@@ -161,13 +161,17 @@ class GroupAllianceLeagueWireTest {
 		byte[] infoPromote = body(new SM_ALLIANCE_INFO(alliance1, SM_ALLIANCE_INFO.VICECAPTAIN_PROMOTE, "Kimmie"));
 		assertEquals(125, infoPromote.length);
 
-		// League block: must include 7th Divinity tier + 0x02 + 0x00 (41 bytes loot block, matching alliance loot block)
+		// League block (verified in Game.dll S_ALLIANCE_INFO 0x00F5):
+		// - leagueId at offset +0x47 (71)
+		// - League loot block = 40B (no extra 0x00 byte; 0x02 followed directly by alliance entries)
+		// - Per-alliance entry = [D pos][D allianceObjId][D memberCount][S captainName] (NO trailing worldId)
 		PlayerAlliance alliance2 = stubAlliance(0x00100008, kimmie, TeamType.ALLIANCE);
 		League league = stubLeague(0x00200001, alliance1, alliance2);
 
 		byte[] infoWithLeague = body(new SM_ALLIANCE_INFO(alliance1));
-		// 113B base + 2B count + 41B league loot rules + (12B + 12B "Kodra\0" + 4B) + (12B + 14B "Kimmie\0" + 4B) = 214B
-		assertEquals(113 + 2 + 41 + 28 + 30, infoWithLeague.length);
+		// 113B base + 2B count + 40B league loot rules + (12B + 12B "Kodra\0") + (12B + 14B "Kimmie\0") = 205B
+		assertEquals(113 + 2 + 40 + 24 + 26, infoWithLeague.length);
+		assertEquals(0x00200001, ByteBuffer.wrap(infoWithLeague).order(ByteOrder.LITTLE_ENDIAN).getInt(71));
 
 		// Verify LeagueLeftEvent checkCondition prevents double-removal IllegalStateException
 		LeagueLeftEvent leaveEvt = new LeagueLeftEvent(league, alliance2);

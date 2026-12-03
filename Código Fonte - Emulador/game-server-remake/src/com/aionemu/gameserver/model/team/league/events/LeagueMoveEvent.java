@@ -27,8 +27,13 @@ public class LeagueMoveEvent extends AlwaysTrueTeamEvent {
 
 	@Override
 	public void handleEvent() {
+		if (league == null || selectedAllianceId == targetAllianceId)
+			return;
 		LeagueMember selected = league.getMember(selectedAllianceId);
 		LeagueMember target = league.getMember(targetAllianceId);
+		if (selected == null || target == null || selected.getObject() == null || target.getObject() == null
+			|| selected.getObject().getLeaderObject() == null || target.getObject().getLeaderObject() == null)
+			return;
 		selectedCurrentPosition = selected.getLeaguePosition();
 		targetCurrentPosition = target.getLeaguePosition();
 		selected.setLeaguePosition(targetCurrentPosition);
