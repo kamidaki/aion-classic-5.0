@@ -25,7 +25,9 @@ public class TargetRangeProperty {
 	public static boolean set(Properties properties, Properties.ValidationResult result, Creature skillEffector, SkillTemplate skillTemplate, float x,
 		float y, float z) {
 		TargetRangeAttribute value = properties.getTargetType();
-		int effectiveRange = skillEffector instanceof Trap ? skillEffector.getGameStats().getAttackRange().getCurrent() : properties.getEffectiveRange();
+		final int effectiveRange = (skillEffector instanceof Trap ? skillEffector.getGameStats().getAttackRange().getCurrent() : properties.getEffectiveRange())
+			+ com.aionemu.gameserver.skillengine.model.SkillBoosterService.getBonus(
+				skillEffector, skillTemplate.getSkillId(), com.aionemu.gameserver.skillengine.model.SkillBoosterTemplate.EffectType.TARGET_RANGE_OPT2);
 
 		final List<Creature> effectedList = result.getTargets();
 		switch (value) {

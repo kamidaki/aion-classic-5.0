@@ -14,8 +14,15 @@ import com.aionemu.gameserver.utils.PositionUtil;
 public class MaxCountProperty {
 
 	public static boolean set(Properties properties, Properties.ValidationResult result) {
+		return set(properties, result, null, 0);
+	}
+
+	public static boolean set(Properties properties, Properties.ValidationResult result, Creature effector, int skillId) {
 		TargetRangeAttribute value = properties.getTargetType();
 		int maxCount = properties.getTargetMaxCount();
+		if (maxCount > 0 && effector != null && skillId > 0)
+			maxCount += com.aionemu.gameserver.skillengine.model.SkillBoosterService.getBonus(
+				effector, skillId, com.aionemu.gameserver.skillengine.model.SkillBoosterTemplate.EffectType.TARGET_MAX_COUNT);
 		if (maxCount == 0 || result.getTargets().size() <= maxCount)
 			return true;
 

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<xs:schema version="1.0" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+	<xs:element name="skill_boosters">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="skill_booster" type="SkillBoosterTemplate" minOccurs="0" maxOccurs="unbounded" />
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="SkillBoosterTemplate">
+		<xs:attribute name="id" type="xs:int" use="required" />
+		<xs:attribute name="skill_id" type="xs:int" use="required" />
+		<xs:attribute name="skill_name" type="xs:string" use="required" />
+		<xs:attribute name="base_stat" type="SkillBoosterStat" use="required" />
+		<xs:attribute name="min_stat" type="xs:int" default="0" />
+		<xs:attribute name="step_stat" type="xs:int" default="1" />
+		<xs:attribute name="application_type" type="SkillBoosterApplicationType" use="required" />
+		<xs:attribute name="application_effect" type="SkillBoosterEffectType" use="required" />
+		<xs:attribute name="effect_value" type="xs:int" default="0" />
+		<xs:attribute name="max_effect_value" type="xs:int" default="0" />
+	</xs:complexType>
+	<xs:simpleType name="SkillBoosterStat">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="PHY_ATTACK" />
+			<xs:enumeration value="MAGICAL_SKILL_BOOST" />
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="SkillBoosterApplicationType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="ADD" />
+			<xs:enumeration value="SUBTRACT" />
+			<xs:enumeration value="CHANGE" />
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="SkillBoosterEffectType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="SKILL_ATK_INSTANT" />
+			<xs:enumeration value="DASH_ATK" />
+			<xs:enumeration value="SPELL_ATK_INSTANT" />
+			<xs:enumeration value="SPELL_ATK_DRAIN_INSTANT" />
+			<xs:enumeration value="PROC_ATK_INSTANT" />
+			<xs:enumeration value="PROC_HEAL_INSTANT" />
+			<xs:enumeration value="DELAY_TIME" />
+			<xs:enumeration value="EFFECT1_REMAIN" />
+			<xs:enumeration value="EFFECT2_REMAIN" />
+			<xs:enumeration value="EFFECT1_COND_PROB" />
+			<xs:enumeration value="EFFECT3_COND_PROB" />
+			<xs:enumeration value="EFFECT4_COND_PROB" />
+			<xs:enumeration value="FIRST_TARGET_DISTANCE" />
+			<xs:enumeration value="TARGET_MAX_COUNT" />
+			<xs:enumeration value="TARGET_RANGE_OPT2" />
+			<xs:enumeration value="SELF_CHAIN_COUNT" />
+			<xs:enumeration value="SYSTEM_FIRE_FX_1" />
+			<xs:enumeration value="SYSTEM_FIRE_FX_2" />
+		</xs:restriction>
+	</xs:simpleType>
+</xs:schema>

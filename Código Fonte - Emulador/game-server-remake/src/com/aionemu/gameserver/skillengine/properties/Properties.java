@@ -70,6 +70,9 @@ public class Properties {
 	@XmlAttribute(name = "ineffective_range")
 	protected int ineffectiveRange;
 
+	@XmlAttribute(name = "target_valid_hppercent")
+	protected int targetValidHpPercent;
+
 	public boolean validate(Skill skill, CastState castState) {
 		if (firstTarget != null) {
 			if (!FirstTargetProperty.set(skill, this)) {
@@ -116,7 +119,12 @@ public class Properties {
 			return result;
 		if (!TargetRaceProperty.set(result, skillTemplate))
 			return result;
-		if (targetType != null && !MaxCountProperty.set(this, result))
+		if (targetValidHpPercent > 0) {
+			result.getTargets().removeIf(t -> t.getLifeStats() == null || t.getLifeStats().getHpPercentage() > targetValidHpPercent);
+			if (result.getTargets().isEmpty())
+				return result;
+		}
+		if (targetType != null && !MaxCountProperty.set(this, result, effector, skillTemplate.getSkillId()))
 			return result;
 		result.valid = true;
 		return result;
@@ -193,6 +201,10 @@ public class Properties {
 
 	public int getEffectiveWidth() {
 		return effectiveWidth;
+	}
+
+	public int getTargetValidHpPercent() {
+		return targetValidHpPercent;
 	}
 
 	public static class ValidationResult {

@@ -74,6 +74,9 @@ public class StaticData {
 	@XmlElement(name = "skill_data")
 	public SkillData skillData;
 
+	@XmlElement(name = "skill_boosters")
+	public SkillBoosterData skillBoosterData;
+
 	@XmlElement(name = "motion_times")
 	public MotionData motionData;
 
@@ -339,6 +342,8 @@ public class StaticData {
 		log.info("Loaded " + teleporterData.size() + " npc teleporter templates");
 		log.info("Loaded " + teleLocationData.size() + " teleport locations");
 		log.info("Loaded " + skillData.size() + " skill templates");
+		if (skillBoosterData != null)
+			log.info("Loaded " + skillBoosterData.size() + " skill booster rules");
 		log.info("Loaded " + skillChargeData.size() + " skill charge entries");
 		log.info("Loaded " + motionData.size() + " motion times");
 		log.info("Loaded " + skillTreeData.size() + " skill learn entries");
