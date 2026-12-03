@@ -4,6 +4,7 @@ import com.aionemu.gameserver.model.stats.container.StatEnum;
 import com.aionemu.gameserver.model.templates.item.enums.ItemGroup;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentSkipListMap;
 import java.util.concurrent.Future;
 import java.util.concurrent.atomic.AtomicBoolean;
 
@@ -88,7 +89,7 @@ public class Effect implements StatOwner {
 	 */
 	private int effectHate;
 
-	private final Map<Integer, EffectTemplate> successEffects = new ConcurrentHashMap<>();
+	private final Map<Integer, EffectTemplate> successEffects = new ConcurrentSkipListMap<>();
 
 	private int carvedSignet = 0;
 
@@ -563,6 +564,8 @@ public class Effect implements StatOwner {
 	public void applyEffect() {
 		if (successEffects.isEmpty()) {
 			broadcastHate();
+			if (effected != null && (effectResult == EffectResult.RESIST || effectResult == EffectResult.DODGE))
+				effected.getObserveController().notifyAttackedObservers(effector, getSkillId(), getAttackStatus());
 			return;
 		}
 
@@ -768,6 +771,10 @@ public class Effect implements StatOwner {
 		return skillTemplate.getPvpDamage();
 	}
 
+	public int getPveDamage() {
+		return skillTemplate.getPveDamage();
+	}
+
 	public ItemTemplate getItemTemplate() {
 		return skill == null ? null : skill.getItemTemplate();
 	}
@@ -863,7 +870,7 @@ public class Effect implements StatOwner {
 			if (isEffectorPlayer) {
 				duration = applyCumulativeResistDurationMultiplier(duration, effectedPlayer);
 			}
-			if (skillTemplate.getPvpDuration() != 0 && !effector.equals(effected)) {
+			if (skillTemplate.getPvpDuration() != 0 && effector.isPvpTarget(effected)) {
 				duration = duration * skillTemplate.getPvpDuration() / 100;
 			}
 		}
@@ -900,6 +907,11 @@ public class Effect implements StatOwner {
 		for (EffectTemplate et : successEffects.values()) {
 			long effectDuration = et.getDuration2() + ((long) et.getDuration1()) * getSkillLevel(); // some event skills would produce an int overflow
 			if (effectDuration > 0) {
+				int boosterRemainMs = SkillBoosterService.getDurationBonusMs(effector, skillTemplate.getSkillId(), et.getPosition());
+				if (boosterRemainMs == 0 && et.getPosition() == 1 && successEffects.containsKey(2))
+					boosterRemainMs = SkillBoosterService.getDurationBonusMs(effector, skillTemplate.getSkillId(), 2);
+				if (boosterRemainMs > 0)
+					effectDuration += boosterRemainMs;
 				if (et.getRandomTime() > 0)
 					effectDuration -= Rnd.get(0, et.getRandomTime());
 				return effectDuration;
@@ -1037,7 +1049,8 @@ public class Effect implements StatOwner {
 		boolean hasStatModifiers = false;
 		for (EffectTemplate template : successEffects.values()) {
 			template.endEffect(this);
-			if (!hasStatModifiers && (template.getChange() != null && !template.getChange().isEmpty() || template instanceof AbstractAbsoluteStatEffect))
+			if (!hasStatModifiers && (template.getChange() != null && !template.getChange().isEmpty()
+				|| template instanceof AbstractAbsoluteStatEffect || template instanceof StatSynergyEffect))
 				hasStatModifiers = true;
 		}
 		if (hasStatModifiers)

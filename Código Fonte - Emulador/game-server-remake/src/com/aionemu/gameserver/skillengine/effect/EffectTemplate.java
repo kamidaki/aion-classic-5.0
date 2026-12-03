@@ -96,6 +96,16 @@ public abstract class EffectTemplate {
 	protected int maxDamageChance;
 	@XmlAttribute(name = "max_damage_delta")
 	protected int maxDamageDelta;
+	@XmlAttribute(name = "enchant_add_dmg")
+	protected int enchantAddDmg;
+
+	public int getEnchantAddDmg() {
+		return enchantAddDmg;
+	}
+
+	public HitType getHitType() {
+		return hitType;
+	}
 
 	/**
 	 * @return the value

@@ -22,6 +22,10 @@
 			<xs:element name="motion" type="Motion" minOccurs="0" maxOccurs="1" />
 		</xs:sequence>
 		<xs:attribute name="counter_skill" type="xs:string" />
+		<xs:attribute name="counter_time" type="xs:int" />
+		<xs:attribute name="glide_only" type="xs:boolean" default="false" />
+		<xs:attribute name="ultra_skill" type="xs:boolean" default="false" />
+		<xs:attribute name="ultra_damage_boost" type="xs:int" />
 		<xs:attribute name="penalty_skill_id" type="skillId" />
 		<xs:attribute name="penalty_skill_send_msg" type="xs:boolean" default="false"/>
 		<xs:attribute name="skill_id" type="skillId" use="required" />
@@ -53,6 +57,7 @@
 		<xs:attribute name="cooldown_delta_lv" type="xs:int" default="0" />
 		<xs:attribute name="skill_category" type="skillCategory" default="NONE" />
 		<xs:attribute name="pvp_damage" type="xs:int" />
+		<xs:attribute name="pve_damage" type="xs:int" />
 		<xs:attribute name="pvp_duration" type="xs:int" />
 		<xs:attribute name="chain_skill_prob" type="xs:int" default="100" />
 		<xs:attribute name="cancel_rate" type="xs:int" default="0" />
@@ -253,6 +258,9 @@
 				<xs:element name="alwaysnoresist" type="AlwaysNoResistEffect" />
 				<xs:element name="utility" type="UtilityEffect" />
 				<xs:element name="blending" type="BlendingEffect" />
+				<xs:element name="blinkatk" type="BlinkAtkEffect" />
+				<xs:element name="mpatkdraininstant" type="MpAtkDrainInstantEffect" />
+				<xs:element name="procmpatkdraininstant" type="ProcMpAtkDrainInstantEffect" />
 			</xs:choice>
 		</xs:sequence>
 	</xs:complexType>
@@ -274,6 +282,7 @@
 		<xs:attribute default="NONE" name="direction" type="Directions" />
 		<xs:attribute name="target_species" type="TargetSpeciesAttribute" />
 		<xs:attribute name="ineffective_range" type="xs:int" />
+		<xs:attribute name="target_valid_hppercent" type="xs:int" />
 	</xs:complexType>
 	<xs:complexType name="Actions">
 		<xs:sequence minOccurs="0" maxOccurs="unbounded">
@@ -343,6 +352,7 @@
 		<xs:attribute name="skill_efficiency" type="xs:int" />
 		<xs:attribute name="max_damage_chance" type="xs:int" />
 		<xs:attribute name="max_damage_delta" type="xs:int" />
+		<xs:attribute name="enchant_add_dmg" type="xs:int" />
 	</xs:complexType>
 	<xs:complexType name="Property" abstract="true" />
 	<xs:complexType name="ActionModifier" abstract="true">
@@ -1090,6 +1100,8 @@
 		<xs:complexContent>
 			<xs:extension base="Effect">
 				<xs:attribute name="skill_id" type="xs:int" />
+				<xs:attribute name="prob" type="xs:int" default="100" />
+				<xs:attribute name="prob_permille" type="xs:int" default="-1" />
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
@@ -1686,6 +1698,26 @@
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
+	<xs:complexType name="BlinkAtkEffect">
+		<xs:complexContent>
+			<xs:extension base="Effect">
+				<xs:attribute name="distance" type="xs:float" />
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="MpAtkDrainInstantEffect">
+		<xs:complexContent>
+			<xs:extension base="Effect">
+				<xs:attribute name="percent" type="xs:boolean" default="false" />
+				<xs:attribute name="mp_percent" type="xs:int" default="100" />
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="ProcMpAtkDrainInstantEffect">
+		<xs:complexContent>
+			<xs:extension base="MpAtkDrainInstantEffect" />
+		</xs:complexContent>
+	</xs:complexType>
 	<!-- MISC -->
 	<xs:simpleType name="TransformType">
 		<xs:restriction base="xs:string">
@@ -1892,6 +1924,10 @@
 			<xs:enumeration value="BACKATK" />
 			<xs:enumeration value="DODGEHIT" />
 			<xs:enumeration value="PARRYHIT" />
+			<xs:enumeration value="BLOCKHIT" />
+			<xs:enumeration value="RESISTHIT" />
+			<xs:enumeration value="BLOCK_OR_RESIST" />
+			<xs:enumeration value="PARRY_OR_RESIST" />
 			<xs:enumeration value="CRITICAL" />
 		</xs:restriction>
 	</xs:simpleType>
@@ -2161,6 +2197,10 @@
 			<xs:enumeration value="WEAPONSTATUP" />
 			<xs:enumeration value="WEAPONDUAL" />
 			<xs:enumeration value="WEAPONMASTERY" />
+			<xs:enumeration value="BLENDING" />
+			<xs:enumeration value="BLINKATK" />
+			<xs:enumeration value="MPATKDRAININSTANT" />
+			<xs:enumeration value="PROCMPATKDRAININSTANT" />
 			<xs:enumeration value="XPBOOST" />
 		</xs:restriction>
 	</xs:simpleType>
