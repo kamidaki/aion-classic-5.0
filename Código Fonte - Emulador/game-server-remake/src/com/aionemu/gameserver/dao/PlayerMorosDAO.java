@@ -34,6 +34,14 @@ public final class PlayerMorosDAO {
 		"    REFERENCES `players` (`id`) ON DELETE CASCADE ON UPDATE CASCADE" +
 		") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;";
 
+	private static final String CREATE_TABLE_SQLITE = "CREATE TABLE IF NOT EXISTS player_moros (" +
+		"  player_id INTEGER NOT NULL," +
+		"  level INTEGER NOT NULL DEFAULT 1," +
+		"  points INTEGER NOT NULL DEFAULT 0," +
+		"  restore_times TEXT NOT NULL DEFAULT ''," +
+		"  PRIMARY KEY (player_id)" +
+		")";
+
 	private static volatile boolean tableChecked = false;
 
 	private PlayerMorosDAO() {
@@ -42,7 +50,8 @@ public final class PlayerMorosDAO {
 	private static void ensureTable(Connection con) {
 		if (!tableChecked) {
 			try (Statement s = con.createStatement()) {
-				s.executeUpdate(CREATE_TABLE);
+				boolean isSqlite = con.getMetaData().getDatabaseProductName().toLowerCase(java.util.Locale.ROOT).contains("sqlite");
+				s.executeUpdate(isSqlite ? CREATE_TABLE_SQLITE : CREATE_TABLE);
 				tableChecked = true;
 			} catch (Exception e) {
 				log.warn("Could not ensure player_moros table: " + e.getMessage());
