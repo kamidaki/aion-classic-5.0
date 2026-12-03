@@ -9,15 +9,21 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  */
 public class SM_RANKING_BADGE extends AionServerPacket {
 
+	private final int badgeId;
 	private final boolean shown;
 
 	public SM_RANKING_BADGE(boolean shown) {
+		this(0, shown);
+	}
+
+	public SM_RANKING_BADGE(int badgeId, boolean shown) {
+		this.badgeId = badgeId;
 		this.shown = shown;
 	}
 
 	@Override
 	protected void writeImpl(AionConnection con) {
-		writeD(0);
+		writeD(badgeId);
 		writeC(shown ? 1 : 0);
 	}
 }

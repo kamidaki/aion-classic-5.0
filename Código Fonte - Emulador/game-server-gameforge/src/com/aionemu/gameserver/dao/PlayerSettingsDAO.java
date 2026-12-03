@@ -135,6 +135,7 @@ public class PlayerSettingsDAO {
 				stmt.execute();
 			}
 		});
+		playerSettings.setPersistentState(PersistentState.UPDATED);
 	}
 
 }

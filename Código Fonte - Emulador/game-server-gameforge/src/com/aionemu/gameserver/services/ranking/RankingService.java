@@ -9,7 +9,9 @@ import org.slf4j.LoggerFactory;
 
 import com.aionemu.gameserver.dao.AbyssRankDAO;
 import com.aionemu.gameserver.dao.AbyssRankDAO.RankingListPlayer;
+import com.aionemu.gameserver.dao.RankingCommentDAO;
 import com.aionemu.gameserver.dataholders.DataManager;
+import com.aionemu.gameserver.dataholders.RankingBadgeData.RankingBadgeTemplate;
 import com.aionemu.gameserver.model.PlayerClass;
 import com.aionemu.gameserver.model.Race;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
@@ -50,6 +52,11 @@ public class RankingService {
 	private volatile int lastUpdateTimestamp;
 
 	private RankingService() {
+		try {
+			rankComments.putAll(RankingCommentDAO.loadAll());
+		} catch (Exception e) {
+			log.warn("Could not preload ranking comments: " + e.getMessage());
+		}
 		refreshRankings();
 	}
 
@@ -237,6 +244,11 @@ public class RankingService {
 			sanitized = sanitized.substring(0, 15);
 		}
 		rankComments.put(player.getObjectId(), sanitized);
+		try {
+			RankingCommentDAO.store(player.getObjectId(), sanitized);
+		} catch (Exception e) {
+			log.warn("Could not persist ranking comment for {}: {}", player.getObjectId(), e.getMessage());
+		}
 		PacketSendUtility.sendPacket(player, new SM_COMBAT_POWER_RANK_COMMENT_RESULT(true, sanitized));
 		return true;
 	}
@@ -245,17 +257,37 @@ public class RankingService {
 		return rankComments.getOrDefault(playerId, "");
 	}
 
+	public int getActiveBadgeId(int playerId) {
+		if (DataManager.RANKING_BADGE_DATA == null)
+			return 0;
+		for (int type : new int[] { 1000, 1001, 1002, 1003 }) {
+			RankingEntry entry = getEntry(type, playerId);
+			if (entry != null) {
+				RankingBadgeTemplate badge = DataManager.RANKING_BADGE_DATA.resolveBadgeForRank(type, entry.rank());
+				if (badge != null)
+					return badge.getId();
+			}
+		}
+		return 0;
+	}
+
 	public SM_LEGION_HOUSING_NOTICE buildBadgeListPacket(int playerId) {
 		List<BadgeEntry> badges = new ArrayList<>();
 		int activeBadgeId = 0;
-		for (int type : new int[] { 1000, 1001, 1002, 1003 }) {
-			RankingEntry entry = getEntry(type, playerId);
-			if (entry != null && entry.rank() > 0 && entry.rank() <= 10) {
-				int badgeId = type * 100 + entry.rank();
+		if (DataManager.RANKING_BADGE_DATA != null) {
+			int nowSec = (int) (System.currentTimeMillis() / 1000L);
+			for (int type : new int[] { 1000, 1001, 1002, 1003 }) {
+				RankingEntry entry = getEntry(type, playerId);
+				if (entry == null)
+					continue;
+				RankingBadgeTemplate badge = DataManager.RANKING_BADGE_DATA.resolveBadgeForRank(type, entry.rank());
+				if (badge == null)
+					continue;
 				if (activeBadgeId == 0) {
-					activeBadgeId = badgeId;
+					activeBadgeId = badge.getId();
 				}
-				badges.add(new BadgeEntry(badgeId, entry.rank(), 0));
+				int expireEpoch = badge.getExpireTime() > 0 ? nowSec + badge.getExpireTime() : 0;
+				badges.add(new BadgeEntry(badge.getId(), badge.getRankId(), expireEpoch));
 			}
 		}
 		return new SM_LEGION_HOUSING_NOTICE(activeBadgeId, badges);

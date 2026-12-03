@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+	<!-- Canonical Classic 5.0 ranking badges imported from world/client_ranking_badge.xml -->
+	<xs:element name="ranking_badges">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="badge" minOccurs="0" maxOccurs="unbounded">
+					<xs:complexType>
+						<xs:attribute name="id" type="xs:positiveInteger" use="required"/>
+						<xs:attribute name="name" type="xs:string" use="required"/>
+						<xs:attribute name="rank_id" type="xs:int" use="required"/>
+						<xs:attribute name="badge_tier" type="xs:nonNegativeInteger" use="required"/>
+						<xs:attribute name="expire_time" type="xs:int" use="required"/>
+						<xs:attribute name="preset" type="xs:string" use="optional"/>
+						<xs:attribute name="realtime_tier_value" type="xs:int" use="optional"/>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>
