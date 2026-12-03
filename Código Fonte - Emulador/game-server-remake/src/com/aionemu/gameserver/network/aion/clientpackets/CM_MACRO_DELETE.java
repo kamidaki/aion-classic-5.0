@@ -2,6 +2,8 @@ package com.aionemu.gameserver.network.aion.clientpackets;
 
 import java.util.Set;
 
+import com.aionemu.gameserver.model.gameobjects.player.Macros;
+import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
 import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_MACRO_RESULT;
@@ -36,7 +38,10 @@ public class CM_MACRO_DELETE extends AionClientPacket {
 
 	@Override
 	protected void runImpl() {
-		PlayerService.removeMacro(getConnection().getActivePlayer(), macroPosition);
+		Player player = getConnection().getActivePlayer();
+		if (player == null || macroPosition < 1 || macroPosition > Macros.MAX_SLOTS)
+			return;
+		PlayerService.removeMacro(player, macroPosition);
 		sendPacket(SM_MACRO_RESULT.SM_MACRO_DELETED);
 	}
 }

@@ -69,7 +69,13 @@ public class PlayerMacrosDAO {
 			stmt.setInt(1, playerId);
 			try (ResultSet rset = stmt.executeQuery()) {
 				while (rset.next()) {
-					macros.add(rset.getInt("order"), rset.getString("macro"));
+					int order = rset.getInt("order");
+					String xml = rset.getString("macro");
+					try {
+						macros.add(order, xml);
+					} catch (IllegalArgumentException e) {
+						log.warn("Skipping invalid macro row for player {} (order={}): {}", playerId, order, e.getMessage());
+					}
 				}
 			}
 		} catch (Exception e) {
