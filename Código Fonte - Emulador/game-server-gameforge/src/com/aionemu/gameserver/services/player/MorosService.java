@@ -125,9 +125,12 @@ public final class MorosService {
 			long records = totalUnits(items); // um registro por unidade gravada, não por pilha
 			for (Map.Entry<Integer, Long> entry : items.entrySet()) {
 				Item item = inventory.getItemByObjId(entry.getKey());
-				basePoints += data.getPoint(item.getItemId()) * entry.getValue();
-				if (!inventory.decreaseByObjectId(entry.getKey(), entry.getValue(), ItemUpdateType.DEC_MOROS_RECORD))
-					log.error("Moreth: item {} x{} de {} sumiu depois da conferência", entry.getKey(), entry.getValue(), player.getName());
+				long count = entry.getValue();
+				if (item == null || count <= 0)
+					continue;
+				basePoints = Math.addExact(basePoints, Math.multiplyExact((long) data.getPoint(item.getItemId()), count));
+				if (!inventory.decreaseByObjectId(entry.getKey(), count, ItemUpdateType.DEC_MOROS_RECORD))
+					log.error("Moreth: item {} x{} de {} sumiu depois da conferência", entry.getKey(), count, player.getName());
 			}
 			int oldLevel = moros.getLevel();
 			long gained = basePoints * data.getLevel(oldLevel).getRate() / 100;
@@ -152,20 +155,26 @@ public final class MorosService {
 	 * @return 0 se a gravação pode ser feita, ou a mensagem de recusa
 	 */
 	private static int check(Player player, PlayerMoros moros, Map<Integer, Long> items) {
+		if (items == null || items.isEmpty())
+			return MSG_RECORD_FAIL;
 		if (player.getLevel() < MIN_PLAYER_LEVEL)
 			return MSG_RESTRICT;
 		if (!player.isOnline() || !player.isSpawned() || player.isDead() || player.isTrading() || player.hasStore() || GameServer.isShuttingDownSoon())
 			return MSG_RECORD_CAN_NOT;
 		if (moros.getLevel() >= DataManager.MOROS_DATA.getMaxLevel())
 			return MSG_UNRECORDABLE_POINT;
-		if (totalUnits(items) > moros.getRecords(MAX_RECORDS))
+		long units = totalUnits(items);
+		if (units <= 0 || units > moros.getRecords(MAX_RECORDS))
 			return MSG_UNRECORDABLE_COUNT;
 		Storage inventory = player.getInventory();
 		for (Map.Entry<Integer, Long> entry : items.entrySet()) {
+			Long requestedCount = entry.getValue();
+			if (requestedCount == null || requestedCount <= 0)
+				return MSG_RECORD_FAIL;
 			Item item = inventory.getItemByObjId(entry.getKey());
 			if (item == null)
 				return player.getEquipment().getEquippedItemByObjId(entry.getKey()) != null ? MSG_EQUIPPED_ITEM : MSG_RECORD_FAIL;
-			if (item.getItemCount() < entry.getValue())
+			if (item.getItemCount() < requestedCount)
 				return MSG_RECORD_FAIL;
 			if (DataManager.MOROS_DATA.getPoint(item.getItemId()) <= 0)
 				return MSG_UNRECORDABLE_ITEM;
@@ -178,10 +187,22 @@ public final class MorosService {
 	}
 
 	/**
-	 * @return quantas unidades o pedido grava, que é quantos registros ele gasta
+	 * @return quantas unidades o pedido grava, que é quantos registros ele gasta (-1 em overflow ou valor inválido)
 	 */
 	static long totalUnits(Map<Integer, Long> items) {
-		return items.values().stream().mapToLong(Long::longValue).sum();
+		if (items == null || items.isEmpty())
+			return 0;
+		long total = 0;
+		for (Long count : items.values()) {
+			if (count == null || count <= 0)
+				return -1;
+			try {
+				total = Math.addExact(total, count);
+			} catch (ArithmeticException e) {
+				return Long.MAX_VALUE;
+			}
+		}
+		return total;
 	}
 
 	/**
