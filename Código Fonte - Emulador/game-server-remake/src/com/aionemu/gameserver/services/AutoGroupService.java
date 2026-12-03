@@ -202,11 +202,11 @@ public class AutoGroupService {
 	}
 
 	public boolean isSearching(Player player, int maskId) {
-		return getSearchEntry(player.getObjectId(), lookingParties.get(maskId)) != null;
+		return player != null && getSearchEntry(player.getObjectId(), lookingParties.get(maskId)) != null;
 	}
 
 	private LookingForParty getSearchEntry(Player player, int maskId) {
-		return getSearchEntry(player.getObjectId(), lookingParties.get(maskId));
+		return player == null ? null : getSearchEntry(player.getObjectId(), lookingParties.get(maskId));
 	}
 
 	private LookingForParty getSearchEntry(int playerObjectId, List<LookingForParty> parties) {
@@ -250,6 +250,8 @@ public class AutoGroupService {
 
 	private void removeSearchEntry(LookingForParty lfp) {
 		List<LookingForParty> lfps = lookingParties.get(lfp.getMaskId());
+		if (lfps == null)
+			return;
 		synchronized (lfps) {
 			lfps.remove(lfp);
 		}
@@ -304,14 +306,18 @@ public class AutoGroupService {
 	}
 
 	public void cancelRegistration(Player player, int maskId) {
+		if (player == null)
+			return;
 		cancelRegistration(getSearchEntry(player, maskId), player, maskId);
 	}
 
 	public void cancelRegistration(LookingForParty lfp, Player player, int maskId) {
+		if (player == null)
+			return;
 		int objectId = player.getObjectId();
 		if (lfp != null) {
 			if (lfp.isLeader(objectId)) {
-				lookingParties.get(maskId).remove(lfp);
+				removeSearchEntry(lfp);
 				penaliseParty(lfp);
 				lfp.getMembers().keySet().forEach(id -> AutoGroupUtility.sendWindowToPlayerIfOnline(id, maskId, 2));
 			} else {

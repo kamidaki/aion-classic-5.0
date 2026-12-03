@@ -53,13 +53,18 @@ public class SM_INSTANCE_INFO extends AionServerPacket {
 				if (cooltime == null)
 					continue;
 				PortalCooldown cooldown = player.getPortalCooldownList().getPortalCooldown(worldId);
-				// 5.0 Classic entry: exactly 22 bytes (5 ints + 1 short)
+				// 5.0 Classic entry (Game.dll 0x18077CAF0..0x18077CB1D): exactly 22 bytes
+				// [D id][D 0][D remSec][H enterCount][H extraEnterCount][H 0][D 0]
+				int remSec = cooldown == null ? 0
+					: (int) Math.min(Integer.MAX_VALUE, Math.max(0L, (cooldown.getReuseTime() - System.currentTimeMillis()) / 1000L));
+				int enterCount = cooldown == null ? 0 : Math.max(0, Math.min(0xFFFF, cooldown.getEnterCount()));
 				writeD(cooltime.getId());
 				writeD(0);
-				writeD(cooldown == null ? 0 : (int) (cooldown.getReuseTime() - System.currentTimeMillis()) / 1000);
-				writeD(cooldown == null ? 0 : cooldown.getEnterCount());
-				writeD(0);
+				writeD(remSec);
+				writeH(enterCount);
 				writeH(0);
+				writeH(0);
+				writeD(0);
 			}
 			writeS(player.getName());
 		}
