@@ -11,7 +11,7 @@ Este diretório contém o código-fonte Java 25 LTS do **GameServer GameForge**,
 | **Identificador (GSID)** | `1` |
 | **Porta de Jogo (TCP)** | `7777` |
 | **Porta de Telemetria / Gestão** | `2130` |
-| **Schema de Banco de Dados** | `aionclassic_gs` (`60` tabelas base em `sql/aion_gs.sql` + tabelas auxiliares de `daeva_pass.sql`, `aionlook_shop.sql` e `DatabaseSchemaService`) |
+| **Schema de Banco de Dados** | `aionclassic_gs` (`68` tabelas base em `sql/aion_gs.sql` + `13` scripts de migração/rollback + espelho SQLite HA com `80` tabelas) |
 | **Diretório de Distribuição** | `Emulador - Produto Final/GameServer-GameForge` |
 | **Alocação de Memória JVM** | `-Xms1G -Xmx4G` |
 
@@ -78,7 +78,12 @@ Este diretório contém o código-fonte Java 25 LTS do **GameServer GameForge**,
 - **Lojas, Diálogos, Teleportes e Portais**: paridade 100% de lojas (`1.015/1.015` trade lists, 0 ausentes/divergentes, `166/166` trade-in, `13/13` purchase) e remoção integral de referências quebradas a mapas removidos em `teleport_location.xml`, `npc_teleporter.xml`, `portal_loc.xml` e `portal_template2.xml`.
 - **Missões (6.124 Quests Classic 5.0)**: sincronização de níveis/repetições/AP/recompensas/coletas em `quest_data.xml`, reparo de 23 referências 4.8 em Aturam/Rentus e 512 referências em `work_order.xml`, adição de 32 missões Returning Daeva (`returning_daeva.xml`) + 4 eventos, implementação de 15 novos handlers Java (Returning Daeva, troca de armaduras Memories e `9615`) e correção dos 7 stubs de Steel Rake (`registerOnGetItem`).
 - **Instâncias Classic 5.0**: reconstrução de `instance_cooltimes.xml` com as 94 entradas oficiais EU GameForge (removendo 32 legados 4.8 e corrigindo 38 IDs deslocados/ausentes), saneamento de `instance_exit.xml` (corrigidos `300540000` e `300800000` + 57 saídas adicionadas), sincronização de `world_maps.xml`/`auto_group.xml` (`TIARKH_LAB` sem colisão), null-safety em `SM_INSTANCE_INFO`/`InstanceCooltimeData` e **+32 novos handlers `@InstanceID`** (`83` handlers registrados, 0 duplicatas).
-- **Grupo, Aliança e Liga (Validado contra PCAP Oficial 5.0)**: correção da corrupção de +43 bytes em `SM_ALLIANCE_MEMBER_INFO` (`JOIN` e `ENTER_OFFLINE`), adição do 7º grau `Divinity` + `0x00` no bloco de Liga de `SM_ALLIANCE_INFO`, sincronização completa de HP/MP/FP/MaxStats em `PlayerLifeStats`, autorização e null-safety em comandos/eventos/reconexão/saída e suíte JUnit 5 `GroupAllianceLeagueWireTest` (205/205 testes ativos aprovados; boot frio em 33s com **0 `ERROR` e 0 `WARN`**).
+- **Grupo, Aliança e Liga (Validado contra PCAP Oficial 5.0)**: correção da corrupção de +43 bytes em `SM_ALLIANCE_MEMBER_INFO` (`JOIN` e `ENTER_OFFLINE`), correção dos 3 bugs de wire da Liga em `SM_ALLIANCE_INFO` (`+0x47 leagueId`, bloco de loot 40B sem `0x00` extra, remoção do `worldId` extra por aliança), sincronização completa de HP/MP/FP/MaxStats em `PlayerLifeStats`, autorização e null-safety em comandos/eventos/reconexão/saída e suíte JUnit 5 `GroupAllianceLeagueWireTest`.
+
+### 3.10. Auditoria Completa de Skills (15 Classes) e das 17 Funções do Main Menu Classic 5.0
+- **Skills & Combate (`12.532` templates, `153` Skill Boosters, `500` Motion Times):** paridade completa de todas as 15 classes do Classic 5.0 (incluindo Executioner, Brawler, Luminess, Soul Reaper e Bard), `skill_boosters.xml/.xsd` e handlers Java validados por testes dedicados.
+- **17 Funções do Main Menu 5.0:** implementação e correção ponta a ponta de `Rank/Competition`, `Reassign`, `Moreth`, `Book of Legends`, `Instance Queue Info`, `Siel's Anvil`, `Manastone/Godstone Removal`, `Altar of Transcendence`, `Abyss Ranking`, `Ranking`, `Combat Talent`, `Legion` (árvores 3×20×5 + `CM_LEGION_OPEN_BUFF` 16B + 6 marcos de doação), `Find Legion` (bloqueio cross-faction), `Alliance`, `League`, `Macro` (12 slots / 512 chars) e `Login Reward Event` (71 eventos oficiais, `S 0x01AA` 34B/entrada e opcode `C 0x0235`).
+- **Validação de Boot Ao Vivo (Zero-ERROR / Zero-WARN):** correção da colisão `@XmlType` no `JAXBContext` global do `StaticData` (`LegionDonationData$Reward` vs `SielHammerTable$Reward`), validação completa do `static_data.xml` contra `static_data.xsd` (`5.9s`), suíte JUnit 5 (`251` testes ativos aprovados) e inicialização ao vivo validada em **33s** com **0 `ERROR` e 0 `WARN`**.
 
 
 
