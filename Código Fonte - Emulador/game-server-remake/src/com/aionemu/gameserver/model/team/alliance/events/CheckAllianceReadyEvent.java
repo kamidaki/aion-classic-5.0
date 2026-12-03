@@ -24,21 +24,33 @@ public class CheckAllianceReadyEvent extends AlwaysTrueTeamEvent {
 
 	@Override
 	public void handleEvent() {
+		if (alliance == null || player == null || eventCode == null)
+			return;
 		int readyStatus = alliance.getAllianceReadyStatus();
 		switch (eventCode) {
 			case ALLIANCE_CHECKREADY_CANCEL:
+				if (!alliance.isSomeCaptain(player))
+					return;
 				readyStatus = 0;
 				break;
 			case ALLIANCE_CHECKREADY_START:
-				readyStatus = alliance.getOnlineMembers().size() - 1;
+				if (!alliance.isSomeCaptain(player))
+					return;
+				readyStatus = Math.max(0, alliance.getOnlineMembers().size() - 1);
 				break;
 			case ALLIANCE_CHECKREADY_AUTOCANCEL:
+				if (!alliance.isSomeCaptain(player))
+					return;
 				readyStatus = 0;
 				break;
 			case ALLIANCE_CHECKREADY_READY:
 			case ALLIANCE_CHECKREADY_NOTREADY:
-				readyStatus -= 1;
+				if (readyStatus <= 0)
+					return;
+				readyStatus = Math.max(0, readyStatus - 1);
 				break;
+			default:
+				return;
 		}
 		alliance.setAllianceReadyStatus(readyStatus);
 		alliance.forEach(member -> {
