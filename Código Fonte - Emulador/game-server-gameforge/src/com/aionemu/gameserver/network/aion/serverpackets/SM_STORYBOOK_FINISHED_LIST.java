@@ -1,25 +1,40 @@
 package com.aionemu.gameserver.network.aion.serverpackets;
 
+import java.util.Collection;
+import java.util.Collections;
+import java.util.List;
+
 import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.AionServerPacket;
 
 /**
- * 0x14C (S_USER_STORY_BOOK_FINISHED_LIST_LOAD), livros completos do Book of Legends, no login antes do 0x14D: [D jogador][H n] e n entradas.
+ * 0x14C (S_USER_STORY_BOOK_FINISHED_LIST_LOAD), livros completos do Book of Legends, no login antes do 0x14D.
  * <p>
- * As 54 amostras das capturas oficiais têm n = 0: nenhum personagem capturado completou um livro, então o formato da entrada não é conhecido e o
- * pacote sai sempre vazio. O livro completo continua valendo no servidor (recompensa aplicada, registro recusado com STR_MSG_STORYBOOK_ALREADY_FINISH).
+ * Layout verificado no Game.dll (0x1808CB1B0..0x1808CB21E, REA ev_e62f8d76):
+ * [D playerObjectId][H count] + count * 9 bytes ([D playerObjectId][D storybookId][C 1]).
  */
 public class SM_STORYBOOK_FINISHED_LIST extends AionServerPacket {
 
 	private final int playerObjectId;
+	private final List<Integer> finishedStorybookIds;
 
 	public SM_STORYBOOK_FINISHED_LIST(int playerObjectId) {
+		this(playerObjectId, Collections.emptyList());
+	}
+
+	public SM_STORYBOOK_FINISHED_LIST(int playerObjectId, Collection<Integer> finishedStorybookIds) {
 		this.playerObjectId = playerObjectId;
+		this.finishedStorybookIds = finishedStorybookIds == null ? Collections.emptyList() : List.copyOf(finishedStorybookIds);
 	}
 
 	@Override
 	protected void writeImpl(AionConnection con) {
 		writeD(playerObjectId);
-		writeH(0);
+		writeH(finishedStorybookIds.size());
+		for (int storybookId : finishedStorybookIds) {
+			writeD(playerObjectId);
+			writeD(storybookId);
+			writeC(1);
+		}
 	}
 }
