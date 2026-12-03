@@ -94,7 +94,9 @@ public class Skill {
 	private boolean chainAlter;
 	private String chainPreCategory;
 	private int hate;
+	private int consumedDp;
 	private volatile DeathObserver firstTargetDieObserver;
+	private volatile Creature firstTargetDieObserverOwner;
 
 	public enum SkillMethod {
 		CAST,
@@ -163,9 +165,17 @@ public class Skill {
 			if (skillMethod == SkillMethod.CAST && chainCategory == null && !player.getChainSkills().getCurrentChainSkill().isAlter())
 				player.getChainSkills().resetChain();
 
-			if (skillTemplate.getCounterSkill() != null) {
-				long time = player.getLastCounterSkill(skillTemplate.getCounterSkill());
-				if ((time + 5000) < System.currentTimeMillis()) {
+			if (!skillTemplate.getCounterSkills().isEmpty()) {
+				long counterWindow = skillTemplate.getCounterTime() > 0 ? skillTemplate.getCounterTime() : 5000L;
+				long now = System.currentTimeMillis();
+				boolean counterReady = false;
+				for (AttackStatus counterStatus : skillTemplate.getCounterSkills()) {
+					if ((player.getLastCounterSkill(counterStatus) + counterWindow) >= now) {
+						counterReady = true;
+						break;
+					}
+				}
+				if (!counterReady) {
 					log.debug("chain skill failed, too late");
 					return false;
 				}
@@ -324,19 +334,22 @@ public class Skill {
 	}
 
 	private void setCooldowns() {
-		int cooldown = effector.getSkillCooldown(skillTemplate);
+		int cooldown = getCooldown();
 		if (cooldown != 0) {
-			if (skillTemplate.getCooldownDeltaLv() != 0)
-				cooldown = cooldown + skillTemplate.getCooldownDeltaLv() * skillLevel;
 			effector.setSkillCoolDown(skillTemplate.getCooldownId(), cooldown * 100 + System.currentTimeMillis());
 		}
 	}
 
 	public int getCooldown() {
 		int cooldown = effector.getSkillCooldown(skillTemplate);
-		if (cooldown != 0)
+		if (cooldown != 0) {
 			if (skillTemplate.getCooldownDeltaLv() != 0)
 				cooldown = cooldown + skillTemplate.getCooldownDeltaLv() * skillLevel;
+			int reduction = SkillBoosterService.getCooldownReductionDeciseconds(effector, skillTemplate.getSkillId());
+			if (reduction > 0)
+				cooldown -= reduction;
+			cooldown = Math.max(0, cooldown);
+		}
 		return cooldown;
 	}
 
@@ -552,7 +565,8 @@ public class Skill {
 			if (effector instanceof Player player)
 				player.setNextSkillUse(System.currentTimeMillis() + GSConfig.MIN_SKILL_CAST_INTERVAL_MILLIS);
 		} else if (skillMethod == SkillMethod.ITEM && castDuration > 0) {
-			PacketSendUtility.broadcastPacketAndReceive(effector, new SM_ITEM_USAGE_ANIMATION(effector.getObjectId(), firstTarget.getObjectId(),
+			PacketSendUtility.broadcastPacketAndReceive(effector, new SM_ITEM_USAGE_ANIMATION(effector.getObjectId(),
+				firstTarget != null ? firstTarget.getObjectId() : effector.getObjectId(),
 				itemObjectId, itemTemplate.getTemplateId(), castDuration, 0, 0));
 		}
 
@@ -564,6 +578,7 @@ public class Skill {
 				return;
 			}
 			firstTargetDieObserver = new DeathObserver(_ -> getEffector().getController().cancelCurrentSkill(null, SM_SYSTEM_MESSAGE.STR_SKILL_TARGET_LOST()));
+			firstTargetDieObserverOwner = firstTarget;
 			firstTarget.getObserveController().attach(firstTargetDieObserver);
 		}
 
@@ -632,7 +647,7 @@ public class Skill {
 				}
 			}
 
-			if (resistCount == effectedList.size()) {
+			if (!effectedList.isEmpty() && resistCount == effectedList.size()) {
 				blockedChain = true;
 				blockedPenaltySkill = true;
 			}
@@ -656,7 +671,8 @@ public class Skill {
 
 			if (skillTemplate.isStance() && !blockedStance && skillMethod == SkillMethod.CAST)
 				playerEffector.getController().startStance(skillTemplate.getSkillId());
-			if (getMultiCastCount() > 0)
+			// Only skip re-setting cooldown during multicast if the initial cast's cooldown is still active
+			if (getMultiCastCount() > 0 && playerEffector.getSkillCoolDown(skillTemplate.getCooldownId()) > System.currentTimeMillis())
 				setCooldowns = false;
 
 			// Check Chain Skill Trigger Rate, only for chain skills and only for player
@@ -735,8 +751,13 @@ public class Skill {
 	}
 
 	private void removeObservers() {
-		if (firstTargetDieObserver != null)
-			firstTarget.getObserveController().removeObserver(firstTargetDieObserver);
+		DeathObserver dieObserver = firstTargetDieObserver;
+		Creature dieObserverOwner = firstTargetDieObserverOwner;
+		if (dieObserver != null && dieObserverOwner != null) {
+			dieObserverOwner.getObserveController().removeObserver(dieObserver);
+			firstTargetDieObserver = null;
+			firstTargetDieObserverOwner = null;
+		}
 		effector.getObserveController().removeObserver(moveListener);
 	}
 
@@ -1117,7 +1138,11 @@ public class Skill {
 	}
 
 	public int getMultiCastCount() {
-		return skillTemplate.isMultiCast() && effector instanceof Player p ? p.getChainSkills().getCurrentChainCount(chainCategory) : 0;
+		if (!(effector instanceof Player p))
+			return 0;
+		boolean multi = skillTemplate.isMultiCast() || (skillTemplate.getChainCondition() != null
+			&& SkillBoosterService.getBonus(p, skillTemplate.getSkillId(), SkillBoosterTemplate.EffectType.SELF_CHAIN_COUNT) > 0);
+		return multi ? p.getChainSkills().getCurrentChainCount(chainCategory) : 0;
 	}
 
 	public long getCastStartTime() {
@@ -1134,6 +1159,14 @@ public class Skill {
 
 	public void setHate(int hate) {
 		this.hate = hate;
+	}
+
+	public int getConsumedDp() {
+		return consumedDp;
+	}
+
+	public void setConsumedDp(int consumedDp) {
+		this.consumedDp = consumedDp;
 	}
 
 	private boolean isMagical() {

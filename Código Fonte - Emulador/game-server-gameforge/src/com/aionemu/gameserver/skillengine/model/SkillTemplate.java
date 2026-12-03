@@ -95,6 +95,8 @@ public class SkillTemplate implements L10n {
 	private boolean penaltySkillSendMsg = false;
 	@XmlAttribute(name = "pvp_damage")
 	private int pvpDamage;
+	@XmlAttribute(name = "pve_damage")
+	private int pveDamage;
 	@XmlAttribute(name = "pvp_duration")
 	private int pvpDuration;
 	@XmlAttribute(name = "chain_skill_prob")
@@ -111,8 +113,17 @@ public class SkillTemplate implements L10n {
 	private int ammoSpeed;
 	@XmlAttribute(name = "conflict_id")
 	private int conflictId;
+	@XmlList
 	@XmlAttribute(name = "counter_skill")
-	private AttackStatus counterSkill = null;
+	private List<AttackStatus> counterSkills;
+	@XmlAttribute(name = "counter_time")
+	private int counterTime;
+	@XmlAttribute(name = "glide_only")
+	private boolean glideOnly = false;
+	@XmlAttribute(name = "ultra_skill")
+	private boolean ultraSkill = false;
+	@XmlAttribute(name = "ultra_damage_boost")
+	private int ultraDamageBoost;
 	@XmlAttribute(name = "noremoveatdie")
 	private boolean noRemoveOnDie = false;
 	@XmlAttribute(name = "no_save_on_logout")
@@ -312,6 +323,10 @@ public class SkillTemplate implements L10n {
 		return pvpDamage;
 	}
 
+	public int getPveDamage() {
+		return pveDamage;
+	}
+
 	public int getPvpDuration() {
 		return pvpDuration;
 	}
@@ -393,7 +408,27 @@ public class SkillTemplate implements L10n {
 	}
 
 	public AttackStatus getCounterSkill() {
-		return counterSkill;
+		return counterSkills != null && !counterSkills.isEmpty() ? counterSkills.get(0) : null;
+	}
+
+	public List<AttackStatus> getCounterSkills() {
+		return counterSkills == null ? List.of() : counterSkills;
+	}
+
+	public int getCounterTime() {
+		return counterTime;
+	}
+
+	public boolean isGlideOnly() {
+		return glideOnly;
+	}
+
+	public boolean isUltraSkill() {
+		return ultraSkill;
+	}
+
+	public int getUltraDamageBoost() {
+		return ultraDamageBoost;
 	}
 
 	public int getAmmoSpeed() {
@@ -482,10 +517,12 @@ public class SkillTemplate implements L10n {
 	}
 
 	public HpCondition getHpCondition() {
-		for (Condition c : startconditions.getConditions())
-			if (c instanceof HpCondition) {
-				return ((HpCondition) c);
-			}
+		if (startconditions != null) {
+			for (Condition c : startconditions.getConditions())
+				if (c instanceof HpCondition) {
+					return ((HpCondition) c);
+				}
+		}
 		return null;
 	}
 
