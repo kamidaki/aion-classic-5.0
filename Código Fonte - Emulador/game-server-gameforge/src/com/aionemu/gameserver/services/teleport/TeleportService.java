@@ -7,6 +7,7 @@ import org.slf4j.LoggerFactory;
 
 import com.lostacademy.nav.NavData;
 
+import com.aionemu.gameserver.configs.administration.AdminConfig;
 import com.aionemu.gameserver.configs.main.SecurityConfig;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.dataholders.PlayerInitialData;
@@ -85,6 +86,10 @@ public class TeleportService {
 		}
 		if (location.getRequiredQuest() != 0 && !player.isCompleteQuest(location.getRequiredQuest())) {
 			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_CANNOT_MOVE_TO_AIRPORT_NEED_FINISH_QUEST());
+			return;
+		}
+		if (location.getMinLevel() > 0 && !player.hasAccess(AdminConfig.INSTANCE_ENTER_ALL) && player.getLevel() < location.getMinLevel()) {
+			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_CANT_INSTANCE_ENTER_LEVEL());
 			return;
 		}
 

@@ -388,11 +388,24 @@ public class SkillTemplate implements L10n {
 		return hasAnyEffect(EffectType.RECALLINSTANT);
 	}
 
+	/**
+	 * Separates private per-skill cooldown keys (delayId == 0 && cooldownId == 0) from shared delayId/cooldownId groups (1..65535),
+	 * preventing cross-namespace collisions when a skillId matches another skill's delayId.
+	 */
+	public static final int PRIVATE_COOLDOWN_ID_OFFSET = 1_000_000;
+
 	public int getCooldownId() {
 		if (delayId > 0) {
 			return delayId;
 		}
-		return (cooldownId > 0) ? cooldownId : skillId;
+		if (cooldownId > 0) {
+			return cooldownId;
+		}
+		return PRIVATE_COOLDOWN_ID_OFFSET + skillId;
+	}
+
+	public int getRawDelayId() {
+		return delayId;
 	}
 
 	public int getDelayId() {

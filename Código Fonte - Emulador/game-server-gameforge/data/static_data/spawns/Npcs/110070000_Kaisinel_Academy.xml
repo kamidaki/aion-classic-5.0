@@ -203,9 +203,6 @@
 			<spot x="552.1608" y="340.1774" z="126.09" h="90"/>
 		</spawn>
 		<!-- Mendia -->
-		<spawn npc_id="800501" respawn_time="295">
-			<spot x="456.6981" y="234.6875" z="126.9716" h="30"/>
-		</spawn>
 		<!-- Chloyl -->
 		<spawn npc_id="800502" respawn_time="295">
 			<spot x="553.6608" y="340.1774" z="126.09" h="0"/>
@@ -223,17 +220,11 @@
 			<spot x="517.0146" y="435.0202" z="130.7615" h="36"/>
 		</spawn>
 		<!-- Eleni -->
-		<spawn npc_id="802437" respawn_time="295">
-			<spot x="499.5055" y="411.488" z="126.7896" h="90"/>
-		</spawn>
 		<!-- Apenas -->
 		<spawn npc_id="802438" respawn_time="295">
 			<spot x="508.7759" y="415.6152" z="126.7896" h="45"/>
 		</spawn>
 		<!-- NPC_802540 -->
-		<spawn npc_id="802540" respawn_time="295">
-			<spot x="494.658" y="409.1099" z="126.7896" h="90"/>
-		</spawn>
 		<!-- NPC_802541 -->
 		<spawn npc_id="802541" respawn_time="295">
 			<spot x="512.7709" y="409.0675" z="126.7896" h="90"/>

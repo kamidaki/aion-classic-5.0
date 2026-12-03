@@ -137,16 +137,16 @@
 		<portal_path loc_id="3001700" />
 	</portal_use>
 	<portal_use npc_id="730286">
-		<portal_path loc_id="6000102" />
+		<portal_path loc_id="6000102" min_level="50" />
 	</portal_use>
 	<portal_use npc_id="730285">
-		<portal_path loc_id="6000102" />
+		<portal_path loc_id="6000102" min_level="50" />
 	</portal_use>
 	<portal_use npc_id="730276">
 		<portal_path loc_id="3001701" />
 	</portal_use>
 	<portal_use npc_id="730317">
-		<portal_path loc_id="4000102" />
+		<portal_path loc_id="4000102" min_level="25" />
 	</portal_use>
 	<portal_use npc_id="700371">
 		<portal_path loc_id="2100408" race="ELYOS" />
@@ -371,37 +371,37 @@
 		<portal_path loc_id="2100406" />
 	</portal_use>
 	<portal_use npc_id="730059">
-		<portal_path loc_id="4000103" race="ELYOS">
+		<portal_path loc_id="4000103" race="ELYOS" min_level="25">
 			<quest_req quest_id="1044" />
 		</portal_path>
 	</portal_use>
 	<portal_use npc_id="730060">
-		<portal_path loc_id="4000104" race="ELYOS">
+		<portal_path loc_id="4000104" race="ELYOS" min_level="25">
 			<quest_req quest_id="1044" />
 		</portal_path>
 	</portal_use>
 	<portal_use npc_id="730061">
-		<portal_path loc_id="4000105" race="ELYOS">
+		<portal_path loc_id="4000105" race="ELYOS" min_level="25">
 			<quest_req quest_id="1044" />
 		</portal_path>
 	</portal_use>
 	<portal_use npc_id="730063">
-		<portal_path loc_id="4000106" race="ASMODIANS">
+		<portal_path loc_id="4000106" race="ASMODIANS" min_level="25">
 			<quest_req quest_id="2042" />
 		</portal_path>
 	</portal_use>
 	<portal_use npc_id="730064">
-		<portal_path loc_id="4000107" race="ASMODIANS">
+		<portal_path loc_id="4000107" race="ASMODIANS" min_level="25">
 			<quest_req quest_id="2042" />
 		</portal_path>
 	</portal_use>
 	<portal_use npc_id="730062">
-		<portal_path loc_id="4000108" race="ASMODIANS">
+		<portal_path loc_id="4000108" race="ASMODIANS" min_level="25">
 			<quest_req quest_id="2042" />
 		</portal_path>
 	</portal_use>
 	<portal_use npc_id="730256">
-		<portal_path loc_id="6000100" race="ELYOS" />
+		<portal_path loc_id="6000100" race="ELYOS" min_level="50" />
 	</portal_use>
 	<portal_use npc_id="730270">
 		<portal_path loc_id="2100507" />
@@ -416,7 +416,7 @@
 		<portal_path loc_id="2100510" />
 	</portal_use>
 	<portal_use npc_id="730260">
-		<portal_path loc_id="6000101" race="ASMODIANS" />
+		<portal_path loc_id="6000101" race="ASMODIANS" min_level="50" />
 	</portal_use>
 	<portal_use npc_id="730271">
 		<portal_path loc_id="2200707" />
@@ -482,10 +482,10 @@
 		<portal_path loc_id="2100605" />
 	</portal_use>
 	<portal_use npc_id="730391">
-		<portal_path loc_id="3002402" />
+		<portal_path loc_id="3002402" min_level="55" />
 	</portal_use>
 	<portal_use npc_id="730392">
-		<portal_path loc_id="3002402" />
+		<portal_path loc_id="3002402" min_level="55" />
 	</portal_use>
 	<portal_use npc_id="730389">
 		<portal_path loc_id="2100703" race="ELYOS" />
@@ -554,22 +554,31 @@
 		<portal_path loc_id="1200109" race="ASMODIANS" />
 	</portal_use>
 	<portal_use npc_id="802001">
-		<portal_path loc_id="8000401" race="ASMODIANS" />
+		<portal_path loc_id="8000401" race="ASMODIANS" min_level="60" />
 	</portal_use>
 	<portal_use npc_id="802792">
-		<portal_path loc_id="8000700" race="ASMODIANS" />
+		<portal_path loc_id="8000700" race="ASMODIANS" min_level="65" />
 	</portal_use>
 	<portal_use npc_id="802953">
-		<portal_path loc_id="8000701" race="ASMODIANS" />
+		<portal_path loc_id="8000701" race="ASMODIANS" min_level="60" />
 	</portal_use>
 	<portal_use npc_id="802791">
-		<portal_path loc_id="8000702" race="ELYOS" />
+		<portal_path loc_id="8000702" race="ELYOS" min_level="65" />
 	</portal_use>
 	<portal_use npc_id="802948">
-		<portal_path loc_id="8000703" race="ELYOS" />
+		<portal_path loc_id="8000703" race="ELYOS" min_level="60" />
 	</portal_use>
 	<portal_use npc_id="802946">
-		<portal_path loc_id="8000704" race="ELYOS" />
+		<portal_path loc_id="8000704" race="ELYOS" min_level="65" />
+	</portal_use>
+		<portal_use npc_id="802951">
+		<portal_path loc_id="8000705" race="ASMODIANS" min_level="65" />
+	</portal_use>
+	<portal_use npc_id="802920">
+		<portal_path loc_id="8000402" race="ELYOS" min_level="60" />
+	</portal_use>
+	<portal_use npc_id="802921">
+		<portal_path loc_id="8000400" race="ASMODIANS" min_level="60" />
 	</portal_use>
 	<portal_dialog npc_id="798378">
 		<portal_path dialog="1012" loc_id="3001000" race="ELYOS" err_group="1182" />
@@ -631,7 +640,7 @@
 		<portal_path dialog="10000" loc_id="3000400" race="ELYOS" />
 	</portal_dialog>
 	<portal_dialog npc_id="730538">
-		<portal_path dialog="10000" loc_id="3002401" />
+		<portal_path dialog="10000" loc_id="3002401" min_level="55" err_level="27" />
 	</portal_dialog>
 	<portal_dialog npc_id="700564">
 		<portal_path dialog="10000" loc_id="3200800" race="ELYOS" />
@@ -797,13 +806,13 @@
 		<portal_path dialog="10000" loc_id="8000400" race="ASMODIANS" min_level="60" kinah="5000" err_level="27" />
 	</portal_dialog>
 	<portal_dialog npc_id="801994" teleport_dialog_id="1011">
-		<portal_path dialog="10000" loc_id="8000402" race="ELYOS" kinah="5000" />
+		<portal_path dialog="10000" loc_id="8000402" race="ELYOS" kinah="5000" min_level="60" err_level="27" />
 	</portal_dialog>
 	<portal_dialog npc_id="802945" teleport_dialog_id="1011">
-		<portal_path dialog="104" loc_id="8000704" race="ELYOS" />
+		<portal_path dialog="104" loc_id="8000704" race="ELYOS" min_level="65" err_level="27" />
 	</portal_dialog>
 	<portal_dialog npc_id="802950" teleport_dialog_id="1011">
-		<portal_path dialog="104" loc_id="8000705" race="ASMODIANS" />
+		<portal_path dialog="104" loc_id="8000705" race="ASMODIANS" min_level="65" err_level="27" />
 	</portal_dialog>
 	<portal_dialog npc_id="730399" teleport_dialog_id="1011">
 		<portal_path dialog="10000" loc_id="3002800" err_level="27" />
@@ -830,19 +839,19 @@
 		<portal_path dialog="104" loc_id="4000101" race="ASMODIANS" min_level="25" err_level="27" />
 	</portal_dialog>
 	<portal_dialog npc_id="750035" teleport_dialog_id="1011">
-		<portal_path dialog="104" loc_id="8000901" race="ELYOS" err_level="27" />
+		<portal_path dialog="104" loc_id="8000901" race="ELYOS" err_level="27" min_level="65" />
 	</portal_dialog>
 	<portal_dialog npc_id="750036" teleport_dialog_id="1011">
-		<portal_path dialog="104" loc_id="8000901" race="ELYOS" err_level="27" />
+		<portal_path dialog="104" loc_id="8000901" race="ELYOS" err_level="27" min_level="65" />
 	</portal_dialog>
 	<portal_dialog npc_id="750037" teleport_dialog_id="1011">
-		<portal_path dialog="104" loc_id="8000902" race="ASMODIANS" err_level="27" />
+		<portal_path dialog="104" loc_id="8000902" race="ASMODIANS" err_level="27" min_level="65" />
 	</portal_dialog>
 	<portal_dialog npc_id="750038" teleport_dialog_id="1011">
-		<portal_path dialog="104" loc_id="8000902" race="ASMODIANS" err_level="27" />
+		<portal_path dialog="104" loc_id="8000902" race="ASMODIANS" err_level="27" min_level="65" />
 	</portal_dialog>
 	<portal_dialog npc_id="750041" teleport_dialog_id="1011">
-		<portal_path dialog="104" loc_id="8000903" err_level="27" />
+		<portal_path dialog="104" loc_id="8000903" err_level="27" min_level="65" />
 	</portal_dialog>
 	<portal_dialog npc_id="800967" teleport_dialog_id="1011">
 		<portal_path dialog="10000" loc_id="3005800" min_level="55" err_level="27" />
@@ -860,44 +869,56 @@
 		<portal_path dialog="10000" loc_id="3003100" race="ASMODIANS" min_level="55" err_level="27" />
 	</portal_dialog>
 	<portal_dialog npc_id="801163" teleport_dialog_id="1011">
-		<portal_path dialog="10000" loc_id="8000301" race="ELYOS" kinah="8000" err_level="27" />
+		<portal_path dialog="10000" loc_id="8000301" race="ELYOS" kinah="8000" err_level="27" min_level="56" />
 	</portal_dialog>
 	<portal_dialog npc_id="801164" teleport_dialog_id="1011">
-		<portal_path dialog="10000" loc_id="8000302" race="ELYOS" kinah="8000" err_level="27" />
+		<portal_path dialog="10000" loc_id="8000302" race="ELYOS" kinah="8000" err_level="27" min_level="56" />
 	</portal_dialog>
 	<portal_dialog npc_id="801168" teleport_dialog_id="1011">
-		<portal_path dialog="10000" loc_id="8000303" race="ASMODIANS" kinah="8000" err_level="27" />
+		<portal_path dialog="10000" loc_id="8000303" race="ASMODIANS" kinah="8000" err_level="27" min_level="56" />
 	</portal_dialog>
 	<portal_dialog npc_id="801169" teleport_dialog_id="1011">
-		<portal_path dialog="10000" loc_id="8000304" race="ASMODIANS" kinah="8000" err_level="27" />
+		<portal_path dialog="10000" loc_id="8000304" race="ASMODIANS" kinah="8000" err_level="27" min_level="56" />
 	</portal_dialog>
 	<portal_dialog npc_id="801743" teleport_dialog_id="1011">
 		<portal_path dialog="10000" loc_id="3006700" min_level="55" err_level="27" />
 	</portal_dialog>
 	<portal_dialog npc_id="802415" teleport_dialog_id="1011">
-		<portal_path dialog="104" loc_id="8000403" kinah="30000" err_level="27" />
+		<portal_path dialog="104" loc_id="8000403" kinah="30000" err_level="27" min_level="60" />
 	</portal_dialog>
 	<portal_dialog npc_id="802416" teleport_dialog_id="1011">
-		<portal_path dialog="104" loc_id="8000404" kinah="30000" err_level="27" />
+		<portal_path dialog="104" loc_id="8000404" kinah="30000" err_level="27" min_level="60" />
 	</portal_dialog>
 	<portal_dialog npc_id="802417" teleport_dialog_id="1011">
-		<portal_path dialog="104" loc_id="8000405" kinah="30000" err_level="27" />
+		<portal_path dialog="104" loc_id="8000405" kinah="30000" err_level="27" min_level="60" />
 	</portal_dialog>
 	<portal_dialog npc_id="802418" teleport_dialog_id="1011">
-		<portal_path dialog="104" loc_id="8000406" kinah="30000" err_level="27" />
+		<portal_path dialog="104" loc_id="8000406" kinah="30000" err_level="27" min_level="60" />
 	</portal_dialog>
 	<portal_dialog npc_id="802447" teleport_dialog_id="1011">
 		<portal_path dialog="104" loc_id="3002801" err_level="27" />
 	</portal_dialog>
 	<portal_dialog npc_id="804460" teleport_dialog_id="1011">
-		<portal_path dialog="104" loc_id="6000100" race="ELYOS" err_level="27" />
-		<portal_path dialog="104" loc_id="6000102" race="ASMODIANS" err_level="27" />
+		<portal_path dialog="104" loc_id="6000100" race="ELYOS" err_level="27" min_level="50" />
+		<portal_path dialog="104" loc_id="6000102" race="ASMODIANS" err_level="27" min_level="50" />
 	</portal_dialog>
 	<portal_dialog npc_id="804487" teleport_dialog_id="1011">
 		<portal_path dialog="104" loc_id="3001702" err_level="27" />
 	</portal_dialog>
 	<portal_dialog npc_id="804488" teleport_dialog_id="1011">
 		<portal_path dialog="104" loc_id="3001703" err_level="27" />
+	</portal_dialog>
+		<portal_dialog npc_id="802918" teleport_dialog_id="1011">
+		<portal_path dialog="10000" loc_id="8000600" race="ELYOS" min_level="65" kinah="5000" err_level="27" />
+	</portal_dialog>
+	<portal_dialog npc_id="802919" teleport_dialog_id="1011">
+		<portal_path dialog="10000" loc_id="8000600" race="ASMODIANS" min_level="65" kinah="5000" err_level="27" />
+	</portal_dialog>
+	<portal_dialog npc_id="802922" teleport_dialog_id="1011">
+		<portal_path dialog="10000" loc_id="8000600" race="PC_ALL" min_level="65" kinah="5000" err_level="27" />
+	</portal_dialog>
+	<portal_dialog npc_id="803571" teleport_dialog_id="1011">
+		<portal_path dialog="10000" loc_id="3300400" race="PC_ALL" min_level="60" err_level="1352" />
 	</portal_dialog>
 	<portal_scroll name="LC1_RETURN_AREA_1">
 		<portal_path loc_id="1100100" race="ELYOS" />
@@ -921,7 +942,7 @@
 		<portal_path loc_id="2100500" race="ELYOS" />
 	</portal_scroll>
 	<portal_scroll name="AB1_LIGHT_RETURN_ALIAS">
-		<portal_path loc_id="4000100" race="ELYOS" />
+		<portal_path loc_id="4000100" race="ELYOS" min_level="25" />
 	</portal_scroll>
 	<portal_scroll name="DC1_RETURN_AREA_1">
 		<portal_path loc_id="1200100" race="ASMODIANS" />

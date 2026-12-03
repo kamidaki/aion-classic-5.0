@@ -118982,7 +118982,7 @@
 			<playermove allow="false" />
 		</useconditions>
 	</skill_template>
-	<skill_template skill_id="50052" name_en="Aumenta a velocidade de movimento" name_pt="Aumenta a velocidade de movimento" nameId="12400004" cooldownId="182" group="WA_DASH" stack="WA_DASH" lvl="1" skilltype="MAGICAL" skillsubtype="BUFF" tslot="BUFF" dispel_category="BUFF" req_dispel_level="1" activation="ACTIVE" cooldown="2400" duration="0" cancel_rate="20" hostile_type="INDIRECT">
+	<skill_template skill_id="50052" name_en="Aumenta a velocidade de movimento" name_pt="Aumenta a velocidade de movimento" nameId="12400004" group="WORLD_BLESSING_50052" stack="WORLD_BLESSING_50052" lvl="1" skilltype="MAGICAL" skillsubtype="BUFF" tslot="BUFF" dispel_category="BUFF" req_dispel_level="1" activation="ACTIVE" cooldown="0" duration="0" cancel_rate="20" hostile_type="INDIRECT">
 		<properties first_target="TARGET" target_relation="FRIEND" target_type="ONLYONE" />
 		<effects>
 			<statup duration2="600000" effectid="101821" e="1" noresist="true" hoptype="SKILLLV" hopb="328">
@@ -139925,7 +139925,7 @@
 		<startconditions>
 			<mp value="42" delta="0" />
 			<weapon weapon="GUN_1H" />
-			<chain alter="true" category="E_CHAINB_2TH_1" precategory="E_CHAINB_1TH_1" time="10000" />
+			<chain alter="true" category="E_CHAINB_2TH_1" precategory="E_CHAINB_1TH_1" time="10000" selfcount="2" />
 		</startconditions>
 		<effects>
 			<spellatkinstant e="1" value="281" delta="42" element="EARTH" hoptype="DAMAGE" />
@@ -139940,7 +139940,7 @@
 		<startconditions>
 			<mp value="49" delta="0" />
 			<weapon weapon="GUN_1H" />
-			<chain alter="true" category="E_CHAINB_2TH_1" precategory="E_CHAINB_1TH_1" time="10000" />
+			<chain alter="true" category="E_CHAINB_2TH_1" precategory="E_CHAINB_1TH_1" time="10000" selfcount="2" />
 		</startconditions>
 		<effects>
 			<spellatkinstant e="1" value="313" delta="45" element="EARTH" hoptype="DAMAGE" />
@@ -139955,7 +139955,7 @@
 		<startconditions>
 			<mp value="52" delta="0" />
 			<weapon weapon="GUN_1H" />
-			<chain alter="true" category="E_CHAINB_2TH_1" precategory="E_CHAINB_1TH_1" time="10000" />
+			<chain alter="true" category="E_CHAINB_2TH_1" precategory="E_CHAINB_1TH_1" time="10000" selfcount="2" />
 		</startconditions>
 		<effects>
 			<spellatkinstant e="1" value="340" delta="52" element="EARTH" hoptype="DAMAGE" />
@@ -139970,7 +139970,7 @@
 		<startconditions>
 			<mp value="56" delta="0" />
 			<weapon weapon="GUN_1H" />
-			<chain alter="true" category="E_CHAINB_2TH_1" precategory="E_CHAINB_1TH_1" time="10000" />
+			<chain alter="true" category="E_CHAINB_2TH_1" precategory="E_CHAINB_1TH_1" time="10000" selfcount="2" />
 		</startconditions>
 		<effects>
 			<spellatkinstant e="1" value="371" delta="56" element="EARTH" hoptype="DAMAGE" />
@@ -139985,7 +139985,7 @@
 		<startconditions>
 			<mp value="67" delta="0" />
 			<weapon weapon="GUN_1H" />
-			<chain alter="true" category="E_CHAINB_2TH_1" precategory="E_CHAINB_1TH_1" time="10000" />
+			<chain alter="true" category="E_CHAINB_2TH_1" precategory="E_CHAINB_1TH_1" time="10000" selfcount="2" />
 		</startconditions>
 		<effects>
 			<spellatkinstant e="1" value="403" delta="59" element="EARTH" hoptype="DAMAGE" />
@@ -140000,7 +140000,7 @@
 		<startconditions>
 			<mp value="72" delta="0" />
 			<weapon weapon="GUN_1H" />
-			<chain alter="true" category="E_CHAINB_2TH_1" precategory="E_CHAINB_1TH_1" time="10000" />
+			<chain alter="true" category="E_CHAINB_2TH_1" precategory="E_CHAINB_1TH_1" time="10000" selfcount="2" />
 		</startconditions>
 		<effects>
 			<spellatkinstant e="1" value="431" delta="66" element="EARTH" hoptype="DAMAGE" />
@@ -140015,7 +140015,7 @@
 		<startconditions>
 			<mp value="82" delta="0" />
 			<weapon weapon="GUN_1H" />
-			<chain alter="true" category="E_CHAINB_2TH_1" precategory="E_CHAINB_1TH_1" time="10000" />
+			<chain alter="true" category="E_CHAINB_2TH_1" precategory="E_CHAINB_1TH_1" time="10000" selfcount="2" />
 		</startconditions>
 		<effects>
 			<spellatkinstant e="1" value="475" delta="73" element="EARTH" hoptype="DAMAGE" />
@@ -142012,7 +142012,7 @@
 		<startconditions>
 			<mp value="29" delta="0" />
 			<weapon weapon="GUN_1H" />
-			<chain alter="true" category="E_CHAIND_3TH_1" precategory="E_CHAIND_2TH_1" time="3000" />
+			<chain alter="true" category="E_CHAIND_3TH_1" precategory="E_CHAIND_2TH_1" time="3000" selfcount="2" />
 		</startconditions>
 		<actions>
 			<mpuse value="29" delta="0" />
@@ -142023,7 +142023,7 @@
 		<startconditions>
 			<mp value="31" delta="0" />
 			<weapon weapon="GUN_1H" />
-			<chain alter="true" category="E_CHAIND_3TH_1" precategory="E_CHAIND_2TH_1" time="3000" />
+			<chain alter="true" category="E_CHAIND_3TH_1" precategory="E_CHAIND_2TH_1" time="3000" selfcount="2" />
 		</startconditions>
 		<actions>
 			<mpuse value="31" delta="0" />
@@ -142034,7 +142034,7 @@
 		<startconditions>
 			<mp value="33" delta="0" />
 			<weapon weapon="GUN_1H" />
-			<chain alter="true" category="E_CHAIND_3TH_1" precategory="E_CHAIND_2TH_1" time="3000" />
+			<chain alter="true" category="E_CHAIND_3TH_1" precategory="E_CHAIND_2TH_1" time="3000" selfcount="2" />
 		</startconditions>
 		<actions>
 			<mpuse value="33" delta="0" />
@@ -142117,7 +142117,7 @@
 		<startconditions>
 			<mp value="18" delta="0" />
 			<weapon weapon="GUN_1H" />
-			<chain alter="true" category="E_CHAIND_2TH_1" precategory="E_CHAIND_1TH_1" time="3000" />
+			<chain alter="true" category="E_CHAIND_2TH_1" precategory="E_CHAIND_1TH_1" time="3000" selfcount="2" />
 		</startconditions>
 		<actions>
 			<mpuse value="18" delta="0" />
@@ -142128,7 +142128,7 @@
 		<startconditions>
 			<mp value="19" delta="0" />
 			<weapon weapon="GUN_1H" />
-			<chain alter="true" category="E_CHAIND_2TH_1" precategory="E_CHAIND_1TH_1" time="3000" />
+			<chain alter="true" category="E_CHAIND_2TH_1" precategory="E_CHAIND_1TH_1" time="3000" selfcount="2" />
 		</startconditions>
 		<actions>
 			<mpuse value="19" delta="0" />
@@ -142139,7 +142139,7 @@
 		<startconditions>
 			<mp value="21" delta="0" />
 			<weapon weapon="GUN_1H" />
-			<chain alter="true" category="E_CHAIND_2TH_1" precategory="E_CHAIND_1TH_1" time="3000" />
+			<chain alter="true" category="E_CHAIND_2TH_1" precategory="E_CHAIND_1TH_1" time="3000" selfcount="2" />
 		</startconditions>
 		<actions>
 			<mpuse value="21" delta="0" />
@@ -142150,7 +142150,7 @@
 		<startconditions>
 			<mp value="24" delta="0" />
 			<weapon weapon="GUN_1H" />
-			<chain alter="true" category="E_CHAIND_2TH_1" precategory="E_CHAIND_1TH_1" time="3000" />
+			<chain alter="true" category="E_CHAIND_2TH_1" precategory="E_CHAIND_1TH_1" time="3000" selfcount="2" />
 		</startconditions>
 		<actions>
 			<mpuse value="24" delta="0" />
@@ -142161,7 +142161,7 @@
 		<startconditions>
 			<mp value="26" delta="0" />
 			<weapon weapon="GUN_1H" />
-			<chain alter="true" category="E_CHAIND_2TH_1" precategory="E_CHAIND_1TH_1" time="3000" />
+			<chain alter="true" category="E_CHAIND_2TH_1" precategory="E_CHAIND_1TH_1" time="3000" selfcount="2" />
 		</startconditions>
 		<actions>
 			<mpuse value="26" delta="0" />
@@ -144074,7 +144074,7 @@
 		<startconditions>
 			<mp value="100" delta="0" />
 			<weapon weapon="MACE SWORD" />
-			<chain category="WFK_CHAINK_1TH" time="3000" />
+			<chain category="WFK_CHAINK_1TH" time="3000" selfcount="3" />
 		</startconditions>
 		<effects>
 			<skillatk e="1" value="357" delta="5" hoptype="DAMAGE" />
@@ -144605,7 +144605,7 @@
 		<properties first_target="TARGET" first_target_range="25" target_relation="ENEMY" target_type="ONLYONE" revision_distance="12" />
 		<startconditions>
 			<mp value="133" delta="4" />
-			<chain category="MWE_CHAINC_1TH" time="3000" />
+			<chain category="MWE_CHAINC_1TH" time="3000" selfcount="2" />
 		</startconditions>
 		<effects>
 			<spellatkinstant e="1" value="381" delta="12" element="WIND" hoptype="DAMAGE" />
@@ -144731,7 +144731,7 @@
 		<startconditions>
 			<mp value="205" delta="0" />
 			<weapon weapon="MACE STAFF" />
-			<chain category="CPC_CHAINI_1TH" time="3000" />
+			<chain category="CPC_CHAINI_1TH" time="3000" selfcount="3" />
 		</startconditions>
 		<useconditions>
 			<playermove allow="false" />
@@ -145010,7 +145010,7 @@
 		<properties first_target="TARGET" effective_angle="120" awr="true" first_target_range="1" target_distance="10" target_relation="ENEMY" target_type="AREA" target_maxcount="4" effective_dist="10" effective_altitude="4" />
 		<startconditions>
 			<weapon weapon="CHAINBLADE" />
-			<chain alter="true" category="TH_CHAIND_1TH" time="3000" />
+			<chain alter="true" category="TH_CHAIND_1TH" time="3000" selfcount="3" />
 		</startconditions>
 		<useconditions>
 			<playermove allow="false" />
@@ -145115,7 +145115,7 @@
 	<skill_template skill_id="4355" name_en="Fists of Fire I" name_pt="Punhos de Fogo I" nameId="2282668" delayId="1996" stack="ST_SIGPUNCH1_START_G1" lvl="1" skilltype="PHYSICAL" skillsubtype="ATTACK" tslot="NONE" activation="ACTIVE" cooldown="300" duration="0" cancel_rate="10" chain_skill_prob="100">
 		<properties first_target="TARGET" effective_angle="120" awr="true" first_target_range="2" target_distance="8" target_relation="ENEMY" target_type="AREA" target_maxcount="6" effective_dist="8" effective_altitude="4" />
 		<startconditions>
-			<chain alter="true" category="ST_CHAINC_1TH" time="3000" />
+			<chain alter="true" category="ST_CHAINC_1TH" time="3000" selfcount="3" />
 		</startconditions>
 		<effects>
 			<skillatkdraininstant e="1" hp_percent="35" value="797" delta="4" hoptype="DAMAGE" />
@@ -145139,7 +145139,7 @@
 	<skill_template skill_id="4357" name_en="Divine Master Strike I" name_pt="Golpe do Mestre Divino I" nameId="2282678" delayId="1998" stack="ST_SIGKICK1_START_G1" lvl="1" skilltype="PHYSICAL" skillsubtype="ATTACK" tslot="NONE" activation="ACTIVE" cooldown="900" duration="0" cancel_rate="10" chain_skill_prob="100">
 		<properties first_target="TARGET" effective_angle="120" awr="true" first_target_range="2" target_distance="8" target_relation="ENEMY" target_type="AREA" target_maxcount="6" effective_dist="8" effective_altitude="4" />
 		<startconditions>
-			<chain alter="true" category="ST_CHAIND_1TH" time="3000" />
+			<chain alter="true" category="ST_CHAIND_1TH" time="3000" selfcount="2" />
 		</startconditions>
 		<useconditions>
 			<playermove allow="false" />
@@ -145430,7 +145430,7 @@
 	<skill_template skill_id="4377" name_en="Flight Instinct I" name_pt="Instinto de Voo I" nameId="2287248" delayId="1999" stack="EV_SURVIVALINSTINCT_START_G1" lvl="1" skilltype="MAGICAL" skillsubtype="BUFF" tslot="BUFF" activation="ACTIVE" cooldown="300" duration="0" dispel_category="BUFF" req_dispel_level="1" cancel_rate="30" chain_skill_prob="100">
 		<properties first_target="ME" first_target_range="1" target_relation="FRIEND" target_type="ONLYONE" />
 		<startconditions>
-			<chain alter="true" category="E_CHAING_1TH_1" time="3000" />
+			<chain alter="true" category="E_CHAING_1TH_1" time="3000" selfcount="2" />
 		</startconditions>
 		<effects>
 			<randommoveloc e="1" distance="10" noresist="true" hoptype="SKILLLV" hopb="500" />
@@ -145481,7 +145481,7 @@
 	<skill_template skill_id="4380" name_en="Blade Avalanche I" name_pt="Avalancha de Lâminas I" nameId="2287584" delayId="1991" stack="RB_CHAIN_MAGE_BLADE_ASSAULT_START_G1" lvl="1" skilltype="PHYSICAL" skillsubtype="NONE" tslot="NOSHOW" activation="ACTIVE" cooldown="0" duration="0" chain_skill_prob="100">
 		<properties first_target="TARGET" target_type="ONLYONE" first_target_range="1" awr="true" />
 		<startconditions>
-			<chain alter="true" category="RB_CHAINA_1TH" time="3000" />
+			<chain alter="true" category="RB_CHAINA_1TH" time="3000" selfcount="3" />
 		</startconditions>
 	</skill_template>
 	<skill_template skill_id="4381" name_en="Blade Dance I" name_pt="Dança da Lâmina I" nameId="2287854" delayId="1992" stack="RB_FAN_OF_BLADE_START_G1" lvl="1" skilltype="PHYSICAL" skillsubtype="ATTACK" tslot="NONE" activation="ACTIVE" cooldown="180" duration="0" cancel_rate="10">
@@ -145540,7 +145540,7 @@
 		<startconditions>
 			<mp value="193" delta="0" />
 			<weapon weapon="GREATSWORD DAGGER MACE POLEARM STAFF SWORD" />
-			<chain category="WFK_CHAINH_2TH" precategory="WFK_CHAINH_1TH" time="3000" />
+			<chain category="WFK_CHAINH_2TH" precategory="WFK_CHAINH_1TH" time="3000" selfcount="2" />
 		</startconditions>
 		<effects>
 			<skillatk e="1" value="191" delta="1" hoptype="DAMAGE" />
@@ -147711,7 +147711,7 @@
 		<startconditions>
 			<mp value="108" delta="0" />
 			<weapon weapon="DAGGER SWORD" />
-			<chain category="SRA_CHAINJ_2TH" precategory="SRA_CHAINJ_1TH" time="3000" />
+			<chain category="SRA_CHAINJ_2TH" precategory="SRA_CHAINJ_1TH" time="3000" selfcount="2" />
 		</startconditions>
 		<effects>
 			<skillatk e="1" hoptype="DAMAGE" />
@@ -147739,7 +147739,7 @@
 		<startconditions>
 			<mp value="317" delta="0" />
 			<weapon weapon="GUN_1H" />
-			<chain category="E_CHAINI_1TH_1" time="3000" />
+			<chain category="E_CHAINI_1TH_1" time="3000" selfcount="2" />
 		</startconditions>
 		<effects>
 			<spellatkinstant e="1" value="529" delta="39" element="WATER" hoptype="DAMAGE" />

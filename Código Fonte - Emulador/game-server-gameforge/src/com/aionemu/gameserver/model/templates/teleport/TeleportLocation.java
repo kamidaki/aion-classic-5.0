@@ -22,6 +22,8 @@ public class TeleportLocation {
 	private int pricePvp = 0;
 	@XmlAttribute(name = "required_quest")
 	private int required_quest = 0;
+	@XmlAttribute(name = "min_level")
+	private int minLevel = 0;
 
 	@XmlAttribute(name = "type", required = true)
 	private TeleportType type;
@@ -44,6 +46,10 @@ public class TeleportLocation {
 
 	public int getRequiredQuest() {
 		return required_quest;
+	}
+
+	public int getMinLevel() {
+		return minLevel;
 	}
 
 	public TeleportType getType() {

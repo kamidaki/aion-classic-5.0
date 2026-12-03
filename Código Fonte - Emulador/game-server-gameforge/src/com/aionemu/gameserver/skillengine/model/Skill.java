@@ -336,7 +336,7 @@ public class Skill {
 	private void setCooldowns() {
 		int cooldown = getCooldown();
 		if (cooldown != 0) {
-			effector.setSkillCoolDown(skillTemplate.getCooldownId(), cooldown * 100 + System.currentTimeMillis());
+			effector.setSkillCoolDown(skillTemplate.getCooldownId(), cooldown * 100L + System.currentTimeMillis());
 		}
 	}
 

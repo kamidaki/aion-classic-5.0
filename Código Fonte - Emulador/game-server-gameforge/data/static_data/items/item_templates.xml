@@ -393665,7 +393665,7 @@ Clique duas vezes para converter 1 pedaço de região autónoma da madeira pakir
 	<item_template id="125300048" name_en="[Event] Sundae Headgear" name_pt="[Evento] Sundae Adereço de Cabeça" level="1" cName="world_event_head_Icecream_01" mask="53832" item_group="HEAD" quality="COMMON" price="5" desc="816164" enchant_group="common_enchant" client_mask="33064"/>
 	<item_template id="125300050" name_en="[Event] Hip &amp; Fit Look" name_pt="[Evento] Traje Moderno e Descolado" level="1" cName="world_event_head_WinterSports_01" mask="53832" item_group="HEAD" quality="COMMON" price="5" desc="816165" enchant_group="common_enchant" client_mask="33064"/>
 	<item_template id="125300051" name_en="[Event] Horse Mask" name_pt="[Evento] Equus ferus caballus Máscara" level="1" cName="classic_event_Horsemask_01_Helmet" mask="53832" item_group="HEAD" quality="COMMON" price="5" desc="818792" enchant_group="common_enchant" client_mask="33064"/>
-	<item_template id="140000001" name_en="Healing Light II" name_pt="Luz de cura" level="1" cName="item_stigma_heal_g2" mask="16448" item_group="STIGMA" quality="RARE" price="5" restrict="1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 20 1" desc="728292" client_mask="16672">
+	<item_template id="140000001" name_en="Healing Light II" name_pt="Luz de cura" level="1" cName="item_stigma_heal_g2" mask="16448" item_group="STIGMA" quality="RARE" price="5" restrict="1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 20 1 1 1" desc="728292" client_mask="16672">
 		<stigma kind="NORMAL" shard="2"/>
 	</item_template>
 	<item_template id="140000002" name_en="Flame Cage I" name_pt="Gaiola de chama" level="1" cName="item_stigma_flamecage_g1" mask="16448" item_group="STIGMA" quality="RARE" price="5" restrict="1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 20 1" desc="728293" client_mask="16672">
@@ -547817,13 +547817,13 @@ Clique duas vezes para abrir e receber um item aleatório do seu conteúdo." lev
 			<decompose/>
 		</actions>
 	</item_template>
-	<item_template id="188055271" name_en="wrap_PCBANG_event_scroll_critical_phy_60a" name_pt="wrap_PCBANG_event_scroll_critical_phy_60a" level="1" cName="wrap_PCBANG_event_scroll_critical_phy_60a" casting_delay="1000" mask="24648" item_group="PACK_SCROLL" quality="COMMON" price="5" desc="805291" race="PC_ALL" max_stack_count="100" item_type="NORMAL" client_mask="24872" activate_target="STANDALONE" activate_count="1">
+	<item_template id="188055271" name_en="[Extra] Major Crit Strike Scroll Bundle (3)" name_pt="[Extra] Pacote de Pergaminho de Acerto Crítico Maior (3)" level="1" cName="wrap_PCBANG_event_scroll_critical_phy_60a" casting_delay="1000" mask="24648" item_group="PACK_SCROLL" quality="COMMON" price="5" desc="805291" race="PC_ALL" max_stack_count="100" item_type="NORMAL" client_mask="24872" activate_target="STANDALONE" activate_count="1">
 		<actions>
 			<decompose/>
 		</actions>
 		<uselimits usedelayid="88"/>
 	</item_template>
-	<item_template id="188055272" name_en="wrap_PCBANG_event_scroll_critical_mag_60a" name_pt="wrap_PCBANG_event_scroll_critical_mag_60a" level="1" cName="wrap_PCBANG_event_scroll_critical_mag_60a" casting_delay="1000" mask="24648" item_group="PACK_SCROLL" quality="COMMON" price="5" desc="805292" race="PC_ALL" max_stack_count="100" item_type="NORMAL" client_mask="24872" activate_target="STANDALONE" activate_count="1">
+	<item_template id="188055272" name_en="[Extra] Major Crit Spell Scroll Bundle (3)" name_pt="[Extra] Pacote de Pergaminho de Feitiço Crítico Maior (3)" level="1" cName="wrap_PCBANG_event_scroll_critical_mag_60a" casting_delay="1000" mask="24648" item_group="PACK_SCROLL" quality="COMMON" price="5" desc="805292" race="PC_ALL" max_stack_count="100" item_type="NORMAL" client_mask="24872" activate_target="STANDALONE" activate_count="1">
 		<actions>
 			<decompose/>
 		</actions>

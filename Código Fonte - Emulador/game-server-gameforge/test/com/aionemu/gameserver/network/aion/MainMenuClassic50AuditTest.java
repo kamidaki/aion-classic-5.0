@@ -433,11 +433,11 @@ class MainMenuClassic50AuditTest {
 
 	@Test
 	void function17_loginRewardEventOpcodesWireAndReplenishCalculation() throws Exception {
-		// Exact Game.dll opcodes: S 0x01AA (426), C 0x0235 (daily), C 0x0232 (inarow), C 0x0233 (replenish)
+		// Exact Game.dll opcodes: S 0x01AA (426), C 0x022D (daily), C 0x0232 (inarow), C 0x0233 (replenish)
 		assertEquals(426, ServerPacketsOpcodes.getOpcode(SM_LOGIN_EVENT_INFO.class));
 		Map<Integer, AionClientPacket> inGame = AionPacketHandlerFactory.getInstance().getPacketHandler()
 			.getPacketsPrototypes().get(State.IN_GAME);
-		assertEquals(CM_REQ_LOGIN_EVENT_REWARD.class, inGame.get(0x0235).getClass());
+		assertEquals(CM_REQ_LOGIN_EVENT_REWARD.class, inGame.get(0x022D).getClass());
 		assertEquals(CM_REQ_LOGIN_EVENT_INAROW_REWARD.class, inGame.get(0x0232).getClass());
 		assertEquals(CM_REQ_LOGIN_EVENT_REPLENISH_REWARD.class, inGame.get(0x0233).getClass());
 

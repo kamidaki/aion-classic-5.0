@@ -108,7 +108,7 @@ public class PortalService {
 		}
 
 		if (!reenter) {
-			if (!checkEnterLevel(player, npc, portalPath, instanceRestrictions)) {
+			if (!player.hasAccess(AdminConfig.INSTANCE_ENTER_ALL) && !checkEnterLevel(player, npc, portalPath, instanceRestrictions)) {
 				return;
 			}
 			if (!checkAndRemoveRequiredItems(player, npc, portalPath)) {

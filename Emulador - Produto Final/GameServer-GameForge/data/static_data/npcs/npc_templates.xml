@@ -1932,156 +1932,244 @@
 		<stats maxHp="14614" maxMp="0" accuracy="100" pdef="100" mdef="100" mresist="100" evasion="100" attack="451" pcrit="50">
 			<speeds walk="1.328" run="7.5" run_fight="5.4" />
 		</stats>
+		<equipment>
+			<item>101301130</item>
+		</equipment>
 		<bound_radius front="3.123" side="2.156" upper="3.01" />
 	</npc_template>
 	<npc_template npc_id="202693" level="50" name_id="465717" name="IDTutorialQ_ShapeChange_Kn_L" name_en="Hand of the Lords (Templar)" name_pt="&lt;Card Dealer&gt;" height="1.5" rating="NORMAL" rank="NOVICE" srange="20" tribe="GENERAL" type="MONSTER" ai="aggressive" race="ELYOS" hpgauge="3" arange="2">
 		<stats maxHp="14614" maxMp="0" accuracy="100" pdef="100" mdef="100" mresist="100" evasion="100" attack="451" pcrit="50">
 			<speeds walk="1.328" run="7.5" run_fight="5.4" />
 		</stats>
+		<equipment>
+			<item>100001525</item>
+			<item>115001473</item>
+		</equipment>
 		<bound_radius front="3.123" side="2.156" upper="3.01" />
 	</npc_template>
 	<npc_template npc_id="202694" level="50" name_id="465718" name="IDTutorialQ_ShapeChange_As_L" name_en="Hand of the Lords (Assassin)" name_pt="&lt;Player&gt;" height="1.5" rating="NORMAL" rank="NOVICE" srange="20" tribe="GENERAL" type="MONSTER" ai="aggressive" race="ELYOS" hpgauge="3" arange="2">
 		<stats maxHp="14614" maxMp="0" accuracy="100" pdef="100" mdef="100" mresist="100" evasion="100" attack="451" pcrit="50">
 			<speeds walk="1.328" run="7.5" run_fight="5.4" />
 		</stats>
+		<equipment>
+			<item>100201358</item>
+			<item>100201358</item>
+		</equipment>
 		<bound_radius front="3.123" side="2.156" upper="3.01" />
 	</npc_template>
 	<npc_template npc_id="202695" level="50" name_id="465719" name="IDTutorialQ_ShapeChange_Ra_L" name_en="Hand of the Lords (Ranger)" name_pt="RUNARUNERK" height="1.5" rating="NORMAL" rank="NOVICE" srange="20" tribe="GENERAL" type="MONSTER" ai="aggressive" race="ELYOS" hpgauge="3" arange="2">
 		<stats maxHp="14614" maxMp="0" accuracy="100" pdef="100" mdef="100" mresist="100" evasion="100" attack="451" pcrit="50">
 			<speeds walk="1.328" run="7.5" run_fight="5.4" />
 		</stats>
+		<equipment>
+			<item>101701222</item>
+		</equipment>
 		<bound_radius front="3.123" side="2.156" upper="3.01" />
 	</npc_template>
 	<npc_template npc_id="202696" level="50" name_id="465720" name="IDTutorialQ_ShapeChange_Wi_L" name_en="Hand of the Lords (Sorcerer)" name_pt="&lt;Especial Runadium Entrance Hall (Bônus)&gt;" height="1.5" rating="NORMAL" rank="NOVICE" srange="20" tribe="GENERAL" type="MONSTER" ai="aggressive" race="ELYOS" hpgauge="3" arange="2">
 		<stats maxHp="14614" maxMp="0" accuracy="100" pdef="100" mdef="100" mresist="100" evasion="100" attack="451" pcrit="50">
 			<speeds walk="1.328" run="7.5" run_fight="5.4" />
 		</stats>
+		<equipment>
+			<item>100601237</item>
+		</equipment>
 		<bound_radius front="3.123" side="2.156" upper="3.01" />
 	</npc_template>
 	<npc_template npc_id="202697" level="50" name_id="465721" name="IDTutorialQ_ShapeChange_El_L" name_en="Hand of the Lords (Spiritmaster)" name_pt="Senhorita Mighty" height="1.5" rating="NORMAL" rank="NOVICE" srange="20" tribe="GENERAL" type="MONSTER" ai="aggressive" race="ELYOS" hpgauge="3" arange="2">
 		<stats maxHp="14614" maxMp="0" accuracy="100" pdef="100" mdef="100" mresist="100" evasion="100" attack="451" pcrit="50">
 			<speeds walk="1.328" run="7.5" run_fight="5.4" />
 		</stats>
+		<equipment>
+			<item>100501184</item>
+		</equipment>
 		<bound_radius front="3.123" side="2.156" upper="3.01" />
 	</npc_template>
 	<npc_template npc_id="202698" level="50" name_id="465722" name="IDTutorialQ_ShapeChange_Pr_L" name_en="Hand of the Lords (Cleric)" name_pt="Senhor poderoso" height="1.5" rating="NORMAL" rank="NOVICE" srange="20" tribe="GENERAL" type="MONSTER" ai="aggressive" race="ELYOS" hpgauge="3" arange="2">
 		<stats maxHp="14614" maxMp="0" accuracy="100" pdef="100" mdef="100" mresist="100" evasion="100" attack="451" pcrit="50">
 			<speeds walk="1.328" run="7.5" run_fight="5.4" />
 		</stats>
+		<equipment>
+			<item>100101174</item>
+			<item>115001473</item>
+		</equipment>
 		<bound_radius front="3.123" side="2.156" upper="3.01" />
 	</npc_template>
 	<npc_template npc_id="202699" level="50" name_id="465723" name="IDTutorialQ_ShapeChange_Ch_L" name_en="Hand of the Lords (Chanter)" name_pt="&lt;Herói do coração corajoso&gt;" height="1.5" rating="NORMAL" rank="NOVICE" srange="20" tribe="GENERAL" type="MONSTER" ai="aggressive" race="ELYOS" hpgauge="3" arange="2">
 		<stats maxHp="14614" maxMp="0" accuracy="100" pdef="100" mdef="100" mresist="100" evasion="100" attack="451" pcrit="50">
 			<speeds walk="1.328" run="7.5" run_fight="5.4" />
 		</stats>
+		<equipment>
+			<item>101501213</item>
+		</equipment>
 		<bound_radius front="3.123" side="2.156" upper="3.01" />
 	</npc_template>
 	<npc_template npc_id="202700" level="50" name_id="465724" name="IDTutorialQ_ShapeChange_Th_L" name_en="Hand of the Lords (Revenant)" name_pt="Fruriner" height="1.5" rating="NORMAL" rank="NOVICE" srange="20" tribe="GENERAL" type="MONSTER" ai="aggressive" race="ELYOS" hpgauge="3" arange="2">
 		<stats maxHp="14614" maxMp="0" accuracy="100" pdef="100" mdef="100" mresist="100" evasion="100" attack="451" pcrit="50">
 			<speeds walk="1.328" run="7.5" run_fight="5.4" />
 		</stats>
+		<equipment>
+			<item>102400003</item>
+		</equipment>
 		<bound_radius front="3.123" side="2.156" upper="3.01" />
 	</npc_template>
 	<npc_template npc_id="202701" level="50" name_id="465725" name="IDTutorialQ_ShapeChange_Bm_L" name_en="Hand of the Lords (Brawler)" name_pt="HurureKerk" height="1.5" rating="NORMAL" rank="NOVICE" srange="20" tribe="GENERAL" type="MONSTER" ai="aggressive" race="ELYOS" hpgauge="3" arange="2">
 		<stats maxHp="14614" maxMp="0" accuracy="100" pdef="100" mdef="100" mresist="100" evasion="100" attack="451" pcrit="50">
 			<speeds walk="1.328" run="7.5" run_fight="5.4" />
 		</stats>
+		<equipment>
+			<item>102500260</item>
+			<item>102500260</item>
+		</equipment>
 		<bound_radius front="3.123" side="2.156" upper="3.01" />
 	</npc_template>
 	<npc_template npc_id="202702" level="50" name_id="465726" name="IDTutorialQ_ShapeChange_Lu_L" name_en="Hand of the Lords (Luminess)" name_pt="&lt;Shugo Adorador de Frutas&gt;" height="1.5" rating="NORMAL" rank="NOVICE" srange="20" tribe="GENERAL" type="MONSTER" ai="aggressive" race="ELYOS" hpgauge="3" arange="2">
 		<stats maxHp="14614" maxMp="0" accuracy="100" pdef="100" mdef="100" mresist="100" evasion="100" attack="451" pcrit="50">
 			<speeds walk="1.328" run="7.5" run_fight="5.4" />
 		</stats>
+		<equipment>
+			<item>102600047</item>
+		</equipment>
 		<bound_radius front="3.123" side="2.156" upper="3.01" />
 	</npc_template>
 	<npc_template npc_id="202703" level="50" name_id="465727" name="IDTutorialQ_ShapeChange_Gu_L" name_en="Hand of the Lords (Phoenix)" name_pt="&lt;Shugo Adorador de Frutas&gt;" height="1.5" rating="NORMAL" rank="NOVICE" srange="20" tribe="GENERAL" type="MONSTER" ai="aggressive" race="ELYOS" hpgauge="3" arange="2">
 		<stats maxHp="14614" maxMp="0" accuracy="100" pdef="100" mdef="100" mresist="100" evasion="100" attack="451" pcrit="50">
 			<speeds walk="1.328" run="7.5" run_fight="5.4" />
 		</stats>
+		<equipment>
+			<item>101800053</item>
+			<item>101800053</item>
+		</equipment>
 		<bound_radius front="3.123" side="2.156" upper="3.01" />
 	</npc_template>
 	<npc_template npc_id="202704" level="50" name_id="465728" name="IDTutorialQ_ShapeChange_Ru_L" name_en="Hand of the Lords (Soul Reaper)" name_pt="Amigos de Scroomcnerk" height="1.5" rating="NORMAL" rank="NOVICE" srange="20" tribe="GENERAL" type="MONSTER" ai="aggressive" race="ELYOS" hpgauge="3" arange="2">
 		<stats maxHp="14614" maxMp="0" accuracy="100" pdef="100" mdef="100" mresist="100" evasion="100" attack="451" pcrit="50">
 			<speeds walk="1.328" run="7.5" run_fight="5.4" />
 		</stats>
+		<equipment>
+			<item>102700001</item>
+		</equipment>
 		<bound_radius front="3.123" side="2.156" upper="3.01" />
 	</npc_template>
 	<npc_template npc_id="202705" level="50" name_id="465716" name="IDTutorialQ_ShapeChange_Fi_D" name_en="Hand of the Lords (Gladiator)" name_pt="&lt;Servo do País das Maravilhas&gt;" height="1.5" rating="NORMAL" rank="NOVICE" srange="20" tribe="GENERAL_DARK" type="MONSTER" ai="aggressive" race="ASMODIANS" hpgauge="3" arange="2">
 		<stats maxHp="14614" maxMp="0" accuracy="100" pdef="100" mdef="100" mresist="100" evasion="100" attack="451" pcrit="50">
 			<speeds walk="1.328" run="7.5" run_fight="5.4" />
 		</stats>
+		<equipment>
+			<item>101301130</item>
+		</equipment>
 		<bound_radius front="3.123" side="2.156" upper="3.01" />
 	</npc_template>
 	<npc_template npc_id="202706" level="50" name_id="465717" name="IDTutorialQ_ShapeChange_Kn_D" name_en="Hand of the Lords (Templar)" name_pt="&lt;Card Dealer&gt;" height="1.5" rating="NORMAL" rank="NOVICE" srange="20" tribe="GENERAL_DARK" type="MONSTER" ai="aggressive" race="ASMODIANS" hpgauge="3" arange="2">
 		<stats maxHp="14614" maxMp="0" accuracy="100" pdef="100" mdef="100" mresist="100" evasion="100" attack="451" pcrit="50">
 			<speeds walk="1.328" run="7.5" run_fight="5.4" />
 		</stats>
+		<equipment>
+			<item>100001525</item>
+			<item>115001473</item>
+		</equipment>
 		<bound_radius front="3.123" side="2.156" upper="3.01" />
 	</npc_template>
 	<npc_template npc_id="202707" level="50" name_id="465718" name="IDTutorialQ_ShapeChange_As_D" name_en="Hand of the Lords (Assassin)" name_pt="&lt;Player&gt;" height="1.5" rating="NORMAL" rank="NOVICE" srange="20" tribe="GENERAL_DARK" type="MONSTER" ai="aggressive" race="ASMODIANS" hpgauge="3" arange="2">
 		<stats maxHp="14614" maxMp="0" accuracy="100" pdef="100" mdef="100" mresist="100" evasion="100" attack="451" pcrit="50">
 			<speeds walk="1.328" run="7.5" run_fight="5.4" />
 		</stats>
+		<equipment>
+			<item>100201358</item>
+			<item>100201358</item>
+		</equipment>
 		<bound_radius front="3.123" side="2.156" upper="3.01" />
 	</npc_template>
 	<npc_template npc_id="202708" level="50" name_id="465719" name="IDTutorialQ_ShapeChange_Ra_D" name_en="Hand of the Lords (Ranger)" name_pt="RUNARUNERK" height="1.5" rating="NORMAL" rank="NOVICE" srange="20" tribe="GENERAL_DARK" type="MONSTER" ai="aggressive" race="ASMODIANS" hpgauge="3" arange="2">
 		<stats maxHp="14614" maxMp="0" accuracy="100" pdef="100" mdef="100" mresist="100" evasion="100" attack="451" pcrit="50">
 			<speeds walk="1.328" run="7.5" run_fight="5.4" />
 		</stats>
+		<equipment>
+			<item>101701222</item>
+		</equipment>
 		<bound_radius front="3.123" side="2.156" upper="3.01" />
 	</npc_template>
 	<npc_template npc_id="202709" level="50" name_id="465720" name="IDTutorialQ_ShapeChange_Wi_D" name_en="Hand of the Lords (Sorcerer)" name_pt="&lt;Especial Runadium Entrance Hall (Bônus)&gt;" height="1.5" rating="NORMAL" rank="NOVICE" srange="20" tribe="GENERAL_DARK" type="MONSTER" ai="aggressive" race="ASMODIANS" hpgauge="3" arange="2">
 		<stats maxHp="14614" maxMp="0" accuracy="100" pdef="100" mdef="100" mresist="100" evasion="100" attack="451" pcrit="50">
 			<speeds walk="1.328" run="7.5" run_fight="5.4" />
 		</stats>
+		<equipment>
+			<item>100601237</item>
+		</equipment>
 		<bound_radius front="3.123" side="2.156" upper="3.01" />
 	</npc_template>
 	<npc_template npc_id="202710" level="50" name_id="465721" name="IDTutorialQ_ShapeChange_El_D" name_en="Hand of the Lords (Spiritmaster)" name_pt="Senhorita Mighty" height="1.5" rating="NORMAL" rank="NOVICE" srange="20" tribe="GENERAL_DARK" type="MONSTER" ai="aggressive" race="ASMODIANS" hpgauge="3" arange="2">
 		<stats maxHp="14614" maxMp="0" accuracy="100" pdef="100" mdef="100" mresist="100" evasion="100" attack="451" pcrit="50">
 			<speeds walk="1.328" run="7.5" run_fight="5.4" />
 		</stats>
+		<equipment>
+			<item>100501184</item>
+		</equipment>
 		<bound_radius front="3.123" side="2.156" upper="3.01" />
 	</npc_template>
 	<npc_template npc_id="202711" level="50" name_id="465722" name="IDTutorialQ_ShapeChange_Pr_D" name_en="Hand of the Lords (Cleric)" name_pt="Senhor poderoso" height="1.5" rating="NORMAL" rank="NOVICE" srange="20" tribe="GENERAL_DARK" type="MONSTER" ai="aggressive" race="ASMODIANS" hpgauge="3" arange="2">
 		<stats maxHp="14614" maxMp="0" accuracy="100" pdef="100" mdef="100" mresist="100" evasion="100" attack="451" pcrit="50">
 			<speeds walk="1.328" run="7.5" run_fight="5.4" />
 		</stats>
+		<equipment>
+			<item>100101174</item>
+			<item>115001473</item>
+		</equipment>
 		<bound_radius front="3.123" side="2.156" upper="3.01" />
 	</npc_template>
 	<npc_template npc_id="202712" level="50" name_id="465723" name="IDTutorialQ_ShapeChange_Ch_D" name_en="Hand of the Lords (Chanter)" name_pt="&lt;Herói do coração corajoso&gt;" height="1.5" rating="NORMAL" rank="NOVICE" srange="20" tribe="GENERAL_DARK" type="MONSTER" ai="aggressive" race="ASMODIANS" hpgauge="3" arange="2">
 		<stats maxHp="14614" maxMp="0" accuracy="100" pdef="100" mdef="100" mresist="100" evasion="100" attack="451" pcrit="50">
 			<speeds walk="1.328" run="7.5" run_fight="5.4" />
 		</stats>
+		<equipment>
+			<item>101501213</item>
+		</equipment>
 		<bound_radius front="3.123" side="2.156" upper="3.01" />
 	</npc_template>
 	<npc_template npc_id="202713" level="50" name_id="465724" name="IDTutorialQ_ShapeChange_Th_D" name_en="Hand of the Lords (Revenant)" name_pt="Fruriner" height="1.5" rating="NORMAL" rank="NOVICE" srange="20" tribe="GENERAL_DARK" type="MONSTER" ai="aggressive" race="ASMODIANS" hpgauge="3" arange="2">
 		<stats maxHp="14614" maxMp="0" accuracy="100" pdef="100" mdef="100" mresist="100" evasion="100" attack="451" pcrit="50">
 			<speeds walk="1.328" run="7.5" run_fight="5.4" />
 		</stats>
+		<equipment>
+			<item>102400004</item>
+		</equipment>
 		<bound_radius front="3.123" side="2.156" upper="3.01" />
 	</npc_template>
 	<npc_template npc_id="202714" level="50" name_id="465725" name="IDTutorialQ_ShapeChange_Bm_D" name_en="Hand of the Lords (Brawler)" name_pt="HurureKerk" height="1.5" rating="NORMAL" rank="NOVICE" srange="20" tribe="GENERAL_DARK" type="MONSTER" ai="aggressive" race="ASMODIANS" hpgauge="3" arange="2">
 		<stats maxHp="14614" maxMp="0" accuracy="100" pdef="100" mdef="100" mresist="100" evasion="100" attack="451" pcrit="50">
 			<speeds walk="1.328" run="7.5" run_fight="5.4" />
 		</stats>
+		<equipment>
+			<item>102500260</item>
+			<item>102500260</item>
+		</equipment>
 		<bound_radius front="3.123" side="2.156" upper="3.01" />
 	</npc_template>
 	<npc_template npc_id="202715" level="50" name_id="465726" name="IDTutorialQ_ShapeChange_Lu_D" name_en="Hand of the Lords (Luminess)" name_pt="&lt;Shugo Adorador de Frutas&gt;" height="1.5" rating="NORMAL" rank="NOVICE" srange="20" tribe="GENERAL_DARK" type="MONSTER" ai="aggressive" race="ASMODIANS" hpgauge="3" arange="2">
 		<stats maxHp="14614" maxMp="0" accuracy="100" pdef="100" mdef="100" mresist="100" evasion="100" attack="451" pcrit="50">
 			<speeds walk="1.328" run="7.5" run_fight="5.4" />
 		</stats>
+		<equipment>
+			<item>102600048</item>
+		</equipment>
 		<bound_radius front="3.123" side="2.156" upper="3.01" />
 	</npc_template>
 	<npc_template npc_id="202716" level="50" name_id="465727" name="IDTutorialQ_ShapeChange_Gu_D" name_en="Hand of the Lords (Phoenix)" name_pt="&lt;Shugo Adorador de Frutas&gt;" height="1.5" rating="NORMAL" rank="NOVICE" srange="20" tribe="GENERAL_DARK" type="MONSTER" ai="aggressive" race="ASMODIANS" hpgauge="3" arange="2">
 		<stats maxHp="14614" maxMp="0" accuracy="100" pdef="100" mdef="100" mresist="100" evasion="100" attack="451" pcrit="50">
 			<speeds walk="1.328" run="7.5" run_fight="5.4" />
 		</stats>
+		<equipment>
+			<item>101800053</item>
+			<item>101800053</item>
+		</equipment>
 		<bound_radius front="3.123" side="2.156" upper="3.01" />
 	</npc_template>
 	<npc_template npc_id="202717" level="50" name_id="465728" name="IDTutorialQ_ShapeChange_Ru_D" name_en="Hand of the Lords (Soul Reaper)" name_pt="Amigos de Scroomcnerk" height="1.5" rating="NORMAL" rank="NOVICE" srange="20" tribe="GENERAL_DARK" type="MONSTER" ai="aggressive" race="ASMODIANS" hpgauge="3" arange="2">
 		<stats maxHp="14614" maxMp="0" accuracy="100" pdef="100" mdef="100" mresist="100" evasion="100" attack="451" pcrit="50">
 			<speeds walk="1.328" run="7.5" run_fight="5.4" />
 		</stats>
+		<equipment>
+			<item>102700001</item>
+		</equipment>
 		<bound_radius front="3.123" side="2.156" upper="3.01" />
 	</npc_template>
 	<npc_template npc_id="202718" level="50" name_id="465780" name="IDAdmaWar_ShapeChange_Start_L" name_en="Phantom Master" name_pt="TERAR" height="1.5" rating="NORMAL" rank="NOVICE" srange="20" tribe="GENERAL" type="MONSTER" ai="aggressive" race="ELYOS" hpgauge="3" arange="2">
@@ -117306,7 +117394,7 @@
 		</stats>
 		<bound_radius front="0.3" side="0.42" upper="2.4" />
 	</npc_template>
-	<npc_template npc_id="220151" level="65" name_en="Mau Fleshripper" name_pt="Maunath bhanjan Estripador de Carnes" name_id="344223" height="2" group_drop="DARK" rank="MASTER" rating="HERO" race="LYCAN" tribe="PROTECTGUARD_DARK" type="MONSTER" ai="aggressive" srange="8" arange="2" attack_speed="1938" hpgauge="3" cancel_level="0" attack_anims="666,500">
+	<npc_template npc_id="220151" level="65" name_en="Mau Fleshripper" name_pt="Maunath bhanjan Estripador de Carnes" name_id="344223" height="2" group_drop="DARK" rank="MASTER" rating="HERO" race="LYCAN" tribe="LIGHT_NPC" type="MONSTER" ai="aggressive" srange="8" arange="2" attack_speed="1938" hpgauge="3" cancel_level="0" attack_anims="666,500">
 		<stats attack="607" maxHp="4094836" msup="1150">
 			<speeds walk="1.037" group_walk="1.037" run="8" run_fight="6" group_run_fight="8" />
 		</stats>
@@ -117321,7 +117409,7 @@
 		</equipment>
 		<bound_radius front="0.615" side="0.35" upper="2" />
 	</npc_template>
-	<npc_template npc_id="220152" level="65" name_en="Mau Fixer" name_pt="Maunath bhanjan Fixador" name_id="344224" height="2.3" group_drop="DARK" rank="MASTER" rating="HERO" race="LYCAN" tribe="PROTECTGUARD_DARK" type="MONSTER" ai="aggressive" srange="8" arange="16" attack_speed="1938" hpgauge="3" cancel_level="0" attack_anims="1333,1233" ammo_speed="50">
+	<npc_template npc_id="220152" level="65" name_en="Mau Fixer" name_pt="Maunath bhanjan Fixador" name_id="344224" height="2.3" group_drop="DARK" rank="MASTER" rating="HERO" race="LYCAN" tribe="LIGHT_NPC" type="MONSTER" ai="aggressive" srange="8" arange="16" attack_speed="1938" hpgauge="3" cancel_level="0" attack_anims="1333,1233" ammo_speed="50">
 		<stats attack="607" maxHp="4094836" msup="1150">
 			<speeds walk="1.07" group_walk="1.07" run="8" run_fight="6" group_run_fight="8" />
 		</stats>
@@ -117336,7 +117424,7 @@
 		</equipment>
 		<bound_radius front="0.75" side="0.475" upper="2.3" />
 	</npc_template>
-	<npc_template npc_id="220153" level="65" name_en="Mau Lookout" name_pt="Mirante Maunath bhanjan" name_id="344225" height="2.3" group_drop="DARK" rank="VETERAN" rating="HERO" race="LYCAN" tribe="PROTECTGUARD_DARK" type="MONSTER" ai="aggressive" srange="8" arange="20" attack_speed="1938" hpgauge="3" cancel_level="0" attack_anims="766" ammo_speed="50">
+	<npc_template npc_id="220153" level="65" name_en="Mau Lookout" name_pt="Mirante Maunath bhanjan" name_id="344225" height="2.3" group_drop="DARK" rank="VETERAN" rating="HERO" race="LYCAN" tribe="LIGHT_NPC" type="MONSTER" ai="aggressive" srange="8" arange="20" attack_speed="1938" hpgauge="3" cancel_level="0" attack_anims="766" ammo_speed="50">
 		<stats attack="607" maxHp="1444036" msup="1002">
 			<speeds walk="1.07" group_walk="1.07" run="8.8" run_fight="6" group_run_fight="8.8" />
 		</stats>
@@ -352126,7 +352214,7 @@
 		</equipment>
 		<bound_radius front="4.5" side="4.5" upper="5" />
 	</npc_template>
-	<npc_template npc_id="800168" level="55" name_en="Festive Fountain" name_pt="Fonte Festiva" name_id="462131" height="1.98" title_id="462132" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="GENERAL_DARK" type="GENERAL" ai="general" srange="20" sangle="240" arange="2" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="800168" level="55" name_en="Festive Fountain" name_pt="Fonte Festiva" name_id="462131" height="1.98" title_id="462132" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="GENERAL_DARK" type="GENERAL" ai="general" srange="20" sangle="240" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="18756">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
@@ -352366,7 +352454,7 @@
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
 		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="800186" level="55" name_en="Locked Gate to the Crucible Challenge" name_pt="Pelkairon" name_id="462148" height="1.8" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="FIELD_OBJECT_DARK" type="GENERAL" ai="general" srange="20" sangle="240" arange="2" attack_speed="2000" hpgauge="3" state="6">
+	<npc_template npc_id="800186" level="55" name_en="Locked Gate to the Crucible Challenge" name_pt="Pelkairon" name_id="462148" height="1.8" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="FIELD_OBJECT_DARK" type="GENERAL" ai="general" srange="20" sangle="240" arange="2" attack_speed="2000" hpgauge="3" state="6">
 		<stats maxHp="18756">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
@@ -353175,7 +353263,7 @@
 		<bound_radius front="0.1275" side="0.1275" upper="1.02" />
 		<talk_info distance="5" is_dialog="true" func_dialogs="2" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="800244" level="56" name_en=" " name_pt=" " name_id="350000" height="1.8" group_drop="DARK" rank="NOVICE" rating="NORMAL" race="ASMODIANS" tribe="GENERAL" type="GENERAL" ai="general" srange="20" sangle="300" arange="2" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="800244" level="56" name_en=" " name_pt=" " name_id="350000" height="1.8" group_drop="DARK" rank="NOVICE" rating="NORMAL" race="NONE" tribe="NONE" type="GENERAL" ai="general" srange="20" sangle="300" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="12733">
 			<speeds walk="1.5" group_walk="1.5" run="6" run_fight="4.2" group_run_fight="4.2" />
 		</stats>
@@ -353849,7 +353937,7 @@
 		<bound_radius front="0.25" side="0.35" upper="2" />
 		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="800296" level="60" name_en="rafael" name_pt="rafael" name_id="350000" height="2" group_drop="LIGHT" rank="VETERAN" rating="LEGENDARY" race="ELYOS" tribe="GUARD_DARK" type="GENERAL" ai="general" srange="5" sangle="300" arange="2" attack_speed="2000" hpgauge="3" cancel_level="0">
+	<npc_template npc_id="800296" level="60" name_en="rafael" name_pt="rafael" name_id="350000" height="2" group_drop="LIGHT" rank="VETERAN" rating="LEGENDARY" race="ASMODIANS" tribe="GUARD_DARK" type="GENERAL" ai="general" srange="5" sangle="300" arange="2" attack_speed="2000" hpgauge="3" cancel_level="0">
 		<stats maxHp="10340535">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
@@ -359175,7 +359263,7 @@
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
 		<talk_info distance="5" is_dialog="true" func_dialogs="4 125" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="800719" level="55" name_en="Greywing" name_pt="Moeda npc01" name_id="462708" height="1.8" title_id="350410" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="USEALL" type="GENERAL" ai="general" srange="20" sangle="300" arange="2" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="800719" level="55" name_en="Greywing" name_pt="Moeda npc01" name_id="462708" height="1.8" title_id="350410" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="USEALL" type="GENERAL" ai="general" srange="20" sangle="300" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="18756">
 			<speeds walk="1.5" group_walk="1.5" run="6" run_fight="4.2" group_run_fight="4.2" />
 		</stats>
@@ -359425,7 +359513,7 @@
 		<bound_radius front="0.325" side="0.42" upper="0.2" />
 		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="800739" level="60" name_en="Poevius’ 3rd Note" name_pt="Eu só quero .. voltar .." name_id="462734" height="2" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="FIELD_OBJECT_LIGHT" type="GENERAL" ai="noaction" srange="20" sangle="300" arange="2" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="800739" level="60" name_en="Poevius’ 3rd Note" name_pt="Eu só quero .. voltar .." name_id="462734" height="2" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="FIELD_OBJECT_LIGHT" type="GENERAL" ai="noaction" srange="20" sangle="300" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="23691">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
@@ -359435,7 +359523,7 @@
 		<bound_radius front="0.325" side="0.42" upper="0.2" />
 		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="800740" level="65" name_en="Poevius’ 4th Notes" name_pt="Ornamento de Alquimia" name_id="462735" height="2" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="FIELD_OBJECT_LIGHT" type="GENERAL" ai="noaction" srange="20" sangle="240" arange="2" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="800740" level="65" name_en="Poevius’ 4th Notes" name_pt="Ornamento de Alquimia" name_id="462735" height="2" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="FIELD_OBJECT_LIGHT" type="GENERAL" ai="noaction" srange="20" sangle="240" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="26116">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
@@ -359486,7 +359574,7 @@
 		<bound_radius front="0.325" side="0.42" upper="0.2" />
 		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="800744" level="60" name_en="Lonergan’s 4th Note" name_pt="Pódio de alquimia" name_id="462739" height="2" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="FIELD_OBJECT_DARK" type="GENERAL" ai="noaction" srange="10" sangle="300" arange="2" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="800744" level="60" name_en="Lonergan’s 4th Note" name_pt="Pódio de alquimia" name_id="462739" height="2" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="FIELD_OBJECT_DARK" type="GENERAL" ai="noaction" srange="10" sangle="300" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="23691">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
@@ -360085,7 +360173,7 @@
 		<bound_radius front="0.7" side="0.444" upper="1.375" />
 		<talk_info distance="5" is_dialog="true" func_dialogs="2" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="800788" level="1" name_en="Solorius Gift Box" name_pt="Caixa de Presentes de Solorius" name_id="462812" height="1.28" group_drop="DARK" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="GENERAL" type="GENERAL" ai="general" srange="20" sangle="240" arange="2" attack_speed="2000" hpgauge="3" attack_anims="0,0">
+	<npc_template npc_id="800788" level="1" name_en="Solorius Gift Box" name_pt="Caixa de Presentes de Solorius" name_id="462812" height="1.28" group_drop="DARK" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="GENERAL" type="GENERAL" ai="general" srange="20" sangle="240" arange="2" attack_speed="2000" hpgauge="3" attack_anims="0,0">
 		<stats maxHp="23691">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
@@ -360793,7 +360881,7 @@
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
 		<talk_info distance="5" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="800838" level="1" name_en="Portal Rift" name_pt="Fenda do n archit portal" name_id="462880" title_id="462882" height="1" group_drop="DARK" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="GENERAL" type="GENERAL" ai="general" srange="20" arange="2" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="800838" level="1" name_en="Portal Rift" name_pt="Fenda do n archit portal" name_id="462880" title_id="462882" height="1" group_drop="DARK" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="GENERAL" type="GENERAL" ai="general" srange="20" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="23691">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
@@ -361133,7 +361221,7 @@
 		<bound_radius front="0.25" side="0.35" upper="2" />
 		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="800861" level="65" name_en="Abyss Rift" name_pt="Abisma Fenda" name_id="462911" height="1" group_drop="DARK" rank="DISCIPLINED" rating="ELITE" race="ASMODIANS" tribe="FIELD_OBJECT_LIGHT" type="GENERAL" ai="obelisk_return_portal" srange="20" sangle="300" arange="2" attack_speed="2000" hpgauge="3" cancel_level="40">
+	<npc_template npc_id="800861" level="65" name_en="Abyss Rift" name_pt="Abisma Fenda" name_id="462911" height="1" group_drop="DARK" rank="DISCIPLINED" rating="ELITE" race="ELYOS" tribe="FIELD_OBJECT_LIGHT" type="GENERAL" ai="obelisk_return_portal" srange="20" sangle="300" arange="2" attack_speed="2000" hpgauge="3" cancel_level="40">
 		<stats maxHp="334868">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
@@ -361610,7 +361698,7 @@
 		<bound_radius front="0.25" side="0.35" upper="2" />
 		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="800894" level="65" name_en="Landing Site Teleport Statue" name_pt="Estátua de teletransporte do local de pouso" name_id="462943" height="2" title_id="462970" group_drop="LIGHT" rank="DISCIPLINED" rating="ELITE" race="ELYOS" tribe="GENERAL_DARK" type="GENERAL" ai="general" srange="20" sangle="300" arange="2" attack_speed="2000" hpgauge="3" cancel_level="40">
+	<npc_template npc_id="800894" level="65" name_en="Landing Site Teleport Statue" name_pt="Estátua de teletransporte do local de pouso" name_id="462943" height="2" title_id="462970" group_drop="LIGHT" rank="DISCIPLINED" rating="ELITE" race="ASMODIANS" tribe="GENERAL_DARK" type="GENERAL" ai="general" srange="20" sangle="300" arange="2" attack_speed="2000" hpgauge="3" cancel_level="40">
 		<stats maxHp="334868">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
@@ -364634,7 +364722,7 @@
 		<bound_radius front="0.0875" side="0.1225" upper="0.7" />
 		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="801133" level="65" name_en="Fortress Teleport Statue" name_pt="Fortaleza Teleporte Estátua" name_id="463215" height="2" title_id="463216" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="GENERAL" type="GENERAL" ai="general" srange="20" arange="2" attack_speed="2000" hpgauge="3" cancel_level="20">
+	<npc_template npc_id="801133" level="65" name_en="Fortress Teleport Statue" name_pt="Fortaleza Teleporte Estátua" name_id="463215" height="2" title_id="463216" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ELYOS" tribe="GENERAL" type="GENERAL" ai="general" srange="20" arange="2" attack_speed="2000" hpgauge="3" cancel_level="20">
 		<stats maxHp="246945" msup="817">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
@@ -366332,7 +366420,7 @@
 		<bound_radius front="0.25" side="0.35" upper="2" />
 		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="801258" level="60" name_en="Sarakiel" name_pt="Soldado Reian caído" name_id="463393" title_id="463627" height="1.8" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="USEALL" type="GENERAL" ai="aggressive" srange="20" arange="2" attack_speed="2000" hpgauge="3" attack_anims="529,396">
+	<npc_template npc_id="801258" level="60" name_en="Sarakiel" name_pt="Soldado Reian caído" name_id="463393" title_id="463627" height="1.8" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="USEALL" type="GENERAL" ai="general" srange="20" arange="2" attack_speed="2000" hpgauge="3" attack_anims="529,396">
 		<stats maxHp="23691">
 			<speeds walk="1.5" group_walk="1.5" run="6" run_fight="4.2" group_run_fight="4.2" />
 		</stats>
@@ -366342,7 +366430,7 @@
 		<bound_radius front="0.25" side="0.35" upper="2" />
 		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="801259" level="60" name_en="Sarakiel" name_pt="Cerca de ferro de Beritra" name_id="463394" title_id="463627" height="1.8" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="USEALL" type="GENERAL" ai="aggressive" srange="20" arange="2" attack_speed="2000" hpgauge="3" attack_anims="529,396">
+	<npc_template npc_id="801259" level="60" name_en="Sarakiel" name_pt="Cerca de ferro de Beritra" name_id="463394" title_id="463627" height="1.8" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="USEALL" type="GENERAL" ai="general" srange="20" arange="2" attack_speed="2000" hpgauge="3" attack_anims="529,396">
 		<stats maxHp="23691">
 			<speeds walk="1.5" group_walk="1.5" run="6" run_fight="4.2" group_run_fight="4.2" />
 		</stats>
@@ -370535,7 +370623,7 @@
 		</stats>
 		<bound_radius front="0.25" side="0.35" upper="2" />
 	</npc_template>
-	<npc_template npc_id="801636" level="65" name_en="Entrance to Tower of Illusion" name_pt="Protetor Paige" name_id="463811" height="2" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="FIELD_OBJECT_DARK" type="GENERAL" ai="base_flag" attack_speed="2000" hpgauge="3" flag_type="1" srange="20">
+	<npc_template npc_id="801636" level="65" name_en="Entrance to Tower of Illusion" name_pt="Protetor Paige" name_id="463811" height="2" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="FIELD_OBJECT_DARK" type="GENERAL" ai="base_flag" attack_speed="2000" hpgauge="3" flag_type="1" srange="20">
 		<stats maxHp="26116">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
@@ -371247,14 +371335,14 @@
 		<bound_radius front="1.007" side="0.362" upper="1.595" />
 		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="801716" level="65" name_en="Inggril, Daeva of Time" name_pt="Inggril, Daeva do Tempo" name_id="344296" height="1.8" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="GENERAL_DARK" type="GENERAL" ai="general" srange="30" arange="2" attack_speed="2000" hpgauge="3" attack_anims="529,396">
+	<npc_template npc_id="801716" level="65" name_en="Inggril, Daeva of Time" name_pt="Inggril, Daeva do Tempo" name_id="344296" height="1.8" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="GENERAL" type="GENERAL" ai="general" srange="30" arange="2" attack_speed="2000" hpgauge="3" attack_anims="529,396">
 		<stats maxHp="26116">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
 		<bound_radius front="0.2725" side="0.3815" upper="2.18" />
 		<talk_info distance="5" is_dialog="true" func_dialogs="35" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="801717" level="65" name_en="Inggness, Daeva of Time" name_pt="Inggness, Daeva do Tempo" name_id="344297" height="1.8" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="GENERAL" type="GENERAL" ai="general" srange="30" arange="2" attack_speed="2000" hpgauge="3" attack_anims="529,396">
+	<npc_template npc_id="801717" level="65" name_en="Inggness, Daeva of Time" name_pt="Inggness, Daeva do Tempo" name_id="344297" height="1.8" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="GENERAL_DARK" type="GENERAL" ai="general" srange="30" arange="2" attack_speed="2000" hpgauge="3" attack_anims="529,396">
 		<stats maxHp="26116">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
@@ -371275,7 +371363,7 @@
 		<bound_radius front="0.2725" side="0.3815" upper="2.18" />
 		<talk_info distance="5" is_dialog="true" func_dialogs="35" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="801720" level="65" name_en="Inggril, Daeva of Time" name_pt="Inggril, Daeva do Tempo" name_id="344296" height="1.8" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="GENERAL_DARK" type="GENERAL" ai="general" srange="30" arange="2" attack_speed="3000" hpgauge="3" attack_anims="529,396">
+	<npc_template npc_id="801720" level="65" name_en="Inggril, Daeva of Time" name_pt="Inggril, Daeva do Tempo" name_id="344296" height="1.8" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="GENERAL" type="GENERAL" ai="general" srange="30" arange="2" attack_speed="3000" hpgauge="3" attack_anims="529,396">
 		<stats maxHp="26116">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
@@ -371296,7 +371384,7 @@
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
 		<talk_info distance="5" is_dialog="true" func_dialogs="35" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="801723" level="1" name_en="Inggness, Daeva of Time" name_pt="Inggness, Daeva do Tempo" name_id="344297" height="1.8" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="GENERAL" type="GENERAL" ai="general" srange="30" arange="2" attack_speed="3000" hpgauge="3" attack_anims="529,396">
+	<npc_template npc_id="801723" level="1" name_en="Inggness, Daeva of Time" name_pt="Inggness, Daeva do Tempo" name_id="344297" height="1.8" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="GENERAL_DARK" type="GENERAL" ai="general" srange="30" arange="2" attack_speed="3000" hpgauge="3" attack_anims="529,396">
 		<stats maxHp="26116">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
@@ -372021,14 +372109,14 @@
 		<bound_radius front="0.25" side="0.35" upper="2" />
 		<talk_info distance="5" is_dialog="true" func_dialogs="2" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="801805" level="127" name_en="Massive Dranium Ore" name_pt="Protetor você" name_id="463809" height="2" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="GENERAL_DARK" type="GENERAL" ai="general" sangle="0" attack_speed="2000" hpgauge="3" srange="10">
+	<npc_template npc_id="801805" level="127" name_en="Massive Dranium Ore" name_pt="Protetor você" name_id="463809" height="2" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="NONE" tribe="NONE" type="GENERAL" ai="general" sangle="0" attack_speed="2000" hpgauge="3" srange="10">
 		<stats maxHp="26116">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
 		<bound_radius front="0.25" side="0.35" upper="2" />
 		<talk_info distance="5" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="801806" level="127" name_en="Massive Dranium Ore" name_pt="Protetor você" name_id="463809" height="2" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="GENERAL" type="GENERAL" ai="general" sangle="0" attack_speed="2000" hpgauge="3" srange="10">
+	<npc_template npc_id="801806" level="127" name_en="Massive Dranium Ore" name_pt="Protetor você" name_id="463809" height="2" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="NONE" tribe="NONE" type="GENERAL" ai="general" sangle="0" attack_speed="2000" hpgauge="3" srange="10">
 		<stats maxHp="26116">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
@@ -373563,7 +373651,7 @@
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="2" />
 	</npc_template>
-	<npc_template npc_id="801934" level="56" name_en="Havochaser Soldier" name_pt="Relíquia abençoada (Nível 2)" name_id="464180" title_id="464361" height="2" group_drop="LIGHT" rank="NOVICE" rating="NORMAL" race="ASMODIANS" tribe="GENERAL" type="GUARD" ai="aggressive" srange="5" arange="2" attack_speed="2000" hpgauge="3" attack_anims="433,499">
+	<npc_template npc_id="801934" level="56" name_en="Havochaser Soldier" name_pt="Relíquia abençoada (Nível 2)" name_id="464180" title_id="464361" height="2" group_drop="LIGHT" rank="NOVICE" rating="NORMAL" race="ASMODIANS" tribe="GENERAL_DARK" type="GUARD" ai="aggressive" srange="5" arange="2" attack_speed="2000" hpgauge="3" attack_anims="433,499">
 		<stats maxHp="12733">
 			<speeds walk="1.457" group_walk="1.457" run="6" run_fight="8" group_run_fight="6" />
 		</stats>
@@ -373576,7 +373664,7 @@
 		</equipment>
 		<bound_radius front="0.2875" side="0.4025" upper="2.3" />
 	</npc_template>
-	<npc_template npc_id="801935" level="56" name_en="Havochaser Soldier" name_pt="Relíquia abençoada (Nível 2)" name_id="464180" title_id="464361" height="2" group_drop="LIGHT" rank="NOVICE" rating="NORMAL" race="ASMODIANS" tribe="GENERAL" type="GUARD" ai="aggressive" srange="5" arange="2" attack_speed="2000" hpgauge="3" attack_anims="366,399">
+	<npc_template npc_id="801935" level="56" name_en="Havochaser Soldier" name_pt="Relíquia abençoada (Nível 2)" name_id="464180" title_id="464361" height="2" group_drop="LIGHT" rank="NOVICE" rating="NORMAL" race="ASMODIANS" tribe="GENERAL_DARK" type="GUARD" ai="aggressive" srange="5" arange="2" attack_speed="2000" hpgauge="3" attack_anims="366,399">
 		<stats maxHp="12733">
 			<speeds walk="1.457" group_walk="1.457" run="6" run_fight="8" group_run_fight="6" />
 		</stats>
@@ -374229,21 +374317,21 @@
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
 		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="802010" level="58" name_en="serghed" name_pt="serghed" name_id="350000" height="2" group_drop="DARK" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="USEALL" type="GENERAL" ai="noaction" srange="20" sangle="300" arange="2" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="802010" level="58" name_en="serghed" name_pt="serghed" name_id="350000" height="2" group_drop="DARK" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="USEALL" type="GENERAL" ai="noaction" srange="20" sangle="300" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="21426">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
 		<bound_radius front="0.25" side="0.35" upper="2" />
 		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="802011" level="58" name_en="sabran" name_pt="sabran" name_id="350000" height="2" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="USEALL" type="GENERAL" ai="noaction" srange="20" sangle="300" arange="2" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="802011" level="58" name_en="sabran" name_pt="sabran" name_id="350000" height="2" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="USEALL" type="GENERAL" ai="noaction" srange="20" sangle="300" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="21426">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
 		<bound_radius front="0.25" side="0.35" upper="2" />
 		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="802012" level="1" name_en="Golden Wind Supply Cube" name_pt="Base de Operações do Norte" name_id="464459" height="0.4762" group_drop="DARK" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="FIELD_OBJECT_LIGHT" type="GENERAL" ai="fly_loot" srange="20" sangle="300" arange="2" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="802012" level="1" name_en="Golden Wind Supply Cube" name_pt="Base de Operações do Norte" name_id="464459" height="0.4762" group_drop="DARK" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="FIELD_OBJECT_LIGHT" type="GENERAL" ai="fly_loot" srange="20" sangle="300" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="26116">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
@@ -376612,7 +376700,7 @@
 		<bound_radius front="0.25" side="0.35" upper="2" />
 		<talk_info distance="5" subdialog_type="FORT_CAPTURE" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="802203" level="1" name_en="Abyss Rift" name_pt="Hiroa" name_id="464623" height="0.7" group_drop="LIGHT" rank="DISCIPLINED" rating="ELITE" race="ELYOS" tribe="USEALL" type="GENERAL" ai="general" srange="15" arange="2" attack_speed="2000" hpgauge="3" cancel_level="40">
+	<npc_template npc_id="802203" level="1" name_en="Abyss Rift" name_pt="Hiroa" name_id="464623" height="0.7" group_drop="LIGHT" rank="DISCIPLINED" rating="ELITE" race="NONE" tribe="USEALL" type="GENERAL" ai="general" srange="15" arange="2" attack_speed="2000" hpgauge="3" cancel_level="40">
 		<stats maxHp="172">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
@@ -380513,7 +380601,7 @@
 		<bound_radius front="0.25" side="0.35" upper="2" />
 		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="802561" level="1" name_en="Asmodian Motion Device" name_pt="Dispositivo de Movimento Asmodiano" name_id="464793" height="2.1" group_drop="LIGHT" rank="DISCIPLINED" rating="ELITE" race="ELYOS" tribe="GENERAL_DARK" type="GENERAL" ai="general" srange="20" arange="2" attack_speed="2000" hpgauge="3" cancel_level="40">
+	<npc_template npc_id="802561" level="1" name_en="Asmodian Motion Device" name_pt="Dispositivo de Movimento Asmodiano" name_id="464793" height="2.1" group_drop="LIGHT" rank="DISCIPLINED" rating="ELITE" race="ASMODIANS" tribe="GENERAL_DARK" type="GENERAL" ai="general" srange="20" arange="2" attack_speed="2000" hpgauge="3" cancel_level="40">
 		<stats maxHp="129">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
@@ -380542,7 +380630,7 @@
 		<bound_radius front="0.25" side="0.35" upper="2" />
 		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="802563" level="60" name_en="Surprise Bomb" name_pt="Gibs" name_id="464905" height="2" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="GENERAL_DARK" type="GENERAL" ai="general" srange="30" arange="2" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="802563" level="60" name_en="Surprise Bomb" name_pt="Gibs" name_id="464905" height="2" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="GENERAL_DARK" type="GENERAL" ai="general" srange="30" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="23691">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
@@ -380612,7 +380700,7 @@
 		<bound_radius front="0.25" side="0.35" upper="2" />
 		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="802568" level="65" name_en="Trap Trigger" name_pt="Gatilho da Armadilha" name_id="464796" height="2" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="GENERAL_DARK" type="GENERAL" ai="general" srange="20" arange="2" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="802568" level="65" name_en="Trap Trigger" name_pt="Gatilho da Armadilha" name_id="464796" height="2" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="GENERAL_DARK" type="GENERAL" ai="general" srange="20" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="26116">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
@@ -380654,7 +380742,7 @@
 		<bound_radius front="0.375" side="0.525" upper="3" />
 		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="802571" level="1" name_en="Agent Veille" name_pt="Capitão do meio do meio do esquadrão de infiltração da 45ª" name_id="346023" height="2" group_drop="DARK" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="GENERAL" type="GENERAL" ai="general" srange="30" arange="2" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="802571" level="1" name_en="Agent Veille" name_pt="Capitão do meio do meio do esquadrão de infiltração da 45ª" name_id="346023" height="2" group_drop="DARK" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="GENERAL" type="GENERAL" ai="general" srange="30" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="112">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
@@ -382789,7 +382877,7 @@
 		<bound_radius front="0.25" side="0.35" upper="2" />
 		<talk_info distance="7" delay="3" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="802792" level="1" name_en="Asmodian Entrance Teleporter" name_pt="&lt;Soldado da fortaleza em ruínas&gt;" name_id="464934" height="2" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="FIELD_OBJECT_DARK" type="GENERAL" ai="portal" attack_speed="2000" hpgauge="3" flag_type="7" srange="20">
+	<npc_template npc_id="802792" level="1" name_en="Asmodian Entrance Teleporter" name_pt="&lt;Soldado da fortaleza em ruínas&gt;" name_id="464934" height="2" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="FIELD_OBJECT_DARK" type="GENERAL" ai="portal" attack_speed="2000" hpgauge="3" flag_type="7" srange="20">
 		<stats maxHp="172">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" />
 		</stats>
@@ -383603,35 +383691,40 @@
 		<bound_radius front="0.25" side="0.35" upper="2" />
 		<talk_info distance="5" is_dialog="true" func_dialogs="2 3" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="802918" level="70" name_en="Teleport Shugo (Teva)" name_pt="&lt;Para a Base&gt;" name_id="465210" height="1.8" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="BROWNIE" tribe="USEALL" type="GENERAL" ai="flag" attack_speed="2000" hpgauge="3" flag_type="7" arange="2" srange="20" attack_anims="0,0">
+	<npc_template npc_id="802918" level="70" name_en="Teleport Shugo (Teva)" name_pt="&lt;Para a Base&gt;" name_id="465210" height="1.8" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="BROWNIE" tribe="USEALL" type="GENERAL" ai="portal_dialog" attack_speed="2000" hpgauge="3" flag_type="7" arange="2" srange="20" attack_anims="0,0">
 		<stats maxHp="23568">
 			<speeds walk="1.5" group_walk="1.5" run="6" run_fight="4.2" group_run_fight="4.2" />
 		</stats>
 		<bound_radius front="0.25" side="0.35" upper="2" />
+		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="802919" level="70" name_en="Teleport Shugo (Teva)" name_pt="&lt;Para a Base&gt;" name_id="465211" height="1.8" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="BROWNIE" tribe="USEALL" type="GENERAL" ai="flag" attack_speed="2000" hpgauge="3" flag_type="7" arange="2" srange="20" attack_anims="0,0">
+	<npc_template npc_id="802919" level="70" name_en="Teleport Shugo (Teva)" name_pt="&lt;Para a Base&gt;" name_id="465211" height="1.8" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="BROWNIE" tribe="USEALL" type="GENERAL" ai="portal_dialog" attack_speed="2000" hpgauge="3" flag_type="7" arange="2" srange="20" attack_anims="0,0">
 		<stats maxHp="23568">
 			<speeds walk="1.5" group_walk="1.5" run="6" run_fight="4.2" group_run_fight="4.2" />
 		</stats>
 		<bound_radius front="0.25" side="0.35" upper="2" />
+		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="802920" level="65" name_en="Abyss Rift" name_pt="&lt;Para a Base&gt;" name_id="465217" height="1" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="FIELD_OBJECT_LIGHT" type="GENERAL" ai="flag" attack_speed="2000" hpgauge="3" flag_type="7" srange="20">
+	<npc_template npc_id="802920" level="65" name_en="Abyss Rift" name_pt="&lt;Para a Base&gt;" name_id="465217" height="1" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="FIELD_OBJECT_LIGHT" type="GENERAL" ai="portal" attack_speed="2000" hpgauge="3" flag_type="7" srange="20">
 		<stats maxHp="28386">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
 		<bound_radius front="0.25" side="0.35" upper="2" />
+		<talk_info distance="5" is_dialog="false" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="802921" level="65" name_en="Abyss Rift" name_pt="&lt;Para a Base&gt;" name_id="465218" height="2" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="FIELD_OBJECT_DARK" type="GENERAL" ai="flag" attack_speed="2000" hpgauge="3" flag_type="7" srange="20">
+	<npc_template npc_id="802921" level="65" name_en="Abyss Rift" name_pt="&lt;Para a Base&gt;" name_id="465218" height="2" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="FIELD_OBJECT_DARK" type="GENERAL" ai="portal" attack_speed="2000" hpgauge="3" flag_type="7" srange="20">
 		<stats maxHp="28386">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
 		<bound_radius front="0.25" side="0.35" upper="2" />
+		<talk_info distance="5" is_dialog="false" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="802922" level="70" name_en="Teleport Shugo (Runar, Teva)" name_pt="&lt;Para a Base&gt;" name_id="465242" height="1.8" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="BROWNIE" tribe="USEALL" type="GENERAL" ai="flag" attack_speed="2000" hpgauge="3" flag_type="7" arange="2" srange="20" attack_anims="0,0">
+	<npc_template npc_id="802922" level="70" name_en="Teleport Shugo (Runar, Teva)" name_pt="&lt;Para a Base&gt;" name_id="465242" height="1.8" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="BROWNIE" tribe="USEALL" type="GENERAL" ai="portal_dialog" attack_speed="2000" hpgauge="3" flag_type="7" arange="2" srange="20" attack_anims="0,0">
 		<stats maxHp="23568">
 			<speeds walk="1.5" group_walk="1.5" run="6" run_fight="4.2" group_run_fight="4.2" />
 		</stats>
 		<bound_radius front="0.25" side="0.35" upper="2" />
+		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="802923" level="65" name_en="Teleporter Shugo (Secret Black Cloud Station)" name_pt="&lt;Para a Base&gt;" name_id="465262" title_id="465265" height="2" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="BROWNIE" tribe="USEALL" type="GENERAL" ai="flag" attack_speed="2000" hpgauge="3" flag_type="7" arange="2" srange="20" attack_anims="0,0">
 		<stats maxHp="28386">
@@ -383812,11 +383905,12 @@
 		<bound_radius front="0.25" side="0.35" upper="2" />
 		<talk_info distance="3" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="802951" level="1" name_en="Balic Treasury Entrance" name_pt="&lt;Tropa da Expedição do 2º Belus Refuge&gt;" name_id="465010" height="2" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="CONSTRUCT" tribe="FIELD_OBJECT_DARK" type="GENERAL" ai="flag" attack_speed="2000" hpgauge="3" flag_type="8">
+	<npc_template npc_id="802951" level="1" name_en="Balic Treasury Entrance" name_pt="&lt;Tropa da Expedição do 2º Belus Refuge&gt;" name_id="465010" height="2" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="CONSTRUCT" tribe="FIELD_OBJECT_DARK" type="GENERAL" ai="portal" attack_speed="2000" hpgauge="3" flag_type="8">
 		<stats maxHp="172">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" />
 		</stats>
 		<bound_radius front="0.25" side="0.35" upper="2" />
+		<talk_info distance="5" is_dialog="false" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="802952" level="1" name_en="Nornir Portal" name_pt="&lt;Tropa da Expedição do 3º Refúgio de Belus&gt;" name_id="465011" height="2" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="CONSTRUCT" tribe="FIELD_OBJECT_DARK" type="GENERAL" ai="flag" attack_speed="2000" hpgauge="3" flag_type="8">
 		<stats maxHp="172">
@@ -384595,7 +384689,7 @@
 		</stats>
 		<bound_radius front="0.25" side="0.35" upper="2" />
 	</npc_template>
-	<npc_template npc_id="803078" level="65" name_en="Manifestation of Torment" name_pt="&lt;Para base&gt;" name_id="465237" height="2" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="GENERAL_DARK" type="GENERAL" ai="flag" attack_speed="2000" hpgauge="3" flag_type="6" srange="10">
+	<npc_template npc_id="803078" level="65" name_en="Manifestation of Torment" name_pt="&lt;Para base&gt;" name_id="465237" height="2" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="GENERAL_DARK" type="GENERAL" ai="flag" attack_speed="2000" hpgauge="3" flag_type="6" srange="10">
 		<stats maxHp="28386">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
@@ -386262,11 +386356,12 @@
 		</stats>
 		<bound_radius front="0.25" side="0.35" upper="2" />
 	</npc_template>
-	<npc_template npc_id="803571" level="60" name_en="Abyss Rift" name_pt="Albrich" name_id="465608" height="2" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="FIELD_OBJECT_ALL" type="GENERAL" ai="flag" attack_speed="2000" hpgauge="3" flag_type="7" arange="2" srange="15">
+	<npc_template npc_id="803571" level="60" name_en="Abyss Rift" name_pt="Albrich" name_id="465608" height="2" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="NONE" tribe="FIELD_OBJECT_ALL" type="GENERAL" ai="ided_entrance" attack_speed="2000" hpgauge="3" flag_type="7" arange="2" srange="15">
 		<stats maxHp="23691">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
 		<bound_radius front="0.25" side="0.35" upper="2" />
+		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="803572" level="70" name_en="Lodos" name_pt="Brodir" name_id="465610" title_id="465858" height="2.6" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="GENERAL" type="GENERAL" ai="general" attack_speed="2000" hpgauge="3" flag_type="7" srange="20" attack_anims="366,399">
 		<stats maxHp="23568">
@@ -390355,7 +390450,7 @@
 		<bound_radius front="0.25" side="0.35" upper="2" />
 		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="804457" level="65" name_en="Cloister of Kaisinel Teleport Statue" name_pt="Claustro da estátua de Teleporte Kaisinel" name_id="371451" height="2" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="GENERAL" type="GENERAL" ai="aggressive" srange="20" arange="2" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="804457" level="65" name_en="Cloister of Kaisinel Teleport Statue" name_pt="Claustro da estátua de Teleporte Kaisinel" name_id="371451" height="2" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="GENERAL" type="GENERAL" ai="portal_dialog" srange="20" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="28386">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
@@ -390369,7 +390464,7 @@
 		<bound_radius front="0.25" side="0.35" upper="2" />
 		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="804458" level="65" name_en="Convent of Marchutan Teleport Statue" name_pt="Convento da estátua de Teleporte Marchutan" name_id="371453" height="2" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="GENERAL_DARK" type="GENERAL" ai="aggressive" srange="20" arange="2" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="804458" level="65" name_en="Convent of Marchutan Teleport Statue" name_pt="Convento da estátua de Teleporte Marchutan" name_id="371453" height="2" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="GENERAL_DARK" type="GENERAL" ai="portal_dialog" srange="20" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="28386">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
@@ -390383,7 +390478,7 @@
 		<bound_radius front="0.25" side="0.35" upper="2" />
 		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="804459" level="65" name_en="Teleport Statue (Starting Point)" name_pt="Relíquia oculta" name_id="465861" height="2" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="GENERAL" type="GENERAL" ai="aggressive" srange="20" arange="2" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="804459" level="65" name_en="Teleport Statue (Starting Point)" name_pt="Relíquia oculta" name_id="465861" height="2" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="GENERAL" type="GENERAL" ai="portal_dialog" srange="20" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="28386">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>
@@ -390397,7 +390492,7 @@
 		<bound_radius front="0.25" side="0.35" upper="2" />
 		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="804460" level="1" name_en="Teleport Statue (Starting Point)" name_pt="Relíquia oculta" name_id="465861" height="2" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="GENERAL_DARK" type="GENERAL" ai="portal_dialog" srange="20" arange="2" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="804460" level="1" name_en="Teleport Statue (Starting Point)" name_pt="Relíquia oculta" name_id="465861" height="2" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="GENERAL_DARK" type="GENERAL" ai="portal_dialog" srange="20" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="107">
 			<speeds walk="0" group_walk="0" run="0" run_fight="0" group_run_fight="0" />
 		</stats>

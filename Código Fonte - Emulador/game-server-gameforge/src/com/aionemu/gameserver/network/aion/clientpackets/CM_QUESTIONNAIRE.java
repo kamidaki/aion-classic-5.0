@@ -39,7 +39,7 @@ public class CM_QUESTIONNAIRE extends AionClientPacket {
 
 	@Override
 	protected void runImpl() {
-		if (objectId > 0) {
+		if (objectId != 0) {
 			Player player = getConnection().getActivePlayer();
 			HTMLService.getReward(player, objectId, items);
 		}

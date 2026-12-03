@@ -16,7 +16,7 @@ public class ArenaOfFateInstance extends AbstractClassic50Instance {
 
 	@Override
 	protected int getDurationSeconds() {
-		return 300;
+		return 180; // Oficial Classic 5.0 client_world_damage.xml (time_limit=180)
 	}
 
 	@Override

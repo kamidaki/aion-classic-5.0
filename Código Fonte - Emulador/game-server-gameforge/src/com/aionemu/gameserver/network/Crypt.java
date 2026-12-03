@@ -89,9 +89,20 @@ public class Crypt {
 	}
 
 	/**
-	 * @return Deobfuscated client packet opcode
+	 * Client packet opcode obfuscation (Aion Classic 5.0, Game.dll 0x1801D32C0).
+	 *
+	 * @return Obfuscated wire opcode sent by client
+	 */
+	public static int encodeClientPacketOpcode(int opcode) {
+		return ((((opcode + 0xC4) ^ 0xE5) + 0x0C) ^ 0xDF) & 0xFFFF;
+	}
+
+	/**
+	 * Exact inverse of Aion Classic 5.0 client opcode obfuscation (Game.dll 0x1801D32C0).
+	 *
+	 * @return Deobfuscated native client packet opcode
 	 */
 	public static int decodeClientPacketOpcode(int opcode) {
-		return ((opcode ^ 0x36) - 0xC4) & 0xFFFF;
+		return ((((opcode ^ 0xDF) - 0x0C) ^ 0xE5) - 0xC4) & 0xFFFF;
 	}
 }

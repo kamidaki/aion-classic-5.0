@@ -6698,9 +6698,6 @@
 		<spawn npc_id="701504" respawn_time="295">
 			<spot h="46" static_id="1140" x="1224.109" y="368.2303" z="218.625"/>
 		</spawn>
-		<spawn npc_id="701505" respawn_time="295">
-			<spot h="76" static_id="1143" x="2762.4302" y="2130.5383" z="74.875"/>
-		</spawn>
 		<spawn npc_id="730105" respawn_time="295">
 			<spot h="0" static_id="471" x="1461.7454" y="1554.213" z="31.5778"/>
 		</spawn>
@@ -7277,14 +7274,8 @@
 		<spawn npc_id="802166" respawn_time="295">
 			<spot h="110" x="2212.148" y="2263.797" z="46.375"/>
 		</spawn>
-		<spawn npc_id="802167" respawn_time="295">
-			<spot h="110" x="2216.39" y="2262.006" z="46.375"/>
-		</spawn>
 		<spawn npc_id="802168" respawn_time="295">
 			<spot h="21" x="546.0432" y="1193.584" z="90.323"/>
-		</spawn>
-		<spawn npc_id="802169" respawn_time="295">
-			<spot h="116" x="553.8811" y="1182.2155" z="89.875"/>
 		</spawn>
 	</spawn_map>
 </spawns>

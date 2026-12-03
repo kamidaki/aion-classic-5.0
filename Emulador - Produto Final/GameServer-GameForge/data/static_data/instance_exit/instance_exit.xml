@@ -102,7 +102,7 @@
 	<instance_exit instance_id="300630000" exit_world="220080000" race="ASMODIANS" x="2857.5056" y="1674.4569" z="306.40497" h="13" />
 	<instance_exit instance_id="300800000" exit_world="210050000" race="ELYOS" x="1339.667" y="276.2391" z="589.3656" h="0" />
 	<instance_exit instance_id="300800000" exit_world="220070000" race="ASMODIANS" x="1763.0" y="2911.0" z="554.7982" h="0" />
-	<instance_exit instance_id="390000000" exit_world="110010000" race="ELYOS" x="1323.5" y="1511.8" z="568.1" h="0" />
+	<instance_exit instance_id="390000000" exit_world="110010000" race="ELYOS" x="1397" y="1687" z="573.123" h="45" />
 	<instance_exit instance_id="390000000" exit_world="120010000" race="ASMODIANS" x="1469" y="1450" z="176.93" h="30" />
 	<instance_exit instance_id="300151000" exit_world="210050000" race="ELYOS" x="1339.667" y="276.2391" z="589.3656" h="0" />
 	<instance_exit instance_id="300151000" exit_world="220070000" race="ASMODIANS" x="1763.0" y="2911.0" z="554.7982" h="0" />

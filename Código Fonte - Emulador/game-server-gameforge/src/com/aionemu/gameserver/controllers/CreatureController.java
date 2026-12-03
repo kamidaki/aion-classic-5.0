@@ -521,10 +521,10 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 				// O S_LOAD_SKILL_COOLTIME vem depois para acertar o fim com o cooldown do servidor.
 				if (used && index > 0 && getOwner() instanceof Player player) {
 					int cooldownId = skill.getSkillTemplate().getCooldownId();
-					for (PlayerSkillEntry learned : player.getSkillList().getAllSkills())
-						if (DataManager.SKILL_DATA.getSkillTemplate(learned.getSkillId()).getCooldownId() == cooldownId)
-							PacketSendUtility.sendPacket(player, new SM_SUMMON_PANEL_REMOVE(learned.getSkillId()));
-					PacketSendUtility.sendPacket(player, new SM_SKILL_COOLDOWN(player, Map.of(cooldownId, player.getSkillCoolDown(cooldownId)), false));
+					long expiration = player.getSkillCoolDown(cooldownId);
+					if (expiration > System.currentTimeMillis()) {
+						SM_SKILL_COOLDOWN.sendActiveCooldowns(player, Map.of(cooldownId, expiration), false);
+					}
 				}
 				return used;
 			}

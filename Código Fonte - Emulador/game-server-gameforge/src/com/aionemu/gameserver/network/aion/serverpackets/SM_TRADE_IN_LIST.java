@@ -27,7 +27,6 @@ public class SM_TRADE_IN_LIST extends AionServerPacket {
 			writeD(npc.getObjectId());
 			writeC(tlist.getTradeNpcType().index());
 			writeD(buyPriceModifier); // Vendor Buy Price Modifier
-			writeD(100);// new aion 4.5
 			writeH(tlist.getCount());
 			for (TradeTab tradeTabl : tlist.getTradeTablist()) {
 				writeD(tradeTabl.getId());

@@ -262,8 +262,8 @@ public class SM_PET extends AionServerPacket {
 							break;
 					}
 				} else if (subType == 3) {
-					// looting NPC
-					if (lootNpcObjId > 0) {
+					// looting NPC (Classic 5.0 NPC ObjectIds start at 0x80000000 -> negative signed Java int)
+					if (lootNpcObjId != 0) {
 						writeC(isActing ? 1 : 2); // 0x02 display looted msg.
 						writeD(lootNpcObjId);
 					} else {

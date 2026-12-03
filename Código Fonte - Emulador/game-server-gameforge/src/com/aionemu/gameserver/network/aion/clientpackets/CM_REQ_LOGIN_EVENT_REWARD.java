@@ -8,7 +8,7 @@ import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.services.LoginEventService;
 
 /**
- * Opcode wire 0x0235 (nat 0x013F) - C_REQ_LOGIN_EVENT_REWARD (Game.dll 0x1802B03A0).
+ * Opcode wire 0x022D (nat 0x013F) - C_REQ_LOGIN_EVENT_REWARD (Game.dll 0x1802B03A0 -> 0x1801D32C0).
  * Payload: [D eventId] (4 bytes). Responds with S_LOGIN_EVENT_INFO (0x01AA).
  */
 public class CM_REQ_LOGIN_EVENT_REWARD extends AionClientPacket {

@@ -82,7 +82,7 @@ public class SummonsService {
 
 			SkillTemplate summoningSkill = DataManager.SKILL_DATA.getSkillTemplate(summon.getSummonedBySkillId());
 			if (summoningSkill != null && summoningSkill.getCooldown() > 0)
-				master.setSkillCoolDown(summoningSkill.getCooldownId(), summoningSkill.getCooldown() * 100 + System.currentTimeMillis());
+				master.setSkillCoolDown(summoningSkill.getCooldownId(), summoningSkill.getCooldown() * 100L + System.currentTimeMillis());
 
 			if (unsummonType == UnsummonType.DISTANCE)
 				PacketSendUtility.sendPacket(master, SM_SYSTEM_MESSAGE.STR_SKILL_SUMMON_UNSUMMON_BY_TOO_DISTANCE());
