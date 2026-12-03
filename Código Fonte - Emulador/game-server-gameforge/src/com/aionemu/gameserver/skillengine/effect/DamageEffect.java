@@ -43,6 +43,10 @@ public abstract class DamageEffect extends EffectTemplate {
 	@Override
 	public void calculateDamage(Effect effect) {
 		int valueWithDelta = calculateBaseValue(effect);
+		if (effect.getSkill() != null && effect.getSkillTemplate().getUltraDamageBoost() > 0 && effect.getSkill().getConsumedDp() > 0) {
+			float dpScale = Math.min(4000, effect.getSkill().getConsumedDp()) / 4000f;
+			valueWithDelta = Math.round(valueWithDelta * (1f + dpScale * (effect.getSkillTemplate().getUltraDamageBoost() / 100f)));
+		}
 		if (element != SkillElement.NONE)
 			valueWithDelta *= effect.getEffector().getGameStats().getKnowledge().getCurrent() / 100f;
 

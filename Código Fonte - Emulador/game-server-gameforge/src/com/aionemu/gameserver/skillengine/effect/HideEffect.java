@@ -94,7 +94,8 @@ public class HideEffect extends BufEffect {
 							effect.endEffect();
 						return;
 					}
-					boolean isShapeChange = skill.getSkillTemplate().getEffects().hasAnyEffectType(EffectType.SHAPECHANGE);
+					boolean isShapeChange = skill.getSkillTemplate().getEffects() != null
+						&& skill.getSkillTemplate().getEffects().hasAnyEffectType(EffectType.SHAPECHANGE);
 					if (isShapeChange || !skill.isSelfBuff() || ++buffNumber >= getBuffCount())
 						effect.endEffect();
 				}

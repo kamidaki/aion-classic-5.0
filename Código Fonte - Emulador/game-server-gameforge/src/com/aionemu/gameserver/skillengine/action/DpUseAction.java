@@ -29,7 +29,13 @@ public class DpUseAction extends Action {
 			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_SKILL_NOT_ENOUGH_DP());
 			return false;
 		}
-		player.getCommonData().setDp(currentDp - value);
+		if (skill.getSkillTemplate().isUltraSkill()) {
+			skill.setConsumedDp(currentDp);
+			player.getCommonData().setDp(0);
+		} else {
+			skill.setConsumedDp(value);
+			player.getCommonData().setDp(currentDp - value);
+		}
 		return true;
 	}
 

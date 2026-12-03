@@ -54,6 +54,16 @@ public final class EnchantSynergyService {
 	}
 
 	/**
+	 * Effective enchant synergy sum capped by the highest matched {@code client_accumulated_enchant_effect} entry, matching client EnchantAddDmg calculation.
+	 */
+	public static int getEffectiveEnchantSum(Player player) {
+		if (player == null || player.getEquipment() == null || DataManager.ENCHANT_SYNERGY_DATA == null)
+			return 0;
+		EnchantSynergyLevel level = DataManager.ENCHANT_SYNERGY_DATA.getLevel(getEnchantSum(player));
+		return level != null ? level.getSum() : 0;
+	}
+
+	/**
 	 * Recalcula depois de equipar, desequipar ou mudar o encantamento de um item equipado; só troca o bônus quando o nível muda.
 	 */
 	public static void recalculate(Player player) {

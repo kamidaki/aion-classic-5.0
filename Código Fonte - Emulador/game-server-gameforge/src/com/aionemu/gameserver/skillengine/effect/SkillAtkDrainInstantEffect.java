@@ -28,6 +28,9 @@ public class SkillAtkDrainInstantEffect extends DamageEffect {
 	public void applyEffect(Effect effect) {
 		super.applyEffect(effect);
 		ThreadPoolManager.getInstance().schedule(() -> {
+			if (effect.getEffector() == null || effect.getEffector().getLifeStats() == null || effect.getEffector().isDead()) {
+				return;
+			}
 			if (hpPercent != 0) {
 				effect.getEffector().getLifeStats().increaseHp(TYPE.ABSORBED_HP, effect.getReserveds(position).getValue() * hpPercent / 100, effect,
 						LOG.SKILLLATKDRAININSTANT);

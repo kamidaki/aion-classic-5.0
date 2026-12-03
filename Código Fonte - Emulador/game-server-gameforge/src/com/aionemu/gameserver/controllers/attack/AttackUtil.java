@@ -20,6 +20,7 @@ import com.aionemu.gameserver.model.templates.item.ItemAttackType;
 import com.aionemu.gameserver.model.templates.item.enums.ItemGroup;
 import com.aionemu.gameserver.model.templates.item.enums.ItemSubType;
 import com.aionemu.gameserver.model.templates.npc.NpcTemplate;
+import com.aionemu.gameserver.services.item.EnchantSynergyService;
 import com.aionemu.gameserver.skillengine.effect.*;
 import com.aionemu.gameserver.skillengine.effect.modifier.ActionModifier;
 import com.aionemu.gameserver.skillengine.model.Effect;
@@ -313,6 +314,13 @@ public class AttackUtil {
 					break;
 			}
 		}
+		if (template.getEnchantAddDmg() > 0 && effector instanceof Player player) {
+			bonus += EnchantSynergyService.getEffectiveEnchantSum(player) * template.getEnchantAddDmg();
+		}
+		int boosterDmg = com.aionemu.gameserver.skillengine.model.SkillBoosterService.getDamageBonus(effector, effect.getSkillId(), template);
+		if (boosterDmg > 0) {
+			bonus += boosterDmg;
+		}
 
 		boolean isPhysical = element == SkillElement.NONE;
 		if (!useTemplateDmg) {
@@ -356,7 +364,7 @@ public class AttackUtil {
 		if (effect.getSkill() != null && effect.getSkill().getEffectedList().size() > 1 && template.isShared()) {
 			damage /= effect.getSkill().getEffectedList().size();
 		}
-		damage = StatFunctions.adjustDamageByPvpOrPveModifiers(effector, effected, damage, effect.getPvpDamage(), useTemplateDmg, element);
+		damage = StatFunctions.adjustDamageByPvpOrPveModifiers(effector, effected, damage, effect.getPvpDamage(), effect.getPveDamage(), useTemplateDmg, element);
 		damage = TargetLockEffect.modifyDamage(effector, effected, damage);
 		if (effect.getItemTemplate() != null && effect.getItemTemplate().getItemGroup() == ItemGroup.GODSTONE) // ProcDamageReduce, em %
 			damage *= Math.max(0, 100 - effected.getGameStats().getStat(StatEnum.PROC_DAMAGE_REDUCE, 0).getCurrent()) / 100f;
@@ -498,7 +506,7 @@ public class AttackUtil {
 				damage = calculateWeaponCritical(effector, template.getElement(), effected, damage, getWeaponGroup(effector, true), critAddDmg,
 					StatEnum.MAGICAL_CRITICAL_DAMAGE_REDUCE, true);
 			}
-			damage = StatFunctions.adjustDamageByPvpOrPveModifiers(effector, effected, damage, effect.getPvpDamage(), false, template.getElement());
+			damage = StatFunctions.adjustDamageByPvpOrPveModifiers(effector, effected, damage, effect.getPvpDamage(), effect.getPveDamage(), false, template.getElement());
 			damage = TargetLockEffect.modifyDamage(effector, effected, damage);
 		}
 
