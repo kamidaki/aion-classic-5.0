@@ -277,9 +277,12 @@ public final class PlayerEnterWorldService {
 			// 5.1 Classic 5.0 Warmup Sequence (from official Wireshark PCAP)
 			client.sendPacket(new SM_CHALLENGE_GUIDE_TABS());
 			PlayerWardrobeService.getInstance().onEnterWorld(player); // S 0x122, logo antes do 0x138 como na captura
-			client.sendPacket(new SM_RANKING_BADGE(player.getPlayerSettings().isRankingBadgeShown()));
+			int activeRankingBadgeId = com.aionemu.gameserver.services.ranking.RankingService.getInstance().getActiveBadgeId(player.getObjectId());
+			client.sendPacket(new SM_RANKING_BADGE(activeRankingBadgeId, player.getPlayerSettings().isRankingBadgeShown()));
+			client.sendPacket(com.aionemu.gameserver.services.ranking.RankingService.getInstance().buildBadgeListPacket(player.getObjectId()));
 			StorybookService.onEnterWorld(player); // S 0x14C e 0x14D
 			MorosService.onEnterWorld(player); // S 0x169, logo depois do 0x14D como na captura
+			com.aionemu.gameserver.services.LoginEventService.getInstance().onEnterWorld(player); // S 0x01AA (S_LOGIN_EVENT_INFO)
 			com.lostacademy.lostsocket.secure.SecureAreaService.getInstance().onEnterWorld(player); // S 0x16B (SM_ALTER_INFO)
 			PlayerWardrobeService.getInstance().onEnterWorldHairstyle(player); // S 0x177, lista de cabelo do Wardrobe
 			client.sendPacket(new SM_AVATAR_PRESENCE_INIT(player.getObjectId()));

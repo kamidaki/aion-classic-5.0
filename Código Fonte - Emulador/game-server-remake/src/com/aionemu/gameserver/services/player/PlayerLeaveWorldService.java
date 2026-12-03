@@ -153,6 +153,7 @@ public class PlayerLeaveWorldService {
 				safeRun(player, "PlayerMoveTaskManager", () -> PlayerMoveTaskManager.getInstance().removePlayer(player));
 				safeRun(player, "CM_QUEST_TELEPORT", () -> com.aionemu.gameserver.network.aion.clientpackets.CM_QUEST_TELEPORT.onPlayerLogout(objectId));
 				safeRun(player, "LegionBuffService", () -> com.aionemu.gameserver.services.LegionBuffService.getInstance().onPlayerLogout(objectId));
+				safeRun(player, "LoginEventService", () -> com.aionemu.gameserver.services.LoginEventService.getInstance().onPlayerLogout(player));
 				safeRun(player, "SkillSkinService", () -> com.aionemu.gameserver.services.SkillSkinService.getInstance().onLogout(objectId));
 				safeRun(player, "SiegeService", () -> SiegeService.getInstance().getRvrEventPlayers().remove(player));
 

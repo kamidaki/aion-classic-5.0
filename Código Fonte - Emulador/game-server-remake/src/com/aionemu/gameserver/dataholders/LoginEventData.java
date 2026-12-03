@@ -1,0 +1,206 @@
+package com.aionemu.gameserver.dataholders;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+import javax.xml.bind.Unmarshaller;
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlAttribute;
+import javax.xml.bind.annotation.XmlElement;
+import javax.xml.bind.annotation.XmlRootElement;
+import javax.xml.bind.annotation.XmlTransient;
+
+/**
+ * Canonical Classic 5.0 Login Reward Events imported from PC/client_login_event.xml (login_event/login_events.xml).
+ */
+@XmlRootElement(name = "login_events")
+@XmlAccessorType(XmlAccessType.FIELD)
+public class LoginEventData {
+
+	@XmlElement(name = "event")
+	private List<LoginEventTemplate> events = new ArrayList<>();
+
+	@XmlTransient
+	private final Map<Integer, LoginEventTemplate> byId = new LinkedHashMap<>();
+
+	@XmlTransient
+	private List<LoginEventTemplate> activeEvents = Collections.emptyList();
+
+	void afterUnmarshal(Unmarshaller u, Object parent) {
+		List<LoginEventTemplate> actives = new ArrayList<>();
+		if (events != null) {
+			for (LoginEventTemplate event : events) {
+				event.index();
+				byId.put(event.getId(), event);
+				if (event.isActive()) {
+					actives.add(event);
+				}
+			}
+		}
+		activeEvents = Collections.unmodifiableList(actives);
+		events = null;
+	}
+
+	public LoginEventTemplate getEvent(int eventId) {
+		return byId.get(eventId);
+	}
+
+	public List<LoginEventTemplate> getActiveEvents() {
+		return activeEvents;
+	}
+
+	public int size() {
+		return byId.size();
+	}
+
+	@XmlAccessorType(XmlAccessType.FIELD)
+	public static class LoginEventTemplate {
+
+		@XmlAttribute(required = true)
+		private int id;
+
+		@XmlAttribute(required = true)
+		private String name;
+
+		@XmlAttribute(name = "attend_type", required = true)
+		private int attendType;
+
+		@XmlAttribute(name = "replenish_cost_type", required = true)
+		private String replenishCostType;
+
+		@XmlAttribute(name = "replenish_cost", required = true)
+		private long replenishCost;
+
+		@XmlAttribute(name = "replenish_item_id")
+		private int replenishItemId;
+
+		@XmlAttribute(required = true)
+		private boolean active;
+
+		@XmlElement(name = "day")
+		private List<DayReward> days = new ArrayList<>();
+
+		@XmlElement(name = "inarow")
+		private List<InarowReward> inarows = new ArrayList<>();
+
+		void index() {
+			days = days == null ? Collections.emptyList() : Collections.unmodifiableList(days);
+			inarows = inarows == null ? Collections.emptyList() : Collections.unmodifiableList(inarows);
+		}
+
+		public int getId() {
+			return id;
+		}
+
+		public String getName() {
+			return name;
+		}
+
+		public int getAttendType() {
+			return attendType;
+		}
+
+		public String getReplenishCostType() {
+			return replenishCostType == null ? "none" : replenishCostType;
+		}
+
+		public long getReplenishCost() {
+			return replenishCost;
+		}
+
+		public int getReplenishItemId() {
+			return replenishItemId;
+		}
+
+		public boolean isActive() {
+			return active;
+		}
+
+		public boolean supportsReplenish() {
+			String t = getReplenishCostType();
+			return !t.isEmpty() && !t.equalsIgnoreCase("none") && replenishCost > 0;
+		}
+
+		public List<DayReward> getDays() {
+			return days;
+		}
+
+		public DayReward getDay(int oneBasedDay) {
+			if (oneBasedDay < 1 || oneBasedDay > days.size())
+				return null;
+			return days.get(oneBasedDay - 1);
+		}
+
+		public List<InarowReward> getInarows() {
+			return inarows;
+		}
+	}
+
+	@XmlAccessorType(XmlAccessType.FIELD)
+	public static class DayReward {
+
+		@XmlAttribute(required = true)
+		private int number;
+
+		@XmlAttribute(name = "item_id", required = true)
+		private int itemId;
+
+		@XmlAttribute(required = true)
+		private long count;
+
+		@XmlAttribute(name = "min_level", required = true)
+		private int minLevel;
+
+		public int getNumber() {
+			return number;
+		}
+
+		public int getItemId() {
+			return itemId;
+		}
+
+		public long getCount() {
+			return count;
+		}
+
+		public int getMinLevel() {
+			return minLevel;
+		}
+	}
+
+	@XmlAccessorType(XmlAccessType.FIELD)
+	public static class InarowReward {
+
+		@XmlAttribute(required = true)
+		private int index;
+
+		@XmlAttribute(name = "required_days", required = true)
+		private int requiredDays;
+
+		@XmlAttribute(name = "item_id", required = true)
+		private int itemId;
+
+		@XmlAttribute(required = true)
+		private long count;
+
+		public int getIndex() {
+			return index;
+		}
+
+		public int getRequiredDays() {
+			return requiredDays;
+		}
+
+		public int getItemId() {
+			return itemId;
+		}
+
+		public long getCount() {
+			return count;
+		}
+	}
+}
