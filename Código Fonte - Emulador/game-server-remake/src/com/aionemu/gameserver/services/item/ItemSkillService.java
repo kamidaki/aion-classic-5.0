@@ -6,6 +6,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.aionemu.gameserver.GameServer;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.DescriptionId;
 import com.aionemu.gameserver.model.gameobjects.Item;
@@ -75,58 +76,84 @@ public final class ItemSkillService {
 
 	public static void onUnequip(Player player, Item item) {
 		int skillId = item.getBuffSkill();
-		if (skillId == 0 || !SkillLearnService.removeSkill(player, skillId))
+		if (skillId == 0)
+			return;
+		// Do not strip the temporary skill if another currently equipped item also grants the same skillId
+		if (player.getEquipment() != null) {
+			for (Item equipped : player.getEquipment().getEquippedItems()) {
+				if (equipped != null && equipped.getObjectId() != item.getObjectId() && equipped.getBuffSkill() == skillId)
+					return;
+			}
+		}
+		if (!SkillLearnService.removeSkill(player, skillId))
 			return;
 		if (player.isSpawned())
 			PacketSendUtility.sendPacket(player,
 				new SM_SYSTEM_MESSAGE(MSG_SKILL_DISABLED_UNEQUIPPED, new DescriptionId(itemDescription(item)), new DescriptionId(skillDescription(skillId))));
 	}
 
+	private static boolean canReassign(Player player) {
+		return player != null && player.isOnline() && player.isSpawned() && !player.isDead() && !player.isTrading()
+			&& !player.hasStore() && !GameServer.isShuttingDownSoon();
+	}
+
 	/**
 	 * C 0x107: cobra o Reassign e sorteia a skill que o jogador pode aceitar.
 	 */
 	public static void requestReassign(Player player, int itemObjId) {
-		Item item = findItem(player, itemObjId);
-		ItemSkillSet skillSet = item == null ? null : DataManager.ITEM_SKILL_SET_DATA.getSkillSet(item.getItemId());
-		if (skillSet == null) {
-			log.warn("Reassign: {} pediu o item {} sem conjunto de skill", player.getName(), itemObjId);
+		if (!canReassign(player))
 			return;
+		synchronized (player) {
+			if (!canReassign(player))
+				return;
+			Item item = findItem(player, itemObjId);
+			ItemSkillSet skillSet = item == null ? null : DataManager.ITEM_SKILL_SET_DATA.getSkillSet(item.getItemId());
+			if (skillSet == null) {
+				log.warn("Reassign: {} pediu o item {} sem conjunto de skill", player.getName(), itemObjId);
+				return;
+			}
+			if (!QunaService.spend(player, skillSet.getQuna(), QunaService.CODE_ITEM_SKILL_REASSIGN, false)) {
+				log.info("Reassign: {} sem {} Quna para o item {}", player.getName(), skillSet.getQuna(), item.getItemId());
+				return;
+			}
+			int rolled = skillSet.roll();
+			pending.put(player.getObjectId(), new Pending(itemObjId, rolled));
+			PacketSendUtility.sendPacket(player, new SM_ITEM_SKILL_REASSIGN(itemObjId, item.getBuffSkill(), rolled));
 		}
-		if (!QunaService.spend(player, skillSet.getQuna(), QunaService.CODE_ITEM_SKILL_REASSIGN, false)) {
-			log.info("Reassign: {} sem {} Quna para o item {}", player.getName(), skillSet.getQuna(), item.getItemId());
-			return;
-		}
-		int rolled = skillSet.roll();
-		pending.put(player.getObjectId(), new Pending(itemObjId, rolled));
-		PacketSendUtility.sendPacket(player, new SM_ITEM_SKILL_REASSIGN(itemObjId, item.getBuffSkill(), rolled));
 	}
 
 	/**
 	 * C 0x130: 0 mantém a skill atual; a skill sorteada troca.
 	 */
 	public static void selectReassign(Player player, int itemObjId, int skillId) {
-		Pending roll = pending.remove(player.getObjectId());
-		Item item = findItem(player, itemObjId);
-		if (roll == null || roll.itemObjId() != itemObjId || item == null) {
-			log.warn("Reassign: {} escolheu {} no item {} sem sorteio pendente", player.getName(), skillId, itemObjId);
+		if (!canReassign(player))
 			return;
+		synchronized (player) {
+			if (!canReassign(player))
+				return;
+			Pending roll = pending.remove(player.getObjectId());
+			Item item = findItem(player, itemObjId);
+			if (roll == null || roll.itemObjId() != itemObjId || item == null) {
+				log.warn("Reassign: {} escolheu {} no item {} sem sorteio pendente", player.getName(), skillId, itemObjId);
+				return;
+			}
+			int oldSkillId = item.getBuffSkill();
+			if (skillId != roll.skillId()) {
+				PacketSendUtility.sendPacket(player, new SM_SYSTEM_MESSAGE(MSG_REASSIGN_CANCELED, new DescriptionId(itemDescription(item))));
+				PacketSendUtility.sendPacket(player, new SM_ITEM_SKILL_REASSIGN_RESULT(itemObjId, oldSkillId, oldSkillId));
+				return;
+			}
+			boolean equipped = item.isEquipped();
+			if (equipped)
+				onUnequip(player, item);
+			item.setBuffSkill(skillId);
+			item.setPersistentState(PersistentState.UPDATE_REQUIRED);
+			if (equipped)
+				onEquip(player, item);
+			PacketSendUtility.sendPacket(player, new SM_INVENTORY_UPDATE_ITEM(player, item));
+			PacketSendUtility.sendPacket(player, new SM_SYSTEM_MESSAGE(MSG_REASSIGN_SUCCEED, new DescriptionId(itemDescription(item))));
+			PacketSendUtility.sendPacket(player, new SM_ITEM_SKILL_REASSIGN_RESULT(itemObjId, oldSkillId, skillId));
 		}
-		int oldSkillId = item.getBuffSkill();
-		if (skillId != roll.skillId()) {
-			PacketSendUtility.sendPacket(player, new SM_SYSTEM_MESSAGE(MSG_REASSIGN_CANCELED, new DescriptionId(itemDescription(item))));
-			PacketSendUtility.sendPacket(player, new SM_ITEM_SKILL_REASSIGN_RESULT(itemObjId, oldSkillId, oldSkillId));
-			return;
-		}
-		boolean equipped = item.isEquipped();
-		if (equipped)
-			onUnequip(player, item);
-		item.setBuffSkill(skillId);
-		item.setPersistentState(PersistentState.UPDATE_REQUIRED);
-		if (equipped)
-			onEquip(player, item);
-		PacketSendUtility.sendPacket(player, new SM_INVENTORY_UPDATE_ITEM(player, item));
-		PacketSendUtility.sendPacket(player, new SM_SYSTEM_MESSAGE(MSG_REASSIGN_SUCCEED, new DescriptionId(itemDescription(item))));
-		PacketSendUtility.sendPacket(player, new SM_ITEM_SKILL_REASSIGN_RESULT(itemObjId, oldSkillId, skillId));
 	}
 
 	public static void onLogout(Player player) {
