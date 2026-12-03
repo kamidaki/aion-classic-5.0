@@ -30,7 +30,7 @@ public class SM_ABYSS_RANK extends AionServerPacket {
 		int currentRankId = rank.getRank().getId();
 		int nextRankId = currentRankId < AbyssRankEnum.values().length ? currentRankId + 1 : currentRankId;
 		int apRequired = AbyssRankEnum.getRankById(nextRankId).getRequiredAP();
-		int percent = apRequired > 0 ? (int) (100 * rank.getAp() / apRequired) : 0;
+		int percent = apRequired > 0 ? (int) Math.min(100L, Math.max(0L, (100L * rank.getAp()) / apRequired)) : 0;
 
 		writeQ(rank.getAp()); // 8 (curAP)
 		writeD(currentRankId); // 4 (curRank)
