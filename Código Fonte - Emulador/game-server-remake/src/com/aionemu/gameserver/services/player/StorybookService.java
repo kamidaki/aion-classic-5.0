@@ -96,9 +96,10 @@ public final class StorybookService {
 	 * S 0x14C e S 0x14D do login.
 	 */
 	public static void onEnterWorld(Player player) {
-		PacketSendUtility.sendPacket(player, new SM_STORYBOOK_FINISHED_LIST(player.getObjectId()));
-		List<SM_STORYBOOK_REGISTERED_LIST.Entry> entries = new ArrayList<>();
 		PlayerStorybook storybook = player.getStorybook();
+		PacketSendUtility.sendPacket(player,
+			new SM_STORYBOOK_FINISHED_LIST(player.getObjectId(), storybook == null ? List.of() : storybook.getFinished()));
+		List<SM_STORYBOOK_REGISTERED_LIST.Entry> entries = new ArrayList<>();
 		if (storybook != null)
 			storybook.getRegistered().forEach((storybookId, items) -> items
 				.forEach((itemId, count) -> entries.add(new SM_STORYBOOK_REGISTERED_LIST.Entry(storybookId, itemId, count))));
@@ -285,7 +286,7 @@ public final class StorybookService {
 				storybook.setFinished(storybookId);
 			InventoryDAO.store(player);
 			PlayerStorybookDAO.store(player.getObjectId(), storybookId, totals, finished);
-			PacketSendUtility.sendPacket(player, new SM_STORYBOOK_UPDATE(player.getObjectId(), storybookId, entries));
+			PacketSendUtility.sendPacket(player, new SM_STORYBOOK_UPDATE(player.getObjectId(), storybookId, finished, entries));
 			log.info("Book of Legends: {} registrou no livro {} ({}) {}{}", player.getName(), storybookId, template.getName(), totals,
 				finished ? ", livro completo" : "");
 			if (finished)
@@ -294,12 +295,13 @@ public final class StorybookService {
 	}
 
 	private static boolean rewardItemsFit(Storage inventory, StorybookTemplate template) {
+		if (template.getRewardItems().isEmpty())
+			return true;
+		Map<Integer, Long> rewardTotals = new LinkedHashMap<>();
 		for (StorybookTemplate.Item reward : template.getRewardItems()) {
-			ItemTemplate itemTemplate = DataManager.ITEM_DATA.getItemTemplate(reward.getItemId());
-			if (itemTemplate == null || !ItemService.hasInventorySpace(inventory, itemTemplate, reward.getCount()))
-				return false;
+			rewardTotals.merge(reward.getItemId(), reward.getCount(), Long::sum);
 		}
-		return true;
+		return fits(inventory, Map.of(), rewardTotals);
 	}
 
 	private static void reward(Player player, PlayerStorybook storybook, StorybookTemplate template) {
