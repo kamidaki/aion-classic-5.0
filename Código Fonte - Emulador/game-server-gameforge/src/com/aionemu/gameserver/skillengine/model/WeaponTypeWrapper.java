@@ -11,6 +11,10 @@ public class WeaponTypeWrapper implements Comparable<WeaponTypeWrapper> {
 	private ItemGroup offHand = null;
 
 	public WeaponTypeWrapper(ItemGroup mainHand, ItemGroup offHand) {
+		if (mainHand == ItemGroup.GUN_1H)
+			mainHand = ItemGroup.GUN;
+		if (offHand == ItemGroup.GUN_1H)
+			offHand = ItemGroup.GUN;
 		if (mainHand != null && offHand != null) {
 			switch (mainHand) {
 				case DAGGER:

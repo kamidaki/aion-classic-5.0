@@ -28,18 +28,27 @@ public class StatWeaponMasteryFunction extends StatRateFunction {
 		ItemGroup offHandWeapon = player.getEquipment().getOffHandWeaponType();
 		switch (this.stat) {
 			case MAIN_HAND_POWER:
-				if (mainWeapon != null && mainWeapon.equals(itemGroup)) {
+				if (matchesWeapon(mainWeapon)) {
 					applyTo(stat, calculationTypes);
 				}
 				break;
 			case OFF_HAND_POWER:
-				if (offHandWeapon != null && offHandWeapon.equals(itemGroup))
+				if (matchesWeapon(offHandWeapon))
 					applyTo(stat, calculationTypes);
 				break;
 			default:
-				if (mainWeapon != null && mainWeapon.equals(itemGroup))
+				if (matchesWeapon(mainWeapon))
 					applyTo(stat, calculationTypes);
 		}
+	}
+
+	private boolean matchesWeapon(ItemGroup equipped) {
+		if (equipped == null)
+			return false;
+		if (equipped == itemGroup)
+			return true;
+		return (equipped == ItemGroup.GUN && itemGroup == ItemGroup.GUN_1H)
+			|| (equipped == ItemGroup.GUN_1H && itemGroup == ItemGroup.GUN);
 	}
 
 
