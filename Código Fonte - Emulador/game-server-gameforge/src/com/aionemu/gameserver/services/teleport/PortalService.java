@@ -52,12 +52,13 @@ public class PortalService {
 			return;
 		}
 
-		boolean instanceGroupReq = !player.hasAccess(AdminConfig.INSTANCE_ENTER_ALL);
+		boolean bypassEntry = AdminConfig.canBypassEntryRequirements(player);
+		boolean instanceGroupReq = !bypassEntry;
 		int mapId = loc.getWorldId();
 		InstanceCooltime instanceRestrictions = DataManager.INSTANCE_COOLTIME_DATA.getInstanceCooltimeByWorldId(mapId);
 		int maxPlayers = instanceRestrictions == null ? 0 : player.getRace() == Race.ELYOS ? instanceRestrictions.getMaxMemberLight() : instanceRestrictions.getMaxMemberDark();
 
-		if (!player.hasAccess(AdminConfig.INSTANCE_ENTER_ALL)) {
+		if (!bypassEntry) {
 			if (!checkMentor(player, mapId))
 				return;
 			if (!checkRace(player, npc, portalPath))
@@ -108,7 +109,7 @@ public class PortalService {
 		}
 
 		if (!reenter) {
-			if (!player.hasAccess(AdminConfig.INSTANCE_ENTER_ALL) && !checkEnterLevel(player, npc, portalPath, instanceRestrictions)) {
+			if (!bypassEntry && !checkEnterLevel(player, npc, portalPath, instanceRestrictions, mapId)) {
 				return;
 			}
 			if (!checkAndRemoveRequiredItems(player, npc, portalPath)) {
@@ -203,17 +204,18 @@ public class PortalService {
 		return true;
 	}
 
-	private static boolean checkEnterLevel(Player player, Npc npc, PortalPath portalPath, InstanceCooltime instanceRestrictions) {
-		int enterMinLvl = portalPath.getMinLevel();
+	private static boolean checkEnterLevel(Player player, Npc npc, PortalPath portalPath, InstanceCooltime instanceRestrictions, int mapId) {
+		int enterMinLvl = Math.max(portalPath.getMinLevel(), TeleportService.getWorldMinEntryLevel(mapId));
 		int enterMaxLvl = 0;
 		if (instanceRestrictions != null) {
-			if (enterMinLvl == 0)
-				enterMinLvl = player.getRace() == Race.ELYOS ? instanceRestrictions.getEnterMinLevelLight() : instanceRestrictions.getEnterMinLevelDark();
+			int cooltimeMin = player.getRace() == Race.ELYOS ? instanceRestrictions.getEnterMinLevelLight() : instanceRestrictions.getEnterMinLevelDark();
+			if (cooltimeMin > enterMinLvl)
+				enterMinLvl = cooltimeMin;
 			enterMaxLvl = player.getRace() == Race.ELYOS ? instanceRestrictions.getEnterMaxLevelLight() : instanceRestrictions.getEnterMaxLevelDark();
 		}
 		int lvl = player.getLevel();
-		if (lvl < enterMinLvl || enterMaxLvl > 0 && lvl > enterMaxLvl) {
-			if (portalPath.getErrLevel() != 0) {
+		if ((enterMinLvl > 0 && lvl < enterMinLvl) || (enterMaxLvl > 0 && lvl > enterMaxLvl)) {
+			if (portalPath.getErrLevel() != 0 && npc != null) {
 				PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(npc.getObjectId(), portalPath.getErrLevel()));
 			} else {
 				PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_CANT_INSTANCE_ENTER_LEVEL());
@@ -256,7 +258,16 @@ public class PortalService {
 	}
 
 	private static boolean checkPlayerSize(Player player, Npc npc, PortalPath portalPath, int maxPlayers) {
-		if (maxPlayers == 6 || maxPlayers == 3) { // group
+		if (maxPlayers == 1) { // strictly solo instance (e.g., Arena of Fate 330040000)
+			if (player.isInTeam()) {
+				if (portalPath.getErrGroup() != 0 && npc != null) {
+					PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(npc.getObjectId(), portalPath.getErrGroup()));
+				} else {
+					PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_CANT_INSTANCE_ENTER_MEMBER(player.getName()));
+				}
+				return false;
+			}
+		} else if (maxPlayers == 6 || maxPlayers == 3) { // group
 			if (!player.isInGroup()) {
 				if (portalPath.getErrGroup() != 0) {
 					PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(npc.getObjectId(), portalPath.getErrGroup()));

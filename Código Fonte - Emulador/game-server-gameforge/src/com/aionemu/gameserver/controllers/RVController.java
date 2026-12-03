@@ -161,7 +161,8 @@ public class RVController extends NpcController {
 			return false;
 		}
 
-		if (!player.hasAccess(AdminConfig.INSTANCE_ENTER_ALL) && (player.getLevel() > getMaxLevel() || player.getLevel() < getMinLevel())) {
+		int effectiveMinLevel = Math.max(getMinLevel(), slaveSpawnTemplate != null ? TeleportService.getWorldMinEntryLevel(slaveSpawnTemplate.getWorldId()) : 0);
+		if (!AdminConfig.canBypassEntryRequirements(player) && (player.getLevel() > getMaxLevel() || player.getLevel() < effectiveMinLevel)) {
 			AuditLogger.log(player, "tried to use rift outside level restriction");
 			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_CANT_INSTANCE_ENTER_LEVEL());
 			return false;

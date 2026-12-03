@@ -180,6 +180,9 @@ public class WorldMapTemplate {
 	/* Default zone attributes for the map */
 
 	public boolean isFly() {
+		if (com.aionemu.gameserver.services.FlightRestrictionService.isMapRestricted(mapId)) {
+			return false;
+		}
 		if (com.aionemu.gameserver.configs.main.CustomConfig.FREE_FLY_EVERYWHERE) {
 			return true;
 		}
@@ -187,6 +190,9 @@ public class WorldMapTemplate {
 	}
 
 	public boolean canGlide() {
+		if (com.aionemu.gameserver.services.FlightRestrictionService.isMapGlidingRestricted(mapId)) {
+			return false;
+		}
 		if (com.aionemu.gameserver.configs.main.CustomConfig.FREE_FLY_EVERYWHERE) {
 			return true;
 		}

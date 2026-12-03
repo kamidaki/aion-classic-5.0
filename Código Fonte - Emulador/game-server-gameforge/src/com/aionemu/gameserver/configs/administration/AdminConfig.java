@@ -48,6 +48,12 @@ public class AdminConfig {
 	public static byte VIEW_PLAYER_DETAILS;
 	@Property(key = "gameserver.administration.instance.enter_all", defaultValue = "2")
 	public static byte INSTANCE_ENTER_ALL;
+	@Property(key = "gameserver.administration.bypass_entry_level", defaultValue = "false")
+	public static boolean BYPASS_ENTRY_LEVEL;
+
+	public static boolean canBypassEntryRequirements(com.aionemu.gameserver.model.gameobjects.player.Player player) {
+		return BYPASS_ENTRY_LEVEL && player != null && player.hasAccess(INSTANCE_ENTER_ALL);
+	}
 	@Property(key = "gameserver.administration.instance.open_doors", defaultValue = "6")
 	public static byte INSTANCE_OPEN_DOORS;
 	@Property(key = "gameserver.administration.instance.door_info", defaultValue = "9")

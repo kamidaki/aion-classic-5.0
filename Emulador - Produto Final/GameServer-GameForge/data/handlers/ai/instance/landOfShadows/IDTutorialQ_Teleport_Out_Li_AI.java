@@ -37,6 +37,7 @@ public class IDTutorialQ_Teleport_Out_Li_AI extends GeneralNpcAI {
 	public boolean onDialogSelect(Player player, int dialogActionId, int questId, int extendedRewardIndex) {
 		if (dialogActionId == TELEPORT_SIMPLE) {
 			PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(getObjectId(), 0));
+			TeleportService.ensureNormalCapitalBindPoint(player, true);
 			// Sanctum — em frente à Suma Sacerdotisa Jucleas (203752, x=1390.89 y=1692.88 z=573.286), espelhando o destino de Balder (204075) em Pandaemonium
 			TeleportService.teleportTo(player, 110010000, 1397.0f, 1687.0f, 573.123f, (byte) 45, TeleportAnimation.FADE_OUT_BEAM);
 			return true;

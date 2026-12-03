@@ -225,6 +225,14 @@ public final class PlayerEnterWorldService {
 			if (validateFortressZone(player))
 				validateVortexZone(player);
 
+			if (TeleportService.hasCompletedTutorialIntro(player)) {
+				TeleportService.ensureNormalCapitalBindPoint(player, false);
+				if (TeleportService.isTutorialEntryMap(player.getWorldId())) {
+					BindPointPosition capital = TeleportService.createNormalCapitalBindPoint(player.getRace());
+					World.getInstance().setPosition(player, capital.getMapId(), capital.getX(), capital.getY(), capital.getZ(), capital.getHeading());
+				}
+			}
+
 			player.getController().onLevelChange(PlayerDAO.getOldCharacterLevel(player.getObjectId()), player.getLevel());
 			// o onLevelChange só ensina os níveis novos; skill que virou autoLearn depois (as _high do Brawler eram skillBook) nunca chegava a quem
 			// já estava no nível. Antes do spawn não sai mensagem, e o SM_SKILL_LIST logo abaixo já leva as novas
@@ -558,7 +566,7 @@ public final class PlayerEnterWorldService {
 		if (fortress != null && fortress.isVulnerable() && fortress.isEnemy(player)) {
 			long lastOnlineMillis = player.getCommonData().getLastOnline() == null ? 0 : player.getCommonData().getLastOnline().getTime();
 			if (lastOnlineMillis < SiegeService.getInstance().getSiege(fortress).getStartTime()) {
-				BindPointPosition bind = player.getBindPoint();
+				BindPointPosition bind = TeleportService.resolveEffectiveBindPoint(player);
 				if (bind != null) {
 					World.getInstance().setPosition(player, bind.getMapId(), bind.getX(), bind.getY(), bind.getZ(), bind.getHeading());
 				} else {

@@ -116,6 +116,13 @@ public class DropRegistrationService {
 		npc.getPosition().getWorldMapInstance().getInstanceHandler().onDropRegistered(npc, winnerObj);
 		npc.getAi().onGeneralEvent(AIEventType.DROP_REGISTERED);
 
+		Set<DropItem> finalDrops = currentDropMap.get(npcObjId);
+		if (finalDrops == null || finalDrops.isEmpty()) {
+			currentDropMap.remove(npcObjId);
+			dropRegistrationMap.remove(npcObjId);
+			return;
+		}
+
 		for (Player p : allowedLooters) {
 			PacketSendUtility.sendPacket(p, new SM_LOOT_STATUS(npcObjId, Status.LOOT_ENABLE));
 		}

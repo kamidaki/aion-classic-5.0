@@ -43,7 +43,7 @@
 		<portal_path loc_id="3000401" />
 	</portal_use>
 	<portal_use npc_id="730211">
-		<portal_path loc_id="2200408" race="ASMODIANS" />
+		<portal_path loc_id="2200408" race="ASMODIANS"  min_level="20" />
 		<portal_path loc_id="2100405" race="ELYOS" />
 	</portal_use>
 	<portal_use npc_id="700438">
@@ -150,7 +150,7 @@
 	</portal_use>
 	<portal_use npc_id="700371">
 		<portal_path loc_id="2100408" race="ELYOS" />
-		<portal_path loc_id="2200401" race="ASMODIANS" />
+		<portal_path loc_id="2200401" race="ASMODIANS"  min_level="20" />
 	</portal_use>
 	<portal_use npc_id="700454">
 		<portal_path loc_id="3000800" race="ELYOS" />
@@ -263,11 +263,11 @@
 	</portal_use>
 	<portal_use npc_id="700928">
 		<portal_path loc_id="2100401" race="ELYOS" />
-		<portal_path loc_id="2200403" race="ASMODIANS" />
+		<portal_path loc_id="2200403" race="ASMODIANS"  min_level="20" />
 	</portal_use>
 	<portal_use npc_id="700949">
 		<portal_path loc_id="2100401" race="ELYOS" />
-		<portal_path loc_id="2200403" race="ASMODIANS" />
+		<portal_path loc_id="2200403" race="ASMODIANS"  min_level="20" />
 	</portal_use>
 	<portal_use npc_id="700924">
 		<portal_path loc_id="3002301" />
@@ -288,7 +288,7 @@
 		<portal_path loc_id="2200404" min_level="38" />
 	</portal_use>
 	<portal_use npc_id="730138">
-		<portal_path loc_id="2200405" />
+		<portal_path loc_id="2200405"  min_level="20" />
 	</portal_use>
 	<portal_use npc_id="700364">
 		<portal_path loc_id="3101000" />
@@ -323,7 +323,7 @@
 		<portal_path loc_id="3201100" />
 	</portal_use>
 	<portal_use npc_id="730111">
-		<portal_path loc_id="2200406" />
+		<portal_path loc_id="2200406"  min_level="20" />
 	</portal_use>
 	<portal_use npc_id="730043">
 		<portal_path loc_id="3200500" race="ASMODIANS" />
@@ -353,7 +353,7 @@
 		<portal_path loc_id="3100900" />
 	</portal_use>
 	<portal_use npc_id="700361">
-		<portal_path loc_id="2200407" race="ASMODIANS" />
+		<portal_path loc_id="2200407" race="ASMODIANS"  min_level="20" />
 		<portal_path loc_id="2100403" race="ELYOS" />
 	</portal_use>
 	<portal_use npc_id="730441">
@@ -909,13 +909,24 @@
 		<portal_path dialog="104" loc_id="3001703" err_level="27" />
 	</portal_dialog>
 		<portal_dialog npc_id="802918" teleport_dialog_id="1011">
+		<portal_path dialog="104" loc_id="8000600" race="ELYOS" min_level="65" kinah="5000" err_level="27" />
 		<portal_path dialog="10000" loc_id="8000600" race="ELYOS" min_level="65" kinah="5000" err_level="27" />
 	</portal_dialog>
 	<portal_dialog npc_id="802919" teleport_dialog_id="1011">
+		<portal_path dialog="104" loc_id="8000600" race="ASMODIANS" min_level="65" kinah="5000" err_level="27" />
 		<portal_path dialog="10000" loc_id="8000600" race="ASMODIANS" min_level="65" kinah="5000" err_level="27" />
 	</portal_dialog>
 	<portal_dialog npc_id="802922" teleport_dialog_id="1011">
-		<portal_path dialog="10000" loc_id="8000600" race="PC_ALL" min_level="65" kinah="5000" err_level="27" />
+		<portal_path dialog="104" loc_id="8000600" race="PC_ALL" min_level="65" kinah="0" err_level="27" />
+		<portal_path dialog="10000" loc_id="8000600" race="PC_ALL" min_level="65" kinah="0" err_level="27" />
+	</portal_dialog>
+	<portal_dialog npc_id="730663" teleport_dialog_id="1011">
+		<portal_path dialog="104" loc_id="8000600" race="ELYOS" min_level="65" kinah="12000" err_level="27" />
+		<portal_path dialog="10000" loc_id="8000600" race="ELYOS" min_level="65" kinah="12000" err_level="27" />
+	</portal_dialog>
+	<portal_dialog npc_id="730664" teleport_dialog_id="1011">
+		<portal_path dialog="104" loc_id="8000600" race="ASMODIANS" min_level="65" kinah="12000" err_level="27" />
+		<portal_path dialog="10000" loc_id="8000600" race="ASMODIANS" min_level="65" kinah="12000" err_level="27" />
 	</portal_dialog>
 	<portal_dialog npc_id="803571" teleport_dialog_id="1011">
 		<portal_path dialog="10000" loc_id="3300400" race="PC_ALL" min_level="60" err_level="1352" />
@@ -960,7 +971,7 @@
 		<portal_path loc_id="2200200" race="ASMODIANS" />
 	</portal_scroll>
 	<portal_scroll name="DF3_RETURN_AREA_1">
-		<portal_path loc_id="2200400" race="ASMODIANS" />
+		<portal_path loc_id="2200400" race="ASMODIANS"  min_level="20" />
 	</portal_scroll>
 	<portal_scroll name="DF4_RETURN_AREA_1">
 		<portal_path loc_id="2200700" race="ASMODIANS" />

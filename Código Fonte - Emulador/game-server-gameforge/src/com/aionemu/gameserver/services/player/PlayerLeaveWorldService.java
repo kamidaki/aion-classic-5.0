@@ -109,7 +109,7 @@ public class PlayerLeaveWorldService {
 					WorldPosition pos = player.getPosition();
 					if (pos == null || pos.getMapRegion() == null) {
 						log.warn(player + " had invalid position: " + pos + " so he was reset to bind point");
-						BindPointPosition bp = player.getBindPoint();
+						BindPointPosition bp = com.aionemu.gameserver.services.teleport.TeleportService.resolveEffectiveBindPoint(player);
 						if (bp != null) {
 							pos = World.getInstance().createPosition(bp.getMapId(), bp.getX(), bp.getY(), bp.getZ(), bp.getHeading(), 1);
 						} else if (player.getRace() != null) {

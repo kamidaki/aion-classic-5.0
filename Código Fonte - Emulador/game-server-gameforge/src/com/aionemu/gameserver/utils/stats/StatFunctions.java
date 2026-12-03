@@ -55,38 +55,119 @@ public class StatFunctions {
 	}
 
 	/**
-	 * @return Experience value identical to the ones seen on aion databases (but seen retail exp rewards are always higher)
+	 * Official Classic 5.0 base monster EXP curve calibrated against GameForge Classic 5.0 captures:
+	 * Lv 1..5 tutorial mobs (~110..330 base; +130..365 XP solo, Boss HERO Lv 7/8 ~1,738 XP),
+	 * Lv 16 mobs (~485..743 XP), Lv 65 Balic mobs (~72,507 XP).
 	 */
-	private static int calculateBaseExp(Npc npc) {
+	private static final int[] CLASSIC50_NORMAL_MOB_BASE_EXP = {
+		0,
+		110,    // Lv 1
+		150,    // Lv 2
+		215,    // Lv 3
+		275,    // Lv 4
+		330,    // Lv 5
+		360,    // Lv 6
+		395,    // Lv 7
+		430,    // Lv 8
+		460,    // Lv 9
+		490,    // Lv 10
+		515,    // Lv 11
+		540,    // Lv 12
+		565,    // Lv 13
+		590,    // Lv 14
+		615,    // Lv 15
+		640,    // Lv 16
+		730,    // Lv 17
+		835,    // Lv 18
+		955,    // Lv 19
+		1095,   // Lv 20
+		1255,   // Lv 21
+		1435,   // Lv 22
+		1645,   // Lv 23
+		1885,   // Lv 24
+		2160,   // Lv 25
+		2475,   // Lv 26
+		2835,   // Lv 27
+		3250,   // Lv 28
+		3620,   // Lv 29
+		4030,   // Lv 30
+		4490,   // Lv 31
+		5000,   // Lv 32
+		5570,   // Lv 33
+		6205,   // Lv 34
+		6910,   // Lv 35
+		7700,   // Lv 36
+		8575,   // Lv 37
+		9555,   // Lv 38
+		10640,  // Lv 39
+		11855,  // Lv 40
+		12650,  // Lv 41
+		13500,  // Lv 42
+		14400,  // Lv 43
+		15350,  // Lv 44
+		16350,  // Lv 45
+		17400,  // Lv 46
+		18500,  // Lv 47
+		19650,  // Lv 48
+		20800,  // Lv 49
+		22000,  // Lv 50
+		23800,  // Lv 51
+		25750,  // Lv 52
+		27850,  // Lv 53
+		30150,  // Lv 54
+		32600,  // Lv 55
+		35300,  // Lv 56
+		38200,  // Lv 57
+		41350,  // Lv 58
+		44750,  // Lv 59
+		48500,  // Lv 60
+		52600,  // Lv 61
+		57050,  // Lv 62
+		61850,  // Lv 63
+		67000,  // Lv 64
+		72507,  // Lv 65 (Balic Elyos official PCAP exact anchor)
+		79750,  // Lv 66
+		87725,  // Lv 67
+		96500,  // Lv 68
+		106150, // Lv 69
+		116765, // Lv 70
+		128440, // Lv 71
+		141285, // Lv 72
+		155415, // Lv 73
+		170955, // Lv 74
+		188050, // Lv 75
+		206855, // Lv 76
+		227540, // Lv 77
+		250295, // Lv 78
+		275325, // Lv 79
+		302860  // Lv 80
+	};
+
+	/**
+	 * @return Official Classic 5.0 base experience reward for an NPC based on level, rating, and rank.
+	 */
+	public static int calculateBaseExp(Npc npc) {
 		int level = npc.getLevel();
 		if (level <= 0)
 			level = 1;
-		float multiplier;
-		switch (npc.getRating()) {
-			case JUNK:
-				multiplier = 0.5f;
-				break;
-			case NORMAL:
-				multiplier = 1.0f;
-				break;
-			case ELITE:
-				multiplier = 2.5f;
-				break;
-			case HERO:
-				multiplier = 5.0f;
-				break;
-			case LEGENDARY:
-				multiplier = 10.0f;
-				break;
-			default:
-				multiplier = 1.0f;
-				break;
-		}
-		multiplier += (npc.getRank() != null ? npc.getRank().ordinal() : 0) * 0.1f;
-		// In Classic 5.0, each level requires flat 1000 EXP.
-		// Normal mobs give 40-105 EXP depending on level, requiring ~10-25 kills per level.
-		int baseExp = 40 + (int) (level * 1.0f);
-		return Math.round(baseExp * multiplier);
+		int clampedLevel = Math.min(level, CLASSIC50_NORMAL_MOB_BASE_EXP.length - 1);
+		int baseExp = CLASSIC50_NORMAL_MOB_BASE_EXP[clampedLevel];
+		float ratingMultiplier = switch (npc.getRating()) {
+			case JUNK -> 0.5f;
+			case NORMAL -> 1.0f;
+			case ELITE -> 2.5f;
+			case HERO -> 4.0f;
+			case LEGENDARY -> 10.0f;
+		};
+		float rankMultiplier = switch (npc.getRank() != null ? npc.getRank() : com.aionemu.gameserver.model.templates.npc.NpcRank.DISCIPLINED) {
+			case NOVICE -> 0.90f;
+			case DISCIPLINED -> 1.00f;
+			case SEASONED -> 1.05f;
+			case EXPERT -> 1.10f;
+			case VETERAN -> 1.15f;
+			case MASTER -> 1.20f;
+		};
+		return Math.max(1, Math.round(baseExp * ratingMultiplier * rankMultiplier));
 	}
 
 	/**

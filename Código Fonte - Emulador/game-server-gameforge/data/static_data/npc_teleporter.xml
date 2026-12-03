@@ -368,23 +368,23 @@
 	</teleporter_template>
 	<teleporter_template npc_ids="204718" teleportId="211">
 		<locations>
-			<telelocation loc_id="79" teleportid="48001" price="1120" pricePvp="1120" type="FLIGHT" />
-			<telelocation loc_id="80" teleportid="50001" price="1520" pricePvp="1520" type="FLIGHT" />
-			<telelocation loc_id="129" teleportid="108001" price="700" pricePvp="700" type="FLIGHT" />
+			<telelocation loc_id="79" teleportid="48001" price="1120" pricePvp="1120" type="FLIGHT"  min_level="20" />
+			<telelocation loc_id="80" teleportid="50001" price="1520" pricePvp="1520" type="FLIGHT"  min_level="20" />
+			<telelocation loc_id="129" teleportid="108001" price="700" pricePvp="700" type="FLIGHT"  min_level="20" />
 		</locations>
 	</teleporter_template>
 	<teleporter_template npc_ids="204747" teleportId="212">
 		<locations>
-			<telelocation loc_id="78" teleportid="49001" price="1120" pricePvp="1120" type="FLIGHT" />
-			<telelocation loc_id="80" teleportid="52001" price="1680" pricePvp="1680" type="FLIGHT" />
+			<telelocation loc_id="78" teleportid="49001" price="1120" pricePvp="1120" type="FLIGHT"  min_level="20" />
+			<telelocation loc_id="80" teleportid="52001" price="1680" pricePvp="1680" type="FLIGHT"  min_level="20" />
 		</locations>
 	</teleporter_template>
 	<teleporter_template npc_ids="204756" teleportId="213">
 		<locations>
-			<telelocation loc_id="78" teleportid="51001" price="1520" pricePvp="1520" type="FLIGHT" />
-			<telelocation loc_id="79" teleportid="53001" price="1680" pricePvp="1680" type="FLIGHT" />
-			<telelocation loc_id="130" teleportid="110001" price="1000" pricePvp="1000" type="FLIGHT" />
-			<telelocation loc_id="131" teleportid="112001" price="1100" pricePvp="1100" type="FLIGHT" />
+			<telelocation loc_id="78" teleportid="51001" price="1520" pricePvp="1520" type="FLIGHT"  min_level="20" />
+			<telelocation loc_id="79" teleportid="53001" price="1680" pricePvp="1680" type="FLIGHT"  min_level="20" />
+			<telelocation loc_id="130" teleportid="110001" price="1000" pricePvp="1000" type="FLIGHT"  min_level="20" />
+			<telelocation loc_id="131" teleportid="112001" price="1100" pricePvp="1100" type="FLIGHT"  min_level="20" />
 		</locations>
 	</teleporter_template>
 	<teleporter_template npc_ids="730267" teleportId="214">
@@ -453,17 +453,17 @@
 	</teleporter_template>
 	<teleporter_template npc_ids="205266" teleportId="226">
 		<locations>
-			<telelocation loc_id="78" teleportid="109001" price="700" pricePvp="700" type="FLIGHT" />
+			<telelocation loc_id="78" teleportid="109001" price="700" pricePvp="700" type="FLIGHT"  min_level="20" />
 		</locations>
 	</teleporter_template>
 	<teleporter_template npc_ids="205267" teleportId="227">
 		<locations>
-			<telelocation loc_id="80" teleportid="111001" price="1000" pricePvp="1000" type="FLIGHT" />
+			<telelocation loc_id="80" teleportid="111001" price="1000" pricePvp="1000" type="FLIGHT"  min_level="20" />
 		</locations>
 	</teleporter_template>
 	<teleporter_template npc_ids="205268" teleportId="228">
 		<locations>
-			<telelocation loc_id="80" teleportid="113001" price="1100" pricePvp="1100" type="FLIGHT" />
+			<telelocation loc_id="80" teleportid="113001" price="1100" pricePvp="1100" type="FLIGHT"  min_level="20" />
 		</locations>
 	</teleporter_template>
 	<teleporter_template npc_ids="730546" teleportId="229">
