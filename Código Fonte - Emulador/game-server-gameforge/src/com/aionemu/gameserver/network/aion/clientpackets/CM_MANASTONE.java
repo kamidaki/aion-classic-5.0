@@ -57,11 +57,15 @@ public class CM_MANASTONE extends AionClientPacket {
 			case 3:
 				// Classic 5.0 removal window (game menu, no NPC). Body measured on the official server is 26 bytes:
 				// the 6 read above, an unused int, then a flag per socket slot, of which only MAX_BASIC_STONES can be set.
-				readD();
+				if (getRemainingBytes() >= 4)
+					readD();
 				slotsToClear = new ArrayList<>();
-				for (int slot = 0; slot < SOCKET_FLAGS; slot++)
+				int flagCount = Math.min(SOCKET_FLAGS, getRemainingBytes());
+				for (int slot = 0; slot < flagCount; slot++)
 					if (readUC() != 0)
 						slotsToClear.add(slot);
+				while (getRemainingBytes() > 0)
+					readUC();
 				break;
 		}
 	}
@@ -69,7 +73,7 @@ public class CM_MANASTONE extends AionClientPacket {
 	@Override
 	protected void runImpl() {
 		Player player = getConnection().getActivePlayer();
-		if (player == null || player.isTrading() || player.isDead()) return;
+		if (player == null || player.isTrading() || player.isDead() || player.hasStore()) return;
 
 		switch (actionType) {
 			case 1: // enchant stone
