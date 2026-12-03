@@ -55,6 +55,7 @@ public class StatSynergyEffect extends EffectTemplate {
 
 	@Override
 	public void endEffect(Effect effect) {
+		effect.getEffected().getGameStats().endEffect(effect);
 		effect.getEffected().getLifeStats().updateCurrentStats();
 	}
 }
