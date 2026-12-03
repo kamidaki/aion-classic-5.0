@@ -202,12 +202,29 @@ public class LegionMissionService {
 		return completed;
 	}
 
+	private static Activity resolveActivity(Legion legion) {
+		if (legion == null)
+			return Activity.NONE;
+		return switch (legion.getCampaignActivity()) {
+			case 1 -> Activity.PVP;
+			case 2 -> Activity.PVE;
+			case 3 -> Activity.GATHER;
+			default -> Activity.NONE;
+		};
+	}
+
 	private static List<Mission> missions(Player player) {
 		List<Mission> missions = new ArrayList<>();
-		for (Period period : PERIODS)
-			for (Mission mission : DataManager.LEGION_MISSION_DATA.getMissions(period, player.getRace(), Activity.NONE))
+		Activity activity = resolveActivity(player.getLegion());
+		for (Period period : PERIODS) {
+			List<Mission> periodMissions = DataManager.LEGION_MISSION_DATA.getMissions(period, player.getRace(), activity);
+			if (periodMissions.isEmpty() && activity != Activity.NONE) {
+				periodMissions = DataManager.LEGION_MISSION_DATA.getMissions(period, player.getRace(), Activity.NONE);
+			}
+			for (Mission mission : periodMissions)
 				if (mission.isLevelAllowed(player.getLevel()))
 					missions.add(mission);
+		}
 		return missions;
 	}
 

@@ -381,9 +381,13 @@ public class LegionService {
 	 * This method will handle the process when a member is demoted or promoted.
 	 */
 	public void appointRank(Player player, String charName, int rankId) {
+		if (rankId <= 0 || rankId >= LegionRank.values().length)
+			return;
 		LegionMember legionMember = getLegionMember(charName);
 		if (legionRestrictions.canAppointRank(player, legionMember)) {
 			LegionRank rank = LegionRank.values()[rankId];
+			if (rank == LegionRank.BRIGADE_GENERAL)
+				return;
 			int msgId = switch (rank) {
 				case DEPUTY -> 1400902;
 				case LEGIONARY -> 1300268;
@@ -428,7 +432,8 @@ public class LegionService {
 	 */
 	public void changeJoinSettings(Player player, String intro, int joinType, int minLevel) {
 		LegionMember legionMember = player.getLegionMember();
-		if (!legionMember.hasRights(LegionPermissionsMask.EDIT) || joinType > 2 || intro == null || intro.length() > 32)
+		if (legionMember == null || !legionMember.hasRights(LegionPermissionsMask.EDIT) || joinType < 0 || joinType > 2 || minLevel < 1 || intro == null
+			|| intro.length() > 32)
 			return;
 		int maxLevel = DataManager.PLAYER_EXPERIENCE_TABLE.getMaxLevel();
 		if (minLevel > maxLevel) {
@@ -453,7 +458,7 @@ public class LegionService {
 	 */
 	public void changeActivity(Player player, int campaignActivity, int legionActivity) {
 		LegionMember legionMember = player.getLegionMember();
-		if (!legionMember.hasRights(LegionPermissionsMask.EDIT))
+		if (legionMember == null || !legionMember.hasRights(LegionPermissionsMask.EDIT))
 			return;
 		Legion legion = legionMember.getLegion();
 		Instant now = Instant.now();
@@ -513,8 +518,10 @@ public class LegionService {
 			PacketSendUtility.broadcastPacket(onlineLegionMember,
 				new SM_LEGION_UPDATE_TITLE(onlineLegionMember.getObjectId(), 0, "", onlineLegionMember.getLegionMember().getRank()), true);
 			PacketSendUtility.sendPacket(onlineLegionMember, new SM_LEGION_LEAVE_MEMBER(1300302, 0, legion.getName()));
+			LegionBuffService.getInstance().onPlayerLeaveLegion(onlineLegionMember);
 			onlineLegionMember.resetLegionMember();
 		}
+		LegionBuffService.getInstance().onLegionDisband(legion.getLegionId());
 	}
 
 	private void updateMembersEmblem(Legion legion) {
@@ -730,8 +737,10 @@ public class LegionService {
 	 * This will add a new announcement to the DB and change the current announcement
 	 */
 	public void changeAnnouncement(Player activePlayer, String message) {
-		if (!activePlayer.getLegionMember().hasRights(LegionPermissionsMask.EDIT)) {
-			PacketSendUtility.sendPacket(activePlayer, SM_SYSTEM_MESSAGE.STR_GUILD_WRITE_NOTICE_DONT_HAVE_RIGHT());
+		if (activePlayer == null || message == null || activePlayer.getLegionMember() == null
+			|| !activePlayer.getLegionMember().hasRights(LegionPermissionsMask.EDIT)) {
+			if (activePlayer != null)
+				PacketSendUtility.sendPacket(activePlayer, SM_SYSTEM_MESSAGE.STR_GUILD_WRITE_NOTICE_DONT_HAVE_RIGHT());
 			return;
 		}
 		Legion legion = activePlayer.getLegion();
@@ -858,7 +867,10 @@ public class LegionService {
 			PacketSendUtility.broadcastPacket(player, new SM_LEGION_UPDATE_TITLE(player.getObjectId(), 0, "", legionMember.getRank()), true);
 			if (legion.hasBonus())
 				PacketSendUtility.sendPacket(player, new SM_ICON_INFO(1, false));
+			LegionBuffService.getInstance().onPlayerLeaveLegion(player);
 			player.resetLegionMember();
+		} else {
+			com.aionemu.gameserver.dao.LegionBuffDAO.deletePlayerBuffs(legionMember.getObjectId());
 		}
 		legion.removeBonus();
 		return true;

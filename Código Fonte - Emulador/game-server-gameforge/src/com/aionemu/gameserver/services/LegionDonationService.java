@@ -16,8 +16,11 @@ import org.slf4j.LoggerFactory;
 
 import com.aionemu.gameserver.configs.main.LegionConfig;
 import com.aionemu.gameserver.dao.LegionDonationDAO;
+import com.aionemu.gameserver.dao.LegionMissionDAO;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.dataholders.LegionDonationData;
+import com.aionemu.gameserver.dataholders.LegionDonationData.Reward;
+import com.aionemu.gameserver.dataholders.LegionDonationData.RewardType;
 import com.aionemu.gameserver.model.Race;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.team.legion.Legion;
@@ -29,7 +32,9 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_LEGION_DONATION_LIST
 import com.aionemu.gameserver.network.aion.serverpackets.SM_LEGION_DONATION_MEMBERS;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_LEGION_DONATION_POINTS;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_LEGION_DONATION_STATUS;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_LEGION_ESSENCE;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
+import com.aionemu.gameserver.services.item.ItemService;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 
 /**
@@ -105,6 +110,8 @@ public class LegionDonationService {
 			PacketSendUtility.sendPacket(player, new SM_SYSTEM_MESSAGE(1401957)); // STR_MSG_GUILD_DONATION_FAIL
 			return;
 		}
+		int previousStreak;
+		int newStreak;
 		synchronized (progress) {
 			if (progress.getCountToday(today) >= LegionConfig.LEGION_DONATION_DAILY_LIMIT) {
 				PacketSendUtility.sendPacket(player, new SM_SYSTEM_MESSAGE(1401926)); // STR_MSG_GUILD_DONATION_MAX_COUNT
@@ -115,9 +122,12 @@ public class LegionDonationService {
 				PacketSendUtility.sendPacket(player, new SM_SYSTEM_MESSAGE(1401927)); // STR_MSG_GUILD_DONATION_NOT_ENOUGH_ITEM
 				return;
 			}
+			previousStreak = progress.getStreak(today);
 			progress.produce(today, entry.getPoints(), entry.getCoins());
+			newStreak = progress.getStreak(today);
 			LegionDonationDAO.storeProgress(player.getObjectId(), progress);
 		}
+		int previousLegionPoints = board.getPoints();
 		int legionPoints = board.addPoints(entry.getPoints());
 		LegionDonationDAO.storeBoard(legion.getLegionId(), board);
 
@@ -125,10 +135,53 @@ public class LegionDonationService {
 			List.of(new SM_LEGION_DONATION_MEMBERS.Entry(player.getObjectId(), progress.getPointsToday(today), progress.getPointsTotal())));
 		PacketSendUtility.broadcastToLegion(legion, memberUpdate);
 		PacketSendUtility.sendPacket(player, new SM_LEGION_COIN(progress.getCoins()));
-		PacketSendUtility.sendPacket(player, new SM_LEGION_DONATION_STATUS(progress.getCountToday(today), progress.getStreak(today)));
+		PacketSendUtility.sendPacket(player, new SM_LEGION_DONATION_STATUS(progress.getCountToday(today), newStreak));
 		PacketSendUtility.sendPacket(player, new SM_SYSTEM_MESSAGE(1401923, "[item:" + entry.getItemId() + "]")); // STR_MSG_GUILD_DONATION_ITEM
 		PacketSendUtility.broadcastToLegion(legion, new SM_LEGION_DONATION_POINTS(legionPoints));
 		PacketSendUtility.sendPacket(player, new SM_SYSTEM_MESSAGE(1401921)); // STR_MSG_GUILD_DONATION_GET_GUILD_POINT
+
+		// Deliver canonical Classic 5.0 donation milestone rewards (PC/client_guild_donation_reward.xml)
+		if (newStreak > previousStreak) {
+			for (Reward reward : DataManager.LEGION_DONATION_DATA.getRewards(RewardType.INDIVIDUAL)) {
+				if (previousStreak < reward.getCondition() && newStreak >= reward.getCondition()
+					&& reward.getItemId() > 0 && reward.getItemCount() > 0) {
+					ItemService.addItem(player, reward.getItemId(), reward.getItemCount(), true);
+				}
+			}
+		}
+		if (legionPoints > previousLegionPoints) {
+			int essencePiecesGained = 0;
+			for (Reward reward : DataManager.LEGION_DONATION_DATA.getRewards(RewardType.GUILD)) {
+				if (previousLegionPoints < reward.getCondition() && legionPoints >= reward.getCondition()
+					&& reward.getEssencePieceCount() > 0) {
+					essencePiecesGained += reward.getEssencePieceCount();
+				}
+			}
+			if (essencePiecesGained > 0) {
+				legion.addEssence(0, essencePiecesGained);
+				LegionMissionDAO.storeGrowth(legion);
+				PacketSendUtility.broadcastToLegion(legion, new SM_LEGION_ESSENCE(legion.getEssence(), legion.getEssencePiece()));
+				PacketSendUtility.broadcastToLegion(legion, new SM_SYSTEM_MESSAGE(1401980, String.valueOf(essencePiecesGained)));
+			}
+		}
+	}
+
+	/**
+	 * Deducts personal Legion Coins (e.g., when purchasing Legion Buffs from PC/client_guild_buff.xml).
+	 */
+	public boolean trySpendCoins(Player player, int amount) {
+		if (player == null || amount <= 0)
+			return true;
+		LegionDonationProgress progress = getProgress(player.getObjectId());
+		if (progress == null)
+			return false;
+		synchronized (progress) {
+			if (!progress.spendCoins(amount))
+				return false;
+			LegionDonationDAO.storeProgress(player.getObjectId(), progress);
+		}
+		PacketSendUtility.sendPacket(player, new SM_LEGION_COIN(progress.getCoins()));
+		return true;
 	}
 
 	/**

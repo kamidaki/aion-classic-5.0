@@ -23,10 +23,26 @@
 						<xs:attribute name="race" type="LegionDonationRace" use="required"/>
 					</xs:complexType>
 				</xs:element>
+				<xs:element name="reward" minOccurs="0" maxOccurs="unbounded">
+					<xs:complexType>
+						<xs:attribute name="id" type="xs:positiveInteger" use="required"/>
+						<xs:attribute name="type" type="LegionDonationRewardType" use="required"/>
+						<xs:attribute name="condition" type="xs:positiveInteger" use="required"/>
+						<xs:attribute name="item_id" type="xs:nonNegativeInteger" use="optional"/>
+						<xs:attribute name="item_count" type="xs:nonNegativeInteger" use="optional"/>
+						<xs:attribute name="essence_piece_count" type="xs:nonNegativeInteger" use="optional"/>
+					</xs:complexType>
+				</xs:element>
 			</xs:sequence>
 			<xs:attribute name="reset_time" type="xs:string" use="required"/>
 		</xs:complexType>
 	</xs:element>
+	<xs:simpleType name="LegionDonationRewardType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="INDIVIDUAL"/>
+			<xs:enumeration value="GUILD"/>
+		</xs:restriction>
+	</xs:simpleType>
 	<xs:simpleType name="LegionDonationRace">
 		<xs:restriction base="xs:string">
 			<xs:enumeration value="ALL"/>

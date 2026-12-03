@@ -31,6 +31,9 @@ public class LegionDonationData {
 	@XmlElement(name = "group", required = true)
 	private List<Group> groups = new ArrayList<>();
 
+	@XmlElement(name = "reward")
+	private List<Reward> rewards = new ArrayList<>();
+
 	@XmlTransient
 	private LocalTime resetTime;
 
@@ -41,6 +44,11 @@ public class LegionDonationData {
 				if (group.entries.get(i).index != i + 1)
 					throw new IllegalArgumentException("Legion donation group " + group.id + ": indexes must start at 1 without gaps");
 		groups = List.copyOf(groups);
+		rewards = rewards == null ? List.of() : List.copyOf(rewards);
+	}
+
+	public List<Reward> getRewards(RewardType type) {
+		return rewards.stream().filter(r -> r.type == type).toList();
 	}
 
 	public LocalTime getResetTime() {
@@ -146,6 +154,58 @@ public class LegionDonationData {
 
 		public int getCoins() {
 			return coins;
+		}
+	}
+
+	@XmlType(name = "LegionDonationRewardType")
+	public enum RewardType {
+		INDIVIDUAL,
+		GUILD
+	}
+
+	@XmlAccessorType(XmlAccessType.FIELD)
+	public static class Reward {
+
+		@XmlAttribute(required = true)
+		private int id;
+
+		@XmlAttribute(required = true)
+		private RewardType type;
+
+		@XmlAttribute(required = true)
+		private int condition;
+
+		@XmlAttribute(name = "item_id")
+		private int itemId;
+
+		@XmlAttribute(name = "item_count")
+		private int itemCount;
+
+		@XmlAttribute(name = "essence_piece_count")
+		private int essencePieceCount;
+
+		public int getId() {
+			return id;
+		}
+
+		public RewardType getType() {
+			return type;
+		}
+
+		public int getCondition() {
+			return condition;
+		}
+
+		public int getItemId() {
+			return itemId;
+		}
+
+		public int getItemCount() {
+			return itemCount;
+		}
+
+		public int getEssencePieceCount() {
+			return essencePieceCount;
 		}
 	}
 }
