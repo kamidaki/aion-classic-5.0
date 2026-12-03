@@ -10,6 +10,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.aionemu.gameserver.GameServer;
+import com.aionemu.gameserver.dao.InventoryDAO;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.gameobjects.Item;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
@@ -126,26 +127,50 @@ public final class ItemComposeService {
 
 	/**
 	 * Espaço para o pior caso de todas as combinações de faixa, antes do sorteio: faltar espaço não pode virar um novo sorteio de graça.
+	 * Suporta qualquer quantidade de resultados na receita (não assume limite de 3).
 	 */
 	private static boolean hasRoom(Player player, ItemComposeRecipe recipe, int quantity) {
 		List<ItemComposeRecipe.Result> results = recipe.getResults();
-		for (int first = 0; first <= quantity; first++) {
-			for (int second = 0; second <= quantity - first; second++) {
-				int[] times = { first, second, quantity - first - second };
-				Map<Integer, Long> rewards = new HashMap<>();
-				boolean possible = true;
-				for (int i = 0; i < times.length; i++) {
-					if (times[i] == 0)
-						continue;
-					if (i >= results.size()) {
-						possible = false;
-						break;
+		if (results == null || results.isEmpty())
+			return false;
+		if (results.size() <= 3) {
+			for (int first = 0; first <= quantity; first++) {
+				for (int second = 0; second <= quantity - first; second++) {
+					int[] times = { first, second, quantity - first - second };
+					Map<Integer, Long> rewards = new HashMap<>();
+					boolean possible = true;
+					for (int i = 0; i < times.length; i++) {
+						if (times[i] == 0)
+							continue;
+						if (i >= results.size()) {
+							possible = false;
+							break;
+						}
+						rewards.merge(results.get(i).getItemId(), results.get(i).getCount() * times[i], Long::sum);
 					}
-					rewards.merge(results.get(i).getItemId(), results.get(i).getCount() * times[i], Long::sum);
+					if (possible && !fits(player.getInventory(), rewards))
+						return false;
 				}
-				if (possible && !fits(player.getInventory(), rewards))
-					return false;
 			}
+			return true;
+		}
+		// Conservative upper bound for recipes with >3 distinct outcome entries
+		Map<Integer, Long> worstPerBag = new HashMap<>();
+		for (ItemComposeRecipe.Result res : results) {
+			ItemTemplate template = DataManager.ITEM_DATA.getItemTemplate(res.getItemId());
+			if (template == null)
+				return false;
+			long maxCount = res.getCount() * quantity;
+			long slots = maxCount;
+			if (template.isStackable()) {
+				long maxStack = Math.max(1L, template.getMaxStackCount());
+				slots = (maxCount + maxStack - 1) / maxStack;
+			}
+			worstPerBag.merge(template.getExtraInventoryId(), slots, Long::sum);
+		}
+		for (Map.Entry<Integer, Long> bag : worstPerBag.entrySet()) {
+			if (bag.getValue() > player.getInventory().getFreeSlots(bag.getKey()))
+				return false;
 		}
 		return true;
 	}
@@ -204,11 +229,24 @@ public final class ItemComposeService {
 					return true;
 				}
 				Storage inventory = requester.getInventory();
-				inventory.decreaseKinah(recipe.getFee() * quantity, ItemUpdateType.DEC_KINAH_ITEM_COMPOSE);
-				for (Map.Entry<Integer, Long> material : materials.entrySet())
-					if (!inventory.decreaseByItemId(material.getKey(), material.getValue() * quantity, ItemUpdateType.DEC_ITEM_COMPOSE_MATERIAL))
-						log.error("Altar: material {} x{} de {} sumiu depois da conferência", material.getKey(), material.getValue() * quantity,
+				long fee = Math.multiplyExact(recipe.getFee(), quantity);
+				if (!inventory.tryDecreaseKinah(fee, ItemUpdateType.DEC_KINAH_ITEM_COMPOSE)) {
+					reject(requester, recipe.getId(), MSG_NOT_ENOUGH_FEE);
+					return true;
+				}
+				Map<Integer, Long> debitedMaterials = new LinkedHashMap<>();
+				for (Map.Entry<Integer, Long> material : materials.entrySet()) {
+					long needed = Math.multiplyExact(material.getValue(), quantity);
+					if (!inventory.decreaseByItemId(material.getKey(), needed, ItemUpdateType.DEC_ITEM_COMPOSE_MATERIAL)) {
+						log.error("Altar: material {} x{} de {} sumiu depois da conferência; revertendo débitos", material.getKey(), needed,
 							requester.getName());
+						inventory.increaseKinah(fee);
+						debitedMaterials.forEach((id, cnt) -> ItemService.addItem(requester, id, cnt, true));
+						reject(requester, recipe.getId(), MSG_NOT_ENOUGH_MATERIAL);
+						return true;
+					}
+					debitedMaterials.put(material.getKey(), needed);
+				}
 
 				List<SM_ITEM_COMPOSE_RESULT.Reward> wireResults = new java.util.ArrayList<>(quantity);
 				Map<Integer, Long> rewards = new LinkedHashMap<>();
@@ -219,6 +257,7 @@ public final class ItemComposeService {
 				}
 				PacketSendUtility.sendPacket(requester, new SM_ITEM_COMPOSE_RESULT(recipe.getId(), quantity, wireResults));
 				rewards.forEach((itemId, count) -> ItemService.addItem(requester, itemId, count, true, RESULT_PREDICATE));
+				InventoryDAO.store(requester);
 				log.info("Altar: {} fez {}x receita {} ({}) -> {}", requester.getName(), quantity, recipe.getId(), recipe.getName(), rewards);
 				return true;
 			}
