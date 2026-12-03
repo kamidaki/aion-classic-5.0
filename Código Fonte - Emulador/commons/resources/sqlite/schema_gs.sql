@@ -797,6 +797,43 @@ CREATE TABLE IF NOT EXISTS "br_appearance_cooldown" (
   "last_gender_ms" INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY ("player_id")
 );
+CREATE TABLE IF NOT EXISTS ranking_comments (
+  player_id INTEGER NOT NULL,
+  comment TEXT NOT NULL DEFAULT '',
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (player_id),
+  FOREIGN KEY (player_id) REFERENCES players (id) ON DELETE CASCADE ON UPDATE CASCADE
+);
+CREATE TABLE IF NOT EXISTS legion_buff_trees (
+  legion_id INTEGER NOT NULL,
+  tree_id INTEGER NOT NULL,
+  step_id INTEGER NOT NULL,
+  choice_id INTEGER NOT NULL DEFAULT 1,
+  enchant_level INTEGER NOT NULL DEFAULT 1,
+  is_active_tree INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (legion_id, tree_id, step_id),
+  FOREIGN KEY (legion_id) REFERENCES legions (id) ON DELETE CASCADE ON UPDATE CASCADE
+);
+CREATE TABLE IF NOT EXISTS player_legion_buffs (
+  player_id INTEGER NOT NULL,
+  tree_id INTEGER NOT NULL,
+  step_id INTEGER NOT NULL,
+  choice_id INTEGER NOT NULL DEFAULT 1,
+  enchant_level INTEGER NOT NULL DEFAULT 1,
+  expire_time INTEGER NOT NULL,
+  PRIMARY KEY (player_id, tree_id, step_id),
+  FOREIGN KEY (player_id) REFERENCES players (id) ON DELETE CASCADE ON UPDATE CASCADE
+);
+CREATE TABLE IF NOT EXISTS player_login_event (
+  account_id INTEGER NOT NULL,
+  event_id INTEGER NOT NULL,
+  attend_type INTEGER NOT NULL DEFAULT 4,
+  claimed_days INTEGER NOT NULL DEFAULT 0,
+  last_claim_date TEXT NOT NULL DEFAULT '',
+  replenish_used INTEGER NOT NULL DEFAULT 0,
+  inarow_claimed INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (account_id, event_id)
+);
 CREATE TABLE IF NOT EXISTS schema_meta (
   version INTEGER PRIMARY KEY,
   applied_at_ms INTEGER NOT NULL,
