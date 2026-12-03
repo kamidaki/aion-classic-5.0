@@ -156,14 +156,15 @@ public class SM_ALLIANCE_INFO extends AionServerPacket {
 		writeD(0x02);
 		writeC(0x00);
 		writeD(type);
-		writeD(subType); // 3.5
+		// Game.dll 0x1808B7F50 (offset +0x47, r15d): leagueId (>0 triggers League payload parsing!)
+		writeD(leagueId);
 		for (int a = 0; a < 4; a++) {
 			writeD(a); // group num
 			writeD(1000 + a); // group id
 		}
 		writeD(messageId); // System message ID
 		writeS(messageId != 0 ? message : ""); // System message
-		if (!leagueData.isEmpty()) {
+		if (leagueId > 0 && !leagueData.isEmpty()) {
 			writeH(leagueData.size());
 			writeD(lootLeagueRules.getLootRule().getId());
 			writeD(lootLeagueRules.getMisc());
@@ -175,13 +176,12 @@ public class SM_ALLIANCE_INFO extends AionServerPacket {
 			writeD(lootLeagueRules.getMythicItemAbove());
 			writeD(lootLeagueRules.getDivinityItemAbove());
 			writeD(0x02);
-			writeC(0x00);
+			// Game.dll 0x1808B8170: NO trailing 0x00 byte after 0x02 and NO worldId after captainName!
 			for (AllianceInfo info : leagueData) {
 				writeD(info.getAlliancePosition());
 				writeD(info.getAllianceObjectId());
 				writeD(info.getMemberCount());
 				writeS(info.getCaptainName());
-				writeD(info.getCaptainWorldId());
 			}
 		}
 	}

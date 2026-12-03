@@ -44,6 +44,13 @@ public class LeagueService {
 	}
 
 	public static boolean canInvite(Player inviter, Player invited) {
+		if (inviter == null || invited == null) {
+			return false;
+		}
+		PlayerAlliance inviterAlliance = inviter.getPlayerAlliance();
+		if (inviterAlliance == null || !inviterAlliance.isLeader(inviter)) {
+			return false;
+		}
 		if (inviter.isDead()) {
 			// You cannot use the Alliance League invitation function while you are dead.
 			PacketSendUtility.sendPacket(inviter, SM_SYSTEM_MESSAGE.STR_UNION_CANT_INVITE_WHEN_DEAD());
@@ -52,26 +59,29 @@ public class LeagueService {
 			// The player you invited to the Alliance League is currently offline.
 			PacketSendUtility.sendPacket(inviter, SM_SYSTEM_MESSAGE.STR_UNION_OFFLINE_MEMBER());
 			return false;
+		} else if (inviter.getRace() != invited.getRace()) {
+			PacketSendUtility.sendPacket(inviter, SM_SYSTEM_MESSAGE.STR_UNION_CANT_INVITE_WHEN_HE_IS_ASKED_QUESTION(invited.getName()));
+			return false;
 		} else if (invited.getPlayerAlliance() == null) {
 			// Currently, %0 cannot accept your invitation to join the alliance.
 			PacketSendUtility.sendPacket(inviter, SM_SYSTEM_MESSAGE.STR_UNION_CANT_INVITE_WHEN_HE_IS_ASKED_QUESTION(invited.getName()));
 			return false;
-		} else if (inviter.getPlayerAlliance().hasMember(invited.getObjectId())) {
+		} else if (inviterAlliance.hasMember(invited.getObjectId())) {
 			// You cannot invite your own alliance.
 			PacketSendUtility.sendPacket(inviter, SM_SYSTEM_MESSAGE.STR_UNION_CANT_INVITE_SELF());
 			return false;
-		} else if (invited.getPlayerAlliance().isInLeague()) {
-			// The selected target is already a member of another force league.
+		} else if (inviterAlliance.isInLeague() && invited.getPlayerAlliance().isInLeague()
+			&& inviterAlliance.getLeague().equals(invited.getPlayerAlliance().getLeague())) {
+			// Already a member of my Alliance League.
 			PacketSendUtility.sendPacket(inviter, SM_SYSTEM_MESSAGE.STR_UNION_ALREADY_MY_UNION());
 			return false;
-		} else if (inviter.getPlayerAlliance().isInLeague() && inviter.getPlayerAlliance().getLeague().isFull()) {
-			// You cannot invite anymore as the Alliance League is full.
-			PacketSendUtility.sendPacket(inviter, SM_SYSTEM_MESSAGE.STR_UNION_CANT_ADD_NEW_MEMBER());
-			return false;
-		} else if (inviter.getPlayerAlliance().isInLeague() && invited.getPlayerAlliance().isInLeague()
-			&& inviter.getPlayerAlliance().getLeague().equals(invited.getPlayerAlliance().getLeague())) {
+		} else if (invited.getPlayerAlliance().isInLeague()) {
 			// %0 is already a member of another Alliance League.
 			PacketSendUtility.sendPacket(inviter, SM_SYSTEM_MESSAGE.STR_UNION_ALREADY_OTHER_UNION(invited.getName()));
+			return false;
+		} else if (inviterAlliance.isInLeague() && inviterAlliance.getLeague().isFull()) {
+			// You cannot invite anymore as the Alliance League is full.
+			PacketSendUtility.sendPacket(inviter, SM_SYSTEM_MESSAGE.STR_UNION_CANT_ADD_NEW_MEMBER());
 			return false;
 		}
 		return true;
@@ -146,11 +156,14 @@ public class LeagueService {
 	}
 
 	public static void moveAlliance(Player player, int selectedId, int targetId) {
+		if (player == null)
+			return;
 		PlayerAlliance alliance = player.getPlayerAlliance();
 		if (alliance == null)
 			return;
 		League league = alliance.getLeague();
-		if (league != null && league.getLeaderObject() != null && league.getLeaderObject().getLeaderObject().equals(player)) {
+		if (league != null && league.getLeaderObject() != null && league.getLeaderObject().getLeaderObject() != null
+			&& league.getLeaderObject().getLeaderObject().equals(player)) {
 			league.onEvent(new LeagueMoveEvent(league, selectedId, targetId));
 		}
 	}
