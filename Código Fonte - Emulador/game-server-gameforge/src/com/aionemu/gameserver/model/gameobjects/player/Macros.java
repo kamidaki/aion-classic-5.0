@@ -10,7 +10,11 @@ import java.util.Map;
  */
 public class Macros {
 
-	private final Map<Integer, Macro> macrosById = new HashMap<>(12);
+	/** Official Classic 5.0 macro_dialog.xml slot_num="12" and Game.dll 0x1808C08C0 max XML length 512 chars. */
+	public static final int MAX_SLOTS = 12;
+	public static final int MAX_XML_LENGTH = 512;
+
+	private final Map<Integer, Macro> macrosById = new HashMap<>(MAX_SLOTS);
 
 	public synchronized List<Macro> getAll() {
 		return new ArrayList<>(macrosById.values());
@@ -20,9 +24,12 @@ public class Macros {
 	 * @return <tt>true</tt> if given macro ID was not used before.
 	 */
 	public synchronized boolean add(int macroId, String macroXML) {
-		if (macroId < 1 || macroId > 12)
+		if (macroId < 1 || macroId > MAX_SLOTS)
 			throw new IllegalArgumentException("Invalid macro ID: " + macroId);
-		return macrosById.put(macroId, new Macro(macroId, macroXML)) == null;
+		if (macroXML == null)
+			throw new IllegalArgumentException("Macro XML must not be null");
+		String bounded = macroXML.length() > MAX_XML_LENGTH ? macroXML.substring(0, MAX_XML_LENGTH) : macroXML;
+		return macrosById.put(macroId, new Macro(macroId, bounded)) == null;
 	}
 
 	public synchronized boolean remove(int macroId) {

@@ -2,6 +2,8 @@ package com.aionemu.gameserver.network.aion.clientpackets;
 
 import java.util.Set;
 
+import com.aionemu.gameserver.model.gameobjects.player.Macros;
+import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
 import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_MACRO_RESULT;
@@ -42,7 +44,11 @@ public class CM_MACRO_CREATE extends AionClientPacket {
 
 	@Override
 	protected void runImpl() {
-		PlayerService.addMacro(getConnection().getActivePlayer(), macroPosition, macroXML);
+		Player player = getConnection().getActivePlayer();
+		if (player == null || macroPosition < 1 || macroPosition > Macros.MAX_SLOTS
+			|| macroXML == null || macroXML.isEmpty() || macroXML.length() > Macros.MAX_XML_LENGTH)
+			return;
+		PlayerService.addMacro(player, macroPosition, macroXML);
 		sendPacket(SM_MACRO_RESULT.SM_MACRO_CREATED);
 	}
 }
