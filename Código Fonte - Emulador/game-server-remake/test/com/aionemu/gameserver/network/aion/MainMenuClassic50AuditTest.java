@@ -38,6 +38,7 @@ import com.aionemu.gameserver.dataholders.LegionDonationData;
 import com.aionemu.gameserver.dataholders.LoginEventData;
 import com.aionemu.gameserver.dataholders.LoginEventData.LoginEventTemplate;
 import com.aionemu.gameserver.dataholders.RankingBadgeData;
+import com.aionemu.gameserver.dataholders.StaticData;
 import com.aionemu.gameserver.model.Gender;
 import com.aionemu.gameserver.model.PlayerClass;
 import com.aionemu.gameserver.model.Race;
@@ -111,6 +112,8 @@ class MainMenuClassic50AuditTest {
 
 		// Master static_data.xsd compiles cleanly with all new includes/elements
 		assertNotNull(sf.newSchema(new File("data/static_data/static_data.xsd")));
+		// Full StaticData JAXBContext must build without @XmlType name collisions
+		assertNotNull(JAXBContext.newInstance(StaticData.class));
 
 		// #10 Ranking Badges (53 official entries from world/client_ranking_badge.xml)
 		RankingBadgeData badgeData = validateAndLoad(sf,

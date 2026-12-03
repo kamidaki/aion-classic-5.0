@@ -13,6 +13,7 @@ import javax.xml.bind.annotation.XmlAttribute;
 import javax.xml.bind.annotation.XmlElement;
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlTransient;
+import javax.xml.bind.annotation.XmlType;
 
 /**
  * Canonical Classic 5.0 ranking badges imported from world/client_ranking_badge.xml (ranking/ranking_badges.xml).
@@ -94,6 +95,7 @@ public class RankingBadgeData {
 	}
 
 	@XmlAccessorType(XmlAccessType.FIELD)
+	@XmlType(name = "RankingBadgeTemplate")
 	public static class RankingBadgeTemplate {
 
 		@XmlAttribute(required = true)

@@ -13,6 +13,7 @@ import javax.xml.bind.annotation.XmlAttribute;
 import javax.xml.bind.annotation.XmlElement;
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlTransient;
+import javax.xml.bind.annotation.XmlType;
 
 import com.aionemu.gameserver.model.stats.container.StatEnum;
 
@@ -72,6 +73,7 @@ public class LegionBuffData {
 	}
 
 	@XmlAccessorType(XmlAccessType.FIELD)
+	@XmlType(name = "LegionBuffTree")
 	public static class TreeTemplate {
 
 		@XmlAttribute(required = true)
@@ -145,6 +147,7 @@ public class LegionBuffData {
 	}
 
 	@XmlAccessorType(XmlAccessType.FIELD)
+	@XmlType(name = "LegionBuffStep")
 	public static class StepTemplate {
 
 		@XmlAttribute(required = true)
@@ -202,6 +205,7 @@ public class LegionBuffData {
 	}
 
 	@XmlAccessorType(XmlAccessType.FIELD)
+	@XmlType(name = "LegionBuffChoice")
 	public static class ChoiceTemplate {
 
 		@XmlAttribute(required = true)
@@ -233,6 +237,7 @@ public class LegionBuffData {
 	}
 
 	@XmlAccessorType(XmlAccessType.FIELD)
+	@XmlType(name = "LegionBuffEnchant")
 	public static class EnchantTemplate {
 
 		@XmlAttribute(required = true)
