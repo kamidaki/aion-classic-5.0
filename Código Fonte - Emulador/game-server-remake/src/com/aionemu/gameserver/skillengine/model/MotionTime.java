@@ -63,7 +63,9 @@ public class MotionTime {
 					break;
 			}
 			if (times != null) {
-				return times.get(i);
+				Times t = times.get(i);
+				if (t != null)
+					return t;
 			}
 		}
 		return null;
@@ -138,6 +140,18 @@ public class MotionTime {
 					break;
 				case "harp":
 					wrapper = new WeaponTypeWrapper(ItemGroup.HARP, null);
+					break;
+				case "2blade":
+					wrapper = new WeaponTypeWrapper(ItemGroup.CHAINBLADE, null);
+					break;
+				case "gauntlet":
+					wrapper = new WeaponTypeWrapper(ItemGroup.GAUNTLET, null);
+					break;
+				case "dimensionsword":
+					wrapper = new WeaponTypeWrapper(ItemGroup.DIMENSIONSWORD, null);
+					break;
+				case "runesword":
+					wrapper = new WeaponTypeWrapper(ItemGroup.RUNESWORD, null);
 					break;
 				default:
 					throw new IllegalArgumentException(t.getWeapon() + " is not implemented");
