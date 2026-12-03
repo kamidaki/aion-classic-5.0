@@ -59,6 +59,8 @@ public class _20153TheMomentOfLightAndShadow extends CampaignQuestHandler {
 		if (fromVar == 0 && next == 1) { // subida-1-60, 1216.65 s: S_QUEST var 1 e S_REQ_TELEPORT no mesmo instante
 			WorldMapInstance trial = InstanceService.getNextAvailableInstance(LAND_OF_SHADOWS, player);
 			TeleportService.teleportTo(player, trial, 730.58f, 513.26f, 338.25f, (byte) 60, TeleportAnimation.FADE_OUT_BEAM);
+		} else if (fromVar == 2 && next == 3) {
+			TeleportService.ensureNormalCapitalBindPoint(player, true);
 		} else if (fromVar == 6 && next == 7 && env.getTargetId() == STIGMA_MASTER) {
 			// select7_1_1: entrega o Stigma inicial da classe + Stigma Shards suficientes e abre automaticamente a janela de Stigma
 			StigmaService.grantTutorialStigmaAndShards(player);
@@ -81,6 +83,7 @@ public class _20153TheMomentOfLightAndShadow extends CampaignQuestHandler {
 					return sendQuestDialog(env, 4080);
 				if (action == SETPRO10) {
 					closeDialogWindow(env);
+					TeleportService.ensureNormalCapitalBindPoint(player, true);
 					TeleportService.teleportTo(player, PANDAEMONIUM, BALDER_X, BALDER_Y, BALDER_Z, BALDER_H, TeleportAnimation.FADE_OUT_BEAM);
 					return true;
 				}

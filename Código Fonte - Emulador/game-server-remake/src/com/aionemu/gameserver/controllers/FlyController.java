@@ -140,6 +140,13 @@ public class FlyController {
 	}
 
 	private static boolean canFly(Player player) {
+		if (com.aionemu.gameserver.services.FlightRestrictionService.isFlightActivationBlocked(player)) {
+			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_FLYING_FORBIDDEN_HERE());
+			if (player.isSpawned()) {
+				PacketSendUtility.sendPacket(player, new SM_EMOTION(player, EmotionType.LAND));
+			}
+			return false;
+		}
 		if (com.aionemu.gameserver.configs.main.CustomConfig.FREE_FLY_EVERYWHERE) {
 			return !player.isDead() && player.getStore() == null;
 		}
@@ -193,6 +200,13 @@ public class FlyController {
 	}
 
 	private static boolean canGlide(Player player) {
+		if (com.aionemu.gameserver.services.FlightRestrictionService.isGlidingBlocked(player)) {
+			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_NOGLIDE_AREA());
+			if (player.isSpawned()) {
+				PacketSendUtility.sendPacket(player, new SM_EMOTION(player, EmotionType.STOP_GLIDE));
+			}
+			return false;
+		}
 		if (player.getTransformModel().cantFly()) {
 			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_GLIDE_CANNOT_GLIDE_POLYMORPH_STATUS());
 			return false;

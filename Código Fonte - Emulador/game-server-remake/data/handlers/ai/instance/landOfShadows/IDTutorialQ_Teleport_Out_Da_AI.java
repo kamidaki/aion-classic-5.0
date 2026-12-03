@@ -37,6 +37,7 @@ public class IDTutorialQ_Teleport_Out_Da_AI extends GeneralNpcAI {
 	public boolean onDialogSelect(Player player, int dialogActionId, int questId, int extendedRewardIndex) {
 		if (dialogActionId == TELEPORT_SIMPLE) {
 			PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(getObjectId(), 0));
+			TeleportService.ensureNormalCapitalBindPoint(player, true);
 			TeleportService.teleportTo(player, 120010000, 1469f, 1450f, 176.93f, (byte) 30, TeleportAnimation.FADE_OUT_BEAM);
 			return true;
 		}

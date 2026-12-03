@@ -40,9 +40,9 @@ public final class CombatTalentService {
 		// 2. character_exp (Lv66+ progression milestones in client_combat_power_rule.xml)
 		total += characterExpPower(player, rules);
 
-		// 3. moros_level (Moreth, Chronicle of Time)
+		// 3. moros_level (Moreth, Chronicle of Time — unlocked at Lv 50+ per official Classic 5.0 captures)
 		PlayerMoros moros = player.getMoros();
-		if (moros != null && moros.getLevel() > 0) {
+		if (moros != null && moros.getLevel() > 0 && com.aionemu.gameserver.services.player.MorosService.isUnlocked(player)) {
 			total += rules.getPower("moros_level", Integer.toString(moros.getLevel()));
 		}
 

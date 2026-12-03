@@ -64,7 +64,20 @@ public final class MorosService {
 	}
 
 	/**
-	 * Carrega o estado e aplica a passiva do nível. Chamado ao montar o personagem, antes de entrar no mundo.
+	 * Official Classic 5.0 (verified across 92 PCAPs & STR_MSG_MOROS_RESTRICT): Moreth is locked below level 50
+	 * unless the character already has persisted progression (level > 1 or points > 0).
+	 */
+	public static boolean isUnlocked(Player player) {
+		if (player == null)
+			return false;
+		if (player.getLevel() >= MIN_PLAYER_LEVEL)
+			return true;
+		PlayerMoros moros = player.getMoros();
+		return moros != null && (moros.getLevel() > 1 || moros.getPoints() > 0);
+	}
+
+	/**
+	 * Carrega o estado e aplica a passiva do nível quando desbloqueado (Lv 50+). Chamado ao montar o personagem, antes de entrar no mundo.
 	 */
 	public static void onLoad(Player player) {
 		PlayerMoros moros;
@@ -81,15 +94,36 @@ public final class MorosService {
 		moros.normalizeRestoreTimes(System.currentTimeMillis(), RESTORE_MILLIS);
 		moros.restore(System.currentTimeMillis()); // o que venceu com o personagem fora volta sem aviso
 		player.setMoros(moros);
-		applyPassive(player, moros.getLevel());
+		if (isUnlocked(player)) {
+			applyPassive(player, moros.getLevel());
+		}
 	}
 
 	/**
-	 * S 0x169 do login e o agendamento dos registros que ainda vão voltar.
+	 * S 0x169 do login e o agendamento dos registros que ainda vão voltar (somente quando desbloqueado, Lv 50+).
 	 */
 	public static void onEnterWorld(Player player) {
+		if (!isUnlocked(player))
+			return;
 		sendInfo(player);
 		scheduleRestore(player);
+	}
+
+	/**
+	 * Ativa a passiva e sincroniza o pacote S 0x169 quando o jogador atinge o nível mínimo (50).
+	 */
+	public static void onLevelUp(Player player) {
+		if (player == null || !isUnlocked(player))
+			return;
+		PlayerMoros moros = player.getMoros();
+		if (moros == null)
+			return;
+		MorosData.Level data = DataManager.MOROS_DATA.getLevel(moros.getLevel());
+		if (data != null && player.getEffectController() != null && !player.getEffectController().hasAbnormalEffect(data.getSkillId())) {
+			applyPassive(player, moros.getLevel());
+			sendInfo(player);
+			scheduleRestore(player);
+		}
 	}
 
 	public static void onLogout(Player player) {

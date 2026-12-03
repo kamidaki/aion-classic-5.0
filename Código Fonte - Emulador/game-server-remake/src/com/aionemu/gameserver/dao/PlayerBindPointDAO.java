@@ -68,7 +68,7 @@ public class PlayerBindPointDAO {
 			stmt.setFloat(3, bpp.getY());
 			stmt.setFloat(4, bpp.getZ());
 			stmt.setByte(5, bpp.getHeading());
-			stmt.setFloat(6, player.getObjectId());
+			stmt.setInt(6, player.getObjectId());
 			stmt.execute();
 		} catch (Exception e) {
 			log.error("Could not update BindPointPosition data for player " + player.getObjectId() + " from DB: " + e.getMessage(), e);
@@ -80,6 +80,9 @@ public class PlayerBindPointDAO {
 	public static boolean store(Player player) {
 		boolean insert = false;
 		BindPointPosition bind = player.getBindPoint();
+		if (bind == null) {
+			return false;
+		}
 
 		switch (bind.getPersistentState()) {
 			case NEW:

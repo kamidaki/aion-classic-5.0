@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <skill_tree xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="skill_tree.xsd">
-	<skill skillId="30001" minLevel="1" autolearn="true" />
-	<skill skillId="30003" minLevel="10" autolearn="true" />
-	<skill skillId="40009" minLevel="10" autolearn="true" />
+	<!-- Official Classic 5.0 (verified in S_ADD_SKILL PCAPs): all Lv 1 characters start with Essencetapping (30002), Aethertapping (30003), and Morph Substances (40009) -->
+	<skill skillId="30002" minLevel="1" autolearn="true" />
+	<skill skillId="30003" minLevel="1" autolearn="true" />
+	<skill skillId="40009" minLevel="1" autolearn="true" />
 </skill_tree>

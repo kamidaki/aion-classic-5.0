@@ -9,6 +9,7 @@ import com.lostacademy.nav.NavData;
 
 import com.aionemu.gameserver.configs.administration.AdminConfig;
 import com.aionemu.gameserver.configs.main.SecurityConfig;
+import com.aionemu.gameserver.dao.PlayerBindPointDAO;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.dataholders.PlayerInitialData;
 import com.aionemu.gameserver.model.CreatureType;
@@ -19,6 +20,7 @@ import com.aionemu.gameserver.model.animations.ArrivalAnimation;
 import com.aionemu.gameserver.model.animations.TeleportAnimation;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.Npc;
+import com.aionemu.gameserver.model.gameobjects.Persistable.PersistentState;
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.BindPointPosition;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
@@ -38,6 +40,8 @@ import com.aionemu.gameserver.model.templates.teleport.TeleportLocation;
 import com.aionemu.gameserver.model.templates.teleport.TeleportType;
 import com.aionemu.gameserver.model.templates.teleport.TeleporterTemplate;
 import com.aionemu.gameserver.network.aion.serverpackets.*;
+import com.aionemu.gameserver.questEngine.model.QuestState;
+import com.aionemu.gameserver.questEngine.model.QuestStatus;
 import com.aionemu.gameserver.services.*;
 import com.aionemu.gameserver.services.RecallService.CancelReason;
 import com.aionemu.gameserver.services.instance.InstanceService;
@@ -62,6 +66,20 @@ public class TeleportService {
 	private static final Logger log = LoggerFactory.getLogger(TeleportService.class);
 	private static double[] eventPosAsmodians;
 	private static double[] eventPosElyos;
+
+	/**
+	 * Official Classic 5.0 server-side minimum entry level per destination world.
+	 * Enforced as a lower bound across teleporters, portals, hotspots, rifts, and return scrolls.
+	 */
+	public static int getWorldMinEntryLevel(int worldId) {
+		return switch (worldId) {
+			case 220040000 -> 20; // Beluslan (DF3)
+			case 800040000 -> 60; // Tiamaranta Mesa (LDF4b)
+			case 800060000 -> 65; // Teva (LDF4_Teva)
+			case 330040000 -> 60; // Arena of Fate (IDEvent_damage_01)
+			default -> 0;
+		};
+	}
 
 	public static void teleportToFirstTeleportLocation(Player player, Npc teleporter, TeleportAnimation animation) {
 		TeleporterTemplate teleporterTemplate = validateTeleporterAndGetTemplate(player, teleporter);
@@ -88,7 +106,8 @@ public class TeleportService {
 			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_CANNOT_MOVE_TO_AIRPORT_NEED_FINISH_QUEST());
 			return;
 		}
-		if (location.getMinLevel() > 0 && !player.hasAccess(AdminConfig.INSTANCE_ENTER_ALL) && player.getLevel() < location.getMinLevel()) {
+		int requiredLevel = Math.max(location.getMinLevel(), getWorldMinEntryLevel(locationTemplate.getMapId()));
+		if (requiredLevel > 0 && !AdminConfig.canBypassEntryRequirements(player) && player.getLevel() < requiredLevel) {
 			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_CANT_INSTANCE_ENTER_LEVEL());
 			return;
 		}
@@ -341,26 +360,109 @@ public class TeleportService {
 		teleportTo(player, instance, x, y, z, heading, TeleportAnimation.NONE);
 	}
 
+	public static final int WORLD_SANCTUM = 110010000;
+	public static final int WORLD_SANCTUM_GATE = 110030000;
+	public static final int WORLD_PANDAEMONIUM = 120010000;
+	public static final int WORLD_PANDAEMONIUM_ENTRANCE = 120030000;
+	public static final int WORLD_LAND_OF_SHADOWS = 390000000;
+
+	public static boolean isTutorialEntryMap(int worldId) {
+		return worldId == WORLD_SANCTUM_GATE || worldId == WORLD_PANDAEMONIUM_ENTRANCE;
+	}
+
+	/**
+	 * Returns true once the player has left the initial tutorial gate / Land of Shadows intro and reached the normal capital.
+	 */
+	public static boolean hasCompletedTutorialIntro(Player player) {
+		if (player == null) {
+			return false;
+		}
+		if (player.getQuestStateList() != null) {
+			int questId = player.getRace() == Race.ELYOS ? 10153 : 20153;
+			QuestState qs = player.getQuestStateList().getQuestState(questId);
+			if (qs != null) {
+				if (qs.getStatus() == QuestStatus.COMPLETE || qs.getStatus() == QuestStatus.REWARD) {
+					return true;
+				}
+				if (qs.getStatus() == QuestStatus.START && qs.getQuestVarById(0) >= 3) {
+					return true;
+				}
+			}
+		}
+		int worldId = player.getWorldId();
+		return player.getLevel() >= 5 && worldId != 0 && !isTutorialEntryMap(worldId) && worldId != WORLD_LAND_OF_SHADOWS;
+	}
+
+	/**
+	 * Canonical post-tutorial capital bind point matching official Classic 5.0 (Sanctum 110010000 / Pandaemonium 120010000).
+	 */
+	public static BindPointPosition createNormalCapitalBindPoint(Race race) {
+		if (race == Race.ASMODIANS) {
+			// Verified from official Classic 5.0 PCAP (Revenant Lv 28 S_BIND_POINT): 120010000 (1665.0, 1400.0, 194.7)
+			return new BindPointPosition(WORLD_PANDAEMONIUM, 1665.0f, 1400.0f, 194.7f, (byte) 0);
+		}
+		// Normal Sanctum entrance square (110010000) mirroring Pandaemonium post-tutorial bind
+		return new BindPointPosition(WORLD_SANCTUM, 1313.25f, 1512.011f, 568.107f, (byte) 58);
+	}
+
+	/**
+	 * Ensures a player who has exited or completed the tutorial is bound to the normal capital (110010000/120010000)
+	 * rather than null or the pre-tutorial gate maps (110030000/120030000). Never overwrites a valid normal-world bind point.
+	 */
+	public static boolean ensureNormalCapitalBindPoint(Player player, boolean sendPacket) {
+		if (player == null || player.getRace() == null) {
+			return false;
+		}
+		BindPointPosition current = player.getBindPoint();
+		if (current != null && !isTutorialEntryMap(current.getMapId()) && current.getMapId() != WORLD_LAND_OF_SHADOWS) {
+			return false;
+		}
+		BindPointPosition capitalBind = createNormalCapitalBindPoint(player.getRace());
+		capitalBind.setPersistentState(PersistentState.NEW);
+		player.setBindPoint(capitalBind);
+		if (player.getObjectId() > 0 && player.isOnline()) {
+			PlayerBindPointDAO.store(player);
+		}
+		if (sendPacket && player.getClientConnection() != null) {
+			sendObeliskBindPoint(player);
+		}
+		return true;
+	}
+
+	/**
+	 * Resolves the effective bind point for returns, revives, obelisk UI and invalid-position fallbacks.
+	 * Post-tutorial players NEVER fall back to pre-tutorial gate maps (110030000/120030000).
+	 */
+	public static BindPointPosition resolveEffectiveBindPoint(Player player) {
+		if (player == null) {
+			return null;
+		}
+		boolean postTutorial = hasCompletedTutorialIntro(player);
+		if (postTutorial) {
+			ensureNormalCapitalBindPoint(player, false);
+		}
+		BindPointPosition bind = player.getBindPoint();
+		if (bind != null) {
+			return bind;
+		}
+		if (!postTutorial && DataManager.PLAYER_INITIAL_DATA != null) {
+			PlayerInitialData.LocationData start = DataManager.PLAYER_INITIAL_DATA.getSpawnLocation(player.getRace());
+			if (start != null) {
+				return new BindPointPosition(start.getMapId(), start.getX(), start.getY(), start.getZ(), start.getHeading());
+			}
+		}
+		return createNormalCapitalBindPoint(player.getRace());
+	}
+
 	/**
 	 * This method will send the set bind point packet
 	 */
 	public static void sendObeliskBindPoint(Player player) {
-		int worldId;
-		float x, y, z;
-		if (player.getBindPoint() != null) {
-			BindPointPosition bplist = player.getBindPoint();
-			worldId = bplist.getMapId();
-			x = bplist.getX();
-			y = bplist.getY();
-			z = bplist.getZ();
-		} else {
-			PlayerInitialData.LocationData locationData = DataManager.PLAYER_INITIAL_DATA.getSpawnLocation(player.getRace());
-			worldId = locationData.getMapId();
-			x = locationData.getX();
-			y = locationData.getY();
-			z = locationData.getZ();
+		BindPointPosition bplist = resolveEffectiveBindPoint(player);
+		if (bplist == null) {
+			return;
 		}
-		PacketSendUtility.sendPacket(player, new SM_BIND_POINT_INFO(worldId, x, y, z));
+		PacketSendUtility.sendPacket(player, new SM_BIND_POINT_INFO(bplist.getMapId(), bplist.getX(), bplist.getY(), bplist.getZ()));
 	}
 
 	public static void sendKiskBindPoint(Player player) {
@@ -369,26 +471,11 @@ public class TeleportService {
 	}
 
 	public static void moveToBindLocation(Player player) {
-		float x, y, z;
-		int worldId;
-		byte h;
-
-		if (player.getBindPoint() != null) {
-			BindPointPosition bplist = player.getBindPoint();
-			worldId = bplist.getMapId();
-			x = bplist.getX();
-			y = bplist.getY();
-			z = bplist.getZ();
-			h = bplist.getHeading();
-		} else {
-			PlayerInitialData.LocationData locationData = DataManager.PLAYER_INITIAL_DATA.getSpawnLocation(player.getRace());
-			worldId = locationData.getMapId();
-			x = locationData.getX();
-			y = locationData.getY();
-			z = locationData.getZ();
-			h = locationData.getHeading();
+		BindPointPosition bplist = resolveEffectiveBindPoint(player);
+		if (bplist == null) {
+			return;
 		}
-		teleportTo(player, worldId, x, y, z, h);
+		teleportTo(player, bplist.getMapId(), bplist.getX(), bplist.getY(), bplist.getZ(), bplist.getHeading());
 	}
 
 	public static void moveToTargetWithDistance(VisibleObject object, Player player, int direction, int distance) {
@@ -411,25 +498,61 @@ public class TeleportService {
 		}
 	}
 
-	public static void useTeleportScroll(Player player, String portalName, int worldId) {
+	public static boolean canUseTeleportScroll(Player player, String portalName, int worldId, boolean notify) {
+		if (player == null || portalName == null) {
+			return false;
+		}
+		PortalScroll template = DataManager.PORTAL2_DATA.getPortalScroll(portalName);
+		if (template == null || template.getPortalPath() == null) {
+			return false;
+		}
+		PortalPath portalPath = template.getPortalPath();
+		PortalLoc loc = DataManager.PORTAL_LOC_DATA.getPortalLoc(portalPath.getLocId());
+		if (loc == null) {
+			return false;
+		}
+		int destWorldId = loc.getWorldId() > 0 ? loc.getWorldId() : worldId;
+		if (!AdminConfig.canBypassEntryRequirements(player)) {
+			if (portalPath.getRace() != null && portalPath.getRace() != Race.PC_ALL && player.getRace() != portalPath.getRace()) {
+				if (notify) {
+					PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MOVE_PORTAL_ERROR_INVALID_RACE());
+				}
+				return false;
+			}
+			int requiredLevel = Math.max(portalPath.getMinLevel(), getWorldMinEntryLevel(destWorldId));
+			if (requiredLevel > 0 && player.getLevel() < requiredLevel) {
+				if (notify) {
+					PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_CANT_INSTANCE_ENTER_LEVEL());
+				}
+				return false;
+			}
+		}
+		return true;
+	}
+
+	public static boolean useTeleportScroll(Player player, String portalName, int worldId) {
 		PortalScroll template = DataManager.PORTAL2_DATA.getPortalScroll(portalName);
 		if (template == null) {
 			log.warn("No portal template found for: " + portalName + " " + worldId);
-			return;
+			return false;
 		}
 
 		Race playerRace = player.getRace();
 		PortalPath portalPath = template.getPortalPath();
 		if (portalPath == null) {
 			log.warn("No portal scroll for " + playerRace + " on: " + portalName + " " + worldId);
-			return;
+			return false;
 		}
 		PortalLoc loc = DataManager.PORTAL_LOC_DATA.getPortalLoc(portalPath.getLocId());
 		if (loc == null) {
 			log.warn("No portal loc for locId " + portalPath.getLocId());
-			return;
+			return false;
+		}
+		if (!canUseTeleportScroll(player, portalName, worldId, true)) {
+			return false;
 		}
 		teleportTo(player, worldId, loc.getX(), loc.getY(), loc.getZ());
+		return true;
 	}
 
 	public static void changeChannel(Player player, int channel) {

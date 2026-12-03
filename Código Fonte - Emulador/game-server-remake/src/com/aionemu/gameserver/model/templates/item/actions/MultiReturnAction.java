@@ -29,6 +29,16 @@ public class MultiReturnAction extends AbstractItemAction {
 
 	@Override
 	public boolean canAct(Player player, Item item, Item targetItem, Object... params) {
+		if (params != null && params.length > 0 && params[0] instanceof Integer indexReturn) {
+			var list = DataManager.MULTIRETURN_DATA.getReturnLocListById(id);
+			if (list == null || indexReturn < 0 || indexReturn >= list.size()) {
+				return false;
+			}
+			ReturnLocList loc = list.get(indexReturn);
+			if (loc != null && loc.getAlias() != null && loc.getWorldid() > 0) {
+				return TeleportService.canUseTeleportScroll(player, loc.getAlias().toUpperCase(), loc.getWorldid(), true);
+			}
+		}
 		return true;
 	}
 
@@ -63,14 +73,20 @@ public class MultiReturnAction extends AbstractItemAction {
 	}
 
 	private void finishUse(Player player, Item item, ItemUseObserver observer, int indexReturn) {
-		ReturnLocList loc = DataManager.MULTIRETURN_DATA.getReturnLocListById(id).get(indexReturn);
+		var list = DataManager.MULTIRETURN_DATA.getReturnLocListById(id);
+		ReturnLocList loc = (list != null && indexReturn >= 0 && indexReturn < list.size()) ? list.get(indexReturn) : null;
 		if (loc != null && loc.getAlias() != null && loc.getWorldid() > 0) {
+			String portalName = loc.getAlias().toUpperCase();
+			if (!TeleportService.canUseTeleportScroll(player, portalName, loc.getWorldid(), true)) {
+				observer.abort();
+				return;
+			}
 			if (!player.getInventory().decreaseByObjectId(item.getObjectId(), 1)) {
 				observer.abort();
 				return;
 			}
 			player.startCooldown(item);
-			TeleportService.useTeleportScroll(player, loc.getAlias().toUpperCase(), loc.getWorldid());
+			TeleportService.useTeleportScroll(player, portalName, loc.getWorldid());
 			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_USE_ITEM(item.getL10n()));
 		}
 	}

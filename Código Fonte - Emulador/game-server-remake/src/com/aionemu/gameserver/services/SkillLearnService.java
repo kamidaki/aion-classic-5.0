@@ -77,6 +77,32 @@ public class SkillLearnService {
 	}
 
 	/**
+	 * Applies all already-learned passive skills (Weapon Mastery, Armor Mastery, Shield Mastery, Dual-Wielding,
+	 * Boost HP, Boost Physical Attack, Boost Parry, Winged Defence, Concentration, etc.) upon login.
+	 * Passive skills have duration=0 so they are not persisted in player_effects and are skipped during
+	 * character creation when EffectController is null.
+	 */
+	public static void applyLearnedPassiveSkills(Player player) {
+		if (player == null || player.getSkillList() == null || player.getEffectController() == null) {
+			return;
+		}
+		for (PlayerSkillEntry entry : player.getSkillList().getAllSkills()) {
+			if (entry == null) {
+				continue;
+			}
+			SkillTemplate skillTemplate = DataManager.SKILL_DATA.getSkillTemplate(entry.getSkillId());
+			if (skillTemplate != null && skillTemplate.isPassive()
+				&& !player.getEffectController().hasAbnormalEffect(skillTemplate.getSkillId())) {
+				try {
+					SkillEngine.getInstance().applyEffectDirectly(skillTemplate, entry.getSkillLevel(), player, player);
+				} catch (RuntimeException e) {
+					log.error("Could not apply learned passive skill " + entry.getSkillId() + " to " + player, e);
+				}
+			}
+		}
+	}
+
+	/**
 	 * Adds all missing skills and recipes that can be auto-learned for the given level range.
 	 */
 	public static void learnNewSkills(Player player, int fromLevel, int toLevel) {
@@ -88,8 +114,8 @@ public class SkillLearnService {
 			autoLearnSkills(player, level, playerClass, player.getRace());
 		}
 
-		// upgrade human gathering to daeva essence tapping
-		if (toLevel >= 10 && player.getCommonData().isDaeva() && player.getSkillList().isSkillPresent(30001)) {
+		// upgrade legacy human gathering (30001) to daeva essencetapping (30002) for any pre-existing character
+		if (player.getCommonData().isDaeva() && player.getSkillList().isSkillPresent(30001)) {
 			if (!player.getSkillList().isSkillPresent(30002))
 				player.getSkillList().addSkill(player, 30002, player.getSkillList().getSkillLevel(30001));
 			removeSkill(player, 30001);

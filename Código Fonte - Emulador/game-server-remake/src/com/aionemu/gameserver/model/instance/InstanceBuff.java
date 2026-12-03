@@ -34,6 +34,7 @@ public class InstanceBuff implements StatOwner {
 	private final InstanceBonusAttr instanceBonusAttr;
 	private Future<?> task;
 	private long endTime;
+	private boolean active;
 
 	public InstanceBuff(int buffId) {
 		instanceBonusAttr = DataManager.INSTANCE_BUFF_DATA.getInstanceBonusattr(buffId);
@@ -44,10 +45,14 @@ public class InstanceBuff implements StatOwner {
 		if (isActive() || instanceBonusAttr == null) {
 			return;
 		}
+		active = true;
 		if (time != 0) {
 			task = ThreadPoolManager.getInstance().schedule(new InstanceBuffTask(player), time);
+			endTime = System.currentTimeMillis() + time;
+		} else {
+			task = null;
+			endTime = 0;
 		}
-		endTime = System.currentTimeMillis() + time;
 		for (InstancePenaltyAttr instancePenaltyAttr : instanceBonusAttr.getPenaltyAttr()) {
 			StatEnum stat = instancePenaltyAttr.getStat();
 			int statToModified = player.getGameStats().getStat(stat, 0).getBase();
@@ -59,10 +64,13 @@ public class InstanceBuff implements StatOwner {
 	}
 
 	public void endEffect(Player player) {
+		active = false;
 		functions.clear();
-		if (isActive()) {
+		if (task != null && !task.isDone()) {
 			task.cancel(true);
 		}
+		task = null;
+		endTime = 0;
 		player.getGameStats().endEffect(this);
 		notify(player);
 	}
@@ -101,7 +109,7 @@ public class InstanceBuff implements StatOwner {
 	}
 
 	public boolean isActive() {
-		return task != null && !task.isDone();
+		return active && (task == null || !task.isDone());
 	}
 
 }

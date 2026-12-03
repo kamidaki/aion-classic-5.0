@@ -108,8 +108,9 @@ public class BindPointTeleportService {
 			AuditLogger.log(player, "tried to use hotspot teleport " + hotspot.getId() + " for invalid race " + player.getRace() + ", expected " + hotspot.getRace());
 			return false;
 		}
-		if (!player.hasAccess(AdminConfig.INSTANCE_ENTER_ALL) && player.getLevel() < hotspot.getMinLevel()) {
-			AuditLogger.log(player, "tried to use hotspot teleport " + hotspot.getId() + " below the required level " + hotspot.getMinLevel());
+		int requiredLevel = Math.max(hotspot.getMinLevel(), TeleportService.getWorldMinEntryLevel(hotspot.getWorldId()));
+		if (!AdminConfig.canBypassEntryRequirements(player) && requiredLevel > 0 && player.getLevel() < requiredLevel) {
+			AuditLogger.log(player, "tried to use hotspot teleport " + hotspot.getId() + " below the required level " + requiredLevel);
 			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_CANT_INSTANCE_ENTER_LEVEL());
 			return false;
 		}

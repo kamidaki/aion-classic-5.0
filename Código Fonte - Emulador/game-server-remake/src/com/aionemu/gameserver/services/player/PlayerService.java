@@ -76,9 +76,15 @@ public class PlayerService {
 		var fAppearance = CompletableFuture.supplyAsync(() -> PlayerAppearanceDAO.store(player));
 		var fSkills = CompletableFuture.supplyAsync(() -> PlayerSkillListDAO.storeSkills(player));
 		var fInventory = CompletableFuture.supplyAsync(() -> InventoryDAO.store(player));
+		var fSettings = CompletableFuture.runAsync(() -> {
+			if (player.getPlayerSettings() != null) {
+				PlayerSettingsDAO.saveSettings(player);
+			}
+		});
 
 		try {
 			boolean success = fAppearance.get() && fSkills.get() && fInventory.get();
+			fSettings.get();
 			if (!success) {
 				deletePlayerFromDB(player.getObjectId());
 				return false;
@@ -222,12 +228,20 @@ public class PlayerService {
 
 		punishmentsFuture.join();
 		effectsFuture.join();
+		// Apply learned passive skills AFTER equipment and persisted effects are loaded so Armor/Weapon/Shield
+		// masteries and stat passives (Boost HP, Boost Physical Attack, Boost Parry, etc.) are active on login.
+		SkillLearnService.applyLearnedPassiveSkills(player);
 		playerCooldownsFuture.join();
 		itemCooldownsFuture.join();
 		portalCooldownsFuture.join();
 		bindPointFuture.join();
 		craftCooldownsFuture.join();
 		lifeStatsFuture.join();
+		// Newly created characters (never online yet) should start at full HP/MP including passive bonuses (e.g., Boost HP I +3%)
+		if (pcd.getLastOnline() == null && player.getLifeStats() != null) {
+			player.getLifeStats().setCurrentHpPercent(100);
+			player.getLifeStats().setCurrentMpPercent(100);
+		}
 		emotionsFuture.join();
 		equipSettingFuture.join();
 		morosFuture.join();
@@ -303,6 +317,8 @@ public class PlayerService {
 			}
 		}
 		newPlayer.setMailbox(new Mailbox(newPlayer));
+		newPlayer.setPlayerSettings(new com.aionemu.gameserver.model.gameobjects.player.PlayerSettings());
+		QuickbarPresetService.initializeNewPlayerQuickbar(newPlayer);
 
 		// Mark inventory and equipment as UPDATE_REQUIRED to be saved during character creation
 		newPlayer.getInventory().setPersistentState(PersistentState.UPDATE_REQUIRED);

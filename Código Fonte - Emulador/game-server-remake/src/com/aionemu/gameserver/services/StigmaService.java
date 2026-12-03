@@ -53,67 +53,86 @@ public class StigmaService {
 	private static final int EVENT_STIGMA_SHARD = 141000002;
 
 	/**
-	 * Returns a verified Level 1 NORMAL starter Stigma item ID (zero prerequisite skills, PC_ALL) for each playable
-	 * Classic 5.0 class, used during the Stigma tutorial quests (10153 / 20153).
+	 * Returns the verified Classic 5.0 tutorial Stigma pair (Level 1 NORMAL _NoTrade, zero prerequisite skills, PC_ALL)
+	 * granted by Orphe (203711) / Aud (204061) during Moment of Light and Shadow (10153 / 20153).
+	 * Cross-verified against official GameForge Classic 5.0 client_items.xml (mask=62 & _NoTrade 140005358..140005408),
+	 * client_default_key.xml default quickbar stigma slots, and official gameplay captures.
 	 */
-	public static int getTutorialStigmaItemId(PlayerClass playerClass) {
+	public static int[] getTutorialStigmaItemIds(PlayerClass playerClass) {
 		if (playerClass == null) {
-			return 140000001;
+			return new int[] { 140000001 };
 		}
 		return switch (playerClass) {
-			case GLADIATOR -> 140000009; // Crippling Cut I/VIII
-			case TEMPLAR -> 140000016; // Unwavering Devotion I/I
-			case ASSASSIN -> 140000076; // Sigil Strike I/VIII
-			case RANGER -> 140000047; // Arrow Deluge I/VIII
-			case SORCERER -> 140000130; // Curse of Roots I/I
-			case SPIRIT_MASTER -> 140000147; // Absorb Vitality I/IX
-			case CLERIC -> 140000100; // Flash of Recovery I/VII
-			case CHANTER -> 140000112; // Rage Spell I/I
-			case THUNDERER, REVENANT -> 140000513; // Thunderstrike I/III
-			case BRAWLER -> 140000695; // Silence Strike I/I
-			case LUMINESS -> 140000847; // Attack Speed Boost I/VII
-			case PHOENIX, GUNNER -> 140005278; // Load Magic Projectile I/I
-			case SOUL_REAPER -> 140005398; // Blood and Runes I/II
-			case WARRIOR, SCOUT, MAGE, PRIEST, MONK, STRIKER, ORCHESTRATOR, ENGINEER, REAPER, ARTIST, BARD, ALL -> 140000001; // Healing Light II (universal Lv1)
+			case GLADIATOR -> new int[] { 140001002, 140001167 }; // Improved Stamina I/I + Piercing Rupture I/III
+			case TEMPLAR -> new int[] { 140001020, 140001028 }; // Holy Shield I/IV + Break Power I/VI
+			case ASSASSIN -> new int[] { 140001070, 140001074 }; // Sigil Strike I/VIII + Ambush I/VII
+			case RANGER -> new int[] { 140001041, 140005358 }; // Arrow Deluge I/VIII + Instant Sprint I/I
+			case SORCERER -> new int[] { 140001124, 140001135 }; // Lumiel's Wisdom I/I + Boon of Quickness I/I
+			case SPIRIT_MASTER -> new int[] { 140001140, 140001149 }; // Absorb Vitality I/IX + Command: Wall of Protection I/I
+			case CLERIC -> new int[] { 140001091, 140005359 }; // Empyrean Lord's Favour I/I + Sprint Skill I/I
+			case CHANTER -> new int[] { 140001105, 140005360 }; // Rage Spell I/I + Raging Encouragement I/I
+			case THUNDERER, REVENANT -> new int[] { 140001324, 140001305 }; // Electric Charge I/I + Thunderstrike I/III
+			case BRAWLER -> new int[] { 140005407, 140005361 }; // Battle-Ready I/I + Whirling Blow I/VII
+			case LUMINESS -> new int[] { 140001357, 140005362 }; // Instant Leap I/VI + Deathly Prophecy I/VI
+			case PHOENIX, GUNNER -> new int[] { 140005408, 140005363 }; // Rapid Fire Posture I/I + Spirit Cannon I/II
+			case SOUL_REAPER -> new int[] { 140005398, 140005399 }; // Blood and Runes I/II + Sardonic Laughter I/II
+			case WARRIOR, SCOUT, MAGE, PRIEST, MONK, STRIKER, ORCHESTRATOR, ENGINEER, REAPER, ARTIST, BARD, ALL -> new int[] { 140000001 }; // Healing Light II (universal Lv1)
 		};
 	}
 
 	/**
-	 * Idempotently grants the player's starter tutorial Stigma and enough Stigma Shards (141000001) to equip it during
-	 * quests 10153 / 20153. Checks both equipped stigmas, inventory, and regular warehouse to prevent soft-locks and shard farming.
+	 * Returns the primary tutorial Stigma item ID for the given playable class.
+	 */
+	public static int getTutorialStigmaItemId(PlayerClass playerClass) {
+		int[] ids = getTutorialStigmaItemIds(playerClass);
+		return ids.length > 0 ? ids[0] : 140000001;
+	}
+
+	/**
+	 * Idempotently grants the player's official Classic 5.0 tutorial Stigma set and enough [Event] Stigma Shards (141000002)
+	 * to equip all of them during quests 10153 / 20153. Checks equipped stigmas, inventory, and regular warehouse to prevent
+	 * duplicates, soft-locks, and shard farming.
 	 */
 	public static boolean grantTutorialStigmaAndShards(Player player) {
 		if (player == null) {
 			return false;
 		}
-		if (!player.getEquipment().getEquippedItemsAllStigma().isEmpty()) {
-			return false;
-		}
-		int stigmaItemId = getTutorialStigmaItemId(player.getPlayerClass());
-		ItemTemplate stigmaTpl = DataManager.ITEM_DATA.getItemTemplate(stigmaItemId);
-		if (stigmaTpl == null || stigmaTpl.getStigma() == null) {
-			log.warn("Missing tutorial stigma template {} for class {}", stigmaItemId, player.getPlayerClass());
-			return false;
-		}
+		int[] stigmaItemIds = getTutorialStigmaItemIds(player.getPlayerClass());
 		boolean granted = false;
-		long ownedStigmas = player.getInventory().getItemCountByItemId(stigmaItemId);
-		if (player.getStorage(StorageType.REGULAR_WAREHOUSE.getId()) != null) {
-			ownedStigmas += player.getStorage(StorageType.REGULAR_WAREHOUSE.getId()).getItemCountByItemId(stigmaItemId);
-		}
-		if (ownedStigmas == 0) {
-			if (ItemService.addItem(player, stigmaItemId, 1, true) == 0) {
-				granted = true;
+		long totalNeededShards = 0L;
+		var warehouse = player.getStorage(StorageType.REGULAR_WAREHOUSE.getId());
+
+		for (int stigmaItemId : stigmaItemIds) {
+			ItemTemplate stigmaTpl = DataManager.ITEM_DATA.getItemTemplate(stigmaItemId);
+			if (stigmaTpl == null || stigmaTpl.getStigma() == null) {
+				log.warn("Missing tutorial stigma template {} for class {}", stigmaItemId, player.getPlayerClass());
+				continue;
+			}
+			boolean alreadyEquipped = isEquipped(player, stigmaItemId);
+			long ownedStigmas = player.getInventory().getItemCountByItemId(stigmaItemId);
+			if (warehouse != null) {
+				ownedStigmas += warehouse.getItemCountByItemId(stigmaItemId);
+			}
+			if (!alreadyEquipped) {
+				totalNeededShards += Math.max(1L, stigmaTpl.getStigma().getShard());
+				if (ownedStigmas == 0) {
+					if (ItemService.addItem(player, stigmaItemId, 1, true) == 0) {
+						granted = true;
+					}
+				}
 			}
 		}
-		long neededShards = Math.max(1L, stigmaTpl.getStigma().getShard());
-		long ownedShards = getShardCount(player);
-		if (player.getStorage(StorageType.REGULAR_WAREHOUSE.getId()) != null) {
-			ownedShards += player.getStorage(StorageType.REGULAR_WAREHOUSE.getId()).getItemCountByItemId(STIGMA_SHARD)
-				+ player.getStorage(StorageType.REGULAR_WAREHOUSE.getId()).getItemCountByItemId(EVENT_STIGMA_SHARD);
-		}
-		if (ownedShards < neededShards) {
-			if (ItemService.addItem(player, STIGMA_SHARD, neededShards - ownedShards, true) == 0) {
-				granted = true;
+
+		if (totalNeededShards > 0L) {
+			long ownedShards = getShardCount(player);
+			if (warehouse != null) {
+				ownedShards += warehouse.getItemCountByItemId(STIGMA_SHARD)
+					+ warehouse.getItemCountByItemId(EVENT_STIGMA_SHARD);
+			}
+			if (ownedShards < totalNeededShards) {
+				if (ItemService.addItem(player, EVENT_STIGMA_SHARD, totalNeededShards - ownedShards, true) == 0) {
+					granted = true;
+				}
 			}
 		}
 		return granted;

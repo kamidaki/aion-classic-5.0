@@ -196,6 +196,7 @@ public class PlayerController extends CreatureController<Player> {
 	@Override
 	public void onEnterZone(ZoneInstance zone) {
 		Player player = getOwner();
+		com.aionemu.gameserver.services.FlightRestrictionService.enforceOnEnterZone(player, zone);
 		InstanceService.onEnterZone(player, zone);
 		ZoneName zoneName = zone.getAreaTemplate().getZoneName();
 		if (zoneName == null)
@@ -223,6 +224,9 @@ public class PlayerController extends CreatureController<Player> {
 	 * Called when leaving a fly zone (like citadel of verteron) or a fly map (like the abyss).
 	 */
 	public void onLeaveFlyArea() {
+		if (com.aionemu.gameserver.services.FlightRestrictionService.enforceOnPlayer(getOwner())) {
+			return;
+		}
 		if (com.aionemu.gameserver.configs.main.CustomConfig.FREE_FLY_EVERYWHERE) {
 			return;
 		}
@@ -256,6 +260,7 @@ public class PlayerController extends CreatureController<Player> {
 	 */
 	// TODO [AT] move
 	public void onEnterWorld() {
+		com.aionemu.gameserver.services.FlightRestrictionService.enforceOnPlayer(getOwner());
 		if (getOwner().getPosition().getWorldMapInstance().getParent().isExceptBuff()) {
 			getOwner().getEffectController().removeAllEffects();
 		}
@@ -516,6 +521,7 @@ public class PlayerController extends CreatureController<Player> {
 	@Override
 	public void onMove() {
 		super.onMove();
+		com.aionemu.gameserver.services.FlightRestrictionService.enforceOnPlayer(getOwner());
 		if (getOwner().isInTeam())
 			TeamMoveUpdater.getInstance().add(getOwner());
 	}
@@ -526,6 +532,7 @@ public class PlayerController extends CreatureController<Player> {
 		PlayerMoveTaskManager.getInstance().removePlayer(getOwner());
 		cancelCurrentSkill(null);
 		updateZone();
+		com.aionemu.gameserver.services.FlightRestrictionService.enforceOnPlayer(getOwner());
 	}
 
 	@Override
@@ -617,6 +624,7 @@ public class PlayerController extends CreatureController<Player> {
 		if (HTMLConfig.ENABLE_GUIDES && player.isSpawned())
 			HTMLService.sendGuideHtml(player, minNewLevel, newLevel);
 		SkillLearnService.learnNewSkills(player, minNewLevel, newLevel);
+		com.aionemu.gameserver.services.player.MorosService.onLevelUp(player);
 	}
 
 	public void upgradePlayer() {

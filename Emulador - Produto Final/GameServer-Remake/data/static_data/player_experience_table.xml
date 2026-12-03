@@ -1,83 +1,84 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <player_experience_table xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="player_experience_table.xsd">
-	<exp>0</exp><!-- Level 0 -->
-	<exp>1000</exp><!-- Level 1 -->
-	<exp>2000</exp><!-- Level 2 -->
-	<exp>3000</exp><!-- Level 3 -->
-	<exp>4000</exp><!-- Level 4 -->
-	<exp>5000</exp><!-- Level 5 -->
-	<exp>6000</exp><!-- Level 6 -->
-	<exp>7000</exp><!-- Level 7 -->
-	<exp>8000</exp><!-- Level 8 -->
-	<exp>9000</exp><!-- Level 9 -->
-	<exp>10000</exp><!-- Level 10 -->
-	<exp>11000</exp><!-- Level 11 -->
-	<exp>12000</exp><!-- Level 12 -->
-	<exp>13000</exp><!-- Level 13 -->
-	<exp>14000</exp><!-- Level 14 -->
-	<exp>15000</exp><!-- Level 15 -->
-	<exp>16000</exp><!-- Level 16 -->
-	<exp>17000</exp><!-- Level 17 -->
-	<exp>18000</exp><!-- Level 18 -->
-	<exp>19000</exp><!-- Level 19 -->
-	<exp>20000</exp><!-- Level 20 -->
-	<exp>21000</exp><!-- Level 21 -->
-	<exp>22000</exp><!-- Level 22 -->
-	<exp>23000</exp><!-- Level 23 -->
-	<exp>24000</exp><!-- Level 24 -->
-	<exp>25000</exp><!-- Level 25 -->
-	<exp>26000</exp><!-- Level 26 -->
-	<exp>27000</exp><!-- Level 27 -->
-	<exp>28000</exp><!-- Level 28 -->
-	<exp>29000</exp><!-- Level 29 -->
-	<exp>30000</exp><!-- Level 30 -->
-	<exp>31000</exp><!-- Level 31 -->
-	<exp>32000</exp><!-- Level 32 -->
-	<exp>33000</exp><!-- Level 33 -->
-	<exp>34000</exp><!-- Level 34 -->
-	<exp>35000</exp><!-- Level 35 -->
-	<exp>36000</exp><!-- Level 36 -->
-	<exp>37000</exp><!-- Level 37 -->
-	<exp>38000</exp><!-- Level 38 -->
-	<exp>39000</exp><!-- Level 39 -->
-	<exp>40000</exp><!-- Level 40 -->
-	<exp>41000</exp><!-- Level 41 -->
-	<exp>42000</exp><!-- Level 42 -->
-	<exp>43000</exp><!-- Level 43 -->
-	<exp>44000</exp><!-- Level 44 -->
-	<exp>45000</exp><!-- Level 45 -->
-	<exp>46000</exp><!-- Level 46 -->
-	<exp>47000</exp><!-- Level 47 -->
-	<exp>48000</exp><!-- Level 48 -->
-	<exp>49000</exp><!-- Level 49 -->
-	<exp>50000</exp><!-- Level 50 -->
-	<exp>51000</exp><!-- Level 51 -->
-	<exp>52000</exp><!-- Level 52 -->
-	<exp>53000</exp><!-- Level 53 -->
-	<exp>54000</exp><!-- Level 54 -->
-	<exp>55000</exp><!-- Level 55 -->
-	<exp>56000</exp><!-- Level 56 -->
-	<exp>57000</exp><!-- Level 57 -->
-	<exp>58000</exp><!-- Level 58 -->
-	<exp>59000</exp><!-- Level 59 -->
-	<exp>60000</exp><!-- Level 60 -->
-	<exp>61000</exp><!-- Level 61 -->
-	<exp>62000</exp><!-- Level 62 -->
-	<exp>63000</exp><!-- Level 63 -->
-	<exp>64000</exp><!-- Level 64 -->
-	<exp>65000</exp><!-- Level 65 -->
-	<exp>66000</exp><!-- Level 66 -->
-	<exp>67000</exp><!-- Level 67 -->
-	<exp>68000</exp><!-- Level 68 -->
-	<exp>69000</exp><!-- Level 69 -->
-	<exp>70000</exp><!-- Level 70 -->
-	<exp>71000</exp><!-- Level 71 -->
-	<exp>72000</exp><!-- Level 72 -->
-	<exp>73000</exp><!-- Level 73 -->
-	<exp>74000</exp><!-- Level 74 -->
-	<exp>75000</exp><!-- Level 75 -->
-	<exp>76000</exp><!-- Level 76 -->
-	<exp>77000</exp><!-- Level 77 -->
-	<exp>78000</exp><!-- Level 78 -->
-	<exp>79000</exp><!-- Level 79 -->
+	<!-- Official Aion Classic 5.0 cumulative EXP table anchored to GameForge Classic 5.0 wire captures (S_STATUS / S_EXP) and client_pc_exp_reward.xml -->
+	<exp>0</exp> <!-- Lv 1 (Lv 1 start) -->
+	<exp>650</exp> <!-- Lv 2 (+650 from Lv 1) -->
+	<exp>2567</exp> <!-- Lv 3 (+1,917 from Lv 2) -->
+	<exp>6797</exp> <!-- Lv 4 (+4,230 from Lv 3) -->
+	<exp>15490</exp> <!-- Lv 5 (+8,693 from Lv 4) -->
+	<exp>30073</exp> <!-- Lv 6 (+14,583 from Lv 5) -->
+	<exp>52958</exp> <!-- Lv 7 (+22,885 from Lv 6) -->
+	<exp>87894</exp> <!-- Lv 8 (+34,936 from Lv 7) -->
+	<exp>140329</exp> <!-- Lv 9 (+52,435 from Lv 8) -->
+	<exp>213454</exp> <!-- Lv 10 (+73,125 from Lv 9) -->
+	<exp>307558</exp> <!-- Lv 11 (+94,104 from Lv 10) -->
+	<exp>426941</exp> <!-- Lv 12 (+119,383 from Lv 11) -->
+	<exp>578394</exp> <!-- Lv 13 (+151,453 from Lv 12) -->
+	<exp>770531</exp> <!-- Lv 14 (+192,137 from Lv 13) -->
+	<exp>1014282</exp> <!-- Lv 15 (+243,751 from Lv 14) -->
+	<exp>1323511</exp> <!-- Lv 16 (+309,229 from Lv 15) -->
+	<exp>1715808</exp> <!-- Lv 17 (+392,297 from Lv 16) -->
+	<exp>2191982</exp> <!-- Lv 18 (+476,174 from Lv 17) -->
+	<exp>2769966</exp> <!-- Lv 19 (+577,984 from Lv 18) -->
+	<exp>3471528</exp> <!-- Lv 20 (+701,562 from Lv 19) -->
+	<exp>4323090</exp> <!-- Lv 21 (+851,562 from Lv 20) -->
+	<exp>5356724</exp> <!-- Lv 22 (+1,033,634 from Lv 21) -->
+	<exp>6611358</exp> <!-- Lv 23 (+1,254,634 from Lv 22) -->
+	<exp>8134244</exp> <!-- Lv 24 (+1,522,886 from Lv 23) -->
+	<exp>9982736</exp> <!-- Lv 25 (+1,848,492 from Lv 24) -->
+	<exp>12226452</exp> <!-- Lv 26 (+2,243,716 from Lv 25) -->
+	<exp>14949895</exp> <!-- Lv 27 (+2,723,443 from Lv 26) -->
+	<exp>18255634</exp> <!-- Lv 28 (+3,305,739 from Lv 27) -->
+	<exp>22268170</exp> <!-- Lv 29 (+4,012,536 from Lv 28) -->
+	<exp>26974481</exp> <!-- Lv 30 (+4,706,311 from Lv 29) -->
+	<exp>32494522</exp> <!-- Lv 31 (+5,520,041 from Lv 30) -->
+	<exp>38968988</exp> <!-- Lv 32 (+6,474,466 from Lv 31) -->
+	<exp>46562901</exp> <!-- Lv 33 (+7,593,913 from Lv 32) -->
+	<exp>55469816</exp> <!-- Lv 34 (+8,906,915 from Lv 33) -->
+	<exp>65916753</exp> <!-- Lv 35 (+10,446,937 from Lv 34) -->
+	<exp>78169985</exp> <!-- Lv 36 (+12,253,232 from Lv 35) -->
+	<exp>92541823</exp> <!-- Lv 37 (+14,371,838 from Lv 36) -->
+	<exp>109398579</exp> <!-- Lv 38 (+16,856,756 from Lv 37) -->
+	<exp>129169899</exp> <!-- Lv 39 (+19,771,320 from Lv 38) -->
+	<exp>152359717</exp> <!-- Lv 40 (+23,189,818 from Lv 39) -->
+	<exp>179559097</exp> <!-- Lv 41 (+27,199,380 from Lv 40) -->
+	<exp>211461301</exp> <!-- Lv 42 (+31,902,204 from Lv 41) -->
+	<exp>248879455</exp> <!-- Lv 43 (+37,418,154 from Lv 42) -->
+	<exp>292767277</exp> <!-- Lv 44 (+43,887,822 from Lv 43) -->
+	<exp>344243385</exp> <!-- Lv 45 (+51,476,108 from Lv 44) -->
+	<exp>404619807</exp> <!-- Lv 46 (+60,376,422 from Lv 45) -->
+	<exp>475435424</exp> <!-- Lv 47 (+70,815,617 from Lv 46) -->
+	<exp>558495193</exp> <!-- Lv 48 (+83,059,769 from Lv 47) -->
+	<exp>655916149</exp> <!-- Lv 49 (+97,420,956 from Lv 48) -->
+	<exp>770181369</exp> <!-- Lv 50 (+114,265,220 from Lv 49) -->
+	<exp>904203258</exp> <!-- Lv 51 (+134,021,889 from Lv 50) -->
+	<exp>1061397779</exp> <!-- Lv 52 (+157,194,521 from Lv 51) -->
+	<exp>1245771525</exp> <!-- Lv 53 (+184,373,746 from Lv 52) -->
+	<exp>1462023833</exp> <!-- Lv 54 (+216,252,308 from Lv 53) -->
+	<exp>1715666565</exp> <!-- Lv 55 (+253,642,732 from Lv 54) -->
+	<exp>2013164596</exp> <!-- Lv 56 (+297,498,031 from Lv 55) -->
+	<exp>2362100588</exp> <!-- Lv 57 (+348,935,992 from Lv 56) -->
+	<exp>2771368259</exp> <!-- Lv 58 (+409,267,671 from Lv 57) -->
+	<exp>3251399069</exp> <!-- Lv 59 (+480,030,810 from Lv 58) -->
+	<exp>3814428095</exp> <!-- Lv 60 (+563,029,026 from Lv 59) -->
+	<exp>4474805883</exp> <!-- Lv 61 (+660,377,788 from Lv 60) -->
+	<exp>5346137504</exp> <!-- Lv 62 (+871,331,621 from Lv 61) -->
+	<exp>6263025119</exp> <!-- Lv 63 (+916,887,615 from Lv 62) -->
+	<exp>7269146541</exp> <!-- Lv 64 (+1,006,121,422 from Lv 63) -->
+	<exp>8634386504</exp> <!-- Lv 65 (+1,365,239,963 from Lv 64) -->
+	<exp>10486926482</exp> <!-- Lv 66 (+1,852,539,978 from Lv 65) -->
+	<exp>13517473367</exp> <!-- Lv 67 (+3,030,546,885 from Lv 66) -->
+	<exp>21331589373</exp> <!-- Lv 68 (+7,814,116,006 from Lv 67) -->
+	<exp>41479902952</exp> <!-- Lv 69 (+20,148,313,579 from Lv 68) -->
+	<exp>93431337992</exp> <!-- Lv 70 (+51,951,435,040 from Lv 69) -->
+	<exp>225387982995</exp> <!-- Lv 71 (+131,956,645,003 from Lv 70) -->
+	<exp>560557861299</exp> <!-- Lv 72 (+335,169,878,304 from Lv 71) -->
+	<exp>1411889352191</exp> <!-- Lv 73 (+851,331,490,892 from Lv 72) -->
+	<exp>3574271339058</exp> <!-- Lv 74 (+2,162,381,986,867 from Lv 73) -->
+	<exp>9066721585699</exp> <!-- Lv 75 (+5,492,450,246,641 from Lv 74) -->
+	<exp>23017545212167</exp> <!-- Lv 76 (+13,950,823,626,468 from Lv 75) -->
+	<exp>58452637223396</exp> <!-- Lv 77 (+35,435,092,011,229 from Lv 76) -->
+	<exp>148457770931918</exp> <!-- Lv 78 (+90,005,133,708,522 from Lv 77) -->
+	<exp>377070810551564</exp> <!-- Lv 79 (+228,613,039,619,646 from Lv 78) -->
+	<exp>957747931185465</exp> <!-- Lv 80 (+580,677,120,633,901 from Lv 79) -->
 </player_experience_table>

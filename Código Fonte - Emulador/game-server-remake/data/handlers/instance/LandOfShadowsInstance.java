@@ -64,7 +64,8 @@ public class LandOfShadowsInstance extends GeneralInstanceHandler {
 	private static final int VAR_NAMEDS = 3;
 	private static final int VAR_BOSSES = 4;
 	private static final int BENCAO_REINO_DAS_SOMBRAS = 19;
-	private static final int DURACAO_BENCAO = 86_400_000;
+	private static final int DURACAO_PERMANENTE = 0; // permanente na instancia (sem expiracao artificial de 24h)
+	private static final int ATRASO_AUTO_ABERTURA_MS = 2500; // inicia abertura automaticamente mesmo se o jogador permanecer parado
 	private static final int ELYOS_DELTA = 10; // 8041(2x) Asmodiano -> 8041(1x) Elyos; 804135 -> 804134
 	private static final float ENTRADA_X = 730.58f;
 	private static final float ENTRADA_Y = 513.26f;
@@ -73,8 +74,8 @@ public class LandOfShadowsInstance extends GeneralInstanceHandler {
 		Map.entry(PlayerClass.TEMPLAR, "KN"), Map.entry(PlayerClass.ASSASSIN, "AS"), Map.entry(PlayerClass.RANGER, "RA"),
 		Map.entry(PlayerClass.SORCERER, "WI"), Map.entry(PlayerClass.SPIRIT_MASTER, "EL"), Map.entry(PlayerClass.CHANTER, "CH"),
 		Map.entry(PlayerClass.CLERIC, "PR"), Map.entry(PlayerClass.THUNDERER, "TH"), Map.entry(PlayerClass.REVENANT, "TH"),
-		Map.entry(PlayerClass.BRAWLER, "BM"), Map.entry(PlayerClass.LUMINESS, "LU"), Map.entry(PlayerClass.GUNNER, "GU"),
-		Map.entry(PlayerClass.PHOENIX, "GU"), Map.entry(PlayerClass.SOUL_REAPER, "RB"));
+		Map.entry(PlayerClass.BRAWLER, "BM"), Map.entry(PlayerClass.LUMINESS, "LU"), Map.entry(PlayerClass.BARD, "LU"),
+		Map.entry(PlayerClass.GUNNER, "GU"), Map.entry(PlayerClass.PHOENIX, "GU"), Map.entry(PlayerClass.SOUL_REAPER, "RB"));
 	// MSG_Ctrl -> duas falas (STR_MSG_IDTutorialQ_Ariel_NN / _Asphel_NN)
 	private static final Map<Integer, int[]> FALAS = Map.of(804149, new int[] { 1404335, 1404336 }, 804150,
 		new int[] { 1404337, 1404338 }, 804151, new int[] { 1404339, 1404340 }, 804152, new int[] { 1404341, 1404342 }, 804153,
@@ -124,6 +125,8 @@ public class LandOfShadowsInstance extends GeneralInstanceHandler {
 			}
 		if (checkpoint > 0)
 			restauraCheckpoint(player, checkpoint);
+		else
+			depois(ATRASO_AUTO_ABERTURA_MS, this::iniciaAbertura);
 		vigia = ThreadPoolManager.getInstance().scheduleAtFixedRate(this::vigia, 250, 250);
 	}
 
@@ -378,6 +381,8 @@ public class LandOfShadowsInstance extends GeneralInstanceHandler {
 			itemId = 164000224;
 			count = 30;
 		} else {
+			// Monstros do tutorial nao possuem loot no oficial (evita janela de drop vazia; baus acima preservam recompensa)
+			drops.clear();
 			return;
 		}
 		drops.clear();
@@ -440,8 +445,8 @@ public class LandOfShadowsInstance extends GeneralInstanceHandler {
 
 	private void aplicaBencao(Player player) {
 		InstanceBuff bencao = bencaos.computeIfAbsent(player.getObjectId(), _ -> new InstanceBuff(BENCAO_REINO_DAS_SOMBRAS));
-		bencao.applyEffect(player, DURACAO_BENCAO);
-		// O icone IDTutorialQ_Buff e resolvido pelo cliente a partir do bonusattr 19 ao receber o novo bloco de stats.
+		bencao.applyEffect(player, DURACAO_PERMANENTE);
+		// O icone IDTutorialQ_Buff e exibido pelo cliente via S_WORLD (offset 34 = bonusattr 19) e stats atualizados abaixo.
 		PacketSendUtility.sendPacket(player, new SM_STATS_INFO(player));
 	}
 
@@ -461,7 +466,9 @@ public class LandOfShadowsInstance extends GeneralInstanceHandler {
 			log.warn("Land of Shadows: sem forma de Daeva do Tempo com efeito para " + player.getPlayerClass() + " " + player.getRace());
 			return;
 		}
-		SkillEngine.getInstance().applyEffectDirectly(forma, forma.getLvl(), player, player);
+		// Duracao forcada = 0 (permanente -> envia -1 / 0xFFFFFFFF em SM_ABNORMAL_STATE, sem temporizador de 24h)
+		SkillEngine.getInstance().applyEffectDirectly(forma.getSkillId(), forma.getLvl(), player, player, DURACAO_PERMANENTE,
+			com.aionemu.gameserver.skillengine.model.Effect.ForceType.DEFAULT);
 	}
 
 	private int daRaca(int npcIdAsmodiano) {

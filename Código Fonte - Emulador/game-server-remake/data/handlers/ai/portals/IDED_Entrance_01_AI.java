@@ -48,12 +48,23 @@ public class IDED_Entrance_01_AI extends PortalDialogAI {
 			return true;
 		}
 		if (questId == 0 && dialogActionId == SETPRO1) {
-			if (!player.hasAccess(AdminConfig.INSTANCE_ENTER_ALL)) {
+			if (!AdminConfig.canBypassEntryRequirements(player)) {
 				if (player.isInTeam()) {
 					PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(getObjectId(), DIALOG_ERR_IN_TEAM));
 					return true;
 				}
-				if (player.getLevel() < MIN_ENTRY_LEVEL || player.getPortalCooldownList().isPortalUseDisabled(ARENA_OF_FATE_WORLD_ID)) {
+				var cooltime = DataManager.INSTANCE_COOLTIME_DATA.getInstanceCooltimeByWorldId(ARENA_OF_FATE_WORLD_ID);
+				int minLvl = MIN_ENTRY_LEVEL;
+				int maxLvl = 0;
+				if (cooltime != null) {
+					int cfgMin = player.getRace() == com.aionemu.gameserver.model.Race.ELYOS ? cooltime.getEnterMinLevelLight() : cooltime.getEnterMinLevelDark();
+					if (cfgMin > minLvl) {
+						minLvl = cfgMin;
+					}
+					maxLvl = player.getRace() == com.aionemu.gameserver.model.Race.ELYOS ? cooltime.getEnterMaxLevelLight() : cooltime.getEnterMaxLevelDark();
+				}
+				if (player.getLevel() < minLvl || (maxLvl > 0 && player.getLevel() > maxLvl)
+					|| player.getPortalCooldownList().isPortalUseDisabled(ARENA_OF_FATE_WORLD_ID)) {
 					PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(getObjectId(), DIALOG_ERR_LEVEL_OR_COOLTIME));
 					return true;
 				}

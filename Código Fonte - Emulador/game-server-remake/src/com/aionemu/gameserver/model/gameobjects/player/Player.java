@@ -1017,6 +1017,14 @@ public class Player extends Creature {
 
 	@Override
 	public boolean isInsideZoneType(ZoneType zoneType) {
+		if (com.aionemu.gameserver.services.FlightRestrictionService.isFlightActivationBlocked(this)) {
+			if (zoneType == ZoneType.FLY) {
+				return false;
+			}
+			if (zoneType == ZoneType.NO_FLY) {
+				return true;
+			}
+		}
 		if (com.aionemu.gameserver.configs.main.CustomConfig.FREE_FLY_EVERYWHERE) {
 			if (zoneType == ZoneType.FLY) {
 				return true;
