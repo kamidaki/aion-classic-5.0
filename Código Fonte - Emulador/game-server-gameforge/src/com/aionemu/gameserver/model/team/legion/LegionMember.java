@@ -1,6 +1,7 @@
 package com.aionemu.gameserver.model.team.legion;
 
 import com.aionemu.gameserver.model.PlayerClass;
+import com.aionemu.gameserver.model.Race;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.player.PlayerCommonData;
 
@@ -16,6 +17,7 @@ public class LegionMember {
 	private String selfIntro = "";
 	// --- below are cached player fields (not in legion_members table) ---
 	private String name;
+	private Race race;
 	private PlayerClass playerClass;
 	private int level;
 	private int worldId;
@@ -69,6 +71,7 @@ public class LegionMember {
 
 	public void setPlayerData(PlayerCommonData playerCommonData) {
 		name = playerCommonData.getName();
+		race = playerCommonData.getRace();
 		playerClass = playerCommonData.getPlayerClass();
 		level = playerCommonData.getLevel();
 		worldId = playerCommonData.getMapId();
@@ -78,6 +81,10 @@ public class LegionMember {
 
 	public String getName() {
 		return name;
+	}
+
+	public Race getRace() {
+		return race;
 	}
 
 	public PlayerClass getPlayerClass() {
