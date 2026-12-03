@@ -24,6 +24,8 @@ public class FirstTargetRangeProperty {
 		Creature firstTarget = skill.getFirstTarget();
 		float firstTargetRange = calculateRange(properties.getFirstTargetRange(), properties.isAddWeaponRange(),
 			effector.getGameStats().getAttackRange().getCurrent());
+		firstTargetRange += com.aionemu.gameserver.skillengine.model.SkillBoosterService.getBonus(
+			effector, skill.getSkillId(), com.aionemu.gameserver.skillengine.model.SkillBoosterTemplate.EffectType.FIRST_TARGET_DISTANCE);
 
 		if (properties.getFirstTarget() == FirstTargetAttribute.POINT) {
 			 if (!GeoService.getInstance().canSee(effector, skill.getX(), skill.getY(), skill.getZ(), IgnoreProperties.of(effector.getRace()))) {
