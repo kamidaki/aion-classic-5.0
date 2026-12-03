@@ -374,7 +374,7 @@ public class ServerPacketsOpcodes {
 		addPacketOpcode(413, SM_ZONE_STATE_LIST.class); // [S_ZONE_STATE_LIST] (0x019D) — lista de zonas do mapa na entrada
 		// SM_UNK_019D saiu: era um blob fixo com zonas DF4_* de outro mapa e nunca era enviado
 		addPacketOpcode(424, SM_AVATAR_PRESENCE_SYNC.class); // [S_AVATAR_PRESENCE_SYNC] (0x01A8)
-		addPacketOpcode(426, SM_COSMETIC_TITLE_INIT.class); // [S_COSMETIC_TITLE_INIT] (0x01AA)
+		addPacketOpcode(426, SM_LOGIN_EVENT_INFO.class); // [S_LOGIN_EVENT_INFO] (0x01AA, Game.dll 0x1808D0240)
 		addPacketOpcode(427, SM_SIEL_ANVIL_POINTS_INFO.class); // [S_SIEL_ANVIL_POINTS_INFO] (0x01AB)
 		addPacketOpcode(428, SM_MAP_ZONE_BOUNDS.class); // [S_MAP_ZONE_BOUNDS] (0x01AC)
 		addPacketOpcode(431, SM_BIND_POINT_TELEPORT.class); // [S_HOTSPOT] (0x1AF, tabela do Game.dll; o oficial manda [C 0][D 0] na entrada, 5 b)

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+	<!-- Canonical Classic 5.0 Login Reward Events imported from PC/client_login_event.xml -->
+	<xs:element name="login_events">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="event" minOccurs="0" maxOccurs="unbounded">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="day" minOccurs="1" maxOccurs="unbounded">
+								<xs:complexType>
+									<xs:attribute name="number" type="xs:positiveInteger" use="required"/>
+									<xs:attribute name="item_id" type="xs:positiveInteger" use="required"/>
+									<xs:attribute name="count" type="xs:positiveInteger" use="required"/>
+									<xs:attribute name="min_level" type="xs:positiveInteger" use="required"/>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="inarow" minOccurs="0" maxOccurs="4">
+								<xs:complexType>
+									<xs:attribute name="index" type="xs:positiveInteger" use="required"/>
+									<xs:attribute name="required_days" type="xs:positiveInteger" use="required"/>
+									<xs:attribute name="item_id" type="xs:positiveInteger" use="required"/>
+									<xs:attribute name="count" type="xs:positiveInteger" use="required"/>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+						<xs:attribute name="id" type="xs:positiveInteger" use="required"/>
+						<xs:attribute name="name" type="xs:string" use="required"/>
+						<xs:attribute name="attend_type" type="xs:positiveInteger" use="required"/>
+						<xs:attribute name="replenish_cost_type" type="xs:string" use="required"/>
+						<xs:attribute name="replenish_cost" type="xs:nonNegativeInteger" use="required"/>
+						<xs:attribute name="replenish_item_id" type="xs:nonNegativeInteger" use="optional"/>
+						<xs:attribute name="active" type="xs:boolean" use="required"/>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

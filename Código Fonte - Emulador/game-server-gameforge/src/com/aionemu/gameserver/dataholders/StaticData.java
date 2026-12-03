@@ -284,6 +284,8 @@ public class StaticData {
 
 	@XmlElement(name = "combat_power_rank_buffs")
 	public CombatPowerRankBuffData combatPowerRankBuffData;
+	@XmlElement(name = "ranking_badges")
+	public RankingBadgeData rankingBadgeData;
 	@XmlElement(name = "item_upgrades")
 	public ItemUpgradeData itemUpgradeData;
 	@XmlElement(name = "legion_mission")
@@ -296,6 +298,10 @@ public class StaticData {
 	public LegionDonationData legionDonationData;
 	@XmlElement(name = "legion_settings")
 	public LegionSettingsData legionSettingsData;
+	@XmlElement(name = "legion_buffs")
+	public LegionBuffData legionBuffData;
+	@XmlElement(name = "login_events")
+	public LoginEventData loginEventData;
 	@XmlElement(name = "moros")
 	public MorosData morosData;
 	@XmlElement(name = "storybooks")
@@ -406,6 +412,12 @@ public class StaticData {
 		log.info("Loaded " + legionCraftData.size() + " legion craft recipes");
 		log.info("Loaded " + legionMissionData.size() + " legion missions");
 		log.info("Loaded " + legionGrowthData.size() + " legion growth levels");
+		if (legionBuffData != null)
+			log.info("Loaded " + legionBuffData.size() + " legion buff trees");
+		if (rankingBadgeData != null)
+			log.info("Loaded " + rankingBadgeData.size() + " ranking badges");
+		if (loginEventData != null)
+			log.info("Loaded " + loginEventData.size() + " login reward events (" + loginEventData.getActiveEvents().size() + " active)");
 		log.info("Loaded " + skillAliasLocationData.size() + " skill alias locations");
 		log.info("Loaded " + signetDataTemplates.size() + " signet data templates");
 		if (battlePassData != null) {

@@ -122,6 +122,9 @@ public final class DataManager {
 	public static ZoneData ZONE_DATA;
 	public static SkillAliasLocationData SKILL_ALIAS_LOCATION_DATA;
 	public static SignetDataTemplates SIGNET_DATA_TEMPLATES;
+	public static RankingBadgeData RANKING_BADGE_DATA;
+	public static LegionBuffData LEGION_BUFF_DATA;
+	public static LoginEventData LOGIN_EVENT_DATA;
 	private static Future<?> xmlValidationTask;
 
 	/**
@@ -224,12 +227,15 @@ public final class DataManager {
 		ITEM_SKILL_SET_DATA = data.itemSkillSetData != null ? data.itemSkillSetData : new ItemSkillSetData();
 		ENCHANT_SYNERGY_DATA = data.enchantSynergyData != null ? data.enchantSynergyData : new EnchantSynergyData();
 		COMBAT_POWER_RANK_BUFF_DATA = data.combatPowerRankBuffData != null ? data.combatPowerRankBuffData : new CombatPowerRankBuffData();
+		RANKING_BADGE_DATA = data.rankingBadgeData != null ? data.rankingBadgeData : new RankingBadgeData();
 		ITEM_UPGRADE_DATA = data.itemUpgradeData;
 		LEGION_SETTINGS_DATA = data.legionSettingsData;
 		LEGION_DONATION_DATA = data.legionDonationData;
 		LEGION_CRAFT_DATA = data.legionCraftData;
 		LEGION_MISSION_DATA = data.legionMissionData;
 		LEGION_GROWTH_DATA = data.legionGrowthData;
+		LEGION_BUFF_DATA = data.legionBuffData != null ? data.legionBuffData : new LegionBuffData();
+		LOGIN_EVENT_DATA = data.loginEventData != null ? data.loginEventData : new LoginEventData();
 		MOROS_DATA = data.morosData;
 		STORYBOOK_DATA = data.storybookData;
 		WORLD_RAID_DATA = data.worldRaidData;
