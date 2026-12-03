@@ -14,14 +14,18 @@ import com.aionemu.gameserver.dao.LegionDonationDAO;
 import com.aionemu.gameserver.dao.LegionMissionDAO;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.dataholders.LegionCraftData;
+import com.aionemu.gameserver.model.gameobjects.LetterType;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.items.ItemId;
 import com.aionemu.gameserver.model.team.legion.Legion;
 import com.aionemu.gameserver.model.team.legion.LegionCraftBoard;
+import com.aionemu.gameserver.model.team.legion.LegionMember;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_LEGION_CRAFT_BOOKMARK;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_LEGION_CRAFT_LIST;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_LEGION_ESSENCE;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
+import com.aionemu.gameserver.services.item.ItemService;
+import com.aionemu.gameserver.services.mail.SystemMailService;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 import com.aionemu.gameserver.services.item.ItemFactory;
@@ -77,6 +81,7 @@ public class LegionCraftService {
 			return;
 		}
 		int points = 0;
+		Map<Integer, Long> donated = new LinkedHashMap<>();
 		synchronized (board) {
 			for (Map.Entry<Integer, Long> e : requested.entrySet()) {
 				LegionCraftData.Component component = recipe.getDonatableComponent(e.getKey());
@@ -95,16 +100,30 @@ public class LegionCraftService {
 				}
 			}
 			for (Map.Entry<Integer, Long> e : requested.entrySet()) {
-				if (e.getKey() == ItemId.KINAH)
-					player.getInventory().decreaseKinah(e.getValue());
-				else if (!player.getInventory().decreaseByItemId(e.getKey(), e.getValue()))
-					continue;
+				boolean ok = e.getKey() == ItemId.KINAH
+					? player.getInventory().tryDecreaseKinah(e.getValue())
+					: player.getInventory().decreaseByItemId(e.getKey(), e.getValue());
+				if (!ok) {
+					// Roll back already-debited entries on concurrent inventory change
+					for (Map.Entry<Integer, Long> prev : donated.entrySet()) {
+						if (prev.getKey() == ItemId.KINAH)
+							player.getInventory().increaseKinah(prev.getValue());
+						else
+							ItemService.addItem(player, prev.getKey(), prev.getValue(), true);
+					}
+					PacketSendUtility.sendPacket(player, new SM_SYSTEM_MESSAGE(1401952)); // STR_MSG_GUILD_MAKING_DONATION_FAIL_2
+					return;
+				}
+				donated.put(e.getKey(), e.getValue());
+			}
+			for (Map.Entry<Integer, Long> e : donated.entrySet()) {
 				board.addDonated(recipeId, e.getKey(), e.getValue());
 				points += recipe.getDonatableComponent(e.getKey()).getPoints() * e.getValue().intValue();
 			}
+			InventoryDAO.store(player);
 			LegionDonationDAO.storeCraft(legion.getLegionId(), recipeId, board);
 		}
-		for (Map.Entry<Integer, Long> e : requested.entrySet()) {
+		for (Map.Entry<Integer, Long> e : donated.entrySet()) {
 			if (e.getKey() == ItemId.KINAH) // STR_MSG_GUILD_MAKING_DONATION_MONEY
 				PacketSendUtility.broadcastToLegion(legion, new SM_SYSTEM_MESSAGE(1401986, player.getName(), String.valueOf(e.getValue())));
 			else // STR_MSG_GUILD_MAKING_DONATION
@@ -137,7 +156,7 @@ public class LegionCraftService {
 			PacketSendUtility.sendPacket(player, new SM_SYSTEM_MESSAGE(1401981)); // STR_MSG_GUILD_MAKING_FAIL
 			return;
 		}
-		if (!player.getLegionMember().hasRights(LegionPermissionsMask.CRAFT)) {
+		if (player.getLegionMember() == null || !player.getLegionMember().hasRights(LegionPermissionsMask.CRAFT)) {
 			PacketSendUtility.sendPacket(player, new SM_SYSTEM_MESSAGE(1401985)); // STR_MSG_GUILD_MAKING_DONT_HAVE_RIGHT
 			return;
 		}
@@ -162,7 +181,7 @@ public class LegionCraftService {
 			PacketSendUtility.sendPacket(player, new SM_SYSTEM_MESSAGE(1402000)); // STR_MSG_GUILD_MAKING_BOOKMARK_FAIL_2
 			return;
 		}
-		if (!player.getLegionMember().hasRights(LegionPermissionsMask.CRAFT)) {
+		if (player.getLegionMember() == null || !player.getLegionMember().hasRights(LegionPermissionsMask.CRAFT)) {
 			PacketSendUtility.sendPacket(player, new SM_SYSTEM_MESSAGE(1401972)); // STR_MSG_GUILD_MAKING_BOOKMARK_DONT_HAVE_RIGHT
 			return;
 		}
@@ -239,10 +258,19 @@ public class LegionCraftService {
 			LegionDonationDAO.storeCraft(legion.getLegionId(), recipe.getId(), board);
 		}
 		Item product = ItemFactory.newItem(recipe.getProductId(), recipe.getProductCount());
-		if (new LegionStorageProxy(legion.getLegionWarehouse(), null).add(product) == null)
-			log.warn("Legion warehouse of " + legion + " is full, product " + recipe.getProductId() + " of recipe " + recipe.getId() + " was not stored");
-		else
+		if (new LegionStorageProxy(legion.getLegionWarehouse(), null).add(product) == null) {
+			LegionMember bg = legion.getBrigadeGeneral();
+			if (bg != null && SystemMailService.sendMail("Legion", bg.getObjectId(), "Legion Craft",
+				"Legion warehouse was full; crafted item delivered by mail.", product, LetterType.NORMAL)) {
+				log.info("Legion warehouse of {} was full; delivered craft product {} x{} by mail to Brigade General {}", legion,
+					recipe.getProductId(), recipe.getProductCount(), bg.getName());
+			} else {
+				log.warn("Legion warehouse of {} is full and fallback mail delivery failed for product {} of recipe {}", legion,
+					recipe.getProductId(), recipe.getId());
+			}
+		} else {
 			InventoryDAO.store(List.of(product), null, null, legion.getLegionId());
+		}
 		PacketSendUtility.broadcastToLegion(legion, new SM_SYSTEM_MESSAGE(1401947, "[item:" + recipe.getProductId() + "]")); // STR_MSG_GUILD_MAKING_COMPLETION
 		PacketSendUtility.broadcastToLegion(legion, new SM_SYSTEM_MESSAGE(1401948)); // STR_MSG_GUILD_MAKING_COMPLETION_2
 		LegionService.getInstance().addHistory(legion, "[item_text:" + recipe.getProductId() + "]", LegionHistoryAction.CRAFT_COMPLETE, "");

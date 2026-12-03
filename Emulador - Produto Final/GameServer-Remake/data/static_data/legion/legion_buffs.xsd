@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+	<!-- Canonical Classic 5.0 Legion Buff Trees imported from PC/client_guild_buff.xml and guild/client_guild_buff_config.xml -->
+	<xs:element name="legion_buffs">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="tree" minOccurs="0" maxOccurs="unbounded">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="step" minOccurs="1" maxOccurs="unbounded">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="choice" minOccurs="1" maxOccurs="2">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="enchant" minOccurs="1" maxOccurs="5">
+														<xs:complexType>
+															<xs:attribute name="level" type="xs:positiveInteger" use="required"/>
+															<xs:attribute name="stat" type="xs:string" use="required"/>
+															<xs:attribute name="client_stat_id" type="xs:nonNegativeInteger" use="required"/>
+															<xs:attribute name="value" type="xs:int" use="required"/>
+															<xs:attribute name="percent" type="xs:boolean" use="required"/>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+												<xs:attribute name="id" type="xs:positiveInteger" use="required"/>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+									<xs:attribute name="id" type="xs:positiveInteger" use="required"/>
+									<xs:attribute name="price1" type="xs:nonNegativeInteger" use="required"/>
+									<xs:attribute name="price2" type="xs:nonNegativeInteger" use="required"/>
+									<xs:attribute name="price3" type="xs:nonNegativeInteger" use="required"/>
+									<xs:attribute name="price4" type="xs:nonNegativeInteger" use="required"/>
+									<xs:attribute name="price5" type="xs:nonNegativeInteger" use="required"/>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+						<xs:attribute name="id" type="xs:positiveInteger" use="required"/>
+						<xs:attribute name="name" type="xs:string" use="required"/>
+						<xs:attribute name="level_restrict" type="xs:positiveInteger" use="required"/>
+						<xs:attribute name="active_price" type="xs:nonNegativeInteger" use="required"/>
+						<xs:attribute name="buy_price" type="xs:nonNegativeInteger" use="required"/>
+						<xs:attribute name="duration_minutes" type="xs:positiveInteger" use="required"/>
+						<xs:attribute name="max_step" type="xs:positiveInteger" use="required"/>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+			<xs:attribute name="init_quna" type="xs:nonNegativeInteger" use="required"/>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

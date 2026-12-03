@@ -140,10 +140,11 @@ public class CM_LEGION extends AionClientPacket {
 			// doação para a produção: [D receita][H n] n x ([D item][D quantidade]); kinah vai como o item 182400001
 			case 0x14:
 				craftRecipe = readD();
-				int count = readUH();
-				craftItemIds = new int[count];
-				craftCounts = new long[count];
-				for (int i = 0; i < count; i++) {
+				int requestedCount = readUH();
+				int maxSafeCount = Math.min(requestedCount, Math.min(64, getRemainingBytes() / 8));
+				craftItemIds = new int[maxSafeCount];
+				craftCounts = new long[maxSafeCount];
+				for (int i = 0; i < maxSafeCount; i++) {
 					craftItemIds[i] = readD();
 					craftCounts[i] = readD() & 0xFFFFFFFFL;
 				}
@@ -173,6 +174,8 @@ public class CM_LEGION extends AionClientPacket {
 	@Override
 	protected void runImpl() {
 		final Player activePlayer = getConnection().getActivePlayer();
+		if (activePlayer == null)
+			return;
 		if (activePlayer.isLegionMember()) {
 			final Legion legion = activePlayer.getLegion();
 			if (charName != null)

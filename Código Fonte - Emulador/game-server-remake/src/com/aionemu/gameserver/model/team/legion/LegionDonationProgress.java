@@ -88,6 +88,15 @@ public class LegionDonationProgress {
 		return coins;
 	}
 
+	public synchronized boolean spendCoins(int amount) {
+		if (amount <= 0)
+			return true;
+		if (coins < amount)
+			return false;
+		coins -= amount;
+		return true;
+	}
+
 	public synchronized LocalDate getDay() {
 		return day;
 	}

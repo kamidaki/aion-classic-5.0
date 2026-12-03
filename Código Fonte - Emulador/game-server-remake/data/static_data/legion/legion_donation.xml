@@ -120,4 +120,11 @@
 		<entry index="3" item_id="186000030" count="1" points="1" coins="150" />
 		<entry index="4" item_id="186000031" count="1" points="1" coins="100" />
 	</group>
+	<!-- Canonical Classic 5.0 donation milestone rewards imported from PC/client_guild_donation_reward.xml -->
+	<reward id="10" type="INDIVIDUAL" condition="2" item_id="186000184" item_count="3" />
+	<reward id="5" type="INDIVIDUAL" condition="4" item_id="186000184" item_count="16" />
+	<reward id="6" type="INDIVIDUAL" condition="7" item_id="186000184" item_count="33" />
+	<reward id="7" type="GUILD" condition="24" essence_piece_count="10" />
+	<reward id="8" type="GUILD" condition="48" essence_piece_count="17" />
+	<reward id="9" type="GUILD" condition="60" essence_piece_count="37" />
 </legion_donation>
