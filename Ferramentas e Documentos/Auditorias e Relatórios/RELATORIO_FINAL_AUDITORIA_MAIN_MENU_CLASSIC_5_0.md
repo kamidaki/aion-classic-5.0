@@ -47,3 +47,12 @@ Auditoria técnica ponta a ponta de todas as **17 funções do Main Menu** desta
 - **GameServer-GameForge:** `libs/commons-LostAcademyGroup.jar`, `libs/game-server-LostAcademyGroup.jar`, `config/main/ranking.properties`, `static_data.xml/.xsd`, `ranking_badges.xml/.xsd`, `legion_buffs.xml/.xsd`, `legion_donation.xml/.xsd`, `login_events.xml/.xsd` e scripts SQL.
 - **GameServer-Remake:** `libs/commons-LostAcademyGroup.jar`, `libs/game-server-remake-LostAcademyGroup.jar`, `config/main/ranking.properties`, todos os 10 XML/XSD estáticos e scripts SQL.
 - **GameServer-BattleRoyale (privado/gitignored):** `libs/commons-LostAcademyGroup.jar`, `libs/game-server-battleroyale-LostAcademyGroup.jar`, `config/main/ranking.properties` e scripts SQL (sem incluir módulos desativados pelo modo BR).
+
+## 5. Validação de Inicialização Ao Vivo (`Emulador - Produto Final`)
+
+1. **Detecção no 1º Boot Ao Vivo (`GameServer-GameForge`):** Ao inicializar o `JAXBContext` global de `StaticData.class`, foi detectada colisão de nome XML padrão `"reward"` entre `SielHammerTable$Reward` e `LegionDonationData$Reward` (`IllegalAnnotationsException`), enquanto o `XmlMerger` + validação XSD do `static_data.xml` completo já aprovava em `5.943 ms`.
+2. **Correção e Regressão Automatizada:** Adicionadas anotações `@XmlType(name = "...")` exclusivas em `LegionDonationData$Reward` (`LegionDonationReward`), `LegionBuffData$*`, `LoginEventData$*` e `RankingBadgeData$RankingBadgeTemplate`, além de assert `JAXBContext.newInstance(StaticData.class)` em `MainMenuClassic50AuditTest` (propagado para `game-server-remake` e verificado no `StaticData` do `game-server-battleroyale`).
+3. **2º Boot Ao Vivo (`ChatServer -> LoginServer -> GameServer-GameForge`):**
+   - **Tempo de inicialização:** `33 segundos` (`Connected to login server`, `Connected to chat server`).
+   - **Catálogos carregados ao vivo:** `12.532` skill templates, `153` skill booster rules, `500` motion times, `698` option clear entries, `9` legion donation groups, `3` legion buff trees, `53` ranking badges, `71` login reward events (`1 active`), `1.640` Aion Look goods, `12` Battle Pass seasons e `118` statements SQLite HA (`mode=ONLINE integrity=ok`).
+   - **Resultado dos Logs:** `server_errors.log` = **0 linhas** | `server_warnings.log` = **0 linhas** | `server_console.log` = **0 ocorrências de `ERROR` ou `WARN`**.
