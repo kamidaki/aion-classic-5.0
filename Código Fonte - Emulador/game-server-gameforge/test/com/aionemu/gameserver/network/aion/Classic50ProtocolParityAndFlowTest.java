@@ -126,7 +126,7 @@ class Classic50ProtocolParityAndFlowTest {
 		assertEquals(CM_CHARACTER_CHANGE_REQUEST.class, inGame.get(0x0228).getClass());
 		assertEquals(CM_CHARACTER_CHANGE_APPLY.class, inGame.get(0x0229).getClass());
 		assertEquals(CM_REQ_EXP_REWARD.class, inGame.get(0x022A).getClass());
-		assertEquals(CM_REQ_LOGIN_EVENT_REWARD.class, inGame.get(0x022D).getClass());
+		assertEquals(CM_REQ_LOGIN_EVENT_REWARD.class, inGame.get(0x0235).getClass());
 		assertEquals(CM_ITEM_COMPOSE_CANCEL.class, inGame.get(0x022F).getClass());
 		assertEquals(CM_REQ_LOGIN_EVENT_INAROW_REWARD.class, inGame.get(0x0232).getClass());
 		assertEquals(CM_REQ_LOGIN_EVENT_REPLENISH_REWARD.class, inGame.get(0x0233).getClass());
@@ -270,9 +270,13 @@ class Classic50ProtocolParityAndFlowTest {
 		CM_ITEM_COMPOSE_CANCEL cancelCompose = read(new CM_ITEM_COMPOSE_CANCEL(0x022F, EnumSet.of(State.IN_GAME)), "10000000");
 		assertEquals(16, field(cancelCompose, "recipeId"));
 
-		CM_LEGION_OPEN_BUFF openBuff = read(new CM_LEGION_OPEN_BUFF(0x019F, EnumSet.of(State.IN_GAME)), "010000000a000000");
+		// C_GUILD_OPEN_BUFF (wire 0x019F, decoded 0x010D @ Game.dll 0x18089b3b0): 16 bytes [D tree][D step][D choice][D enchant]
+		CM_LEGION_OPEN_BUFF openBuff = read(new CM_LEGION_OPEN_BUFF(0x019F, EnumSet.of(State.IN_GAME)),
+			"010000000a0000000200000003000000");
 		assertEquals(1, field(openBuff, "treeId"));
-		assertEquals(10, field(openBuff, "buffId"));
+		assertEquals(10, field(openBuff, "stepId"));
+		assertEquals(2, field(openBuff, "choiceId"));
+		assertEquals(3, field(openBuff, "enchantLevel"));
 
 		CM_LEGION_BUY_BUFF buyBuff = read(new CM_LEGION_BUY_BUFF(0x019C, EnumSet.of(State.IN_GAME)), "0100010000000a0000000200000000000000");
 		assertEquals(1, ((List<?>) field(buyBuff, "requests")).size());
@@ -344,19 +348,20 @@ class Classic50ProtocolParityAndFlowTest {
 			assertTrue(buffs.buyBuffs(member, List.of(new BuyRequest(1, 3900, 1, 0), new BuyRequest(1, 99999, 99, 0))).isEmpty());
 			assertTrue(buffs.getUserBuffs(member.getObjectId()).isEmpty());
 
-			// Brigade General opens node (1, 3900)
-			assertTrue(buffs.openBuff(leader, 1, 3900));
+			// Brigade General opens node (tree=1, step=1, choice=1, enchant=5)
+			assertTrue(buffs.openBuff(leader, 1, 1, 1, 5));
 			assertEquals(1, buffs.getActiveTreeId(legion.getLegionId()));
 			assertEquals(1, buffs.getOpenedNodes(legion.getLegionId()).size());
 
-			// Member buys opened buff + attempts to sneak unopened skill 99999 in same packet
+			// Member buys opened buff + attempts to sneak unopened step 99999 and spoofed enchant 50 in same packet
 			List<UserLegionBuff> bought = buffs.buyBuffs(member, List.of(
-				new BuyRequest(1, 3900, 50, 0),
-				new BuyRequest(1, 99999, 1, 0)
+				new BuyRequest(1, 1, 1, 50),
+				new BuyRequest(1, 99999, 1, 1)
 			));
 			assertEquals(1, bought.size());
-			assertEquals(3900, bought.get(0).buffId());
-			assertEquals(10, bought.get(0).level()); // clamped to MAX_BUFF_LEVEL=10
+			assertEquals(1, bought.get(0).buffId());
+			assertEquals(1, bought.get(0).level()); // choiceId
+			assertEquals(5, bought.get(0).param4()); // enchantLevel clamped to opened MAX_ENCHANT_LEVEL=5
 
 			// Logout & disband cleanup prevent memory leaks
 			buffs.onPlayerLogout(member.getObjectId());
