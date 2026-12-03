@@ -22,15 +22,15 @@ public class MpAttackInstantEffect extends EffectTemplate {
 
 	@Override
 	public void calculate(Effect effect) {
+		if (effect.getEffected() == null || effect.getEffected().getLifeStats() == null)
+			return;
+		if (!this.calculate(effect, null, null, element))
+			return;
 		int maxMP = effect.getEffected().getLifeStats().getMaxMp();
-		int newValue = value;
-		// Support for values in percentage
-		if (percent)
-			newValue = ((maxMP * value) / 100);
+		int baseVal = calculateBaseValue(effect);
+		int newValue = percent ? (int) ((long) maxMP * baseVal / 100) : baseVal;
 
 		effect.setReserveds(new EffectReserved(position, newValue, ResourceType.MP, true), false);
-
-		this.calculate(effect, null, null, element);
 	}
 
 	@Override

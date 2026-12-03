@@ -10,6 +10,8 @@ import com.aionemu.gameserver.utils.stats.CalculationType;
  */
 public class StatSynergyFunction extends StatFunction {
 
+	private static final ThreadLocal<Integer> RECURSION_DEPTH = ThreadLocal.withInitial(() -> 0);
+
 	private final StatEnum source;
 	private final int sourceValue;
 	private final int targetValue;
@@ -27,15 +29,25 @@ public class StatSynergyFunction extends StatFunction {
 
 	@Override
 	public void apply(Stat2 stat, CalculationType... calculationTypes) {
-		int sourceCurrent = getSourceCurrent(stat.getOwner().getGameStats());
-		stat.addToBonus(calculateBonus(sourceCurrent, sourceValue, targetValue, fixedValue));
+		if (stat == null || stat.getOwner() == null || stat.getOwner().getGameStats() == null)
+			return;
+		int depth = RECURSION_DEPTH.get();
+		if (depth > 0)
+			return;
+		RECURSION_DEPTH.set(depth + 1);
+		try {
+			int sourceCurrent = getSourceCurrent(stat.getOwner().getGameStats());
+			stat.addToBonus(calculateBonus(sourceCurrent, sourceValue, targetValue, fixedValue));
+		} finally {
+			RECURSION_DEPTH.set(depth);
+		}
 	}
 
 	private int getSourceCurrent(CreatureGameStats<?> gameStats) {
 		return switch (source) {
 			case MAXHP -> gameStats.getMaxHp().getCurrent();
 			case BOOST_MAGICAL_SKILL -> gameStats.getMBoost().getCurrent();
-			case PHYSICAL_ATTACK -> gameStats.getMainHandPAttack().getCurrent();
+			case PHYSICAL_ATTACK -> gameStats.getMainHandPAttack(CalculationType.DISPLAY).getCurrent();
 			default -> throw new IllegalArgumentException("Unsupported stat synergy source: " + source);
 		};
 	}
