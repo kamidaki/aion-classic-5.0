@@ -34,7 +34,7 @@ public class MercenaryAI extends GeneralNpcAI {
 			return;
 		}
 		FortressLocation location = SiegeService.getInstance().getFortress(((SiegeNpc) getOwner()).getSiegeId());
-		if (!location.isVulnerable())
+		if (location == null || !location.isVulnerable())
 			return;
 		if (location.getLegionId() != player.getLegion().getLegionId()) {
 			PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(getObjectId(), 1011));
@@ -78,7 +78,6 @@ public class MercenaryAI extends GeneralNpcAI {
 					case 2021:
 					case 3011:
 					case 3021:
-					case 7011:
 						switch (getNpcId()) {
 							case 832043: // 2011
 							case 832059:
@@ -88,8 +87,6 @@ public class MercenaryAI extends GeneralNpcAI {
 							case 832067:
 							case 832055: // 3021
 							case 832071:
-							case 804557: // 7011
-							case 804558:
 								zoneId = 1;
 								break;
 							case 832044: // 2011
@@ -110,8 +107,6 @@ public class MercenaryAI extends GeneralNpcAI {
 							case 832069:
 							case 832057: // 3021
 							case 832073:
-							case 802435: // 7011
-							case 802436:
 								zoneId = 3;
 								break;
 							case 832046: // 2011
@@ -124,9 +119,6 @@ public class MercenaryAI extends GeneralNpcAI {
 							case 832074:
 								zoneId = 4;
 								break;
-							case 804559:
-							case 804560:
-								zoneId = 5;
 						}
 						break;
 				}
@@ -139,22 +131,6 @@ public class MercenaryAI extends GeneralNpcAI {
 					case 1241:
 						zoneId = 2;
 						break;
-					case 7011:
-						switch (getNpcId()) {
-							case 804557:
-							case 804558:
-								zoneId = 2;
-								break;
-							case 802435:
-							case 802436:
-								zoneId = 4;
-								break;
-							case 804559:
-							case 804560:
-								zoneId = 6;
-								break;
-						}
-						break;
 				}
 				break;
 			case SETPRO3:
@@ -163,8 +139,6 @@ public class MercenaryAI extends GeneralNpcAI {
 					case 1231:
 						zoneId = 3;
 						break;
-					case 7011: // Currently no npcid switch necessary
-						zoneId = 7;
 				}
 				break;
 		}

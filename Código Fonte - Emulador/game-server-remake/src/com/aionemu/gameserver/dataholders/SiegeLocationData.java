@@ -29,8 +29,6 @@ public class SiegeLocationData {
 	private Map<Integer, CampLocation> campLocations = new LinkedHashMap<>();
 	@XmlTransient
 	private Map<Integer, SiegeLocation> siegeLocations = new LinkedHashMap<>();
-	@XmlTransient
-	private AgentLocation agentLoc;
 
 	void afterUnmarshal(Unmarshaller u, Object parent) {
 		artifactLocations.clear();
@@ -38,6 +36,8 @@ public class SiegeLocationData {
 		outpostLocations.clear();
 		campLocations.clear();
 		siegeLocations.clear();
+		if (siegeLocationTemplates == null)
+			return;
 		for (SiegeLocationTemplate template : siegeLocationTemplates)
 			switch (template.getType()) {
 				case FORTRESS -> {
@@ -65,10 +65,6 @@ public class SiegeLocationData {
 					campLocations.put(template.getId(), camp);
 					siegeLocations.put(template.getId(), camp);
 				}
-				case AGENT_FIGHT -> {
-					agentLoc = new AgentLocation(template);
-					siegeLocations.put(template.getId(), agentLoc);
-				}
 			}
 	}
 
@@ -94,10 +90,6 @@ public class SiegeLocationData {
 
 	public Map<Integer, SiegeLocation> getSiegeLocations() {
 		return siegeLocations;
-	}
-
-	public AgentLocation getAgentLoc() {
-		return agentLoc;
 	}
 
 }

@@ -27,7 +27,14 @@ public class CampLocation extends SiegeLocation {
 
 	public CampLocation(SiegeLocationTemplate template) {
 		super(template);
-		setRace(template.getCampDefaultRace());
+		if (template.getCampDefaultRace() != null)
+			setRace(template.getCampDefaultRace());
+		if (template.isCampAlwaysVulnerable()) {
+			setVulnerable(true);
+			setNextState(0);
+		}
+		if (template.getCampOccupiedCount() > 0)
+			setOccupiedCount(template.getCampOccupiedCount());
 	}
 
 	public int getProtectTime() {
@@ -40,6 +47,11 @@ public class CampLocation extends SiegeLocation {
 
 	public String getPvpZoneName() {
 		return getTemplate().getCampPvpZone();
+	}
+
+	/** Acampamento de campo permanentemente vulneravel (Apheta, Laphsaran, Teva) conforme S_ABYSS_INFO oficial 5.0. */
+	public boolean isAlwaysVulnerable() {
+		return getTemplate().isCampAlwaysVulnerable();
 	}
 
 	/** Torre desligada pela Gameforge: nao troca de estado nem de dono. */

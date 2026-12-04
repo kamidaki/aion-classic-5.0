@@ -2,7 +2,6 @@ package com.aionemu.gameserver.services;
 
 import java.util.Collection;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -35,11 +34,7 @@ public class BaseService {
 				log.warn("Skipping base location {} with null type", template.getId());
 				continue;
 			}
-			BaseLocation loc = switch (template.getType()) {
-				case CASUAL -> new BaseLocation(template);
-				case SIEGE -> new SiegeBaseLocation(template);
-				case STAINED -> new StainedBaseLocation(template);
-			};
+			BaseLocation loc = new BaseLocation(template);
 			allBaseLocations.put(template.getId(), loc);
 		}
 	}
@@ -49,8 +44,8 @@ public class BaseService {
 	 */
 	public void initBases() {
 		allBaseLocations.values().forEach(loc -> {
-			switch (loc.getType()) {
-				case CASUAL, STAINED -> start(loc.getId());
+			if (loc.getType() == BaseType.CASUAL) {
+				start(loc.getId());
 			}
 		});
 	}
@@ -91,12 +86,8 @@ public class BaseService {
 		BaseLocation loc = allBaseLocations.get(id);
 		CampLocation camp = CampWarService.getInstance().getCamp(id);
 		if (camp != null)
-			return new CampBase(loc, camp); // torre de Tiamaranta: quem manda nas fases e o CampWarService
-		return switch (loc.getType()) {
-			case CASUAL -> new CasualBase(loc);
-			case STAINED -> new StainedBase((StainedBaseLocation) loc);
-			case SIEGE -> new SiegeBase((SiegeBaseLocation) loc);
-		};
+			return new CampBase(loc, camp); // Classic 5.0 CampWarService controla as fases
+		return new CasualBase(loc);
 	}
 
 	public synchronized void capture(int id, BaseOccupier newOccupier) {
@@ -113,21 +104,6 @@ public class BaseService {
 		start(id);
 
 		// O anuncio da conquista e do CampWarService, que tem o nome da torre e da legiao (STR_CAMP_*).
-
-		if (loc instanceof StainedBaseLocation coloredLoc)
-			handleStainedFeatures(coloredLoc.getColor(), newOccupier);
-	}
-
-	private void handleStainedFeatures(BaseColorType colorType, BaseOccupier newOccupier) {
-		List<StainedBase> spec = activeBases.values().stream().filter(base -> base instanceof StainedBase sb && sb.getColor() == colorType)
-			.map(base -> (StainedBase) base).toList();
-
-		long equalBases = spec.stream().filter(base -> base.getOccupier() == newOccupier).count();
-		if (newOccupier == BaseOccupier.BALAUR || equalBases < 3) {
-			spec.forEach(StainedBase::deactivateEnhancedSpawns);
-		} else {
-			spec.forEach(StainedBase::scheduleEnhancedSpawns);
-		}
 	}
 
 	public Collection<BaseLocation> getBaseLocations() {

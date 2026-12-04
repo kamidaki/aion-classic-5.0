@@ -52,7 +52,7 @@ public class _4012TroublesomePromise extends AbstractQuestHandler {
 				case 730104:
 					if (qs.getQuestVarById(0) == 1) {
 						if (env.getDialogActionId() == QUEST_SELECT)
-							return sendQuestDialog(env, 2375);
+							return sendQuestDialog(env, 1352);
 						else if (env.getDialogActionId() == CHECK_USER_HAS_QUEST_ITEM) {
 							removeQuestItem(env, 182209005, 1);
 							qs.setStatus(QuestStatus.REWARD);

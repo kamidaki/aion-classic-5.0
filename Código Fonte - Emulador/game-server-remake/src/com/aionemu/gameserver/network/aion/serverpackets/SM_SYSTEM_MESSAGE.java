@@ -25911,10 +25911,31 @@ public final class SM_SYSTEM_MESSAGE extends AionServerPacket {
 	}
 
 	/**
-	 * %0 is gone.
+	 * %0 is gone. (Retail 4.8 legacy; Classic 5.0 1401470 is STR_MSG_PURIFY_SUCCESS)
 	 */
 	public static SM_SYSTEM_MESSAGE STR_MSG_HOUSING_OBJECT_DELETE_USE_COUNT_FINAL(String value0) {
 		return new SM_SYSTEM_MESSAGE(1401470, value0);
+	}
+
+	/**
+	 * Classic 5.0 (client_strings_msg.xml 1401470): By the power of the Lord, the purification was successful.
+	 */
+	public static SM_SYSTEM_MESSAGE STR_MSG_PURIFY_SUCCESS() {
+		return new SM_SYSTEM_MESSAGE(1401470);
+	}
+
+	/**
+	 * Classic 5.0 (client_strings_msg.xml 1401471): You need more Kinah.
+	 */
+	public static SM_SYSTEM_MESSAGE STR_MSG_PURIFY_NOMONEY() {
+		return new SM_SYSTEM_MESSAGE(1401471);
+	}
+
+	/**
+	 * Classic 5.0 (client_strings_msg.xml 1401472): There’s no need to purify.
+	 */
+	public static SM_SYSTEM_MESSAGE STR_MSG_PURIFY_DONOT() {
+		return new SM_SYSTEM_MESSAGE(1401472);
 	}
 
 	/**
@@ -28045,10 +28066,39 @@ public final class SM_SYSTEM_MESSAGE extends AionServerPacket {
 	}
 
 	/**
-	 * You can only obtain %1% when you have reached Level %0.
+	 * You can only obtain %1 when you have reached level %0.
+	 * Classic 5.0 client_strings_msg.xml ID = 1404113 (Retail 4.8 was 1402573).
 	 */
 	public static SM_SYSTEM_MESSAGE STR_MSG_ATTEND_REWARD_INVALID_LEVEL(int level, String name) {
-		return new SM_SYSTEM_MESSAGE(1402573, level, name);
+		return new SM_SYSTEM_MESSAGE(1404113, level, name);
+	}
+
+	/**
+	 * You can only obtain %1 when you have reached level %0.
+	 */
+	public static SM_SYSTEM_MESSAGE STR_MSG_ATTEND_REWARD_INVALID_LEVEL(int level, DescriptionId itemDescId) {
+		return new SM_SYSTEM_MESSAGE(1404113, level, itemDescId);
+	}
+
+	/**
+	 * You have insufficient inventory space for another item. (Classic 5.0 ID = 1404098)
+	 */
+	public static SM_SYSTEM_MESSAGE STR_MSG_ATTENDANCE_INAROW_BAG_FULL() {
+		return new SM_SYSTEM_MESSAGE(1404098);
+	}
+
+	/**
+	 * You cannot make up for missing attendance as no days are missing. (Classic 5.0 ID = 1404099)
+	 */
+	public static SM_SYSTEM_MESSAGE STR_MSG_ATTENDANCE_REPLENISH_FAIL() {
+		return new SM_SYSTEM_MESSAGE(1404099);
+	}
+
+	/**
+	 * Insufficient currency. (Classic 5.0 ID = 1404100)
+	 */
+	public static SM_SYSTEM_MESSAGE STR_ATTENDANCE_REPLENISH_NEED_GOLD() {
+		return new SM_SYSTEM_MESSAGE(1404100);
 	}
 
 	/**

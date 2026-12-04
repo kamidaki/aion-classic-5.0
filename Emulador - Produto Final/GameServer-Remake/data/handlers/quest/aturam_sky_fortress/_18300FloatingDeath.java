@@ -47,7 +47,7 @@ public class _18300FloatingDeath extends AbstractQuestHandler {
 					case QUEST_SELECT:
 						return sendQuestDialog(env, 1011);
 					case SELECT1_1_1:
-						return sendQuestDialog(env, 1013);
+						return sendQuestDialog(env, 1012);
 					case SETPRO1:
 						qs.setQuestVarById(0, 1);
 						qs.setStatus(QuestStatus.REWARD);

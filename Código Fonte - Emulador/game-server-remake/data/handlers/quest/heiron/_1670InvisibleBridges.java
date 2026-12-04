@@ -47,7 +47,7 @@ public class _1670InvisibleBridges extends AbstractQuestHandler {
 		} else if (qs.getStatus() == QuestStatus.START) {
 			if (targetId == 203837) {
 				if (dialogActionId == QUEST_SELECT) {
-					return sendQuestDialog(env, 2375);
+					return sendQuestDialog(env, 1352);
 				} else if (dialogActionId == SELECT_QUEST_REWARD) {
 					return defaultCloseDialog(env, 0, 1, true, true);
 				}

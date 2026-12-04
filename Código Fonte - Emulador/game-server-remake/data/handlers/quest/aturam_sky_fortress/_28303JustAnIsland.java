@@ -51,9 +51,9 @@ public class _28303JustAnIsland extends AbstractQuestHandler {
 			if (targetId == 730390) {
 				switch (dialogActionId) {
 					case QUEST_SELECT:
-						return sendQuestDialog(env, 1011);
+						return sendQuestDialog(env, 4762);
 					case USE_OBJECT:
-						return sendQuestDialog(env, 1007);
+						return sendQuestDialog(env, 4762);
 					case SETPRO1:
 						TeleportService.teleportTo(player, 300240000, 158.88f, 624.42f, 901f, (byte) 20);
 						return closeDialogWindow(env);

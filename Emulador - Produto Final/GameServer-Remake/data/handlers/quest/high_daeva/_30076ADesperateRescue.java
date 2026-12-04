@@ -43,7 +43,7 @@ public class _30076ADesperateRescue extends AbstractQuestHandler {
 
 		if (qs.getStatus() == QuestStatus.START) {
 			if (dialogActionId == QUEST_SELECT) {
-				return sendQuestDialog(env, 1011);
+				return sendQuestDialog(env, 1693);
 			}
 			if (dialogActionId == SET_SUCCEED) {
 				qs.setStatus(QuestStatus.REWARD);

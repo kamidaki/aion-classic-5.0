@@ -1614,7 +1614,7 @@
 		<inarow index="2" required_days="10" item_id="189720055" count="2" />
 		<inarow index="3" required_days="20" item_id="189700150" count="3" />
 	</event>
-	<event id="10041" name="world_europe_w4_use4inarow_noreplenish_none_11" attend_type="4" replenish_cost_type="none" replenish_cost="0" active="false">
+	<event id="10041" name="world_europe_w4_use4inarow_noreplenish_none_11" attend_type="4" replenish_cost_type="none" replenish_cost="0" active="true">
 		<day number="1" item_id="188052587" count="1" min_level="10" />
 		<day number="2" item_id="188054456" count="1" min_level="10" />
 		<day number="3" item_id="189700149" count="1" min_level="10" />
@@ -2112,7 +2112,7 @@
 		<inarow index="2" required_days="10" item_id="188054408" count="1" />
 		<inarow index="3" required_days="20" item_id="188054441" count="1" />
 	</event>
-	<event id="10057" name="world_japan_w4_use3inarow_usereplenish_qina_special_202607" attend_type="4" replenish_cost_type="qina" replenish_cost="80000" active="true">
+	<event id="10057" name="world_japan_w4_use3inarow_usereplenish_qina_special_202607" attend_type="4" replenish_cost_type="qina" replenish_cost="80000" active="false">
 		<day number="1" item_id="188053808" count="1" min_level="10" />
 		<day number="2" item_id="184200009" count="2" min_level="10" />
 		<day number="3" item_id="166100026" count="45" min_level="10" />

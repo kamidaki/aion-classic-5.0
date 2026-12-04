@@ -162,14 +162,14 @@ public class _2009ACeremonyinPandaemonium extends AbstractQuestHandler {
 			} else if (targetId == 801220 && var == 50) {
 				switch (env.getDialogActionId()) {
 					case USE_OBJECT:
-						return sendQuestDialog(env, 3398);
+						return sendQuestDialog(env, 2034);
 					default:
 						return sendQuestEndDialog(env);
 				}
 			} else if (targetId == 801221 && var == 60) {
 				switch (env.getDialogActionId()) {
 					case USE_OBJECT:
-						return sendQuestDialog(env, 3739);
+						return sendQuestDialog(env, 2034);
 					default:
 						return sendQuestEndDialog(env);
 				}

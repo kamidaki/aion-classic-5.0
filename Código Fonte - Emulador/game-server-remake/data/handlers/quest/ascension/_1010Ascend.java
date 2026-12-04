@@ -35,20 +35,9 @@ public class _1010Ascend extends AbstractQuestHandler {
 		if (player.getRace() != Race.ELYOS) {
 			return false;
 		}
-		final QuestState qs = player.getQuestStateList().getQuestState(questId);
-		if (qs == null) {
-			return false;
-		}
-
-		int dialogActionId = env.getDialogActionId();
-
-		if (qs.getStatus() == QuestStatus.START) {
-			if (dialogActionId == QUEST_SELECT) {
-				ClassChangeService.showClassChangeDialog(player);
-				return true;
-			}
-		} else if (qs.getStatus() == QuestStatus.REWARD) {
-			return sendQuestEndDialog(env);
+		// Classic 5.0: Ascend (1010) is auto-completed and never triggers a Lv 5 class selection popup.
+		if (ClassChangeService.ensureClassic50AscensionCompleted(player, true)) {
+			return closeDialogWindow(env);
 		}
 		return false;
 	}
@@ -56,25 +45,16 @@ public class _1010Ascend extends AbstractQuestHandler {
 	@Override
 	public boolean onEnterWorldEvent(QuestEnv env) {
 		Player player = env.getPlayer();
-		if (player.getRace() == Race.ELYOS && player.getPlayerClass().getStartingClass() == player.getPlayerClass()) {
-			QuestState qs = player.getQuestStateList().getQuestState(questId);
-			if (qs == null) {
-				return QuestService.startQuest(env);
-			}
+		if (player.getRace() == Race.ELYOS) {
+			return ClassChangeService.ensureClassic50AscensionCompleted(player, true);
 		}
 		return false;
 	}
 
 	@Override
 	public void onLevelChangedEvent(Player player) {
-		if (player.getRace() == Race.ELYOS && player.getPlayerClass().getStartingClass() == player.getPlayerClass()) {
-			QuestState qs = player.getQuestStateList().getQuestState(questId);
-			if (qs == null) {
-				QuestService.addOrUpdateQuest(player, questId, QuestStatus.START);
-			}
-			if (player.getLevel() >= 5) {
-				ClassChangeService.showClassChangeDialog(player);
-			}
+		if (player.getRace() == Race.ELYOS) {
+			ClassChangeService.ensureClassic50AscensionCompleted(player, true);
 		}
 	}
 }

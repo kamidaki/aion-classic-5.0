@@ -15,13 +15,18 @@ import org.slf4j.LoggerFactory;
 
 import com.aionemu.commons.database.DatabaseFactory;
 import com.aionemu.gameserver.dao.ParticipationPointsDAO;
+import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.player.CustomPlayerState;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.player.RequestResponseHandler;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_ALTER_INFO;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_DIALOG_WINDOW;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_PLAYER_INFO;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_QUESTION_WINDOW;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
+import com.aionemu.gameserver.services.item.ItemPacketService.ItemUpdateType;
 import com.aionemu.gameserver.utils.PacketSendUtility;
+import com.aionemu.gameserver.utils.PositionUtil;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 import com.aionemu.gameserver.utils.time.ServerTime;
 
@@ -323,6 +328,75 @@ public class SecureAreaService {
 		return getStats(player.getObjectId()).alterKills;
 	}
 
+	/**
+	 * Calcula a taxa oficial de purificação Eltar conforme client_ffa_alter.xml (Kinah por ponto por ranque).
+	 */
+	public static long calculateAlterPurifyCost(int alterPoints) {
+		if (alterPoints <= 0)
+			return 0L;
+		long feePerPoint;
+		if (alterPoints >= 6760) {
+			feePerPoint = 450L; // rank 4 (6760+) & rank 5 (9275+)
+		} else if (alterPoints >= 1250) {
+			feePerPoint = 400L; // rank 2 (1250+) & rank 3 (3825+)
+		} else if (alterPoints >= 100) {
+			feePerPoint = 350L; // rank 1 (100+)
+		} else {
+			feePerPoint = 10L;  // rank 0 (<100)
+		}
+		return (long) alterPoints * feePerPoint;
+	}
+
+	/**
+	 * Manipula o botão "Eltar Purification" (DialogAction.ALTER_PURIFY = 83) em Jucleas (203752) e Balder (204075).
+	 */
+	public void requestAlterPurify(Player player, Npc npc) {
+		if (player == null || npc == null || !player.isOnline())
+			return;
+
+		AlterPlayerStats stats = getStats(player.getObjectId());
+		int points = stats.alterPoints;
+		if (points <= 0) {
+			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_PURIFY_DONOT());
+			PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(npc.getObjectId(), 0));
+			return;
+		}
+
+		final long cost = calculateAlterPurifyCost(points);
+		RequestResponseHandler<Npc> handler = new RequestResponseHandler<>(npc) {
+
+			@Override
+			public void acceptRequest(Npc requester, Player responder) {
+				if (!responder.isOnline() || !PositionUtil.isInRange(responder, requester, 15))
+					return;
+				AlterPlayerStats currentStats = getStats(responder.getObjectId());
+				int currentPoints = currentStats.alterPoints;
+				if (currentPoints <= 0) {
+					PacketSendUtility.sendPacket(responder, SM_SYSTEM_MESSAGE.STR_MSG_PURIFY_DONOT());
+					return;
+				}
+				long currentCost = calculateAlterPurifyCost(currentPoints);
+				if (!responder.getInventory().tryDecreaseKinah(currentCost, ItemUpdateType.DEC_KINAH_BUY)) {
+					PacketSendUtility.sendPacket(responder, SM_SYSTEM_MESSAGE.STR_MSG_PURIFY_NOMONEY());
+					return;
+				}
+				currentStats.alterPoints = 0;
+				saveStats(currentStats);
+
+				long cdEnd = getCooldownEndTime(responder);
+				PacketSendUtility.sendPacket(responder, new SM_ALTER_INFO(responder.getObjectId(), cdEnd, 0));
+				broadcastPlayerInfo(responder);
+				PacketSendUtility.sendPacket(responder, SM_SYSTEM_MESSAGE.STR_MSG_PURIFY_SUCCESS());
+				log.info("[SecureArea] {} purificou {} Pontos Eltar em {} por {} Kinah.",
+					responder.getName(), currentPoints, requester.getNpcId(), currentCost);
+			}
+		};
+
+		if (player.getResponseRequester().putRequest(SM_QUESTION_WINDOW.STR_UI_ALTER_PURIFY, handler)) {
+			PacketSendUtility.sendPacket(player, new SM_QUESTION_WINDOW(SM_QUESTION_WINDOW.STR_UI_ALTER_PURIFY, npc.getObjectId(), 0, String.valueOf(cost)));
+		}
+	}
+
 	public boolean hasPendingCharge(Player player) {
 		return player != null && pendingCharges.containsKey(player.getObjectId());
 	}
@@ -407,21 +481,30 @@ public class SecureAreaService {
 
 	private void saveStats(AlterPlayerStats stats) {
 		ThreadPoolManager.getInstance().execute(() -> {
-			String sql = "INSERT INTO player_alter_stats (player_id, alter_kills, alter_points, daily_kills, weekly_kills, last_kill_time, last_reset_time) " +
-				"VALUES (?, ?, ?, ?, ?, ?, ?) " +
-				"ON DUPLICATE KEY UPDATE alter_kills = VALUES(alter_kills), alter_points = VALUES(alter_points), " +
-				"daily_kills = VALUES(daily_kills), weekly_kills = VALUES(weekly_kills), " +
-				"last_kill_time = VALUES(last_kill_time), last_reset_time = VALUES(last_reset_time)";
-			try (Connection con = DatabaseFactory.getConnection();
-				 PreparedStatement ps = con.prepareStatement(sql)) {
-				ps.setInt(1, stats.playerId);
-				ps.setInt(2, stats.alterKills);
-				ps.setInt(3, stats.alterPoints);
-				ps.setInt(4, stats.dailyKills);
-				ps.setInt(5, stats.weeklyKills);
-				ps.setTimestamp(6, stats.lastKillTime > 0 ? new Timestamp(stats.lastKillTime) : null);
-				ps.setTimestamp(7, new Timestamp(stats.lastResetTime > 0 ? stats.lastResetTime : System.currentTimeMillis()));
-				ps.executeUpdate();
+			try (Connection con = DatabaseFactory.getConnection()) {
+				try (PreparedStatement upd = con.prepareStatement(
+					"UPDATE player_alter_stats SET alter_kills = ?, alter_points = ?, daily_kills = ?, weekly_kills = ?, last_kill_time = ?, last_reset_time = ? WHERE player_id = ?")) {
+					upd.setInt(1, stats.alterKills);
+					upd.setInt(2, stats.alterPoints);
+					upd.setInt(3, stats.dailyKills);
+					upd.setInt(4, stats.weeklyKills);
+					upd.setTimestamp(5, stats.lastKillTime > 0 ? new Timestamp(stats.lastKillTime) : null);
+					upd.setTimestamp(6, new Timestamp(stats.lastResetTime > 0 ? stats.lastResetTime : System.currentTimeMillis()));
+					upd.setInt(7, stats.playerId);
+					if (upd.executeUpdate() > 0)
+						return;
+				}
+				try (PreparedStatement ins = con.prepareStatement(
+					"INSERT INTO player_alter_stats (player_id, alter_kills, alter_points, daily_kills, weekly_kills, last_kill_time, last_reset_time) VALUES (?, ?, ?, ?, ?, ?, ?)")) {
+					ins.setInt(1, stats.playerId);
+					ins.setInt(2, stats.alterKills);
+					ins.setInt(3, stats.alterPoints);
+					ins.setInt(4, stats.dailyKills);
+					ins.setInt(5, stats.weeklyKills);
+					ins.setTimestamp(6, stats.lastKillTime > 0 ? new Timestamp(stats.lastKillTime) : null);
+					ins.setTimestamp(7, new Timestamp(stats.lastResetTime > 0 ? stats.lastResetTime : System.currentTimeMillis()));
+					ins.executeUpdate();
+				}
 			} catch (SQLException e) {
 				log.error("[SecureArea] Erro ao salvar estatísticas do jogador {}: {}", stats.playerId, e.getMessage());
 			}
@@ -444,30 +527,44 @@ public class SecureAreaService {
 	}
 
 	private void initTables() {
-		String sqlLog = "CREATE TABLE IF NOT EXISTS `player_secure_area_log` (" +
-			"`id` int(11) NOT NULL AUTO_INCREMENT," +
-			"`account_id` int(11) NOT NULL," +
-			"`active` tinyint(1) NOT NULL DEFAULT 0," +
-			"`toggled_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP," +
-			"PRIMARY KEY (`id`)," +
-			"KEY `idx_account_id` (`account_id`)" +
-			") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;";
-
-		String sqlStats = "CREATE TABLE IF NOT EXISTS `player_alter_stats` (" +
-			"`player_id` int(11) NOT NULL," +
-			"`alter_kills` int(11) NOT NULL DEFAULT 0," +
-			"`alter_points` int(11) NOT NULL DEFAULT 0," +
-			"`daily_kills` int(11) NOT NULL DEFAULT 0," +
-			"`weekly_kills` int(11) NOT NULL DEFAULT 0," +
-			"`last_kill_time` timestamp NULL DEFAULT NULL," +
-			"`last_reset_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP," +
-			"PRIMARY KEY (`player_id`)" +
-			") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;";
-
 		try (Connection con = DatabaseFactory.getConnection();
 			 Statement st = con.createStatement()) {
-			st.executeUpdate(sqlLog);
-			st.executeUpdate(sqlStats);
+			String product = con.getMetaData().getDatabaseProductName();
+			boolean isSqlite = product != null && product.toLowerCase().contains("sqlite");
+			if (isSqlite) {
+				st.executeUpdate("CREATE TABLE IF NOT EXISTS player_secure_area_log (" +
+					"id INTEGER PRIMARY KEY AUTOINCREMENT," +
+					"account_id INTEGER NOT NULL," +
+					"active INTEGER NOT NULL DEFAULT 0," +
+					"toggled_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP)");
+				st.executeUpdate("CREATE TABLE IF NOT EXISTS player_alter_stats (" +
+					"player_id INTEGER NOT NULL PRIMARY KEY," +
+					"alter_kills INTEGER NOT NULL DEFAULT 0," +
+					"alter_points INTEGER NOT NULL DEFAULT 0," +
+					"daily_kills INTEGER NOT NULL DEFAULT 0," +
+					"weekly_kills INTEGER NOT NULL DEFAULT 0," +
+					"last_kill_time TIMESTAMP NULL DEFAULT NULL," +
+					"last_reset_time TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP)");
+			} else {
+				st.executeUpdate("CREATE TABLE IF NOT EXISTS `player_secure_area_log` (" +
+					"`id` int(11) NOT NULL AUTO_INCREMENT," +
+					"`account_id` int(11) NOT NULL," +
+					"`active` tinyint(1) NOT NULL DEFAULT 0," +
+					"`toggled_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP," +
+					"PRIMARY KEY (`id`)," +
+					"KEY `idx_account_id` (`account_id`)" +
+					") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;");
+				st.executeUpdate("CREATE TABLE IF NOT EXISTS `player_alter_stats` (" +
+					"`player_id` int(11) NOT NULL," +
+					"`alter_kills` int(11) NOT NULL DEFAULT 0," +
+					"`alter_points` int(11) NOT NULL DEFAULT 0," +
+					"`daily_kills` int(11) NOT NULL DEFAULT 0," +
+					"`weekly_kills` int(11) NOT NULL DEFAULT 0," +
+					"`last_kill_time` timestamp NULL DEFAULT NULL," +
+					"`last_reset_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP," +
+					"PRIMARY KEY (`player_id`)" +
+					") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;");
+			}
 		} catch (SQLException e) {
 			log.error("[SecureArea] Erro ao inicializar tabelas do Altar: {}", e.getMessage());
 		}

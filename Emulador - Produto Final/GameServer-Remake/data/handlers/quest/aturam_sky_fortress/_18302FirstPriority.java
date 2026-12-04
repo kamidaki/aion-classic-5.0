@@ -60,7 +60,7 @@ public class _18302FirstPriority extends AbstractQuestHandler {
 							updateQuestStatus(env);
 							return closeDialogWindow(env);
 						default:
-							return sendQuestDialog(env, 2716);
+							return sendQuestDialog(env, 1352);
 					}
 				}
 			} else if (targetId == npcIds[0]) {

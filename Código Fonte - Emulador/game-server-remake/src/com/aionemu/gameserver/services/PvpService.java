@@ -71,6 +71,7 @@ public class PvpService {
 			if (killers.contains(winner)) { // rewards for winner only (group members are ignored)
 				EventService.getInstance().onPvpKill(winner, victim);
 				com.lostacademy.lostsocket.secure.SecureAreaService.getInstance().onPvpKill(winner, victim);
+				com.aionemu.gameserver.services.player.SlayerService.getInstance().onPvpKill(winner, victim);
 			}
 		}
 

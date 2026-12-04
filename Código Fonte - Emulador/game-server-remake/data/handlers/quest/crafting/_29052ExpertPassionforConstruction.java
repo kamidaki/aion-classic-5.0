@@ -48,14 +48,14 @@ public class _29052ExpertPassionforConstruction extends AbstractQuestHandler {
 				case 204050:
 					switch (dialogActionId) {
 						case QUEST_SELECT: {
-							return sendQuestDialog(env, 2375);
+							return sendQuestDialog(env, 1352);
 						}
 						case CHECK_USER_HAS_QUEST_ITEM: {
 							if (QuestService.collectItemCheck(env, true)) {
 								changeQuestStep(env, 0, 0, true);
 								return sendQuestDialog(env, 5);
 							} else
-								return sendQuestDialog(env, 2716);
+								return sendQuestDialog(env, 1011);
 						}
 					}
 			}

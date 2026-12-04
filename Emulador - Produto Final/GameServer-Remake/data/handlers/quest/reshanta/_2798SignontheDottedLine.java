@@ -89,7 +89,7 @@ public class _2798SignontheDottedLine extends AbstractQuestHandler {
 			if (qs.getStatus() == QuestStatus.START && var == 7)
 				switch (env.getDialogActionId()) {
 					case QUEST_SELECT:
-						return sendQuestDialog(env, 3398);
+						return sendQuestDialog(env, 3057);
 					case SETPRO8:
 						return defaultCloseDialog(env, 7, 8);
 				}
@@ -97,7 +97,7 @@ public class _2798SignontheDottedLine extends AbstractQuestHandler {
 			if (qs.getStatus() == QuestStatus.START && var == 8)
 				switch (env.getDialogActionId()) {
 					case QUEST_SELECT:
-						return sendQuestDialog(env, 3739);
+						return sendQuestDialog(env, 3058);
 					case SET_SUCCEED:
 						return defaultCloseDialog(env, 8, 8, true, false);
 				}

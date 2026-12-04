@@ -77,6 +77,18 @@ public class CampWarService {
 			return;
 		log.info("Initializing camp war ({} towers)...", camps.size());
 		for (CampLocation camp : camps.values()) {
+			if (camp.isAlwaysVulnerable()) {
+				// Field Abyss camps (Apheta 10001-10008, Laphsaran 20001-20009, Teva 40014-40020):
+				// S_ABYSS_INFO oficial Classic 5.0 envia vuln=3 (VULNERAVEL) e nextState=0.
+				camp.setVulnerable(true);
+				camp.setNextState(0);
+				try {
+					startBase(camp);
+				} catch (Exception e) {
+					log.error("Could not start field camp {}, its garrison stays offline", camp.getLocationId(), e);
+				}
+				continue;
+			}
 			if (camp.isStatic()) {
 				// Torre desligada: fica protegida e sem proxima fase. O oficial manda nextState 0 nas 14 desligadas
 				// e 1 so nas que ainda tem prazo correndo (offset 19 do S_ABYSS_INFO).

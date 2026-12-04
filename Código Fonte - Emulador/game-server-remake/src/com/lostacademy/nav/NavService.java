@@ -557,6 +557,26 @@ public final class NavService {
 		}
 	}
 
+	public boolean hasNavMap(int worldId) {
+		return GeoDataConfig.GEO_NAV_ENABLE && navData.getNavMap(worldId) != null;
+	}
+
+	/**
+	 * Verifica se o ponto (x, y, z) repousa sobre uma superfície caminhável no NavMesh do mapa.
+	 */
+	public boolean isWalkablePoint(int worldId, float x, float y, float z) {
+		if (!GeoDataConfig.GEO_NAV_ENABLE)
+			return true;
+		GeoMap navMap = navData.getNavMap(worldId);
+		if (navMap == null)
+			return true;
+		NavGeometry tile = getNavTile(worldId, x, y, z);
+		if (tile == null)
+			return false;
+		float surfaceZ = tile.getExactSurfaceZ(x, y);
+		return !Float.isNaN(surfaceZ) && Math.abs(surfaceZ - z) <= 1.5f;
+	}
+
 	public static NavService getInstance() {
 		return SingletonHolder.INSTANCE;
 	}

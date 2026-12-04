@@ -38,6 +38,7 @@ import com.aionemu.gameserver.services.instance.PeriodicInstanceManager;
 import com.aionemu.gameserver.services.item.ItemChargeService;
 import com.aionemu.gameserver.services.item.ItemPacketService.ItemUpdateType;
 import com.aionemu.gameserver.services.player.PlayerMailboxState;
+import com.aionemu.gameserver.services.player.SlayerService;
 import com.aionemu.gameserver.services.teleport.TeleportService;
 import com.aionemu.gameserver.services.trade.PricesService;
 import com.aionemu.gameserver.skillengine.model.DispelSlotType;
@@ -122,26 +123,33 @@ public class DialogService {
 					LegionService.getInstance().recreateLegion(npc, player);
 					break;
 				case RECOVERY: // soul healing (2.5)
-				case RECOVERY_WITH_HEAL: // Classic 5.0: também restaura HP e MP (captura de 2026-09-21: pergunta 909382)
-					final boolean restoreHpMp = dialogActionId == RECOVERY_WITH_HEAL;
-					final int questionId = restoreHpMp ? SM_QUESTION_WINDOW.STR_ASK_RECOVER_EXPERIENCE2 : SM_QUESTION_WINDOW.STR_ASK_RECOVER_EXPERIENCE;
+				case RECOVERY_WITH_HEAL: // Classic 5.0: HACTION_RECOVERY2 (128), restaura XP + HP/MP (pergunta 909382)
+				case RECOVERY_WITH_HEAL_FREE: // Classic 5.0: HACTION_RECOVERY2_FREE (130), cura gratuita + HP/MP (pergunta 909383)
+					final boolean freeRecovery = dialogActionId == RECOVERY_WITH_HEAL_FREE;
+					final boolean restoreHpMp = dialogActionId == RECOVERY_WITH_HEAL || freeRecovery;
+					final int questionId = freeRecovery ? SM_QUESTION_WINDOW.STR_ASK_RECOVER_EXPERIENCE3
+						: (restoreHpMp ? SM_QUESTION_WINDOW.STR_ASK_RECOVER_EXPERIENCE2 : SM_QUESTION_WINDOW.STR_ASK_RECOVER_EXPERIENCE);
 					final long expLost = player.getCommonData().getExpRecoverable();
 					if (expLost == 0) {
 						player.getEffectController().removeByDispelSlotType(DispelSlotType.SPECIAL2);
 						player.getCommonData().setDeathCount(0);
 					}
 					final double factor = (expLost < 1000000 ? 0.25 - (0.00000015 * expLost) : 0.1);
-					final int price = (int) (expLost * factor);
+					final int price = freeRecovery ? 0 : (int) (expLost * factor);
 
 					RequestResponseHandler<Npc> responseHandler = new RequestResponseHandler<>(npc) {
 
 						@Override
 						public void acceptRequest(Npc requester, Player responder) {
-							if (responder.getInventory().getKinah() >= price) {
-								PacketSendUtility.sendPacket(responder, SM_SYSTEM_MESSAGE.STR_GET_EXP2(expLost));
+							if (price == 0 || responder.getInventory().getKinah() >= price) {
+								if (expLost > 0) {
+									PacketSendUtility.sendPacket(responder, SM_SYSTEM_MESSAGE.STR_GET_EXP2(expLost));
+									responder.getCommonData().resetRecoverableExp();
+								}
 								PacketSendUtility.sendPacket(responder, SM_SYSTEM_MESSAGE.STR_SUCCESS_RECOVER_EXPERIENCE());
-								responder.getCommonData().resetRecoverableExp();
-								responder.getInventory().decreaseKinah(price, ItemUpdateType.DEC_KINAH_SOUL_HEALER);
+								if (price > 0) {
+									responder.getInventory().decreaseKinah(price, ItemUpdateType.DEC_KINAH_SOUL_HEALER);
+								}
 								responder.getEffectController().removeByDispelSlotType(DispelSlotType.SPECIAL2);
 								responder.getCommonData().setDeathCount(0);
 								if (restoreHpMp) {
@@ -149,15 +157,19 @@ public class DialogService {
 									responder.getLifeStats().setCurrentMpPercent(100);
 								}
 							} else {
-								// oficial: STR_CANNOT_RECOVER_EXPERIENCE_NOT_ENOUGH_FEE nas duas opções (captura de 2026-09-21)
+								// oficial: STR_CANNOT_RECOVER_EXPERIENCE_NOT_ENOUGH_FEE nas opções pagas (captura de 2026-09-21)
 								PacketSendUtility.sendPacket(responder, SM_SYSTEM_MESSAGE.STR_CANNOT_RECOVER_EXPERIENCE_NOT_ENOUGH_FEE());
 							}
 						}
 					};
-					if (player.getCommonData().getExpRecoverable() > 0) {
+					boolean needsHeal = restoreHpMp
+						&& (player.getLifeStats().getCurrentHp() < player.getLifeStats().getMaxHp()
+							|| player.getLifeStats().getCurrentMp() < player.getLifeStats().getMaxMp());
+					if (player.getCommonData().getExpRecoverable() > 0 || (freeRecovery && needsHeal)) {
 						boolean result = player.getResponseRequester().putRequest(questionId, responseHandler);
 						if (result) {
-							PacketSendUtility.sendPacket(player, new SM_QUESTION_WINDOW(questionId, 0, 0, String.valueOf(price)));
+							PacketSendUtility.sendPacket(player,
+								freeRecovery ? new SM_QUESTION_WINDOW(questionId, 0, 0) : new SM_QUESTION_WINDOW(questionId, 0, 0, String.valueOf(price)));
 						}
 					} else {
 						PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_DONOT_HAVE_RECOVER_EXPERIENCE());
@@ -256,10 +268,16 @@ public class DialogService {
 				case TRADE_SELL_LIST:
 					PacketSendUtility.sendPacket(player, new SM_SELL_ITEM(npc));
 					break;
-				case GIVEUP_CRAFT_EXPERT: // relinquish Expert Status
+				case PURIFY: // Classic 5.0 (79): Purificação de Slayer Points ("Resolution", Jucleas/Balder)
+					SlayerService.getInstance().requestPurify(player, npc);
+					break;
+				case ALTER_PURIFY: // Classic 5.0 (83): Purificação de Pontos Eltar ("Eltar Purification", Jucleas/Balder)
+					com.lostacademy.lostsocket.secure.SecureAreaService.getInstance().requestAlterPurify(player, npc);
+					break;
+				case GIVEUP_CRAFT_EXPERT: // relinquish Expert Status (Classic 5.0: 81)
 					RelinquishCraftStatus.relinquishExpertStatus(player, CraftSkillUpdateService.getInstance().getProfessionByNpc(npc));
 					break;
-				case GIVEUP_CRAFT_MASTER: // relinquish Master Status
+				case GIVEUP_CRAFT_MASTER: // relinquish Master Status (Classic 5.0: 82)
 					RelinquishCraftStatus.relinquishMasterStatus(player, CraftSkillUpdateService.getInstance().getProfessionByNpc(npc));
 					break;
 				case FUNC_PET_H_ADOPT:

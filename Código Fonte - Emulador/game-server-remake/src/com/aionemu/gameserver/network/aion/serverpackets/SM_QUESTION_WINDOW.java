@@ -120,6 +120,12 @@ public class SM_QUESTION_WINDOW extends AionServerPacket {
 	 */
 	public static final int STR_ASK_RECOVER_EXPERIENCE = 160011;
 	public static final int STR_ASK_RECOVER_EXPERIENCE2 = 909382;
+	/** Classic 5.0 (client_strings_ui.xml): Cura de alma gratuita com restauração de HP e MP */
+	public static final int STR_ASK_RECOVER_EXPERIENCE3 = 909383;
+	/** Classic 5.0 (client_strings_ui.xml): Purificação de Slayer Points (Jucleas/Balder - Resolution) */
+	public static final int STR_UI_PURIFY = 904584;
+	/** Classic 5.0 (client_strings_ui.xml): Purificação de Pontos Eltar (Jucleas/Balder - Eltar Purification) */
+	public static final int STR_UI_ALTER_PURIFY = 908040;
 
 	/**
 	 * Binding to this location costs &lt;font font_xml="v3_msgbox_money"&gt;%qina0&lt;/font&gt;. Proceed?

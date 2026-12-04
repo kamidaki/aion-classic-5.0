@@ -83,6 +83,12 @@ public class LoginEventData {
 		@XmlAttribute(required = true)
 		private boolean active;
 
+		@XmlAttribute(name = "start_date")
+		private String startDate;
+
+		@XmlAttribute(name = "end_date")
+		private String endDate;
+
 		@XmlElement(name = "day")
 		private List<DayReward> days = new ArrayList<>();
 
@@ -122,9 +128,30 @@ public class LoginEventData {
 			return active;
 		}
 
+		public String getStartDate() {
+			return startDate;
+		}
+
+		public String getEndDate() {
+			return endDate;
+		}
+
+		/**
+		 * Matches Game.dll 0x1802AFD90 / PC/client_login_event.xml:
+		 * - PC_basic (attendType == 5) never supports replenish.
+		 * - type "item" requires replenish_item_id > 0 and replenish_cost > 0.
+		 * - type "qina"/"kinah"/"quna" requires replenish_cost > 0.
+		 * - type "none" (including all official GameForge EU world_europe_* events) never supports replenish.
+		 */
 		public boolean supportsReplenish() {
-			String t = getReplenishCostType();
-			return !t.isEmpty() && !t.equalsIgnoreCase("none") && replenishCost > 0;
+			if (attendType == 5)
+				return false;
+			String t = getReplenishCostType().toLowerCase(java.util.Locale.ROOT);
+			if (t.isEmpty() || t.equals("none") || replenishCost <= 0)
+				return false;
+			if (t.equals("item"))
+				return replenishItemId > 0;
+			return t.equals("qina") || t.equals("kinah") || t.equals("quna");
 		}
 
 		public List<DayReward> getDays() {

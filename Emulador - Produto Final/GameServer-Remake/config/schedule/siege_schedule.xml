@@ -1,3 +1,52 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <siege_schedule xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="siege_schedule.xsd">
+	<!-- Official Classic 5.0 EU Fortress Siege Schedule (14 Fortresses) -->
+	<!-- Divine Fortress (Reshanta Core, 400010000) -->
+	<fortress id="1011">
+		<siegeTime>0 0 21 ? * SAT</siegeTime>
+	</fortress>
+	<!-- Lower Abyss Fortresses (Reshanta, 400010000) -->
+	<fortress id="1131">
+		<siegeTime>0 0 19 ? * MON,WED,FRI</siegeTime>
+	</fortress>
+	<fortress id="1132">
+		<siegeTime>0 0 19 ? * MON,WED,FRI</siegeTime>
+	</fortress>
+	<fortress id="1141">
+		<siegeTime>0 0 19 ? * MON,WED,FRI</siegeTime>
+	</fortress>
+	<!-- Upper Abyss Fortresses (Reshanta, 400010000) -->
+	<fortress id="1211">
+		<siegeTime>0 0 20 ? * MON,FRI</siegeTime>
+	</fortress>
+	<fortress id="1221">
+		<siegeTime>0 0 20 ? * TUE,THU,SUN</siegeTime>
+	</fortress>
+	<fortress id="1231">
+		<siegeTime>0 0 20 ? * TUE,THU,SUN</siegeTime>
+	</fortress>
+	<fortress id="1241">
+		<siegeTime>0 0 20 ? * TUE,THU,SUN</siegeTime>
+	</fortress>
+	<fortress id="1251">
+		<siegeTime>0 0 20 ? * MON,FRI</siegeTime>
+	</fortress>
+	<!-- Inggison Fortresses (210050000) -->
+	<fortress id="2011">
+		<siegeTime>0 0 20 ? * WED,SAT</siegeTime>
+	</fortress>
+	<fortress id="2021">
+		<siegeTime>0 0 20 ? * WED,SAT</siegeTime>
+	</fortress>
+	<!-- Gelkmaros Fortresses (220070000) -->
+	<fortress id="3011">
+		<siegeTime>0 0 20 ? * WED,SAT</siegeTime>
+	</fortress>
+	<fortress id="3021">
+		<siegeTime>0 0 20 ? * WED,SAT</siegeTime>
+	</fortress>
+	<!-- Apheta Beluslan Fortress (800010000) -->
+	<fortress id="4011">
+		<siegeTime>0 0 21 ? * THU,SUN</siegeTime>
+	</fortress>
 </siege_schedule>

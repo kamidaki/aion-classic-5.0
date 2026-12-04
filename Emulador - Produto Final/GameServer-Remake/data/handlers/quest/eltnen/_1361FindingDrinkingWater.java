@@ -81,7 +81,7 @@ public class _1361FindingDrinkingWater extends AbstractQuestHandler {
 			}
 		} else if (qs.getStatus() == QuestStatus.REWARD) { // Reward
 			if (env.getDialogActionId() == QUEST_SELECT)
-				return sendQuestDialog(env, 2375);
+				return sendQuestDialog(env, 1352);
 			else if (env.getDialogActionId() == SELECT_QUEST_REWARD) {
 				qs.setQuestVar(2);
 				qs.setStatus(QuestStatus.REWARD);

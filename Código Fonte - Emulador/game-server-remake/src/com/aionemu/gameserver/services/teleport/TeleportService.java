@@ -5,9 +5,12 @@ import java.util.concurrent.FutureTask;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.lostacademy.nativepath.PathDatService;
 import com.lostacademy.nav.NavData;
+import com.lostacademy.nav.NavService;
 
 import com.aionemu.gameserver.configs.administration.AdminConfig;
+import com.aionemu.gameserver.configs.main.GeoDataConfig;
 import com.aionemu.gameserver.configs.main.SecurityConfig;
 import com.aionemu.gameserver.dao.PlayerBindPointDAO;
 import com.aionemu.gameserver.dataholders.DataManager;
@@ -329,6 +332,152 @@ public class TeleportService {
 			teleportTo(player, WorldMapType.DF_PRISON.getId(), 275, 239, 49);
 	}
 
+	/** Raio máximo permitido para resolução de destino de teleporte de quest próximo ao NPC (Seção 10). */
+	public static final float MAX_QUEST_TELEPORT_RADIUS = 3.0f;
+	private static final float MAX_QUEST_TELEPORT_Z_DELTA = 1.5f;
+	private static final float MAX_QUEST_TELEPORT_SLOPE = 0.75f; // ~37 graus (rejeita penhascos e muros íngremes)
+	private static final float BODY_CLEARANCE_RADIUS = 0.45f;
+	private static final float[] QUEST_TELEPORT_ANGLE_OFFSETS_DEG = { 0f, 30f, -30f, 60f, -60f, 90f, -90f, 120f, -120f, 150f, -150f, 180f };
+
+	/**
+	 * Posição resolvida e orientada voltada para o NPC de destino.
+	 */
+	public record SafeTeleportSpot(float x, float y, float z, byte heading) {
+	}
+
+	/**
+	 * Calcula o heading do Aion (0..119, 3 graus por unidade) a partir de (fromX, fromY) olhando diretamente para (toX, toY).
+	 */
+	public static byte computeHeadingTowards(float fromX, float fromY, float toX, float toY) {
+		double dx = toX - fromX;
+		double dy = toY - fromY;
+		if (Math.abs(dx) < 1e-4 && Math.abs(dy) < 1e-4) {
+			return 0;
+		}
+		double deg = Math.toDegrees(Math.atan2(dy, dx));
+		if (deg < 0.0) {
+			deg += 360.0;
+		}
+		int h = (int) Math.round(deg / 3.0) % 120;
+		if (h < 0) {
+			h += 120;
+		}
+		return (byte) h;
+	}
+
+	/**
+	 * Resolve uma posição segura, caminhável e livre de colisão dentro de no máximo {@link #MAX_QUEST_TELEPORT_RADIUS} (3.0m)
+	 * ao redor do NPC de destino, utilizando GeoData, PathDat e NavMesh já existentes, e sempre orienta o personagem para o NPC.
+	 */
+	public static SafeTeleportSpot resolveSafeNpcTeleportPosition(int worldId, int instanceId, float npcX, float npcY, float npcZ, byte npcHeading,
+		float npcRadius) {
+		GeoService geo = GeoService.getInstance();
+		PathDatService pathDat = PathDatService.getInstance();
+		NavService nav = NavService.getInstance();
+
+		float baseNpcZ = npcZ;
+		boolean hasGeo = GeoDataConfig.GEO_ENABLE;
+		if (hasGeo) {
+			float geoNpcZ = geo.getZ(worldId, npcX, npcY, npcZ + 2.0f, npcZ - 2.0f, instanceId);
+			if (!Float.isNaN(geoNpcZ)) {
+				baseNpcZ = geoNpcZ;
+			}
+		}
+
+		boolean hasPathGrid = pathDat.temGrade(worldId);
+		boolean hasNav = !hasPathGrid && nav.hasNavMap(worldId);
+
+		float frontAngleDeg = PositionUtil.convertHeadingToAngle(npcHeading);
+		float idealRadius = Math.max(1.5f, Math.min(2.6f, 1.3f + Math.max(0.2f, npcRadius)));
+		float[] candidateRadii = { idealRadius, 2.2f, 2.8f, MAX_QUEST_TELEPORT_RADIUS, 1.4f };
+
+		SafeTeleportSpot relaxedFallback = null;
+
+		for (float radius : candidateRadii) {
+			if (radius > MAX_QUEST_TELEPORT_RADIUS + 1e-4f) {
+				continue;
+			}
+			for (float offsetDeg : QUEST_TELEPORT_ANGLE_OFFSETS_DEG) {
+				double rad = Math.toRadians(frontAngleDeg + offsetDeg);
+				float cx = npcX + (float) Math.cos(rad) * radius;
+				float cy = npcY + (float) Math.sin(rad) * radius;
+
+				// 1. Resolve altura do terreno/superfície em (cx, cy)
+				float cz = baseNpcZ;
+				if (hasGeo) {
+					float gz = geo.getZ(worldId, cx, cy, baseNpcZ + 2.0f, baseNpcZ - 2.0f, instanceId);
+					if (Float.isNaN(gz)) {
+						// Se o mapa não possui malha Geo carregada, checa se o próprio NPC retornou NaN
+						float probeNpc = geo.getZ(worldId, npcX, npcY, baseNpcZ + 2.0f, baseNpcZ - 2.0f, instanceId);
+						if (!Float.isNaN(probeNpc)) {
+							continue; // mapa tem Geo mas este candidato está fora do chão / no vazio
+						}
+					} else {
+						cz = gz;
+					}
+				}
+
+				// 2. Valida variação vertical e inclinação (evita penhascos, telhados e rampas íngremes)
+				float zDelta = Math.abs(cz - baseNpcZ);
+				if (zDelta > MAX_QUEST_TELEPORT_Z_DELTA) {
+					continue;
+				}
+				if (radius > 0.1f && (zDelta / radius) > MAX_QUEST_TELEPORT_SLOPE) {
+					continue;
+				}
+
+				byte facingNpc = computeHeadingTowards(cx, cy, npcX, npcY);
+				if (relaxedFallback == null) {
+					relaxedFallback = new SafeTeleportSpot(cx, cy, cz, facingNpc);
+				}
+
+				// 3. Valida superfície caminhável na grade PathDat ou NavMesh
+				if (hasPathGrid) {
+					float gridZ = pathDat.pisoZ(worldId, cx, cy, cz);
+					if (Float.isNaN(gridZ) || Math.abs(gridZ - cz) > 1.2f) {
+						continue;
+					}
+					if (!pathDat.retaAndavel(worldId, cx, cy, gridZ, npcX, npcY, baseNpcZ)) {
+						continue;
+					}
+					cz = gridZ;
+				} else if (hasNav) {
+					if (!nav.isWalkablePoint(worldId, cx, cy, cz)) {
+						continue;
+					}
+				}
+
+				// 4. Valida linha desobstruída até o NPC (sem paredes, pilares, grades ou balcões) + folga local do corpo
+				if (hasGeo) {
+					if (!geo.canPass(worldId, cx, cy, cz + 1.0f, npcX, npcY, baseNpcZ + 1.0f, radius, instanceId)) {
+						continue;
+					}
+					if (!geo.canPassPhysical(worldId, cx, cy, cz + 0.6f, npcX, npcY, baseNpcZ + 0.6f, radius, instanceId)) {
+						continue;
+					}
+					if (!hasBodyClearance(geo, worldId, instanceId, cx, cy, cz + 0.8f)) {
+						continue;
+					}
+				}
+
+				return new SafeTeleportSpot(cx, cy, cz, facingNpc);
+			}
+		}
+
+		if (relaxedFallback != null) {
+			return relaxedFallback;
+		}
+		byte fallbackHeading = (byte) (((npcHeading & 0xFF) + 60) % 120);
+		return new SafeTeleportSpot(npcX, npcY, baseNpcZ, fallbackHeading);
+	}
+
+	private static boolean hasBodyClearance(GeoService geo, int worldId, int instanceId, float x, float y, float z) {
+		return geo.canPassPhysical(worldId, x, y, z, x + BODY_CLEARANCE_RADIUS, y, z, BODY_CLEARANCE_RADIUS, instanceId)
+			&& geo.canPassPhysical(worldId, x, y, z, x - BODY_CLEARANCE_RADIUS, y, z, BODY_CLEARANCE_RADIUS, instanceId)
+			&& geo.canPassPhysical(worldId, x, y, z, x, y + BODY_CLEARANCE_RADIUS, z, BODY_CLEARANCE_RADIUS, instanceId)
+			&& geo.canPassPhysical(worldId, x, y, z, x, y - BODY_CLEARANCE_RADIUS, z, BODY_CLEARANCE_RADIUS, instanceId);
+	}
+
 	public static void teleportToNpc(Player player, int npcId) {
 		SpawnSearchResult searchResult = DataManager.SPAWNS_DATA.getFirstSpawnByNpcId(player.getWorldId(), npcId);
 
@@ -348,16 +497,35 @@ public class TeleportService {
 		else
 			instance = World.getInstance().getWorldMap(searchResult.getWorldId()).getMainWorldMapInstance();
 
-		// calculate position 1m in front of the npc
-		double radian = Math.toRadians(PositionUtil.convertHeadingToAngle(spot.getHeading()));
-		float x = spot.getX() + (float) Math.cos(radian) * (1f + npcRadius);
-		float y = spot.getY() + (float) Math.sin(radian) * (1f + npcRadius);
-		float z = GeoService.getInstance().getZ(searchResult.getWorldId(), x, y, spot.getZ(), instance.getInstanceId());
-		if (Float.isNaN(z)) // no collision found or geo disabled
-			z = spot.getZ() + 0.5f;
-		byte heading = (byte) ((spot.getHeading() & 0xFF) >= 60 ? spot.getHeading() - 60 : spot.getHeading() + 60); // look towards npc
+		SafeTeleportSpot safe = resolveSafeNpcTeleportPosition(
+			searchResult.getWorldId(), instance.getInstanceId(),
+			spot.getX(), spot.getY(), spot.getZ(), spot.getHeading(), npcRadius);
 
-		teleportTo(player, instance, x, y, z, heading, TeleportAnimation.NONE);
+		teleportTo(player, instance, safe.x(), safe.y(), safe.z(), safe.heading(), TeleportAnimation.NONE);
+	}
+
+	/**
+	 * Teleporta o jogador para próximo de um NPC em outro mapa (ou no mesmo mapa) usando resolução inteligente
+	 * com verificação de colisão, terreno e orientação voltada ao NPC.
+	 */
+	public static void teleportToNpcInWorld(Player player, int worldId, int npcId, TeleportAnimation animation) {
+		SpawnSearchResult searchResult = DataManager.SPAWNS_DATA.getFirstSpawnByNpcId(worldId, npcId);
+		if (searchResult == null) {
+			log.warn("No npc spawn found for npcId={} in worldId={}", npcId, worldId);
+			return;
+		}
+		SpawnSpotTemplate spot = searchResult.getSpot();
+		NpcTemplate npcTemplate = DataManager.NPC_DATA.getNpcTemplate(npcId);
+		float npcRadius = npcTemplate == null ? 1 : npcTemplate.getBoundRadius().getFront();
+		WorldMapInstance instance = World.getInstance().getWorldMap(worldId).isInstanceType()
+			? InstanceService.getOrRegisterInstance(worldId, player)
+			: World.getInstance().getWorldMap(worldId).getMainWorldMapInstance();
+
+		SafeTeleportSpot safe = resolveSafeNpcTeleportPosition(
+			worldId, instance.getInstanceId(),
+			spot.getX(), spot.getY(), spot.getZ(), spot.getHeading(), npcRadius);
+
+		teleportTo(player, instance, safe.x(), safe.y(), safe.z(), safe.heading(), animation);
 	}
 
 	public static final int WORLD_SANCTUM = 110010000;
@@ -645,7 +813,11 @@ public class TeleportService {
 
 			int currentWorldId = player.getWorldId();
 			int currentInstance = player.getInstanceId();
-			if (currentWorldId != worldId || currentInstance != instanceId) {
+			boolean changingInstance = currentWorldId != worldId || currentInstance != instanceId;
+			boolean hadTransformation = player.getTransformModel().isActive();
+			boolean hadInstanceLeave = false;
+			if (changingInstance) {
+				hadInstanceLeave = DataManager.WORLD_MAPS_DATA.getTemplate(currentWorldId).isInstance();
 				InstanceService.onLeaveInstance(player);
 				if (currentWorldId != worldId) {
 					NavData.getInstance().onPlayerLeaveMap(currentWorldId);
@@ -656,13 +828,32 @@ public class TeleportService {
 			World.getInstance().setPosition(player.getPet(), worldId, instanceId, x, y, z, h);
 
 			player.setPortAnimation(animation.getDefaultArrivalAnimation());
-			if (currentWorldId == worldId && currentInstance == instanceId) {
+			if (!changingInstance) {
 				// instant teleport when map is the same
 				spawnOnSameMap(player);
 			} else {
-				// teleport with full map reloading, player will spawn via CM_LEVEL_READY
+				// Official Classic 5.0 map-transition sequence (verified in Phoenix & Sorcerer tutorial PCAPs):
+				// 1. SM_CHANNEL_INFO
+				// 2. SM_STATUPDATE_HP / SM_STATUPDATE_MP + SM_TRANSFORM reset (unmounts ShapeChange skill panel BEFORE S_WORLD!)
+				// 3. SM_PLAYER_SPAWN (S_WORLD)
+				// 4. SM_ABNORMAL_STATE(BUFF) + SM_CLASS_SKILL_STACK_INFO (resets class markers e.g. Phoenix boost markers)
 				PacketSendUtility.sendPacket(player, new SM_CHANNEL_INFO(player.getPosition()));
+				if (hadInstanceLeave) {
+					player.getLifeStats().synchronizeWithMaxStats();
+					PacketSendUtility.sendPacket(player, new SM_STATUPDATE_HP(player.getLifeStats().getCurrentHp(), player.getGameStats().getMaxHp().getCurrent()));
+					PacketSendUtility.sendPacket(player, new SM_STATUPDATE_MP(player.getLifeStats().getCurrentMp(), player.getGameStats().getMaxMp().getCurrent()));
+					if (hadTransformation && !player.getTransformModel().isActive()) {
+						PacketSendUtility.sendPacket(player, new SM_TRANSFORM(player));
+					}
+				}
 				PacketSendUtility.sendPacket(player, new SM_PLAYER_SPAWN(player));
+				if (hadInstanceLeave) {
+					int buffSlot = com.aionemu.gameserver.skillengine.model.SkillTargetSlot.BUFF.getId();
+					PacketSendUtility.sendPacket(player, new SM_ABNORMAL_STATE(
+						player.getEffectController().getAbnormalEffectsToTargetSlot(buffSlot),
+						player.getEffectController().getAbnormals(), buffSlot));
+					player.getEffectController().sendClassSkillStackInfo();
+				}
 				if (DataManager.WORLD_MAPS_DATA.getTemplate(worldId).isInstance() && !WorldMapType.isPersonal(worldId))
 					PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_INSTANCE_DUNGEON_OPENED_FOR_SELF(worldId));
 			}

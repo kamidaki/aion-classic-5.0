@@ -16,9 +16,9 @@ import ai.GeneralNpcAI;
 
 /**
  * AI para Inggness (804134, STR_IDTutorialQ_Teleport_Out_Li, Daeva do Tempo do lado Elyos) na Land of Shadows (390000000).
+ * Conforme captura oficial 5.0 (03_Tutorial_Elyos_02_Phoenix, S_TELEPORT_LOC #11733):
  * Responde com página de diálogo 1011 e, na ação 104 (TELEPORT_SIMPLE),
- * teletransporta o jogador para Sanctum (110010000). Ponto sem captura oficial (so ha a do lado Asmodiano):
- * conferir quando houver captura Elyos do tutorial.
+ * teletransporta o jogador para Sanctum (110010000) em (1397.0f, 1687.0f, 573.123f, h=45), em frente a Jucleas (203752).
  */
 @AIName("idtutorialq_teleport_out_li")
 public class IDTutorialQ_Teleport_Out_Li_AI extends GeneralNpcAI {

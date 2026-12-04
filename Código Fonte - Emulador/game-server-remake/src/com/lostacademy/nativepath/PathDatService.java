@@ -67,6 +67,12 @@ public final class PathDatService {
 		return g.isEmpty() || g.get().retaAndavel(a.getX(), a.getY(), a.getZ(), b.getX(), b.getY(), b.getZ());
 	}
 
+	/** Linha reta andável pela grade entre duas coordenadas (sem queda); true se o mapa não tem grade. */
+	public boolean retaAndavel(int worldId, float x1, float y1, float z1, float x2, float y2, float z2) {
+		Optional<PathDatGrid> g = grade(worldId);
+		return g.isEmpty() || g.get().retaAndavel(x1, y1, z1, x2, y2, z2);
+	}
+
 	private Optional<PathDatGrid> carrega(int worldId) {
 		File[] dirs = new File(GeoDataConfig.PATHDAT_DIR).listFiles((d, nome) -> nome.startsWith(worldId + "_"));
 		if (dirs == null || dirs.length == 0)

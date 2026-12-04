@@ -160,9 +160,10 @@ class MainMenuClassic50AuditTest {
 			LoginEventData.class);
 		assertEquals(71, loginEventData.size());
 		assertFalse(loginEventData.getActiveEvents().isEmpty());
-		LoginEventTemplate active = loginEventData.getEvent(10057);
+		LoginEventTemplate active = loginEventData.getEvent(10041);
 		assertNotNull(active);
 		assertTrue(active.isActive());
+		assertFalse(active.supportsReplenish());
 		assertEquals(28, active.getDays().size());
 		assertTrue(active.getDay(1).getItemId() > 0);
 	}
@@ -458,30 +459,52 @@ class MainMenuClassic50AuditTest {
 		assertEquals(1735689600L, bb.getLong(21)); // +0x12 startEpochSec
 		assertEquals(1738368000L, bb.getLong(29)); // +0x1A endEpochSec
 
-		// LoginEventService.buildEntry missed-day calculation on day 10 of month
+		// Official 09:00 AM daily reset boundary
+		java.time.ZoneId tz = java.time.ZoneId.of("America/Sao_Paulo");
+		assertEquals(LocalDate.of(2026, 12, 3),
+			LoginEventService.toAttendanceDate(java.time.ZonedDateTime.of(2026, 12, 4, 8, 59, 59, 0, tz)));
+		assertEquals(LocalDate.of(2026, 12, 4),
+			LoginEventService.toAttendanceDate(java.time.ZonedDateTime.of(2026, 12, 4, 9, 0, 0, 0, tz)));
+		assertEquals(LocalDate.of(2026, 12, 3),
+			LoginEventService.toAttendanceDate(java.time.ZonedDateTime.of(2026, 12, 3, 22, 9, 0, 0, tz)));
+
+		// Official Classic 5.0 Attendance system message IDs
+		assertEquals(1404113, com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE.STR_MSG_ATTEND_REWARD_INVALID_LEVEL(10, "Item").getId());
+		assertEquals(1404098, com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE.STR_MSG_ATTENDANCE_INAROW_BAG_FULL().getId());
+		assertEquals(1404099, com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE.STR_MSG_ATTENDANCE_REPLENISH_FAIL().getId());
+		assertEquals(1404100, com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE.STR_ATTENDANCE_REPLENISH_NEED_GOLD().getId());
+
+		// LoginEventService.buildEntry: active EU event 10041 (noreplenish) vs JP replenish-enabled 10057
 		LoginEventData data = (LoginEventData) JAXBContext.newInstance(LoginEventData.class)
 			.createUnmarshaller().unmarshal(new File("data/static_data/login_event/login_events.xml"));
-		LoginEventTemplate active = data.getEvent(10057);
+		LoginEventTemplate euActive = data.getEvent(10041);
+		assertNotNull(euActive);
+		assertTrue(euActive.isActive());
+		assertFalse(euActive.supportsReplenish());
 		LocalDate day10 = LocalDate.of(2026, 5, 10);
+		LoginEventProgress euFresh = new LoginEventProgress(998, 10041, euActive.getAttendType(), 0, "", 0, 0);
+		SM_LOGIN_EVENT_INFO.Entry euEntry = LoginEventService.buildEntry(euActive, euFresh, day10, tz);
+		assertTrue(euEntry.canClaimToday());
+		assertEquals(0, euEntry.replenishAvailable());
 
-		LoginEventProgress fresh = new LoginEventProgress(999, 10057, active.getAttendType(), 0, "", 0, 0);
-		SM_LOGIN_EVENT_INFO.Entry e1 = LoginEventService.buildEntry(active, fresh, day10);
+		LoginEventTemplate replenishTpl = data.getEvent(10057);
+		assertTrue(replenishTpl.supportsReplenish());
+		LoginEventProgress fresh = new LoginEventProgress(999, 10057, replenishTpl.getAttendType(), 0, "", 0, 0);
+		SM_LOGIN_EVENT_INFO.Entry e1 = LoginEventService.buildEntry(replenishTpl, fresh, day10, tz);
 		assertTrue(e1.canClaimToday());
 		assertEquals(0, e1.claimedDays());
-		if (active.supportsReplenish()) {
-			assertEquals(9, e1.replenishAvailable());
-		}
+		assertEquals(9, e1.replenishAvailable());
 
 		// After claiming today, canClaimToday becomes false
 		fresh.setClaimedDays(1);
 		fresh.setLastClaimDate(day10.toString());
-		SM_LOGIN_EVENT_INFO.Entry e2 = LoginEventService.buildEntry(active, fresh, day10);
+		SM_LOGIN_EVENT_INFO.Entry e2 = LoginEventService.buildEntry(replenishTpl, fresh, day10, tz);
 		assertFalse(e2.canClaimToday());
 		assertEquals(1, e2.claimedDays());
 
 		// Month rollover resets attendance cycle cleanly (2026-05-10 -> 2026-06-01)
 		LocalDate nextMonthDay1 = LocalDate.of(2026, 6, 1);
-		SM_LOGIN_EVENT_INFO.Entry e3 = LoginEventService.buildEntry(active, fresh, nextMonthDay1);
+		SM_LOGIN_EVENT_INFO.Entry e3 = LoginEventService.buildEntry(replenishTpl, fresh, nextMonthDay1, tz);
 		assertTrue(e3.canClaimToday());
 		assertEquals(0, e3.claimedDays());
 		assertEquals(0, e3.inarowClaimedCount());

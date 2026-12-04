@@ -1,120 +1,467 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
 <siege_locations xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="siege_locations.xsd">
-	<siege_location id="0" type="UNDERPASS" world="210050000" />
-	<siege_location id="0" type="UNDERPASS" world="220070000" />
-	<siege_location id="3" type="INDUN" world="210020000" />
-	<siege_location id="3" type="INDUN" world="220020000" />
-	<siege_location id="4" type="INDUN" world="210040000" />
-	<siege_location id="5" type="INDUN" world="220040000" />
-	<siege_location id="6" type="INDUN" world="220050000" />
-	<siege_location id="6" type="INDUN" world="210060000" />
-	<siege_location id="8" type="INDUN" world="220020000" />
-	<siege_location id="7" type="INDUN" world="220050000" />
-	<siege_location id="8" type="INDUN" world="220020000" />
-	<siege_location id="8" type="INDUN" world="210020000" />
-	<siege_location id="8" type="INDUN" world="400010000" />
-	<siege_location id="9" type="INDUN" world="220040000" />
-	<siege_location id="9" type="INDUN" world="210040000" />
-	<siege_location id="9" type="INDUN" world="400010000" />
-	<siege_location id="18" type="INDUN" world="120010000" />
-	<siege_location id="18" type="INDUN" world="110010000" />
-	<siege_location id="25" type="INDUN" world="210040000" />
-	<siege_location id="26" type="INDUN" world="210050000" />
-	<siege_location id="26" type="INDUN" world="220070000" />
-	<siege_location id="27" type="INDUN" world="210050000" />
-	<siege_location id="27" type="INDUN" world="220070000" />
-	<siege_location id="28" type="INDUN" world="600010000" />
-	<siege_location id="29" type="INDUN" world="210050000" />
-	<siege_location id="29" type="INDUN" world="220070000" />
-	<siege_location id="45" type="INDUN" world="220040000" />
-	<siege_location id="45" type="INDUN" world="210040000" />
-	<siege_location id="46" type="INDUN" world="210030000" />
-	<siege_location id="46" type="INDUN" world="220030000" />
-	<siege_location id="49" type="INDUN" world="210070000" />
-	<siege_location id="49" type="INDUN" world="220080000" />
-	<siege_location id="50" type="INDUN" world="220080000" />
-	<siege_location id="50" type="INDUN" world="210070000" />
-	<siege_location id="54" type="INDUN" world="110070000" />
-	<siege_location id="54" type="INDUN" world="120080000" />
-	<siege_location id="57" type="INDUN" world="110070000" />
-	<siege_location id="57" type="INDUN" world="120080000" />
-	<siege_location id="61" type="INDUN" world="110070000" />
-	<siege_location id="61" type="INDUN" world="120080000" />
-	<siege_location id="62" type="INDUN" world="120080000" />
-	<siege_location id="62" type="INDUN" world="110070000" />
-	<siege_location id="68" type="INDUN" world="220070000" />
-	<siege_location id="68" type="INDUN" world="210050000" />
-	<siege_location id="69" type="INDUN" world="110070000" />
-	<siege_location id="69" type="INDUN" world="120080000" />
-	<siege_location id="70" type="INDUN" world="120080000" />
-	<siege_location id="70" type="INDUN" world="110070000" />
-	<siege_location id="74" type="INDUN" world="120080000" />
-	<siege_location id="74" type="INDUN" world="110070000" />
-	<siege_location id="75" type="INDUN" world="120010000" />
-	<siege_location id="75" type="INDUN" world="110010000" />
-	<siege_location id="77" type="INDUN" world="220080000" />
-	<siege_location id="77" type="INDUN" world="210070000" />
-	<siege_location id="80" type="INDUN" world="210070000" />
-	<siege_location id="80" type="INDUN" world="220080000" />
-	<siege_location id="81" type="INDUN" world="210070000" />
-	<siege_location id="81" type="INDUN" world="220080000" />
-	<siege_location id="84" type="INDUN" world="120080000" />
-	<siege_location id="84" type="INDUN" world="110070000" />
-	<siege_location id="86" type="INDUN" world="120080000" />
-	<siege_location id="86" type="INDUN" world="110070000" />
-	<siege_location id="88" type="INDUN" world="210070000" />
-	<siege_location id="88" type="INDUN" world="220080000" />
-	<siege_location id="91" type="INDUN" world="600010000" />
-	<siege_location id="97" type="INDUN" world="120080000" />
-	<siege_location id="97" type="INDUN" world="110070000" />
-	<siege_location id="104" type="INDUN" world="220080000" />
-	<siege_location id="104" type="INDUN" world="210070000" />
-	<siege_location id="134" type="INDUN" world="220080000" />
-	<siege_location id="134" type="INDUN" world="210070000" />
-	<siege_location id="135" type="INDUN" world="220080000" />
-	<siege_location id="135" type="INDUN" world="210070000" />
-	<siege_location id="137" type="INDUN" world="210070000" />
-	<siege_location id="137" type="INDUN" world="220080000" />
-	<siege_location id="138" type="INDUN" world="220080000" />
-	<siege_location id="138" type="INDUN" world="210070000" />
-	<siege_location id="140" type="INDUN" world="220080000" />
-	<siege_location id="140" type="INDUN" world="210070000" />
-	<!-- Apheta Beluslan Fortress (client_abyss id 4011, LDF3_01). Zona FORT ja existe em zones_800010000.xml.
-	     Sem siege_duration/influence/recompensas: o cliente nao traz esses valores. -->
-	<siege_location id="4011" type="FORTRESS" world="800010000" name_id="403509" occupy_count="1">
-		<door_repair_data item_id="188030000" count="75" cd="30" />
+	<!-- ================================================================================= -->
+	<!-- AION CLASSIC 5.0 EU OFFICIAL SIEGE ECOSYSTEM (120 locations from client_abyss.xml) -->
+	<!-- 14 Fortresses | 49 Standalone Artifacts | 2 BossRaid Outposts | 55 Field Camps    -->
+	<!-- ================================================================================= -->
+	<!-- Divine Fortress (Ab1) -->
+	<siege_location id="1011" type="FORTRESS" world="400010000" name_id="400554" siege_duration="3600" influence="10" occupy_count="1" kinah_rewards="5000000 3500000 2000000 1000000">
+		<artifact_activation item_id="188020000" count="1" skill="12078" repeat_count="1" repeat_interval="1" cd="7200" />
+		<door_repair_data item_id="188030000" count="5" cd="30" />
+		<siege_reward top="10" item_id="186000096" item_count="4" item_id_defeat="186000096" item_count_defeat="2" />
+		<siege_reward top="30" item_id="186000096" item_count="3" item_id_defeat="186000096" item_count_defeat="1" />
+		<siege_reward top="60" item_id="186000096" item_count="2" item_id_defeat="186000096" item_count_defeat="1" />
+		<siege_reward top="120" item_id="186000096" item_count="1" item_id_defeat="186000096" item_count_defeat="1" />
+		<legion_reward item_id="182400001" item_count="10000000" />
+		<legion_reward item_id="186000096" item_count="5" />
 	</siege_location>
-	<!-- Tiamaranta Mesa (LDF4b) - torres "Watching Eye" do camp war 5.0.
-	     protect_time: 300 (Tower_S), 600 (Tower_M), 900 (Tower_L) - o de 600 foi cronometrado na captura de 2026-09-13
-	     (tomada as 2150,5 s, vulneravel as 2750,5 s) e o de 900 confere com os 804 s que faltavam na 4401.
-	     reset_time: o camp_war_reset_time do client_abyss.xml; 0 onde o cliente traz 40000000, ou seja torre desligada.
-	     default_race: o dono que o S_ABYSS_INFO oficial mostrava, usado so na primeira carga (depois vale o banco). -->
-	<!-- Bases de raça de Tiamaranta (Somnium/Nornir): dono fixo no S_ABYSS_INFO oficial -->
+	<!-- ab1_1012 (Ab1) -->
+	<siege_location id="1012" type="ARTIFACT" world="400010000" name_id="0">
+		<artifact_activation item_id="188020000" count="1" skill="12092" repeat_count="1" repeat_interval="1" cd="1800" />
+	</siege_location>
+	<!-- ab1_1013 (Ab1) -->
+	<siege_location id="1013" type="ARTIFACT" world="400010000" name_id="0">
+		<artifact_activation item_id="188020000" count="1" skill="12079" repeat_count="1" repeat_interval="1" cd="2700" />
+	</siege_location>
+	<!-- ab1_1014 (Ab1) -->
+	<siege_location id="1014" type="ARTIFACT" world="400010000" name_id="0">
+		<artifact_activation item_id="188020000" count="1" skill="12079" repeat_count="1" repeat_interval="1" cd="2700" />
+	</siege_location>
+	<!-- ab1_1015 (Ab1) -->
+	<siege_location id="1015" type="ARTIFACT" world="400010000" name_id="0">
+		<artifact_activation item_id="188020000" count="1" skill="12089" repeat_count="6" repeat_interval="9" cd="900" />
+	</siege_location>
+	<!-- ab1_1016 (Ab1) -->
+	<siege_location id="1016" type="ARTIFACT" world="400010000" name_id="0">
+		<artifact_activation item_id="188020000" count="1" skill="12081" repeat_count="1" repeat_interval="1" cd="2700" />
+	</siege_location>
+	<!-- ab1_1017 (Ab1) -->
+	<siege_location id="1017" type="ARTIFACT" world="400010000" name_id="0">
+		<artifact_activation item_id="188020000" count="1" skill="12090" repeat_count="5" repeat_interval="3" cd="2700" />
+	</siege_location>
+	<!-- ab1_1018 (Ab1) -->
+	<siege_location id="1018" type="ARTIFACT" world="400010000" name_id="0">
+		<artifact_activation item_id="188020000" count="1" skill="12090" repeat_count="5" repeat_interval="3" cd="2700" />
+	</siege_location>
+	<!-- ab1_1019 (Ab1) -->
+	<siege_location id="1019" type="ARTIFACT" world="400010000" name_id="0">
+		<artifact_activation item_id="188020000" count="1" skill="12090" repeat_count="5" repeat_interval="3" cd="2700" />
+	</siege_location>
+	<!-- ab1_1020 (Ab1) -->
+	<siege_location id="1020" type="ARTIFACT" world="400010000" name_id="0">
+		<artifact_activation item_id="188020000" count="1" skill="12087" repeat_count="1" repeat_interval="1" cd="900" />
+	</siege_location>
+	<!-- Siel’s Western Fortress (Ab1) -->
+	<siege_location id="1131" type="FORTRESS" world="400010000" name_id="400559" siege_duration="3600" influence="5" kinah_rewards="1000000 700000 500000 300000">
+		<artifact_activation item_id="188020000" count="1" skill="12070" repeat_count="1" repeat_interval="1" cd="3600" />
+		<door_repair_data item_id="188030000" count="5" cd="30" />
+		<siege_reward top="10" item_id="186000031" item_count="3" item_id_defeat="186000031" item_count_defeat="1" />
+		<siege_reward top="25" item_id="186000031" item_count="2" item_id_defeat="186000031" item_count_defeat="1" />
+		<siege_reward top="50" item_id="186000031" item_count="1" item_id_defeat="186000031" item_count_defeat="1" />
+		<siege_reward top="100" item_id="186000031" item_count="1" />
+		<legion_reward item_id="182400001" item_count="3000000" />
+		<legion_reward item_id="186000031" item_count="3" />
+	</siege_location>
+	<!-- Siel’s Eastern Fortress (Ab1) -->
+	<siege_location id="1132" type="FORTRESS" world="400010000" name_id="400565" siege_duration="3600" influence="5" kinah_rewards="1000000 700000 500000 300000">
+		<artifact_activation item_id="188020000" count="1" skill="12071" repeat_count="1" repeat_interval="1" cd="3600" />
+		<door_repair_data item_id="188030000" count="5" cd="30" />
+		<siege_reward top="10" item_id="186000031" item_count="3" item_id_defeat="186000031" item_count_defeat="1" />
+		<siege_reward top="25" item_id="186000031" item_count="2" item_id_defeat="186000031" item_count_defeat="1" />
+		<siege_reward top="50" item_id="186000031" item_count="1" item_id_defeat="186000031" item_count_defeat="1" />
+		<siege_reward top="100" item_id="186000031" item_count="1" />
+		<legion_reward item_id="182400001" item_count="3000000" />
+		<legion_reward item_id="186000031" item_count="3" />
+	</siege_location>
+	<!-- ab1_1133 (Ab1) -->
+	<siege_location id="1133" type="ARTIFACT" world="400010000" name_id="0">
+		<artifact_activation item_id="188020000" count="1" skill="12043" repeat_count="1" repeat_interval="1" cd="2700" />
+	</siege_location>
+	<!-- ab1_1134 (Ab1) -->
+	<siege_location id="1134" type="ARTIFACT" world="400010000" name_id="0">
+		<artifact_activation item_id="188020000" count="1" skill="12043" repeat_count="1" repeat_interval="1" cd="2700" />
+	</siege_location>
+	<!-- Heart of Siel (Ab1) -->
+	<siege_location id="1135" type="ARTIFACT" world="400010000" name_id="400807">
+		<artifact_activation item_id="188020000" count="1" skill="12042" repeat_count="1" repeat_interval="1" cd="900" />
+	</siege_location>
+	<!-- Sulphur Fortress (Ab1) -->
+	<siege_location id="1141" type="FORTRESS" world="400010000" name_id="400571" siege_duration="3600" influence="5" kinah_rewards="1000000 700000 500000 300000">
+		<artifact_activation item_id="188020000" count="1" skill="12072" repeat_count="1" repeat_interval="1" cd="3600" />
+		<door_repair_data item_id="188030000" count="5" cd="30" />
+		<siege_reward top="10" item_id="186000031" item_count="3" item_id_defeat="186000031" item_count_defeat="1" />
+		<siege_reward top="25" item_id="186000031" item_count="2" item_id_defeat="186000031" item_count_defeat="1" />
+		<siege_reward top="50" item_id="186000031" item_count="1" item_id_defeat="186000031" item_count_defeat="1" />
+		<siege_reward top="100" item_id="186000031" item_count="1" />
+		<legion_reward item_id="182400001" item_count="3000000" />
+		<legion_reward item_id="186000031" item_count="3" />
+	</siege_location>
+	<!-- ab1_1142 (Ab1) -->
+	<siege_location id="1142" type="ARTIFACT" world="400010000" name_id="0">
+		<artifact_activation item_id="188020000" count="1" skill="12043" repeat_count="1" repeat_interval="1" cd="2700" />
+	</siege_location>
+	<!-- Northern Ridge (Ab1) -->
+	<siege_location id="1143" type="ARTIFACT" world="400010000" name_id="400691">
+		<artifact_activation item_id="188020000" count="1" skill="12042" repeat_count="1" repeat_interval="1" cd="900" />
+	</siege_location>
+	<!-- Western Ridge (Ab1) -->
+	<siege_location id="1144" type="ARTIFACT" world="400010000" name_id="400692">
+		<artifact_activation item_id="188020000" count="1" skill="12045" repeat_count="1" repeat_interval="1" cd="900" />
+	</siege_location>
+	<!-- Eastern Ridge (Ab1) -->
+	<siege_location id="1145" type="ARTIFACT" world="400010000" name_id="400693">
+		<artifact_activation item_id="188020000" count="1" skill="12057" repeat_count="1" repeat_interval="1" cd="2700" />
+	</siege_location>
+	<!-- Southern Ridge (Ab1) -->
+	<siege_location id="1146" type="ARTIFACT" world="400010000" name_id="400694">
+		<artifact_activation item_id="188020000" count="1" skill="8387" repeat_count="1" repeat_interval="1" cd="2700" />
+	</siege_location>
+	<!-- Roah Fortress (Ab1) -->
+	<siege_location id="1211" type="FORTRESS" world="400010000" name_id="400696" siege_duration="3600" influence="5" kinah_rewards="2000000 1500000 1000000 500000">
+		<artifact_activation item_id="188020000" count="1" skill="12073" repeat_count="1" repeat_interval="1" cd="5400" />
+		<door_repair_data item_id="188030000" count="5" cd="30" />
+		<siege_reward top="10" item_id="186000030" item_count="3" item_id_defeat="186000030" item_count_defeat="1" />
+		<siege_reward top="25" item_id="186000030" item_count="2" item_id_defeat="186000030" item_count_defeat="1" />
+		<siege_reward top="50" item_id="186000030" item_count="1" item_id_defeat="186000030" item_count_defeat="1" />
+		<siege_reward top="100" item_id="186000030" item_count="1" />
+		<legion_reward item_id="182400001" item_count="5000000" />
+		<legion_reward item_id="186000030" item_count="3" />
+	</siege_location>
+	<!-- ab1_1212 (Ab1) -->
+	<siege_location id="1212" type="ARTIFACT" world="400010000" name_id="0">
+		<artifact_activation item_id="188020000" count="1" skill="12081" repeat_count="1" repeat_interval="1" cd="2700" />
+	</siege_location>
+	<!-- ab1_1213 (Ab1) -->
+	<siege_location id="1213" type="ARTIFACT" world="400010000" name_id="0">
+		<artifact_activation item_id="188020000" count="1" skill="12089" repeat_count="6" repeat_interval="9" cd="900" />
+	</siege_location>
+	<!-- ab1_1214 (Ab1) -->
+	<siege_location id="1214" type="ARTIFACT" world="400010000" name_id="0">
+		<artifact_activation item_id="188020000" count="1" skill="12083" repeat_count="1" repeat_interval="1" cd="2700" />
+	</siege_location>
+	<!-- Isle of Silence (Ab1) -->
+	<siege_location id="1215" type="ARTIFACT" world="400010000" name_id="400698">
+		<artifact_activation item_id="188020000" count="1" skill="12082" repeat_count="1" repeat_interval="1" cd="900" />
+	</siege_location>
+	<!-- Krotan Refuge (Ab1) -->
+	<siege_location id="1221" type="FORTRESS" world="400010000" name_id="400706" siege_duration="3600" influence="5" kinah_rewards="2000000 1500000 1000000 500000">
+		<artifact_activation item_id="188020000" count="1" skill="12075" repeat_count="1" repeat_interval="1" cd="5400" />
+		<door_repair_data item_id="188030000" count="5" cd="30" />
+		<siege_reward top="10" item_id="186000030" item_count="3" item_id_defeat="186000030" item_count_defeat="1" />
+		<siege_reward top="25" item_id="186000030" item_count="2" item_id_defeat="186000030" item_count_defeat="1" />
+		<siege_reward top="50" item_id="186000030" item_count="1" item_id_defeat="186000030" item_count_defeat="1" />
+		<siege_reward top="100" item_id="186000030" item_count="1" />
+		<legion_reward item_id="182400001" item_count="5000000" />
+		<legion_reward item_id="186000030" item_count="3" />
+	</siege_location>
+	<!-- ab1_1222 (Ab1) -->
+	<siege_location id="1222" type="ARTIFACT" world="400010000" name_id="0">
+		<artifact_activation item_id="188020000" count="1" skill="12090" repeat_count="5" repeat_interval="3" cd="2700" />
+	</siege_location>
+	<!-- ab1_1223 (Ab1) -->
+	<siege_location id="1223" type="ARTIFACT" world="400010000" name_id="0">
+		<artifact_activation item_id="188020000" count="1" skill="12085" repeat_count="1" repeat_interval="1" cd="2700" />
+	</siege_location>
+	<!-- ab1_1224 (Ab1) -->
+	<siege_location id="1224" type="ARTIFACT" world="400010000" name_id="0">
+		<artifact_activation item_id="188020000" count="1" skill="12091" repeat_count="5" repeat_interval="3" cd="2700" />
+	</siege_location>
+	<!-- Kysis Fortress (Ab1) -->
+	<siege_location id="1231" type="FORTRESS" world="400010000" name_id="400751" siege_duration="3600" influence="5" kinah_rewards="2000000 1500000 1000000 500000">
+		<artifact_activation item_id="188020000" count="1" skill="12076" repeat_count="1" repeat_interval="1" cd="5400" />
+		<door_repair_data item_id="188030000" count="5" cd="30" />
+		<siege_reward top="10" item_id="186000030" item_count="3" item_id_defeat="186000030" item_count_defeat="1" />
+		<siege_reward top="25" item_id="186000030" item_count="2" item_id_defeat="186000030" item_count_defeat="1" />
+		<siege_reward top="50" item_id="186000030" item_count="1" item_id_defeat="186000030" item_count_defeat="1" />
+		<siege_reward top="100" item_id="186000030" item_count="1" />
+		<legion_reward item_id="182400001" item_count="5000000" />
+		<legion_reward item_id="186000030" item_count="3" />
+	</siege_location>
+	<!-- ab1_1232 (Ab1) -->
+	<siege_location id="1232" type="ARTIFACT" world="400010000" name_id="0">
+		<artifact_activation item_id="188020000" count="1" skill="12090" repeat_count="5" repeat_interval="3" cd="2700" />
+	</siege_location>
+	<!-- ab1_1233 (Ab1) -->
+	<siege_location id="1233" type="ARTIFACT" world="400010000" name_id="0">
+		<artifact_activation item_id="188020000" count="1" skill="12089" repeat_count="6" repeat_interval="9" cd="900" />
+	</siege_location>
+	<!-- Miren Fortress (Ab1) -->
+	<siege_location id="1241" type="FORTRESS" world="400010000" name_id="400754" siege_duration="3600" influence="5" kinah_rewards="2000000 1500000 1000000 500000">
+		<artifact_activation item_id="188020000" count="1" skill="12077" repeat_count="1" repeat_interval="1" cd="5400" />
+		<door_repair_data item_id="188030000" count="5" cd="30" />
+		<siege_reward top="10" item_id="186000030" item_count="3" item_id_defeat="186000030" item_count_defeat="1" />
+		<siege_reward top="25" item_id="186000030" item_count="2" item_id_defeat="186000030" item_count_defeat="1" />
+		<siege_reward top="50" item_id="186000030" item_count="1" item_id_defeat="186000030" item_count_defeat="1" />
+		<siege_reward top="100" item_id="186000030" item_count="1" />
+		<legion_reward item_id="182400001" item_count="5000000" />
+		<legion_reward item_id="186000030" item_count="3" />
+	</siege_location>
+	<!-- ab1_1242 (Ab1) -->
+	<siege_location id="1242" type="ARTIFACT" world="400010000" name_id="0">
+		<artifact_activation item_id="188020000" count="1" skill="12090" repeat_count="5" repeat_interval="3" cd="2700" />
+	</siege_location>
+	<!-- ab1_1243 (Ab1) -->
+	<siege_location id="1243" type="ARTIFACT" world="400010000" name_id="0">
+		<artifact_activation item_id="188020000" count="1" skill="12080" repeat_count="1" repeat_interval="1" cd="900" />
+	</siege_location>
+	<!-- Asteria Fortress (Ab1) -->
+	<siege_location id="1251" type="FORTRESS" world="400010000" name_id="400758" siege_duration="3600" influence="5" kinah_rewards="2000000 1500000 1000000 500000">
+		<artifact_activation item_id="188020000" count="1" skill="12074" repeat_count="1" repeat_interval="1" cd="5400" />
+		<door_repair_data item_id="188030000" count="5" cd="30" />
+		<siege_reward top="10" item_id="186000030" item_count="3" item_id_defeat="186000030" item_count_defeat="1" />
+		<siege_reward top="25" item_id="186000030" item_count="2" item_id_defeat="186000030" item_count_defeat="1" />
+		<siege_reward top="50" item_id="186000030" item_count="1" item_id_defeat="186000030" item_count_defeat="1" />
+		<siege_reward top="100" item_id="186000030" item_count="1" />
+		<legion_reward item_id="182400001" item_count="5000000" />
+		<legion_reward item_id="186000030" item_count="3" />
+	</siege_location>
+	<!-- ab1_1252 (Ab1) -->
+	<siege_location id="1252" type="ARTIFACT" world="400010000" name_id="0">
+		<artifact_activation item_id="188020000" count="1" skill="12087" repeat_count="1" repeat_interval="1" cd="900" />
+	</siege_location>
+	<!-- ab1_1253 (Ab1) -->
+	<siege_location id="1253" type="ARTIFACT" world="400010000" name_id="0">
+		<artifact_activation item_id="188020000" count="1" skill="12088" repeat_count="1" repeat_interval="1" cd="900" />
+	</siege_location>
+	<!-- ab1_1254 (Ab1) -->
+	<siege_location id="1254" type="ARTIFACT" world="400010000" name_id="0">
+		<artifact_activation item_id="188020000" count="1" skill="12086" repeat_count="1" repeat_interval="1" cd="2700" />
+	</siege_location>
+	<!-- Temple of Scales (LF4) -->
+	<siege_location id="2011" type="FORTRESS" world="210050000" name_id="401287" siege_duration="3600" influence="10" occupy_count="2" kinah_rewards="4000000 3000000 2000000 1000000">
+		<artifact_activation item_id="188020000" count="1" skill="12103" repeat_count="1" repeat_interval="1" cd="7200" />
+		<door_repair_data item_id="188030000" count="75" cd="30" />
+		<siege_reward top="10" item_id="186000096" item_count="4" item_id_defeat="186000096" item_count_defeat="1" />
+		<siege_reward top="30" item_id="186000096" item_count="3" item_id_defeat="186000096" item_count_defeat="1" />
+		<siege_reward top="60" item_id="186000096" item_count="2" item_id_defeat="186000096" item_count_defeat="1" />
+		<siege_reward top="120" item_id="186000096" item_count="1" item_id_defeat="186000096" item_count_defeat="1" />
+		<legion_reward item_id="182400001" item_count="8000000" />
+		<legion_reward item_id="186000096" item_count="4" />
+	</siege_location>
+	<!-- lf4_2012 (LF4) -->
+	<siege_location id="2012" type="ARTIFACT" world="210050000" name_id="0">
+		<artifact_activation item_id="188020000" count="1" skill="12104" repeat_count="1" repeat_interval="1" cd="1800" />
+	</siege_location>
+	<!-- lf4_2013 (LF4) -->
+	<siege_location id="2013" type="ARTIFACT" world="210050000" name_id="0">
+		<artifact_activation item_id="188020000" count="1" skill="12107" repeat_count="1" repeat_interval="1" cd="1800" />
+	</siege_location>
+	<!-- lf4_2014 (LF4) -->
+	<siege_location id="2014" type="ARTIFACT" world="210050000" name_id="0">
+		<artifact_activation item_id="188020000" count="1" skill="12125" repeat_count="5" repeat_interval="3" cd="1800" />
+	</siege_location>
+	<!-- lf4_2015 (LF4, passive/no active skill in client_artifact.xml) -->
+	<siege_location id="2015" type="ARTIFACT" world="210050000" name_id="0" />
+	<!-- lf4_2016 (LF4, passive/no active skill in client_artifact.xml) -->
+	<siege_location id="2016" type="ARTIFACT" world="210050000" name_id="0" />
+	<!-- lf4_2017 (LF4, passive/no active skill in client_artifact.xml) -->
+	<siege_location id="2017" type="ARTIFACT" world="210050000" name_id="0" />
+	<!-- Altar of Avarice (LF4) -->
+	<siege_location id="2021" type="FORTRESS" world="210050000" name_id="401289" siege_duration="3600" influence="10" occupy_count="2" kinah_rewards="4000000 3000000 2000000 1000000">
+		<artifact_activation item_id="188020000" count="1" skill="12106" repeat_count="1" repeat_interval="1" cd="7200" />
+		<door_repair_data item_id="188030000" count="75" cd="30" />
+		<siege_reward top="10" item_id="186000096" item_count="4" item_id_defeat="186000096" item_count_defeat="1" />
+		<siege_reward top="30" item_id="186000096" item_count="3" item_id_defeat="186000096" item_count_defeat="1" />
+		<siege_reward top="60" item_id="186000096" item_count="2" item_id_defeat="186000096" item_count_defeat="1" />
+		<siege_reward top="120" item_id="186000096" item_count="1" item_id_defeat="186000096" item_count_defeat="1" />
+		<legion_reward item_id="182400001" item_count="8000000" />
+		<legion_reward item_id="186000096" item_count="4" />
+	</siege_location>
+	<!-- lf4_2022 (LF4) -->
+	<siege_location id="2022" type="ARTIFACT" world="210050000" name_id="0">
+		<artifact_activation item_id="188020000" count="1" skill="12105" repeat_count="1" repeat_interval="1" cd="1800" />
+	</siege_location>
+	<!-- lf4_2023 (LF4) -->
+	<siege_location id="2023" type="ARTIFACT" world="210050000" name_id="0">
+		<artifact_activation item_id="188020000" count="1" skill="12108" repeat_count="1" repeat_interval="1" cd="1800" />
+	</siege_location>
+	<!-- Outpost / BossRaid: Veille (LF4) -->
+	<siege_location id="2111" type="OUTPOST" world="210050000" name_id="401495" fortress_dependency="2011 2021" siege_duration="7200">
+		<siege_reward top="10" item_id="186000096" item_count="3" item_id_defeat="186000096" item_count_defeat="1" />
+		<siege_reward top="30" item_id="186000096" item_count="2" item_id_defeat="186000096" item_count_defeat="1" />
+		<siege_reward top="60" item_id="186000096" item_count="1" />
+	</siege_location>
+	<!-- Vorgaltem Citadel (DF4) -->
+	<siege_location id="3011" type="FORTRESS" world="220070000" name_id="401291" siege_duration="3600" influence="10" occupy_count="2" kinah_rewards="4000000 3000000 2000000 1000000">
+		<artifact_activation item_id="188020000" count="1" skill="12109" repeat_count="1" repeat_interval="1" cd="7200" />
+		<door_repair_data item_id="188030000" count="75" cd="30" />
+		<siege_reward top="10" item_id="186000096" item_count="4" item_id_defeat="186000096" item_count_defeat="1" />
+		<siege_reward top="30" item_id="186000096" item_count="3" item_id_defeat="186000096" item_count_defeat="1" />
+		<siege_reward top="60" item_id="186000096" item_count="2" item_id_defeat="186000096" item_count_defeat="1" />
+		<siege_reward top="120" item_id="186000096" item_count="1" item_id_defeat="186000096" item_count_defeat="1" />
+		<legion_reward item_id="182400001" item_count="8000000" />
+		<legion_reward item_id="186000096" item_count="4" />
+	</siege_location>
+	<!-- df4_3012 (DF4) -->
+	<siege_location id="3012" type="ARTIFACT" world="220070000" name_id="0">
+		<artifact_activation item_id="188020000" count="1" skill="12110" repeat_count="1" repeat_interval="1" cd="1800" />
+	</siege_location>
+	<!-- df4_3013 (DF4) -->
+	<siege_location id="3013" type="ARTIFACT" world="220070000" name_id="0">
+		<artifact_activation item_id="188020000" count="1" skill="12113" repeat_count="1" repeat_interval="1" cd="1800" />
+	</siege_location>
+	<!-- df4_3014 (DF4) -->
+	<siege_location id="3014" type="ARTIFACT" world="220070000" name_id="0">
+		<artifact_activation item_id="188020000" count="1" skill="12124" repeat_count="5" repeat_interval="3" cd="1800" />
+	</siege_location>
+	<!-- df4_3015 (DF4, passive/no active skill in client_artifact.xml) -->
+	<siege_location id="3015" type="ARTIFACT" world="220070000" name_id="0" />
+	<!-- df4_3016 (DF4, passive/no active skill in client_artifact.xml) -->
+	<siege_location id="3016" type="ARTIFACT" world="220070000" name_id="0" />
+	<!-- df4_3017 (DF4, passive/no active skill in client_artifact.xml) -->
+	<siege_location id="3017" type="ARTIFACT" world="220070000" name_id="0" />
+	<!-- Crimson Temple (DF4) -->
+	<siege_location id="3021" type="FORTRESS" world="220070000" name_id="401293" siege_duration="3600" influence="10" occupy_count="2" kinah_rewards="4000000 3000000 2000000 1000000">
+		<artifact_activation item_id="188020000" count="1" skill="12112" repeat_count="1" repeat_interval="1" cd="7200" />
+		<door_repair_data item_id="188030000" count="75" cd="30" />
+		<siege_reward top="10" item_id="186000096" item_count="4" item_id_defeat="186000096" item_count_defeat="1" />
+		<siege_reward top="30" item_id="186000096" item_count="3" item_id_defeat="186000096" item_count_defeat="1" />
+		<siege_reward top="60" item_id="186000096" item_count="2" item_id_defeat="186000096" item_count_defeat="1" />
+		<siege_reward top="120" item_id="186000096" item_count="1" item_id_defeat="186000096" item_count_defeat="1" />
+		<legion_reward item_id="182400001" item_count="8000000" />
+		<legion_reward item_id="186000096" item_count="4" />
+	</siege_location>
+	<!-- df4_3022 (DF4) -->
+	<siege_location id="3022" type="ARTIFACT" world="220070000" name_id="0">
+		<artifact_activation item_id="188020000" count="1" skill="12114" repeat_count="1" repeat_interval="1" cd="1800" />
+	</siege_location>
+	<!-- df4_3023 (DF4) -->
+	<siege_location id="3023" type="ARTIFACT" world="220070000" name_id="0">
+		<artifact_activation item_id="188020000" count="1" skill="12111" repeat_count="1" repeat_interval="1" cd="1800" />
+	</siege_location>
+	<!-- Outpost / BossRaid: Mastarius (DF4) -->
+	<siege_location id="3111" type="OUTPOST" world="220070000" name_id="401497" fortress_dependency="3011 3021" siege_duration="7200">
+		<siege_reward top="10" item_id="186000096" item_count="3" item_id_defeat="186000096" item_count_defeat="1" />
+		<siege_reward top="30" item_id="186000096" item_count="2" item_id_defeat="186000096" item_count_defeat="1" />
+		<siege_reward top="60" item_id="186000096" item_count="1" />
+	</siege_location>
+	<!-- Apheta Beluslan Fortress (LDF3_01) -->
+	<siege_location id="4011" type="FORTRESS" world="800010000" name_id="403508" siege_duration="3600" influence="10" occupy_count="1" kinah_rewards="6000000 4500000 3000000 1500000">
+		<artifact_activation item_id="188020000" count="1" skill="12130" repeat_count="1" repeat_interval="1" cd="7200" />
+		<door_repair_data item_id="188030000" count="75" cd="30" />
+		<siege_reward top="10" item_id="186000190" item_count="4" item_id_defeat="186000190" item_count_defeat="2" />
+		<siege_reward top="30" item_id="186000190" item_count="3" item_id_defeat="186000190" item_count_defeat="1" />
+		<siege_reward top="60" item_id="186000190" item_count="2" item_id_defeat="186000190" item_count_defeat="1" />
+		<siege_reward top="120" item_id="186000190" item_count="1" item_id_defeat="186000190" item_count_defeat="1" />
+		<legion_reward item_id="182400001" item_count="12000000" />
+		<legion_reward item_id="186000190" item_count="5" />
+	</siege_location>
+	<!-- LDF3_01_4012 (LDF3_01) -->
+	<siege_location id="4012" type="ARTIFACT" world="800010000" name_id="0">
+		<artifact_activation item_id="188020000" count="1" skill="12128" repeat_count="5" repeat_interval="3" cd="600" />
+	</siege_location>
+	<!-- LDF3_01_4013 (LDF3_01) -->
+	<siege_location id="4013" type="ARTIFACT" world="800010000" name_id="0">
+		<artifact_activation item_id="188020000" count="1" skill="12129" repeat_count="1" repeat_interval="1" cd="300" />
+	</siege_location>
+	<!-- Somnium (LDF4b) -->
 	<siege_location id="4201" type="CAMP" world="800040000" name_id="403842" camp_protect_time="0" camp_reset_time="0" camp_default_race="ELYOS" />
+	<!-- Mesa Guardian Garrison (LDF4b) -->
 	<siege_location id="4202" type="CAMP" world="800040000" name_id="403949" camp_protect_time="0" camp_reset_time="0" camp_default_race="ELYOS" />
+	<!-- Guardian Sky Garrison (LDF4b) -->
 	<siege_location id="4203" type="CAMP" world="800040000" name_id="404001" camp_protect_time="0" camp_reset_time="0" camp_default_race="ELYOS" />
+	<!-- Nornir (LDF4b) -->
 	<siege_location id="4301" type="CAMP" world="800040000" name_id="403843" camp_protect_time="0" camp_reset_time="0" camp_default_race="ASMODIANS" />
+	<!-- Mesa Archon Garrison (LDF4b) -->
 	<siege_location id="4302" type="CAMP" world="800040000" name_id="403950" camp_protect_time="0" camp_reset_time="0" camp_default_race="ASMODIANS" />
+	<!-- Archon Sky Garrison (LDF4b) -->
 	<siege_location id="4303" type="CAMP" world="800040000" name_id="404002" camp_protect_time="0" camp_reset_time="0" camp_default_race="ASMODIANS" />
+	<!-- 1st Greater Watching Eye (LDF4b) -->
 	<siege_location id="4401" type="CAMP" world="800040000" name_id="403847" camp_protect_time="900" camp_reset_time="300" camp_pvp_zone="LDF4b_TowerWar_PvPArea_4401" camp_default_race="BALAUR" />
+	<!-- 2nd Greater Watching Eye (LDF4b) -->
 	<siege_location id="4402" type="CAMP" world="800040000" name_id="403848" camp_protect_time="900" camp_reset_time="0" camp_pvp_zone="LDF4b_TowerWar_PvPArea_4402" camp_default_race="ASMODIANS" />
+	<!-- 3rd Greater Watching Eye (LDF4b) -->
 	<siege_location id="4403" type="CAMP" world="800040000" name_id="403849" camp_protect_time="900" camp_reset_time="0" camp_pvp_zone="LDF4b_TowerWar_PvPArea_4403" camp_default_race="ELYOS" />
+	<!-- 1st Medium Watching Eye (LDF4b) -->
 	<siege_location id="4411" type="CAMP" world="800040000" name_id="403850" camp_protect_time="600" camp_reset_time="0" camp_pvp_zone="LDF4b_TowerWar_PvPArea_4411" camp_default_race="ELYOS" />
+	<!-- 2nd Medium Watching Eye (LDF4b) -->
 	<siege_location id="4412" type="CAMP" world="800040000" name_id="403851" camp_protect_time="600" camp_reset_time="300" camp_pvp_zone="LDF4b_TowerWar_PvPArea_4412" camp_default_race="BALAUR" />
+	<!-- 3rd Medium Watching Eye (LDF4b) -->
 	<siege_location id="4413" type="CAMP" world="800040000" name_id="403852" camp_protect_time="600" camp_reset_time="300" camp_pvp_zone="LDF4b_TowerWar_PvPArea_4413" camp_default_race="BALAUR" />
+	<!-- 4th Medium Watching Eye (LDF4b) -->
 	<siege_location id="4414" type="CAMP" world="800040000" name_id="403853" camp_protect_time="600" camp_reset_time="0" camp_pvp_zone="LDF4b_TowerWar_PvPArea_4414" camp_default_race="ASMODIANS" />
+	<!-- 5th Medium Watching Eye (LDF4b) -->
 	<siege_location id="4415" type="CAMP" world="800040000" name_id="403854" camp_protect_time="600" camp_reset_time="0" camp_pvp_zone="LDF4b_TowerWar_PvPArea_4415" camp_default_race="BALAUR" />
+	<!-- 61st Garrison of Apheta Beluslan (LDF3_01) -->
+	<siege_location id="10001" type="CAMP" world="800010000" name_id="403410" camp_protect_time="0" camp_reset_time="0" camp_default_race="BALAUR" camp_always_vulnerable="true" />
+	<!-- 62nd Garrison of Apheta Beluslan (LDF3_01) -->
+	<siege_location id="10002" type="CAMP" world="800010000" name_id="403411" camp_protect_time="0" camp_reset_time="0" camp_default_race="BALAUR" camp_always_vulnerable="true" />
+	<!-- 63rd Garrison of Apheta Beluslan (LDF3_01) -->
+	<siege_location id="10003" type="CAMP" world="800010000" name_id="403412" camp_protect_time="0" camp_reset_time="0" camp_default_race="BALAUR" camp_always_vulnerable="true" />
+	<!-- 64th Garrison of Apheta Beluslan (LDF3_01) -->
+	<siege_location id="10004" type="CAMP" world="800010000" name_id="403413" camp_protect_time="0" camp_reset_time="0" camp_default_race="BALAUR" camp_always_vulnerable="true" />
+	<!-- 65th Garrison of Apheta Beluslan (LDF3_01) -->
+	<siege_location id="10005" type="CAMP" world="800010000" name_id="403414" camp_protect_time="0" camp_reset_time="0" camp_default_race="BALAUR" camp_always_vulnerable="true" />
+	<!-- 66th Garrison of Apheta Beluslan (LDF3_01) -->
+	<siege_location id="10006" type="CAMP" world="800010000" name_id="403415" camp_protect_time="0" camp_reset_time="0" camp_default_race="BALAUR" camp_always_vulnerable="true" />
+	<!-- 67th Garrison of Apheta Beluslan (LDF3_01) -->
+	<siege_location id="10007" type="CAMP" world="800010000" name_id="403416" camp_protect_time="0" camp_reset_time="0" camp_default_race="BALAUR" camp_always_vulnerable="true" />
+	<!-- 68th Garrison of Apheta Beluslan (LDF3_01) -->
+	<siege_location id="10008" type="CAMP" world="800010000" name_id="403417" camp_protect_time="0" camp_reset_time="0" camp_default_race="BALAUR" camp_always_vulnerable="true" />
+	<!-- Eos (LDF3_01) -->
+	<siege_location id="10009" type="CAMP" world="800010000" name_id="403426" camp_protect_time="0" camp_reset_time="0" camp_default_race="ELYOS" />
+	<!-- Minox (LDF3_01) -->
+	<siege_location id="10010" type="CAMP" world="800010000" name_id="403427" camp_protect_time="0" camp_reset_time="0" camp_default_race="ASMODIANS" />
+	<!-- 1st Laphsaran Garrison (LDF10) -->
+	<siege_location id="20001" type="CAMP" world="800030000" name_id="403589" camp_protect_time="0" camp_reset_time="0" camp_default_race="BALAUR" camp_always_vulnerable="true" />
+	<!-- 2nd Laphsaran Garrison (LDF10) -->
+	<siege_location id="20002" type="CAMP" world="800030000" name_id="403590" camp_protect_time="0" camp_reset_time="0" camp_default_race="BALAUR" camp_always_vulnerable="true" />
+	<!-- 3rd Laphsaran Garrison (LDF10) -->
+	<siege_location id="20003" type="CAMP" world="800030000" name_id="403591" camp_protect_time="0" camp_reset_time="0" camp_default_race="BALAUR" camp_always_vulnerable="true" />
+	<!-- 4th Laphsaran Garrison (LDF10) -->
+	<siege_location id="20004" type="CAMP" world="800030000" name_id="403592" camp_protect_time="0" camp_reset_time="0" camp_default_race="BALAUR" camp_always_vulnerable="true" />
+	<!-- 5th Laphsaran Garrison (LDF10) -->
+	<siege_location id="20005" type="CAMP" world="800030000" name_id="403593" camp_protect_time="0" camp_reset_time="0" camp_default_race="BALAUR" camp_always_vulnerable="true" />
+	<!-- 6th Laphsaran Garrison (LDF10) -->
+	<siege_location id="20006" type="CAMP" world="800030000" name_id="403594" camp_protect_time="0" camp_reset_time="0" camp_default_race="BALAUR" camp_always_vulnerable="true" />
+	<!-- 7th Laphsaran Garrison (LDF10) -->
+	<siege_location id="20007" type="CAMP" world="800030000" name_id="403595" camp_protect_time="0" camp_reset_time="0" camp_default_race="BALAUR" camp_always_vulnerable="true" />
+	<!-- 8th Laphsaran Garrison (LDF10) -->
+	<siege_location id="20008" type="CAMP" world="800030000" name_id="403596" camp_protect_time="0" camp_reset_time="0" camp_default_race="BALAUR" camp_always_vulnerable="true" />
+	<!-- 9th Laphsaran Garrison (LDF10) -->
+	<siege_location id="20009" type="CAMP" world="800030000" name_id="403597" camp_protect_time="0" camp_reset_time="0" camp_default_race="BALAUR" camp_always_vulnerable="true" />
+	<!-- Eos (LDF10) -->
+	<siege_location id="20101" type="CAMP" world="800030000" name_id="403598" camp_protect_time="0" camp_reset_time="0" camp_default_race="ELYOS" />
+	<!-- Minox (LDF10) -->
+	<siege_location id="20201" type="CAMP" world="800030000" name_id="403599" camp_protect_time="0" camp_reset_time="0" camp_default_race="ASMODIANS" />
+	<!-- 1st Lesser Watching Eye (LDF4b) -->
 	<siege_location id="40001" type="CAMP" world="800040000" name_id="403855" camp_protect_time="300" camp_reset_time="300" camp_pvp_zone="LDF4b_TowerWar_PvPArea_40001" camp_default_race="BALAUR" />
+	<!-- 2nd Lesser Watching Eye (LDF4b) -->
 	<siege_location id="40002" type="CAMP" world="800040000" name_id="403856" camp_protect_time="300" camp_reset_time="300" camp_pvp_zone="LDF4b_TowerWar_PvPArea_40002" camp_default_race="BALAUR" />
+	<!-- 3rd Lesser Watching Eye (LDF4b) -->
 	<siege_location id="40003" type="CAMP" world="800040000" name_id="403857" camp_protect_time="300" camp_reset_time="0" camp_pvp_zone="LDF4b_TowerWar_PvPArea_40003" camp_default_race="BALAUR" />
+	<!-- 4th Lesser Watching Eye (LDF4b) -->
 	<siege_location id="40004" type="CAMP" world="800040000" name_id="403858" camp_protect_time="300" camp_reset_time="0" camp_pvp_zone="LDF4b_TowerWar_PvPArea_40004" camp_default_race="BALAUR" />
+	<!-- 5th Lesser Watching Eye (LDF4b) -->
 	<siege_location id="40005" type="CAMP" world="800040000" name_id="403859" camp_protect_time="300" camp_reset_time="0" camp_pvp_zone="LDF4b_TowerWar_PvPArea_40005" camp_default_race="ELYOS" />
+	<!-- 6th Lesser Watching Eye (LDF4b) -->
 	<siege_location id="40006" type="CAMP" world="800040000" name_id="403860" camp_protect_time="300" camp_reset_time="0" camp_pvp_zone="LDF4b_TowerWar_PvPArea_40006" camp_default_race="BALAUR" />
+	<!-- 7th Lesser Watching Eye (LDF4b) -->
 	<siege_location id="40007" type="CAMP" world="800040000" name_id="403861" camp_protect_time="300" camp_reset_time="0" camp_pvp_zone="LDF4b_TowerWar_PvPArea_40007" camp_default_race="BALAUR" />
+	<!-- 8th Lesser Watching Eye (LDF4b) -->
 	<siege_location id="40008" type="CAMP" world="800040000" name_id="403862" camp_protect_time="300" camp_reset_time="0" camp_pvp_zone="LDF4b_TowerWar_PvPArea_40008" camp_default_race="ASMODIANS" />
+	<!-- 9th Lesser Watching Eye (LDF4b) -->
 	<siege_location id="40009" type="CAMP" world="800040000" name_id="403863" camp_protect_time="300" camp_reset_time="0" camp_pvp_zone="LDF4b_TowerWar_PvPArea_40009" camp_default_race="BALAUR" />
+	<!-- 10th Lesser Watching Eye (LDF4b) -->
 	<siege_location id="40010" type="CAMP" world="800040000" name_id="403864" camp_protect_time="300" camp_reset_time="300" camp_pvp_zone="LDF4b_TowerWar_PvPArea_40010" camp_default_race="BALAUR" />
+	<!-- 11th Lesser Watching Eye (LDF4b) -->
 	<siege_location id="40011" type="CAMP" world="800040000" name_id="403865" camp_protect_time="300" camp_reset_time="0" camp_pvp_zone="LDF4b_TowerWar_PvPArea_40011" camp_default_race="BALAUR" />
+	<!-- 12th Lesser Watching Eye (LDF4b) -->
 	<siege_location id="40012" type="CAMP" world="800040000" name_id="403866" camp_protect_time="300" camp_reset_time="300" camp_pvp_zone="LDF4b_TowerWar_PvPArea_40012" camp_default_race="BALAUR" />
+	<!-- 13th Lesser Watching Eye (LDF4b) -->
 	<siege_location id="40013" type="CAMP" world="800040000" name_id="403867" camp_protect_time="300" camp_reset_time="0" camp_pvp_zone="LDF4b_TowerWar_PvPArea_40013" camp_default_race="BALAUR" />
+	<!-- Garden of Decay: Western Site (LDF4_Teva) -->
+	<siege_location id="40014" type="CAMP" world="800060000" name_id="404292" camp_protect_time="0" camp_reset_time="0" camp_default_race="BALAUR" camp_always_vulnerable="true" camp_occupied_count="1" />
+	<!-- Garden of Decay: Eastern Site (LDF4_Teva) -->
+	<siege_location id="40015" type="CAMP" world="800060000" name_id="404293" camp_protect_time="0" camp_reset_time="0" camp_default_race="BALAUR" camp_always_vulnerable="true" camp_occupied_count="1" />
+	<!-- Crest of Wrath: Western Site (LDF4_Teva) -->
+	<siege_location id="40016" type="CAMP" world="800060000" name_id="404294" camp_protect_time="0" camp_reset_time="0" camp_default_race="BALAUR" camp_always_vulnerable="true" camp_occupied_count="1" />
+	<!-- Crest of Wrath: Eastern Site (LDF4_Teva) -->
+	<siege_location id="40017" type="CAMP" world="800060000" name_id="404295" camp_protect_time="0" camp_reset_time="0" camp_default_race="BALAUR" camp_always_vulnerable="true" camp_occupied_count="1" />
+	<!-- Fissure Splitter: Site (LDF4_Teva) -->
+	<siege_location id="40018" type="CAMP" world="800060000" name_id="404296" camp_protect_time="0" camp_reset_time="0" camp_default_race="BALAUR" camp_always_vulnerable="true" camp_occupied_count="1" />
+	<!-- Shrine of Petrification: Site (LDF4_Teva) -->
+	<siege_location id="40019" type="CAMP" world="800060000" name_id="404297" camp_protect_time="0" camp_reset_time="0" camp_default_race="BALAUR" camp_always_vulnerable="true" camp_occupied_count="1" />
+	<!-- Gravity Ruins: Site (LDF4_Teva) -->
+	<siege_location id="40020" type="CAMP" world="800060000" name_id="404298" camp_protect_time="0" camp_reset_time="0" camp_default_race="BALAUR" camp_always_vulnerable="true" camp_occupied_count="1" />
 </siege_locations>

@@ -46,7 +46,7 @@ public class _4718PressingTheAttack extends AbstractQuestHandler {
 			if (targetId == 278001) {
 				if (dialogActionId == QUEST_SELECT) {
 					if (qs.getQuestVarById(0) == 0) {
-						return sendQuestDialog(env, 1011);
+						return sendQuestDialog(env, 4762);
 					} else if (var1 == 3 && var2 == 8) {
 						return sendQuestDialog(env, 10002);
 					}

@@ -10730,9 +10730,6 @@
 		<spawn npc_id="799749" respawn_time="295">
 			<spot h="0" random_walk="8" x="274.7378" y="2297.6201" z="449.76" />
 		</spawn>
-		<spawn npc_id="799790" respawn_time="295">
-			<spot h="66" x="288.0" y="2346.0" z="443.31" />
-		</spawn>
 		<spawn npc_id="799872" respawn_time="295">
 			<spot h="30" x="264.82794" y="2313.8333" z="445.12" />
 		</spawn>

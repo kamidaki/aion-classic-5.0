@@ -39,8 +39,6 @@ public class SiegeLocationTemplate implements L10n {
 	protected List<SiegeMercenaryZone> siegeMercenaryZones;
 	@XmlElement(name = "assault_data")
 	protected AssaultData assaultData;
-	@XmlElement(name = "siege_related_bases")
-	protected SiegeRelatedBases siegeRelatedBases;
 
 	@XmlAttribute(name = "camp_protect_time")
 	protected int campProtectTime = 0;
@@ -50,6 +48,10 @@ public class SiegeLocationTemplate implements L10n {
 	protected String campPvpZone;
 	@XmlAttribute(name = "camp_default_race")
 	protected SiegeRace campDefaultRace;
+	@XmlAttribute(name = "camp_always_vulnerable")
+	protected boolean campAlwaysVulnerable = false;
+	@XmlAttribute(name = "camp_occupied_count")
+	protected int campOccupiedCount = 0;
 
 	@XmlAttribute(name = "name_id")
 	protected int nameId = 0;
@@ -101,21 +103,17 @@ public class SiegeLocationTemplate implements L10n {
 		return assaultData;
 	}
 
-	public SiegeRelatedBases getSiegeRelatedBases() {
-		return siegeRelatedBases;
-	}
-
 	@Override
 	public int getL10nId() {
 		return nameId;
 	}
 
 	public int getRepeatCount() {
-		return artifactActivation.getRepeatCount();
+		return artifactActivation == null ? 1 : artifactActivation.getRepeatCount();
 	}
 
 	public int getRepeatInterval() {
-		return artifactActivation.getRepeatInterval();
+		return artifactActivation == null ? 0 : artifactActivation.getRepeatInterval();
 	}
 
 	public List<Integer> getFortressDependency() {
@@ -163,5 +161,13 @@ public class SiegeLocationTemplate implements L10n {
 
 	public SiegeRace getCampDefaultRace() {
 		return campDefaultRace == null ? SiegeRace.BALAUR : campDefaultRace;
+	}
+
+	public boolean isCampAlwaysVulnerable() {
+		return campAlwaysVulnerable;
+	}
+
+	public int getCampOccupiedCount() {
+		return campOccupiedCount;
 	}
 }

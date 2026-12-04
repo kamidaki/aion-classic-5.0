@@ -35,7 +35,7 @@ public class _80320ForTheAsmodians extends AbstractQuestHandler {
 		if (qs == null || qs.isStartable()) {
 			if (targetId == 801843) {
 				if (dialogActionId == QUEST_SELECT) {
-					return sendQuestDialog(env, 1011);
+					return sendQuestDialog(env, 4762);
 				} else {
 					return sendQuestStartDialog(env);
 				}
@@ -50,7 +50,7 @@ public class _80320ForTheAsmodians extends AbstractQuestHandler {
 				case 801843:
 					switch (dialogActionId) {
 						case QUEST_SELECT:
-							return sendQuestDialog(env, 1011);
+							return sendQuestDialog(env, 4762);
 						case ASK_QUEST_ACCEPT:
 							return sendQuestDialog(env, 4);
 						case QUEST_ACCEPT_1:
@@ -67,7 +67,7 @@ public class _80320ForTheAsmodians extends AbstractQuestHandler {
 			if (targetId == 801843) {
 				switch (dialogActionId) {
 					case QUEST_SELECT:
-						return sendQuestDialog(env, 2375);
+						return sendQuestDialog(env, 10002);
 					case SELECT_QUEST_REWARD:
 						return sendQuestDialog(env, 5);
 					default:

@@ -42,7 +42,7 @@ public class _1091ARequestFromAtropos extends AbstractQuestHandler {
 
 		if (qs.getStatus() == QuestStatus.START) {
 			if (dialogActionId == QUEST_SELECT) {
-				return sendQuestDialog(env, 1011);
+				return sendQuestDialog(env, 10002);
 			}
 			if (dialogActionId == SET_SUCCEED) {
 				qs.setStatus(QuestStatus.REWARD);

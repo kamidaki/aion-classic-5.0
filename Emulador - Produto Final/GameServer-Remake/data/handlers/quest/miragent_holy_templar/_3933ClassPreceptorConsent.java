@@ -101,7 +101,7 @@ public class _3933ClassPreceptorConsent extends AbstractQuestHandler {
 					if (var == 5) {
 						switch (dialogActionId) {
 							case QUEST_SELECT:
-								return sendQuestDialog(env, 2716);
+								return sendQuestDialog(env, 2375);
 							case SETPRO6:
 								return defaultCloseDialog(env, 5, 6, 182206087, 1, 182206086, 1);
 						}
@@ -111,7 +111,7 @@ public class _3933ClassPreceptorConsent extends AbstractQuestHandler {
 					switch (dialogActionId) {
 						case QUEST_SELECT:
 							if (var == 6) {
-								return sendQuestDialog(env, 3057);
+								return sendQuestDialog(env, 2376);
 							}
 							return false;
 						case SET_SUCCEED:
@@ -119,7 +119,7 @@ public class _3933ClassPreceptorConsent extends AbstractQuestHandler {
 								removeQuestItem(env, 186000080, 1);
 								return defaultCloseDialog(env, 6, 6, true, false);
 							} else {
-								return sendQuestDialog(env, 3143);
+								return sendQuestDialog(env, 2461);
 							}
 						case FINISH_DIALOG:
 							return sendQuestSelectionDialog(env);

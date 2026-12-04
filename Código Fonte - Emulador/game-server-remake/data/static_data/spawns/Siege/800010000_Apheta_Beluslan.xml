@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<spawns xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../spawns.xsd">
+	<spawn_map map_id="800010000">
+		<siege_spawn siege_id="4011">
+			<siege_race race="ASMODIANS">
+				<siege_mod mod="PEACE">
+					<spawn npc_id="279824" respawn_time="180">
+						<spot x="249.025" y="330.024" z="238.003" h="0" static_id="4054" />
+					</spawn>
+					<spawn npc_id="279859" respawn_time="180">
+						<spot x="284.194" y="424.769" z="236.355" h="0" />
+						<spot x="432.511" y="322.417" z="237.035" h="0" />
+					</spawn>
+					<spawn npc_id="279862" respawn_time="180">
+						<spot x="346.409" y="485.847" z="250.298" h="0" />
+					</spawn>
+					<spawn npc_id="801048" respawn_time="180">
+						<spot x="391.000" y="285.000" z="238.000" h="0" />
+					</spawn>
+					<spawn npc_id="801050" respawn_time="180">
+						<spot x="376.000" y="282.000" z="238.000" h="0" />
+					</spawn>
+					<spawn npc_id="801055" respawn_time="180">
+						<spot x="254.344" y="360.659" z="238.000" h="0" />
+					</spawn>
+					<spawn npc_id="801056" respawn_time="180">
+						<spot x="259.290" y="370.899" z="238.000" h="0" />
+					</spawn>
+				</siege_mod>
+			</siege_race>
+			<siege_race race="ASMODIANS">
+				<siege_mod mod="SIEGE">
+					<spawn npc_id="259005" respawn_time="0">
+						<spot x="249.025" y="330.024" z="238.003" h="0" />
+					</spawn>
+					<spawn npc_id="279824" respawn_time="0">
+						<spot x="249.025" y="330.024" z="238.003" h="0" static_id="4054" />
+					</spawn>
+					<spawn npc_id="279845" respawn_time="0">
+						<spot x="288.468" y="283.691" z="230.442" h="0" />
+						<spot x="288.884" y="283.280" z="228.902" h="0" />
+					</spawn>
+				</siege_mod>
+			</siege_race>
+			<siege_race race="BALAUR">
+				<siege_mod mod="PEACE">
+					<spawn npc_id="279825" respawn_time="180">
+						<spot x="249.024" y="330.021" z="238.003" h="0" static_id="4056" />
+					</spawn>
+					<spawn npc_id="279860" respawn_time="180">
+						<spot x="284.194" y="424.769" z="236.355" h="0" />
+						<spot x="432.511" y="322.417" z="237.035" h="0" />
+					</spawn>
+					<spawn npc_id="279863" respawn_time="180">
+						<spot x="346.409" y="485.847" z="250.298" h="0" />
+					</spawn>
+				</siege_mod>
+			</siege_race>
+			<siege_race race="BALAUR">
+				<siege_mod mod="SIEGE">
+					<spawn npc_id="259010" respawn_time="0">
+						<spot x="249.025" y="330.024" z="238.003" h="0" />
+					</spawn>
+					<spawn npc_id="279825" respawn_time="0">
+						<spot x="249.024" y="330.021" z="238.003" h="0" static_id="4056" />
+					</spawn>
+					<spawn npc_id="279846" respawn_time="0">
+						<spot x="288.468" y="283.691" z="230.442" h="0" />
+						<spot x="288.884" y="283.280" z="228.902" h="0" />
+					</spawn>
+				</siege_mod>
+			</siege_race>
+			<siege_race race="ELYOS">
+				<siege_mod mod="PEACE">
+					<spawn npc_id="279823" respawn_time="180">
+						<spot x="249.025" y="330.024" z="238.003" h="0" static_id="4055" />
+					</spawn>
+					<spawn npc_id="279858" respawn_time="180">
+						<spot x="284.194" y="424.769" z="236.355" h="0" />
+						<spot x="432.511" y="322.417" z="237.035" h="0" />
+					</spawn>
+					<spawn npc_id="279861" respawn_time="180">
+						<spot x="346.409" y="485.847" z="250.298" h="0" />
+					</spawn>
+					<spawn npc_id="801047" respawn_time="180">
+						<spot x="391.000" y="285.000" z="238.000" h="0" />
+					</spawn>
+					<spawn npc_id="801049" respawn_time="180">
+						<spot x="376.000" y="282.000" z="238.000" h="0" />
+					</spawn>
+					<spawn npc_id="801053" respawn_time="180">
+						<spot x="254.344" y="360.659" z="238.000" h="0" />
+					</spawn>
+					<spawn npc_id="801054" respawn_time="180">
+						<spot x="259.290" y="370.899" z="238.000" h="0" />
+					</spawn>
+				</siege_mod>
+			</siege_race>
+			<siege_race race="ELYOS">
+				<siege_mod mod="SIEGE">
+					<spawn npc_id="259000" respawn_time="0">
+						<spot x="249.025" y="330.024" z="238.003" h="0" />
+					</spawn>
+					<spawn npc_id="279823" respawn_time="0">
+						<spot x="249.025" y="330.024" z="238.003" h="0" static_id="4055" />
+					</spawn>
+					<spawn npc_id="279844" respawn_time="0">
+						<spot x="288.468" y="283.691" z="230.442" h="0" />
+						<spot x="288.884" y="283.280" z="228.902" h="0" />
+					</spawn>
+				</siege_mod>
+			</siege_race>
+		</siege_spawn>
+		<siege_spawn siege_id="4012">
+			<siege_race race="ASMODIANS">
+				<siege_mod mod="PEACE">
+					<spawn npc_id="259046" respawn_time="180">
+						<spot x="228.438" y="192.986" z="241.468" h="0" static_id="220" />
+					</spawn>
+					<spawn npc_id="259056" respawn_time="180">
+						<spot x="231.438" y="195.986" z="241.468" h="0" />
+					</spawn>
+				</siege_mod>
+			</siege_race>
+			<siege_race race="BALAUR">
+				<siege_mod mod="PEACE">
+					<spawn npc_id="259047" respawn_time="180">
+						<spot x="228.437" y="192.984" z="241.468" h="0" static_id="245" />
+					</spawn>
+					<spawn npc_id="259061" respawn_time="180">
+						<spot x="231.437" y="195.984" z="241.468" h="0" />
+					</spawn>
+				</siege_mod>
+			</siege_race>
+			<siege_race race="ELYOS">
+				<siege_mod mod="PEACE">
+					<spawn npc_id="259045" respawn_time="180">
+						<spot x="228.438" y="192.986" z="241.468" h="0" static_id="211" />
+					</spawn>
+					<spawn npc_id="259051" respawn_time="180">
+						<spot x="231.438" y="195.986" z="241.468" h="0" />
+					</spawn>
+				</siege_mod>
+			</siege_race>
+		</siege_spawn>
+		<siege_spawn siege_id="4013">
+			<siege_race race="ASMODIANS">
+				<siege_mod mod="PEACE">
+					<spawn npc_id="259082" respawn_time="180">
+						<spot x="473.970" y="536.029" z="220.003" h="0" static_id="247" />
+					</spawn>
+					<spawn npc_id="259092" respawn_time="180">
+						<spot x="476.970" y="539.029" z="220.003" h="0" />
+					</spawn>
+				</siege_mod>
+			</siege_race>
+			<siege_race race="BALAUR">
+				<siege_mod mod="PEACE">
+					<spawn npc_id="259083" respawn_time="180">
+						<spot x="473.973" y="536.028" z="220.003" h="0" static_id="250" />
+					</spawn>
+					<spawn npc_id="259097" respawn_time="180">
+						<spot x="476.973" y="539.028" z="220.003" h="0" />
+					</spawn>
+				</siege_mod>
+			</siege_race>
+			<siege_race race="ELYOS">
+				<siege_mod mod="PEACE">
+					<spawn npc_id="259081" respawn_time="180">
+						<spot x="473.970" y="536.029" z="220.003" h="0" static_id="249" />
+					</spawn>
+					<spawn npc_id="259087" respawn_time="180">
+						<spot x="476.970" y="539.029" z="220.003" h="0" />
+					</spawn>
+				</siege_mod>
+			</siege_race>
+		</siege_spawn>
+	</spawn_map>
+</spawns>

@@ -34,7 +34,7 @@ public class _80330TransformWithTheMagicCane extends AbstractQuestHandler {
 			if (targetId == 801842) {
 				switch (dialogActionId) {
 					case QUEST_SELECT:
-						return sendQuestDialog(env, 1011);
+						return sendQuestDialog(env, 4762);
 					case QUEST_ACCEPT_1:
 					case QUEST_ACCEPT_SIMPLE:
 						return sendQuestStartDialog(env);

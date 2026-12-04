@@ -180,9 +180,9 @@
 	<monster_hunt id="21266" start_npc_ids="799340" start_dialog_id="4762" />
 	<monster_hunt id="21294" start_npc_ids="799444" />
 	<monster_hunt id="21295" start_npc_ids="799444" />
-	<monster_hunt id="21297" start_npc_ids="799340" start_dialog_id="4762" />
-	<monster_hunt id="21299" start_npc_ids="799340" start_dialog_id="4762" />
-	<monster_hunt id="21301" start_npc_ids="799340" start_dialog_id="4762" />
+	<monster_hunt id="21297" start_npc_ids="799340" start_dialog_id="1011" />
+	<monster_hunt id="21299" start_npc_ids="799340" start_dialog_id="1011" />
+	<monster_hunt id="21301" start_npc_ids="799340" start_dialog_id="1011" />
 	<monster_hunt id="21311" start_npc_ids="799354" end_reward="true" />
 	<monster_hunt id="21312" start_npc_ids="799354" end_reward="true" />
 	<monster_hunt id="21313" start_npc_ids="799360" end_reward="true" />

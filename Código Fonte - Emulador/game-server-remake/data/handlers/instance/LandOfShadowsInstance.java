@@ -167,9 +167,17 @@ public class LandOfShadowsInstance extends GeneralInstanceHandler {
 		SkillTemplate forma = forma(player);
 		if (forma != null)
 			player.getEffectController().removeEffect(forma.getSkillId());
+		// Clean any lingering tutorial Phoenix Overcharge Energy / Fire Frenzy stack buffs before leaving
+		for (int stackSkillId = 9185; stackSkillId <= 9190; stackSkillId++) {
+			if (player.getEffectController().hasAbnormalEffect(stackSkillId))
+				player.getEffectController().removeEffect(stackSkillId);
+		}
+		if (player.getTransformModel().isActive())
+			player.endTransformation();
 		InstanceBuff bencao = bencaos.remove(player.getObjectId());
 		if (bencao != null)
 			bencao.endEffect(player);
+		player.getLifeStats().synchronizeWithMaxStats();
 	}
 
 	@Override

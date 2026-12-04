@@ -9,14 +9,12 @@ import java.util.concurrent.ConcurrentHashMap;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.aionemu.commons.utils.Rnd;
 import com.aionemu.gameserver.configs.main.LoggingConfig;
 import com.aionemu.gameserver.configs.main.SiegeConfig;
 import com.aionemu.gameserver.dao.SiegeDAO;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.player.PlayerCommonData;
-import com.aionemu.gameserver.model.gameobjects.siege.SiegeNpc;
 import com.aionemu.gameserver.model.items.ItemId;
 import com.aionemu.gameserver.model.siege.ArtifactLocation;
 import com.aionemu.gameserver.model.siege.FortressLocation;
@@ -24,11 +22,8 @@ import com.aionemu.gameserver.model.siege.SiegeModType;
 import com.aionemu.gameserver.model.siege.SiegeRace;
 import com.aionemu.gameserver.model.team.legion.Legion;
 import com.aionemu.gameserver.model.team.legion.LegionHistoryAction;
-import com.aionemu.gameserver.model.templates.npc.AbyssNpcType;
-import com.aionemu.gameserver.model.templates.npc.NpcRating;
 import com.aionemu.gameserver.model.templates.siegelocation.SiegeLegionReward;
 import com.aionemu.gameserver.model.templates.siegelocation.SiegeMercenaryZone;
-import com.aionemu.gameserver.model.templates.spawns.SpawnTemplate;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.questEngine.QuestEngine;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
@@ -39,9 +34,7 @@ import com.aionemu.gameserver.services.mail.MailFormatter;
 import com.aionemu.gameserver.services.mail.SiegeResult;
 import com.aionemu.gameserver.services.player.PlayerService;
 import com.aionemu.gameserver.skillengine.SkillEngine;
-import com.aionemu.gameserver.spawnengine.SpawnEngine;
 import com.aionemu.gameserver.utils.PacketSendUtility;
-import com.aionemu.gameserver.utils.ThreadPoolManager;
 import com.aionemu.gameserver.world.World;
 
 /**
@@ -78,38 +71,10 @@ public class FortressSiege extends Siege<FortressLocation> {
 		if (getSiegeLocation().getRace() != SiegeRace.BALAUR) {
 			initMercenaryZones();
 			getSiegeLocation().forEachPlayer(p -> getSiegeLocation().checkForBalanceBuff(p, FortressLocation.SiegeBuffAction.ADD));
-			if (getBoss() != null && getBoss().getLevel() == 65) {
-				SiegeRace oppositeRace = getSiegeLocation().getRace() == SiegeRace.ELYOS ? SiegeRace.ASMODIANS : SiegeRace.ELYOS;
-				ThreadPoolManager.getInstance().schedule(() -> spawnFactionTroopAssault(oppositeRace), Rnd.get(600, 1800) * 1000); // Faction Balance NPCs
-			}
 		}
 		// Check for Balaur Assault
 		if (SiegeConfig.BALAUR_AUTO_ASSAULT && getBoss() != null)
 			BalaurAssaultService.getInstance().onSiegeStart(this);
-	}
-
-	/**
-	 * Handles an additional assault of race-specific troops (asmo/ely only), to ensure players rewards
-	 */
-	private void spawnFactionTroopAssault(SiegeRace race) {
-		if (!getSiegeLocation().isVulnerable())
-			return;
-
-		final int worldId = getSiegeLocation().getWorldId();
-		for (SiegeNpc sn : World.getInstance().getLocalSiegeNpcs(getSiegeLocationId())) {
-			if (sn.getAbyssNpcType() == AbyssNpcType.ARTIFACT || sn.getRating() == NpcRating.LEGENDARY
-				|| sn.getSpawn().getSiegeModType() == SiegeModType.ASSAULT || Rnd.chance() < 35)
-				continue;
-			final int amount = Rnd.get(1, 2);
-			for (int i = 0; i < amount; i++) {
-				double angleRadians = Math.toRadians(Rnd.nextFloat(180f));
-				float x1 = (float) (sn.getX() + Math.cos(angleRadians) * Rnd.get(1, 2));
-				float y1 = (float) (sn.getY() + Math.sin(angleRadians) * Rnd.get(1, 2));
-				SpawnTemplate temp = SpawnEngine.newSiegeSpawn(worldId, race == SiegeRace.ELYOS ? Rnd.get(252408, 252412) : Rnd.get(252413, 252417),
-					getSiegeLocationId(), race, SiegeModType.ASSAULT, x1, y1, sn.getZ(), (byte) 0);
-				SpawnEngine.spawnObject(temp, 1);
-			}
-		}
 	}
 
 	private void initMercenaryZones() {
@@ -193,7 +158,9 @@ public class FortressSiege extends Siege<FortressLocation> {
 		applyWorldBuffs(winnerRace, false);
 		// Set new fortress and artifact owner race
 		getSiegeLocation().setRace(winnerRace);
-		getArtifact().setRace(winnerRace);
+		ArtifactLocation fortressArtifact = getArtifact();
+		if (fortressArtifact != null)
+			fortressArtifact.setRace(winnerRace);
 
 		// reset occupy count
 		getSiegeLocation().setOccupiedCount(winnerRace == SiegeRace.BALAUR ? 0 : 1);
@@ -201,11 +168,13 @@ public class FortressSiege extends Siege<FortressLocation> {
 		// If new race is balaur
 		if (SiegeRace.BALAUR == winnerRace) {
 			getSiegeLocation().setLegionId(0);
-			getArtifact().setLegionId(0);
+			if (fortressArtifact != null)
+				fortressArtifact.setLegionId(0);
 		} else {
 			Integer topLegionId = winner.getWinnerLegionId();
 			getSiegeLocation().setLegionId(topLegionId != null ? topLegionId : 0);
-			getArtifact().setLegionId(topLegionId != null ? topLegionId : 0);
+			if (fortressArtifact != null)
+				fortressArtifact.setLegionId(topLegionId != null ? topLegionId : 0);
 		}
 
 		// announce
@@ -262,47 +231,35 @@ public class FortressSiege extends Siege<FortressLocation> {
 	}
 
 	private void applyWorldBuffs(SiegeRace winner, boolean isDefense) {
-		final int skillId;
+		if (winner == SiegeRace.BALAUR)
+			return;
+		// Official Classic 5.0 EU fortress reward/capture buff skills verified in client_skills.xml:
+		final int skillId = switch (getSiegeLocation().getLocationId()) {
+			case 1011 -> 12078; // Abyss_Reward_Divine_G1
+			case 1131 -> 12070; // Abyss_Reward_WeaternCiel_G1
+			case 1132 -> 12071; // Abyss_Reward_EasternCiel_G1
+			case 1141 -> 12072; // Abyss_Reward_SulfurTree_G1
+			case 1211 -> 12073; // Abyss_Reward_AncientRhoo_G1
+			case 1221 -> 12075; // Abyss_Reward_Crotan_G1
+			case 1231 -> 12076; // Abyss_Reward_Dkisas_G1
+			case 1241 -> 12077; // Abyss_Reward_LaMiren_G1
+			case 1251 -> 12074; // Abyss_Reward_Asteria_G1
+			case 2011 -> 12115; // LF4_Taken_NorthernFortress_G1
+			case 2021 -> 12116; // LF4_Taken_SouthernFortress_G1
+			case 3011 -> 12117; // DF4_Taken_NorthernFortress_G1
+			case 3021 -> 12118; // DF4_Taken_SouthernFortress_G1
+			case 4011 -> 12130; // ldf3_01_Reward_BUFF
+			default -> 0;
+		};
+		if (skillId == 0)
+			return;
 
-		switch (getSiegeLocation().getLocationId()) {
-			case 1131:
-				skillId = 12147;
-				break;
-			case 1132:
-				skillId = 12148;
-				break;
-			case 1141:
-				skillId = 12149;
-				break;
-			case 1221:
-				skillId = 12075;
-				break;
-			case 1231:
-				skillId = 12076;
-				break;
-			case 1241:
-				skillId = 12077;
-				break;
-			case 1251:
-				skillId = 12074;
-				break;
-			case 2011:
-				skillId = 12155;
-				break;
-			case 2021:
-				skillId = 12156;
-				break;
-			case 3011:
-				skillId = 12157;
-				break;
-			case 3021:
-				skillId = 12158;
-				break;
-			default:
-				return;
+		var skillTemplate = DataManager.SKILL_DATA.getSkillTemplate(skillId);
+		if (skillTemplate == null) {
+			log.warn("Fortress world buff skill {} missing for fortress {}", skillId, getSiegeLocation().getLocationId());
+			return;
 		}
-
-		String skillL10n = DataManager.SKILL_DATA.getSkillTemplate(skillId).getL10n();
+		String skillL10n = skillTemplate.getL10n();
 		SM_SYSTEM_MESSAGE notification = isDefense
 			? SM_SYSTEM_MESSAGE.STR_CASTLE_DEFENCE_WIN_BUFF_ON(winner.getL10n(), getSiegeLocation().getTemplate().getL10n(), skillL10n)
 			: SM_SYSTEM_MESSAGE.STR_CASTLE_WIN_BUFF_ON(winner.getL10n(), getSiegeLocation().getTemplate().getL10n(), skillL10n);
