@@ -32,8 +32,14 @@ public class SkillLearnService {
 	}
 
 	public static void onLearnSkill(Player player, int skillId, int skillLevel, boolean isNew, boolean notify) {
+		if (player == null || player.getSkillList() == null) {
+			return;
+		}
 		PlayerSkillEntry skill = player.getSkillList().getSkillEntry(skillId);
-		if (skill.isProfessionSkill())
+		if (skill == null) {
+			return;
+		}
+		if (skill.isProfessionSkill() && player.isSpawned() && player.getKnownList() != null)
 			switch (skillLevel) {
 				case 1, 100, 200, 300, 400, 450, 500 -> {
 					if (skillLevel != 1 || skill.isCraftingSkill()) // exclude lvl 1 tapping skills
@@ -44,7 +50,7 @@ public class SkillLearnService {
 			if (notify && player.isSpawned())
 				sendPacket(player, skill, isNew);
 			SkillTemplate skillTemplate = DataManager.SKILL_DATA.getSkillTemplate(skillId);
-			if (skillTemplate.isPassive()) {
+			if (skillTemplate != null && skillTemplate.isPassive()) {
 				try {
 					SkillEngine.getInstance().applyEffectDirectly(skillTemplate, skillLevel, player, player);
 				} catch (RuntimeException e) {
@@ -55,7 +61,7 @@ public class SkillLearnService {
 			if (skill.isProfessionSkill() && (skill.getSkillLevel() == 399 || skill.getSkillLevel() == 499))
 				player.getController().updateNearbyQuests();
 		}
-		if (skill.isCraftingSkill() || skill.isMorphSkill())
+		if (player.getRecipeList() != null && (skill.isCraftingSkill() || skill.isMorphSkill()))
 			RecipeService.autoLearnRecipes(player, skillId, skillLevel);
 		if (skillId == 3858) {
 			removeSkill(player, 182);
@@ -169,10 +175,15 @@ public class SkillLearnService {
 	}
 
 	public static boolean removeSkill(Player player, int skillId) {
+		if (player == null || player.getSkillList() == null) {
+			return false;
+		}
 		PlayerSkillEntry skill = player.getSkillList().getSkillEntry(skillId);
 		if (skill != null) {
 			SkillTemplate skillTemplate = DataManager.SKILL_DATA.getSkillTemplate(skillId);
-			if (skillTemplate.isPassive() || skillTemplate.isToggle() || skillTemplate.isDeityAvatar() || skillTemplate.getStack().startsWith("WS_"))
+			if (player.getEffectController() != null && skillTemplate != null
+				&& (skillTemplate.isPassive() || skillTemplate.isToggle() || skillTemplate.isDeityAvatar()
+					|| (skillTemplate.getStack() != null && skillTemplate.getStack().startsWith("WS_"))))
 				player.getEffectController().removeEffect(skillId);
 			player.getSkillList().removeSkill(skillId);
 			PacketSendUtility.sendPacket(player, new SM_SKILL_REMOVE(skill));

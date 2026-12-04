@@ -39,6 +39,9 @@ public class CM_CREATE_CHARACTER extends AbstractCharacterEditPacket {
 	@Override
 	protected void runImpl() {
 		Account account = getConnection().getAccount();
+		if (account == null) {
+			return;
+		}
 
 		if (type == 1) { // flag to enter char creation screen
 			sendPacket(new SM_CREATE_CHARACTER(null, SM_CREATE_CHARACTER.RESPONSE_OPEN_CREATION_WINDOW));
@@ -69,8 +72,10 @@ public class CM_CREATE_CHARACTER extends AbstractCharacterEditPacket {
 			sendPacket(new SM_CREATE_CHARACTER(null, SM_CREATE_CHARACTER.RESPONSE_DB_ERROR));
 			IDFactory.getInstance().releaseId(playerCommonData.getPlayerObjId());
 		} else {
+			accPlData.setPlayerSettings(player.getPlayerSettings());
 			accPlData.setVisibleItems(player.getEquipment().getEquippedForAppearance());
 			account.addPlayerAccountData(accPlData);
+			AccountService.invalidateCache(account.getId());
 			try {
 				long initQuna = com.aionemu.gameserver.dataholders.DataManager.PLAYER_INITIAL_DATA.getInitialQuna();
 				if (initQuna > 0) {
@@ -84,7 +89,7 @@ public class CM_CREATE_CHARACTER extends AbstractCharacterEditPacket {
 
 	private int validateBasicInfo(Account account) {
 		int maxCharCount = GSConfig.CHARACTER_LIMIT_COUNT;
-		if (account.size() > maxCharCount)
+		if (account.size() >= maxCharCount)
 			return SM_CREATE_CHARACTER.RESPONSE_SERVER_LIMIT_EXCEEDED;
 		if (playerClass == null) // should never happen (only with type == 1 to enter char creation screen, where we won't reach this validation)
 			return SM_CREATE_CHARACTER.FAILED_TO_CREATE_THE_CHARACTER;

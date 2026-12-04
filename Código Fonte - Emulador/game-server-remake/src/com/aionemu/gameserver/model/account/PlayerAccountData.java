@@ -76,6 +76,9 @@ public class PlayerAccountData {
 	 */
 	public void setDeletionDate(Timestamp deletionDate) {
 		this.deletionDate = deletionDate;
+		if (playerCommonData != null) {
+			playerCommonData.setDeletionDate(deletionDate);
+		}
 	}
 
 	/**
@@ -121,6 +124,9 @@ public class PlayerAccountData {
 
 	public void setCreationDate(Timestamp creationDate) {
 		this.creationDate = creationDate;
+		if (playerCommonData != null) {
+			playerCommonData.setCreationDate(creationDate);
+		}
 	}
 
 	public List<VisibleItem> getVisibleItems() {

@@ -35,6 +35,14 @@ public class RecipeList {
 		return false;
 	}
 
+	/**
+	 * Adds a recipe only in memory (used during character creation before the {@code players} row exists in DB;
+	 * persisted afterwards by {@link PlayerRecipesDAO#storeRecipes(Player)}).
+	 */
+	public boolean addRecipeInMemory(int recipeId) {
+		return recipeList.add(recipeId);
+	}
+
 	public boolean deleteRecipe(Player player, int recipeId) {
 		if (recipeList.contains(recipeId) && PlayerRecipesDAO.delRecipe(player.getObjectId(), recipeId)) {
 			recipeList.remove(recipeId);

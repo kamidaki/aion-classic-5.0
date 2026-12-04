@@ -100,6 +100,15 @@ public class AionConnection extends AConnection<AionServerPacket> {
 	private volatile boolean webPortClient = false;
 	private volatile String clientLanguage = "ENG";
 	private volatile boolean disconnected = false;
+	private volatile int lastPlayOk2 = 0;
+
+	public int getLastPlayOk2() {
+		return lastPlayOk2;
+	}
+
+	public void setLastPlayOk2(int lastPlayOk2) {
+		this.lastPlayOk2 = lastPlayOk2;
+	}
 
 	public boolean isClientConnected() {
 		return !disconnected;

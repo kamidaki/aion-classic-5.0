@@ -110,6 +110,11 @@ public final class PlayerEnterWorldService {
 			client.sendPacket(new SM_ENTER_WORLD_CHECK(Msg.CONNECTION_ERROR));
 			return;
 		}
+		if (playerAccData.getDeletionDate() != null) {
+			log.info("[ENTER_WORLD] Entrada bloqueada para personagem {} marcado para delecao.", objectId);
+			client.sendPacket(new SM_ENTER_WORLD_CHECK(Msg.CONNECTION_ERROR));
+			return;
+		}
 
 		Timestamp lastOnline = playerAccData.getPlayerCommonData().getLastOnline();
 		if (lastOnline != null && account.getAccessLevel() < AdminConfig.GM_PANEL) {
@@ -135,6 +140,11 @@ public final class PlayerEnterWorldService {
 		}
 		PlayerAccountData playerAccData = account.getPlayerAccountData(objectId);
 		if (playerAccData == null || playerAccData.getPlayerCommonData() == null) {
+			client.sendPacket(new SM_ENTER_WORLD_CHECK(Msg.CONNECTION_ERROR));
+			return;
+		}
+		if (playerAccData.getDeletionDate() != null) {
+			log.info("[ENTER_WORLD] Entrada bloqueada para personagem {} marcado para delecao.", objectId);
 			client.sendPacket(new SM_ENTER_WORLD_CHECK(Msg.CONNECTION_ERROR));
 			return;
 		}

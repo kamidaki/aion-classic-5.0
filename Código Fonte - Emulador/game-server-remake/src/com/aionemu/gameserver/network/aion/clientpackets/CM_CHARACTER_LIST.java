@@ -30,6 +30,7 @@ public class CM_CHARACTER_LIST extends AionClientPacket {
 
 	@Override
 	protected void runImpl() {
+		getConnection().setLastPlayOk2(playOk2);
 		// INFO: e o que mostra se o cliente voltou a pedir a lista depois da tela de edicao
 		log.info("[CHARACTER_LIST] Pedido da conta {}", getConnection().getAccount() != null ? getConnection().getAccount().getId() : "null");
 		boolean isGM = getConnection().getAccount() != null && getConnection().getAccount().getAccessLevel() >= AdminConfig.GM_PANEL;

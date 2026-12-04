@@ -2,11 +2,14 @@ package com.aionemu.gameserver.services.player;
 
 import java.sql.Timestamp;
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ScheduledFuture;
 
 import com.aionemu.gameserver.configs.main.CustomConfig;
 import com.aionemu.gameserver.configs.main.EventsConfig;
 import com.aionemu.gameserver.configs.main.NameConfig;
-import java.util.concurrent.CompletableFuture;
 import com.aionemu.gameserver.controllers.FlyController;
 import com.aionemu.gameserver.controllers.effect.PlayerEffectController;
 import com.aionemu.gameserver.dao.*;
@@ -23,6 +26,7 @@ import com.aionemu.gameserver.model.gameobjects.Persistable.PersistentState;
 import com.aionemu.gameserver.model.gameobjects.player.Mailbox;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.player.PlayerCommonData;
+import com.aionemu.gameserver.model.gameobjects.player.RecipeList;
 import com.aionemu.gameserver.model.items.ItemSlot;
 import com.aionemu.gameserver.model.items.storage.Storage;
 import com.aionemu.gameserver.model.skill.PlayerSkillList;
@@ -32,7 +36,7 @@ import com.aionemu.gameserver.model.templates.item.ItemTemplate;
 import com.aionemu.gameserver.model.templates.item.actions.EmotionLearnAction;
 import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.AionConnection.State;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_DELETE_CHARACTER;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_CHARACTER_LIST;
 import com.aionemu.gameserver.services.AccountService;
 import com.aionemu.gameserver.services.BrokerService;
 import com.aionemu.gameserver.services.globaltrade.GlobalTradeService;
@@ -50,6 +54,7 @@ import com.aionemu.gameserver.world.knownlist.KnownList;
 public class PlayerService {
 
 	private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(PlayerService.class);
+	private static final Map<Integer, ScheduledFuture<?>> scheduledDeletions = new ConcurrentHashMap<>();
 
 	/**
 	 * @return True if the character name is taken (currently used by another character or the character with this name was recently renamed).
@@ -75,6 +80,7 @@ public class PlayerService {
 		}
 		var fAppearance = CompletableFuture.supplyAsync(() -> PlayerAppearanceDAO.store(player));
 		var fSkills = CompletableFuture.supplyAsync(() -> PlayerSkillListDAO.storeSkills(player));
+		var fRecipes = CompletableFuture.supplyAsync(() -> PlayerRecipesDAO.storeRecipes(player));
 		var fInventory = CompletableFuture.supplyAsync(() -> InventoryDAO.store(player));
 		var fSettings = CompletableFuture.runAsync(() -> {
 			if (player.getPlayerSettings() != null) {
@@ -83,7 +89,7 @@ public class PlayerService {
 		});
 
 		try {
-			boolean success = fAppearance.get() && fSkills.get() && fInventory.get();
+			boolean success = fAppearance.get() && fSkills.get() && fRecipes.get() && fInventory.get();
 			fSettings.get();
 			if (!success) {
 				deletePlayerFromDB(player.getObjectId());
@@ -273,7 +279,8 @@ public class PlayerService {
 
 		Player newPlayer = new Player(playerAccountData, account);
 
-		// Starting skills
+		// Starting skills & auto-learned recipes (RecipeList must be initialized BEFORE learnNewSkills so Lv 1 Morph Substances 40009 can record auto-learned recipes in memory)
+		newPlayer.setRecipeList(new RecipeList());
 		newPlayer.setSkillList(new PlayerSkillList());
 		SkillLearnService.learnNewSkills(newPlayer, 1, newPlayer.getLevel());
 
@@ -282,6 +289,9 @@ public class PlayerService {
 		if (playerCreationData != null) { // player transfer
 			List<ItemType> items = playerCreationData.getItems();
 			for (ItemType itemType : items) {
+				if (itemType == null || itemType.getTemplate() == null) {
+					continue;
+				}
 				int itemId = itemType.getTemplate().getTemplateId();
 				Item item = ItemFactory.newItem(itemId, itemType.getCount());
 				if (item == null) {
@@ -348,11 +358,16 @@ public class PlayerService {
 	 * @return True if deletion was successful canceled.
 	 */
 	public static boolean cancelPlayerDeletion(PlayerAccountData accData) {
+		if (accData == null) {
+			return false;
+		}
 		if (accData.getDeletionDate() == null) {
+			cancelScheduledDeletion(accData.getPlayerCommonData().getPlayerObjId());
 			return true;
 		}
 
 		if (accData.getDeletionDate().getTime() > System.currentTimeMillis()) {
+			cancelScheduledDeletion(accData.getPlayerCommonData().getPlayerObjId());
 			accData.setDeletionDate(null);
 			storeDeletionTime(accData);
 			return true;
@@ -381,20 +396,33 @@ public class PlayerService {
 			return true;
 		}
 
-		accData.setDeletionDate(new Timestamp(System.currentTimeMillis() + CustomConfig.CHARACTER_DELETION_TIME_MINUTES * 60 * 1000L));
+		// Align deletion timestamp to exact whole seconds so deletionTimeInSeconds * 1000L == deletionDate.getTime()
+		// and client countdown expiry in Game.dll (0x180648B71..0x180648BC9) stays strictly synchronized with the server.
+		long targetEpochSec = (System.currentTimeMillis() / 1000L) + CustomConfig.CHARACTER_DELETION_TIME_MINUTES * 60L;
+		accData.setDeletionDate(new Timestamp(targetEpochSec * 1000L));
 		storeDeletionTime(accData);
 		return false;
 	}
 
+	public static void cancelScheduledDeletion(int chaOid) {
+		ScheduledFuture<?> existing = scheduledDeletions.remove(chaOid);
+		if (existing != null) {
+			existing.cancel(false);
+		}
+	}
+
 	/**
 	 * Schedules character deletion in real time while player is in character selection (AUTHED state).
-	 * Automatically deletes from DB and notifies client via SM_DELETE_CHARACTER(chaOid, 0) upon expiry.
+	 * Automatically deletes from DB and pushes refreshed {@link SM_CHARACTER_LIST} packets upon expiry
+	 * so Game.dll removes the character visually and selects a valid (non-deleting) character.
 	 */
 	public static void scheduleCharacterDeletion(AionConnection conn, int chaOid, long deletionTimeMs) {
-		long delayMs = Math.max(0, deletionTimeMs - System.currentTimeMillis());
-		ThreadPoolManager.getInstance().schedule(() -> {
+		cancelScheduledDeletion(chaOid);
+		long delayMs = Math.max(0L, deletionTimeMs - System.currentTimeMillis());
+		ScheduledFuture<?> future = ThreadPoolManager.getInstance().schedule(() -> {
 			try {
-				if (conn == null || conn.getState() != State.AUTHED) {
+				scheduledDeletions.remove(chaOid);
+				if (conn == null || !conn.isClientConnected() || conn.getState() != State.AUTHED) {
 					return;
 				}
 				Account acc = conn.getAccount();
@@ -406,13 +434,17 @@ public class PlayerService {
 					deletePlayerFromDB(chaOid);
 					acc.removePlayerAccountData(chaOid);
 					AccountService.invalidateCache(acc.getId());
-					conn.sendPacket(new SM_DELETE_CHARACTER(chaOid, 0));
+					// Game.dll S_DELETE_CHARACTER (0x1808C0430) only sets deletionTime and never removes a character
+					// from charList; S_CHARACTER_LIST (type 0 + type 2) clears charList, rebuilds 3D models,
+					// and selects index 0 (guaranteed valid non-deleting via Account.getSortedAccountsList()).
+					SM_CHARACTER_LIST.of(acc, conn.getLastPlayOk2()).forEach(conn::sendPacket);
 					log.info("CM_DELETE_CHARACTER: Tempo expirado. O personagem {} foi deletado automaticamente.", chaOid);
 				}
 			} catch (Exception e) {
 				log.error("Erro ao processar delecao automatica de personagem " + chaOid, e);
 			}
 		}, delayMs);
+		scheduledDeletions.put(chaOid, future);
 	}
 
 	/**
@@ -426,6 +458,7 @@ public class PlayerService {
 	}
 
 	public static void deletePlayerFromDB(int playerId, boolean notifyServices) {
+		cancelScheduledDeletion(playerId);
 		InventoryDAO.deletePlayerOrLegionItems(playerId);
 		PlayerDAO.deletePlayer(playerId);
 		if (notifyServices) {
