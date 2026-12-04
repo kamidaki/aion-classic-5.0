@@ -3783,4 +3783,62 @@
             <point x="1310.3324" y="1533.7072"/>
         </points>
     </zone>
+	<!-- Official Classic 5.0 FORT & ARTIFACT Siege Zones from client_world -->
+	<zone mapid="220070000" name="ABYSS_CASTLE_AREA_3021_220070000" siege_id="3021" area_type="POLYGON" zone_type="FORT" flags="55">
+		<points bottom="307.2534" top="427.2534">
+			<point x="1733.2366" y="1031.4283" />
+			<point x="1738.6781" y="1191.9775" />
+			<point x="1851.9716" y="1254.6195" />
+			<point x="1855.5518" y="1277.8215" />
+			<point x="1905.7743" y="1277.8058" />
+			<point x="1906.1759" y="1251.0059" />
+			<point x="1977.8805" y="1224.1185" />
+			<point x="1995.3188" y="1187.3137" />
+			<point x="1989.1562" y="1039.6162" />
+			<point x="1962.8938" y="975.5447" />
+			<point x="1853.3682" y="951.9162" />
+		</points>
+	</zone>
+	<zone mapid="220070000" name="ABYSS_CASTLE_AREA_3011_220070000" siege_id="3011" area_type="POLYGON" zone_type="FORT" flags="55">
+		<points bottom="264.8648" top="464.8648">
+			<point x="1077.6172" y="799.8082" />
+			<point x="1078.1265" y="922.3754" />
+			<point x="1102.0800" y="998.4066" />
+			<point x="1170.0697" y="1026.7017" />
+			<point x="1230.6577" y="1027.9714" />
+			<point x="1319.9299" y="968.6683" />
+			<point x="1338.4558" y="910.7385" />
+			<point x="1325.3983" y="783.9648" />
+			<point x="1198.2113" y="705.2347" />
+			<point x="1114.0632" y="727.0320" />
+		</points>
+	</zone>
+	<zone mapid="220070000" name="ARTIFACT_RESULT_AREA_30211_220070000" siege_id="3021 3022 3023" area_type="POLYGON" zone_type="ARTIFACT" flags="55">
+		<points bottom="306.2785" top="456.2785">
+			<point x="1858.1682" y="958.3181" />
+			<point x="1740.0735" y="1038.4320" />
+			<point x="1741.2758" y="1187.5868" />
+			<point x="1749.9739" y="1294.3710" />
+			<point x="1817.5820" y="1320.5112" />
+			<point x="1919.2272" y="1322.0675" />
+			<point x="1970.2993" y="1294.5486" />
+			<point x="1998.9666" y="1260.6482" />
+			<point x="1999.0355" y="1171.7108" />
+			<point x="1986.0023" y="1015.9589" />
+		</points>
+	</zone>
+	<zone mapid="220070000" name="ARTIFACT_RESULT_AREA_30111_220070000" siege_id="3011 3012 3013" area_type="POLYGON" zone_type="ARTIFACT" flags="55">
+		<points bottom="252.3610" top="402.3610">
+			<point x="1203.4072" y="714.7415" />
+			<point x="1100.3274" y="748.9828" />
+			<point x="1083.7935" y="806.4941" />
+			<point x="1087.2111" y="914.9867" />
+			<point x="1055.3804" y="1040.1119" />
+			<point x="1073.4548" y="1090.1775" />
+			<point x="1309.4045" y="1094.5121" />
+			<point x="1339.0973" y="984.5308" />
+			<point x="1330.4531" y="905.0153" />
+			<point x="1323.4962" y="800.9567" />
+		</points>
+	</zone>
 </zones>

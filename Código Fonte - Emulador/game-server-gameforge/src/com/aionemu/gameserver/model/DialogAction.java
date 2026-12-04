@@ -46,8 +46,12 @@ public final class DialogAction {
 	public static final int OPEN_VENDOR = 33;
 	public static final int RESURRECT_BIND = 34;
 	public static final int RECOVERY = 35;
-	/** Classic 5.0: cura de alma que também restaura HP e MP (pergunta 909382, STR_ASK_RECOVER_EXPERIENCE2); nas capturas custa o da 35 mais uma base */
+	/** Classic 5.0: cura de alma que também restaura HP e MP (HACTION_RECOVERY2, pergunta 909382, STR_ASK_RECOVER_EXPERIENCE2) */
 	public static final int RECOVERY_WITH_HEAL = 128;
+	/** Classic 5.0: verificação remota de item de quest (HACTION_CHECK_USER_HAS_QUEST_ITEM_REMOTE) */
+	public static final int CHECK_USER_HAS_QUEST_ITEM_REMOTE = 129;
+	/** Classic 5.0: cura de alma gratuita que também restaura HP e MP (HACTION_RECOVERY2_FREE, pergunta 909383, STR_ASK_RECOVER_EXPERIENCE3) */
+	public static final int RECOVERY_WITH_HEAL_FREE = 130;
 	public static final int ENTER_PVP = 36;
 	public static final int LEAVE_PVP = 37;
 	public static final int OPEN_POSTBOX = 38;
@@ -91,11 +95,16 @@ public final class DialogAction {
 	public static final int CHARGE_ITEM_MULTI = 76;
 	public static final int INSTANCE_PARTY_MATCH = 77;
 	public static final int TRADE_IN = 78;
-	public static final int GIVEUP_CRAFT_EXPERT = 79;
-	public static final int GIVEUP_CRAFT_MASTER = 80;
-	public static final int HOUSING_BUDDY_LIST = 81;
-	public static final int HOUSING_RANDOM_TELEPORT = 82;
-	public static final int HOUSING_PERSONAL_INS_TELEPORT = 83;
+	/** Classic 5.0 (hyperlinks.xml + Game.dll 0xC480E8): Purificação de Slayer Points ("Resolution", Jucleas/Balder) */
+	public static final int PURIFY = 79;
+	/** Classic 5.0 (hyperlinks.xml + Game.dll 0xC48100): Recrutamento de Instância (era 105 no Retail 4.8) */
+	public static final int OPEN_INSTANCE_RECRUIT = 80;
+	/** Classic 5.0 (hyperlinks.xml + Game.dll 0xC480B8): Renunciar status Expert de Craft (era 79 no Retail 4.8) */
+	public static final int GIVEUP_CRAFT_EXPERT = 81;
+	/** Classic 5.0 (hyperlinks.xml + Game.dll 0xC480D0): Renunciar status Master de Craft (era 80 no Retail 4.8) */
+	public static final int GIVEUP_CRAFT_MASTER = 82;
+	/** Classic 5.0 (hyperlinks.xml + Game.dll 0xC48130): Purificação de Pontos Eltar ("Eltar Purification", Jucleas/Balder) */
+	public static final int ALTER_PURIFY = 83;
 	public static final int HOUSING_PERSONAL_AUCTION = 84;
 	public static final int HOUSING_PAY_RENT = 85;
 	public static final int HOUSING_KICK = 86;
@@ -118,7 +127,7 @@ public final class DialogAction {
 	// 103 na 4.8; o cliente 5.0 abre a lista de compra do NPC com 10256 (Frigga 799949 -> S_STORE_PURCHASE_INFO na captura oficial)
 	public static final int TRADE_SELL_LIST = 10256;
 	public static final int TELEPORT_SIMPLE = 104;
-	public static final int OPEN_INSTANCE_RECRUIT = 105;
+	// 105 era OPEN_INSTANCE_RECRUIT no Retail 4.8 (no Classic 5.0 é 80)
 	public static final int MOVE_ITEM_SKIN = 106;
 	public static final int TRADE_IN_UPGRADE = 107;
 	public static final int SELECTED_QUEST_AUTO_REWARD = 108;
@@ -149,7 +158,8 @@ public final class DialogAction {
 	public static final int ASK_QUEST_ACCEPT = 1007;
 	public static final int FINISH_DIALOG = 1008;
 	public static final int SELECT_QUEST_REWARD = 1009;
-	// 1010 doesn't exist
+	/** Classic 5.0 (hyperlinks.xml): Seleção de recompensa remota (HACTION_SELECT_QUEST_REWARD_REMOTE) */
+	public static final int SELECT_QUEST_REWARD_REMOTE = 1010;
 	public static final int SELECT1 = 1011;
 	public static final int SELECT1_1 = 1012;
 	public static final int SELECT1_1_1 = 1013;

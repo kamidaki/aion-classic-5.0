@@ -225,7 +225,18 @@ public abstract class CampaignQuestHandler extends AbstractQuestHandler {
 		rewardFromPage = page(selectN);
 	}
 
-	private static int page(int selectN) {
+	/**
+	 * Converte o índice {@code selectN} (1..15) no ID oficial de {@code htmlpages.xml} do cliente Classic 5.0:
+	 * <ul>
+	 *   <li>{@code select1..select10}: {@code 1011 + (selectN - 1) * 341} (1011..4080);</li>
+	 *   <li>{@code select11..select15}: {@code 6500 + (selectN - 11) * 341} (6500, 6841, 7182, 7523, 7864) —
+	 *       pois a faixa 4421..6499 é reservada a {@code select_none} e páginas especiais.</li>
+	 * </ul>
+	 */
+	public static int page(int selectN) {
+		if (selectN >= 11) {
+			return 6500 + (selectN - 11) * PAGE_BLOCK;
+		}
 		return 1011 + (selectN - 1) * PAGE_BLOCK;
 	}
 

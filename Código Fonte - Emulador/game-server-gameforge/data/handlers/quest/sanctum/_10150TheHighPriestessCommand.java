@@ -42,7 +42,7 @@ public class _10150TheHighPriestessCommand extends AbstractQuestHandler {
 
 		if (qs.getStatus() == QuestStatus.START) {
 			if (dialogActionId == QUEST_SELECT) {
-				return sendQuestDialog(env, 1011);
+				return sendQuestDialog(env, 1352);
 			}
 			if (dialogActionId == SET_SUCCEED) {
 				qs.setStatus(QuestStatus.REWARD);

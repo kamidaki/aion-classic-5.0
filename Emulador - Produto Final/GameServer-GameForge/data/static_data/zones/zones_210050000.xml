@@ -4086,4 +4086,68 @@
             <point x="1618.8363" y="962.5857"/>
         </points>
     </zone>
+	<!-- Official Classic 5.0 FORT & ARTIFACT Siege Zones from client_world -->
+	<zone mapid="210050000" name="ABYSS_CASTLE_AREA_2011_210050000" siege_id="2011" area_type="POLYGON" zone_type="FORT" flags="55">
+		<points bottom="268.3905" top="418.3905">
+			<point x="1657.8690" y="2043.5649" />
+			<point x="1684.8840" y="2036.0708" />
+			<point x="1728.2899" y="2027.7791" />
+			<point x="1767.7334" y="2028.0455" />
+			<point x="1797.4248" y="2033.6124" />
+			<point x="1824.1481" y="2050.2864" />
+			<point x="1860.8010" y="2100.3184" />
+			<point x="1877.1542" y="2144.6125" />
+			<point x="1891.2626" y="2215.1099" />
+			<point x="1802.8530" y="2366.8770" />
+			<point x="1623.1838" y="2281.8186" />
+			<point x="1607.1591" y="2190.6501" />
+			<point x="1620.2245" y="2098.7625" />
+		</points>
+	</zone>
+	<zone mapid="210050000" name="ABYSS_CASTLE_AREA_2021_210050000" siege_id="2021" area_type="POLYGON" zone_type="FORT" flags="55">
+		<points bottom="299.6483" top="379.6483">
+			<point x="736.8055" y="1885.9633" />
+			<point x="743.9457" y="1838.8848" />
+			<point x="789.8403" y="1784.0238" />
+			<point x="809.9607" y="1774.4740" />
+			<point x="876.0944" y="1778.4288" />
+			<point x="913.1543" y="1815.2098" />
+			<point x="938.5024" y="1867.3773" />
+			<point x="963.6984" y="1957.4031" />
+			<point x="952.6229" y="2021.2411" />
+			<point x="876.1232" y="2057.6326" />
+			<point x="818.7708" y="2028.1112" />
+			<point x="746.7958" y="1986.4537" />
+			<point x="729.3115" y="1925.3813" />
+		</points>
+	</zone>
+	<zone mapid="210050000" name="ARTIFACT_RESULT_AREA_20111_210050000" siege_id="2011 2012 2013" area_type="POLYGON" zone_type="ARTIFACT" flags="55">
+		<points bottom="272.2430" top="422.2430">
+			<point x="1608.5446" y="2065.0930" />
+			<point x="1589.7120" y="2157.1909" />
+			<point x="1586.8534" y="2260.1396" />
+			<point x="1818.2383" y="2392.6643" />
+			<point x="1914.2897" y="2261.0071" />
+			<point x="1926.8693" y="2137.6050" />
+			<point x="1909.8606" y="2018.2526" />
+			<point x="1792.8650" y="1960.5444" />
+			<point x="1645.7605" y="1995.2394" />
+		</points>
+	</zone>
+	<zone mapid="210050000" name="ARTIFACT_RESULT_AREA_20211_210050000" siege_id="2021 2022 2023" area_type="POLYGON" zone_type="ARTIFACT" flags="55">
+		<points bottom="304.4354" top="454.4354">
+			<point x="715.1951" y="1824.2286" />
+			<point x="745.0787" y="1782.0917" />
+			<point x="788.1564" y="1761.1362" />
+			<point x="840.2402" y="1749.1456" />
+			<point x="913.4753" y="1771.6930" />
+			<point x="945.0067" y="1803.3696" />
+			<point x="965.5781" y="1846.8269" />
+			<point x="986.9757" y="1977.2323" />
+			<point x="851.7310" y="2040.7838" />
+			<point x="749.0390" y="1999.6843" />
+			<point x="721.5658" y="1962.6761" />
+			<point x="708.0988" y="1890.2775" />
+		</points>
+	</zone>
 </zones>

@@ -113,7 +113,7 @@ public class _1205ANewSkill extends AbstractQuestHandler {
 			case 801210:
 				if (playerClass == PlayerClass.ENGINEER) {
 					if (env.getDialogActionId() == USE_OBJECT)
-						return sendQuestDialog(env, 2375);
+						return sendQuestDialog(env, 1011);
 					else
 						return sendQuestEndDialog(env);
 				}

@@ -154,14 +154,14 @@ public class _1007ACeremonyinSanctum extends AbstractQuestHandler {
 			} else if (targetId == 801212 && var == 50) {
 				switch (env.getDialogActionId()) {
 					case USE_OBJECT:
-						return sendQuestDialog(env, 3398);
+						return sendQuestDialog(env, 2034);
 					default:
 						return sendQuestEndDialog(env);
 				}
 			} else if (targetId == 801213 && var == 60) {
 				switch (env.getDialogActionId()) {
 					case USE_OBJECT:
-						return sendQuestDialog(env, 3739);
+						return sendQuestDialog(env, 2034);
 					default:
 						return sendQuestEndDialog(env);
 				}

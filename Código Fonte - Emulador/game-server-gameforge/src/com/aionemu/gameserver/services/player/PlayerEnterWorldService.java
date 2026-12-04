@@ -302,6 +302,7 @@ public final class PlayerEnterWorldService {
 			MorosService.onEnterWorld(player); // S 0x169, logo depois do 0x14D como na captura
 			com.aionemu.gameserver.services.LoginEventService.getInstance().onEnterWorld(player); // S 0x01AA (S_LOGIN_EVENT_INFO)
 			com.lostacademy.lostsocket.secure.SecureAreaService.getInstance().onEnterWorld(player); // S 0x16B (SM_ALTER_INFO)
+			SlayerService.getInstance().onEnterWorld(player); // S 0x0053 (SM_CONQUEROR_PROTECTOR / Slayer rank)
 			PlayerWardrobeService.getInstance().onEnterWorldHairstyle(player); // S 0x177, lista de cabelo do Wardrobe
 			client.sendPacket(new SM_AVATAR_PRESENCE_INIT(player.getObjectId()));
 			client.sendPacket(new SM_AVATAR_PRESENCE_SYNC(player.getObjectId()));
@@ -360,8 +361,12 @@ public final class PlayerEnterWorldService {
 			QunaService.onEnterWorld(player); // S 0x11B com o saldo da conta; o oficial não manda no login (lê do STS)
 
 			// 13. Quests: listas primeiro e depois o ADD das que entram agora, na ordem da captura subida-1-60 (908.42 s: listas;
-			// 911.67 s: S_QUEST ADD 20153)
-			boolean newCharacter = player.getQuestStateList().getAllQuestState().isEmpty();
+			// 911.67 s: S_QUEST ADD 20153). Classic 5.0: auto-completa apenas Ascend (1010/2010) antes das listas.
+			int ascendQuestId = player.getRace() == com.aionemu.gameserver.model.Race.ELYOS ? 1010 : 2010;
+			var initialQuests = player.getQuestStateList().getAllQuestState();
+			boolean newCharacter = initialQuests.isEmpty()
+				|| (initialQuests.size() == 1 && player.getQuestStateList().hasQuest(ascendQuestId));
+			com.aionemu.gameserver.services.ClassChangeService.ensureClassic50AscensionCompleted(player, false);
 			QuestEngine.getInstance().sendCompletedQuests(player);
 			client.sendPacket(new SM_QUEST_LIST(player.getQuestStateList().getUncompletedQuests()));
 			QuestEngine.getInstance().onLevelChanged(player, !newCharacter);

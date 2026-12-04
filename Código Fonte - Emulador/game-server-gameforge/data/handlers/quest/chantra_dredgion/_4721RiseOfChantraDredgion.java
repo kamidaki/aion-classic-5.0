@@ -49,7 +49,7 @@ public class _4721RiseOfChantraDredgion extends AbstractQuestHandler {
 				switch (dialogActionId) {
 					case QUEST_SELECT:
 						if (var == 0) {
-							return sendQuestDialog(env, 1011);
+							return sendQuestDialog(env, 4762);
 						}
 						return false;
 					case SETPRO1:

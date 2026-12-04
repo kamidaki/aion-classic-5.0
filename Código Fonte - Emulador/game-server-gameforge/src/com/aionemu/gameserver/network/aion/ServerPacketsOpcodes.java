@@ -255,7 +255,6 @@ public class ServerPacketsOpcodes {
 		addPacketOpcode(290, SM_USER_CLASSIC_WARDROBE_LOAD.class); // [S_USER_CLASSIC_WARDROBE_LOAD] (0x122): 58 de 58 logins; 0x123 na lista 2.4
 		addPacketOpcode(291, SM_USER_CLASSIC_WARDROBE_INFO_UPDATED.class); // [S_USER_CLASSIC_WARDROBE_INFO_UPDATED] (0x123): sem captura; 0x124 na 2.4
 		addPacketOpcode(292, SM_USER_CLASSIC_WARDROBE_DATA_UPDATED.class); // [S_USER_CLASSIC_WARDROBE_DATA_UPDATED] (0x124): 5 de 5; 0x125 na 2.4
-		addPacketOpcode(293, SM_AFTER_SIEGE_LOCINFO_475.class); // [S_ABYSS_INFO_GAB1_SPEC]
 		addPacketOpcode(296, SM_CHANNEL_CHATTING_PERMISSION.class); // [S_CHANNEL_CHATTING_PERMISSION] (0x128, tabela do Game.dll; estava com o SM_BIND_POINT_TELEPORT)
 		// 298 was SM_UPGRADE_ARCADE (removed - retail 4.8)
 		// 299 SM_ATREIAN_PASSPORT removed: 4.8 retail residue not present in Classic 5.0

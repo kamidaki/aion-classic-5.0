@@ -42,7 +42,7 @@ public class _80295DurableDaevanionWeapon extends AbstractQuestHandler {
 					if (plate != 5 && chain != 5 && leather != 5 && cloth != 5 && gunner != 5)
 						return sendQuestDialog(env, 1003);
 					else
-						return sendQuestDialog(env, 4762);
+						return sendQuestDialog(env, 1011);
 				} else
 					return sendQuestStartDialog(env);
 			}
@@ -67,7 +67,7 @@ public class _80295DurableDaevanionWeapon extends AbstractQuestHandler {
 						break;
 					case SELECT2:
 						if (var == 0)
-							return sendQuestDialog(env, 1352);
+							return sendQuestDialog(env, 2375);
 				}
 			}
 			return false;

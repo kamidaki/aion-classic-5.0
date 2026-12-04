@@ -33,10 +33,13 @@ public class SM_INVENTORY_ADD_ITEM extends AionServerPacket {
 
 	@Override
 	protected void writeImpl(AionConnection con) {
-		// Classic 5.0: 6 zero bytes header followed by count short
-		if (addType == ItemAddType.CRUSH_RESULT || addType == ItemAddType.COMBAT_TALENT_REWARD || addType == ItemAddType.NPSHOP_GOODS
-			|| addType == ItemAddType.GLOBAL_TRADE_BUY || addType == ItemAddType.GLOBAL_TRADE_CANCEL || addType == ItemAddType.ITEM_COMPOSE
-			|| addType == ItemAddType.ITEM_UPGRADE || addType == ItemAddType.STORYBOOK_APPRAISE || addType == ItemAddType.STORYBOOK_DISASSEMBLE) {
+		// Classic 5.0 S_ADD_INVENTORY (0x001B) header verified via Game.dll 0x1808a9d10 & official EU PCAPs:
+		// [D reason (ItemAddType mask)][C isSilent (0)][C playSound (1)]
+		// - reason != 0 triggers client chat acquisition log ("You have acquired [item:...]") inside 0x18077a190.
+		// - playSound == 1 triggers item pickup SFX (0x180ad6070 for 1 item, 0x18019a580(0x59) for multi-item).
+		// Only silent/bulk/unlock loads (null, SERVER_GENERATED, ALL_SLOT, PARTIAL_WITH_SLOT) send 6 zero bytes.
+		if (addType != null && addType != ItemAddType.SERVER_GENERATED && addType != ItemAddType.ALL_SLOT
+			&& addType != ItemAddType.PARTIAL_WITH_SLOT) {
 			writeD(addType.getMask());
 			writeC(0);
 			writeC(1);

@@ -10640,8 +10640,5 @@
 		<spawn npc_id="802053" respawn_time="295">
 			<spot h="61" x="1571.6" y="2461.1" z="653.3" />
 		</spawn>
-		<spawn npc_id="799791" respawn_time="295">
-			<spot x="2298.2500" y="1255.0311" z="466.4800" h="0" />
-		</spawn>
 	</spawn_map>
 </spawns>

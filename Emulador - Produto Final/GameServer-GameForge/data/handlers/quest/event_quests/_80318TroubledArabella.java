@@ -36,7 +36,7 @@ public class _80318TroubledArabella extends AbstractQuestHandler {
 		if (qs == null || qs.isStartable()) {
 			if (targetId == 801842) {
 				if (dialogActionId == QUEST_SELECT) {
-					return sendQuestDialog(env, 1011);
+					return sendQuestDialog(env, 4762);
 				} else {
 					return sendQuestStartDialog(env);
 				}
@@ -49,7 +49,7 @@ public class _80318TroubledArabella extends AbstractQuestHandler {
 				case 801842:// Arabella
 					switch (dialogActionId) {
 						case USE_OBJECT:
-							return sendQuestDialog(env, 1011);
+							return sendQuestDialog(env, 4762);
 						case ASK_QUEST_ACCEPT:
 							return sendQuestDialog(env, 4);
 						case QUEST_ACCEPT_1:
@@ -66,7 +66,7 @@ public class _80318TroubledArabella extends AbstractQuestHandler {
 					case USE_OBJECT:
 						if (player.getInventory().getItemCountByItemId(182215301) == 1) {
 							removeQuestItem(env, 182215301, 1);
-							return sendQuestDialog(env, 1352);
+							return sendQuestDialog(env, 10002);
 						}
 						return false;
 					case SELECT2_1:

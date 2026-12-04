@@ -30,7 +30,8 @@ public class ArtifactLocation extends SiegeLocation {
 	}
 
 	public void setInitialDelay(long capturedTime) {
-		long cd = getTemplate().getActivation().getCd();
+		ArtifactActivation activation = getTemplate().getActivation();
+		long cd = activation == null ? 0L : activation.getCd();
 		lastArtifactActivation = cd > 900000 ? capturedTime - cd + 900000 : capturedTime;
 	}
 
@@ -39,7 +40,10 @@ public class ArtifactLocation extends SiegeLocation {
 	}
 
 	public int getCoolDown() {
-		long cd = getTemplate().getActivation().getCd();
+		ArtifactActivation activation = getTemplate().getActivation();
+		if (activation == null)
+			return 0;
+		long cd = activation.getCd();
 		long millisSinceLastActivation = System.currentTimeMillis() - lastArtifactActivation;
 		if (millisSinceLastActivation > cd)
 			return 0;
@@ -52,8 +56,12 @@ public class ArtifactLocation extends SiegeLocation {
 	 */
 	public String getL10n() {
 		ArtifactActivation activation = getTemplate().getActivation();
-		SkillTemplate skillTemplate = DataManager.SKILL_DATA.getSkillTemplate(activation.getSkillId());
-		return skillTemplate.getL10n();
+		if (activation != null && activation.getSkillId() > 0) {
+			SkillTemplate skillTemplate = DataManager.SKILL_DATA.getSkillTemplate(activation.getSkillId());
+			if (skillTemplate != null)
+				return skillTemplate.getL10n();
+		}
+		return getTemplate().getL10n();
 	}
 
 	public boolean isStandAlone() {

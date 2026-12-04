@@ -121,7 +121,7 @@ public class _2989CeremonyOfTheWise extends AbstractQuestHandler {
 							if (playerClass == PlayerClass.GUNNER)
 								return sendQuestDialog(env, 2546);
 							else
-								return sendQuestDialog(env, 2589);
+								return sendQuestDialog(env, 2568);
 						case SETPRO1:
 							qs.setQuestVarById(0, var + 1);
 							updateQuestStatus(env);
@@ -132,7 +132,7 @@ public class _2989CeremonyOfTheWise extends AbstractQuestHandler {
 				case 801223:
 					switch (env.getDialogActionId()) {
 						case QUEST_SELECT:
-							return sendQuestDialog(env, 2674);
+							return sendQuestDialog(env, 2631);
 						case SETPRO1:
 							qs.setQuestVarById(0, var + 1);
 							updateQuestStatus(env);

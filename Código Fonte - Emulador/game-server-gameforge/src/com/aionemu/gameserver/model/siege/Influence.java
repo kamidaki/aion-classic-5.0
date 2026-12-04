@@ -33,9 +33,16 @@ public class Influence {
 	public void recalculateInfluence() {
 		influencesByWorld = calculateFortressWorldInfluences();
 		globalInfluences = calculateGlobalInfluences(influencesByWorld);
-		elyosInfluenceRate = getInfluence(SiegeRace.ELYOS) / 100f;
-		asmoInfluenceRate = getInfluence(SiegeRace.ASMODIANS) / 100f;
-		balaurInfluenceRate = getInfluence(SiegeRace.BALAUR) / 100f;
+		int total = getInfluence(SiegeRace.ELYOS) + getInfluence(SiegeRace.ASMODIANS) + getInfluence(SiegeRace.BALAUR);
+		if (total > 0) {
+			elyosInfluenceRate = getInfluence(SiegeRace.ELYOS) / (float) total;
+			asmoInfluenceRate = getInfluence(SiegeRace.ASMODIANS) / (float) total;
+			balaurInfluenceRate = getInfluence(SiegeRace.BALAUR) / (float) total;
+		} else {
+			elyosInfluenceRate = 0f;
+			asmoInfluenceRate = 0f;
+			balaurInfluenceRate = 1f;
+		}
 	}
 
 	private Map<Integer, Map<SiegeRace, Integer>> calculateFortressWorldInfluences() {
@@ -79,6 +86,19 @@ public class Influence {
 
 	public int getInfluence(int worldId, SiegeRace race) {
 		return influencesByWorld.getOrDefault(worldId, Collections.emptyMap()).getOrDefault(race, 0);
+	}
+
+	/**
+	 * Classic 5.0 S_ABYSS_NEXT_PVP_CHANGE_TIME expects normalized per-world influence ratios in [0.0, 1.0].
+	 */
+	public float getWorldInfluenceRate(int worldId, SiegeRace race) {
+		Map<SiegeRace, Integer> map = influencesByWorld.get(worldId);
+		if (map == null || map.isEmpty())
+			return race == SiegeRace.BALAUR ? 1f : 0f;
+		int total = map.getOrDefault(SiegeRace.ELYOS, 0) + map.getOrDefault(SiegeRace.ASMODIANS, 0) + map.getOrDefault(SiegeRace.BALAUR, 0);
+		if (total <= 0)
+			return race == SiegeRace.BALAUR ? 1f : 0f;
+		return map.getOrDefault(race, 0) / (float) total;
 	}
 
 	public Set<Integer> getInfluenceRelevantWorldIds() {

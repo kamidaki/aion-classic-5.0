@@ -99,7 +99,7 @@ public class _4937RecognitionOfThePreceptors extends AbstractQuestHandler {
 					switch (env.getDialogActionId()) {
 						case QUEST_SELECT:
 							if (var == 5) {
-								return sendQuestDialog(env, 2716);
+								return sendQuestDialog(env, 2375);
 							}
 							return false;
 						case SETPRO6:
@@ -110,7 +110,7 @@ public class _4937RecognitionOfThePreceptors extends AbstractQuestHandler {
 					switch (env.getDialogActionId()) {
 						case QUEST_SELECT:
 							if (var == 6 && checkItemExistence(env, 182207113, 1, false)) {
-								return sendQuestDialog(env, 3057);
+								return sendQuestDialog(env, 2376);
 							}
 							return false;
 						case FINISH_DIALOG:

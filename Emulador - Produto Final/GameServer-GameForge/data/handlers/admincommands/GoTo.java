@@ -7,6 +7,7 @@ import java.awt.*;
 import java.util.*;
 import java.util.List;
 
+import com.aionemu.gameserver.configs.main.GeoDataConfig;
 import com.aionemu.gameserver.model.animations.TeleportAnimation;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.services.instance.InstanceService;
@@ -14,8 +15,12 @@ import com.aionemu.gameserver.services.teleport.TeleportService;
 import com.aionemu.gameserver.utils.ChatUtil;
 import com.aionemu.gameserver.utils.chathandlers.AdminCommand;
 import com.aionemu.gameserver.world.World;
+import com.aionemu.gameserver.world.WorldMap;
 import com.aionemu.gameserver.world.WorldMapInstance;
 import com.aionemu.gameserver.world.WorldMapType;
+import com.aionemu.gameserver.world.geo.GeoService;
+import com.lostacademy.nativepath.PathDatService;
+import com.lostacademy.nav.NavService;
 
 /**
  * @author Lost Academy Team & Durak
@@ -23,14 +28,15 @@ import com.aionemu.gameserver.world.WorldMapType;
 public class GoTo extends AdminCommand {
 
 	private final Map<String, Location> locations = new LinkedHashMap<>();
+	private final Map<Integer, Location> primaryLocationByMapId = new LinkedHashMap<>();
 
 	public GoTo() {
-		super("goto", "Teleports you to regions by name.");
+		super("goto", "Teleports you to regions by name or active Classic 5.0 map ID.");
 
 		// @formatter:off
 		setSyntaxInfo(
 			" - Shows a list of locations to teleport to.",
-			"<location name> - Teleports you to the given location."
+			"<location name | mapId> - Teleports you to the given location or active map ID."
 		);
 		// @formatter:on
 		addLocations();
@@ -45,6 +51,13 @@ public class GoTo extends AdminCommand {
 
 		String destination = String.join(" ", params).trim().toLowerCase();
 		Location location = locations.get(destination);
+		if (location == null && destination.matches("\\d{6,9}")) {
+			try {
+				int mapId = Integer.parseInt(destination);
+				location = primaryLocationByMapId.get(mapId);
+			} catch (NumberFormatException ignored) {
+			}
+		}
 		if (location == null) {
 			Map<String, Location> matches = findPossibleMatch(destination);
 			if (isSingleSureMatch(matches, destination)) {
@@ -84,16 +97,69 @@ public class GoTo extends AdminCommand {
 		return possibleMatches;
 	}
 
-	private static void goTo(Player player, Location location) {
+	private void goTo(Player player, Location location) {
+		int worldId = location.mapType.getId();
+		WorldMap worldMap = World.getInstance().getWorldMap(worldId);
+		if (worldMap == null) {
+			sendInfo(player, "Map " + worldId + " (" + getName(location.mapType) + ") is not enabled or loaded on this server.");
+			return;
+		}
 		WorldMapInstance instance;
-		if (player.getWorldId() == location.mapType.getId())
+		if (player.getWorldId() == worldId)
 			instance = player.getPosition().getWorldMapInstance();
-		else if (World.getInstance().getWorldMap(location.mapType.getId()).isInstanceType())
-			instance = InstanceService.getOrRegisterInstance(location.mapType.getId(), player);
+		else if (worldMap.isInstanceType())
+			instance = InstanceService.getOrRegisterInstance(worldId, player);
 		else
-			instance = World.getInstance().getWorldMap(location.mapType.getId()).getMainWorldMapInstance();
-		TeleportService.teleportTo(player, instance, location.x, location.y, location.z, location.h != 0 ? location.h : player.getHeading(),
-			TeleportAnimation.NONE);
+			instance = worldMap.getMainWorldMapInstance();
+		if (instance == null) {
+			sendInfo(player, "Could not resolve target instance for map " + worldId + " (" + getName(location.mapType) + ").");
+			return;
+		}
+		float[] safeCoords = resolveSafeDestination(worldId, instance.getInstanceId(), location.x, location.y, location.z);
+		TeleportService.teleportTo(player, instance, safeCoords[0], safeCoords[1], safeCoords[2],
+			location.h != 0 ? location.h : player.getHeading(), TeleportAnimation.NONE);
+	}
+
+	/**
+	 * Validates and adjusts a .goto destination against GeoData, PathDat and NavMesh so the admin never lands
+	 * underneath terrain, inside solid geometry, or on an unwalkable void.
+	 */
+	private static float[] resolveSafeDestination(int worldId, int instanceId, float x, float y, float z) {
+		if (!GeoDataConfig.GEO_ENABLE) {
+			return new float[] { x, y, z };
+		}
+		float resolvedZ = GeoService.getInstance().getValidGroundZ(worldId, x, y, z, instanceId);
+		if (isValidWalkableSpot(worldId, instanceId, x, y, resolvedZ, z)) {
+			return new float[] { x, y, resolvedZ };
+		}
+		float[] radii = { 1.5f, 3.0f, 5.0f };
+		for (float r : radii) {
+			for (int i = 0; i < 16; i++) {
+				double angle = (2.0 * Math.PI * i) / 16.0;
+				float cx = x + (float) (Math.cos(angle) * r);
+				float cy = y + (float) (Math.sin(angle) * r);
+				float cz = GeoService.getInstance().getValidGroundZ(worldId, cx, cy, z, instanceId);
+				if (isValidWalkableSpot(worldId, instanceId, cx, cy, cz, z)) {
+					return new float[] { cx, cy, cz };
+				}
+			}
+		}
+		return new float[] { x, y, Float.isFinite(resolvedZ) && resolvedZ > 0f && Math.abs(resolvedZ - z) <= 35f ? resolvedZ : z };
+	}
+
+	private static boolean isValidWalkableSpot(int worldId, int instanceId, float x, float y, float candidateZ, float refZ) {
+		if (!Float.isFinite(candidateZ) || candidateZ <= 0.5f || Math.abs(candidateZ - refZ) > 25f) {
+			return false;
+		}
+		PathDatService pathDat = PathDatService.getInstance();
+		if (pathDat != null && pathDat.temGrade(worldId) && !pathDat.retaAndavel(worldId, x, y, candidateZ, x + 0.25f, y, candidateZ)) {
+			return false;
+		}
+		NavService nav = NavService.getInstance();
+		if (nav != null && nav.hasNavMap(worldId) && !nav.isWalkablePoint(worldId, x, y, candidateZ)) {
+			return false;
+		}
+		return GeoService.getInstance().canPass(worldId, x, y, candidateZ + 1.0f, x, y, candidateZ + 1.9f, 0.3f, instanceId);
 	}
 
 	private void listLocations(Player player) {
@@ -278,9 +344,7 @@ public class GoTo extends AdminCommand {
 		addLocation(UDAS_TEMPLE_LOWER, 1146, 277, 116, "Udas Lower Temple", "Udas Tempelgruft");
 		addLocation(BESHMUNDIR_TEMPLE, 1477, 237, 243, "Beshmundir Temple", "BT");
 		addLocation(PADMARASHKA_CAVE, 385, 506, 66, "Padmarashka Cave");
-		// 3.0 Instances
-		addLocation(ATURAM_SKY_FORTRESS, 691.459f, 456.8719f, 655.7797f, "ASF", "Aturam Sky Fortress", "Aturam Himmelsfestung");
-		// 4.0 Instances
+		// 4.0 Instances (Classic 5.0 active)
 		addLocation(SAURO_SUPPLY_BASE, 640.7884f, 174.29156f, 195.625f, "Sauro Supply Base");
 		addLocation(ETERNAL_BASTION, 745.86206f, 291.18323f, 233.7940f, "Eternal Bastion", "EB", "Stahlmauerbastion");
 		addLocation(SEALED_DANUAR_MYSTICARIUM, 184.35f, 121.3f, 231.3f, "Danuar Mysticarium", "DM", "Versiegelte Halle des Wissens", "VHDW");
@@ -349,15 +413,9 @@ public class GoTo extends AdminCommand {
 		// Prison
 		addLocation(LF_PRISON, 256, 256, 49, "Prison LF", "Prison Elyos");
 		addLocation(DF_PRISON, 256, 256, 49, "Prison DF", "Prison Asmos");
-		// Test
-		addLocation(ID_TEST_DUNGEON, 104, 66, 25, "Test Dungeon");
-		addLocation(TEST_BASIC, 144, 136, 20, "Test Basic");
-		addLocation(TEST_SERVER, 228, 171, 49, "Test Server");
-		addLocation(TEST_GIANTMONSTER, 196, 187, 20, "Test Giantmonster");
-		// Unknown
+		// Unknown / Classic 5.0 system test map
 		addLocation(NO_ZONE_NAME, 270, 200, 206, "IDAbPro");
-		// GM zone
-		addLocation(HOUSING_BARRACK, 2594.29f, 85.48f, 121f, (byte) 20, "GM");
+		addLocation(System_Basic, 265.03f, 230.96f, 240.1f, "System Basic", "System_Basic");
 
 		/*
 		 * 2.5 Maps
@@ -405,26 +463,69 @@ public class GoTo extends AdminCommand {
 		addLocation(RAKSANG_RUINS, 830, 942, 1207, (byte) 73, "Raksang Ruins", "Mantor");
 		addLocation(INFERNAL_DANUAR_RELIQUARY, 256.60f, 257.99f, 241.78f, "Infernal Danuar Reliquary", "IDR", "Ruhnadium Heroisch");
 
-		// New maps 4.8
-		addLocation(GRIFFOEN, 263, 127, 501, "Griffoen", "Ellegef");
-		addLocation(HABROK, 253, 107, 505, "Habrok", "Lagnatun");
+		// New maps 4.8 / Classic 5.0 re-mapped IDs
+		addLocation(SANCTUM_SPACE, 126.0f, 394.0f, 197.18f, "Griffoen", "LC1Space", "Ellegef");
+		addLocation(PANDAEMONIUM_SPACE, 126.0f, 394.0f, 197.18f, "Habrok", "DC1Space", "Lagnatun");
+		addLocation(GRIFFOEN, 121.0f, 397.0f, 199.0f, (byte) 67, "Lacrima", "Lacrima Elyos", "LDF1_01");
+		addLocation(HABROK, 121.0f, 397.0f, 199.0f, (byte) 67, "Lacrima Asmo", "LDF1_01_D");
 		addLocation(IDIAN_DEPTHS_LIGHT, 684, 654, 515, "Idian Depths Elyos", "Untergrund von Katalam Elyos", "UGE");
 		addLocation(IDIAN_DEPTHS_DARK, 684, 654, 515, "Idian Depths Asmo", "Untergrund von Katalam Asmo", "UGA");
 
-		// Classic 5.0 Maps
+		// Classic 5.0 Maps (100% active world_maps.xml ∩ client levels/ coverage)
+		addLocation(SANCTUM_CLASSIC_A, 1345.72f, 1511.31f, 569.04f, "Sanctum Gate", "LC1a");
+		addLocation(PANDAEMONIUM_CLASSIC_A, 1655.94f, 1400.75f, 194.67f, "Pandaemonium Entrance", "DC1a");
+		addLocation(TELOS_LIGHT, 1662.11f, 1024.59f, 250.38f, "Telos", "Telos Elyos", "LDF1");
+		addLocation(TELOS_DARK, 1648.01f, 1069.14f, 249.25f, "Telos Asmo", "LDF1_D");
+		addLocation(LAND_OF_SHADOWS, 730.58f, 513.26f, 338.25f, (byte) 60, "Land of Shadows", "IDTutorialQ");
 		addLocation(APHETA_BELUSLAN, 352f, 365f, 110f, "Apheta Beluslan", "Apheta", "Apheta Fortress");
 		addLocation(APHETA_BELUSLAN, 522f, 905f, 314f, "Apheta Elyos");
 		addLocation(APHETA_BELUSLAN, 783f, 702f, 325f, "Apheta Asmo");
-		addLocation(LAPHSARAN, 1500f, 1500f, 250f, "Laphsaran");
+		addLocation(LDF4A, 647.66f, 2577.5f, 366.86f, "LDF4a", "Tiamaranta");
+		addLocation(LAPHSARAN, 1129.07f, 2861.5f, 330.35f, "Laphsaran");
 		addLocation(LAPHSARAN, 1187f, 270f, 478f, "Laphsaran Elyos");
 		addLocation(LAPHSARAN, 1110f, 2849f, 487f, "Laphsaran Asmo");
 		addLocation(TIAMARANTA_MESA, 2886f, 1310f, 188f, "Tiamaranta Mesa");
 		addLocation(TEVA, 1470f, 1976f, 297f, "Teva");
 		addLocation(DRANIUM_BATTLEFIELD, 264f, 358f, 265f, "Dranium Battlefield", "Dranium");
 		addLocation(SONSARA, 1095f, 607f, 258f, "Sonsara");
-		addLocation(SUNSHARA_ISLE_LOBBY, 1500f, 1500f, 250f, "Sunshara");
-		addLocation(BALIC_TREASURY, 1500f, 1500f, 250f, "Balic Treasury");
-		addLocation(DRAGON_LORDS_LIBRARY, 1500f, 1500f, 250f, "Dragon Lords Library");
+		addLocation(SUNSHARA_ISLE_LOBBY, 304.6f, 238.53f, 81.34f, "Sunshara", "Sunshara Isle Lobby");
+		addLocation(BALIC_TREASURY, 779.53f, 82.47f, 1196.81f, "Balic Treasury", "Tiamat Down");
+		addLocation(DRAGON_LORDS_LIBRARY, 436.0f, 61.0f, 158.5f, "Dragon Lords Library", "Tiamat Reward");
+		addLocation(BALIC_TREASURY_OF_TORMENT, 758.17f, 187.19f, 1201.51f, "Balic Treasury of Torment", "Tiamat Down R");
+
+		// Classic 5.0 Active Instances, Arenas, Quest Zones & Event Maps
+		addLocation(UDAS_TEMPLE_Q, 605.42f, 419.29f, 138.0f, "Udas Temple Quest", "IDTemple_UpQ");
+		addLocation(LOWER_UDAS_TEMPLE_Q, 504.26f, 1230.44f, 194.0f, "Lower Udas Temple Quest", "IDTemple_LowQ");
+		addLocation(CRUCIBLE_CHALLENGE, 357.10f, 1662.70f, 95.98f, (byte) 59, "Crucible Challenge", "IDArena_Solo");
+		addLocation(ARENA_OF_DISCIPLINE, 661.02f, 1754.68f, 153.57f, "Arena of Discipline", "IDArena_pvp02");
+		addLocation(CHAOS_TRAINING_GROUNDS, 1995.12f, 927.92f, 233.77f, "Chaos Training Grounds", "IDArena_pvp01_T");
+		addLocation(DISCIPLINE_TRAINING_GROUNDS, 661.02f, 1754.68f, 153.57f, "Discipline Training Grounds", "IDArena_pvp02_T");
+		addLocation(ARENA_OF_HARMONY, 665.88f, 493.54f, 872.61f, "Shulack Ship Quest", "IDshulackShip_Q");
+		addLocation(STEEL_RAKE_CABIN, 717.33f, 498.11f, 80.06f, "Tiamat Lab Quest", "IDTiamatLab_Q");
+		addLocation(CLASSIC_ARENA_OF_GLORY, 661.76f, 1811.04f, 153.44f, "Arena of Glory", "IDArena_Glory");
+		addLocation(LIBERATED_BESHMUNDIR_TEMPLE, 657.24f, 500.7f, 202.71f, "Liberated Beshmundir Temple", "Beshmundir Hell", "IDCatacombs_Hell");
+		addLocation(TEMPUS, 486.0f, 589.0f, 151.1f, "Tempus", "IDF4Re_Solo");
+		addLocation(TRAINING_CAMP_OF_COOPERATION, 498.65f, 1785.44f, 154.2f, "Training Camp of Cooperation", "IDArena_Team01_T");
+		addLocation(ARENA_OF_GLORY, 1263.74f, 1541.0f, 287.62f, "Telos of the Forgotten", "IDLDF1");
+		addLocation(HARMONY_TRAINING_GROUNDS, 322.38f, 282.68f, 83.95f, "IDLDF5 Fortress Re", "IDLDF5_Fortress_Re");
+		addLocation(PHAESTOS_DISC, 899.6f, 1071.6f, 145.52f, (byte) 90, "Phaestos Disc", "Phaestos", "IDPHAISTOS_DISC");
+		addLocation(TOWER_OF_ILLUSION_COOP, 263.15f, 256.35f, 308.96f, "Tower of Illusion Coop", "IDInfinity_Party");
+		addLocation(BURNING_BLOOD_FORTRESS, 920.21f, 509.37f, 211.72f, "Burning Blood Fortress", "IDDragon_Twin");
+		addLocation(DOKKAEBI_REALM, 516.0f, 231.0f, 314.625f, (byte) 30, "Dokkaebi Realm", "Dokkaebi", "IDDokkaebi");
+		addLocation(CLASSIC_EVENT_01, 529.32f, 760.3f, 200.1f, "Sunayaka Treasure Chamber", "IDEvent_01");
+		addLocation(CUBIC_QUEST_ZONE, 405.82f, 366.48f, 572.12f, "Vindachinerk Infinity Cube", "IDCubeQ");
+		addLocation(CUBIC_MISSION_ZONE, 1703.79f, 329.38f, 724.46f, "Secret of the Cube Trial", "IDCubeM");
+		addLocation(FORGOTTEN_ADMA_STRONGHOLD, 649.57f, 341.32f, 180.61f, "Forgotten Adma Stronghold", "IDAdmaWar");
+		addLocation(BEAST_RIVAL_WAR, 242.94f, 251.24f, 739.14f, "Beast Rival War", "IDEvent_04");
+		addLocation(TIAMATS_SANCTUARY, 1662.03f, 882.46f, 327.98f, "Tiamat Sanctuary", "IDDragonlord");
+		addLocation(FRAGMENT_OF_DARKNESS, 1902.12f, 823.44f, 1112.12f, "Fragment of Darkness", "IDLF1B");
+		addLocation(SPACE_OF_OBLIVION, 1902.12f, 823.44f, 1112.12f, "Space of Oblivion", "IDDF1B");
+		addLocation(SHADOW_COURT_DUNGEON, 407.65f, 399.19f, 245.11f, "Shadow Court Dungeon", "IDDC1_Arena_3F");
+		addLocation(IDAB_PRO_D3, 253.12f, 268.0f, 222.38f, "Ataxiar 3", "IDAbProD3");
+		addLocation(POGUS_GAME, 1771.04f, 143.85f, 290.69f, "Jakunerk Game", "Pogus Game", "IDPogusgame");
+		addLocation(PUNISHING_ASTER, 294.0f, 422.84f, 227.0f, "Punishing Aster", "IDFist");
+		addLocation(BLOODY_ASTER, 13.11f, 280.29f, 255.78f, "Bloody Aster", "IDFist_01");
+		addLocation(EVENT_DAMAGE_01, 226.22f, 151.10f, 197.5f, (byte) 15, "Arena of Fate", "IDEvent_damage_01");
 	}
 
 	private void addLocation(WorldMapType mapType, float x, float y, float z, String... identifiers) {
@@ -433,6 +534,7 @@ public class GoTo extends AdminCommand {
 
 	private void addLocation(WorldMapType mapType, float x, float y, float z, byte h, String... identifiers) {
 		Location location = new Location(mapType, x, y, z, h, Arrays.asList(identifiers));
+		primaryLocationByMapId.putIfAbsent(mapType.getId(), location);
 		for (String identifier : identifiers) {
 			if (locations.put(identifier.toLowerCase(), location) != null)
 				throw new IllegalArgumentException("Duplicate location identifier: " + identifier);

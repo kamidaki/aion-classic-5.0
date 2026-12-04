@@ -56,7 +56,7 @@ public class _1430ATeleportationExperiment extends AbstractQuestHandler {
 					return sendQuestStartDialog(env);
 			} else if (qs.getStatus() == QuestStatus.REWARD) { // Reward
 				if (env.getDialogActionId() == QUEST_SELECT)
-					return sendQuestDialog(env, 4080);
+					return sendQuestDialog(env, 10002);
 				else if (env.getDialogActionId() == SELECT_QUEST_REWARD) {
 					qs.setQuestVar(2);
 					updateQuestStatus(env);

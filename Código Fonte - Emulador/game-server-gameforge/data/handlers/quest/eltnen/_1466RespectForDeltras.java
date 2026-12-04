@@ -81,7 +81,7 @@ public class _1466RespectForDeltras extends AbstractQuestHandler {
 		} else if (targetId == 203903) {
 			if (qs != null) {
 				if (env.getDialogActionId() == QUEST_SELECT && qs.getStatus() == QuestStatus.START)
-					return sendQuestDialog(env, 2375);
+					return sendQuestDialog(env, 10002);
 				else if (env.getDialogActionId() == SELECT_QUEST_REWARD && qs.getStatus() != QuestStatus.COMPLETE) {
 					qs.setQuestVar(2);
 					qs.setStatus(QuestStatus.REWARD);

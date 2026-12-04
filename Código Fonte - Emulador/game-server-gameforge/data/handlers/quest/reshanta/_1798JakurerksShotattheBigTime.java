@@ -117,7 +117,7 @@ public class _1798JakurerksShotattheBigTime extends AbstractQuestHandler {
 				}
 			} else if (targetId == 268051) {
 				if (env.getDialogActionId() == QUEST_SELECT)
-					return sendQuestDialog(env, 3398);
+					return sendQuestDialog(env, 3057);
 				else if (env.getDialogActionId() == SETPRO8) {
 					qs.setQuestVarById(0, qs.getQuestVarById(0) + 1);
 					updateQuestStatus(env);
@@ -126,7 +126,7 @@ public class _1798JakurerksShotattheBigTime extends AbstractQuestHandler {
 				}
 			} else if (targetId == 260235) {
 				if (env.getDialogActionId() == QUEST_SELECT)
-					return sendQuestDialog(env, 3740);
+					return sendQuestDialog(env, 3058);
 				else if (env.getDialogActionId() == SET_SUCCEED) {
 					qs.setQuestVarById(0, qs.getQuestVarById(0) + 1);
 					qs.setStatus(QuestStatus.REWARD);

@@ -119,7 +119,7 @@ public class _1989ASagesTeachings extends AbstractQuestHandler {
 					switch (env.getDialogActionId()) {
 						case QUEST_SELECT:
 							if (playerClass == PlayerClass.GUNNER)
-								return sendQuestDialog(env, 2548);
+								return sendQuestDialog(env, 2546);
 							else
 								return sendQuestDialog(env, 2568);
 						case SETPRO1:
@@ -132,7 +132,7 @@ public class _1989ASagesTeachings extends AbstractQuestHandler {
 				case 801215:
 					switch (env.getDialogActionId()) {
 						case QUEST_SELECT:
-							return sendQuestDialog(env, 2653);
+							return sendQuestDialog(env, 2631);
 						case SETPRO1:
 							qs.setQuestVarById(0, var + 1);
 							updateQuestStatus(env);

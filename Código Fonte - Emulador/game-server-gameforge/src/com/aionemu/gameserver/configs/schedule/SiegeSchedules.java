@@ -15,17 +15,11 @@ import com.aionemu.gameserver.utils.xml.JAXBUtil;
 @XmlAccessorType(XmlAccessType.FIELD)
 public class SiegeSchedules {
 
-	@XmlElement(name = "fortress", required = true)
+	@XmlElement(name = "fortress", required = false)
 	private List<Fortress> fortressesList;
-	@XmlElement(name = "agent_fight", required = false)
-	private List<AgentFight> agentFights;
 
 	public List<Fortress> getFortresses() {
 		return fortressesList == null ? Collections.emptyList() : fortressesList;
-	}
-
-	public List<AgentFight> getAgentFights() {
-		return agentFights == null ? Collections.emptyList() : agentFights;
 	}
 
 	@XmlAccessorType(XmlAccessType.FIELD)
@@ -47,10 +41,6 @@ public class SiegeSchedules {
 
 	@XmlRootElement(name = "fortress")
 	public static class Fortress extends SiegeSchedule {
-	}
-
-	@XmlRootElement(name = "agent_fight")
-	public static class AgentFight extends SiegeSchedule {
 	}
 
 	public static SiegeSchedules load() {

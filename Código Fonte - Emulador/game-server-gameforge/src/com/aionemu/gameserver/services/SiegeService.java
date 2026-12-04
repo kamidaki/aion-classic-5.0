@@ -61,7 +61,6 @@ public class SiegeService {
 	private final Map<Integer, FortressLocation> fortresses;
 	private final Map<Integer, OutpostLocation> outposts;
 	private final Map<Integer, SiegeLocation> locations;
-	private AgentLocation agent;
 	private Date nextStateUpdateTime;
 	private final Map<Integer, java.util.concurrent.Future<?>> siegeEndTasks = new ConcurrentHashMap<>();
 	private final Set<Player> rvrEventPlayers = ConcurrentHashMap.newKeySet();
@@ -79,7 +78,6 @@ public class SiegeService {
 			fortresses = DataManager.SIEGE_LOCATION_DATA.getFortress();
 			outposts = DataManager.SIEGE_LOCATION_DATA.getOutpost();
 			locations = DataManager.SIEGE_LOCATION_DATA.getSiegeLocations();
-			agent = DataManager.SIEGE_LOCATION_DATA.getAgentLoc();
 			SiegeDAO.loadSiegeLocations(locations);
 		} else {
 			artifacts = Collections.emptyMap();
@@ -137,23 +135,18 @@ public class SiegeService {
 			}
 		}
 
-		// Schedule agent fights
-		if (siegeSchedules.getAgentFights() != null) {
-			for (SiegeSchedules.AgentFight a : siegeSchedules.getAgentFights()) {
-				if (agent == null || a.getId() != agent.getLocationId()) {
-					log.warn("Siege schedule references non-existent agent: {}", a.getId());
-					continue;
-				}
-				for (String siegeTime : a.getSiegeTimes()) {
-					CronService.getInstance().schedule(new SiegeStartRunnable(a.getId()), siegeTime);
-					log.debug("Scheduled agent fight based on cron expression: {}", siegeTime);
-				}
-			}
-		}
-
-		// Start siege of artifacts
+		// Start siege of artifacts that have active siege spawns placed on their world map
+		// (e.g., 31 Reshanta + 8 Balaurea + 2 Apheta = 41 active standalone artifacts;
+		// unplaced Classic 5.0 catalog-only slots 2014..2017 / 3014..3017 remain in S_ABYSS_INFO / S_ARTIFACT_INFO
+		// without spawning a boss-less ArtifactSiege).
 		for (ArtifactLocation artifact : artifacts.values()) {
 			if (artifact.isStandAlone()) {
+				List<SpawnGroup> siegeSpawns = DataManager.SPAWNS_DATA.getSiegeSpawnsByLocId(artifact.getLocationId());
+				if (siegeSpawns == null || siegeSpawns.isEmpty()) {
+					log.debug("Artifact #{} has no placed siege spawns on map {} (catalog-only client slot), skipping active ArtifactSiege",
+						artifact.getLocationId(), artifact.getWorldId());
+					continue;
+				}
 				log.debug("Starting siege of artifact #" + artifact.getLocationId());
 				try {
 					startSiege(artifact.getLocationId());
@@ -187,10 +180,7 @@ public class SiegeService {
 	}
 
 	public void checkSiegeStart(final int locationId) {
-		if (agent != null && agent.getLocationId() == locationId)
-			startSiege(locationId);
-		else
-			startPreparations(locationId);
+		startPreparations(locationId);
 	}
 
 	private void startPreparations(final int locationId) {
@@ -267,7 +257,10 @@ public class SiegeService {
 		SiegeLocation loc = getSiegeLocation(locId);
 		Siege<?> s = getSiege(locId);
 		if (s != null) {
-			s.getSiegeCounter().addRaceDamage(sr, s.getBoss().getLifeStats().getMaxHp() + 1);
+			if (s.getBoss() != null)
+				s.getSiegeCounter().addRaceDamage(sr, s.getBoss().getLifeStats().getMaxHp() + 1);
+			else
+				s.getSiegeCounter().addRaceDamage(sr, 1_000_000);
 			s.setBossKilled(true);
 			stopSiege(locId);
 			loc.setLegionId(legionId);
@@ -462,10 +455,6 @@ public class SiegeService {
 		return mapLocations;
 	}
 
-	public AgentLocation getAgentLocation() {
-		return agent;
-	}
-
 	private Siege<? extends SiegeLocation> newSiege(int siegeLocationId) {
 		if (fortresses.containsKey(siegeLocationId))
 			return new FortressSiege(fortresses.get(siegeLocationId));
@@ -473,8 +462,6 @@ public class SiegeService {
 			return new OutpostSiege(outposts.get(siegeLocationId));
 		else if (artifacts.containsKey(siegeLocationId))
 			return new ArtifactSiege(artifacts.get(siegeLocationId));
-		else if (agent != null && agent.getLocationId() == siegeLocationId)
-			return new AgentSiege(agent);
 		else
 			throw new SiegeException("Unknown siege handler for siege location: " + siegeLocationId);
 	}
@@ -500,8 +487,8 @@ public class SiegeService {
 			boolean isSiegeAllowed = true;
 
 			for (Integer fortressId : dependencies) {
-				SiegeRace dependencyFortressRace = getFortresses().get(fortressId).getRace();
-				if (validRaceForSiege != dependencyFortressRace) {
+				FortressLocation depFortress = getFortresses().get(fortressId);
+				if (depFortress == null || validRaceForSiege != depFortress.getRace()) {
 					isSiegeAllowed = false;
 					break;
 				}
@@ -575,7 +562,11 @@ public class SiegeService {
 					: SM_SYSTEM_MESSAGE.STR_FIELDABYSS_DARKUNDERPASS_DESPAWN();
 		}
 
-		broadcast(new SM_RIFT_ANNOUNCE(getOutpost(3111).isSilenteraAllowed(), getOutpost(2111).isSilenteraAllowed()), info);
+		OutpostLocation darkOutpost = getOutpost(3111);
+		OutpostLocation lightOutpost = getOutpost(2111);
+		boolean darkAllowed = darkOutpost != null && darkOutpost.isSilenteraAllowed();
+		boolean lightAllowed = lightOutpost != null && lightOutpost.isSilenteraAllowed();
+		broadcast(new SM_RIFT_ANNOUNCE(darkAllowed, lightAllowed), info);
 	}
 
 	private void broadcast(final SM_RIFT_ANNOUNCE rift, final SM_SYSTEM_MESSAGE info) {
@@ -615,7 +606,11 @@ public class SiegeService {
 		if (SiegeConfig.SIEGE_ENABLED) {
 			PacketSendUtility.sendPacket(player, new SM_INFLUENCE_RATIO());
 			PacketSendUtility.sendPacket(player, new SM_SIEGE_LOCATION_INFO());
-			PacketSendUtility.sendPacket(player, new SM_RIFT_ANNOUNCE(getOutpost(3111).isSilenteraAllowed(), getOutpost(2111).isSilenteraAllowed()));
+			OutpostLocation darkOutpost = getOutpost(3111);
+			OutpostLocation lightOutpost = getOutpost(2111);
+			PacketSendUtility.sendPacket(player, new SM_RIFT_ANNOUNCE(
+				darkOutpost != null && darkOutpost.isSilenteraAllowed(),
+				lightOutpost != null && lightOutpost.isSilenteraAllowed()));
 		}
 	}
 
@@ -684,22 +679,6 @@ public class SiegeService {
 				return 3011; // Vorgaltem Citadel
 			case 94:
 				return 3021; // Crimson Temple
-			case 322:
-			case 323:
-			case 358:
-			case 359:
-				return 7011; // Wealhtheow Fortress
-			case 316:
-			case 317:
-			case 368:
-			case 369:
-				return 7012; // Hero's Fall Artifact
-			case 370:
-			case 371:
-				return 7013; // Ashen Glade Artifact
-			case 372:
-			case 373:
-				return 7014; // Molten Cliffs Artifact
 			default:
 				return 0;
 		}

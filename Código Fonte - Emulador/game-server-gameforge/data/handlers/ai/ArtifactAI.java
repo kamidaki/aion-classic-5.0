@@ -55,6 +55,10 @@ public class ArtifactAI extends NpcAI {
 	@Override
 	protected void handleDialogStart(Player player) {
 		ArtifactLocation loc = SiegeService.getInstance().getArtifact(getSpawnTemplate().getSiegeId());
+		if (loc == null || loc.getTemplate().getActivation() == null || loc.getTemplate().getActivation().getSkillId() <= 0) {
+			PacketSendUtility.sendPacket(player, STR_CANNOT_USE_ARTIFACT_OUT_OF_ORDER());
+			return;
+		}
 		// open artifact activation window
 		AIActions.addRequest(this, player, SM_QUESTION_WINDOW.STR_ASK_ARTIFACT_POPUPDIALOG, loc.getCoolDown(), new AIRequest() {
 
@@ -68,7 +72,7 @@ public class ArtifactAI extends NpcAI {
 						onActivate(responder);
 					}
 
-				}, ChatUtil.l10n(716570), SiegeService.getInstance().getArtifact(getSpawnTemplate().getSiegeId()).getTemplate().getActivation().getCount());
+				}, ChatUtil.l10n(716570), loc.getTemplate().getActivation().getCount());
 			}
 		});
 	}
@@ -81,7 +85,11 @@ public class ArtifactAI extends NpcAI {
 		final ArtifactLocation loc = SiegeService.getInstance().getArtifact(getSpawnTemplate().getSiegeId());
 
 		// Get Skill id, item, count and target defined for each artifact.
-		ArtifactActivation activation = loc.getTemplate().getActivation();
+		ArtifactActivation activation = loc == null ? null : loc.getTemplate().getActivation();
+		if (activation == null || activation.getSkillId() <= 0) {
+			PacketSendUtility.sendPacket(player, STR_CANNOT_USE_ARTIFACT_OUT_OF_ORDER());
+			return;
+		}
 		int skillId = activation.getSkillId();
 		final int itemId = activation.getItemId();
 		final int count = activation.getCount();

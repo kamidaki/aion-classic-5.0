@@ -46,8 +46,8 @@ public class _30504TheSearchforPaios extends AbstractQuestHandler {
 					return useQuestObject(env, 0, 1, false, false);
 			} else if (targetId == npcIds[2]) {
 				if (dialogActionId == QUEST_SELECT)
-					return sendQuestDialog(env, 1352);
-				else if (dialogActionId == SET_SUCCEED)
+					return sendQuestDialog(env, 1011);
+				else if (dialogActionId == SETPRO1 || dialogActionId == SET_SUCCEED)
 					return defaultCloseDialog(env, 1, 1, true, false);
 			}
 		} else if (qs.getStatus() == QuestStatus.REWARD) {

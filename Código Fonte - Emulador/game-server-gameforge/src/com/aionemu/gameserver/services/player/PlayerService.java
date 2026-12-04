@@ -87,10 +87,16 @@ public class PlayerService {
 				PlayerSettingsDAO.saveSettings(player);
 			}
 		});
+		var fQuests = CompletableFuture.runAsync(() -> {
+			if (player.getQuestStateList() != null) {
+				PlayerQuestListDAO.store(player);
+			}
+		});
 
 		try {
 			boolean success = fAppearance.get() && fSkills.get() && fRecipes.get() && fInventory.get();
 			fSettings.get();
+			fQuests.get();
 			if (!success) {
 				deletePlayerFromDB(player.getObjectId());
 				return false;
@@ -328,6 +334,8 @@ public class PlayerService {
 		}
 		newPlayer.setMailbox(new Mailbox(newPlayer));
 		newPlayer.setPlayerSettings(new com.aionemu.gameserver.model.gameobjects.player.PlayerSettings());
+		newPlayer.setQuestStateList(new com.aionemu.gameserver.model.gameobjects.player.QuestStateList());
+		com.aionemu.gameserver.services.ClassChangeService.ensureClassic50AscensionCompleted(newPlayer, false);
 		QuickbarPresetService.initializeNewPlayerQuickbar(newPlayer);
 
 		// Mark inventory and equipment as UPDATE_REQUIRED to be saved during character creation

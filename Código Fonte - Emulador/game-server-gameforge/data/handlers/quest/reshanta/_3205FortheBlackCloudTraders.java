@@ -55,7 +55,7 @@ public class _3205FortheBlackCloudTraders extends AbstractQuestHandler {
 			} else if (targetId == npcIds[1]) { // Himusus
 				switch (dialogActionId) {
 					case QUEST_SELECT:
-						return sendQuestDialog(env, 1693);
+						return sendQuestDialog(env, 1352);
 					case SET_SUCCEED:
 						return defaultCloseDialog(env, 16, 16, true, false);
 				}

@@ -64,7 +64,7 @@ public class _30700RaceForTheRelics extends AbstractQuestHandler {
 				}
 			} else if (targetId == KAHRUN_NPC_ID && qs.getQuestVarById(0) == 5) {
 				if (dialogActionId == QUEST_SELECT) {
-					return sendQuestDialog(env, 2716);
+					return sendQuestDialog(env, 2034);
 				} else if (dialogActionId == SET_SUCCEED) {
 					changeQuestStep(env, 5, 5, true);
 					return closeDialogWindow(env);

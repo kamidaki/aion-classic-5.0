@@ -992,12 +992,6 @@
 		<spawn npc_id="730666" respawn_time="295">
 			<spot x="308.0132" y="537.8427" z="1037.2483" h="0" />
 		</spawn>
-		<spawn npc_id="780183" respawn_time="295">
-			<spot x="645.6102" y="729.1095" z="1223.3" h="0" />
-		</spawn>
-		<spawn npc_id="780189" respawn_time="295">
-			<spot x="642.0299" y="683.6251" z="1224.45" h="0" />
-		</spawn>
 		<spawn npc_id="801964" respawn_time="295">
 			<spot x="515.1666" y="546.118" z="1208.5037" h="75" />
 			<spot x="286.9982" y="1111.1022" z="1183.85" h="106" />

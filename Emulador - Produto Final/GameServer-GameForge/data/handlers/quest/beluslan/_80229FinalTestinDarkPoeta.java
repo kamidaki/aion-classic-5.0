@@ -42,7 +42,7 @@ public class _80229FinalTestinDarkPoeta extends AbstractQuestHandler {
 		} else if (qs.getStatus() == QuestStatus.REWARD) {
 			if (env.getTargetId() == 801842) {
 				if (env.getDialogActionId() == USE_OBJECT) {
-					return sendQuestDialog(env, 1352);
+					return sendQuestDialog(env, 2375);
 				} else {
 					return sendQuestEndDialog(env);
 				}

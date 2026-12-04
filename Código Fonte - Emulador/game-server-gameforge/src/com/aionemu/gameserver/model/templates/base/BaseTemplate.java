@@ -5,7 +5,6 @@ import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlAttribute;
 import javax.xml.bind.annotation.XmlType;
 
-import com.aionemu.gameserver.model.base.BaseColorType;
 import com.aionemu.gameserver.model.base.BaseOccupier;
 import com.aionemu.gameserver.model.base.BaseType;
 
@@ -22,11 +21,8 @@ public class BaseTemplate {
 	protected int world;
 	@XmlAttribute(name = "type")
 	protected BaseType type;
-	@XmlAttribute(name = "color")
-	protected BaseColorType color;
 	@XmlAttribute(name = "default_occupier")
 	protected BaseOccupier defaultOccupier = BaseOccupier.BALAUR;
-
 
 	public int getId() {
 		return this.id;
@@ -35,13 +31,9 @@ public class BaseTemplate {
 	public int getWorldId() {
 		return this.world;
 	}
-	
+
 	public BaseType getType() {
 		return type;
-	}
-
-	public BaseColorType getColor() {
-		return color;
 	}
 
 	public BaseOccupier getDefaultOccupier() {

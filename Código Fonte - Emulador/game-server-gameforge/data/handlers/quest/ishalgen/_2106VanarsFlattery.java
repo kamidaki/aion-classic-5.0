@@ -35,7 +35,7 @@ public class _2106VanarsFlattery extends AbstractQuestHandler {
 			if (targetId == 203502) {
 				switch (dialogActionId) {
 					case QUEST_SELECT:
-						return sendQuestDialog(env, 4762);
+						return sendQuestDialog(env, 1011);
 					case ASK_QUEST_ACCEPT:
 						return sendQuestDialog(env, 4);
 					case QUEST_ACCEPT_1:

@@ -72,6 +72,7 @@ public class InstanceBuff implements StatOwner {
 		task = null;
 		endTime = 0;
 		player.getGameStats().endEffect(this);
+		player.getLifeStats().synchronizeWithMaxStats();
 		notify(player);
 	}
 
@@ -85,8 +86,15 @@ public class InstanceBuff implements StatOwner {
 			wmi.forEachPlayer(
 				p -> PacketSendUtility.sendPacket(p, new SM_INSTANCE_SCORE(wmi.getMapId(), new ArenaScoreWriter(arenaScore, p.getObjectId(), false))));
 		}
-		PacketSendUtility.sendPacket(player, new SM_ABNORMAL_STATE(Collections.emptyList(), player.getEffectController().getAbnormals(), 0));
-		player.getEffectController().sendClassSkillStackInfo();
+		// During map-change teleport (player already despawned), TeleportService.SpawnTask sends
+		// SM_ABNORMAL_STATE(BUFF) + SM_CLASS_SKILL_STACK_INFO right after SM_PLAYER_SPAWN (official Classic 5.0 order).
+		if (player.isSpawned()) {
+			int buffSlot = com.aionemu.gameserver.skillengine.model.SkillTargetSlot.BUFF.getId();
+			PacketSendUtility.sendPacket(player, new SM_ABNORMAL_STATE(
+				player.getEffectController().getAbnormalEffectsToTargetSlot(buffSlot),
+				player.getEffectController().getAbnormals(), buffSlot));
+			player.getEffectController().sendClassSkillStackInfo();
+		}
 	}
 
 	public int getRemainingTime() {

@@ -77,7 +77,7 @@ public class _29020MasterTailorsPotential extends AbstractQuestHandler {
 								updateQuestStatus(env);
 								return sendQuestDialog(env, 1352);
 							} else
-								return sendQuestDialog(env, 10001);
+								return sendQuestDialog(env, 2716);
 					}
 			}
 		} else if (qs.getStatus() == QuestStatus.REWARD) {
