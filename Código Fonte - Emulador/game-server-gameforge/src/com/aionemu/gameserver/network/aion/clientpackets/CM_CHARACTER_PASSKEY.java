@@ -7,15 +7,12 @@ import com.aionemu.gameserver.configs.main.SecurityConfig;
 import com.aionemu.gameserver.dao.PlayerPasskeyDAO;
 import com.aionemu.gameserver.model.account.CharacterPasskey;
 import com.aionemu.gameserver.model.account.CharacterPasskey.ConnectType;
-import com.aionemu.gameserver.model.account.PlayerAccountData;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
 import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_CHARACTER_SELECT;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_DELETE_CHARACTER;
 import com.aionemu.gameserver.network.loginserver.LoginServer;
 import com.aionemu.gameserver.services.player.PlayerEnterWorldService;
-import com.aionemu.gameserver.services.player.PlayerService;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -106,17 +103,7 @@ public class CM_CHARACTER_PASSKEY extends AionClientPacket {
 					if (chaPasskey.getConnectType() == ConnectType.ENTER)
 						PlayerEnterWorldService.startEnterWorld(chaPasskey.getObjectId(), client);
 					else if (chaPasskey.getConnectType() == ConnectType.DELETE) {
-						PlayerAccountData playerAccData = client.getAccount().getPlayerAccountData(chaPasskey.getObjectId());
-						if (playerAccData != null) {
-							boolean isDeleted = PlayerService.deletePlayer(playerAccData);
-							if (isDeleted) {
-								client.getAccount().removePlayerAccountData(chaPasskey.getObjectId());
-								client.sendPacket(new SM_DELETE_CHARACTER(chaPasskey.getObjectId(), 0));
-							} else {
-								client.sendPacket(new SM_DELETE_CHARACTER(chaPasskey.getObjectId(), playerAccData.getDeletionTimeInSeconds()));
-								PlayerService.scheduleCharacterDeletion(client, chaPasskey.getObjectId(), playerAccData.getDeletionDate().getTime());
-							}
-						}
+						CM_DELETE_CHARACTER.processDelete(client, client.getLastPlayOk2(), chaPasskey.getObjectId(), false);
 					}
 				} else {
 					chaPasskey.setIsPass(false);

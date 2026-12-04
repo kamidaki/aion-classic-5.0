@@ -69,7 +69,7 @@ public class PacketSendUtility {
 	 * Sends a packet to the given player
 	 */
 	public static void sendPacket(Player player, AionServerPacket packet) {
-		if (player.isOnline())
+		if (player != null && player.isOnline())
 			player.getClientConnection().sendPacket(packet);
 	}
 
@@ -93,6 +93,8 @@ public class PacketSendUtility {
 	 * Broadcasts a packet to all players that the given object knows.
 	 */
 	public static void broadcastPacket(VisibleObject object, AionServerPacket packet) {
+		if (object == null || object.getKnownList() == null)
+			return;
 		object.getKnownList().forEachPlayer(player -> sendPacket(player, packet));
 	}
 
@@ -100,6 +102,8 @@ public class PacketSendUtility {
 	 * Broadcasts a packet to all players that the given object knows and which match the filter.
 	 */
 	public static void broadcastPacket(VisibleObject object, AionServerPacket packet, Predicate<Player> filter) {
+		if (object == null || object.getKnownList() == null)
+			return;
 		object.getKnownList().forEachPlayer(player -> {
 			if (filter.test(player))
 				sendPacket(player, packet);
@@ -124,6 +128,8 @@ public class PacketSendUtility {
 	}
 
 	public static void broadcastPacketAndAIEvent(Creature creature, AionServerPacket packet, AIEventType et) {
+		if (creature == null || creature.getKnownList() == null)
+			return;
 		creature.getKnownList().forEachObject(object -> {
 			if (object instanceof Player player)
 				sendPacket(player, packet);
@@ -147,6 +153,8 @@ public class PacketSendUtility {
 		if (toSelf && object instanceof Player player)
 			sendPacket(player, packet);
 
+		if (object == null || object.getKnownList() == null)
+			return;
 		object.getKnownList().forEachPlayer(player -> {
 			if (filter.test(player))
 				sendPacket(player, packet);

@@ -591,7 +591,7 @@ public class Player extends Creature {
 			return regularWarehouse;
 
 		if (storageType == StorageType.ACCOUNT_WAREHOUSE.getId())
-			return playerAccount.getAccountWarehouse();
+			return playerAccount != null ? playerAccount.getAccountWarehouse() : null;
 
 		if (storageType == StorageType.LEGION_WAREHOUSE.getId() && getLegion() != null)
 			return new LegionStorageProxy(getLegion().getLegionWarehouse(), this);

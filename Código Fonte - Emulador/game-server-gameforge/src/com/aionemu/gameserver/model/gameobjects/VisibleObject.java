@@ -128,7 +128,7 @@ public abstract class VisibleObject extends AionObject {
 	 * @return true if object is spawned.
 	 */
 	public boolean isSpawned() {
-		return getPosition().isSpawned();
+		return getPosition() != null && getPosition().isSpawned();
 	}
 
 	/**

@@ -68,7 +68,16 @@ public class RecipeService {
 	}
 
 	public static void autoLearnRecipes(Player player, int skillId, int skillLvl) {
-		for (RecipeTemplate recipe : DataManager.RECIPE_DATA.getAutolearnRecipes(player.getRace(), skillId, skillLvl))
-			player.getRecipeList().addRecipe(player, recipe.getId());
+		if (player == null || player.getRecipeList() == null) {
+			return;
+		}
+		boolean deferPersistence = player.getEffectController() == null; // character creation before DB insert
+		for (RecipeTemplate recipe : DataManager.RECIPE_DATA.getAutolearnRecipes(player.getRace(), skillId, skillLvl)) {
+			if (deferPersistence) {
+				player.getRecipeList().addRecipeInMemory(recipe.getId());
+			} else {
+				player.getRecipeList().addRecipe(player, recipe.getId());
+			}
+		}
 	}
 }

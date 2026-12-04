@@ -164,18 +164,37 @@ public class Account implements Iterable<PlayerAccountData> {
 	public List<PlayerAccountData> getSortedAccountsList() {
 		List<PlayerAccountData> list = new ArrayList<>(players.values());
 		list.sort((o1, o2) -> {
+			// Official Classic 5.0 Game.dll (0x18089FB8A -> 0x1801A3220) always selects index 0 on S_CHARACTER_LIST.
+			// Keep valid (non-deleting) characters ahead of characters pending deletion so the client always
+			// lands on an active character whenever one exists.
+			boolean d1 = o1.getDeletionDate() != null;
+			boolean d2 = o2.getDeletionDate() != null;
+			if (d1 != d2) {
+				return d1 ? 1 : -1;
+			}
 			Timestamp t1 = o1.getPlayerCommonData().getLastOnline();
 			Timestamp t2 = o2.getPlayerCommonData().getLastOnline();
-			if (t1 == null && t2 == null) {
-				return 0;
+			if (t1 != null || t2 != null) {
+				if (t1 == null) {
+					return 1;
+				}
+				if (t2 == null) {
+					return -1;
+				}
+				int cmp = t2.compareTo(t1);
+				if (cmp != 0) {
+					return cmp;
+				}
 			}
-			if (t1 == null) {
-				return 1;
+			Timestamp c1 = o1.getCreationDate();
+			Timestamp c2 = o2.getCreationDate();
+			if (c1 != null && c2 != null) {
+				int cmp = c1.compareTo(c2);
+				if (cmp != 0) {
+					return cmp;
+				}
 			}
-			if (t2 == null) {
-				return -1;
-			}
-			return t2.compareTo(t1);
+			return Integer.compare(o1.getPlayerCommonData().getPlayerObjId(), o2.getPlayerCommonData().getPlayerObjId());
 		});
 		return list;
 	}
