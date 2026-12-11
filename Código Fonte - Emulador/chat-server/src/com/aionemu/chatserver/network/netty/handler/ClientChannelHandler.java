@@ -34,7 +34,7 @@ public class ClientChannelHandler extends AbstractChannelHandler {
 		state = ClientChannelHandlerState.CONNECTED;
 		inetAddress = ((InetSocketAddress) ctx.channel().remoteAddress()).getAddress();
 		associatedChannel = ctx.channel();
-		log.info("Channel connected Ip: {}", inetAddress.getHostAddress());
+		log.debug("Channel connected IP: {}", inetAddress.getHostAddress());
 	}
 
 	@Override

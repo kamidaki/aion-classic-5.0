@@ -24,7 +24,7 @@ public abstract class AbstractChannelHandler extends ChannelInboundHandlerAdapte
 
 	@Override
 	public void channelInactive(ChannelHandlerContext ctx) throws Exception {
-		log.info("Channel disconnected IP: {}", inetAddress != null ? inetAddress.getHostAddress() : "UNKNOWN");
+		log.debug("Channel disconnected IP: {}", inetAddress != null ? inetAddress.getHostAddress() : "UNKNOWN");
 		super.channelInactive(ctx);
 	}
 

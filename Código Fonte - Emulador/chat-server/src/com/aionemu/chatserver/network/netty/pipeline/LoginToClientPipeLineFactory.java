@@ -5,6 +5,7 @@ import io.netty.channel.ChannelPipeline;
 import io.netty.channel.group.ChannelGroup;
 import io.netty.channel.socket.SocketChannel;
 import io.netty.util.concurrent.DefaultEventExecutorGroup;
+import io.netty.util.concurrent.DefaultThreadFactory;
 import io.netty.util.concurrent.EventExecutorGroup;
 
 import com.aionemu.chatserver.network.aion.ClientPacketHandler;
@@ -27,7 +28,7 @@ public class LoginToClientPipeLineFactory extends ChannelInitializer<SocketChann
 	public LoginToClientPipeLineFactory(ClientPacketHandler clientPacketHandler, ChannelGroup channelGroup) {
 		this.clientPacketHandler = clientPacketHandler;
 		this.channelGroup = channelGroup;
-		this.executorGroup = new DefaultEventExecutorGroup(THREADS_MAX);
+		this.executorGroup = new DefaultEventExecutorGroup(THREADS_MAX, new DefaultThreadFactory("ChatClientPool"));
 	}
 
 	public LoginToClientPipeLineFactory(ClientPacketHandler clientPacketHandler) {

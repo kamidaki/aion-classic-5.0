@@ -52,7 +52,7 @@ public class ChatChannels {
 	 */
 	public static Channel getOrCreate(ChatClient client, String identifier) {
 		if (LoggingConfig.LOG_CHANNEL_REQUEST)
-			log.info("{} requested channel: {}", client, identifier);
+			log.debug("{} requested channel: {}", client, identifier);
 
 		String[] parts = identifier.split("\u0001"); // { @, trade_Housing_barrack, 1.0.AION.KOR }
 		if (parts.length != 3)
