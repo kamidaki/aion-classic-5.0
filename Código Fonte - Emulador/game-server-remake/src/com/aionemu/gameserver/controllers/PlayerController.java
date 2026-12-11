@@ -304,10 +304,8 @@ public class PlayerController extends CreatureController<Player> {
 		}
 
 		// Release summon
+		// PvP kills for Daeva Pass are dispatched EXCLUSIVELY through PvpService.java (never from generic death hooks)
 		com.aionemu.gameserver.services.player.BattlePassService.getInstance().onPlayerDeath(player);
-		if (master instanceof Player killer && !killer.equals(player)) {
-			com.aionemu.gameserver.services.player.BattlePassService.getInstance().onKillPlayer(killer, player);
-		}
 		Summon summon = player.getSummon();
 		if (summon != null)
 			SummonsService.release(summon, UnsummonType.MASTER_DEATH);

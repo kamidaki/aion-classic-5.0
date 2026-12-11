@@ -119,10 +119,11 @@ public class MonsterHunt extends AbstractTemplateQuestHandler {
 				}
 			}
 		} else if (qs.getStatus() == QuestStatus.START) {
-			if (endNpcIds.contains(targetId)) {
+			boolean remoteAllowed = targetId == 0 && DataManager.QUEST_DATA.getQuestById(questId).isCanReport();
+			if (endNpcIds.contains(targetId) || remoteAllowed) {
 				if (dialogActionId == QUEST_SELECT) {
 					return sendQuestDialog(env, endDialogId != 0 ? endDialogId : 1352);
-				} else if (dialogActionId == SELECT_QUEST_REWARD) {
+				} else if (dialogActionId == SELECT_QUEST_REWARD || dialogActionId == SELECT_QUEST_REWARD_REMOTE) {
 					for (Monster mi : monsters) {
 						int endVar = mi.getEndVar();
 						int varId = mi.getVar();
@@ -141,17 +142,19 @@ public class MonsterHunt extends AbstractTemplateQuestHandler {
 					}
 					qs.setStatus(QuestStatus.REWARD);
 					updateQuestStatus(env);
-					return sendQuestDialog(env, 5);
+					return sendQuestDialog(env, dialogActionId == SELECT_QUEST_REWARD_REMOTE ? 56 : 5);
 				}
 			}
 		} else if (qs.getStatus() == QuestStatus.REWARD) {
-			if (endNpcIds.contains(targetId)) {
+			boolean remoteAllowed = targetId == 0 && DataManager.QUEST_DATA.getQuestById(questId).isCanReport();
+			if (endNpcIds.contains(targetId) || remoteAllowed) {
 				if (!aggroNpcIds.isEmpty() || isDataDriven) {
 					switch (dialogActionId) {
 						case QUEST_SELECT:
 						case USE_OBJECT:
 							return sendQuestDialog(env, 10002);
 						case SELECT_QUEST_REWARD:
+						case SELECT_QUEST_REWARD_REMOTE:
 							if (workItems != null) {
 								for (QuestItems item : workItems) {
 									long currentCount = player.getInventory().getItemCountByItemId(item.getItemId());

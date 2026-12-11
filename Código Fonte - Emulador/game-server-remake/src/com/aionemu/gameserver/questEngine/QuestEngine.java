@@ -11,6 +11,7 @@ import com.aionemu.commons.scripting.classlistener.AggregatedClassListener;
 import com.aionemu.commons.scripting.classlistener.OnClassLoadUnloadListener;
 import com.aionemu.gameserver.configs.main.GSConfig;
 import com.aionemu.gameserver.dataholders.DataManager;
+import com.aionemu.gameserver.model.DialogAction;
 import com.aionemu.gameserver.model.GameEngine;
 import com.aionemu.gameserver.model.Race;
 import com.aionemu.gameserver.model.gameobjects.Item;
@@ -115,7 +116,8 @@ public class QuestEngine implements GameEngine {
 	}
 
 	public void clear() {
-		CronService.getInstance().cancel(messageTask);
+		if (messageTask != null && CronService.getInstance() != null)
+			CronService.getInstance().cancel(messageTask);
 		QuestService.clearQuestDrops();
 		questNpcs.clear();
 		questItemRelated.clear();
@@ -152,14 +154,21 @@ public class QuestEngine implements GameEngine {
 			AbstractQuestHandler questHandler;
 			if (env.getQuestId() != 0) {
 				questHandler = getQuestHandlerByQuestId(env.getQuestId());
-				if (questHandler != null)
+				if (questHandler != null) {
 					if (questHandler.onDialogEvent(env))
 						return true;
-					else {
-						QuestTemplate qt = DataManager.QUEST_DATA.getQuestById(env.getQuestId());
-						if (qt != null && qt.getCategory() == QuestCategory.CHALLENGE_TASK)
-							PacketSendUtility.sendPacket(env.getPlayer(), SM_SYSTEM_MESSAGE.STR_MSG_QUEST_LIMIT_START_DAILY(9));
+					int fallbackDialogActionId = getClassicDialogActionFallback(env.getDialogActionId());
+					if (fallbackDialogActionId != 0) {
+						int originalDialogActionId = env.getDialogActionId();
+						env.setDialogActionId(fallbackDialogActionId);
+						if (questHandler.onDialogEvent(env))
+							return true;
+						env.setDialogActionId(originalDialogActionId);
 					}
+					QuestTemplate qt = DataManager.QUEST_DATA.getQuestById(env.getQuestId());
+					if (qt != null && qt.getCategory() == QuestCategory.CHALLENGE_TASK)
+						PacketSendUtility.sendPacket(env.getPlayer(), SM_SYSTEM_MESSAGE.STR_MSG_QUEST_LIMIT_START_DAILY(9));
+				}
 			} else {
 				Npc npc = (Npc) env.getVisibleObject();
 				for (int questId : getQuestNpc(npc == null ? 0 : npc.getNpcId()).getOnTalkEvent()) {
@@ -177,6 +186,16 @@ public class QuestEngine implements GameEngine {
 			return false;
 		}
 		return false;
+	}
+
+	private static int getClassicDialogActionFallback(int dialogActionId) {
+		return switch (dialogActionId) {
+			case DialogAction.QUEST_ACCEPT_SIMPLE -> DialogAction.QUEST_ACCEPT_1;
+			case DialogAction.QUEST_REFUSE_SIMPLE -> DialogAction.QUEST_REFUSE_1;
+			case DialogAction.SELECT_QUEST_REWARD_REMOTE -> DialogAction.SELECT_QUEST_REWARD;
+			case DialogAction.CHECK_USER_HAS_QUEST_ITEM_REMOTE -> DialogAction.CHECK_USER_HAS_QUEST_ITEM;
+			default -> 0;
+		};
 	}
 
 	public boolean onKill(QuestEnv env) {
@@ -744,7 +763,7 @@ public class QuestEngine implements GameEngine {
 		QuestTemplate template = DataManager.QUEST_DATA.getQuestById(questId);
 		Race racePermitted = template.getRacePermitted();
 		List<Integer> quests;
-		if (racePermitted == null) {
+		if (racePermitted == null || racePermitted == Race.PC_ALL) {
 			quests = getOrCreateOnLevelUpForRace(Race.ASMODIANS);
 			if (!quests.contains(questId))
 				quests.add(questId);

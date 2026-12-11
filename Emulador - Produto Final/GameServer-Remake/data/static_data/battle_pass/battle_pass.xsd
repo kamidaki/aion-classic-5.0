@@ -198,6 +198,7 @@
             <xs:enumeration value="GATHER"/>
             <xs:enumeration value="QUEST_COMPLETE"/>
             <xs:enumeration value="ZONE_ENTER"/>
+            <xs:enumeration value="INSTANCE_ENTER"/>
             <xs:enumeration value="TIME_TICK"/>
             <xs:enumeration value="CHEST_OPEN"/>
             <xs:enumeration value="BR_PHASE_SURVIVE"/>

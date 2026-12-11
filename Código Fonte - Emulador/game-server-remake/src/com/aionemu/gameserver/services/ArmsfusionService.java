@@ -84,6 +84,11 @@ public class ArmsfusionService {
 			return;
 		}
 
+		if (!player.getEquipment().canUseItemRequirements(mainWeapon, true)
+			|| !player.getEquipment().canUseItemRequirements(fuseWeapon, true)) {
+			return;
+		}
+
 		// You can not combine Conditioning and Augmenting
 		if (mainWeapon.getImprovement() != null && fuseWeapon.getImprovement() != null) {
 			if (mainWeapon.getImprovement().getChargeWay() != fuseWeapon.getImprovement().getChargeWay()) {

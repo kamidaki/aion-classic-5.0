@@ -1,13 +1,13 @@
 <?xml version='1.0' encoding='utf-8'?>
 <quest_scripts xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="quest_script_data.xsd">
-	<item_collecting id="31002" />
-	<report_to id="31000" />
-	<report_to id="31001" />
-	<report_to id="31004" />
-	<report_to id="31006" />
-	<report_to id="31007" />
-	<report_to id="31008" />
-	<report_to id="31009" />
-	<monster_hunt id="31003" />
-	<monster_hunt id="31005" />
+	<item_collecting id="31002" start_npc_ids="801752" />
+	<report_to id="31000" start_npc_ids="801752" end_npc_ids="801815" />
+	<report_to id="31001" start_npc_ids="801752" end_npc_ids="801816" />
+	<report_to id="31004" start_npc_ids="801747" end_npc_ids="801752" />
+	<report_to id="31006" start_npc_ids="801815" />
+	<report_to id="31007" start_npc_ids="801815" />
+	<report_to id="31008" start_npc_ids="801816" />
+	<report_to id="31009" start_npc_ids="801816" />
+	<monster_hunt id="31003" start_npc_ids="801752" />
+	<monster_hunt id="31005" start_npc_ids="801752" />
 </quest_scripts>

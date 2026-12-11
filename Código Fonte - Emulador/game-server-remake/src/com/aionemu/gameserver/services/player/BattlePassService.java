@@ -57,6 +57,8 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 import com.aionemu.gameserver.utils.idfactory.IDFactory;
 import com.aionemu.gameserver.world.World;
+import com.aionemu.gameserver.world.WorldMapInstance;
+import com.aionemu.gameserver.world.WorldMapType;
 import com.aionemu.gameserver.world.zone.ZoneInstance;
 
 /**
@@ -78,6 +80,43 @@ public class BattlePassService {
 	private static final int MAX_SYNC_REWARDS_PER_PACKET = 100;
 	private static final int MAX_SYNC_MISSION_BYTES = 5200;
 	private static final int MAX_ACHIEVEMENTS_PER_PACKET = 80;
+
+	/**
+	 * Instance-flagged maps that are NOT genuine PvE/PvP dungeons (tutorials, prisons,
+	 * solo campaign/story quest rooms, test maps, and non-dungeon event/arena dummies).
+	 * These MUST NEVER trigger {@link BattlePassTrigger#INSTANCE_ENTER}.
+	 */
+	private static final Set<Integer> EXCLUDED_NON_DUNGEON_INSTANCE_MAP_IDS = Set.of(
+		WorldMapType.NO_ZONE_NAME.getId(),
+		WorldMapType.ID_TEST_DUNGEON.getId(),
+		WorldMapType.Test_MRT_IDZone.getId(),
+		WorldMapType.LAND_OF_SHADOWS.getId(),
+		WorldMapType.LF_PRISON.getId(),
+		WorldMapType.DF_PRISON.getId(),
+		WorldMapType.KARAMATIS.getId(),
+		WorldMapType.KARAMATIS_B.getId(),
+		WorldMapType.AERDINA.getId(),
+		WorldMapType.GERANAIA.getId(),
+		WorldMapType.FRAGMENT_OF_DARKNESS.getId(),
+		WorldMapType.IDLF1B_STIGMA.getId(),
+		WorldMapType.SANCTUM_UNDERGROUND_ARENA.getId(),
+		WorldMapType.TRINIEL_UNDERGROUND_ARENA.getId(),
+		WorldMapType.IDAB_PRO_L3.getId(),
+		WorldMapType.ATAXIAR.getId(),
+		WorldMapType.ATAXIAR_B.getId(),
+		WorldMapType.BREGIRUN.getId(),
+		WorldMapType.NIDALBER.getId(),
+		WorldMapType.ARKANIS_TEMPLE.getId(),
+		WorldMapType.SPACE_OF_OBLIVION.getId(),
+		WorldMapType.SPACE_OF_DESTINY.getId(),
+		WorldMapType.IDAB_PRO_D3.getId(),
+		WorldMapType.UDAS_TEMPLE_Q.getId(),
+		WorldMapType.LOWER_UDAS_TEMPLE_Q.getId(),
+		WorldMapType.QUEST_LINKGATE_FOUNDRY.getId(),
+		WorldMapType.CUBIC_QUEST_ZONE.getId(),
+		WorldMapType.CUBIC_MISSION_ZONE.getId(),
+		WorldMapType.EVENT_DAMAGE_01.getId()
+	);
 
 	public enum AcquisitionSource {
 		MONSTER_DROP,
@@ -104,6 +143,10 @@ public class BattlePassService {
 
 	private final Map<String, Long> pvpAntiFeedCooldowns = new ConcurrentHashMap<>();
 	private final Map<String, Long> mapEnterCooldowns = new ConcurrentHashMap<>();
+	/** Tracks the last (worldId, instanceId) seen per online player so initial login/relogin never triggers travel or instance entry. */
+	private final Map<Integer, Long> sessionWorldInstanceKeys = new ConcurrentHashMap<>();
+	/** Deduplicates INSTANCE_ENTER progression per (playerId, worldId, instanceId). */
+	private final Set<String> enteredInstanceKeys = ConcurrentHashMap.newKeySet();
 
 	private volatile Timestamp resetStart;
 	private volatile Timestamp dailyResetEnd;
@@ -198,6 +241,7 @@ public class BattlePassService {
 
 		pvpAntiFeedCooldowns.clear();
 		mapEnterCooldowns.clear();
+		enteredInstanceKeys.clear();
 
 		log.info("Daeva Pass activated monthly season temporada_{} (cycle={}, clientSeasonId={}, name='{}', missions={}, rewards={}).",
 			String.format("%02d", season.getMonth()),
@@ -279,89 +323,98 @@ public class BattlePassService {
 			return;
 		}
 
+		// Record the player's initial login (worldId, instanceId) BEFORE CM_LEVEL_READY so login/relogin
+		// is NEVER misinterpreted as map exploration or dungeon/instance entry.
+		long initialKey = makeWorldInstanceKey(player);
+		if (initialKey != 0L) {
+			sessionWorldInstanceKeys.put(player.getObjectId(), initialKey);
+		}
+
 		final int cycle = win.seasonCycle();
 		final long nowMs = clock.millis();
-		Map<Integer, BattlePassSeason> playerSeasons = PlayerBattlePassDAO.loadPlayerBattlePass(player, cycle, seasonDef, activeRewardsById);
-		Map<Integer, BattlePassQuest> playerQuests = PlayerBattlePassDAO.loadPlayerBattleQuest(player, cycle, activeMissionsByEventId);
+		synchronized (player.getPlayerBattlePass()) {
+			Map<Integer, BattlePassSeason> playerSeasons = PlayerBattlePassDAO.loadPlayerBattlePass(player, cycle, seasonDef, activeRewardsById);
+			Map<Integer, BattlePassQuest> playerQuests = PlayerBattlePassDAO.loadPlayerBattleQuest(player, cycle, activeMissionsByEventId);
 
-		// Prune expired DAILY / WEEKLY quests for this cycle
-		List<Integer> expiredQuestOids = new ArrayList<>();
-		for (BattlePassQuest q : new ArrayList<>(playerQuests.values())) {
-			if (q.getType() != BattleQuestType.SEASON && q.getEndateDate() != null && q.getEndateDate().getTime() < nowMs) {
-				playerQuests.remove(q.getObjectId());
-				expiredQuestOids.add(q.getObjectId());
+			// Prune ONLY genuinely expired DAILY / WEEKLY quests for this cycle (never reset active persisted progress)
+			List<Integer> expiredQuestOids = new ArrayList<>();
+			for (BattlePassQuest q : new ArrayList<>(playerQuests.values())) {
+				if (q.getType() != BattleQuestType.SEASON && q.getEndateDate() != null && q.getEndateDate().getTime() < nowMs) {
+					playerQuests.remove(q.getObjectId());
+					expiredQuestOids.add(q.getObjectId());
+				}
 			}
-		}
-		if (!expiredQuestOids.isEmpty()) {
-			PlayerBattlePassDAO.deletePlayerQuestsBatch(player, expiredQuestOids);
-		}
-
-		player.getPlayerBattlePass().setBattlePassSeason(playerSeasons);
-		player.getPlayerBattlePass().setBattlePassQuest(playerQuests);
-
-		List<BattlePassSeason> newSeasons = new ArrayList<>();
-		Map<Integer, Collection<BattlePassReward>> newRewardsBySeason = new HashMap<>();
-		List<BattlePassQuest> newQuests = new ArrayList<>();
-
-		int sid = seasonDef.getClientSeasonId();
-		BattlePassSeason bps = playerSeasons.get(sid);
-		if (bps == null) {
-			bps = new BattlePassSeason(sid, cycle, 1, 0L, seasonDef.getMaxLevel());
-			playerSeasons.put(sid, bps);
-			newSeasons.add(bps);
-		}
-
-		List<BattlePassReward> missingRewards = new ArrayList<>();
-		for (BattlePassRewardTemplate rdef : activeRewards) {
-			if (!bps.getRewards().containsKey(rdef.getLevel())) {
-				BattlePassReward bpr = new BattlePassReward(rdef.getRewardId(), rdef.getLevel(), false, false);
-				bps.getRewards().put(rdef.getLevel(), bpr);
-				missingRewards.add(bpr);
+			if (!expiredQuestOids.isEmpty()) {
+				PlayerBattlePassDAO.deletePlayerQuestsBatch(player, expiredQuestOids);
 			}
-		}
-		if (!missingRewards.isEmpty()) {
-			newRewardsBySeason.put(sid, missingRewards);
-		}
 
-		Timestamp seasonEndTs = new Timestamp(win.endEpochSec() * 1000L);
-		for (BattlePassMissionTemplate mdef : activeMissions) {
-			if (!player.getPlayerBattlePass().haveQuest(mdef.getEventId())) {
-				Timestamp endTs = switch (mdef.getCategory()) {
-					case DAILY -> this.dailyResetEnd;
-					case WEEKLY -> this.weeklyResetEnd;
-					case SEASON -> seasonEndTs;
-				};
-				BattlePassQuest q = new BattlePassQuest(
-					IDFactory.getInstance().nextId(),
-					mdef.getEventId(),
-					sid,
-					cycle,
-					mdef.getCategory(),
-					BattleQuestState.START,
-					0,
-					"",
-					this.resetStart,
-					endTs
-				);
-				playerQuests.put(q.getObjectId(), q);
-				newQuests.add(q);
+			player.getPlayerBattlePass().setBattlePassSeason(playerSeasons);
+			player.getPlayerBattlePass().setBattlePassQuest(playerQuests);
+
+			List<BattlePassSeason> newSeasons = new ArrayList<>();
+			Map<Integer, Collection<BattlePassReward>> newRewardsBySeason = new HashMap<>();
+			List<BattlePassQuest> newQuests = new ArrayList<>();
+
+			int sid = seasonDef.getClientSeasonId();
+			BattlePassSeason bps = playerSeasons.get(sid);
+			if (bps == null) {
+				bps = new BattlePassSeason(sid, cycle, 1, 0L, seasonDef.getMaxLevel());
+				playerSeasons.put(sid, bps);
+				newSeasons.add(bps);
 			}
-		}
 
-		if (!newSeasons.isEmpty()) {
-			PlayerBattlePassDAO.storeSeasonsBatch(player, cycle, newSeasons);
-		}
-		if (!newRewardsBySeason.isEmpty()) {
-			PlayerBattlePassDAO.storeRewardsBatch(player, cycle, newRewardsBySeason);
-		}
-		if (!newQuests.isEmpty()) {
-			PlayerBattlePassDAO.storeQuestsBatch(player, cycle, newQuests);
-		}
+			List<BattlePassReward> missingRewards = new ArrayList<>();
+			for (BattlePassRewardTemplate rdef : activeRewards) {
+				if (!bps.getRewards().containsKey(rdef.getLevel())) {
+					BattlePassReward bpr = new BattlePassReward(rdef.getRewardId(), rdef.getLevel(), false, false);
+					bps.getRewards().put(rdef.getLevel(), bpr);
+					missingRewards.add(bpr);
+				}
+			}
+			if (!missingRewards.isEmpty()) {
+				newRewardsBySeason.put(sid, missingRewards);
+			}
 
-		sendClientSync(player);
-		PacketSendUtility.sendPacket(player, new S_CLEAR_ACHIEVEMENT_EVENT());
-		sendAchievementsChunked(player);
-		PacketSendUtility.sendPacket(player, new S_BATTLEPASS_LIST(player));
+			Timestamp seasonEndTs = new Timestamp(win.endEpochSec() * 1000L);
+			for (BattlePassMissionTemplate mdef : activeMissions) {
+				if (!player.getPlayerBattlePass().haveQuest(mdef.getEventId())) {
+					Timestamp endTs = switch (mdef.getCategory()) {
+						case DAILY -> this.dailyResetEnd;
+						case WEEKLY -> this.weeklyResetEnd;
+						case SEASON -> seasonEndTs;
+					};
+					BattlePassQuest q = new BattlePassQuest(
+						IDFactory.getInstance().nextId(),
+						mdef.getEventId(),
+						sid,
+						cycle,
+						mdef.getCategory(),
+						BattleQuestState.START,
+						0,
+						"",
+						this.resetStart,
+						endTs
+					);
+					playerQuests.put(q.getObjectId(), q);
+					newQuests.add(q);
+				}
+			}
+
+			if (!newSeasons.isEmpty()) {
+				PlayerBattlePassDAO.storeSeasonsBatch(player, cycle, newSeasons);
+			}
+			if (!newRewardsBySeason.isEmpty()) {
+				PlayerBattlePassDAO.storeRewardsBatch(player, cycle, newRewardsBySeason);
+			}
+			if (!newQuests.isEmpty()) {
+				PlayerBattlePassDAO.storeQuestsBatch(player, cycle, newQuests);
+			}
+
+			sendClientSync(player);
+			PacketSendUtility.sendPacket(player, new S_CLEAR_ACHIEVEMENT_EVENT());
+			sendAchievementsChunked(player);
+			PacketSendUtility.sendPacket(player, new S_BATTLEPASS_LIST(player));
+		}
 	}
 
 	private void sendAchievementsChunked(Player player) {
@@ -444,8 +497,10 @@ public class BattlePassService {
 		if (disp != null) {
 			disp.clearPlayerTransientState(pid);
 		}
+		sessionWorldInstanceKeys.remove(pid);
 		String prefix = pid + ":";
 		mapEnterCooldowns.keySet().removeIf(k -> k.startsWith(prefix));
+		enteredInstanceKeys.removeIf(k -> k.startsWith(prefix));
 	}
 
 	// ==================== VERIFIED GAMEPLAY & BATTLE ROYALE EVENT HOOKS ====================
@@ -554,6 +609,85 @@ public class BattlePassService {
 			.inSafeZone(false)
 			.build();
 		dispatchForPlayer(player, event);
+	}
+
+	/**
+	 * Called from {@code CM_LEVEL_READY} after a client finishes loading a map.
+	 * Strictly distinguishes initial login / relogin (ignored — zero phantom progression)
+	 * from genuine post-login transitions into another map or valid dungeon/instance.
+	 */
+	public void onLevelReady(Player player) {
+		if (player == null || !player.isOnline() || player.getPosition() == null) {
+			return;
+		}
+		long currentKey = makeWorldInstanceKey(player);
+		if (currentKey == 0L) {
+			return;
+		}
+		Long prevKey = sessionWorldInstanceKeys.put(player.getObjectId(), currentKey);
+		if (prevKey == null || prevKey.longValue() == currentKey) {
+			// Initial login, relogin into same map/instance, or same-map respawn: NEVER count as travel or instance entry!
+			return;
+		}
+		int worldId = player.getWorldId();
+		onEnterMap(player, worldId);
+		WorldMapInstance instance = player.getPosition().getWorldMapInstance();
+		if (isValidDaevaPassInstance(worldId, instance)) {
+			onEnterInstance(player, instance);
+		}
+	}
+
+	/**
+	 * Returns {@code true} ONLY when {@code instance} represents a genuine playable PvE/PvP dungeon or instance.
+	 * Strictly excludes cities, open-world zones, personal housing/studios, tutorials, prisons, test maps,
+	 * and solo campaign/story quest rooms.
+	 */
+	public static boolean isValidDaevaPassInstance(int worldId, WorldMapInstance instance) {
+		if (worldId <= 0 || instance == null || instance.getParent() == null) {
+			return false;
+		}
+		if (!instance.getParent().isInstanceType()) {
+			return false;
+		}
+		if (instance.isPersonal() || WorldMapType.isPersonal(worldId)) {
+			return false;
+		}
+		if (worldId >= 900000000 || EXCLUDED_NON_DUNGEON_INSTANCE_MAP_IDS.contains(worldId)) {
+			return false;
+		}
+		return true;
+	}
+
+	public void onEnterInstance(Player player, WorldMapInstance instance) {
+		if (player == null || !player.isOnline() || instance == null) {
+			return;
+		}
+		int worldId = instance.getMapId();
+		if (!isValidDaevaPassInstance(worldId, instance)) {
+			return;
+		}
+		String dedupKey = player.getObjectId() + ":inst:" + worldId + ":" + instance.getInstanceId();
+		if (!enteredInstanceKeys.add(dedupKey)) {
+			return;
+		}
+		BattlePassEvent event = baseBuilder(BattlePassTrigger.INSTANCE_ENTER, player)
+			.context(BattlePassPlayContext.INSTANCE)
+			.amount(1)
+			.mapId(worldId)
+			.build();
+		dispatchForPlayer(player, event);
+	}
+
+	private static long makeWorldInstanceKey(Player player) {
+		if (player == null || player.getPosition() == null) {
+			return 0L;
+		}
+		int worldId = player.getWorldId();
+		if (worldId <= 0) {
+			return 0L;
+		}
+		int instanceId = player.getInstanceId();
+		return (((long) worldId) << 32) | (instanceId & 0xFFFFFFFFL);
 	}
 
 	public void onEnterMap(Player player, int mapId) {

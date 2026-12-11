@@ -118,7 +118,7 @@ public class ItemCollecting extends AbstractTemplateQuestHandler {
 					case SETPRO1:
 						return defaultCloseDialog(env, 0, 1);
 				}
-			} else if (endNpcIds.contains(targetId)) {
+			} else if (endNpcIds.contains(targetId) || (targetId == 0 && DataManager.QUEST_DATA.getQuestById(questId).isCanReport())) {
 				switch (dialogActionId) {
 					case QUEST_SELECT:
 						return sendQuestDialog(env, startDialogId2 != 0 ? startDialogId2 : isDataDriven ? 1011 : 2375);
@@ -126,6 +126,9 @@ public class ItemCollecting extends AbstractTemplateQuestHandler {
 						int okDialogId = checkOkDialogId != 0 ? checkOkDialogId : isDataDriven ? 10000 : 5;
 						int failDialogId = checkFailDialogId != 0 ? checkFailDialogId : isDataDriven ? 10001 : 2716;
 						return checkQuestItems(env, var, var, true, okDialogId, failDialogId); // reward
+					case CHECK_USER_HAS_QUEST_ITEM_REMOTE:
+						int remoteFailDialogId = checkFailDialogId != 0 ? checkFailDialogId : isDataDriven ? 10001 : 2716;
+						return checkQuestItems(env, var, var, true, 56, remoteFailDialogId); // remote reward
 					case CHECK_USER_HAS_QUEST_ITEM_SIMPLE:
 						return checkQuestItemsSimple(env, var, var, true, 5, 0, 0); // reward
 					case FINISH_DIALOG:
@@ -147,7 +150,7 @@ public class ItemCollecting extends AbstractTemplateQuestHandler {
 				return true; // looting
 			}
 		} else if (qs.getStatus() == QuestStatus.REWARD) {
-			if (endNpcIds.contains(targetId)) {
+			if (endNpcIds.contains(targetId) || (targetId == 0 && DataManager.QUEST_DATA.getQuestById(questId).isCanReport())) {
 				if (workItems != null) {
 					for (QuestItems item : workItems) {
 						long currentCount = player.getInventory().getItemCountByItemId(item.getItemId());

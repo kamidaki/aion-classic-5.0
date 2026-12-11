@@ -260,6 +260,7 @@ public final class PlayerEnterWorldService {
 			}
 
 			StigmaService.onPlayerLogin(player);
+			player.getEquipment().validateEquippedItemsOnLogin();
 			InstanceService.onPlayerLogin(player);
 
 			// 1. SM_ENTER_WORLD_CHECK (0x0133)

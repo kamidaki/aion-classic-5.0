@@ -1,39 +1,39 @@
 <?xml version='1.0' encoding='utf-8'?>
 <quest_scripts xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="quest_script_data.xsd">
-	<item_collecting id="14500" />
-	<item_collecting id="24500" />
-	<report_to id="14510" />
-	<report_to id="14511" />
-	<report_to id="14512" />
-	<report_to id="14513" />
-	<report_to id="14514" />
-	<report_to id="14515" />
-	<report_to id="14532" />
-	<report_to id="14540" />
-	<report_to id="14541" />
-	<report_to id="14542" />
-	<report_to id="24510" />
-	<report_to id="24511" />
-	<report_to id="24512" />
-	<report_to id="24513" />
-	<report_to id="24514" />
-	<report_to id="24515" />
-	<report_to id="24532" />
-	<report_to id="24540" />
-	<report_to id="24541" />
-	<report_to id="24542" />
-	<monster_hunt id="14516" />
-	<monster_hunt id="14517" />
-	<monster_hunt id="14518" />
-	<monster_hunt id="14519" />
-	<monster_hunt id="14520" />
-	<monster_hunt id="14530" />
-	<monster_hunt id="14531" />
-	<monster_hunt id="24516" />
-	<monster_hunt id="24517" />
-	<monster_hunt id="24518" />
-	<monster_hunt id="24519" />
-	<monster_hunt id="24520" />
-	<monster_hunt id="24530" />
-	<monster_hunt id="24531" />
+	<item_collecting id="14500" start_npc_ids="209398" />
+	<item_collecting id="24500" start_npc_ids="209400" />
+	<report_to id="14510" start_npc_ids="209397" />
+	<report_to id="14511" start_npc_ids="209397" />
+	<report_to id="14512" start_npc_ids="209397" />
+	<report_to id="14513" start_npc_ids="209397" />
+	<report_to id="14514" start_npc_ids="209397" />
+	<report_to id="14515" start_npc_ids="209397" />
+	<report_to id="14532" start_npc_ids="209398" />
+	<report_to id="14540" start_npc_ids="209398" />
+	<report_to id="14541" start_npc_ids="209398" />
+	<report_to id="14542" start_npc_ids="209398" />
+	<report_to id="24510" start_npc_ids="209399" />
+	<report_to id="24511" start_npc_ids="209399" />
+	<report_to id="24512" start_npc_ids="209399" />
+	<report_to id="24513" start_npc_ids="209399" />
+	<report_to id="24514" start_npc_ids="209399" />
+	<report_to id="24515" start_npc_ids="209399" />
+	<report_to id="24532" start_npc_ids="209400" />
+	<report_to id="24540" start_npc_ids="209400" />
+	<report_to id="24541" start_npc_ids="209400" />
+	<report_to id="24542" start_npc_ids="209400" />
+	<monster_hunt id="14516" start_npc_ids="209397" end_reward="true" />
+	<monster_hunt id="14517" start_npc_ids="209397" end_reward="true" />
+	<monster_hunt id="14518" start_npc_ids="209397" end_reward="true" />
+	<monster_hunt id="14519" start_npc_ids="209397" end_reward="true" />
+	<monster_hunt id="14520" start_npc_ids="209397" end_reward="true" />
+	<monster_hunt id="14530" start_npc_ids="209398" end_reward="true" />
+	<monster_hunt id="14531" start_npc_ids="209398" end_reward="true" />
+	<monster_hunt id="24516" start_npc_ids="209399" end_reward="true" />
+	<monster_hunt id="24517" start_npc_ids="209399" end_reward="true" />
+	<monster_hunt id="24518" start_npc_ids="209399" end_reward="true" />
+	<monster_hunt id="24519" start_npc_ids="209399" end_reward="true" />
+	<monster_hunt id="24520" start_npc_ids="209399" end_reward="true" />
+	<monster_hunt id="24530" start_npc_ids="209400" />
+	<monster_hunt id="24531" start_npc_ids="209400" end_reward="true" />
 </quest_scripts>

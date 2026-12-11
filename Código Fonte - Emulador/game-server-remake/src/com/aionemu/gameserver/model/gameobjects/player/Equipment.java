@@ -154,6 +154,9 @@ public class Equipment implements Persistable {
 					mainWeapon = equipment.get(ItemSlot.MAIN_OFF_HAND.getSlotIdMask());
 				}
 				if (mainWeapon != null && mainWeapon.getItemTemplate().isTwoHandWeapon()) {
+					if (!canUseItemRequirements(item, true)) {
+						return null;
+					}
 					return autoFuseWeapon(item);
 				}
 			}
@@ -162,7 +165,11 @@ public class Equipment implements Persistable {
 				slot = ItemSlot.MAIN_OR_SUB.getSlotIdMask();
 			} else if (itemTemplate.isOneHandWeapon()) {
 				if (!isDualWielder) {
-					slot = ItemSlot.MAIN_HAND.getSlotIdMask();
+					if (isSubHandTarget) {
+						slot = ItemSlot.SUB_HAND.getSlotIdMask();
+					} else {
+						slot = ItemSlot.MAIN_HAND.getSlotIdMask();
+					}
 				} else {
 					if (isSubHandTarget) {
 						slot = ItemSlot.SUB_HAND.getSlotIdMask();
@@ -179,68 +186,16 @@ public class Equipment implements Persistable {
 			}
 		}
 
-		if (!itemTemplate.isClassSpecific(owner.getPlayerClass())) {
-			PacketSendUtility.sendPacket(owner, STR_CANNOT_USE_ITEM_INVALID_CLASS());
-			return null;
-		}
-		// don't allow to wear items of not allowed level
-		int requiredLevel = itemTemplate.getRequiredLevel(owner.getPlayerClass());
-		if (requiredLevel == -1 || requiredLevel > owner.getLevel()) {
-			PacketSendUtility.sendPacket(owner, STR_CANNOT_USE_ITEM_TOO_LOW_LEVEL_MUST_BE_THIS_LEVEL(item.getL10n(), requiredLevel));
+		if (!canUseItemRequirements(item, true)) {
 			return null;
 		}
 
-		byte levelRestrict = itemTemplate.getMaxLevelRestrict(owner.getPlayerClass());
-		if (levelRestrict != 0 && owner.getLevel() > levelRestrict) {
-			PacketSendUtility.sendPacket(owner, STR_CANNOT_USE_ITEM_TOO_HIGH_LEVEL(levelRestrict, itemTemplate.getL10n()));
-			return null;
-		}
-
-		if (itemTemplate.getRace() != Race.PC_ALL && itemTemplate.getRace() != owner.getRace()) {
-			PacketSendUtility.sendPacket(owner, STR_CANNOT_USE_ITEM_INVALID_RACE());
-			return null;
-		}
-
-		ItemUseLimits limits = itemTemplate.getUseLimits();
-		if (limits.getGenderPermitted() != null && limits.getGenderPermitted() != owner.getGender()) {
-			PacketSendUtility.sendPacket(owner, STR_CANNOT_USE_ITEM_INVALID_GENDER());
-			return null;
-		}
-
-		if (!verifyRankLimits(item)) {
-			PacketSendUtility.sendPacket(owner, STR_CANNOT_USE_ITEM_INVALID_RANK(AbyssRankEnum.getRankL10n(owner.getRace(), limits.getMinRank())));
+		if (!validateEquipSlot(item, slot, false, true)) {
 			return null;
 		}
 
 		if (!checkInventorySlots(slot)) {
 			PacketSendUtility.sendPacket(owner, STR_UI_INVENTORY_FULL());
-			return null;
-		}
-
-		if (!checkAvailableEquipSkills(item))
-			return null;
-
-		ItemSlot[] targetSlots = ItemSlot.getSlotsFor(slot);
-		if (targetSlots.length == 0) {
-			log.warn("Unknown target slot " + slot + " for " + item);
-			return null;
-		}
-
-		if (targetSlots.length == 2 && !itemTemplate.isTwoHandWeapon() || targetSlots.length > 2) {
-			AuditLogger.log(owner, "tried to equip " + item + " in slots: " + Arrays.toString(targetSlots));
-			return null;
-		}
-
-		if ((ItemSlot.MAIN_OFF_OR_SUB_OFF.getSlotIdMask() & slot) != 0) { // offhand slots cannot be directly populated on client side
-			AuditLogger.log(owner, "tried to equip " + item + " directly in offhand slot");
-			return null;
-		}
-
-		long validSlotMask = itemTemplate.getItemSlot();
-		if (validSlotMask == 0) // e.g. arrows, which cannot be equipped anymore
-			return null;
-		if ((validSlotMask & slot) != slot) { // invalid slot provided for the item
-			AuditLogger.log(owner, "tried to equip " + item + " in invalid slot(s): " + Arrays.toString(targetSlots));
 			return null;
 		}
 
@@ -252,6 +207,130 @@ public class Equipment implements Persistable {
 			return null;
 		}
 		return equip(slot, item);
+	}
+
+	/**
+	 * Universal, access-level-independent validation of all equipment usage requirements
+	 * (class, level, race, gender, Abyss rank, legion level, and required equip skills).
+	 * No account, including administrators and GameMasters, bypasses these checks.
+	 */
+	public boolean canUseItemRequirements(Item item, boolean notifyPlayer) {
+		if (item == null || item.getItemTemplate() == null) {
+			return false;
+		}
+		if (!canUseTemplateRequirements(item.getItemTemplate(), item.getL10n(), notifyPlayer)) {
+			return false;
+		}
+		if (!verifyRankLimits(item)) {
+			if (notifyPlayer) {
+				ItemUseLimits limits = item.getItemTemplate().getUseLimits();
+				PacketSendUtility.sendPacket(owner, STR_CANNOT_USE_ITEM_INVALID_RANK(AbyssRankEnum.getRankL10n(owner.getRace(), limits.getMinRank())));
+			}
+			return false;
+		}
+		ItemTemplate fusedTemplate = item.getFusionedItemTemplate();
+		if (fusedTemplate != null && !canUseTemplateRequirements(fusedTemplate, fusedTemplate.getL10n(), notifyPlayer)) {
+			return false;
+		}
+		return true;
+	}
+
+	private boolean canUseTemplateRequirements(ItemTemplate itemTemplate, String itemL10n, boolean notifyPlayer) {
+		if (!itemTemplate.isClassSpecific(owner.getPlayerClass())) {
+			if (notifyPlayer) {
+				PacketSendUtility.sendPacket(owner, STR_CANNOT_USE_ITEM_INVALID_CLASS());
+			}
+			return false;
+		}
+
+		int requiredLevel = itemTemplate.getRequiredLevel(owner.getPlayerClass());
+		if (requiredLevel == -1 || requiredLevel > owner.getLevel()) {
+			if (notifyPlayer) {
+				PacketSendUtility.sendPacket(owner, STR_CANNOT_USE_ITEM_TOO_LOW_LEVEL_MUST_BE_THIS_LEVEL(itemL10n, requiredLevel));
+			}
+			return false;
+		}
+
+		byte levelRestrict = itemTemplate.getMaxLevelRestrict(owner.getPlayerClass());
+		if (levelRestrict != 0 && owner.getLevel() > levelRestrict) {
+			if (notifyPlayer) {
+				PacketSendUtility.sendPacket(owner, STR_CANNOT_USE_ITEM_TOO_HIGH_LEVEL(levelRestrict, itemTemplate.getL10n()));
+			}
+			return false;
+		}
+
+		if (itemTemplate.getRace() != Race.PC_ALL && itemTemplate.getRace() != owner.getRace()) {
+			if (notifyPlayer) {
+				PacketSendUtility.sendPacket(owner, STR_CANNOT_USE_ITEM_INVALID_RACE());
+			}
+			return false;
+		}
+
+		ItemUseLimits limits = itemTemplate.getUseLimits();
+		if (limits.getGenderPermitted() != null && limits.getGenderPermitted() != owner.getGender()) {
+			if (notifyPlayer) {
+				PacketSendUtility.sendPacket(owner, STR_CANNOT_USE_ITEM_INVALID_GENDER());
+			}
+			return false;
+		}
+
+		int minGuildLevel = limits.getGuildLevelPermitted();
+		if (minGuildLevel > 0 && (!owner.isLegionMember() || owner.getLegion().getLegionLevel() < minGuildLevel)) {
+			if (notifyPlayer) {
+				PacketSendUtility.sendPacket(owner, STR_CANNOT_USE_ITEM_TOO_LOW_GUILD_LEVEL(itemL10n, String.valueOf(minGuildLevel)));
+			}
+			return false;
+		}
+
+		return checkAvailableEquipSkills(itemTemplate, notifyPlayer);
+	}
+
+	private boolean validateEquipSlot(Item item, long slot, boolean allowOffHandSlots, boolean notifyPlayer) {
+		ItemTemplate itemTemplate = item.getItemTemplate();
+		ItemSlot[] targetSlots = ItemSlot.getSlotsFor(slot);
+		if (targetSlots.length == 0) {
+			log.warn("Unknown target slot " + slot + " for " + item);
+			return false;
+		}
+
+		if (targetSlots.length == 2 && !itemTemplate.isTwoHandWeapon() || targetSlots.length > 2) {
+			AuditLogger.log(owner, "tried to equip " + item + " in slots: " + Arrays.toString(targetSlots));
+			return false;
+		}
+
+		if (!allowOffHandSlots && (ItemSlot.MAIN_OFF_OR_SUB_OFF.getSlotIdMask() & slot) != 0) {
+			AuditLogger.log(owner, "tried to equip " + item + " directly in offhand slot");
+			return false;
+		}
+
+		long validSlotMask = itemTemplate.getItemSlot();
+		if (validSlotMask == 0) { // e.g. arrows, which cannot be equipped anymore
+			return false;
+		}
+
+		long effectiveValidMask = validSlotMask;
+		if (allowOffHandSlots) {
+			if ((validSlotMask & ItemSlot.MAIN_HAND.getSlotIdMask()) != 0) {
+				effectiveValidMask |= ItemSlot.MAIN_OFF_HAND.getSlotIdMask();
+			}
+			if ((validSlotMask & ItemSlot.SUB_HAND.getSlotIdMask()) != 0) {
+				effectiveValidMask |= ItemSlot.SUB_OFF_HAND.getSlotIdMask();
+			}
+		}
+
+		if ((effectiveValidMask & slot) != slot) {
+			AuditLogger.log(owner, "tried to equip " + item + " in invalid slot(s): " + Arrays.toString(targetSlots));
+			return false;
+		}
+
+		if (!checkDualWieldRestriction(item, slot)) {
+			if (notifyPlayer) {
+				PacketSendUtility.sendPacket(owner, STR_SKILL_NO_WEAPON_DUEL_SKILL());
+			}
+			return false;
+		}
+
+		return true;
 	}
 
 	private boolean checkInventorySlots(long itemSlotToEquip) {
@@ -523,22 +602,37 @@ public class Equipment implements Persistable {
 	public void equipItemForMacros(int itemUniqueId, long slot) {
 		Item item = owner.getInventory().getItemByObjId(itemUniqueId);
 		ItemSlot[] allSlots = ItemSlot.getSlotsFor(slot);
-		if (item == null || allSlots == null || allSlots.length == 0) {
+		if (item == null || item.isEquipped() || allSlots == null || allSlots.length == 0) {
+			return;
+		}
+		if (item.getItemTemplate().isStigma()) {
+			return;
+		}
+		if (item.getItemTemplate().isSoulBound() && !item.isSoulBound()) {
+			return;
+		}
+		if (!canUseItemRequirements(item, true)) {
+			return;
+		}
+		if (!validateEquipSlot(item, slot, true, true)) {
 			return;
 		}
 
 		synchronized (this) {
-			try {
-				owner.getInventory().remove(item);
-			} catch (Exception e) {
-				log.error("equipItemForMacros error removing item from inventory", e);
-				return;
+			for (ItemSlot eSlot : allSlots) {
+				if (equipment.get(eSlot.getSlotIdMask()) != null) {
+					log.warn("equipItemForMacros: target slot {} already occupied by item {} when equipping {}",
+						eSlot, equipment.get(eSlot.getSlotIdMask()).getItemId(), item.getItemId());
+					return;
+				}
 			}
 
-			if (equipment.get(allSlots[0].getSlotIdMask()) != null) {
-				log.error("CHECKPOINT : putting item to already equipped slot. Info slot: " + slot + " new item: "
-						+ item.getItemTemplate().getTemplateId() + " old item: "
-						+ equipment.get(allSlots[0].getSlotIdMask()).getItemTemplate().getTemplateId());
+			try {
+				if (owner.getInventory().remove(item) == null) {
+					return;
+				}
+			} catch (Exception e) {
+				log.error("equipItemForMacros error removing item from inventory", e);
 				return;
 			}
 
@@ -652,20 +746,64 @@ public class Equipment implements Persistable {
 		item.setEquipped(false);
 	}
 
-	private boolean checkAvailableEquipSkills(Item item) {
-		if (item.getItemTemplate().isArmor() || item.getItemTemplate().isWeapon())
+	private boolean checkAvailableEquipSkills(ItemTemplate itemTemplate, boolean notifyPlayer) {
+		int[] requiredSkills = itemTemplate.getRequiredSkills();
+		if (requiredSkills == null || requiredSkills.length == 0) {
 			return true;
-
-		int[] requiredSkills = item.getItemTemplate().getRequiredSkills();
-		if (requiredSkills.length == 0) // if no skills required - validate as true
-			return true;
-
-		for (int skill : requiredSkills) {
-			if (owner.getSkillList().isSkillPresent(skill))
-				return true;
 		}
-
+		if (owner.getSkillList() != null) {
+			for (int skill : requiredSkills) {
+				if (owner.getSkillList().isSkillPresent(skill)) {
+					return true;
+				}
+			}
+		}
+		if (notifyPlayer) {
+			if (itemTemplate.getItemGroup() == ItemGroup.SHIELD) {
+				PacketSendUtility.sendPacket(owner, STR_SKILL_NO_SHIELD_MASTERY_SKILL());
+			} else if (itemTemplate.isWeapon()) {
+				PacketSendUtility.sendPacket(owner, STR_SKILL_NO_WEAPON_MASTERY_SKILL());
+			} else {
+				PacketSendUtility.sendPacket(owner, STR_SKILL_NO_ARMOR_MASTERY_SKILL());
+			}
+		}
 		return false;
+	}
+
+	/**
+	 * Validates already-equipped non-stigma items loaded from DB after skills and stigmas are initialized on login.
+	 * Any item that violates universal equipment requirements is safely returned to inventory without data loss.
+	 */
+	public int validateEquippedItemsOnLogin() {
+		int removed = 0;
+		List<Item> snapshot = new ArrayList<>(getEquippedItems());
+		for (Item item : snapshot) {
+			if (item == null || item.getItemTemplate().isStigma()) {
+				continue;
+			}
+			boolean valid = canUseItemRequirements(item, false) && checkDualWieldRestriction(item, item.getEquipmentSlot());
+			if (!valid) {
+				synchronized (this) {
+					unequip(item);
+					item.setEquipmentSlot(com.aionemu.gameserver.model.items.storage.ItemStorage.FIRST_AVAILABLE_SLOT);
+					if (owner.getInventory().put(item) == null) {
+						owner.getInventory().onLoadHandler(item);
+					}
+					setPersistentState(PersistentState.UPDATE_REQUIRED);
+					if (owner.getGameStats() != null) {
+						notifyItemUnequip(item);
+					}
+				}
+				removed++;
+				log.warn("Unequipped invalid item {} ({}) from {} on login (failed equipment requirement validation).",
+					item.getItemId(), item.getItemName(), owner);
+			}
+		}
+		if (removed > 0 && owner.getGameStats() != null) {
+			owner.getLifeStats().updateCurrentStats();
+			owner.getGameStats().updateStatsAndSpeedVisually();
+		}
+		return removed;
 	}
 
 	public Item getEquippedItemBySlot(long slot) {
@@ -795,13 +933,12 @@ public class Equipment implements Persistable {
 	 * Should be called only when loading from DB for items isEquipped=1
 	 */
 	public void onLoadHandler(Item item) {
-		if (!checkAvailableEquipSkills(item)) {
-			putItemBackToInventory(item);
-			return;
-		}
-		if (!checkDualWieldRestriction(item, item.getEquipmentSlot())) {
-			putItemBackToInventory(item);
-			return;
+		if (owner.getSkillList() != null) {
+			if (!checkAvailableEquipSkills(item.getItemTemplate(), false)
+				|| (item.getFusionedItemTemplate() != null && !checkAvailableEquipSkills(item.getFusionedItemTemplate(), false))) {
+				putItemBackToInventory(item);
+				return;
+			}
 		}
 		if (item.getEquipmentSlot() == 0 || ItemSlot.getSlotsFor(item.getEquipmentSlot()).length == 0) { // e.g. stigmas saved in the 4.8 slot bits
 			log.warn("Unknown equipment slot " + item.getEquipmentSlot() + " for " + item + " of " + owner);
@@ -957,6 +1094,19 @@ public class Equipment implements Persistable {
 		Item mainOffHandItem = equipment.get(ItemSlot.MAIN_OFF_HAND.getSlotIdMask());
 		Item subOffHandItem = equipment.get(ItemSlot.SUB_OFF_HAND.getSlotIdMask());
 
+		if (mainOffHandItem != null && !canUseItemRequirements(mainOffHandItem, true)) {
+			return;
+		}
+		if (subOffHandItem != null && subOffHandItem != mainOffHandItem) {
+			if (!canUseItemRequirements(subOffHandItem, true)) {
+				return;
+			}
+			if (subOffHandItem.getItemTemplate().isOneHandWeapon() && !WeaponDualEffect.hasDualWieldEffect(owner)) {
+				PacketSendUtility.sendPacket(owner, STR_SKILL_NO_WEAPON_DUEL_SKILL());
+				return;
+			}
+		}
+
 		List<Item> equippedWeapon = new ArrayList<>();
 
 		if (mainHandItem != null)
@@ -1031,6 +1181,17 @@ public class Equipment implements Persistable {
 				return false;
 		}
 		return true;
+	}
+
+	public boolean isAnyDualWeaponEquipped() {
+		if (isDualWeaponEquipped()) {
+			return true;
+		}
+		Item mainOff = equipment.get(ItemSlot.MAIN_OFF_HAND.getSlotIdMask());
+		Item subOff = equipment.get(ItemSlot.SUB_OFF_HAND.getSlotIdMask());
+		return mainOff != null && subOff != null && mainOff != subOff
+			&& mainOff.getItemTemplate().isOneHandWeapon()
+			&& subOff.getItemTemplate().isOneHandWeapon();
 	}
 
 	/**
@@ -1123,6 +1284,13 @@ public class Equipment implements Persistable {
 						item.setSoulBound(true);
 						ItemPacketService.updateItemAfterInfoChange(owner, item);
 
+						if (owner.getInventory().getItemByObjId(item.getObjectId()) == null
+							|| !canUseItemRequirements(item, true)
+							|| !validateEquipSlot(item, slot, false, true)
+							|| !checkInventorySlots(slot)
+							|| !StigmaService.checkEquip(owner, item, slot)) {
+							return;
+						}
 						equip(slot, item);
 						PacketSendUtility.broadcastPacket(responder, new SM_UPDATE_PLAYER_APPEARANCE(responder.getObjectId(), getEquippedForAppearance()), true);
 					}

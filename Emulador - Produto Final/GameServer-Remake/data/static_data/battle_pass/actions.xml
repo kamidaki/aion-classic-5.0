@@ -197,6 +197,15 @@
                 description="Visita a territorio vestindo skin comemorativa da temporada"/>
 
         <!--
+            Action ID: 405 | Codigo: INSTANCE_ENTER
+            Descricao: Contabiliza entradas reais em masmorras e instancias PvE/PvP validas.
+            Parametros: target (quantidade de entradas); opcional <bind map_ids="..."/> para instancias especificas.
+            Exclui cidades, mapas abertos, moradias pessoais, tutorial, prisoes, mapas de teste e relogin.
+        -->
+        <action id="405" code="INSTANCE_ENTER" trigger="INSTANCE_ENTER" mode="SUM"
+                description="Entrada legitima em masmorras e instancias PvE/PvP validas"/>
+
+        <!--
             Action ID: 501 | Codigo: CRAFT_ITEMS
             Descricao: Contabiliza fabricacoes bem-sucedidas via CraftService.
             Parametros: target (quantidade de itens fabricados).
