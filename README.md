@@ -26,9 +26,9 @@ Os indicadores abaixo refletem o estágio atual conhecido do emulador em relaç�
 
 | Frente de Desenvolvimento | Progresso Atual | Observações |
 | :--- | :---: | :--- |
-| **PvE** | **60% concluído** | Base de mundos, spawns, missões, drops e instâncias em evolução contínua rumo à paridade oficial. |
+| **PvE** | **90% concluído** | Base de mundos, spawns, missões, drops e instâncias em evolução contínua rumo à paridade oficial. |
 | **Full PvP** | **100% concluído** | Mecânicas e fluxos PvP operacionais dentro da arquitetura do servidor. |
-| **Classe Bard** | **70% concluído** | Implementação avançada de habilidades e comportamentos da classe em refinamento progressivo. |
+| **Classe Bard** | **96% concluído** | Implementação avançada de habilidades e comportamentos da classe em refinamento progressivo. |
 
 > [!WARNING]
 > Esses percentuais representam **indicadores gerais do estado atual do projeto** e **não constituem garantia** de que todas as funcionalidades individuais estejam livres de bugs ou divergências.
