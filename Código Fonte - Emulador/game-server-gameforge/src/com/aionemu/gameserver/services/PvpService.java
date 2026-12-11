@@ -208,6 +208,8 @@ public class PvpService {
 			QuestEngine.getInstance().onKillInWorld(new QuestEnv(victim, p, 0), victim.getWorldId());
 			QuestEngine.getInstance().onKillRanked(new QuestEnv(victim, p, 0), victim.getAbyssRank().getRank());
 			LegionMissionService.getInstance().onEvent(p, LegionMissionData.ActionType.PVP, victim.getWorldId(), 1, 0);
+			// Exclusive Daeva Pass PvP kill progression entry point (verified attacker & victim are opposing Players)
+			com.aionemu.gameserver.services.player.BattlePassService.getInstance().onKillPlayer(p, victim);
 		}
 	}
 

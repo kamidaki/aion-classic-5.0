@@ -2,7 +2,7 @@
 <battle_pass_data xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../battle_pass.xsd">
     <!-- Missoes da Temporada 12: Luz de Solorius (Natal e Luzes de Solorius) -->
     <season_missions month="12">
-        <mission event_id="201" category="DAILY" action_id="504" target="20" exp="30" title_en="[Christmas &amp; Solorius Winter Lights] Active Daeva" desc_en="Stay active online in Atreia for 20 minutes." title_pt="[Natal e Luzes de Solorius] Daeva Ativo" desc_pt="Permaneca ativo online em Atreia por 20 minutos."/>
+        <mission event_id="201" category="DAILY" action_id="405" target="1" exp="30" title_en="Enter Instances" desc_en="Enter a valid PvE or PvP instance 1 time." title_pt="Entrar em Instancias" desc_pt="Entre em uma instancia PvE ou PvP valida 1 vez."/>
         <mission event_id="202" category="DAILY" action_id="201" target="20" exp="35" title_en="Hunt in Atreia" desc_en="Defeat 20 hostile monsters across Atreia." title_pt="Cacada em Atreia" desc_pt="Derrote 20 monstros hostis em Atreia."/>
         <mission event_id="203" category="DAILY" action_id="303" target="2" exp="25" title_en="Merchant Provisions" desc_en="Purchase 2 item(s) from a legitimate NPC merchant." title_pt="Suprimentos do Mercador" desc_pt="Compre 2 item(ns) em um mercador NPC legitimo."/>
         <mission event_id="204" category="DAILY" action_id="502" target="5" exp="30" title_en="Natural Harvest" desc_en="Gather 5 resource nodes in Atreia." title_pt="Colheita Natural" desc_pt="Colete 5 nodulos de recursos em Atreia."/>

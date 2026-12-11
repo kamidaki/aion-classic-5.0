@@ -14,8 +14,8 @@
 	<item_collecting id="21414" />
 	<item_collecting id="21415" />
 	<item_collecting id="29560" />
-	<item_collecting id="60110" />
-	<item_collecting id="70110" />
+	<item_collecting id="60110" start_npc_ids="801815" />
+	<item_collecting id="70110" start_npc_ids="801816" />
 	<report_to id="10210" />
 	<report_to id="10211" />
 	<report_to id="10212" />
@@ -34,16 +34,16 @@
 	<report_to id="10229" />
 	<report_to id="10230" />
 	<report_to id="10231" />
-	<report_to id="10238" />
-	<report_to id="10239" />
-	<report_to id="10240" />
-	<report_to id="10241" />
+	<report_to id="10238" start_npc_ids="800718" />
+	<report_to id="10239" start_npc_ids="800718" />
+	<report_to id="10240" start_npc_ids="800719" />
+	<report_to id="10241" start_npc_ids="800719" />
 	<report_to id="10512" />
 	<report_to id="10513" />
-	<report_to id="11410" />
-	<report_to id="11411" />
-	<report_to id="11412" />
-	<report_to id="11413" />
+	<report_to id="11410" start_npc_ids="801466" />
+	<report_to id="11411" start_npc_ids="801466" />
+	<report_to id="11412" start_npc_ids="801467" />
+	<report_to id="11413" start_npc_ids="801467" />
 	<report_to id="11416" />
 	<report_to id="11417" />
 	<report_to id="11418" />
@@ -71,10 +71,10 @@
 	<report_to id="20231" />
 	<report_to id="20512" />
 	<report_to id="20513" />
-	<report_to id="21410" />
-	<report_to id="21411" />
-	<report_to id="21412" />
-	<report_to id="21413" />
+	<report_to id="21410" start_npc_ids="801476" />
+	<report_to id="21411" start_npc_ids="801476" />
+	<report_to id="21412" start_npc_ids="801477" />
+	<report_to id="21413" start_npc_ids="801477" />
 	<report_to id="21416" />
 	<report_to id="21417" />
 	<report_to id="21418" />
@@ -129,6 +129,6 @@
 	<report_to id="79019" />
 	<report_to id="79020" />
 	<report_to id="79021" />
-	<monster_hunt id="14311" />
-	<monster_hunt id="24311" />
+	<monster_hunt id="14311" start_npc_ids="801320" />
+	<monster_hunt id="24311" start_npc_ids="801331" />
 </quest_scripts>

@@ -7592,7 +7592,7 @@
 	</quest>
 	<quest id="2010" name_en="Ascend" name_pt="Busca asmodiana" nameId="1103110" quest_zone="Sub-Class Selection" minlevel_permitted="1" max_repeat_count="1" cannot_share="true" cannot_giveup="true" race_permitted="ASMODIANS" category="MISSION">
 		<rewards exp="100" />
-		<class_permitted>WARRIOR SCOUT MAGE CLERIC MONK MARTIAL_ARTIST BARD ENGINEER</class_permitted>
+		<class_permitted>WARRIOR SCOUT MAGE CLERIC MONK STRIKER ORCHESTRATOR ARTIST BARD ENGINEER</class_permitted>
 	</quest>
 	<quest id="2011" name_en="Fungus Among Us" name_pt="Fungo entre nós" nameId="1103111" quest_zone="Altgard" minlevel_permitted="99" max_repeat_count="1" cannot_share="true" cannot_giveup="true" race_permitted="ASMODIANS" category="MISSION">
 		<rewards exp="195458">
@@ -17630,7 +17630,7 @@
 	</quest>
 	<quest id="3901" name_en="Esoteric Book of Justice" name_pt="Livro esotérico de Justiça" nameId="1103000" quest_zone="Sanctum" minlevel_permitted="25" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="ELYOS" category="IMPORTANT">
 		<rewards exp="134338" />
-		<class_permitted>WARRIOR GLADIATOR TEMPLAR RIDER REVENANT</class_permitted>
+		<class_permitted>WARRIOR GLADIATOR TEMPLAR REAPER SOUL_REAPER</class_permitted>
 		<quest_work_items>
 			<quest_work_item item_id="182206052" count="1" />
 		</quest_work_items>
@@ -17727,7 +17727,7 @@
 			<reward_item item_id="141000002" count="100" />
 		</rewards>
 		<quest_kill seq="0" npc_ids="203131 203158 250094 250095 250097 250098 250126 250127 798124 798072 204633 204634 790004 798053 798137 204535 798048 798047 798095 798097 260233 263264 263566 264766 268049 269249 270149 279020 278507 203615 798030 798037 798123 205120 204335 790011 798109 798110 798125 204792 798090 798094 798107 798056 798080 798106 260234 263265 263567 264767 268050 269250 270150 278007 203107 798049 798073 203579 798081 204728 798168 205146 798185 205179 798217 798223 205218 205224 798376 798963 799001 799012 799040 799046 799058 799080 799261 799302 799311 799351 799357 799371 799418 216527 207045 800875 800931 800932 801043 801044 801387 800876 800933 800934 801045 801046 801387 801176 801177 801178 801190 801191 801192 803191 803195 802754 203735 798905 801925 204202 799204 801922 799502" count="113" var="0" step="0" />
-		<class_permitted>WARRIOR SCOUT MAGE GLADIATOR TEMPLAR ASSASSIN RANGER SORCERER SPIRIT_MASTER BARD LUMINESS RIDER REVENANT</class_permitted>
+		<class_permitted>WARRIOR SCOUT MAGE GLADIATOR TEMPLAR ASSASSIN RANGER SORCERER SPIRIT_MASTER ORCHESTRATOR ARTIST BARD LUMINESS REAPER SOUL_REAPER</class_permitted>
 	</quest>
 	<quest id="3910" name_en="Meaning of Life" name_pt="Significado da vida" nameId="1103009" quest_zone="Sanctum" minlevel_permitted="17" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="ELYOS" category="QUEST">
 		<rewards exp="750" />
@@ -17735,7 +17735,7 @@
 		<start_conditions>
 			<finished quest_id="3909" />
 		</start_conditions>
-		<class_permitted>WARRIOR SCOUT MAGE GLADIATOR TEMPLAR ASSASSIN RANGER SORCERER SPIRIT_MASTER BARD LUMINESS RIDER REVENANT</class_permitted>
+		<class_permitted>WARRIOR SCOUT MAGE GLADIATOR TEMPLAR ASSASSIN RANGER SORCERER SPIRIT_MASTER ORCHESTRATOR ARTIST BARD LUMINESS REAPER SOUL_REAPER</class_permitted>
 	</quest>
 	<quest id="3911" name_en="Teachings of Life" name_pt="Ensinamentos da vida" nameId="1103010" quest_zone="Sanctum" minlevel_permitted="17" max_repeat_count="1" cannot_share="false" cannot_giveup="false" race_permitted="ELYOS" category="IMPORTANT">
 		<rewards gold="68450" exp="3000" />
@@ -20886,7 +20886,7 @@
 	</quest>
 	<quest id="4901" name_en="Kalsten's Recommendation" name_pt="Recomendação de Kalsten" nameId="1104200" quest_zone="Pandaemonium" minlevel_permitted="25" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="ASMODIANS" category="IMPORTANT">
 		<rewards exp="134338" />
-		<class_permitted>WARRIOR GLADIATOR TEMPLAR RIDER REVENANT</class_permitted>
+		<class_permitted>WARRIOR GLADIATOR TEMPLAR REAPER SOUL_REAPER</class_permitted>
 		<quest_work_items>
 			<quest_work_item item_id="182207067" count="1" />
 		</quest_work_items>
@@ -21146,7 +21146,7 @@
 	<quest id="4930" name_en="Advice of Destiny" name_pt="Conselho do destino" nameId="1104220" quest_zone="Pandaemonium" minlevel_permitted="17" max_repeat_count="1" cannot_share="false" cannot_giveup="false" race_permitted="ASMODIANS" category="IMPORTANT">
 		<rewards gold="68450" exp="3000" />
 		<quest_kill seq="0" npc_ids="203131 203158 250094 250095 250097 250098 250126 250127 798124 798072 204633 204634 790004 798053 798137 204535 798048 798047 798095 798097 260233 263264 263566 264766 268049 269249 270149 279020 278507 203615 798030 798037 798123 205120 204335 790011 798109 798110 798125 204792 798090 798094 798107 798056 798080 798106 260234 263265 263567 264767 268050 269250 270150 278007 203107 798049 798073 203579 798081 204728 798168 205146 798185 205179 798217 798223 205218 205224 798376 798963 799001 799012 799040 799046 799058 799080 799261 799302 799311 799351 799357 799371 799418 216527 207045 800875 800931 800932 801043 801044 801387 800876 800933 800934 801045 801046 801387 801176 801177 801178 801190 801191 801192 803191 803195 802754 203735 798905 801925 204202 799204 801922 799502" count="113" var="0" step="0" />
-		<class_permitted>WARRIOR SCOUT MAGE GLADIATOR TEMPLAR ASSASSIN RANGER SORCERER SPIRIT_MASTER BARD LUMINESS RIDER REVENANT</class_permitted>
+		<class_permitted>WARRIOR SCOUT MAGE GLADIATOR TEMPLAR ASSASSIN RANGER SORCERER SPIRIT_MASTER ORCHESTRATOR ARTIST BARD LUMINESS REAPER SOUL_REAPER</class_permitted>
 	</quest>
 	<quest id="4931" name_en="Enlightenment of Destiny" name_pt="Iluminação do destino" nameId="1104221" quest_zone="Pandaemonium" minlevel_permitted="17" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="ASMODIANS" category="IMPORTANT">
 		<rewards exp="750" />
@@ -21154,7 +21154,7 @@
 		<start_conditions>
 			<finished quest_id="4930" />
 		</start_conditions>
-		<class_permitted>WARRIOR SCOUT MAGE GLADIATOR TEMPLAR ASSASSIN RANGER SORCERER SPIRIT_MASTER BARD LUMINESS RIDER REVENANT</class_permitted>
+		<class_permitted>WARRIOR SCOUT MAGE GLADIATOR TEMPLAR ASSASSIN RANGER SORCERER SPIRIT_MASTER ORCHESTRATOR ARTIST BARD LUMINESS REAPER SOUL_REAPER</class_permitted>
 	</quest>
 	<quest id="4932" name_en="Teachings of Destiny" name_pt="Ensinamentos do destino" nameId="1104222" quest_zone="Pandaemonium" minlevel_permitted="17" max_repeat_count="1" cannot_share="false" cannot_giveup="false" race_permitted="ASMODIANS" category="IMPORTANT">
 		<rewards gold="68450" exp="3000" />
@@ -73876,7 +73876,7 @@
 	</quest>
 	<quest id="1010" name_en="Ascend" name_pt="Temporário" nameId="1102010" quest_zone="Sub-Class Selection" minlevel_permitted="1" max_repeat_count="1" cannot_share="true" cannot_giveup="true" race_permitted="ELYOS" category="MISSION">
 		<rewards exp="100" />
-		<class_permitted>WARRIOR SCOUT MAGE CLERIC MONK MARTIAL_ARTIST BARD ENGINEER</class_permitted>
+		<class_permitted>WARRIOR SCOUT MAGE CLERIC MONK STRIKER ORCHESTRATOR ARTIST BARD ENGINEER</class_permitted>
 	</quest>
 	<quest id="1024" name_en="Temporary" name_pt="Temporário" nameId="1100400" quest_zone="STR_QUEST_ZONE51" minlevel_permitted="99" max_repeat_count="1" cannot_share="false" cannot_giveup="false" race_permitted="ELYOS" category="QUEST">
 		<rewards />
@@ -75003,7 +75003,7 @@
 		<start_conditions>
 			<finished quest_id="10110" />
 		</start_conditions>
-		<class_permitted>MONK THUNDERER</class_permitted>
+		<class_permitted>MONK THUNDERER REVENANT</class_permitted>
 	</quest>
 	<quest id="10140" name_en="A New Stigma Slot" name_pt="Um Novo Espaço de Estigma" nameId="1801358" quest_zone="Greater Stigma" minlevel_permitted="99" max_repeat_count="1" cannot_share="true" cannot_giveup="true" race_permitted="ELYOS" category="MISSION">
 		<collect_items>
@@ -78056,7 +78056,7 @@
 		<start_conditions>
 			<finished quest_id="20110" />
 		</start_conditions>
-		<class_permitted>MONK THUNDERER</class_permitted>
+		<class_permitted>MONK THUNDERER REVENANT</class_permitted>
 	</quest>
 	<quest id="20140" name_en="A New Stigma Slot" name_pt="Um Novo Espaço de Estigma" nameId="1801359" quest_zone="Greater Stigma" minlevel_permitted="99" max_repeat_count="1" cannot_share="true" cannot_giveup="true" race_permitted="ASMODIANS" category="MISSION">
 		<collect_items>
@@ -82998,19 +82998,19 @@
 	</quest>
 	<quest id="55001" name_en="[Event] Jumpinerk’s Greeting (Elyos)" name_pt="Traje de Executor Imortal." nameId="1802527" quest_zone="Event" minlevel_permitted="1" maxlevel_permitted="9" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="ELYOS" category="EVENT">
 		<rewards gold="3000" />
-		<class_permitted>WARRIOR SCOUT MAGE CLERIC GLADIATOR TEMPLAR ASSASSIN RANGER SORCERER SPIRIT_MASTER MONK MARTIAL_ARTIST BARD ENGINEER RIDER REVENANT</class_permitted>
+		<class_permitted>WARRIOR SCOUT MAGE CLERIC GLADIATOR TEMPLAR ASSASSIN RANGER SORCERER SPIRIT_MASTER MONK STRIKER ORCHESTRATOR ARTIST BARD ENGINEER REAPER SOUL_REAPER</class_permitted>
 	</quest>
 	<quest id="55002" name_en="[Event] Jumpinerk’s Greeting (Asmodian)" name_pt="Azul Serpente Hanbok Grampo de Cabelo" nameId="1802528" quest_zone="Event" minlevel_permitted="1" maxlevel_permitted="9" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="ASMODIANS" category="EVENT">
 		<rewards gold="3000" />
-		<class_permitted>WARRIOR SCOUT MAGE CLERIC GLADIATOR TEMPLAR ASSASSIN RANGER SORCERER SPIRIT_MASTER MONK MARTIAL_ARTIST BARD ENGINEER RIDER REVENANT</class_permitted>
+		<class_permitted>WARRIOR SCOUT MAGE CLERIC GLADIATOR TEMPLAR ASSASSIN RANGER SORCERER SPIRIT_MASTER MONK STRIKER ORCHESTRATOR ARTIST BARD ENGINEER REAPER SOUL_REAPER</class_permitted>
 	</quest>
 	<quest id="55003" name_en="[Event] Jumpinerk’s Surgery (Elyos)" name_pt="A Azul Serpente Hanbok Grampo de Cabelo." nameId="1802529" quest_zone="Event" minlevel_permitted="10" maxlevel_permitted="59" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="ELYOS" category="EVENT">
 		<rewards gold="7000" />
-		<class_permitted>WARRIOR SCOUT MAGE CLERIC GLADIATOR TEMPLAR ASSASSIN RANGER SORCERER SPIRIT_MASTER MONK MARTIAL_ARTIST BARD ENGINEER RIDER REVENANT</class_permitted>
+		<class_permitted>WARRIOR SCOUT MAGE CLERIC GLADIATOR TEMPLAR ASSASSIN RANGER SORCERER SPIRIT_MASTER MONK STRIKER ORCHESTRATOR ARTIST BARD ENGINEER REAPER SOUL_REAPER</class_permitted>
 	</quest>
 	<quest id="55004" name_en="[Event] Jumpinerk’s Surgery (Asmodian)" name_pt="Samurai Traje" nameId="1802530" quest_zone="Event" minlevel_permitted="10" maxlevel_permitted="59" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="ASMODIANS" category="EVENT">
 		<rewards gold="7000" />
-		<class_permitted>WARRIOR SCOUT MAGE CLERIC GLADIATOR TEMPLAR ASSASSIN RANGER SORCERER SPIRIT_MASTER MONK MARTIAL_ARTIST BARD ENGINEER RIDER REVENANT</class_permitted>
+		<class_permitted>WARRIOR SCOUT MAGE CLERIC GLADIATOR TEMPLAR ASSASSIN RANGER SORCERER SPIRIT_MASTER MONK STRIKER ORCHESTRATOR ARTIST BARD ENGINEER REAPER SOUL_REAPER</class_permitted>
 	</quest>
 	<quest id="55005" name_en="[Event] Reception Time! (Elyos)" name_pt="[Evento] Hora da recepção! (Elios)" nameId="1802531" quest_zone="Event" minlevel_permitted="10" maxlevel_permitted="59" max_repeat_count="1" cannot_share="true" cannot_giveup="false" race_permitted="ELYOS" category="EVENT">
 		<rewards gold="30000">

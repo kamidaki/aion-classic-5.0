@@ -301,7 +301,8 @@ public final class BattlePassEventDispatcher {
 			case SUM -> (int) Math.min(leaf.target, (long) quest.getStep() + Math.max(1, event.amount()));
 			case SLIDING_WINDOW -> {
 				int count = recordWindow(event.playerId(), leaf.mission.getEventId(), -1,
-					event.timestampMs(), Math.max(1, event.amount()), leaf.windowSec);
+					event.timestampMs(), Math.max(1, event.amount()), leaf.windowSec, quest.getMeta(),
+					updatedMeta -> quest.setMeta(updatedMeta));
 				yield Math.min(leaf.target, count);
 			}
 			case DISTINCT -> {
@@ -347,14 +348,16 @@ public final class BattlePassEventDispatcher {
 			newSubVal = seen.size();
 			subChanged = true;
 		} else if (leaf.mode == BattlePassAccumulatorMode.SLIDING_WINDOW) {
-			int cur = parseIntSafe(prevRaw);
+			int cur = prevRaw.startsWith("w:") ? sumWindowMeta(prevRaw, event.timestampMs(), leaf.windowSec) : parseIntSafe(prevRaw);
 			if (cur >= subTarget) {
 				return new int[] { 0, 0 };
 			}
+			String[] nextEncoded = new String[] { prevRaw };
 			newSubVal = Math.min(subTarget, recordWindow(event.playerId(), leaf.mission.getEventId(), leaf.subIndex,
-				event.timestampMs(), Math.max(1, event.amount()), leaf.windowSec));
-			if (newSubVal != cur) {
-				subState.put(leaf.subIndex, Integer.toString(newSubVal));
+				event.timestampMs(), Math.max(1, event.amount()), leaf.windowSec, prevRaw.replace(';', ','),
+				m -> nextEncoded[0] = m.replace(',', ';')));
+			if (newSubVal != cur || !nextEncoded[0].equals(prevRaw)) {
+				subState.put(leaf.subIndex, nextEncoded[0]);
 				subChanged = true;
 			}
 		} else {
@@ -378,7 +381,14 @@ public final class BattlePassEventDispatcher {
 		int completedSubs = 0;
 		for (int i = 0; i < leaf.compositeSubCount; i++) {
 			String raw = subState.getOrDefault(i, "");
-			int val = raw.startsWith("d:") ? parseDistinctTokens(raw).size() : parseIntSafe(raw);
+			int val;
+			if (raw.startsWith("d:")) {
+				val = parseDistinctTokens(raw).size();
+			} else if (raw.startsWith("w:")) {
+				val = sumWindowMeta(raw, event.timestampMs(), 0);
+			} else {
+				val = parseIntSafe(raw);
+			}
 			if (val >= leaf.compositeSubTargets[i]) {
 				completedSubs++;
 			}
@@ -394,11 +404,15 @@ public final class BattlePassEventDispatcher {
 		return new int[] { 1, missionComplete ? 1 : 0 };
 	}
 
-	private int recordWindow(int playerId, int eventId, int subIndex, long nowMs, int amount, int windowSec) {
+	private int recordWindow(int playerId, int eventId, int subIndex, long nowMs, int amount, int windowSec,
+		String persistedMeta, java.util.function.Consumer<String> metaSink) {
 		String key = playerId + ":" + eventId + ":" + subIndex;
 		Deque<TimedSample> deque = slidingWindows.computeIfAbsent(key, k -> new ArrayDeque<>());
 		long cutoff = windowSec > 0 ? (nowMs - windowSec * 1000L) : 0L;
 		synchronized (deque) {
+			if (deque.isEmpty() && persistedMeta != null && persistedMeta.startsWith("w:")) {
+				hydrateWindowMeta(deque, persistedMeta);
+			}
 			deque.addLast(new TimedSample(nowMs, amount));
 			if (cutoff > 0L) {
 				while (!deque.isEmpty() && deque.peekFirst().timestampMs() < cutoff) {
@@ -409,8 +423,82 @@ public final class BattlePassEventDispatcher {
 			for (TimedSample s : deque) {
 				sum += s.amount();
 			}
+			if (metaSink != null) {
+				metaSink.accept(encodeWindowMeta(deque));
+			}
 			return sum;
 		}
+	}
+
+	private static void hydrateWindowMeta(Deque<TimedSample> deque, String meta) {
+		String body = meta.substring(2);
+		if (body.isEmpty()) {
+			return;
+		}
+		for (String part : body.split("[,;]")) {
+			int sep = part.indexOf(':');
+			if (sep <= 0 || sep >= part.length() - 1) {
+				continue;
+			}
+			try {
+				long ts = Long.parseLong(part.substring(0, sep).trim());
+				int amt = Integer.parseInt(part.substring(sep + 1).trim());
+				if (ts > 0L && amt > 0) {
+					deque.addLast(new TimedSample(ts, amt));
+				}
+			} catch (NumberFormatException ignored) {
+			}
+		}
+	}
+
+	private static String encodeWindowMeta(Deque<TimedSample> deque) {
+		if (deque.isEmpty()) {
+			return "";
+		}
+		List<TimedSample> items = new ArrayList<>(deque);
+		StringBuilder sb = new StringBuilder("w:");
+		int startIdx = 0;
+		// Keep newest samples within the 500-char DB meta column budget
+		while (startIdx < items.size()) {
+			sb.setLength(2);
+			boolean first = true;
+			for (int i = startIdx; i < items.size(); i++) {
+				TimedSample s = items.get(i);
+				if (!first) {
+					sb.append(',');
+				}
+				sb.append(s.timestampMs()).append(':').append(s.amount());
+				first = false;
+			}
+			if (sb.length() <= 480) {
+				return sb.toString();
+			}
+			startIdx++;
+		}
+		return "";
+	}
+
+	private static int sumWindowMeta(String raw, long nowMs, int windowSec) {
+		if (raw == null || !raw.startsWith("w:")) {
+			return 0;
+		}
+		long cutoff = (windowSec > 0 && nowMs > 0L) ? (nowMs - windowSec * 1000L) : 0L;
+		int sum = 0;
+		for (String part : raw.substring(2).split("[,;]")) {
+			int sep = part.indexOf(':');
+			if (sep <= 0 || sep >= part.length() - 1) {
+				continue;
+			}
+			try {
+				long ts = Long.parseLong(part.substring(0, sep).trim());
+				int amt = Integer.parseInt(part.substring(sep + 1).trim());
+				if (amt > 0 && (cutoff <= 0L || ts >= cutoff)) {
+					sum += amt;
+				}
+			} catch (NumberFormatException ignored) {
+			}
+		}
+		return sum;
 	}
 
 	private static boolean matchesFilter(BattlePassFilterTemplate f, BattlePassEvent e, BattlePassPolicyTemplate policy) {

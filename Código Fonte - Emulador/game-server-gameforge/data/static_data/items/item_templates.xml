@@ -8838,22 +8838,22 @@
 	<item_template id="100001334" name_en="[Event] Snowy Solorius Lolly" name_pt="[Evento] Nevado Solorius pirulito dinheiro." level="1" cName="world_event_sword_chageskin_02a" mask="24136" item_group="SWORD" quality="COMMON" price="5" desc="786222" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35112">
 		<weapon_stats min_damage="37" max_damage="47" attack_speed="1400" critical="50" physical_accuracy="97" parry="261" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="2"/>
 	</item_template>
-	<item_template id="100001337" name_en="Deep Sea Longsword" name_pt="Profundo mar Espada Longa" level="1" cName="classic_cash_sword_ldf5_nmd_changeskin_01a" mask="23130" item_group="GAUNTLET" quality="COMMON" price="5" desc="787115" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35130">
+	<item_template id="100001337" name_en="Deep Sea Longsword" name_pt="Profundo mar Espada Longa" level="1" cName="classic_cash_sword_ldf5_nmd_changeskin_01a" mask="23130" item_group="SWORD" quality="COMMON" price="5" desc="787115" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35130">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1400" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="2"/>
 	</item_template>
-	<item_template id="100001338" name_en="[Event] Deep Sea Longsword" name_pt="[Evento] Profundo mar Espada Longa" level="1" cName="classic_event_sword_ldf5_nmd_changeskin_01a" mask="23112" item_group="GAUNTLET" quality="COMMON" price="5" desc="787133" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35112">
+	<item_template id="100001338" name_en="[Event] Deep Sea Longsword" name_pt="[Evento] Profundo mar Espada Longa" level="1" cName="classic_event_sword_ldf5_nmd_changeskin_01a" mask="23112" item_group="SWORD" quality="COMMON" price="5" desc="787133" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1400" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="2"/>
 	</item_template>
-	<item_template id="100001339" name_en="Valentine’s Longsword" name_pt="Espada Longa dos Namorados" level="1" cName="classic_cash_sword_lvalen_changeskin_01a" mask="23130" item_group="GAUNTLET" quality="COMMON" price="5" desc="787184" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35130">
+	<item_template id="100001339" name_en="Valentine’s Longsword" name_pt="Espada Longa dos Namorados" level="1" cName="classic_cash_sword_lvalen_changeskin_01a" mask="23130" item_group="SWORD" quality="COMMON" price="5" desc="787184" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35130">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1400" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="2"/>
 	</item_template>
-	<item_template id="100001340" name_en="Halloween Pumpkin Longsword" name_pt="Dia das bruxas Abóbora Espada Longa" level="1" cName="classic_cash_sword_halloween01_changeskin" mask="23130" item_group="GAUNTLET" quality="COMMON" price="5" desc="787220" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35130">
+	<item_template id="100001340" name_en="Halloween Pumpkin Longsword" name_pt="Dia das bruxas Abóbora Espada Longa" level="1" cName="classic_cash_sword_halloween01_changeskin" mask="23130" item_group="SWORD" quality="COMMON" price="5" desc="787220" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35130">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1400" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="2"/>
 	</item_template>
-	<item_template id="100001341" name_en="[Event] Valentine’s Longsword" name_pt="[Evento] dos Namorados Espada Longa" level="1" cName="classic_event_sword_lvalen_changeskin_01a" mask="23112" item_group="GAUNTLET" quality="COMMON" price="5" desc="787202" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35112">
+	<item_template id="100001341" name_en="[Event] Valentine’s Longsword" name_pt="[Evento] dos Namorados Espada Longa" level="1" cName="classic_event_sword_lvalen_changeskin_01a" mask="23112" item_group="SWORD" quality="COMMON" price="5" desc="787202" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1400" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="2"/>
 	</item_template>
-	<item_template id="100001342" name_en="[Event] Halloween Pumpkin Longsword" name_pt="[Evento] Dia das bruxas Abóbora Espada Longa" level="1" cName="classic_event_sword_halloween01_changeskin" mask="23112" item_group="GAUNTLET" quality="COMMON" price="5" desc="787238" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35112">
+	<item_template id="100001342" name_en="[Event] Halloween Pumpkin Longsword" name_pt="[Evento] Dia das bruxas Abóbora Espada Longa" level="1" cName="classic_event_sword_halloween01_changeskin" mask="23112" item_group="SWORD" quality="COMMON" price="5" desc="787238" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1400" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="2"/>
 	</item_template>
 	<item_template id="100001343" name_en="Lightning Dragon King’s Longsword" name_pt="Do Rei Dragão do Relâmpago Espada Longa" level="1" cName="sword_starweapon_lightning_L" mask="23112" item_group="SWORD" quality="LEGEND" price="5" desc="787514" attack_type="PHYSICAL" enchant_group="legend_enchant" client_mask="35112">
@@ -9117,13 +9117,13 @@
 	<item_template id="100001381" name_en="Invincible Nochsana Sword" name_pt="Invencível Nochsana Espada" level="1" cName="event_sword_n_l1_a_25a" mask="23130" item_group="SWORD" quality="COMMON" price="5" desc="789399" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35130">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1400" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="2"/>
 	</item_template>
-	<item_template id="100001382" name_en="Legendary Tahabata’s Sword" name_pt="Lendário Espada de Tahabata" level="1" cName="event_sword_n_e1_50a" mask="23130" item_group="GAUNTLET" quality="COMMON" price="5" desc="789400" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35130">
+	<item_template id="100001382" name_en="Legendary Tahabata’s Sword" name_pt="Lendário Espada de Tahabata" level="1" cName="event_sword_n_e1_50a" mask="23130" item_group="SWORD" quality="COMMON" price="5" desc="789400" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35130">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1400" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="2"/>
 	</item_template>
 	<item_template id="100001383" name_en="Mighty Grogget’s Sword" name_pt="Espada Poderosa de Grogget" level="1" cName="event_sword_n_u1_44a" mask="23130" item_group="SWORD" quality="COMMON" price="5" desc="789401" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35130">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1400" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="2"/>
 	</item_template>
-	<item_template id="100001384" name_en="Peerless MuMu Ham’s Odella Sword" name_pt="Odella Espada de Incomparável MuMu Presunto" level="1" cName="event_sword_n_c1_18a" mask="23130" item_group="GAUNTLET" quality="COMMON" price="5" desc="789402" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35130">
+	<item_template id="100001384" name_en="Peerless MuMu Ham’s Odella Sword" name_pt="Odella Espada de Incomparável MuMu Presunto" level="1" cName="event_sword_n_c1_18a" mask="23130" item_group="SWORD" quality="COMMON" price="5" desc="789402" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35130">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1400" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="2"/>
 	</item_template>
 	<item_template id="100001385" name_en="(unused) Stormwing’s Azure Scale Sword (7 days)" name_pt="(não utilizado) da Asa da Tempestade azul-celeste Escama Espada (7 dias)" level="55" cName="sword_n_e1_kn_55a_7day" mask="17992" item_group="SWORD" quality="EPIC" price="5" restrict="55 55 55 55 55 55 55 55 55 55 55 55 55 55 55 55 55 55 55 55 55 55 55 0 55" desc="789786" attack_type="PHYSICAL" option_slot_bonus="1" expire_time="10081" enchant_group="epic_enchant" client_mask="51496">
@@ -9156,7 +9156,7 @@
 		</modifiers>
 		<weapon_stats min_damage="161" max_damage="197" attack_speed="1400" critical="50" physical_accuracy="870" parry="780" magical_accuracy="285" boost_magical_skill="0" attack_range="1500" hit_count="2"/>
 	</item_template>
-	<item_template id="100001388" name_en="Octopal Longsword" name_pt="Octopal Espada Longa" level="1" cName="classic_cash_sword_ldf5_nmd_changeskin_02a" mask="23130" item_group="GAUNTLET" quality="COMMON" price="5" desc="791401" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35130">
+	<item_template id="100001388" name_en="Octopal Longsword" name_pt="Octopal Espada Longa" level="1" cName="classic_cash_sword_ldf5_nmd_changeskin_02a" mask="23130" item_group="SWORD" quality="COMMON" price="5" desc="791401" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35130">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1400" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="2"/>
 	</item_template>
 	<item_template id="100001389" name_en="Reinforcer’s Simple Longsword" name_pt="Simples Espada Longa de Reinforcer" level="12" cName="sword_n_r0_mq_12a" mask="23628" item_group="SWORD" quality="RARE" price="5327" desc="791750" attack_type="PHYSICAL" max_enchant="15" m_slots="2" enchant_group="rare_enchant" client_mask="34860">
@@ -9424,13 +9424,13 @@
 	<item_template id="100001434" name_en="NPC_5.1_Garden Of Knowledge_Monster_Longsword_Hammer_Water_01" name_pt="NPC_5.1_Garden de Knowledge_Monster_Longsword_Hammer_Water_01" level="1" cName="npc_sword_nepilim_hammer_water_01a" mask="23676" item_group="SWORD" quality="COMMON" price="5" desc="798172" attack_type="PHYSICAL" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35388">
 		<weapon_stats min_damage="16" max_damage="20" attack_speed="1500" critical="50" physical_accuracy="102" parry="173" magical_accuracy="45" boost_magical_skill="0" attack_range="1500" hit_count="2"/>
 	</item_template>
-	<item_template id="100001435" name_en="Dokkaebi Longsword" name_pt="Dokkaebi Espada Longa" level="1" cName="classic_cash_sword_GhostWarrior_01" mask="23130" item_group="GAUNTLET" quality="COMMON" price="5" desc="798379" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35130">
+	<item_template id="100001435" name_en="Dokkaebi Longsword" name_pt="Dokkaebi Espada Longa" level="1" cName="classic_cash_sword_GhostWarrior_01" mask="23130" item_group="SWORD" quality="COMMON" price="5" desc="798379" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35130">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1400" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="2"/>
 	</item_template>
-	<item_template id="100001436" name_en="Lollipop Longsword" name_pt="Pirulito Espada Longa" level="1" cName="classic_cash_sword_lollipop01_changeskin" mask="23130" item_group="GAUNTLET" quality="COMMON" price="5" desc="798651" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35130">
+	<item_template id="100001436" name_en="Lollipop Longsword" name_pt="Pirulito Espada Longa" level="1" cName="classic_cash_sword_lollipop01_changeskin" mask="23130" item_group="SWORD" quality="COMMON" price="5" desc="798651" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35130">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1400" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="2"/>
 	</item_template>
-	<item_template id="100001437" name_en="[Event] Lollipop Longsword" name_pt="[Evento] Pirulito Espada Longa" level="1" cName="classic_event_sword_lollipop01_changeskin" mask="23112" item_group="GAUNTLET" quality="COMMON" price="5" desc="798652" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35112">
+	<item_template id="100001437" name_en="[Event] Lollipop Longsword" name_pt="[Evento] Pirulito Espada Longa" level="1" cName="classic_event_sword_lollipop01_changeskin" mask="23112" item_group="SWORD" quality="COMMON" price="5" desc="798652" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1400" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="2"/>
 	</item_template>
 	<item_template id="100001438" name_en="Guardian Admiral’s Longsword" name_pt="Espada Longa do Almirante Guardião" level="60" cName="sword_a_e1_60a" mask="23624" item_group="SWORD" quality="EPIC" price="7902968" restrict="60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 0 60" desc="798755" attack_type="PHYSICAL" item_type="ABYSS" max_enchant="15" m_slots="6" enchant_group="epic_enchant" combat_power="313" client_mask="34856">
@@ -9534,7 +9534,7 @@
 		</modifiers>
 		<weapon_stats min_damage="162" max_damage="200" attack_speed="1400" critical="50" physical_accuracy="875" parry="929" magical_accuracy="285" boost_magical_skill="0" attack_range="4000" hit_count="2"/>
 	</item_template>
-	<item_template id="100001449" name_en="Sunstorm Dragon’s Longsword" name_pt="Espada Longa de Sunstorm Dragão" level="1" cName="classic_cash_sword_AllStar_01" mask="23112" item_group="GAUNTLET" quality="EPIC" price="5" desc="799280" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
+	<item_template id="100001449" name_en="Sunstorm Dragon’s Longsword" name_pt="Espada Longa de Sunstorm Dragão" level="1" cName="classic_cash_sword_AllStar_01" mask="23112" item_group="SWORD" quality="EPIC" price="5" desc="799280" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1400" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="2"/>
 	</item_template>
 	<item_template id="100001450" name_en="Reinforcer’s Noble Longsword" name_pt="Nobre Espada Longa de Reinforcer" level="51" cName="sword_n_u1_corps_51a" mask="23628" item_group="SWORD" quality="UNIQUE" price="5" desc="799940" attack_type="PHYSICAL" max_enchant="15" m_slots="4" enchant_group="unique_enchant" client_mask="34860">
@@ -9555,45 +9555,45 @@
 		</modifiers>
 		<weapon_stats min_damage="178" max_damage="218" attack_speed="1400" critical="50" physical_accuracy="973" parry="1011" magical_accuracy="333" boost_magical_skill="0" attack_range="1500" hit_count="2"/>
 	</item_template>
-	<item_template id="100001452" name_en="Aeon Temple Guard’s Longsword" name_pt="Espada Longa do Guarda do Templo de Éon geológico" level="60" cName="classic_look_sword_e0_iddokkaebi_60a" mask="23112" item_group="GAUNTLET" quality="EPIC" price="5" desc="800224" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
+	<item_template id="100001452" name_en="Aeon Temple Guard’s Longsword" name_pt="Espada Longa do Guarda do Templo de Éon geológico" level="60" cName="classic_look_sword_e0_iddokkaebi_60a" mask="23112" item_group="SWORD" quality="EPIC" price="5" desc="800224" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1400" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="2"/>
 	</item_template>
-	<item_template id="100001453" name_en="Guardian Admiral’s Ceremonial Longsword" name_pt="Cerimonial Espada Longa do Almirante Guardião" level="50" cName="classic_look_sword_a_u1_60a" mask="23112" item_group="GAUNTLET" quality="UNIQUE" price="5" desc="800606" attack_type="PHYSICAL" enchant_group="unique_enchant" client_mask="35112">
+	<item_template id="100001453" name_en="Guardian Admiral’s Ceremonial Longsword" name_pt="Cerimonial Espada Longa do Almirante Guardião" level="50" cName="classic_look_sword_a_u1_60a" mask="23112" item_group="SWORD" quality="UNIQUE" price="5" desc="800606" attack_type="PHYSICAL" enchant_group="unique_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1400" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="2"/>
 	</item_template>
-	<item_template id="100001454" name_en="Guardian Admiral’s Gleaming Ceremonial Longsword" name_pt="Guardião cintilante Cerimonial Espada Longa do Almirante" level="60" cName="classic_look_sword_a_e1_60_gold" mask="23112" item_group="GAUNTLET" quality="EPIC" price="5" desc="800617" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
+	<item_template id="100001454" name_en="Guardian Admiral’s Gleaming Ceremonial Longsword" name_pt="Guardião cintilante Cerimonial Espada Longa do Almirante" level="60" cName="classic_look_sword_a_e1_60_gold" mask="23112" item_group="SWORD" quality="EPIC" price="5" desc="800617" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1400" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="2"/>
 	</item_template>
-	<item_template id="100001455" name_en="Guardian Admiral’s Brutal Ceremonial Longsword" name_pt="Guardião brutal Cerimonial Espada Longa do Almirante" level="60" cName="classic_look_sword_a_e1_60_blood" mask="23112" item_group="GAUNTLET" quality="EPIC" price="5" desc="800628" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
+	<item_template id="100001455" name_en="Guardian Admiral’s Brutal Ceremonial Longsword" name_pt="Guardião brutal Cerimonial Espada Longa do Almirante" level="60" cName="classic_look_sword_a_e1_60_blood" mask="23112" item_group="SWORD" quality="EPIC" price="5" desc="800628" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1400" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="2"/>
 	</item_template>
-	<item_template id="100001456" name_en="Archon Admiral’s Ceremonial Longsword" name_pt="Cerimonial Espada Longa de Arconte Almirante" level="50" cName="classic_look_sword_d_a_u1_60a" mask="23112" item_group="GAUNTLET" quality="UNIQUE" price="5" desc="800639" attack_type="PHYSICAL" enchant_group="unique_enchant" client_mask="35112">
+	<item_template id="100001456" name_en="Archon Admiral’s Ceremonial Longsword" name_pt="Cerimonial Espada Longa de Arconte Almirante" level="50" cName="classic_look_sword_d_a_u1_60a" mask="23112" item_group="SWORD" quality="UNIQUE" price="5" desc="800639" attack_type="PHYSICAL" enchant_group="unique_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1400" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="2"/>
 	</item_template>
-	<item_template id="100001457" name_en="Archon Admiral’s Gleaming Ceremonial Longsword" name_pt="cintilante Cerimonial Espada Longa de Arconte Almirante" level="60" cName="classic_look_sword_d_a_e1_60_gold" mask="23112" item_group="GAUNTLET" quality="EPIC" price="5" desc="800650" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
+	<item_template id="100001457" name_en="Archon Admiral’s Gleaming Ceremonial Longsword" name_pt="cintilante Cerimonial Espada Longa de Arconte Almirante" level="60" cName="classic_look_sword_d_a_e1_60_gold" mask="23112" item_group="SWORD" quality="EPIC" price="5" desc="800650" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1400" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="2"/>
 	</item_template>
-	<item_template id="100001458" name_en="Archon Admiral’s Brutal Ceremonial Longsword" name_pt="brutal Cerimonial Espada Longa de Arconte Almirante" level="60" cName="classic_look_sword_d_a_e1_60_blood" mask="23112" item_group="GAUNTLET" quality="EPIC" price="5" desc="800661" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
+	<item_template id="100001458" name_en="Archon Admiral’s Brutal Ceremonial Longsword" name_pt="brutal Cerimonial Espada Longa de Arconte Almirante" level="60" cName="classic_look_sword_d_a_e1_60_blood" mask="23112" item_group="SWORD" quality="EPIC" price="5" desc="800661" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1400" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="2"/>
 	</item_template>
 	<item_template id="100001459" name_en="3.5.x_이식_NPC_ID Yun 전곤 02" name_pt="3.5.x_이식_NPC_ID Yun 전곤 02" level="1" cName="npc_mace_yun_02" mask="23676" item_group="SWORD" quality="COMMON" price="5" desc="800818" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35644"/>
 	<item_template id="100001460" name_en="3.5.x_이식_NPC_ID Yun 장검 02" name_pt="3.5.x_이식_NPC_ID Yun 장검 02" level="1" cName="npc_sword_yun_02" mask="23676" item_group="SWORD" quality="COMMON" price="5" desc="800819" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35644"/>
-	<item_template id="100001461" name_en="Admiral’s Aurora Ceremonial Longsword" name_pt="Aurora Cerimonial Espada Longa de Almirante" level="60" cName="classic_look_sword_a_e1_60_red" mask="23112" item_group="GAUNTLET" quality="EPIC" price="5" desc="801020" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
+	<item_template id="100001461" name_en="Admiral’s Aurora Ceremonial Longsword" name_pt="Aurora Cerimonial Espada Longa de Almirante" level="60" cName="classic_look_sword_a_e1_60_red" mask="23112" item_group="SWORD" quality="EPIC" price="5" desc="801020" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1400" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="2"/>
 	</item_template>
-	<item_template id="100001462" name_en="Admiral’s Icebound Ceremonial Longsword" name_pt="congelado Cerimonial Espada Longa de Almirante" level="60" cName="classic_look_sword_a_e1_60_blue" mask="23112" item_group="GAUNTLET" quality="EPIC" price="5" desc="801031" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
+	<item_template id="100001462" name_en="Admiral’s Icebound Ceremonial Longsword" name_pt="congelado Cerimonial Espada Longa de Almirante" level="60" cName="classic_look_sword_a_e1_60_blue" mask="23112" item_group="SWORD" quality="EPIC" price="5" desc="801031" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1400" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="2"/>
 	</item_template>
-	<item_template id="100001463" name_en="Admiral’s Aurora Longsword" name_pt="Aurora Espada Longa de Almirante" level="60" cName="classic_cash_sword_a_e1_60_red" mask="23162" item_group="GAUNTLET" quality="EPIC" price="5" desc="801042" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35642">
+	<item_template id="100001463" name_en="Admiral’s Aurora Longsword" name_pt="Aurora Espada Longa de Almirante" level="60" cName="classic_cash_sword_a_e1_60_red" mask="23162" item_group="SWORD" quality="EPIC" price="5" desc="801042" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35642">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1400" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="2"/>
 	</item_template>
-	<item_template id="100001464" name_en="Admiral’s Icebound Longsword" name_pt="congelado Espada Longa de Almirante" level="60" cName="classic_cash_sword_a_e1_60_blue" mask="23162" item_group="GAUNTLET" quality="EPIC" price="5" desc="801053" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35642">
+	<item_template id="100001464" name_en="Admiral’s Icebound Longsword" name_pt="congelado Espada Longa de Almirante" level="60" cName="classic_cash_sword_a_e1_60_blue" mask="23162" item_group="SWORD" quality="EPIC" price="5" desc="801053" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35642">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1400" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="2"/>
 	</item_template>
-	<item_template id="100001465" name_en="Guardian Admiral’s Noble Ceremonial Longsword" name_pt="Nobre Cerimonial Espada Longa do Almirante Guardião" level="60" cName="classic_look_sword_a_e1_60_twinkle" mask="23112" item_group="GAUNTLET" quality="EPIC" price="5" desc="801118" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
+	<item_template id="100001465" name_en="Guardian Admiral’s Noble Ceremonial Longsword" name_pt="Nobre Cerimonial Espada Longa do Almirante Guardião" level="60" cName="classic_look_sword_a_e1_60_twinkle" mask="23112" item_group="SWORD" quality="EPIC" price="5" desc="801118" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1400" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="2"/>
 	</item_template>
-	<item_template id="100001466" name_en="Archon Admiral’s Noble Ceremonial Longsword" name_pt="Nobre Cerimonial Espada Longa de Arconte Almirante" level="60" cName="classic_look_sword_d_a_e1_60_twinkle" mask="23112" item_group="GAUNTLET" quality="EPIC" price="5" desc="801129" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
+	<item_template id="100001466" name_en="Archon Admiral’s Noble Ceremonial Longsword" name_pt="Nobre Cerimonial Espada Longa de Arconte Almirante" level="60" cName="classic_look_sword_d_a_e1_60_twinkle" mask="23112" item_group="SWORD" quality="EPIC" price="5" desc="801129" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1400" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="2"/>
 	</item_template>
 	<item_template id="100001467" name_en="Guardian Battle Officer’s Longsword" name_pt="Espada Longa de Guardião Batalha oficial" level="40" cName="wind_sword_l_a_u2_40a" mask="23628" item_group="SWORD" quality="UNIQUE" price="768000" desc="801567" attack_type="PHYSICAL" item_type="ABYSS" max_enchant="15" m_slots="6" enchant_group="unique_enchant" client_mask="34860">
@@ -9662,7 +9662,7 @@
 		</modifiers>
 		<weapon_stats min_damage="154" max_damage="190" attack_speed="1400" critical="50" physical_accuracy="830" parry="753" magical_accuracy="270" boost_magical_skill="0" attack_range="1500" hit_count="2"/>
 	</item_template>
-	<item_template id="100001474" name_en="Padmarashka Guardian’s Longsword" name_pt="Espada Longa de Padmarashka Guardião" level="55" cName="wind_sword_n_u1_id_55a" mask="23628" item_group="GAUNTLET" quality="UNIQUE" price="2443000" desc="802426" attack_type="PHYSICAL" max_enchant="15" m_slots="4" enchant_group="unique_enchant" client_mask="34860">
+	<item_template id="100001474" name_en="Padmarashka Guardian’s Longsword" name_pt="Espada Longa de Padmarashka Guardião" level="55" cName="wind_sword_n_u1_id_55a" mask="23628" item_group="SWORD" quality="UNIQUE" price="2443000" desc="802426" attack_type="PHYSICAL" max_enchant="15" m_slots="4" enchant_group="unique_enchant" client_mask="34860">
 		<modifiers>
 			<add name="MAXHP" value="424" bonus="true"/>
 			<add name="PARRY" value="110" bonus="true"/>
@@ -9671,7 +9671,7 @@
 		</modifiers>
 		<weapon_stats min_damage="161" max_damage="197" attack_speed="1400" critical="50" physical_accuracy="870" parry="916" magical_accuracy="285" boost_magical_skill="0" attack_range="1500" hit_count="2"/>
 	</item_template>
-	<item_template id="100001475" name_en="Army Commander’s Longsword" name_pt="Espada Longa de Exército Comandante" level="58" cName="wind_sword_n_u1_id_58a" mask="23628" item_group="GAUNTLET" quality="UNIQUE" price="2819000" desc="802438" attack_type="PHYSICAL" max_enchant="15" m_slots="4" enchant_group="unique_enchant" client_mask="34860">
+	<item_template id="100001475" name_en="Army Commander’s Longsword" name_pt="Espada Longa de Exército Comandante" level="58" cName="wind_sword_n_u1_id_58a" mask="23628" item_group="SWORD" quality="UNIQUE" price="2819000" desc="802438" attack_type="PHYSICAL" max_enchant="15" m_slots="4" enchant_group="unique_enchant" client_mask="34860">
 		<modifiers>
 			<add name="MAXHP" value="467" bonus="true"/>
 			<add name="PARRY" value="125" bonus="true"/>
@@ -9710,7 +9710,7 @@
 		</modifiers>
 		<weapon_stats min_damage="178" max_damage="218" attack_speed="1400" critical="0" physical_accuracy="913" parry="1011" magical_accuracy="353" boost_magical_skill="338" attack_range="1500" hit_count="2"/>
 	</item_template>
-	<item_template id="100001480" name_en="Aeon Temple Guard’s Longsword" name_pt="Espada Longa do Guarda do Templo de Éon geológico" level="60" cName="wind_sword_n_e2_iddokkaebi_60a" mask="23628" item_group="GAUNTLET" quality="EPIC" price="8190803" restrict="60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 0 60" desc="803776" attack_type="PHYSICAL" max_enchant="15" m_slots="5" enchant_group="epic_enchant" combat_power="313" client_mask="34860">
+	<item_template id="100001480" name_en="Aeon Temple Guard’s Longsword" name_pt="Espada Longa do Guarda do Templo de Éon geológico" level="60" cName="wind_sword_n_e2_iddokkaebi_60a" mask="23628" item_group="SWORD" quality="EPIC" price="8190803" restrict="60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 0 60" desc="803776" attack_type="PHYSICAL" max_enchant="15" m_slots="5" enchant_group="epic_enchant" combat_power="313" client_mask="34860">
 		<modifiers>
 			<add name="MAXHP" value="603" bonus="true"/>
 			<add name="MAGICAL_ACCURACY" value="70" bonus="true"/>
@@ -9857,22 +9857,22 @@
 		<add name="PVE_ATTACK_RATIO" value="120" bonus="true" /></modifiers>
 		<weapon_stats min_damage="209" max_damage="257" attack_speed="1400" critical="50" physical_accuracy="1094" parry="1123" magical_accuracy="372" boost_magical_skill="0" attack_range="1500" hit_count="2"/>
 	</item_template>
-	<item_template id="100001501" name_en="Siel’s Dominant Longsword" name_pt="Dominante Espada Longa de Siel" level="60" cName="classic_look_sword_n_l0_siel_55a" mask="23112" item_group="GAUNTLET" quality="LEGEND" price="5" desc="810486" attack_type="PHYSICAL" enchant_group="legend_enchant" client_mask="35112">
+	<item_template id="100001501" name_en="Siel’s Dominant Longsword" name_pt="Dominante Espada Longa de Siel" level="60" cName="classic_look_sword_n_l0_siel_55a" mask="23112" item_group="SWORD" quality="LEGEND" price="5" desc="810486" attack_type="PHYSICAL" enchant_group="legend_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1400" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="2"/>
 	</item_template>
-	<item_template id="100001502" name_en="Siel’s Holy Dominant Longsword" name_pt="Dominante Sagrado de Siel Espada Longa" level="60" cName="classic_look_sword_n_u0_siel_55a" mask="23112" item_group="GAUNTLET" quality="UNIQUE" price="5" desc="810498" attack_type="PHYSICAL" enchant_group="unique_enchant" client_mask="35112">
+	<item_template id="100001502" name_en="Siel’s Holy Dominant Longsword" name_pt="Dominante Sagrado de Siel Espada Longa" level="60" cName="classic_look_sword_n_u0_siel_55a" mask="23112" item_group="SWORD" quality="UNIQUE" price="5" desc="810498" attack_type="PHYSICAL" enchant_group="unique_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1400" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="2"/>
 	</item_template>
-	<item_template id="100001503" name_en="Veille’s Longsword" name_pt="Espada Longa de Veille" level="60" cName="classic_look_sword_n_l0_heranas_55a" mask="23112" item_group="GAUNTLET" quality="LEGEND" price="5" desc="810522" attack_type="PHYSICAL" enchant_group="legend_enchant" client_mask="35112">
+	<item_template id="100001503" name_en="Veille’s Longsword" name_pt="Espada Longa de Veille" level="60" cName="classic_look_sword_n_l0_heranas_55a" mask="23112" item_group="SWORD" quality="LEGEND" price="5" desc="810522" attack_type="PHYSICAL" enchant_group="legend_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1400" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="2"/>
 	</item_template>
-	<item_template id="100001504" name_en="Veille’s Holy Longsword" name_pt="sagrado Espada Longa de Veille" level="60" cName="classic_look_sword_n_u0_heranas_55a" mask="23112" item_group="GAUNTLET" quality="UNIQUE" price="5" desc="810534" attack_type="PHYSICAL" enchant_group="unique_enchant" client_mask="35112">
+	<item_template id="100001504" name_en="Veille’s Holy Longsword" name_pt="sagrado Espada Longa de Veille" level="60" cName="classic_look_sword_n_u0_heranas_55a" mask="23112" item_group="SWORD" quality="UNIQUE" price="5" desc="810534" attack_type="PHYSICAL" enchant_group="unique_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1400" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="2"/>
 	</item_template>
-	<item_template id="100001505" name_en="Mastarius’s Longsword" name_pt="Espada Longa de Mastarius" level="60" cName="classic_look_sword_n_l0_tegrak_55a" mask="23112" item_group="GAUNTLET" quality="LEGEND" price="5" desc="810546" attack_type="PHYSICAL" enchant_group="legend_enchant" client_mask="35112">
+	<item_template id="100001505" name_en="Mastarius’s Longsword" name_pt="Espada Longa de Mastarius" level="60" cName="classic_look_sword_n_l0_tegrak_55a" mask="23112" item_group="SWORD" quality="LEGEND" price="5" desc="810546" attack_type="PHYSICAL" enchant_group="legend_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1400" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="2"/>
 	</item_template>
-	<item_template id="100001506" name_en="Mastarius’s Holy Longsword" name_pt="sagrado Espada Longa de Mastarius" level="60" cName="classic_look_sword_n_u0_tegrak_55a" mask="23112" item_group="GAUNTLET" quality="UNIQUE" price="5" desc="810558" attack_type="PHYSICAL" enchant_group="unique_enchant" client_mask="35112">
+	<item_template id="100001506" name_en="Mastarius’s Holy Longsword" name_pt="sagrado Espada Longa de Mastarius" level="60" cName="classic_look_sword_n_u0_tegrak_55a" mask="23112" item_group="SWORD" quality="UNIQUE" price="5" desc="810558" attack_type="PHYSICAL" enchant_group="unique_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1400" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="2"/>
 	</item_template>
 	<item_template id="100001507" name_en="보조옵션강화_테스트_장검" name_pt="보조옵션강화_테스트_장검" level="55" cName="assist_option_enchant_test_sword_2" mask="19528" item_group="SWORD" quality="EPIC" price="5" desc="809584" attack_type="PHYSICAL" item_type="DRACONIC" max_enchant="15" m_slots="6" enchant_group="epic_enchant" combat_power="313" client_mask="51240">
@@ -14905,7 +14905,7 @@
 		<uselimits pack_count="3"/>
 		<idian burn_attack="31" burn_defend="15"/>
 	</item_template>
-	<item_template id="100100677" name_en="Fanatic NPC Mace" name_pt="Fanático PNJ Maça" level="1" cName="npc_mace_fanatic_01" mask="23676" item_group="SWORD" quality="COMMON" price="5" desc="752409" attack_type="PHYSICAL" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35388">
+	<item_template id="100100677" name_en="Fanatic NPC Mace" name_pt="Fanático PNJ Maça" level="1" cName="npc_mace_fanatic_01" mask="23676" item_group="MACE" quality="COMMON" price="5" desc="752409" attack_type="PHYSICAL" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35388">
 		<weapon_stats hit_count="2" attack_range="1500" parry="173" critical="50" attack_speed="1500" max_damage="20" min_damage="16"/>
 		<idian burn_attack="31" burn_defend="15"/>
 	</item_template>
@@ -14928,7 +14928,7 @@
 		<weapon_stats hit_count="3" attack_range="1500" boost_magical_skill="650" magical_accuracy="304" parry="777" physical_accuracy="762" critical="10" attack_speed="1500" max_damage="195" min_damage="129"/>
 		<idian burn_attack="31" burn_defend="15"/>
 	</item_template>
-	<item_template id="100100680" name_en="npc Reian Tribe Mace 01" name_pt="Tribo PNJ Reian Maça 01" level="1" cName="npc_mace_ancientclan_01" mask="23676" item_group="SWORD" quality="COMMON" price="5" desc="753705" attack_type="PHYSICAL" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35388">
+	<item_template id="100100680" name_en="npc Reian Tribe Mace 01" name_pt="Tribo PNJ Reian Maça 01" level="1" cName="npc_mace_ancientclan_01" mask="23676" item_group="MACE" quality="COMMON" price="5" desc="753705" attack_type="PHYSICAL" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35388">
 		<weapon_stats hit_count="2" attack_range="1500" parry="173" critical="50" attack_speed="1500" max_damage="20" min_damage="16"/>
 		<idian burn_attack="31" burn_defend="15"/>
 	</item_template>
@@ -15399,7 +15399,7 @@
 		<weapon_stats hit_count="3" attack_range="1500" boost_magical_skill="640" magical_accuracy="299" parry="765" physical_accuracy="748" critical="10" attack_speed="1500" max_damage="192" min_damage="128"/>
 		<idian burn_attack="31" burn_defend="15"/>
 	</item_template>
-	<item_template id="100100726" name_en="Shedim Servant's Mace 01" name_pt="Maça 01 do servo Shedim" level="1" cName="npc_mace_dfgod_01" mask="23676" item_group="SWORD" quality="COMMON" price="5" desc="758618" attack_type="PHYSICAL" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35388">
+	<item_template id="100100726" name_en="Shedim Servant's Mace 01" name_pt="Maça 01 do servo Shedim" level="1" cName="npc_mace_dfgod_01" mask="23676" item_group="MACE" quality="COMMON" price="5" desc="758618" attack_type="PHYSICAL" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35388">
 		<weapon_stats hit_count="2" attack_range="1500" parry="173" critical="50" attack_speed="1500" max_damage="20" min_damage="16"/>
 		<idian burn_attack="31" burn_defend="15"/>
 	</item_template>
@@ -15496,7 +15496,7 @@
 		<weapon_stats hit_count="3" attack_range="1500" boost_magical_skill="770" magical_accuracy="365" parry="780" physical_accuracy="920" critical="10" attack_speed="1500" max_damage="231" min_damage="153"/>
 		<idian burn_attack="31" burn_defend="15"/>
 	</item_template>
-	<item_template id="100100738" name_en="Jotun Hammer" name_pt="Martelo Jotun" level="1" cName="npc_mace_nepilim_01" mask="23676" item_group="SWORD" quality="COMMON" price="5" desc="761190" attack_type="PHYSICAL" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35388">
+	<item_template id="100100738" name_en="Jotun Hammer" name_pt="Martelo Jotun" level="1" cName="npc_mace_nepilim_01" mask="23676" item_group="MACE" quality="COMMON" price="5" desc="761190" attack_type="PHYSICAL" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35388">
 		<weapon_stats hit_count="2" attack_range="1500" parry="173" critical="50" attack_speed="1500" max_damage="20" min_damage="16"/>
 		<idian burn_attack="31" burn_defend="15"/>
 	</item_template>
@@ -15734,15 +15734,15 @@
 		<disposition id="188950003" count="6"/>
 		<idian burn_attack="31" burn_defend="15"/>
 	</item_template>
-	<item_template id="100100765" name_en="NPC Elyos Abyss Mace 05" name_pt="PNJ Elyos Abismo Maça 05" level="1" cName="npc_mace_a_r_05" mask="23676" item_group="SWORD" quality="COMMON" price="5" desc="764156" attack_type="PHYSICAL" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35388">
+	<item_template id="100100765" name_en="NPC Elyos Abyss Mace 05" name_pt="PNJ Elyos Abismo Maça 05" level="1" cName="npc_mace_a_r_05" mask="23676" item_group="MACE" quality="COMMON" price="5" desc="764156" attack_type="PHYSICAL" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35388">
 		<weapon_stats hit_count="2" attack_range="1500" parry="173" critical="50" attack_speed="1400" max_damage="20" min_damage="16"/>
 		<idian burn_attack="31" burn_defend="15"/>
 	</item_template>
-	<item_template id="100100766" name_en="NPC Elyos Abyss Mace 06" name_pt="PNJ Elyos Abismo Maça 06" level="1" cName="npc_mace_a_r_06" mask="23676" item_group="SWORD" quality="COMMON" price="5" desc="764157" attack_type="PHYSICAL" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35388">
+	<item_template id="100100766" name_en="NPC Elyos Abyss Mace 06" name_pt="PNJ Elyos Abismo Maça 06" level="1" cName="npc_mace_a_r_06" mask="23676" item_group="MACE" quality="COMMON" price="5" desc="764157" attack_type="PHYSICAL" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35388">
 		<weapon_stats hit_count="2" attack_range="1500" parry="173" critical="50" attack_speed="1400" max_damage="20" min_damage="16"/>
 		<idian burn_attack="31" burn_defend="15"/>
 	</item_template>
-	<item_template id="100100767" name_en="NPC Mastarius Mace" name_pt="PNJ Mastarius Maça" level="1" cName="npc_mace_tegrak_01" mask="23676" item_group="SWORD" quality="COMMON" price="5" desc="764158" attack_type="PHYSICAL" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35388">
+	<item_template id="100100767" name_en="NPC Mastarius Mace" name_pt="PNJ Mastarius Maça" level="1" cName="npc_mace_tegrak_01" mask="23676" item_group="MACE" quality="COMMON" price="5" desc="764158" attack_type="PHYSICAL" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35388">
 		<weapon_stats hit_count="2" attack_range="1500" parry="173" critical="50" attack_speed="1400" max_damage="20" min_damage="16"/>
 		<idian burn_attack="31" burn_defend="15"/>
 	</item_template>
@@ -16369,31 +16369,31 @@
 		<disposition id="188950003" count="6"/>
 		<idian burn_attack="31" burn_defend="15"/>
 	</item_template>
-	<item_template id="100100830" name_en="NPC Alabaster Order Mace" name_pt="NPC Alabastro Ordem Maça" level="1" cName="npc_mace_protection_01" mask="23676" item_group="SWORD" quality="COMMON" price="5" desc="769475" attack_type="PHYSICAL" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35388">
+	<item_template id="100100830" name_en="NPC Alabaster Order Mace" name_pt="NPC Alabastro Ordem Maça" level="1" cName="npc_mace_protection_01" mask="23676" item_group="MACE" quality="COMMON" price="5" desc="769475" attack_type="PHYSICAL" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35388">
 		<weapon_stats hit_count="2" attack_range="1500" parry="173" critical="50" attack_speed="1400" max_damage="20" min_damage="16"/>
 		<idian burn_attack="31" burn_defend="15"/>
 	</item_template>
-	<item_template id="100100831" name_en="NPC Radiant Ops Mace" name_pt="NPC Radiante Ops Maça" level="1" cName="npc_mace_headquarters_01" mask="23676" item_group="SWORD" quality="COMMON" price="5" desc="769476" attack_type="PHYSICAL" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35388">
+	<item_template id="100100831" name_en="NPC Radiant Ops Mace" name_pt="NPC Radiante Ops Maça" level="1" cName="npc_mace_headquarters_01" mask="23676" item_group="MACE" quality="COMMON" price="5" desc="769476" attack_type="PHYSICAL" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35388">
 		<weapon_stats hit_count="2" attack_range="1500" parry="173" critical="50" attack_speed="1400" max_damage="20" min_damage="16"/>
 		<idian burn_attack="31" burn_defend="15"/>
 	</item_template>
-	<item_template id="100100832" name_en="NPC Fortuneers Mace" name_pt="NPC Fortuneers Maça" level="1" cName="npc_mace_hunters_01" mask="23676" item_group="SWORD" quality="COMMON" price="5" desc="769477" attack_type="PHYSICAL" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35388">
+	<item_template id="100100832" name_en="NPC Fortuneers Mace" name_pt="NPC Fortuneers Maça" level="1" cName="npc_mace_hunters_01" mask="23676" item_group="MACE" quality="COMMON" price="5" desc="769477" attack_type="PHYSICAL" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35388">
 		<weapon_stats hit_count="2" attack_range="1500" parry="173" critical="50" attack_speed="1400" max_damage="20" min_damage="16"/>
 		<idian burn_attack="31" burn_defend="15"/>
 	</item_template>
-	<item_template id="100100833" name_en="NPC Field Wardens Mace" name_pt="Maça NPC campo Guardiões" level="1" cName="npc_mace_d_protection_01" mask="23676" item_group="SWORD" quality="COMMON" price="5" desc="769478" attack_type="PHYSICAL" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35388">
+	<item_template id="100100833" name_en="NPC Field Wardens Mace" name_pt="Maça NPC campo Guardiões" level="1" cName="npc_mace_d_protection_01" mask="23676" item_group="MACE" quality="COMMON" price="5" desc="769478" attack_type="PHYSICAL" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35388">
 		<weapon_stats hit_count="2" attack_range="1500" parry="173" critical="50" attack_speed="1400" max_damage="20" min_damage="16"/>
 		<idian burn_attack="31" burn_defend="15"/>
 	</item_template>
-	<item_template id="100100834" name_en="NPC Orichalcum Key Mace" name_pt="NPC Oricalco chave Maça" level="1" cName="npc_mace_brothers_01" mask="23676" item_group="SWORD" quality="COMMON" price="5" desc="769479" attack_type="PHYSICAL" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35388">
+	<item_template id="100100834" name_en="NPC Orichalcum Key Mace" name_pt="NPC Oricalco chave Maça" level="1" cName="npc_mace_brothers_01" mask="23676" item_group="MACE" quality="COMMON" price="5" desc="769479" attack_type="PHYSICAL" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35388">
 		<weapon_stats hit_count="2" attack_range="1500" parry="173" critical="50" attack_speed="1400" max_damage="20" min_damage="16"/>
 		<idian burn_attack="31" burn_defend="15"/>
 	</item_template>
-	<item_template id="100100835" name_en="NPC Blood Crusade Mace" name_pt="Maça de cruzada de sangue NPC" level="1" cName="npc_mace_d_headquarters_01" mask="23676" item_group="SWORD" quality="COMMON" price="5" desc="769480" attack_type="PHYSICAL" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35388">
+	<item_template id="100100835" name_en="NPC Blood Crusade Mace" name_pt="Maça de cruzada de sangue NPC" level="1" cName="npc_mace_d_headquarters_01" mask="23676" item_group="MACE" quality="COMMON" price="5" desc="769480" attack_type="PHYSICAL" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35388">
 		<weapon_stats hit_count="2" attack_range="1500" parry="173" critical="50" attack_speed="1400" max_damage="20" min_damage="16"/>
 		<idian burn_attack="31" burn_defend="15"/>
 	</item_template>
-	<item_template id="100100836" name_en="NPC The Circle's Mace" name_pt="Npc a maça do círculo" level="1" cName="npc_mace_d_brothers_01" mask="23676" item_group="SWORD" quality="COMMON" price="5" desc="769481" attack_type="PHYSICAL" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35388">
+	<item_template id="100100836" name_en="NPC The Circle's Mace" name_pt="Npc a maça do círculo" level="1" cName="npc_mace_d_brothers_01" mask="23676" item_group="MACE" quality="COMMON" price="5" desc="769481" attack_type="PHYSICAL" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35388">
 		<weapon_stats hit_count="2" attack_range="1500" parry="173" critical="50" attack_speed="1400" max_damage="20" min_damage="16"/>
 		<idian burn_attack="31" burn_defend="15"/>
 	</item_template>
@@ -16497,11 +16497,11 @@
 		<weapon_stats hit_count="3" attack_range="1500" boost_magical_skill="540" magical_accuracy="248" parry="577" physical_accuracy="616" critical="10" attack_speed="1500" max_damage="162" min_damage="108"/>
 		<idian burn_attack="31" burn_defend="15"/>
 	</item_template>
-	<item_template id="100100848" name_en="NPC Infinite Fabled Battle Mace" name_pt="NPC Infinito Batalha Habed Maça" level="1" cName="npc_mace_idarena_01" mask="23676" item_group="SWORD" quality="COMMON" price="5" desc="771247" attack_type="PHYSICAL" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35388">
+	<item_template id="100100848" name_en="NPC Infinite Fabled Battle Mace" name_pt="NPC Infinito Batalha Habed Maça" level="1" cName="npc_mace_idarena_01" mask="23676" item_group="MACE" quality="COMMON" price="5" desc="771247" attack_type="PHYSICAL" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35388">
 		<weapon_stats hit_count="2" attack_range="1500" parry="173" critical="50" attack_speed="1400" max_damage="20" min_damage="16"/>
 		<idian burn_attack="31" burn_defend="15"/>
 	</item_template>
-	<item_template id="100100849" name_en="NPC Infinite Eternal Battle Mace" name_pt="NPC Infinito Batalha Eterno Maça" level="1" cName="npc_mace_idarena_02" mask="23676" item_group="SWORD" quality="COMMON" price="5" desc="771248" attack_type="PHYSICAL" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35388">
+	<item_template id="100100849" name_en="NPC Infinite Eternal Battle Mace" name_pt="NPC Infinito Batalha Eterno Maça" level="1" cName="npc_mace_idarena_02" mask="23676" item_group="MACE" quality="COMMON" price="5" desc="771248" attack_type="PHYSICAL" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35388">
 		<weapon_stats hit_count="2" attack_range="1500" parry="173" critical="50" attack_speed="1400" max_damage="20" min_damage="16"/>
 		<idian burn_attack="31" burn_defend="15"/>
 	</item_template>
@@ -16513,7 +16513,7 @@
 		<acquisition type="REWARD" item="186000127" count="200"/>
 		<idian burn_attack="31" burn_defend="15"/>
 	</item_template>
-	<item_template id="100100851" name_en="NPC Balaurea Reward Room Fabled Mace" name_pt="NPC Balaurea Recompensa Sala de Recompensa Maça" level="1" cName="npc_mace_iddrana_01" mask="23676" item_group="SWORD" quality="COMMON" price="5" desc="773784" attack_type="PHYSICAL" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35388">
+	<item_template id="100100851" name_en="NPC Balaurea Reward Room Fabled Mace" name_pt="NPC Balaurea Recompensa Sala de Recompensa Maça" level="1" cName="npc_mace_iddrana_01" mask="23676" item_group="MACE" quality="COMMON" price="5" desc="773784" attack_type="PHYSICAL" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35388">
 		<weapon_stats hit_count="2" attack_range="1500" parry="173" critical="50" attack_speed="1400" max_damage="20" min_damage="16"/>
 		<idian burn_attack="31" burn_defend="15"/>
 	</item_template>
@@ -17097,19 +17097,19 @@
 		<uselimits pack_count="3"/>
 		<idian burn_attack="31" burn_defend="15"/>
 	</item_template>
-	<item_template id="100100972" name_en="NPC_Temple_2nd Divinization_Hero" name_pt="NPC_Temple_2nd Divinization_Hero" level="1" cName="npc_mace_idarena_03" mask="23676" item_group="SWORD" quality="COMMON" price="5" desc="779516" attack_type="PHYSICAL" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35388">
+	<item_template id="100100972" name_en="NPC_Temple_2nd Divinization_Hero" name_pt="NPC_Temple_2nd Divinization_Hero" level="1" cName="npc_mace_idarena_03" mask="23676" item_group="MACE" quality="COMMON" price="5" desc="779516" attack_type="PHYSICAL" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35388">
 		<weapon_stats hit_count="2" attack_range="1500" parry="173" critical="50" attack_speed="1400" max_damage="20" min_damage="16"/>
 		<idian burn_attack="31" burn_defend="15"/>
 	</item_template>
-	<item_template id="100100973" name_en="NPC_Temple_1st Divinization_PVP_Unique" name_pt="NPC_Temple_1st Divinization_PVP_Unique" level="1" cName="npc_mace_Idarenapvp_01" mask="23676" item_group="SWORD" quality="COMMON" price="5" desc="779517" attack_type="PHYSICAL" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35388">
+	<item_template id="100100973" name_en="NPC_Temple_1st Divinization_PVP_Unique" name_pt="NPC_Temple_1st Divinization_PVP_Unique" level="1" cName="npc_mace_Idarenapvp_01" mask="23676" item_group="MACE" quality="COMMON" price="5" desc="779517" attack_type="PHYSICAL" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35388">
 		<weapon_stats hit_count="2" attack_range="1500" parry="173" critical="50" attack_speed="1400" max_damage="20" min_damage="16"/>
 		<idian burn_attack="31" burn_defend="15"/>
 	</item_template>
-	<item_template id="100100974" name_en="NPC_Temple_1st Divinization_PVP_Hero" name_pt="NPC_Temple_1st Divinization_PVP_Hero" level="1" cName="npc_mace_idarenapvp_02" mask="23676" item_group="SWORD" quality="COMMON" price="5" desc="779518" attack_type="PHYSICAL" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35388">
+	<item_template id="100100974" name_en="NPC_Temple_1st Divinization_PVP_Hero" name_pt="NPC_Temple_1st Divinization_PVP_Hero" level="1" cName="npc_mace_idarenapvp_02" mask="23676" item_group="MACE" quality="COMMON" price="5" desc="779518" attack_type="PHYSICAL" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35388">
 		<weapon_stats hit_count="2" attack_range="1500" parry="173" critical="50" attack_speed="1400" max_damage="20" min_damage="16"/>
 		<idian burn_attack="31" burn_defend="15"/>
 	</item_template>
-	<item_template id="100100975" name_en="NPC_Temple_2nd Divinization_PVP_Hero" name_pt="NPC_Temple_2nd Divinization_PVP_Hero" level="1" cName="npc_mace_idarenapvp_03" mask="23676" item_group="SWORD" quality="COMMON" price="5" desc="779519" attack_type="PHYSICAL" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35388">
+	<item_template id="100100975" name_en="NPC_Temple_2nd Divinization_PVP_Hero" name_pt="NPC_Temple_2nd Divinization_PVP_Hero" level="1" cName="npc_mace_idarenapvp_03" mask="23676" item_group="MACE" quality="COMMON" price="5" desc="779519" attack_type="PHYSICAL" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35388">
 		<weapon_stats hit_count="2" attack_range="1500" parry="173" critical="50" attack_speed="1400" max_damage="20" min_damage="16"/>
 		<idian burn_attack="31" burn_defend="15"/>
 	</item_template>
@@ -17502,7 +17502,7 @@
 		</modifiers>
 		<weapon_stats min_damage="168" max_damage="254" attack_speed="1500" critical="10" physical_accuracy="986" parry="979" magical_accuracy="395" boost_magical_skill="820" attack_range="1500" hit_count="3"/>
 	</item_template>
-	<item_template id="100101015" name_en="Drakan Mace (f)" name_pt="Drakan Maça (f)" level="1" cName="drakanf_mace_01" mask="23678" item_group="SWORD" quality="COMMON" price="5" desc="784365" attack_type="PHYSICAL" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35390">
+	<item_template id="100101015" name_en="Drakan Mace (f)" name_pt="Drakan Maça (f)" level="1" cName="drakanf_mace_01" mask="23678" item_group="MACE" quality="COMMON" price="5" desc="784365" attack_type="PHYSICAL" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35390">
 		<weapon_stats min_damage="16" max_damage="20" attack_speed="1400" critical="50" physical_accuracy="102" parry="173" magical_accuracy="45" boost_magical_skill="0" attack_range="1500" hit_count="2"/>
 	</item_template>
 	<item_template id="100101016" name_en="Mace of Exultation" name_pt="Maça de Exultação" level="55" cName="mace_n_l1_55a_glory_01" mask="23624" item_group="MACE" quality="LEGEND" price="1285805" restrict="55 55 55 55 55 55 55 55 55 55 55 55 55 55 55 55 55 55 55 55 55 55 55 0 55" desc="784425" attack_type="PHYSICAL" max_enchant="15" m_slots="3" enchant_group="legend_enchant" client_mask="34856">
@@ -17533,22 +17533,22 @@
 	<item_template id="100101021" name_en="[Event] Snowy Silver Bell" name_pt="[Evento] Nevado Prateado sino" level="1" cName="world_event_mace_chageskin_02a" mask="24136" item_group="MACE" quality="COMMON" price="5" desc="786226" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35112">
 		<weapon_stats min_damage="36" max_damage="54" attack_speed="1500" critical="10" physical_accuracy="141" parry="261" magical_accuracy="65" boost_magical_skill="180" attack_range="1500" hit_count="3"/>
 	</item_template>
-	<item_template id="100101024" name_en="Deep Sea Mace" name_pt="Profundo mar Maça" level="1" cName="classic_cash_mace_ldf5_nmd_changeskin_01a" mask="23130" item_group="GAUNTLET" quality="COMMON" price="5" desc="787116" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35130">
+	<item_template id="100101024" name_en="Deep Sea Mace" name_pt="Profundo mar Maça" level="1" cName="classic_cash_mace_ldf5_nmd_changeskin_01a" mask="23130" item_group="MACE" quality="COMMON" price="5" desc="787116" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35130">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1500" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="3"/>
 	</item_template>
-	<item_template id="100101025" name_en="[Event] Deep Sea Mace" name_pt="[Evento] Profundo mar Maça" level="1" cName="classic_event_mace_ldf5_nmd_changeskin_01a" mask="23112" item_group="GAUNTLET" quality="COMMON" price="5" desc="787134" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35112">
+	<item_template id="100101025" name_en="[Event] Deep Sea Mace" name_pt="[Evento] Profundo mar Maça" level="1" cName="classic_event_mace_ldf5_nmd_changeskin_01a" mask="23112" item_group="MACE" quality="COMMON" price="5" desc="787134" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1500" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="3"/>
 	</item_template>
-	<item_template id="100101026" name_en="Valentine’s Mace" name_pt="Maça dos Namorados" level="1" cName="classic_cash_mace_lvalen_changeskin_01a" mask="23130" item_group="GAUNTLET" quality="COMMON" price="5" desc="787185" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35130">
+	<item_template id="100101026" name_en="Valentine’s Mace" name_pt="Maça dos Namorados" level="1" cName="classic_cash_mace_lvalen_changeskin_01a" mask="23130" item_group="MACE" quality="COMMON" price="5" desc="787185" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35130">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1500" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="3"/>
 	</item_template>
-	<item_template id="100101027" name_en="Halloween Pumpkin Mace" name_pt="Dia das bruxas Abóbora Maça" level="1" cName="classic_cash_mace_halloween01_changeskin" mask="23130" item_group="GAUNTLET" quality="COMMON" price="5" desc="787221" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35130">
+	<item_template id="100101027" name_en="Halloween Pumpkin Mace" name_pt="Dia das bruxas Abóbora Maça" level="1" cName="classic_cash_mace_halloween01_changeskin" mask="23130" item_group="MACE" quality="COMMON" price="5" desc="787221" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35130">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1500" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="3"/>
 	</item_template>
-	<item_template id="100101028" name_en="[Event] Valentine’s Mace" name_pt="[Evento] dos Namorados Maça" level="1" cName="classic_event_mace_lvalen_changeskin_01a" mask="23112" item_group="GAUNTLET" quality="COMMON" price="5" desc="787203" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35112">
+	<item_template id="100101028" name_en="[Event] Valentine’s Mace" name_pt="[Evento] dos Namorados Maça" level="1" cName="classic_event_mace_lvalen_changeskin_01a" mask="23112" item_group="MACE" quality="COMMON" price="5" desc="787203" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1500" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="3"/>
 	</item_template>
-	<item_template id="100101029" name_en="[Event] Halloween Pumpkin Mace" name_pt="[Evento] Dia das bruxas Abóbora Maça" level="1" cName="classic_event_mace_halloween01_changeskin" mask="23112" item_group="GAUNTLET" quality="COMMON" price="5" desc="787239" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35112">
+	<item_template id="100101029" name_en="[Event] Halloween Pumpkin Mace" name_pt="[Evento] Dia das bruxas Abóbora Maça" level="1" cName="classic_event_mace_halloween01_changeskin" mask="23112" item_group="MACE" quality="COMMON" price="5" desc="787239" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1500" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="3"/>
 	</item_template>
 	<item_template id="100101030" name_en="Lightning Dragon King’s Mace" name_pt="Do Rei Dragão do Relâmpago Maça" level="1" cName="mace_starweapon_lightning_L" mask="23112" item_group="MACE" quality="LEGEND" price="5" desc="787516" attack_type="PHYSICAL" enchant_group="legend_enchant" client_mask="35112">
@@ -17807,7 +17807,7 @@
 	<item_template id="100101068" name_en="Mighty Grogget’s Warhammer" name_pt="Martelo de Guerra Poderoso de Grogget" level="1" cName="event_mace_n_u1_44a" mask="23130" item_group="MACE" quality="COMMON" price="5" desc="789411" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35130">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1500" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="3"/>
 	</item_template>
-	<item_template id="100101069" name_en="Peerless Nukiti’s Hammer" name_pt="Martelo de Incomparável Nukiti" level="1" cName="event_mace_n_c1_18a" mask="23130" item_group="GAUNTLET" quality="COMMON" price="5" desc="789412" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35130">
+	<item_template id="100101069" name_en="Peerless Nukiti’s Hammer" name_pt="Martelo de Incomparável Nukiti" level="1" cName="event_mace_n_c1_18a" mask="23130" item_group="MACE" quality="COMMON" price="5" desc="789412" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35130">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1500" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="3"/>
 	</item_template>
 	<item_template id="100101070" name_en="(unused) Stormwing’s Warhammer (7 days)" name_pt="(não utilizado) Martelo de Guerra da Asa da Tempestade (7 dias)" level="55" cName="mace_n_e1_pr_55a_7day" mask="17992" item_group="MACE" quality="EPIC" price="5" restrict="55 55 55 55 55 55 55 55 55 55 55 55 55 55 55 55 55 55 55 55 55 55 55 0 55" desc="789788" attack_type="PHYSICAL" option_slot_bonus="1" expire_time="10081" enchant_group="epic_enchant" client_mask="51496">
@@ -17829,7 +17829,7 @@
 		</modifiers>
 		<weapon_stats min_damage="153" max_damage="231" attack_speed="1500" critical="10" physical_accuracy="920" parry="780" magical_accuracy="365" boost_magical_skill="770" attack_range="1500" hit_count="3"/>
 	</item_template>
-	<item_template id="100101072" name_en="Octopal Mace" name_pt="Octopal Maça" level="1" cName="classic_cash_mace_ldf5_nmd_changeskin_02a" mask="23130" item_group="GAUNTLET" quality="COMMON" price="5" desc="791402" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35130">
+	<item_template id="100101072" name_en="Octopal Mace" name_pt="Octopal Maça" level="1" cName="classic_cash_mace_ldf5_nmd_changeskin_02a" mask="23130" item_group="MACE" quality="COMMON" price="5" desc="791402" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35130">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1500" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="3"/>
 	</item_template>
 	<item_template id="100101073" name_en="Reinforcer’s Simple Mace" name_pt="Simples Maça de Reinforcer" level="12" cName="mace_n_r0_mq_12a" mask="23628" item_group="MACE" quality="RARE" price="5327" desc="791751" attack_type="PHYSICAL" max_enchant="15" m_slots="2" enchant_group="rare_enchant" client_mask="34860">
@@ -17951,7 +17951,7 @@
 		<add name="PVE_ATTACK_RATIO" value="66" bonus="true" /></modifiers>
 		<weapon_stats min_damage="172" max_damage="260" attack_speed="1500" critical="10" physical_accuracy="1013" parry="1002" magical_accuracy="405" boost_magical_skill="810" attack_range="1500" hit_count="3"/>
 	</item_template>
-	<item_template id="100101087" name_en="Raksha Drakan Mace 01" name_pt="Raksha Drakan Maça 01" level="1" cName="raksha_mace_01" mask="24188" item_group="SWORD" quality="COMMON" price="5" desc="794652" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35644">
+	<item_template id="100101087" name_en="Raksha Drakan Mace 01" name_pt="Raksha Drakan Maça 01" level="1" cName="raksha_mace_01" mask="24188" item_group="MACE" quality="COMMON" price="5" desc="794652" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35644">
 		<weapon_stats min_damage="16" max_damage="20" attack_speed="1400" critical="50" physical_accuracy="52" parry="173" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="2"/>
 	</item_template>
 	<item_template id="100101088" name_en="NPC_바사르티의 전투망치" name_pt="NPC_바사르티의 전투망치" level="1" cName="mace_n_e1_60a" mask="23676" item_group="MACE" quality="COMMON" price="5" restrict="1 1 1 1 1 1 1 1 1 1 0 1 1 0 0 0 0 1 1 0 0 1 1 0 0" desc="795207" attack_type="PHYSICAL" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35388">
@@ -18012,13 +18012,13 @@
 		</modifiers>
 		<weapon_stats min_damage="160" max_damage="242" attack_speed="1500" critical="10" physical_accuracy="993" parry="983" magical_accuracy="396" boost_magical_skill="801" attack_range="1500" hit_count="3"/>
 	</item_template>
-	<item_template id="100101097" name_en="Dokkaebi Mace" name_pt="Dokkaebi Maça" level="1" cName="classic_cash_mace_GhostWarrior_01" mask="23130" item_group="GAUNTLET" quality="COMMON" price="5" desc="798380" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35130">
+	<item_template id="100101097" name_en="Dokkaebi Mace" name_pt="Dokkaebi Maça" level="1" cName="classic_cash_mace_GhostWarrior_01" mask="23130" item_group="MACE" quality="COMMON" price="5" desc="798380" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35130">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1500" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="3"/>
 	</item_template>
-	<item_template id="100101098" name_en="Lollipop Mace" name_pt="Pirulito Maça" level="1" cName="classic_cash_mace_lollipop01_changeskin" mask="23130" item_group="GAUNTLET" quality="COMMON" price="5" desc="798653" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35130">
+	<item_template id="100101098" name_en="Lollipop Mace" name_pt="Pirulito Maça" level="1" cName="classic_cash_mace_lollipop01_changeskin" mask="23130" item_group="MACE" quality="COMMON" price="5" desc="798653" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35130">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1500" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="3"/>
 	</item_template>
-	<item_template id="100101099" name_en="[Event] Lollipop Mace" name_pt="[Evento] Pirulito Maça" level="1" cName="classic_event_mace_lollipop01_changeskin" mask="23112" item_group="GAUNTLET" quality="COMMON" price="5" desc="798654" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35112">
+	<item_template id="100101099" name_en="[Event] Lollipop Mace" name_pt="[Evento] Pirulito Maça" level="1" cName="classic_event_mace_lollipop01_changeskin" mask="23112" item_group="MACE" quality="COMMON" price="5" desc="798654" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1500" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="3"/>
 	</item_template>
 	<item_template id="100101100" name_en="Guardian Admiral’s Mace" name_pt="Maça do Almirante Guardião" level="60" cName="mace_a_e1_60a" mask="23624" item_group="MACE" quality="EPIC" price="7902968" restrict="60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 0 60" desc="798756" attack_type="PHYSICAL" item_type="ABYSS" max_enchant="15" m_slots="6" enchant_group="epic_enchant" combat_power="313" client_mask="34856">
@@ -18105,7 +18105,7 @@
 		</modifiers>
 		<weapon_stats min_damage="160" max_damage="240" attack_speed="1500" critical="10" physical_accuracy="956" parry="953" magical_accuracy="379" boost_magical_skill="760" attack_range="4000" hit_count="3"/>
 	</item_template>
-	<item_template id="100101109" name_en="Sunstorm Dragon’s Mace" name_pt="Maça de Sunstorm Dragão" level="1" cName="classic_cash_mace_AllStar_01" mask="23112" item_group="GAUNTLET" quality="EPIC" price="5" desc="799281" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
+	<item_template id="100101109" name_en="Sunstorm Dragon’s Mace" name_pt="Maça de Sunstorm Dragão" level="1" cName="classic_cash_mace_AllStar_01" mask="23112" item_group="MACE" quality="EPIC" price="5" desc="799281" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1500" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="3"/>
 	</item_template>
 	<item_template id="100101110" name_en="Reinforcer’s Noble Mace" name_pt="Nobre Maça de Reinforcer" level="51" cName="mace_n_u1_corps_51a" mask="23628" item_group="MACE" quality="UNIQUE" price="5" desc="799941" attack_type="PHYSICAL" max_enchant="15" m_slots="4" enchant_group="unique_enchant" client_mask="34860">
@@ -18136,47 +18136,47 @@
 		</modifiers>
 		<weapon_stats min_damage="169" max_damage="255" attack_speed="1500" critical="10" physical_accuracy="1023" parry="1011" magical_accuracy="413" boost_magical_skill="838" attack_range="1500" hit_count="3"/>
 	</item_template>
-	<item_template id="100101113" name_en="Grievous Rend Mace" name_pt="Grave Dilacerar Maça" level="60" cName="classic_look_mace_iddokkaebi_01" mask="23160" item_group="GAUNTLET" quality="UNIQUE" price="5" desc="800204" attack_type="PHYSICAL" enchant_group="unique_enchant" client_mask="35640">
+	<item_template id="100101113" name_en="Grievous Rend Mace" name_pt="Grave Dilacerar Maça" level="60" cName="classic_look_mace_iddokkaebi_01" mask="23160" item_group="MACE" quality="UNIQUE" price="5" desc="800204" attack_type="PHYSICAL" enchant_group="unique_enchant" client_mask="35640">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1500" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="3"/>
 	</item_template>
-	<item_template id="100101114" name_en="Aeon Temple Guard’s Mace" name_pt="Maça do Guarda do Templo de Éon geológico" level="60" cName="classic_look_mace_e0_iddokkaebi_60a" mask="23112" item_group="GAUNTLET" quality="EPIC" price="5" desc="800225" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
+	<item_template id="100101114" name_en="Aeon Temple Guard’s Mace" name_pt="Maça do Guarda do Templo de Éon geológico" level="60" cName="classic_look_mace_e0_iddokkaebi_60a" mask="23112" item_group="MACE" quality="EPIC" price="5" desc="800225" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1500" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="3"/>
 	</item_template>
-	<item_template id="100101115" name_en="Guardian Admiral’s Ceremonial Mace" name_pt="Cerimonial Maça do Almirante Guardião" level="50" cName="classic_look_mace_a_u1_60a" mask="23112" item_group="GAUNTLET" quality="UNIQUE" price="5" desc="800607" attack_type="PHYSICAL" enchant_group="unique_enchant" client_mask="35112">
+	<item_template id="100101115" name_en="Guardian Admiral’s Ceremonial Mace" name_pt="Cerimonial Maça do Almirante Guardião" level="50" cName="classic_look_mace_a_u1_60a" mask="23112" item_group="MACE" quality="UNIQUE" price="5" desc="800607" attack_type="PHYSICAL" enchant_group="unique_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1500" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="3"/>
 	</item_template>
-	<item_template id="100101116" name_en="Guardian Admiral’s Gleaming Ceremonial Mace" name_pt="Guardião cintilante Cerimonial Maça do Almirante" level="60" cName="classic_look_mace_a_e1_60_gold" mask="23112" item_group="GAUNTLET" quality="EPIC" price="5" desc="800618" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
+	<item_template id="100101116" name_en="Guardian Admiral’s Gleaming Ceremonial Mace" name_pt="Guardião cintilante Cerimonial Maça do Almirante" level="60" cName="classic_look_mace_a_e1_60_gold" mask="23112" item_group="MACE" quality="EPIC" price="5" desc="800618" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1500" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="3"/>
 	</item_template>
-	<item_template id="100101117" name_en="Guardian Admiral’s Brutal Ceremonial Mace" name_pt="Guardião brutal Cerimonial Maça do Almirante" level="60" cName="classic_look_mace_a_e1_60_blood" mask="23112" item_group="GAUNTLET" quality="EPIC" price="5" desc="800629" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
+	<item_template id="100101117" name_en="Guardian Admiral’s Brutal Ceremonial Mace" name_pt="Guardião brutal Cerimonial Maça do Almirante" level="60" cName="classic_look_mace_a_e1_60_blood" mask="23112" item_group="MACE" quality="EPIC" price="5" desc="800629" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1500" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="3"/>
 	</item_template>
-	<item_template id="100101118" name_en="Archon Admiral’s Ceremonial Mace" name_pt="Cerimonial Maça de Arconte Almirante" level="50" cName="classic_look_mace_d_a_u1_60a" mask="23112" item_group="GAUNTLET" quality="UNIQUE" price="5" desc="800640" attack_type="PHYSICAL" enchant_group="unique_enchant" client_mask="35112">
+	<item_template id="100101118" name_en="Archon Admiral’s Ceremonial Mace" name_pt="Cerimonial Maça de Arconte Almirante" level="50" cName="classic_look_mace_d_a_u1_60a" mask="23112" item_group="MACE" quality="UNIQUE" price="5" desc="800640" attack_type="PHYSICAL" enchant_group="unique_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1500" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="3"/>
 	</item_template>
-	<item_template id="100101119" name_en="Archon Admiral’s Gleaming Ceremonial Mace" name_pt="cintilante Cerimonial Maça de Arconte Almirante" level="60" cName="classic_look_mace_d_a_e1_60_gold" mask="23112" item_group="GAUNTLET" quality="EPIC" price="5" desc="800651" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
+	<item_template id="100101119" name_en="Archon Admiral’s Gleaming Ceremonial Mace" name_pt="cintilante Cerimonial Maça de Arconte Almirante" level="60" cName="classic_look_mace_d_a_e1_60_gold" mask="23112" item_group="MACE" quality="EPIC" price="5" desc="800651" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1500" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="3"/>
 	</item_template>
-	<item_template id="100101120" name_en="Archon Admiral’s Brutal Ceremonial Mace" name_pt="brutal Cerimonial Maça de Arconte Almirante" level="60" cName="classic_look_mace_d_a_e1_60_blood" mask="23112" item_group="GAUNTLET" quality="EPIC" price="5" desc="800662" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
+	<item_template id="100101120" name_en="Archon Admiral’s Brutal Ceremonial Mace" name_pt="brutal Cerimonial Maça de Arconte Almirante" level="60" cName="classic_look_mace_d_a_e1_60_blood" mask="23112" item_group="MACE" quality="EPIC" price="5" desc="800662" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1500" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="3"/>
 	</item_template>
 	<item_template id="100101121" name_en="3.5.x_이식_NPC_구루루 전곤 01" name_pt="3.5.x_이식_NPC_구루루 전곤 01" level="1" cName="gururu_mace_01" mask="23676" item_group="MACE" quality="COMMON" price="5" desc="800820" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35644"/>
-	<item_template id="100101122" name_en="Admiral’s Aurora Ceremonial Mace" name_pt="Aurora Cerimonial Maça de Almirante" level="60" cName="classic_look_mace_a_e1_60_red" mask="23112" item_group="GAUNTLET" quality="EPIC" price="5" desc="801021" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
+	<item_template id="100101122" name_en="Admiral’s Aurora Ceremonial Mace" name_pt="Aurora Cerimonial Maça de Almirante" level="60" cName="classic_look_mace_a_e1_60_red" mask="23112" item_group="MACE" quality="EPIC" price="5" desc="801021" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1500" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="3"/>
 	</item_template>
-	<item_template id="100101123" name_en="Admiral’s Icebound Ceremonial Mace" name_pt="congelado Cerimonial Maça de Almirante" level="60" cName="classic_look_mace_a_e1_60_blue" mask="23112" item_group="GAUNTLET" quality="EPIC" price="5" desc="801032" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
+	<item_template id="100101123" name_en="Admiral’s Icebound Ceremonial Mace" name_pt="congelado Cerimonial Maça de Almirante" level="60" cName="classic_look_mace_a_e1_60_blue" mask="23112" item_group="MACE" quality="EPIC" price="5" desc="801032" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1500" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="3"/>
 	</item_template>
-	<item_template id="100101124" name_en="Admiral’s Aurora Mace" name_pt="Aurora Maça de Almirante" level="60" cName="classic_cash_mace_a_e1_60_red" mask="23162" item_group="GAUNTLET" quality="EPIC" price="5" desc="801043" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35642">
+	<item_template id="100101124" name_en="Admiral’s Aurora Mace" name_pt="Aurora Maça de Almirante" level="60" cName="classic_cash_mace_a_e1_60_red" mask="23162" item_group="MACE" quality="EPIC" price="5" desc="801043" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35642">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1500" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="3"/>
 	</item_template>
-	<item_template id="100101125" name_en="Admiral’s Icebound Mace" name_pt="congelado Maça de Almirante" level="60" cName="classic_cash_mace_a_e1_60_blue" mask="23162" item_group="GAUNTLET" quality="EPIC" price="5" desc="801054" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35642">
+	<item_template id="100101125" name_en="Admiral’s Icebound Mace" name_pt="congelado Maça de Almirante" level="60" cName="classic_cash_mace_a_e1_60_blue" mask="23162" item_group="MACE" quality="EPIC" price="5" desc="801054" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35642">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1500" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="3"/>
 	</item_template>
-	<item_template id="100101126" name_en="Guardian Admiral’s Noble Ceremonial Mace" name_pt="Nobre Cerimonial Maça do Almirante Guardião" level="60" cName="classic_look_mace_a_e1_60_twinkle" mask="23112" item_group="GAUNTLET" quality="EPIC" price="5" desc="801119" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
+	<item_template id="100101126" name_en="Guardian Admiral’s Noble Ceremonial Mace" name_pt="Nobre Cerimonial Maça do Almirante Guardião" level="60" cName="classic_look_mace_a_e1_60_twinkle" mask="23112" item_group="MACE" quality="EPIC" price="5" desc="801119" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1500" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="3"/>
 	</item_template>
-	<item_template id="100101127" name_en="Archon Admiral’s Noble Ceremonial Mace" name_pt="Nobre Cerimonial Maça de Arconte Almirante" level="60" cName="classic_look_mace_d_a_e1_60_twinkle" mask="23112" item_group="GAUNTLET" quality="EPIC" price="5" desc="801130" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
+	<item_template id="100101127" name_en="Archon Admiral’s Noble Ceremonial Mace" name_pt="Nobre Cerimonial Maça de Arconte Almirante" level="60" cName="classic_look_mace_d_a_e1_60_twinkle" mask="23112" item_group="MACE" quality="EPIC" price="5" desc="801130" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1500" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="3"/>
 	</item_template>
 	<item_template id="100101128" name_en="Guardian Battle Officer’s Mace" name_pt="Maça de Guardião Batalha oficial" level="40" cName="wind_mace_l_a_u2_40a" mask="23628" item_group="MACE" quality="UNIQUE" price="768000" desc="801569" attack_type="PHYSICAL" item_type="ABYSS" max_enchant="15" m_slots="6" enchant_group="unique_enchant" client_mask="34860">
@@ -18245,7 +18245,7 @@
 		</modifiers>
 		<weapon_stats min_damage="148" max_damage="222" attack_speed="1500" critical="10" physical_accuracy="880" parry="753" magical_accuracy="350" boost_magical_skill="740" attack_range="1500" hit_count="3"/>
 	</item_template>
-	<item_template id="100101135" name_en="Padmarashka Guardian’s Mace" name_pt="Maça de Padmarashka Guardião" level="55" cName="wind_mace_n_u1_id_55a" mask="23628" item_group="GAUNTLET" quality="UNIQUE" price="2443000" desc="802427" attack_type="PHYSICAL" max_enchant="15" m_slots="4" enchant_group="unique_enchant" client_mask="34860">
+	<item_template id="100101135" name_en="Padmarashka Guardian’s Mace" name_pt="Maça de Padmarashka Guardião" level="55" cName="wind_mace_n_u1_id_55a" mask="23628" item_group="MACE" quality="UNIQUE" price="2443000" desc="802427" attack_type="PHYSICAL" max_enchant="15" m_slots="4" enchant_group="unique_enchant" client_mask="34860">
 		<modifiers>
 			<add name="MAXHP" value="424" bonus="true"/>
 			<add name="MAXMP" value="184" bonus="true"/>
@@ -18254,7 +18254,7 @@
 		</modifiers>
 		<weapon_stats min_damage="153" max_damage="231" attack_speed="1500" critical="10" physical_accuracy="920" parry="916" magical_accuracy="365" boost_magical_skill="770" attack_range="1500" hit_count="3"/>
 	</item_template>
-	<item_template id="100101136" name_en="Army Commander’s Mace" name_pt="Maça de Exército Comandante" level="58" cName="wind_mace_n_u1_id_58a" mask="23628" item_group="GAUNTLET" quality="UNIQUE" price="2819000" desc="802439" attack_type="PHYSICAL" max_enchant="15" m_slots="4" enchant_group="unique_enchant" client_mask="34860">
+	<item_template id="100101136" name_en="Army Commander’s Mace" name_pt="Maça de Exército Comandante" level="58" cName="wind_mace_n_u1_id_58a" mask="23628" item_group="MACE" quality="UNIQUE" price="2819000" desc="802439" attack_type="PHYSICAL" max_enchant="15" m_slots="4" enchant_group="unique_enchant" client_mask="34860">
 		<modifiers>
 			<add name="MAXHP" value="467" bonus="true"/>
 			<add name="MAXMP" value="224" bonus="true"/>
@@ -18299,7 +18299,7 @@
 		</modifiers>
 		<weapon_stats min_damage="169" max_damage="255" attack_speed="1500" critical="10" physical_accuracy="1023" parry="1011" magical_accuracy="413" boost_magical_skill="838" attack_range="1500" hit_count="3"/>
 	</item_template>
-	<item_template id="100101141" name_en="Aeon Temple Guard’s Mace" name_pt="Maça do Guarda do Templo de Éon geológico" level="60" cName="wind_mace_n_e2_iddokkaebi_60a" mask="23628" item_group="GAUNTLET" quality="EPIC" price="8190803" restrict="60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 0 60" desc="803777" attack_type="PHYSICAL" max_enchant="15" m_slots="5" enchant_group="epic_enchant" combat_power="313" client_mask="34860">
+	<item_template id="100101141" name_en="Aeon Temple Guard’s Mace" name_pt="Maça do Guarda do Templo de Éon geológico" level="60" cName="wind_mace_n_e2_iddokkaebi_60a" mask="23628" item_group="MACE" quality="EPIC" price="8190803" restrict="60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 0 60" desc="803777" attack_type="PHYSICAL" max_enchant="15" m_slots="5" enchant_group="epic_enchant" combat_power="313" client_mask="34860">
 		<modifiers>
 			<add name="MAXHP" value="603" bonus="true"/>
 			<add name="MAXMP" value="431" bonus="true"/>
@@ -18309,7 +18309,7 @@
 		</modifiers>
 		<weapon_stats min_damage="196" max_damage="294" attack_speed="1500" critical="10" physical_accuracy="1128" parry="1109" magical_accuracy="444" boost_magical_skill="889" attack_range="1500" hit_count="3"/>
 	</item_template>
-	<item_template id="100101145" name_en="Drakan the Fat Mace 01" name_pt="Drakan o(a) Gordura Maça 01" level="1" cName="npc_mace_drakangiant_01" mask="23616" item_group="SWORD" quality="COMMON" price="5" desc="804322" attack_type="PHYSICAL" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="34848">
+	<item_template id="100101145" name_en="Drakan the Fat Mace 01" name_pt="Drakan o(a) Gordura Maça 01" level="1" cName="npc_mace_drakangiant_01" mask="23616" item_group="MACE" quality="COMMON" price="5" desc="804322" attack_type="PHYSICAL" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="34848">
 		<weapon_stats min_damage="16" max_damage="20" attack_speed="1500" critical="50" physical_accuracy="0" parry="173" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="2"/>
 	</item_template>
 	<item_template id="100101146" name_en="Derelict Mace" name_pt="Abandonado Maça" level="65" cName="mace_n_e2_ldf4b_dragon_65a" mask="23628" item_group="MACE" quality="EPIC" price="10130238" desc="805861" attack_type="PHYSICAL" item_type="DRACONIC" max_enchant="15" m_slots="6" enchant_group="epic_enchant" combat_power="939" client_mask="34860">
@@ -18433,22 +18433,22 @@
 		<add name="PVE_ATTACK_RATIO" value="120" bonus="true" /></modifiers>
 		<weapon_stats min_damage="200" max_damage="300" attack_speed="1500" critical="10" physical_accuracy="1144" parry="1123" magical_accuracy="452" boost_magical_skill="901" attack_range="1500" hit_count="3"/>
 	</item_template>
-	<item_template id="100101159" name_en="Siel’s Dominant Mace" name_pt="Dominante Maça de Siel" level="60" cName="classic_look_mace_n_l0_siel_55a" mask="23112" item_group="GAUNTLET" quality="LEGEND" price="5" desc="810487" attack_type="PHYSICAL" enchant_group="legend_enchant" client_mask="35112">
+	<item_template id="100101159" name_en="Siel’s Dominant Mace" name_pt="Dominante Maça de Siel" level="60" cName="classic_look_mace_n_l0_siel_55a" mask="23112" item_group="MACE" quality="LEGEND" price="5" desc="810487" attack_type="PHYSICAL" enchant_group="legend_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1500" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="3"/>
 	</item_template>
-	<item_template id="100101160" name_en="Siel’s Holy Dominant Mace" name_pt="Dominante Sagrado de Siel Maça" level="60" cName="classic_look_mace_n_u0_siel_55a" mask="23112" item_group="GAUNTLET" quality="UNIQUE" price="5" desc="810499" attack_type="PHYSICAL" enchant_group="unique_enchant" client_mask="35112">
+	<item_template id="100101160" name_en="Siel’s Holy Dominant Mace" name_pt="Dominante Sagrado de Siel Maça" level="60" cName="classic_look_mace_n_u0_siel_55a" mask="23112" item_group="MACE" quality="UNIQUE" price="5" desc="810499" attack_type="PHYSICAL" enchant_group="unique_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1500" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="3"/>
 	</item_template>
-	<item_template id="100101161" name_en="Veille’s Mace" name_pt="Maça de Veille" level="60" cName="classic_look_mace_n_l0_heranas_55a" mask="23112" item_group="GAUNTLET" quality="LEGEND" price="5" desc="810523" attack_type="PHYSICAL" enchant_group="legend_enchant" client_mask="35112">
+	<item_template id="100101161" name_en="Veille’s Mace" name_pt="Maça de Veille" level="60" cName="classic_look_mace_n_l0_heranas_55a" mask="23112" item_group="MACE" quality="LEGEND" price="5" desc="810523" attack_type="PHYSICAL" enchant_group="legend_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1500" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="3"/>
 	</item_template>
-	<item_template id="100101162" name_en="Veille’s Holy Mace" name_pt="sagrado Maça de Veille" level="60" cName="classic_look_mace_n_u0_heranas_55a" mask="23112" item_group="GAUNTLET" quality="UNIQUE" price="5" desc="810535" attack_type="PHYSICAL" enchant_group="unique_enchant" client_mask="35112">
+	<item_template id="100101162" name_en="Veille’s Holy Mace" name_pt="sagrado Maça de Veille" level="60" cName="classic_look_mace_n_u0_heranas_55a" mask="23112" item_group="MACE" quality="UNIQUE" price="5" desc="810535" attack_type="PHYSICAL" enchant_group="unique_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1500" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="3"/>
 	</item_template>
-	<item_template id="100101163" name_en="Mastarius’s Mace" name_pt="Maça de Mastarius" level="60" cName="classic_look_mace_n_l0_tegrak_55a" mask="23112" item_group="GAUNTLET" quality="LEGEND" price="5" desc="810547" attack_type="PHYSICAL" enchant_group="legend_enchant" client_mask="35112">
+	<item_template id="100101163" name_en="Mastarius’s Mace" name_pt="Maça de Mastarius" level="60" cName="classic_look_mace_n_l0_tegrak_55a" mask="23112" item_group="MACE" quality="LEGEND" price="5" desc="810547" attack_type="PHYSICAL" enchant_group="legend_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1500" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="3"/>
 	</item_template>
-	<item_template id="100101164" name_en="Mastarius’s Holy Mace" name_pt="sagrado Maça de Mastarius" level="60" cName="classic_look_mace_n_u0_tegrak_55a" mask="23112" item_group="GAUNTLET" quality="UNIQUE" price="5" desc="810559" attack_type="PHYSICAL" enchant_group="unique_enchant" client_mask="35112">
+	<item_template id="100101164" name_en="Mastarius’s Holy Mace" name_pt="sagrado Maça de Mastarius" level="60" cName="classic_look_mace_n_u0_tegrak_55a" mask="23112" item_group="MACE" quality="UNIQUE" price="5" desc="810559" attack_type="PHYSICAL" enchant_group="unique_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1500" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="3"/>
 	</item_template>
 	<item_template id="100101165" name_en="[Event] Derelict Mace" name_pt="[Evento] Abandonado Maça" level="65" cName="event_mace_n_e2_ldf4b_dragon_65a" mask="23628" item_group="MACE" quality="EPIC" price="5" desc="811526" attack_type="PHYSICAL" item_type="DRACONIC" max_enchant="15" m_slots="6" enchant_group="epic_enchant" combat_power="939" client_mask="34860">
@@ -26552,22 +26552,22 @@
 	<item_template id="100201182" name_en="[Event] Snowy Snowcicle" name_pt="[Evento] Nevado Snowcicle" level="1" cName="world_event_dagger_chageskin_02a" mask="24136" item_group="DAGGER" quality="COMMON" price="5" desc="786479" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35112">
 		<weapon_stats min_damage="15" max_damage="17" attack_speed="1200" critical="100" physical_accuracy="0" parry="133" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="1"/>
 	</item_template>
-	<item_template id="100201185" name_en="Deep Sea Dagger" name_pt="Profundo mar Adaga" level="1" cName="classic_cash_dagger_ldf5_nmd_changeskin_01a" mask="23130" item_group="GAUNTLET" quality="COMMON" price="5" desc="787117" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35130">
+	<item_template id="100201185" name_en="Deep Sea Dagger" name_pt="Profundo mar Adaga" level="1" cName="classic_cash_dagger_ldf5_nmd_changeskin_01a" mask="23130" item_group="DAGGER" quality="COMMON" price="5" desc="787117" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35130">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1200" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="1"/>
 	</item_template>
-	<item_template id="100201186" name_en="[Event] Deep Sea Dagger" name_pt="[Evento] Profundo mar Adaga" level="1" cName="classic_event_dagger_ldf5_nmd_changeskin_01a" mask="23112" item_group="GAUNTLET" quality="COMMON" price="5" desc="787135" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35112">
+	<item_template id="100201186" name_en="[Event] Deep Sea Dagger" name_pt="[Evento] Profundo mar Adaga" level="1" cName="classic_event_dagger_ldf5_nmd_changeskin_01a" mask="23112" item_group="DAGGER" quality="COMMON" price="5" desc="787135" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1200" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="1"/>
 	</item_template>
-	<item_template id="100201187" name_en="Valentine’s Dagger" name_pt="Adaga dos Namorados" level="1" cName="classic_cash_dagger_lvalen_changeskin_01a" mask="23130" item_group="GAUNTLET" quality="COMMON" price="5" desc="787186" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35130">
+	<item_template id="100201187" name_en="Valentine’s Dagger" name_pt="Adaga dos Namorados" level="1" cName="classic_cash_dagger_lvalen_changeskin_01a" mask="23130" item_group="DAGGER" quality="COMMON" price="5" desc="787186" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35130">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1200" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="1"/>
 	</item_template>
-	<item_template id="100201188" name_en="Halloween Pumpkin Dagger" name_pt="Dia das bruxas Abóbora Adaga" level="1" cName="classic_cash_dagger_halloween01_changeskin" mask="23130" item_group="GAUNTLET" quality="COMMON" price="5" desc="787222" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35130">
+	<item_template id="100201188" name_en="Halloween Pumpkin Dagger" name_pt="Dia das bruxas Abóbora Adaga" level="1" cName="classic_cash_dagger_halloween01_changeskin" mask="23130" item_group="DAGGER" quality="COMMON" price="5" desc="787222" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35130">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1200" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="1"/>
 	</item_template>
-	<item_template id="100201189" name_en="[Event] Valentine’s Dagger" name_pt="[Evento] dos Namorados Adaga" level="1" cName="classic_event_dagger_lvalen_changeskin_01a" mask="23112" item_group="GAUNTLET" quality="COMMON" price="5" desc="787204" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35112">
+	<item_template id="100201189" name_en="[Event] Valentine’s Dagger" name_pt="[Evento] dos Namorados Adaga" level="1" cName="classic_event_dagger_lvalen_changeskin_01a" mask="23112" item_group="DAGGER" quality="COMMON" price="5" desc="787204" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1200" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="1"/>
 	</item_template>
-	<item_template id="100201190" name_en="[Event] Halloween Pumpkin Dagger" name_pt="[Evento] Dia das bruxas Abóbora Adaga" level="1" cName="classic_event_dagger_halloween01_changeskin" mask="23112" item_group="GAUNTLET" quality="COMMON" price="5" desc="787240" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35112">
+	<item_template id="100201190" name_en="[Event] Halloween Pumpkin Dagger" name_pt="[Evento] Dia das bruxas Abóbora Adaga" level="1" cName="classic_event_dagger_halloween01_changeskin" mask="23112" item_group="DAGGER" quality="COMMON" price="5" desc="787240" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1200" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="1"/>
 	</item_template>
 	<item_template id="100201191" name_en="Lightning Dragon King’s Dagger" name_pt="Do Rei Dragão do Relâmpago Adaga" level="1" cName="dagger_starweapon_lightning_L" mask="23112" item_group="DAGGER" quality="LEGEND" price="5" desc="787518" attack_type="PHYSICAL" enchant_group="legend_enchant" client_mask="35112">
@@ -26853,7 +26853,7 @@
 		</modifiers>
 		<weapon_stats min_damage="148" max_damage="164" attack_speed="1200" critical="100" physical_accuracy="883" parry="749" magical_accuracy="291" boost_magical_skill="0" attack_range="1500" hit_count="1"/>
 	</item_template>
-	<item_template id="100201234" name_en="Octopal Dagger" name_pt="Octopal Adaga" level="1" cName="classic_cash_dagger_ldf5_nmd_changeskin_02a" mask="23130" item_group="GAUNTLET" quality="COMMON" price="5" desc="791403" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35130">
+	<item_template id="100201234" name_en="Octopal Dagger" name_pt="Octopal Adaga" level="1" cName="classic_cash_dagger_ldf5_nmd_changeskin_02a" mask="23130" item_group="DAGGER" quality="COMMON" price="5" desc="791403" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35130">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1200" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="1"/>
 	</item_template>
 	<item_template id="100201235" name_en="Reinforcer’s Simple Dagger" name_pt="Simples Adaga de Reinforcer" level="12" cName="dagger_n_r0_mq_12a" mask="23628" item_group="DAGGER" quality="RARE" price="5327" desc="791752" attack_type="PHYSICAL" max_enchant="15" m_slots="2" enchant_group="rare_enchant" client_mask="34860">
@@ -27087,13 +27087,13 @@
 	<item_template id="100201270" name_en="Brigade General Vasharti Dagger Off Hand 01" name_pt="General de Brigada Vasharti Adaga 1 desligado. 2 desocupado Mão 01" level="1" cName="drakan_glove_l_01" mask="23676" item_group="DAGGER" quality="COMMON" price="5" desc="798174" attack_type="PHYSICAL" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35388">
 		<weapon_stats min_damage="15" max_damage="17" attack_speed="1200" critical="100" physical_accuracy="52" parry="133" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="1"/>
 	</item_template>
-	<item_template id="100201271" name_en="Dokkaebi Dagger" name_pt="Dokkaebi Adaga" level="1" cName="classic_cash_dagger_GhostWarrior_01" mask="23130" item_group="GAUNTLET" quality="COMMON" price="5" desc="798381" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35130">
+	<item_template id="100201271" name_en="Dokkaebi Dagger" name_pt="Dokkaebi Adaga" level="1" cName="classic_cash_dagger_GhostWarrior_01" mask="23130" item_group="DAGGER" quality="COMMON" price="5" desc="798381" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35130">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1200" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="1"/>
 	</item_template>
-	<item_template id="100201272" name_en="Lollipop Dagger" name_pt="Pirulito Adaga" level="1" cName="classic_cash_dagger_lollipop01_changeskin" mask="23130" item_group="GAUNTLET" quality="COMMON" price="5" desc="798655" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35130">
+	<item_template id="100201272" name_en="Lollipop Dagger" name_pt="Pirulito Adaga" level="1" cName="classic_cash_dagger_lollipop01_changeskin" mask="23130" item_group="DAGGER" quality="COMMON" price="5" desc="798655" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35130">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1200" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="1"/>
 	</item_template>
-	<item_template id="100201273" name_en="[Event] Lollipop Dagger" name_pt="[Evento] Pirulito Adaga" level="1" cName="classic_event_dagger_lollipop01_changeskin" mask="23112" item_group="GAUNTLET" quality="COMMON" price="5" desc="798656" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35112">
+	<item_template id="100201273" name_en="[Event] Lollipop Dagger" name_pt="[Evento] Pirulito Adaga" level="1" cName="classic_event_dagger_lollipop01_changeskin" mask="23112" item_group="DAGGER" quality="COMMON" price="5" desc="798656" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1200" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="1"/>
 	</item_template>
 	<item_template id="100201274" name_en="Guardian Admiral’s Dagger" name_pt="Adaga do Almirante Guardião" level="60" cName="dagger_a_e1_60a" mask="23624" item_group="DAGGER" quality="EPIC" price="7902968" restrict="60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 0 60" desc="798757" attack_type="PHYSICAL" item_type="ABYSS" max_enchant="15" m_slots="6" enchant_group="epic_enchant" combat_power="313" client_mask="34856">
@@ -27187,7 +27187,7 @@
 		</modifiers>
 		<weapon_stats min_damage="152" max_damage="168" attack_speed="1200" critical="100" physical_accuracy="904" parry="911" magical_accuracy="295" boost_magical_skill="0" attack_range="4000" hit_count="1"/>
 	</item_template>
-	<item_template id="100201284" name_en="Sunstorm Dragon’s Dagger" name_pt="Adaga de Sunstorm Dragão" level="1" cName="classic_cash_dagger_AllStar_01" mask="23112" item_group="GAUNTLET" quality="EPIC" price="5" desc="799282" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
+	<item_template id="100201284" name_en="Sunstorm Dragon’s Dagger" name_pt="Adaga de Sunstorm Dragão" level="1" cName="classic_cash_dagger_AllStar_01" mask="23112" item_group="DAGGER" quality="EPIC" price="5" desc="799282" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1200" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="1"/>
 	</item_template>
 	<item_template id="100201285" name_en="Reinforcer’s Noble Dagger" name_pt="Nobre Adaga de Reinforcer" level="51" cName="dagger_n_u1_corps_51a" mask="23628" item_group="DAGGER" quality="UNIQUE" price="5" desc="799942" attack_type="PHYSICAL" max_enchant="15" m_slots="4" enchant_group="unique_enchant" client_mask="34860">
@@ -27218,50 +27218,50 @@
 		</modifiers>
 		<weapon_stats min_damage="161" max_damage="179" attack_speed="1200" critical="100" physical_accuracy="973" parry="971" magical_accuracy="333" boost_magical_skill="0" attack_range="1500" hit_count="1"/>
 	</item_template>
-	<item_template id="100201288" name_en="Grievous Rend Dagger" name_pt="Grave Dilacerar Adaga" level="60" cName="classic_look_dagger_iddokkaebi_01" mask="23160" item_group="GAUNTLET" quality="UNIQUE" price="5" desc="800205" attack_type="PHYSICAL" enchant_group="unique_enchant" client_mask="35640">
+	<item_template id="100201288" name_en="Grievous Rend Dagger" name_pt="Grave Dilacerar Adaga" level="60" cName="classic_look_dagger_iddokkaebi_01" mask="23160" item_group="DAGGER" quality="UNIQUE" price="5" desc="800205" attack_type="PHYSICAL" enchant_group="unique_enchant" client_mask="35640">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1200" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="1"/>
 	</item_template>
-	<item_template id="100201289" name_en="Aeon Temple Guard’s Dagger" name_pt="Adaga do Guarda do Templo de Éon geológico" level="60" cName="classic_look_dagger_e0_iddokkaebi_60a" mask="23112" item_group="GAUNTLET" quality="EPIC" price="5" desc="800226" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
+	<item_template id="100201289" name_en="Aeon Temple Guard’s Dagger" name_pt="Adaga do Guarda do Templo de Éon geológico" level="60" cName="classic_look_dagger_e0_iddokkaebi_60a" mask="23112" item_group="DAGGER" quality="EPIC" price="5" desc="800226" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1200" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="1"/>
 	</item_template>
-	<item_template id="100201290" name_en="Guardian Admiral’s Ceremonial Dagger" name_pt="Cerimonial Adaga do Almirante Guardião" level="50" cName="classic_look_dagger_a_u1_60a" mask="23112" item_group="GAUNTLET" quality="UNIQUE" price="5" desc="800608" attack_type="PHYSICAL" enchant_group="unique_enchant" client_mask="35112">
+	<item_template id="100201290" name_en="Guardian Admiral’s Ceremonial Dagger" name_pt="Cerimonial Adaga do Almirante Guardião" level="50" cName="classic_look_dagger_a_u1_60a" mask="23112" item_group="DAGGER" quality="UNIQUE" price="5" desc="800608" attack_type="PHYSICAL" enchant_group="unique_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1200" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="1"/>
 	</item_template>
-	<item_template id="100201291" name_en="Guardian Admiral’s Gleaming Ceremonial Dagger" name_pt="Guardião cintilante Cerimonial Adaga do Almirante" level="60" cName="classic_look_dagger_a_e1_60_gold" mask="23112" item_group="GAUNTLET" quality="EPIC" price="5" desc="800619" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
+	<item_template id="100201291" name_en="Guardian Admiral’s Gleaming Ceremonial Dagger" name_pt="Guardião cintilante Cerimonial Adaga do Almirante" level="60" cName="classic_look_dagger_a_e1_60_gold" mask="23112" item_group="DAGGER" quality="EPIC" price="5" desc="800619" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1200" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="1"/>
 	</item_template>
-	<item_template id="100201292" name_en="Guardian Admiral’s Brutal Ceremonial Dagger" name_pt="Guardião brutal Cerimonial Adaga do Almirante" level="60" cName="classic_look_dagger_a_e1_60_blood" mask="23112" item_group="GAUNTLET" quality="EPIC" price="5" desc="800630" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
+	<item_template id="100201292" name_en="Guardian Admiral’s Brutal Ceremonial Dagger" name_pt="Guardião brutal Cerimonial Adaga do Almirante" level="60" cName="classic_look_dagger_a_e1_60_blood" mask="23112" item_group="DAGGER" quality="EPIC" price="5" desc="800630" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1200" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="1"/>
 	</item_template>
-	<item_template id="100201293" name_en="Archon Admiral’s Ceremonial Dagger" name_pt="Cerimonial Adaga de Arconte Almirante" level="50" cName="classic_look_dagger_d_a_u1_60a" mask="23112" item_group="GAUNTLET" quality="UNIQUE" price="5" desc="800641" attack_type="PHYSICAL" enchant_group="unique_enchant" client_mask="35112">
+	<item_template id="100201293" name_en="Archon Admiral’s Ceremonial Dagger" name_pt="Cerimonial Adaga de Arconte Almirante" level="50" cName="classic_look_dagger_d_a_u1_60a" mask="23112" item_group="DAGGER" quality="UNIQUE" price="5" desc="800641" attack_type="PHYSICAL" enchant_group="unique_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1200" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="1"/>
 	</item_template>
-	<item_template id="100201294" name_en="Archon Admiral’s Gleaming Ceremonial Dagger" name_pt="cintilante Cerimonial Adaga de Arconte Almirante" level="60" cName="classic_look_dagger_d_a_e1_60_gold" mask="23112" item_group="GAUNTLET" quality="EPIC" price="5" desc="800652" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
+	<item_template id="100201294" name_en="Archon Admiral’s Gleaming Ceremonial Dagger" name_pt="cintilante Cerimonial Adaga de Arconte Almirante" level="60" cName="classic_look_dagger_d_a_e1_60_gold" mask="23112" item_group="DAGGER" quality="EPIC" price="5" desc="800652" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1200" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="1"/>
 	</item_template>
-	<item_template id="100201295" name_en="Archon Admiral’s Brutal Ceremonial Dagger" name_pt="brutal Cerimonial Adaga de Arconte Almirante" level="60" cName="classic_look_dagger_d_a_e1_60_blood" mask="23112" item_group="GAUNTLET" quality="EPIC" price="5" desc="800663" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
+	<item_template id="100201295" name_en="Archon Admiral’s Brutal Ceremonial Dagger" name_pt="brutal Cerimonial Adaga de Arconte Almirante" level="60" cName="classic_look_dagger_d_a_e1_60_blood" mask="23112" item_group="DAGGER" quality="EPIC" price="5" desc="800663" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1200" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="1"/>
 	</item_template>
 	<item_template id="100201296" name_en="3.5.x_이식_NPC_구르르 오른손 단검 01" name_pt="3.5.x_이식_NPC_구르르 오른손 단검 01" level="1" cName="gururu_dagger_r_01" mask="23676" item_group="DAGGER" quality="COMMON" price="5" desc="800821" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35644"/>
 	<item_template id="100201297" name_en="3.5.x_이식_NPC_구르르 왼손 단검 01" name_pt="3.5.x_이식_NPC_구르르 왼손 단검 01" level="1" cName="gururu_dagger_l_01" mask="23676" item_group="DAGGER" quality="COMMON" price="5" desc="800822" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35644"/>
 	<item_template id="100201298" name_en="3.5.x_이식_NPC_브리트라 단검_왼쪽" name_pt="3.5.x_이식_NPC_브리트라 단검_왼쪽" level="1" cName="npc_dagger_vritra_02" mask="23676" item_group="DAGGER" quality="COMMON" price="5" desc="800823" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35644"/>
 	<item_template id="100201299" name_en="3.5.x_이식_NPC_브리트라 단검_오른쪽" name_pt="3.5.x_이식_NPC_브리트라 단검_오른쪽" level="1" cName="npc_dagger_vritra_03" mask="23676" item_group="DAGGER" quality="COMMON" price="5" desc="800824" max_enchant="15" m_slots="1" enchant_group="common_enchant" client_mask="35644"/>
-	<item_template id="100201300" name_en="Admiral’s Aurora Ceremonial Dagger" name_pt="Aurora Cerimonial Adaga de Almirante" level="60" cName="classic_look_dagger_a_e1_60_red" mask="23112" item_group="GAUNTLET" quality="EPIC" price="5" desc="801022" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
+	<item_template id="100201300" name_en="Admiral’s Aurora Ceremonial Dagger" name_pt="Aurora Cerimonial Adaga de Almirante" level="60" cName="classic_look_dagger_a_e1_60_red" mask="23112" item_group="DAGGER" quality="EPIC" price="5" desc="801022" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1200" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="1"/>
 	</item_template>
-	<item_template id="100201301" name_en="Admiral’s Icebound Ceremonial Dagger" name_pt="congelado Cerimonial Adaga de Almirante" level="60" cName="classic_look_dagger_a_e1_60_blue" mask="23112" item_group="GAUNTLET" quality="EPIC" price="5" desc="801033" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
+	<item_template id="100201301" name_en="Admiral’s Icebound Ceremonial Dagger" name_pt="congelado Cerimonial Adaga de Almirante" level="60" cName="classic_look_dagger_a_e1_60_blue" mask="23112" item_group="DAGGER" quality="EPIC" price="5" desc="801033" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1200" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="1"/>
 	</item_template>
-	<item_template id="100201302" name_en="Admiral’s Aurora Dagger" name_pt="Aurora Adaga de Almirante" level="60" cName="classic_cash_dagger_a_e1_60_red" mask="23162" item_group="GAUNTLET" quality="EPIC" price="5" desc="801044" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35642">
+	<item_template id="100201302" name_en="Admiral’s Aurora Dagger" name_pt="Aurora Adaga de Almirante" level="60" cName="classic_cash_dagger_a_e1_60_red" mask="23162" item_group="DAGGER" quality="EPIC" price="5" desc="801044" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35642">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1200" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="1"/>
 	</item_template>
-	<item_template id="100201303" name_en="Admiral’s Icebound Dagger" name_pt="congelado Adaga de Almirante" level="60" cName="classic_cash_dagger_a_e1_60_blue" mask="23162" item_group="GAUNTLET" quality="EPIC" price="5" desc="801055" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35642">
+	<item_template id="100201303" name_en="Admiral’s Icebound Dagger" name_pt="congelado Adaga de Almirante" level="60" cName="classic_cash_dagger_a_e1_60_blue" mask="23162" item_group="DAGGER" quality="EPIC" price="5" desc="801055" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35642">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1200" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="1"/>
 	</item_template>
-	<item_template id="100201304" name_en="Guardian Admiral’s Noble Ceremonial Dagger" name_pt="Nobre Cerimonial Adaga do Almirante Guardião" level="60" cName="classic_look_dagger_a_e1_60_twinkle" mask="23112" item_group="GAUNTLET" quality="EPIC" price="5" desc="801120" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
+	<item_template id="100201304" name_en="Guardian Admiral’s Noble Ceremonial Dagger" name_pt="Nobre Cerimonial Adaga do Almirante Guardião" level="60" cName="classic_look_dagger_a_e1_60_twinkle" mask="23112" item_group="DAGGER" quality="EPIC" price="5" desc="801120" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1200" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="1"/>
 	</item_template>
-	<item_template id="100201305" name_en="Archon Admiral’s Noble Ceremonial Dagger" name_pt="Nobre Cerimonial Adaga de Arconte Almirante" level="60" cName="classic_look_dagger_d_a_e1_60_twinkle" mask="23112" item_group="GAUNTLET" quality="EPIC" price="5" desc="801131" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
+	<item_template id="100201305" name_en="Archon Admiral’s Noble Ceremonial Dagger" name_pt="Nobre Cerimonial Adaga de Arconte Almirante" level="60" cName="classic_look_dagger_d_a_e1_60_twinkle" mask="23112" item_group="DAGGER" quality="EPIC" price="5" desc="801131" attack_type="PHYSICAL" enchant_group="epic_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1200" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="1"/>
 	</item_template>
 	<item_template id="100201306" name_en="Guardian Battle Officer’s Dagger" name_pt="Adaga de Guardião Batalha oficial" level="40" cName="wind_dagger_l_a_u2_40a" mask="23628" item_group="DAGGER" quality="UNIQUE" price="768000" desc="801571" attack_type="PHYSICAL" item_type="ABYSS" max_enchant="15" m_slots="6" enchant_group="unique_enchant" client_mask="34860">
@@ -27330,7 +27330,7 @@
 		</modifiers>
 		<weapon_stats min_damage="140" max_damage="156" attack_speed="1200" critical="100" physical_accuracy="830" parry="713" magical_accuracy="270" boost_magical_skill="0" attack_range="1500" hit_count="1"/>
 	</item_template>
-	<item_template id="100201313" name_en="Padmarashka Guardian’s Dagger" name_pt="Adaga de Padmarashka Guardião" level="55" cName="wind_dagger_n_u1_id_55a" mask="23628" item_group="GAUNTLET" quality="UNIQUE" price="2443000" desc="802428" attack_type="PHYSICAL" max_enchant="15" m_slots="4" enchant_group="unique_enchant" client_mask="34860">
+	<item_template id="100201313" name_en="Padmarashka Guardian’s Dagger" name_pt="Adaga de Padmarashka Guardião" level="55" cName="wind_dagger_n_u1_id_55a" mask="23628" item_group="DAGGER" quality="UNIQUE" price="2443000" desc="802428" attack_type="PHYSICAL" max_enchant="15" m_slots="4" enchant_group="unique_enchant" client_mask="34860">
 		<modifiers>
 			<add name="MAXHP" value="424" bonus="true"/>
 			<add name="PARRY" value="110" bonus="true"/>
@@ -27339,7 +27339,7 @@
 		</modifiers>
 		<weapon_stats min_damage="146" max_damage="162" attack_speed="1200" critical="100" physical_accuracy="870" parry="876" magical_accuracy="285" boost_magical_skill="0" attack_range="1500" hit_count="1"/>
 	</item_template>
-	<item_template id="100201314" name_en="Army Commander’s Dagger" name_pt="Adaga de Exército Comandante" level="58" cName="wind_dagger_n_u1_id_58a" mask="23628" item_group="GAUNTLET" quality="UNIQUE" price="2819000" desc="802440" attack_type="PHYSICAL" max_enchant="15" m_slots="4" enchant_group="unique_enchant" client_mask="34860">
+	<item_template id="100201314" name_en="Army Commander’s Dagger" name_pt="Adaga de Exército Comandante" level="58" cName="wind_dagger_n_u1_id_58a" mask="23628" item_group="DAGGER" quality="UNIQUE" price="2819000" desc="802440" attack_type="PHYSICAL" max_enchant="15" m_slots="4" enchant_group="unique_enchant" client_mask="34860">
 		<modifiers>
 			<add name="MAXHP" value="467" bonus="true"/>
 			<add name="PARRY" value="125" bonus="true"/>
@@ -27375,7 +27375,7 @@
 		</modifiers>
 		<weapon_stats min_damage="161" max_damage="179" attack_speed="1200" critical="0" physical_accuracy="913" parry="971" magical_accuracy="353" boost_magical_skill="358" attack_range="1500" hit_count="1"/>
 	</item_template>
-	<item_template id="100201318" name_en="Aeon Temple Guard’s Dagger" name_pt="Adaga do Guarda do Templo de Éon geológico" level="60" cName="wind_dagger_n_e2_iddokkaebi_60a" mask="23628" item_group="GAUNTLET" quality="EPIC" price="8190803" restrict="60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 0 60" desc="803778" attack_type="PHYSICAL" max_enchant="15" m_slots="5" enchant_group="epic_enchant" combat_power="313" client_mask="34860">
+	<item_template id="100201318" name_en="Aeon Temple Guard’s Dagger" name_pt="Adaga do Guarda do Templo de Éon geológico" level="60" cName="wind_dagger_n_e2_iddokkaebi_60a" mask="23628" item_group="DAGGER" quality="EPIC" price="8190803" restrict="60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 60 0 60" desc="803778" attack_type="PHYSICAL" max_enchant="15" m_slots="5" enchant_group="epic_enchant" combat_power="313" client_mask="34860">
 		<modifiers>
 			<add name="MAXHP" value="603" bonus="true"/>
 			<add name="PARRY" value="156" bonus="true"/>
@@ -27530,22 +27530,22 @@
 		<add name="PVE_ATTACK_RATIO" value="120" bonus="true" /></modifiers>
 		<weapon_stats min_damage="190" max_damage="210" attack_speed="1200" critical="100" physical_accuracy="1094" parry="1083" magical_accuracy="372" boost_magical_skill="0" attack_range="1500" hit_count="1"/>
 	</item_template>
-	<item_template id="100201343" name_en="Siel’s Dominant Dagger" name_pt="Dominante Adaga de Siel" level="60" cName="classic_look_dagger_n_l0_siel_55a" mask="23112" item_group="GAUNTLET" quality="LEGEND" price="5" desc="810488" attack_type="PHYSICAL" enchant_group="legend_enchant" client_mask="35112">
+	<item_template id="100201343" name_en="Siel’s Dominant Dagger" name_pt="Dominante Adaga de Siel" level="60" cName="classic_look_dagger_n_l0_siel_55a" mask="23112" item_group="DAGGER" quality="LEGEND" price="5" desc="810488" attack_type="PHYSICAL" enchant_group="legend_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1200" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="1"/>
 	</item_template>
-	<item_template id="100201344" name_en="Siel’s Holy Dominant Dagger" name_pt="Dominante Sagrado de Siel Adaga" level="60" cName="classic_look_dagger_n_u0_siel_55a" mask="23112" item_group="GAUNTLET" quality="UNIQUE" price="5" desc="810500" attack_type="PHYSICAL" enchant_group="unique_enchant" client_mask="35112">
+	<item_template id="100201344" name_en="Siel’s Holy Dominant Dagger" name_pt="Dominante Sagrado de Siel Adaga" level="60" cName="classic_look_dagger_n_u0_siel_55a" mask="23112" item_group="DAGGER" quality="UNIQUE" price="5" desc="810500" attack_type="PHYSICAL" enchant_group="unique_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1200" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="1"/>
 	</item_template>
-	<item_template id="100201345" name_en="Veille’s Dagger" name_pt="Adaga de Veille" level="60" cName="classic_look_dagger_n_l0_heranas_55a" mask="23112" item_group="GAUNTLET" quality="LEGEND" price="5" desc="810524" attack_type="PHYSICAL" enchant_group="legend_enchant" client_mask="35112">
+	<item_template id="100201345" name_en="Veille’s Dagger" name_pt="Adaga de Veille" level="60" cName="classic_look_dagger_n_l0_heranas_55a" mask="23112" item_group="DAGGER" quality="LEGEND" price="5" desc="810524" attack_type="PHYSICAL" enchant_group="legend_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1200" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="1"/>
 	</item_template>
-	<item_template id="100201346" name_en="Veille’s Holy Dagger" name_pt="sagrado Adaga de Veille" level="60" cName="classic_look_dagger_n_u0_heranas_55a" mask="23112" item_group="GAUNTLET" quality="UNIQUE" price="5" desc="810536" attack_type="PHYSICAL" enchant_group="unique_enchant" client_mask="35112">
+	<item_template id="100201346" name_en="Veille’s Holy Dagger" name_pt="sagrado Adaga de Veille" level="60" cName="classic_look_dagger_n_u0_heranas_55a" mask="23112" item_group="DAGGER" quality="UNIQUE" price="5" desc="810536" attack_type="PHYSICAL" enchant_group="unique_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1200" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="1"/>
 	</item_template>
-	<item_template id="100201347" name_en="Mastarius’s Dagger" name_pt="Adaga de Mastarius" level="60" cName="classic_look_dagger_n_l0_tegrak_55a" mask="23112" item_group="GAUNTLET" quality="LEGEND" price="5" desc="810548" attack_type="PHYSICAL" enchant_group="legend_enchant" client_mask="35112">
+	<item_template id="100201347" name_en="Mastarius’s Dagger" name_pt="Adaga de Mastarius" level="60" cName="classic_look_dagger_n_l0_tegrak_55a" mask="23112" item_group="DAGGER" quality="LEGEND" price="5" desc="810548" attack_type="PHYSICAL" enchant_group="legend_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1200" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="1"/>
 	</item_template>
-	<item_template id="100201348" name_en="Mastarius’s Holy Dagger" name_pt="sagrado Adaga de Mastarius" level="60" cName="classic_look_dagger_n_u0_tegrak_55a" mask="23112" item_group="GAUNTLET" quality="UNIQUE" price="5" desc="810560" attack_type="PHYSICAL" enchant_group="unique_enchant" client_mask="35112">
+	<item_template id="100201348" name_en="Mastarius’s Holy Dagger" name_pt="sagrado Adaga de Mastarius" level="60" cName="classic_look_dagger_n_u0_tegrak_55a" mask="23112" item_group="DAGGER" quality="UNIQUE" price="5" desc="810560" attack_type="PHYSICAL" enchant_group="unique_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="1200" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="1500" hit_count="1"/>
 	</item_template>
 	<item_template id="100201349" name_en="[Event] Derelict Dagger" name_pt="[Evento] Abandonado Adaga" level="65" cName="event_dagger_n_e2_ldf4b_dragon_65a" mask="23628" item_group="DAGGER" quality="EPIC" price="5" desc="811529" attack_type="PHYSICAL" item_type="DRACONIC" max_enchant="15" m_slots="6" enchant_group="epic_enchant" combat_power="939" client_mask="34860">
@@ -36073,10 +36073,10 @@
 	<item_template id="100501042" name_en="Halloween Pumpkin Orb" name_pt="Dia das bruxas Abóbora Orbe" level="1" cName="classic_cash_orb_halloween01_changeskin" mask="23130" item_group="ORB" quality="COMMON" price="5" desc="787223" attack_type="MAGICAL_FIRE" enchant_group="common_enchant" client_mask="35130">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="2200" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="2500" hit_count="1"/>
 	</item_template>
-	<item_template id="100501043" name_en="[Event] Valentine’s Orb" name_pt="[Evento] dos Namorados Orbe" level="1" cName="classic_event_orb_lvalen_changeskin_01a" mask="23112" item_group="CHAINBLADE" quality="COMMON" price="5" desc="787205" attack_type="MAGICAL_FIRE" enchant_group="common_enchant" client_mask="35112">
+	<item_template id="100501043" name_en="[Event] Valentine’s Orb" name_pt="[Evento] dos Namorados Orbe" level="1" cName="classic_event_orb_lvalen_changeskin_01a" mask="23112" item_group="ORB" quality="COMMON" price="5" desc="787205" attack_type="MAGICAL_FIRE" enchant_group="common_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="2200" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="2500" hit_count="1"/>
 	</item_template>
-	<item_template id="100501044" name_en="[Event] Halloween Pumpkin Orb" name_pt="[Evento] Dia das bruxas Abóbora Orbe" level="1" cName="classic_event_orb_halloween01_changeskin" mask="23112" item_group="CHAINBLADE" quality="COMMON" price="5" desc="787241" attack_type="MAGICAL_FIRE" enchant_group="common_enchant" client_mask="35112">
+	<item_template id="100501044" name_en="[Event] Halloween Pumpkin Orb" name_pt="[Evento] Dia das bruxas Abóbora Orbe" level="1" cName="classic_event_orb_halloween01_changeskin" mask="23112" item_group="ORB" quality="COMMON" price="5" desc="787241" attack_type="MAGICAL_FIRE" enchant_group="common_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="2200" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="2500" hit_count="1"/>
 	</item_template>
 	<item_template id="100501045" name_en="Lightning Dragon King’s Orb" name_pt="Do Rei Dragão do Relâmpago Orbe" level="1" cName="orb_starweapon_lightning_L" mask="23112" item_group="ORB" quality="LEGEND" price="5" desc="787520" attack_type="MAGICAL_FIRE" enchant_group="legend_enchant" client_mask="35112">
@@ -45074,10 +45074,10 @@
 	<item_template id="100601094" name_en="Halloween Pumpkin Spellbook" name_pt="Dia das bruxas Abóbora Livro de Feitiços" level="1" cName="classic_cash_book_halloween01_changeskin" mask="23130" item_group="SPELLBOOK" quality="COMMON" price="5" desc="787224" attack_type="MAGICAL_WATER" enchant_group="common_enchant" client_mask="35130">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="2200" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="15000" hit_count="1"/>
 	</item_template>
-	<item_template id="100601095" name_en="[Event] Valentine’s Spellbook" name_pt="[Evento] dos Namorados Livro de Feitiços" level="1" cName="classic_event_book_lvalen_changeskin_01a" mask="23112" item_group="CHAINBLADE" quality="COMMON" price="5" desc="787206" attack_type="MAGICAL_WATER" enchant_group="common_enchant" client_mask="35112">
+	<item_template id="100601095" name_en="[Event] Valentine’s Spellbook" name_pt="[Evento] dos Namorados Livro de Feitiços" level="1" cName="classic_event_book_lvalen_changeskin_01a" mask="23112" item_group="SPELLBOOK" quality="COMMON" price="5" desc="787206" attack_type="MAGICAL_WATER" enchant_group="common_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="2200" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="15000" hit_count="1"/>
 	</item_template>
-	<item_template id="100601096" name_en="[Event] Halloween Pumpkin Spellbook" name_pt="[Evento] Dia das bruxas Abóbora Livro de Feitiços" level="1" cName="classic_event_book_halloween01_changeskin" mask="23112" item_group="CHAINBLADE" quality="COMMON" price="5" desc="787242" attack_type="MAGICAL_WATER" enchant_group="common_enchant" client_mask="35112">
+	<item_template id="100601096" name_en="[Event] Halloween Pumpkin Spellbook" name_pt="[Evento] Dia das bruxas Abóbora Livro de Feitiços" level="1" cName="classic_event_book_halloween01_changeskin" mask="23112" item_group="SPELLBOOK" quality="COMMON" price="5" desc="787242" attack_type="MAGICAL_WATER" enchant_group="common_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="2200" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="15000" hit_count="1"/>
 	</item_template>
 	<item_template id="100601097" name_en="Lightning Dragon King’s Spellbook" name_pt="Do Rei Dragão do Relâmpago Livro de Feitiços" level="1" cName="book_starweapon_lightning_L" mask="23112" item_group="SPELLBOOK" quality="LEGEND" price="5" desc="787522" attack_type="MAGICAL_WATER" enchant_group="legend_enchant" client_mask="35112">
@@ -53539,10 +53539,10 @@
 	<item_template id="100901031" name_en="Halloween Pumpkin Greatsword" name_pt="Dia das bruxas Abóbora Espadão" level="1" cName="classic_cash_2hsword_halloween01_changeskin" mask="23130" item_group="GREATSWORD" quality="COMMON" price="5" desc="787225" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35130">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="2400" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="2000" hit_count="3"/>
 	</item_template>
-	<item_template id="100901032" name_en="[Event] Valentine’s Greatsword" name_pt="[Evento] dos Namorados Espadão" level="1" cName="classic_event_2hsword_lvalen_changeskin_01a" mask="23112" item_group="CHAINBLADE" quality="COMMON" price="5" desc="787207" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35112">
+	<item_template id="100901032" name_en="[Event] Valentine’s Greatsword" name_pt="[Evento] dos Namorados Espadão" level="1" cName="classic_event_2hsword_lvalen_changeskin_01a" mask="23112" item_group="GREATSWORD" quality="COMMON" price="5" desc="787207" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="2400" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="2000" hit_count="3"/>
 	</item_template>
-	<item_template id="100901033" name_en="[Event] Halloween Pumpkin Greatsword" name_pt="[Evento] Dia das bruxas Abóbora Espadão" level="1" cName="classic_event_2hsword_halloween01_changeskin" mask="23112" item_group="CHAINBLADE" quality="COMMON" price="5" desc="787243" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35112">
+	<item_template id="100901033" name_en="[Event] Halloween Pumpkin Greatsword" name_pt="[Evento] Dia das bruxas Abóbora Espadão" level="1" cName="classic_event_2hsword_halloween01_changeskin" mask="23112" item_group="GREATSWORD" quality="COMMON" price="5" desc="787243" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="2400" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="2000" hit_count="3"/>
 	</item_template>
 	<item_template id="100901034" name_en="Lightning Dragon King’s Greatsword" name_pt="Do Rei Dragão do Relâmpago Espadão" level="1" cName="2hsword_starweapon_lightning_L" mask="23112" item_group="GREATSWORD" quality="LEGEND" price="5" desc="787524" attack_type="PHYSICAL" enchant_group="legend_enchant" client_mask="35112">
@@ -61807,10 +61807,10 @@
 	<item_template id="101300985" name_en="Halloween Pumpkin Polearm" name_pt="Dia das bruxas Abóbora Alabarda" level="1" cName="classic_cash_polearm_halloween01_changeskin" mask="23130" item_group="POLEARM" quality="COMMON" price="5" desc="787226" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35130">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="2800" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="2500" hit_count="4"/>
 	</item_template>
-	<item_template id="101300986" name_en="[Event] Valentine’s Polearm" name_pt="[Evento] dos Namorados Alabarda" level="1" cName="classic_event_polearm_lvalen_changeskin_01a" mask="23112" item_group="CHAINBLADE" quality="COMMON" price="5" desc="787208" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35112">
+	<item_template id="101300986" name_en="[Event] Valentine’s Polearm" name_pt="[Evento] dos Namorados Alabarda" level="1" cName="classic_event_polearm_lvalen_changeskin_01a" mask="23112" item_group="POLEARM" quality="COMMON" price="5" desc="787208" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="2800" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="2500" hit_count="4"/>
 	</item_template>
-	<item_template id="101300987" name_en="[Event] Halloween Pumpkin Polearm" name_pt="[Evento] Dia das bruxas Abóbora Alabarda" level="1" cName="classic_event_polearm_halloween01_changeskin" mask="23112" item_group="CHAINBLADE" quality="COMMON" price="5" desc="787244" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35112">
+	<item_template id="101300987" name_en="[Event] Halloween Pumpkin Polearm" name_pt="[Evento] Dia das bruxas Abóbora Alabarda" level="1" cName="classic_event_polearm_halloween01_changeskin" mask="23112" item_group="POLEARM" quality="COMMON" price="5" desc="787244" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="2800" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="2500" hit_count="4"/>
 	</item_template>
 	<item_template id="101300988" name_en="Lightning Dragon King’s Polearm" name_pt="Do Rei Dragão do Relâmpago Alabarda" level="1" cName="polearm_starweapon_lightning_L" mask="23112" item_group="POLEARM" quality="LEGEND" price="5" desc="787526" attack_type="PHYSICAL" enchant_group="legend_enchant" client_mask="35112">
@@ -70512,10 +70512,10 @@
 	<item_template id="101501054" name_en="Halloween Pumpkin Staff" name_pt="Dia das bruxas Abóbora Cajado" level="1" cName="classic_cash_staff_halloween01_changeskin" mask="23130" item_group="STAFF" quality="COMMON" price="5" desc="787227" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35130">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="2000" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="2000" hit_count="3"/>
 	</item_template>
-	<item_template id="101501055" name_en="[Event] Valentine’s Staff" name_pt="[Evento] dos Namorados Cajado" level="1" cName="classic_event_staff_lvalen_changeskin_01a" mask="23112" item_group="CHAINBLADE" quality="COMMON" price="5" desc="787209" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35112">
+	<item_template id="101501055" name_en="[Event] Valentine’s Staff" name_pt="[Evento] dos Namorados Cajado" level="1" cName="classic_event_staff_lvalen_changeskin_01a" mask="23112" item_group="STAFF" quality="COMMON" price="5" desc="787209" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="2000" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="2000" hit_count="3"/>
 	</item_template>
-	<item_template id="101501056" name_en="[Event] Halloween Pumpkin Staff" name_pt="[Evento] Dia das bruxas Abóbora Cajado" level="1" cName="classic_event_staff_halloween01_changeskin" mask="23112" item_group="CHAINBLADE" quality="COMMON" price="5" desc="787245" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35112">
+	<item_template id="101501056" name_en="[Event] Halloween Pumpkin Staff" name_pt="[Evento] Dia das bruxas Abóbora Cajado" level="1" cName="classic_event_staff_halloween01_changeskin" mask="23112" item_group="STAFF" quality="COMMON" price="5" desc="787245" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="2000" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="2000" hit_count="3"/>
 	</item_template>
 	<item_template id="101501057" name_en="Lightning Dragon King’s Staff" name_pt="Do Rei Dragão do Relâmpago Cajado" level="1" cName="staff_starweapon_lightning_L" mask="23112" item_group="STAFF" quality="LEGEND" price="5" desc="787528" attack_type="PHYSICAL" enchant_group="legend_enchant" client_mask="35112">
@@ -79227,10 +79227,10 @@
 	<item_template id="101701070" name_en="Halloween Pumpkin Bow" name_pt="Dia das bruxas Abóbora Arco" level="1" cName="classic_cash_bow_halloween01_changeskin" mask="23130" item_group="BOW" quality="COMMON" price="5" desc="787228" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35130">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="2400" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="25000" hit_count="1"/>
 	</item_template>
-	<item_template id="101701071" name_en="[Event] Valentine’s Bow" name_pt="[Evento] dos Namorados Arco" level="1" cName="classic_event_bow_lvalen_changeskin_01a" mask="23112" item_group="CHAINBLADE" quality="COMMON" price="5" desc="787210" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35112">
+	<item_template id="101701071" name_en="[Event] Valentine’s Bow" name_pt="[Evento] dos Namorados Arco" level="1" cName="classic_event_bow_lvalen_changeskin_01a" mask="23112" item_group="BOW" quality="COMMON" price="5" desc="787210" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="2400" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="25000" hit_count="1"/>
 	</item_template>
-	<item_template id="101701072" name_en="[Event] Halloween Pumpkin Bow" name_pt="[Evento] Dia das bruxas Abóbora Arco" level="1" cName="classic_event_bow_halloween01_changeskin" mask="23112" item_group="CHAINBLADE" quality="COMMON" price="5" desc="787246" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35112">
+	<item_template id="101701072" name_en="[Event] Halloween Pumpkin Bow" name_pt="[Evento] Dia das bruxas Abóbora Arco" level="1" cName="classic_event_bow_halloween01_changeskin" mask="23112" item_group="BOW" quality="COMMON" price="5" desc="787246" attack_type="PHYSICAL" enchant_group="common_enchant" client_mask="35112">
 		<weapon_stats min_damage="0" max_damage="0" attack_speed="2400" critical="0" physical_accuracy="0" parry="0" magical_accuracy="0" boost_magical_skill="0" attack_range="25000" hit_count="1"/>
 	</item_template>
 	<item_template id="101701073" name_en="Lightning Dragon King’s Bow" name_pt="Do Rei Dragão do Relâmpago Arco" level="1" cName="bow_starweapon_lightning_L" mask="23112" item_group="BOW" quality="LEGEND" price="5" desc="787530" attack_type="PHYSICAL" enchant_group="legend_enchant" client_mask="35112">
@@ -455528,22 +455528,22 @@ Clique duas vezes para converter 1 pedaço de região autónoma da madeira pakir
 		</actions>
 		<uselimits usedelay="1800000" usedelayid="14"/>
 	</item_template>
-	<item_template id="163000001" name_en="Kobold Arrow 01" name_pt="Kobold Flecha 01" level="1" cName="goblinarrow" mask="16510" item_group="CL_SHIELD" quality="COMMON" price="1" desc="700566" client_mask="17214"/>
-	<item_template id="163000002" name_en="Kobold Arrow 02" name_pt="Flecha Kobold 02" level="1" cName="goblinarrow1" mask="16510" item_group="CL_SHIELD" quality="COMMON" price="1" desc="700567" client_mask="17214"/>
-	<item_template id="163000003" name_en="Arrow" name_pt="Seta" level="1" cName="arrow" mask="24702" max_stack_count="10000" item_group="CL_SHIELD" quality="COMMON" price="1" desc="700556" client_mask="25406"/>
-	<item_template id="163000004" name_en="Cleria Arrow" name_pt="Flecha Cleria" level="1" cName="e3_arrow" mask="24702" max_stack_count="10000" item_group="CL_SHIELD" quality="COMMON" price="1" desc="700153" client_mask="25406"/>
+	<item_template id="163000001" name_en="Kobold Arrow 01" name_pt="Kobold Flecha 01" level="1" cName="goblinarrow" mask="16510" item_group="ARROW" quality="COMMON" price="1" desc="700566" client_mask="17214"/>
+	<item_template id="163000002" name_en="Kobold Arrow 02" name_pt="Flecha Kobold 02" level="1" cName="goblinarrow1" mask="16510" item_group="ARROW" quality="COMMON" price="1" desc="700567" client_mask="17214"/>
+	<item_template id="163000003" name_en="Arrow" name_pt="Seta" level="1" cName="arrow" mask="24702" max_stack_count="10000" item_group="ARROW" quality="COMMON" price="1" desc="700556" client_mask="25406"/>
+	<item_template id="163000004" name_en="Cleria Arrow" name_pt="Flecha Cleria" level="1" cName="e3_arrow" mask="24702" max_stack_count="10000" item_group="ARROW" quality="COMMON" price="1" desc="700153" client_mask="25406"/>
 	<item_template id="163000005" name_en="Test Arrow" name_pt="Seta de teste" level="1" cName="test_arrow" mask="24702" max_stack_count="10000" item_group="ARROW" quality="COMMON" price="1" desc="700202" client_mask="25406"/>
-	<item_template id="163050000" name_en="Krall Throwing Spear" name_pt="Krall jogando lança" level="1" cName="orcarrowspear" mask="16510" item_group="CL_SHIELD" quality="COMMON" price="1" desc="700564" client_mask="17214"/>
-	<item_template id="163050001" name_en="Krall Throwing Spear" name_pt="Krall jogando lança" level="1" cName="lycanarrowspear01" mask="16510" item_group="CL_SHIELD" quality="COMMON" price="1" desc="700564" client_mask="17214"/>
-	<item_template id="163050002" name_en="Krall Throwing Spear" name_pt="Krall jogando lança" level="1" cName="lycanarrowspear02" mask="16510" item_group="CL_SHIELD" quality="COMMON" price="1" desc="700564" client_mask="17214"/>
-	<item_template id="163050003" name_en="Krall Throwing Spear" name_pt="Krall jogando lança" level="1" cName="lycanarrowspear03" mask="16510" item_group="CL_SHIELD" quality="COMMON" price="1" desc="700564" client_mask="17214"/>
-	<item_template id="163050004" name_en="Krall Throwing Spear" name_pt="Krall jogando lança" level="1" cName="zenkakaarrow" mask="16510" item_group="CL_SHIELD" quality="COMMON" price="1" desc="700564" client_mask="17214"/>
-	<item_template id="163050005" name_en="Krall Throwing Spear" name_pt="Krall jogando lança" level="1" cName="ratmanarrowspear01" mask="16510" item_group="CL_SHIELD" quality="COMMON" price="1" desc="700564" client_mask="17214"/>
-	<item_template id="163050006" name_en="Krall Throwing Spear" name_pt="Krall jogando lança" level="1" cName="mrambutanarrow01" mask="16510" item_group="CL_SHIELD" quality="COMMON" price="1" desc="700564" client_mask="17214"/>
-	<item_template id="163050007" name_en="Krall Throwing Spear" name_pt="Krall jogando lança" level="1" cName="trollkin_item_arrow" mask="16510" item_group="CL_SHIELD" quality="COMMON" price="1" desc="700564" client_mask="17214"/>
-	<item_template id="163050008" name_en="Krall Throwing Spear" name_pt="Krall jogando lança" level="1" cName="lycanarrowspear_soul01" mask="16510" item_group="CL_SHIELD" quality="COMMON" price="1" desc="700564" client_mask="17214"/>
-	<item_template id="163050009" name_en="Drakan Arrow01" name_pt="Flecha Drakan01" level="1" cName="drakanarrow01" mask="16510" item_group="CL_SHIELD" quality="COMMON" price="1" desc="717731" client_mask="17214"/>
-	<item_template id="163050010" name_en="Soul Arrow" name_pt="Flecha Alma" level="1" cName="soularrow" mask="24702" max_stack_count="10000" item_group="CL_SHIELD" quality="COMMON" price="1" desc="739429" client_mask="25406"/>
+	<item_template id="163050000" name_en="Krall Throwing Spear" name_pt="Krall jogando lança" level="1" cName="orcarrowspear" mask="16510" item_group="ARROW" quality="COMMON" price="1" desc="700564" client_mask="17214"/>
+	<item_template id="163050001" name_en="Krall Throwing Spear" name_pt="Krall jogando lança" level="1" cName="lycanarrowspear01" mask="16510" item_group="ARROW" quality="COMMON" price="1" desc="700564" client_mask="17214"/>
+	<item_template id="163050002" name_en="Krall Throwing Spear" name_pt="Krall jogando lança" level="1" cName="lycanarrowspear02" mask="16510" item_group="ARROW" quality="COMMON" price="1" desc="700564" client_mask="17214"/>
+	<item_template id="163050003" name_en="Krall Throwing Spear" name_pt="Krall jogando lança" level="1" cName="lycanarrowspear03" mask="16510" item_group="ARROW" quality="COMMON" price="1" desc="700564" client_mask="17214"/>
+	<item_template id="163050004" name_en="Krall Throwing Spear" name_pt="Krall jogando lança" level="1" cName="zenkakaarrow" mask="16510" item_group="ARROW" quality="COMMON" price="1" desc="700564" client_mask="17214"/>
+	<item_template id="163050005" name_en="Krall Throwing Spear" name_pt="Krall jogando lança" level="1" cName="ratmanarrowspear01" mask="16510" item_group="ARROW" quality="COMMON" price="1" desc="700564" client_mask="17214"/>
+	<item_template id="163050006" name_en="Krall Throwing Spear" name_pt="Krall jogando lança" level="1" cName="mrambutanarrow01" mask="16510" item_group="ARROW" quality="COMMON" price="1" desc="700564" client_mask="17214"/>
+	<item_template id="163050007" name_en="Krall Throwing Spear" name_pt="Krall jogando lança" level="1" cName="trollkin_item_arrow" mask="16510" item_group="ARROW" quality="COMMON" price="1" desc="700564" client_mask="17214"/>
+	<item_template id="163050008" name_en="Krall Throwing Spear" name_pt="Krall jogando lança" level="1" cName="lycanarrowspear_soul01" mask="16510" item_group="ARROW" quality="COMMON" price="1" desc="700564" client_mask="17214"/>
+	<item_template id="163050009" name_en="Drakan Arrow01" name_pt="Flecha Drakan01" level="1" cName="drakanarrow01" mask="16510" item_group="ARROW" quality="COMMON" price="1" desc="717731" client_mask="17214"/>
+	<item_template id="163050010" name_en="Soul Arrow" name_pt="Flecha Alma" level="1" cName="soularrow" mask="24702" max_stack_count="10000" item_group="ARROW" quality="COMMON" price="1" desc="739429" client_mask="25406"/>
 	<item_template id="164000001" name_en="Transformation buff that is maintained after death" name_pt="Bônus de transformação que é mantido após a morte" level="1" cName="item_test_buff_kalnif" mask="24702" max_stack_count="1000" quality="COMMON" price="1" desc="764373" activate_target="STANDALONE" activate_count="1" item_group="PACK_SCROLL" client_mask="25406">
 		<actions>
 			<skilluse level="1" skillid="9875"/>

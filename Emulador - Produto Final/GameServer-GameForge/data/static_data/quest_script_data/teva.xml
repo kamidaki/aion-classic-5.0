@@ -33,29 +33,29 @@
 	<item_collecting id="41934" />
 	<item_collecting id="41935" />
 	<item_collecting id="41936" />
-	<report_to id="41924" />
-	<report_to id="41925" />
-	<report_to id="41926" />
-	<report_to id="41927" />
+	<report_to id="41924" start_npc_ids="802760" />
+	<report_to id="41925" start_npc_ids="802760" />
+	<report_to id="41926" start_npc_ids="802760" />
+	<report_to id="41927" start_npc_ids="802760" />
 	<monster_hunt id="41800" />
 	<monster_hunt id="41801" />
 	<monster_hunt id="41802" />
 	<monster_hunt id="41803" />
 	<monster_hunt id="41804" />
-	<monster_hunt id="41810" />
-	<monster_hunt id="41811" />
-	<monster_hunt id="41812" />
-	<monster_hunt id="41813" />
-	<monster_hunt id="41814" />
+	<monster_hunt id="41810" start_npc_ids="803133" end_reward="true" />
+	<monster_hunt id="41811" start_npc_ids="803133" end_reward="true" />
+	<monster_hunt id="41812" start_npc_ids="803133" end_reward="true" />
+	<monster_hunt id="41813" start_npc_ids="803133" end_reward="true" />
+	<monster_hunt id="41814" start_npc_ids="803133" end_reward="true" />
 	<monster_hunt id="41815" />
-	<monster_hunt id="41816" />
-	<monster_hunt id="41817" />
-	<monster_hunt id="41818" />
-	<monster_hunt id="41819" />
-	<monster_hunt id="41820" />
-	<monster_hunt id="41821" />
-	<monster_hunt id="41822" />
-	<monster_hunt id="41823" />
-	<monster_hunt id="41824" />
-	<monster_hunt id="41825" />
+	<monster_hunt id="41816" start_npc_ids="803133" end_reward="true" />
+	<monster_hunt id="41817" start_npc_ids="803133" end_reward="true" />
+	<monster_hunt id="41818" start_npc_ids="803133" end_reward="true" />
+	<monster_hunt id="41819" start_npc_ids="803133" end_reward="true" />
+	<monster_hunt id="41820" start_npc_ids="803133" end_reward="true" />
+	<monster_hunt id="41821" start_npc_ids="803133" end_reward="true" />
+	<monster_hunt id="41822" start_npc_ids="803133" end_reward="true" />
+	<monster_hunt id="41823" start_npc_ids="803133" end_reward="true" />
+	<monster_hunt id="41824" start_npc_ids="803133" end_reward="true" />
+	<monster_hunt id="41825" start_npc_ids="803133" end_reward="true" />
 </quest_scripts>

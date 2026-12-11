@@ -233,7 +233,10 @@ public class QuestTemplate implements L10n {
 			case TEMPLAR:
 				return knightSelectableReward == null ? Collections.emptyList() : knightSelectableReward;
 			case GUNNER:
+			case PHOENIX:
 				return gunnerSelectableReward == null ? Collections.emptyList() : gunnerSelectableReward;
+			case BARD:
+				return bardSelectableReward == null ? Collections.emptyList() : bardSelectableReward;
 		}
 		return Collections.emptyList();
 	}

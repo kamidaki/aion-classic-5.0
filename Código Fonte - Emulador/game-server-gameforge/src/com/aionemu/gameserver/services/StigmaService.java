@@ -248,6 +248,20 @@ public class StigmaService {
 				return false;
 			}
 		}
+		if (player.getEquipment().isAnyDualWeaponEquipped()) {
+			Stigma stigma = item.getItemTemplate().getStigma();
+			java.util.Set<Integer> removedDualSkills = new java.util.HashSet<>();
+			for (StigmaSkill skill : stigma.getGainSkills()) {
+				if (com.aionemu.gameserver.skillengine.effect.WeaponDualEffect.isDualWieldSkill(skill.skillId())) {
+					removedDualSkills.add(skill.skillId());
+				}
+			}
+			if (!removedDualSkills.isEmpty()
+				&& !com.aionemu.gameserver.skillengine.effect.WeaponDualEffect.hasDualWieldEffectExcluding(player, removedDualSkills)) {
+				PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_SKILL_NO_WEAPON_DUEL_SKILL());
+				return false;
+			}
+		}
 		return true;
 	}
 

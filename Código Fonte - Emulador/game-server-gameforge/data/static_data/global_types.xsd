@@ -790,6 +790,8 @@
 			<xs:enumeration value="RIDER" />
 			<xs:enumeration value="MONK" />
 			<xs:enumeration value="THUNDERER" />
+			<xs:enumeration value="STRIKER" />
+			<xs:enumeration value="ORCHESTRATOR" />
 			<xs:enumeration value="MARTIAL_ARTIST" />
 			<xs:enumeration value="BATTLE_MASTER" />
 			<xs:enumeration value="REAPER" />
