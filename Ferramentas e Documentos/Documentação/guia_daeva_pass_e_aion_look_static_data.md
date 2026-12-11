@@ -148,7 +148,7 @@ O motor de missões (`BattlePassEventDispatcher`) é 100% ortogonal e orientado 
 
 Toda Action não utilizada em nenhuma temporada causa erro de boot (zero Actions mortas ou fictícias).
 
-### 3.1. Actions MMORPG (`game-server-gameforge` e `game-server-remake` — 26 Actions)
+### 3.1. Actions MMORPG (`game-server-gameforge` — 27 Actions; `game-server-remake` — 26 Actions)
 
 | Action ID | Código | Trigger | Mode | Reset | Parâmetros / Filtros | Utilização |
 |---:|---|---|---|---|---|---|
@@ -172,6 +172,7 @@ Toda Action não utilizada em nenhuma temporada causa erro de boot (zero Actions
 | 402 | `EXPLORE_DISTINCT_MAPS` | `ZONE_ENTER` | `DISTINCT` | `NONE` | `distinct_by="MAP_ID"` | Exploração de múltiplos mapas distintos de Atreia |
 | 403 | `STAY_IN_MAP` | `TIME_TICK` | `SUM` | `NONE` | `<bind map_ids="..."/>` | Minutos permanecidos ativo dentro de um mapa específico |
 | 404 | `EXPLORE_WITH_SKIN` | `ZONE_ENTER` | `SUM` | `NONE` | `<bind map_ids="..." required_skins="..."/>` | Visitar território vestindo skin comemorativa da temporada |
+| 405 | `INSTANCE_ENTER` | `INSTANCE_ENTER` | `SUM` | `NONE` | Validação estrita em `BattlePassService.isValidDaevaPassInstance` (exclui cidades, mundo aberto, tutoriais, salas de campanha solo e prisões; deduplicado por `(mapId, instanceId)` na sessão) | Entrada efetiva em instâncias/masmorras válidas PvE/PvP (ex.: missão `201` da Temporada 12) |
 | 501 | `CRAFT_ITEMS` | `CRAFT` | `SUM` | `NONE` | `target` (itens fabricados via `CraftService`) | Criação de itens por Crafting |
 | 502 | `GATHER_NODES` | `GATHER` | `SUM` | `NONE` | `target` (coletas Essencetapping/Aethertapping) | Coleta de recursos em nódulos de Gathering |
 | 503 | `QUEST_COMPLETE` | `QUEST_COMPLETE` | `SUM` | `NONE` | `target` (quests concluídas via `QuestService`) | Conclusão legítima de quests em Atreia |
@@ -249,6 +250,11 @@ Implementado em `BattlePassSeasonCalendar`:
   - `S_BATTLEPASS_LIST` (`0x0117`) e `S_BATTLEPASS_UPDATED` (`0x0118`) enviam `STANDARD_PASS_TYPE = 1` (confirmado via desmontagem de `Game.dll` em `0x18048D27D` e `0x18048E617`: `passType=1` habilita exclusivamente a trilha Standard e bloqueia a trilha Premium no cliente) e zeram os 100 bytes de unlock.
   - `SM_DAEVAPASS_SYNC` (`0x01E5` / wire `0x027D`) zera incondicionalmente os 4 campos de recompensa Premium (`unlockItem1/2`, `unlockCount1/2`).
   - `Version.dll` (`daevapass_sync.h`) intercepta `DlgBattlePass::Refresh` (`0x48B5A0`) e percorre recursivamente toda a árvore de widgets via `UIWidget::GetChildren()` (vtable `+0x2F8`), ocultando e desabilitando `btn_open_advanced`, `STR_DEVAPASS_DIALOG_UNLOCK_ACTIVATION`, `reward_list_p`, `buy_level_popup_btn`, `buy_personalpass_popup_btn`, `bp_charge`, `end_buypass_*`, `bp_tab_2..6`, `path_tab_new_2..6`, `badge_event_2..6`, `badge_hot_2..6` e popups de compra (`popup_buyexp`, `popup_advanced`, `popup_buypersonalpass`), centralizando `receiv_all` em `x = 166`.
+  - **Sincronização de textos de missões e integridade wire (GameForge 2026-12-11):**
+    - `Version.dll` (`daevapass_sync.h`) também intercepta via AOB único `ScheduledMissionAction::GetTitle` (`0xA00630`), `GetDesc` (`0xA00770`) e `GetIndicatorDesc` (`0xA008B0`) em `Game.dll`, garantindo que títulos/descrições enviados em `SM_DAEVAPASS_SYNC` sobrescrevam com precisão os textos fixos do cliente e sejam limpos na troca de servidor.
+    - `S_PROGRESS_ACHIEVEMENT` (`0x0110`) serializa exatamente **34 bytes por entrada** (`36 bytes` para 1 missão: `u16 count`, `u32 objId`, `u32 eventId`, `u32 step`, `u8 state`, `u64 start`, `u64 end`, `u8 unknown`, `u8 completedFlag`, alinhado a `Game.dll @ 0x8C7810`), e `S_REWARD_ACHIEVEMENT_EVENT_RESULT` serializa **15 bytes** (`Game.dll @ 0x8C83E0`).
+    - Contabilização de eliminações PvP (`onKillPlayer` -> trigger `PVP_KILL`) ocorre **exclusivamente** em `PvpService.java` (dentro de `updateKillQuests`, após validação de jogador atacante/vítima e regras PvP válidas), nunca por listeners genéricos de morte.
+    - Progresso de acumuladores `SLIDING_WINDOW` é persistido em `player_battle_pass_quest.meta` (prefixo `w:<ts1>,<ts2>,...`) e reidratado na reconexão sem reset indevido; o evento `CM_LEVEL_READY` chama `BattlePassService.onLevelReady` para sincronizar a sessão sem contar login como entrada de instância.
 
 ---
 
