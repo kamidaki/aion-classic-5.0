@@ -255,12 +255,20 @@ static bool RecvExact(SOCKET s, uint8_t* buf, size_t len, bool* timedOut = nullp
     return true;
 }
 
+static volatile LONG s_brServerActiveHud = 0;
+
 static DWORD WINAPI TelemetryClientThread(LPVOID) {
     WSADATA wsa;
     WSAStartup(MAKEWORD(2, 2), &wsa);
 
     static char payloadBuf[8192];
     for (;;) {
+        // Only connect to the Battle Royale telemetry WebSocket (127.0.0.1:2132) while actively connected to GS-BattleRoyale (GSID 3).
+        if (InterlockedCompareExchange(&s_brServerActiveHud, 0, 0) == 0) {
+            Sleep(1000);
+            continue;
+        }
+
         SOCKET sock = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
         if (sock == INVALID_SOCKET) {
             Sleep(3000);
@@ -320,14 +328,17 @@ static DWORD WINAPI TelemetryClientThread(LPVOID) {
         }
 
         // Connected: read RFC 6455 frames continuously; send keepalive Ping on idle timeout (zero reconnect spam)
-        DWORD streamTimeout = 30000;
+        DWORD streamTimeout = 5000;
         setsockopt(sock, SOL_SOCKET, SO_RCVTIMEO, (const char*)&streamTimeout, sizeof(streamTimeout));
 
-        while (true) {
+        while (InterlockedCompareExchange(&s_brServerActiveHud, 0, 0) != 0) {
             uint8_t hdr[2];
             bool idleTimeout = false;
             if (!RecvExact(sock, hdr, 2, &idleTimeout)) {
                 if (idleTimeout) {
+                    if (InterlockedCompareExchange(&s_brServerActiveHud, 0, 0) == 0) {
+                        break;
+                    }
                     // Send masked RFC 6455 Ping keepalive to verify connection is still alive
                     uint8_t ping[6] = { 0x89, 0x80, 0x00, 0x00, 0x00, 0x00 };
                     if (send(sock, (const char*)ping, 6, 0) == 6) {
@@ -1880,6 +1891,10 @@ static inline void RenderBattleRoyaleOverlay(IDirect3DDevice9* dev, bool allowLo
 } // namespace BrHud
 
 // Cross-TU entry points invoked by battle-royale/sync/br_template_sync.h & br_module.h
+void BrHudSetServerActive(bool active) {
+    InterlockedExchange(&BrHud::s_brServerActiveHud, active ? 1 : 0);
+}
+
 void BrHudUpdateLobbyState(
     bool inLobby, bool isPtBr, int onlinePlayers, int pingMs, int queuedModeIdx,
     const int* counts, const int* targets, const int* statuses

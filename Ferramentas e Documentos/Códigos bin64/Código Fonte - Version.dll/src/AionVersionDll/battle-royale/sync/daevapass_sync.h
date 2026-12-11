@@ -35,10 +35,97 @@ static BYTE*   s_dpSeasonTablePtr   = nullptr; // stride 0x78
 static BYTE*   s_dpRewardTablePtr   = nullptr; // stride 0x54
 static BYTE*** s_dpDataPoolBaseAddr = nullptr; // g_DataPoolBase (0x1674FA0)
 
-using DpRefreshFn = void (__fastcall*)(BYTE*);
-static DpRefreshFn s_origDpRefresh = nullptr;
-static SRWLOCK     s_dpInitLock    = SRWLOCK_INIT;
-static bool        s_dpInstalled   = false;
+using DpRefreshFn    = void (__fastcall*)(BYTE*);
+using DpGetActionStr = const wchar_t* (__fastcall*)(void*, uint32_t);
+static DpRefreshFn    s_origDpRefresh      = nullptr;
+static DpGetActionStr s_origDpGetTitle     = nullptr;
+static DpGetActionStr s_origDpGetDesc      = nullptr;
+static DpGetActionStr s_origDpGetIndDesc   = nullptr;
+static SRWLOCK        s_dpInitLock         = SRWLOCK_INIT;
+static bool           s_dpInstalled        = false;
+
+// Direct ScheduledMissionAction text override table (keyed by missionActionId).
+// Game.dll's ScheduledMissionAction::GetTitle (0xA00630), GetDesc (0xA00770), and
+// GetIndicatorDesc (0xA008B0) resolve direct g_DataPoolBase handles and NEVER call
+// StringTable::GetStringById, so hooking these 3 getters directly ensures every
+// synced Daeva Pass mission displays its exact server title and description.
+static constexpr uint32_t kDpMaxActionTextOvrs = 256;
+struct DpActionTextOvr {
+    uint32_t actionId;
+    wchar_t  title[160];
+    wchar_t  desc[160];
+};
+static DpActionTextOvr s_dpActionTextOvrs[kDpMaxActionTextOvrs] = {};
+static volatile LONG   s_dpActionTextOvrCnt = 0;
+
+static void DpClearActionTextOverridesLocked() {
+    InterlockedExchange(&s_dpActionTextOvrCnt, 0);
+    for (uint32_t i = 0; i < kDpMaxActionTextOvrs; ++i) {
+        s_dpActionTextOvrs[i].actionId = 0;
+        s_dpActionTextOvrs[i].title[0] = L'\0';
+        s_dpActionTextOvrs[i].desc[0]  = L'\0';
+    }
+}
+
+static void DpPutActionTextOverrideLocked(uint32_t actionId, const wchar_t* titleW, const wchar_t* descW) {
+    if (actionId == 0) return;
+    int freeSlot = -1;
+    for (uint32_t i = 0; i < kDpMaxActionTextOvrs; ++i) {
+        if (s_dpActionTextOvrs[i].actionId == actionId) {
+            if (titleW && titleW[0]) wcsncpy_s(s_dpActionTextOvrs[i].title, 160, titleW, _TRUNCATE);
+            if (descW  && descW[0])  wcsncpy_s(s_dpActionTextOvrs[i].desc,  160, descW,  _TRUNCATE);
+            return;
+        }
+        if (freeSlot < 0 && s_dpActionTextOvrs[i].actionId == 0) {
+            freeSlot = (int)i;
+        }
+    }
+    if (freeSlot >= 0) {
+        s_dpActionTextOvrs[freeSlot].title[0] = L'\0';
+        s_dpActionTextOvrs[freeSlot].desc[0]  = L'\0';
+        if (titleW && titleW[0]) wcsncpy_s(s_dpActionTextOvrs[freeSlot].title, 160, titleW, _TRUNCATE);
+        if (descW  && descW[0])  wcsncpy_s(s_dpActionTextOvrs[freeSlot].desc,  160, descW,  _TRUNCATE);
+        s_dpActionTextOvrs[freeSlot].actionId = actionId;
+        InterlockedIncrement(&s_dpActionTextOvrCnt);
+    }
+}
+
+static const wchar_t* DpLookupActionText(uint32_t actionId, bool wantDesc) {
+    if (actionId == 0 || InterlockedCompareExchange(&s_dpActionTextOvrCnt, 0, 0) <= 0) return nullptr;
+    const wchar_t* result = nullptr;
+    AcquireSRWLockShared(&s_brSyncDataLock);
+    __try {
+        for (uint32_t i = 0; i < kDpMaxActionTextOvrs; ++i) {
+            if (s_dpActionTextOvrs[i].actionId == actionId) {
+                const wchar_t* s = wantDesc ? s_dpActionTextOvrs[i].desc : s_dpActionTextOvrs[i].title;
+                if (s && s[0]) result = s;
+                break;
+            }
+        }
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+        result = nullptr;
+    }
+    ReleaseSRWLockShared(&s_brSyncDataLock);
+    return result;
+}
+
+static const wchar_t* __fastcall HookDpActionGetTitle(void* tbl, uint32_t actionId) {
+    const wchar_t* ovr = DpLookupActionText(actionId, false);
+    if (ovr) return ovr;
+    return s_origDpGetTitle ? s_origDpGetTitle(tbl, actionId) : L"";
+}
+
+static const wchar_t* __fastcall HookDpActionGetDesc(void* tbl, uint32_t actionId) {
+    const wchar_t* ovr = DpLookupActionText(actionId, true);
+    if (ovr) return ovr;
+    return s_origDpGetDesc ? s_origDpGetDesc(tbl, actionId) : L"";
+}
+
+static const wchar_t* __fastcall HookDpActionGetIndicatorDesc(void* tbl, uint32_t actionId) {
+    const wchar_t* ovr = DpLookupActionText(actionId, true);
+    if (ovr) return ovr;
+    return s_origDpGetIndDesc ? s_origDpGetIndDesc(tbl, actionId) : L"";
+}
 
 static BYTE* DpResolveTableData(BYTE* tbl, uint32_t* outCount) {
     if (!tbl || !s_dpDataPoolBaseAddr) return nullptr;
@@ -212,6 +299,7 @@ static bool DaevaPassOnServerPacket(const BYTE* body, int length) {
             AcquireSRWLockExclusive(&s_brSyncDataLock);
             BrSyncEnsureTables();
             DpClearStringOverridesLocked();
+            DpClearActionTextOverridesLocked();
             ReleaseSRWLockExclusive(&s_brSyncDataLock);
 
             // Expire all static seasons first (eliminates Return Pass 42004 & Novice Pass 32002 in client memory)
@@ -348,6 +436,10 @@ static bool DaevaPassOnServerPacket(const BYTE* body, int length) {
                     if (descStrId  != 0 && descW[0]  != 0) DpPutStringOverrideWLocked(descStrId,  descW);
                     if (indStrId   != 0 && descW[0]  != 0) DpPutStringOverrideWLocked(indStrId,   descW);
                 }
+                // Always register direct ScheduledMissionAction getter override (keyed by actionId)
+                if (missionActionId != 0 && (titleW[0] != 0 || descW[0] != 0)) {
+                    DpPutActionTextOverrideLocked(missionActionId, titleW, descW);
+                }
             }
             ReleaseSRWLockExclusive(&s_brSyncDataLock);
         }
@@ -422,16 +514,58 @@ static void InstallDaevaPassSync(HMODULE hGame) {
         static_assert(sizeof(kRefreshMask) - 1 == sizeof(kRefreshPat), "kRefreshPat mask");
         BYTE* refreshFn = QunaFindUnique(base, nt, kRefreshPat, kRefreshMask, sizeof(kRefreshPat));
 
+        // 4. ScheduledMissionAction::GetDesc (0xA00770), GetIndicatorDesc (0xA008B0), and GetTitle (0xA00630 = GetDesc - 0x140)
+        static const BYTE kGetDescPat[] = {
+            0xFF, 0xFF, 0xFF, 0x48, 0x2B, 0xC1, 0x48, 0x03, 0xD0, 0xEB, 0x03, 0x48, 0x8B, 0xD1, 0x48, 0x85,
+            0xD2, 0x7F, 0xCD, 0x4C, 0x3B, 0xC3, 0x48, 0x8B, 0x1C, 0x24, 0x74, 0x05, 0x45, 0x3B, 0x10, 0x73,
+            0x03, 0x4D, 0x8B, 0xC1, 0x45, 0x89, 0x53, 0x1C, 0x4D, 0x89, 0x43, 0x20, 0x4D, 0x85, 0xC0, 0x74,
+            0x4A, 0x45, 0x8B, 0x50, 0x0C
+        };
+        static const BYTE kGetIndDescPat[] = {
+            0xFF, 0xFF, 0xFF, 0x48, 0x2B, 0xC1, 0x48, 0x03, 0xD0, 0xEB, 0x03, 0x48, 0x8B, 0xD1, 0x48, 0x85,
+            0xD2, 0x7F, 0xCD, 0x4C, 0x3B, 0xC3, 0x48, 0x8B, 0x1C, 0x24, 0x74, 0x05, 0x45, 0x3B, 0x10, 0x73,
+            0x03, 0x4D, 0x8B, 0xC1, 0x45, 0x89, 0x53, 0x1C, 0x4D, 0x89, 0x43, 0x20, 0x4D, 0x85, 0xC0, 0x74,
+            0x4A, 0x45, 0x8B, 0x50, 0x10
+        };
+        static const char kGetterMask[] = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx";
+        static_assert(sizeof(kGetterMask) - 1 == sizeof(kGetDescPat), "kGetDescPat mask");
+        static_assert(sizeof(kGetterMask) - 1 == sizeof(kGetIndDescPat), "kGetIndDescPat mask");
+
+        BYTE* getDescSite = QunaFindUnique(base, nt, kGetDescPat, kGetterMask, sizeof(kGetDescPat));
+        BYTE* getIndSite  = QunaFindUnique(base, nt, kGetIndDescPat, kGetterMask, sizeof(kGetIndDescPat));
+        BYTE* fnGetDesc   = (getDescSite && getDescSite >= base + 0xB0) ? (getDescSite - 0xB0) : nullptr;
+        BYTE* fnGetInd    = (getIndSite  && getIndSite  >= base + 0xB0) ? (getIndSite  - 0xB0) : nullptr;
+        BYTE* fnGetTitle  = nullptr;
+        if (fnGetDesc && fnGetDesc >= base + 0x140) {
+            BYTE* cand = fnGetDesc - 0x140;
+            if (cand[0] == 0x48 && cand[1] == 0x83 && cand[2] == 0xEC && cand[3] == 0x08 &&
+                cand[0xE1] == 0x45 && cand[0xE2] == 0x8B && cand[0xE3] == 0x50 && cand[0xE4] == 0x08) {
+                fnGetTitle = cand;
+            }
+        }
+
         s_dpInstalled = true;
         s_qunaServerPacketObserver4 = &DaevaPassOnServerPacket;
 
-        if (refreshFn) {
+        if (refreshFn || fnGetTitle || fnGetDesc || fnGetInd) {
             LONG err = DetourTransactionBegin();
             if (err == NO_ERROR) {
                 err = DetourUpdateThread(GetCurrentThread());
-                if (err == NO_ERROR) {
+                if (err == NO_ERROR && refreshFn) {
                     s_origDpRefresh = (DpRefreshFn)refreshFn;
                     err = DetourAttach(&(PVOID&)s_origDpRefresh, HookDlgBattlePassRefresh);
+                }
+                if (err == NO_ERROR && fnGetTitle) {
+                    s_origDpGetTitle = (DpGetActionStr)fnGetTitle;
+                    err = DetourAttach(&(PVOID&)s_origDpGetTitle, HookDpActionGetTitle);
+                }
+                if (err == NO_ERROR && fnGetDesc) {
+                    s_origDpGetDesc = (DpGetActionStr)fnGetDesc;
+                    err = DetourAttach(&(PVOID&)s_origDpGetDesc, HookDpActionGetDesc);
+                }
+                if (err == NO_ERROR && fnGetInd) {
+                    s_origDpGetIndDesc = (DpGetActionStr)fnGetInd;
+                    err = DetourAttach(&(PVOID&)s_origDpGetIndDesc, HookDpActionGetIndicatorDesc);
                 }
                 if (err == NO_ERROR) err = DetourTransactionCommit();
                 else DetourTransactionAbort();
@@ -439,7 +573,7 @@ static void InstallDaevaPassSync(HMODULE hGame) {
                 s_dpInstalled = false;
             }
         }
-        OutputDebugStringA("[DaevaPass] Live DB table sync + monetization cleanup installed.\n");
+        OutputDebugStringA("[DaevaPass] Live DB table sync + Action text getters + monetization cleanup installed.\n");
     } __finally {
         ReleaseSRWLockExclusive(&s_dpInitLock);
     }

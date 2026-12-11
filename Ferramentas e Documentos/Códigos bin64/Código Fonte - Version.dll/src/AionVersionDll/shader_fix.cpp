@@ -296,74 +296,76 @@ static HRESULT WINAPI zzPresent(
         InterlockedExchange(&s_hasWorldProj, 0);
     }
 
-    DWORD now = GetTickCount();
-    DWORD minInterval = IsWebPortClient() ? 8 : 33; // 8ms = ~120 FPS target for web port
-    if (pThis && (now - s_lastCaptureTick >= minInterval)) {
-        s_lastCaptureTick = now;
-
-        IDirect3DSurface9* pBackBuffer = nullptr;
-        if (SUCCEEDED(pThis->GetBackBuffer(0, 0, D3DBACKBUFFER_TYPE_MONO, &pBackBuffer)) && pBackBuffer) {
-            D3DSURFACE_DESC desc;
-            if (SUCCEEDED(pBackBuffer->GetDesc(&desc))) {
-                if (!s_pOffscreenSurface || s_offscreenWidth != desc.Width || s_offscreenHeight != desc.Height || s_offscreenFormat != desc.Format) {
-                    if (s_pOffscreenSurface) {
-                        s_pOffscreenSurface->Release();
-                        s_pOffscreenSurface = nullptr;
-                    }
-                    if (SUCCEEDED(pThis->CreateOffscreenPlainSurface(desc.Width, desc.Height, desc.Format, D3DPOOL_SYSTEMMEM, &s_pOffscreenSurface, NULL))) {
-                        s_offscreenWidth = desc.Width;
-                        s_offscreenHeight = desc.Height;
-                        s_offscreenFormat = desc.Format;
-
-                        uint32_t bufSize = sizeof(AionSharedFrameHeader) + (desc.Width * desc.Height * 4);
-                        if (s_pSharedView) {
-                            UnmapViewOfFile(s_pSharedView);
-                            s_pSharedView = NULL;
-                        }
-                        if (s_hMapFile) {
-                            CloseHandle(s_hMapFile);
-                            s_hMapFile = NULL;
-                        }
-                        char frameMapName[128] = { 0 };
-                        if (IsWebPortClient()) {
-                            sprintf_s(frameMapName, "Local\\AionFrameBuffer_%lu", GetCurrentProcessId());
-                        } else {
-                            strcpy_s(frameMapName, "Local\\AionFrameBuffer");
-                        }
-                        s_hMapFile = CreateFileMappingA(INVALID_HANDLE_VALUE, NULL, PAGE_READWRITE, 0, bufSize, frameMapName);
-                        if (s_hMapFile) {
-                            s_pSharedView = MapViewOfFile(s_hMapFile, FILE_MAP_ALL_ACCESS, 0, 0, bufSize);
-                        }
-                    }
-                }
-
-                if (s_pOffscreenSurface && s_pSharedView) {
-                    if (SUCCEEDED(pThis->GetRenderTargetData(pBackBuffer, s_pOffscreenSurface))) {
-                        D3DLOCKED_RECT lr;
-                        if (SUCCEEDED(s_pOffscreenSurface->LockRect(&lr, NULL, D3DLOCK_READONLY))) {
-                            AionSharedFrameHeader* pHdr = (AionSharedFrameHeader*)s_pSharedView;
-                            uint8_t* pDest = (uint8_t*)s_pSharedView + sizeof(AionSharedFrameHeader);
-
-                            uint32_t rowBytes = desc.Width * 4;
-                            for (UINT y = 0; y < desc.Height; y++) {
-                                memcpy(pDest + (y * rowBytes), (const uint8_t*)lr.pBits + (y * lr.Pitch), rowBytes);
+    // Only capture D3D9 backbuffer to shared memory when explicitly launched in -webPort mode.
+    // Desktop clients MUST NOT run continuous GetRenderTargetData GPU-to-CPU full-frame readbacks!
+    if (pThis && IsWebPortClient()) {
+        DWORD now = GetTickCount();
+        if (now - s_lastCaptureTick >= 8) { // 8ms = ~120 FPS target for web port
+            s_lastCaptureTick = now;
+            __try {
+                IDirect3DSurface9* pBackBuffer = nullptr;
+                if (SUCCEEDED(pThis->GetBackBuffer(0, 0, D3DBACKBUFFER_TYPE_MONO, &pBackBuffer)) && pBackBuffer) {
+                    D3DSURFACE_DESC desc;
+                    if (SUCCEEDED(pBackBuffer->GetDesc(&desc)) &&
+                        desc.Width > 0 && desc.Height > 0 &&
+                        (desc.Format == D3DFMT_A8R8G8B8 || desc.Format == D3DFMT_X8R8G8B8)) {
+                        if (!s_pOffscreenSurface || s_offscreenWidth != desc.Width || s_offscreenHeight != desc.Height || s_offscreenFormat != desc.Format) {
+                            if (s_pOffscreenSurface) {
+                                s_pOffscreenSurface->Release();
+                                s_pOffscreenSurface = nullptr;
                             }
+                            if (SUCCEEDED(pThis->CreateOffscreenPlainSurface(desc.Width, desc.Height, desc.Format, D3DPOOL_SYSTEMMEM, &s_pOffscreenSurface, NULL))) {
+                                s_offscreenWidth = desc.Width;
+                                s_offscreenHeight = desc.Height;
+                                s_offscreenFormat = desc.Format;
 
-                            s_pOffscreenSurface->UnlockRect();
+                                uint32_t bufSize = sizeof(AionSharedFrameHeader) + (desc.Width * desc.Height * 4);
+                                if (s_pSharedView) {
+                                    UnmapViewOfFile(s_pSharedView);
+                                    s_pSharedView = NULL;
+                                }
+                                if (s_hMapFile) {
+                                    CloseHandle(s_hMapFile);
+                                    s_hMapFile = NULL;
+                                }
+                                char frameMapName[128] = { 0 };
+                                sprintf_s(frameMapName, "Local\\AionFrameBuffer_%lu", GetCurrentProcessId());
+                                s_hMapFile = CreateFileMappingA(INVALID_HANDLE_VALUE, NULL, PAGE_READWRITE, 0, bufSize, frameMapName);
+                                if (s_hMapFile) {
+                                    s_pSharedView = MapViewOfFile(s_hMapFile, FILE_MAP_ALL_ACCESS, 0, 0, bufSize);
+                                }
+                            }
+                        }
 
-                            pHdr->magic = 0x41494F4E; // "AION"
-                            pHdr->width = desc.Width;
-                            pHdr->height = desc.Height;
-                            pHdr->stride = rowBytes;
-                            pHdr->format = 1;
-                            pHdr->frameSeq = ++s_frameSeq;
-                            pHdr->timestamp = (uint64_t)now;
-                            pHdr->dataSize = desc.Width * desc.Height * 4;
+                        if (s_pOffscreenSurface && s_pSharedView) {
+                            if (SUCCEEDED(pThis->GetRenderTargetData(pBackBuffer, s_pOffscreenSurface))) {
+                                D3DLOCKED_RECT lr;
+                                if (SUCCEEDED(s_pOffscreenSurface->LockRect(&lr, NULL, D3DLOCK_READONLY))) {
+                                    uint32_t rowBytes = desc.Width * 4;
+                                    if (lr.pBits && lr.Pitch >= (INT)rowBytes) {
+                                        AionSharedFrameHeader* pHdr = (AionSharedFrameHeader*)s_pSharedView;
+                                        uint8_t* pDest = (uint8_t*)s_pSharedView + sizeof(AionSharedFrameHeader);
+                                        for (UINT y = 0; y < desc.Height; y++) {
+                                            memcpy(pDest + (y * rowBytes), (const uint8_t*)lr.pBits + (y * lr.Pitch), rowBytes);
+                                        }
+                                        pHdr->magic = 0x41494F4E; // "AION"
+                                        pHdr->width = desc.Width;
+                                        pHdr->height = desc.Height;
+                                        pHdr->stride = rowBytes;
+                                        pHdr->format = 1;
+                                        pHdr->frameSeq = ++s_frameSeq;
+                                        pHdr->timestamp = (uint64_t)now;
+                                        pHdr->dataSize = desc.Width * desc.Height * 4;
+                                    }
+                                    s_pOffscreenSurface->UnlockRect();
+                                }
+                            }
                         }
                     }
+                    pBackBuffer->Release();
                 }
+            } __except (EXCEPTION_EXECUTE_HANDLER) {
             }
-            pBackBuffer->Release();
         }
     }
 

@@ -389,15 +389,19 @@ static void BrRestoreAllDescBackups() {
 }
 
 static void BrSendClientInfoPacket(uint32_t pingTick = 0) {
-    if (!s_chargeSend || !s_chargeConnection) return;
-    BYTE pkt[12];
-    *(WORD*)(pkt + 0)     = sizeof(pkt);
-    *(WORD*)(pkt + 2)     = kBrClientInfoWire;
-    pkt[4]                = kChargeStaticByte;
-    *(WORD*)(pkt + 5)     = (WORD)~kBrClientInfoWire;
-    pkt[7]                = BrIsClientLanguagePtBr() ? 1 : 0; // 0=ENG, 1=BRA
-    *(uint32_t*)(pkt + 8) = pingTick;
-    s_chargeSend(s_chargeConnection, pkt, sizeof(pkt));
+    void* conn = InterlockedCompareExchangePointer(&s_chargeConnection, nullptr, nullptr);
+    if (!s_chargeSend || !conn) return;
+    __try {
+        BYTE pkt[12];
+        *(WORD*)(pkt + 0)     = sizeof(pkt);
+        *(WORD*)(pkt + 2)     = kBrClientInfoWire;
+        pkt[4]                = kChargeStaticByte;
+        *(WORD*)(pkt + 5)     = (WORD)~kBrClientInfoWire;
+        pkt[7]                = BrIsClientLanguagePtBr() ? 1 : 0; // 0=ENG, 1=BRA
+        *(uint32_t*)(pkt + 8) = pingTick;
+        s_chargeSend(conn, pkt, sizeof(pkt));
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+    }
 }
 
 static bool BrHandleLobbyHudPacket(const BYTE* p, const BYTE* end) {
@@ -455,15 +459,20 @@ static bool BrHandleLobbyHudPacket(const BYTE* p, const BYTE* end) {
 }
 
 static void BrSendSingleItemQuery(uint32_t itemId) {
-    if (!s_chargeSend || !s_chargeConnection || itemId == 0) return;
-    BYTE pkt[13];
-    *(WORD*)(pkt + 0)     = sizeof(pkt);
-    *(WORD*)(pkt + 2)     = kBrItemQueryWire;
-    pkt[4]                = kChargeStaticByte;
-    *(WORD*)(pkt + 5)     = (WORD)~kBrItemQueryWire;
-    *(uint16_t*)(pkt + 7) = 1;
-    *(uint32_t*)(pkt + 9) = itemId;
-    s_chargeSend(s_chargeConnection, pkt, sizeof(pkt));
+    if (InterlockedCompareExchange(&s_templateSyncActive, 0, 0) == 0) return;
+    void* conn = InterlockedCompareExchangePointer(&s_chargeConnection, nullptr, nullptr);
+    if (!s_chargeSend || !conn || itemId == 0) return;
+    __try {
+        BYTE pkt[13];
+        *(WORD*)(pkt + 0)     = sizeof(pkt);
+        *(WORD*)(pkt + 2)     = kBrItemQueryWire;
+        pkt[4]                = kChargeStaticByte;
+        *(WORD*)(pkt + 5)     = (WORD)~kBrItemQueryWire;
+        *(uint16_t*)(pkt + 7) = 1;
+        *(uint32_t*)(pkt + 9) = itemId;
+        s_chargeSend(conn, pkt, sizeof(pkt));
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+    }
 }
 
 // Forward declaration for full BR session reset on SM_ENTER_WORLD_CHECK
@@ -477,6 +486,9 @@ static bool BrTemplateSyncOnServerPacket(const BYTE* body, int length) {
     // Any server switch, enter world, or return to Character Select/Login resets template sync active state
     // so CItemTable::GetItemDesc on the Character Select screen NEVER sends CM_BR_ITEM_QUERY in State.AUTHED!
     if (wire == kEnterWorldCheckWire || wire == kCharacterListWire || wire == kQuitResponseWire || wire == kReconnectKeyWire) {
+        if (wire == kQuitResponseWire || wire == kReconnectKeyWire) {
+            InterlockedExchangePointer(&s_chargeConnection, nullptr);
+        }
         InterlockedExchange(&s_brLastPingMs, 0);
         InterlockedExchange(&s_brLastPingProbe, 0);
         BrResetServerSession();

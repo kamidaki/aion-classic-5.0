@@ -1190,26 +1190,73 @@ static void WebPortPreventMainThreadExit(UINT uExitCode) {
     }
 }
 
+// Lightweight forensic exit/crash trace written ONLY on fatal VEH exceptions or non-zero exit codes
+// to aion_exit_diag.log next to version.dll (hard-capped at 64 KB so it never grows unbounded).
+static void AppendExitDiagLine(const char* text) {
+    if (!text || !text[0]) return;
+    __try {
+        HMODULE hSelf = NULL;
+        if (!GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
+                                (LPCWSTR)&AppendExitDiagLine, &hSelf) || !hSelf) {
+            return;
+        }
+        wchar_t path[MAX_PATH] = {};
+        DWORD n = GetModuleFileNameW(hSelf, path, MAX_PATH);
+        if (n == 0 || n >= MAX_PATH) return;
+        wchar_t* slash = wcsrchr(path, L'\\');
+        if (!slash || wcscpy_s(slash + 1, MAX_PATH - (slash + 1 - path), L"aion_exit_diag.log") != 0) return;
+
+        HANDLE hFile = CreateFileW(path, FILE_APPEND_DATA | GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE,
+                                   NULL, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
+        if (hFile == INVALID_HANDLE_VALUE) return;
+        LARGE_INTEGER sz{};
+        if (GetFileSizeEx(hFile, &sz) && sz.QuadPart > 65536) {
+            CloseHandle(hFile);
+            hFile = CreateFileW(path, FILE_APPEND_DATA, FILE_SHARE_READ | FILE_SHARE_WRITE,
+                                NULL, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
+            if (hFile == INVALID_HANDLE_VALUE) return;
+        }
+        SYSTEMTIME st{};
+        GetLocalTime(&st);
+        char stamped[768];
+        int len = sprintf_s(stamped, "[%04u-%02u-%02u %02u:%02u:%02u.%03u PID=%lu TID=%lu] %s",
+                            st.wYear, st.wMonth, st.wDay, st.wHour, st.wMinute, st.wSecond, st.wMilliseconds,
+                            GetCurrentProcessId(), GetCurrentThreadId(), text);
+        if (len > 0) {
+            DWORD written = 0;
+            WriteFile(hFile, stamped, (DWORD)len, &written, NULL);
+        }
+        CloseHandle(hFile);
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+    }
+}
+
+static void DumpExitStackToDiagLog(const char* tag) {
+    PVOID frames[16];
+    USHORT count = CaptureStackBackTrace(0, 16, frames, NULL);
+    for (USHORT i = 0; i < count; i++) {
+        HMODULE fMod = NULL;
+        GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS, (LPCSTR)frames[i], &fMod);
+        char fName[MAX_PATH] = "Unknown";
+        uintptr_t fRva = 0;
+        if (fMod) {
+            GetModuleFileNameA(fMod, fName, MAX_PATH);
+            fRva = (uintptr_t)frames[i] - (uintptr_t)fMod;
+        }
+        char frameBuf[512];
+        sprintf_s(frameBuf, "  [%s %u] %p (%s + 0x%zX)\n", tag, i, frames[i], fName, fRva);
+        OutputDebugStringA(frameBuf);
+        AppendExitDiagLine(frameBuf);
+    }
+}
+
 static void WINAPI zzExitProcess(UINT uExitCode) {
     char dbg[256];
     sprintf_s(dbg, "[AION_HOOK_CALL] zzExitProcess: uExitCode=%u (0x%08X), TID=%lu, mainTID=%lu, isWebPort=%d\n", uExitCode, uExitCode, GetCurrentThreadId(), s_mainThreadId, (int)s_isWebPort);
     OutputDebugStringA(dbg);
     if (uExitCode != 0) {
-        PVOID frames[16];
-        USHORT count = CaptureStackBackTrace(0, 16, frames, NULL);
-        for (USHORT i = 0; i < count; i++) {
-            HMODULE fMod = NULL;
-            GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS, (LPCSTR)frames[i], &fMod);
-            char fName[MAX_PATH] = "Unknown";
-            uintptr_t fRva = 0;
-            if (fMod) {
-                GetModuleFileNameA(fMod, fName, MAX_PATH);
-                fRva = (uintptr_t)frames[i] - (uintptr_t)fMod;
-            }
-            char frameBuf[512];
-            sprintf_s(frameBuf, "  [ExitFrame %u] %p (%s + 0x%zX)\n", i, frames[i], fName, fRva);
-            OutputDebugStringA(frameBuf);
-        }
+        AppendExitDiagLine(dbg);
+        DumpExitStackToDiagLog("ExitFrame");
     }
     if (s_isWebPort && !s_adminShutdownRequested.load(std::memory_order_relaxed)) {
         // Forward only truly fatal system exceptions / crash codes (STATUS_ACCESS_VIOLATION, etc.)
@@ -1231,8 +1278,12 @@ static BOOL WINAPI zzTerminateProcess(HANDLE hProcess, UINT uExitCode) {
     char dbg[256];
     sprintf_s(dbg, "[AION_HOOK_CALL] zzTerminateProcess: hProcess=%p, uExitCode=%u (0x%08X), TID=%lu, isWebPort=%d\n", hProcess, uExitCode, uExitCode, GetCurrentThreadId(), (int)s_isWebPort);
     OutputDebugStringA(dbg);
-    if (s_isWebPort && !s_adminShutdownRequested.load(std::memory_order_relaxed) &&
-        (hProcess == NULL || hProcess == GetCurrentProcess() || GetProcessId(hProcess) == GetCurrentProcessId())) {
+    bool isSelf = (hProcess == NULL || hProcess == GetCurrentProcess() || GetProcessId(hProcess) == GetCurrentProcessId());
+    if (isSelf && uExitCode != 0) {
+        AppendExitDiagLine(dbg);
+        DumpExitStackToDiagLog("TermFrame");
+    }
+    if (s_isWebPort && !s_adminShutdownRequested.load(std::memory_order_relaxed) && isSelf) {
         if (uExitCode >= 0xC0000000 || uExitCode == 0x40000015) {
             OutputDebugStringA("[AION_VERSION_DLL] WebPort: Fatal exception TerminateProcess detected. Forwarding.\n");
             return real_TerminateProcess(hProcess, uExitCode);
@@ -1250,6 +1301,10 @@ static VOID NTAPI zzRtlExitUserProcess(UINT uExitCode) {
     char dbg[256];
     sprintf_s(dbg, "[AION_HOOK_CALL] zzRtlExitUserProcess: uExitCode=%u (0x%08X), TID=%lu, isWebPort=%d\n", uExitCode, uExitCode, GetCurrentThreadId(), (int)s_isWebPort);
     OutputDebugStringA(dbg);
+    if (uExitCode != 0) {
+        AppendExitDiagLine(dbg);
+        DumpExitStackToDiagLog("RtlExitFrame");
+    }
     if (s_isWebPort && !s_adminShutdownRequested.load(std::memory_order_relaxed)) {
         if (uExitCode >= 0xC0000000 || uExitCode == 0x40000015) {
             OutputDebugStringA("[AION_VERSION_DLL] WebPort: Fatal exception RtlExitUserProcess detected. Forwarding.\n");
@@ -1269,8 +1324,12 @@ static LONG NTAPI zzNtTerminateProcess(HANDLE ProcessHandle, LONG ExitStatus) {
     char dbg[256];
     sprintf_s(dbg, "[AION_HOOK_CALL] zzNtTerminateProcess: ProcessHandle=%p, ExitStatus=0x%08X, TID=%lu, isWebPort=%d\n", ProcessHandle, ExitStatus, GetCurrentThreadId(), (int)s_isWebPort);
     OutputDebugStringA(dbg);
-    if (s_isWebPort && !s_adminShutdownRequested.load(std::memory_order_relaxed) &&
-        (ProcessHandle == NULL || ProcessHandle == GetCurrentProcess() || GetProcessId(ProcessHandle) == GetCurrentProcessId())) {
+    bool isSelf = (ProcessHandle == NULL || ProcessHandle == GetCurrentProcess() || GetProcessId(ProcessHandle) == GetCurrentProcessId());
+    if (isSelf && ExitStatus != 0) {
+        AppendExitDiagLine(dbg);
+        DumpExitStackToDiagLog("NtTermFrame");
+    }
+    if (s_isWebPort && !s_adminShutdownRequested.load(std::memory_order_relaxed) && isSelf) {
         if ((DWORD)ExitStatus >= 0xC0000000 || (DWORD)ExitStatus == 0x40000015) {
             OutputDebugStringA("[AION_VERSION_DLL] WebPort: Fatal exception NtTerminateProcess detected. Forwarding.\n");
             return real_NtTerminateProcess(ProcessHandle, ExitStatus);
@@ -1558,22 +1617,8 @@ static LONG WINAPI WebPortVectoredExceptionHandler(PEXCEPTION_POINTERS pEx) {
                 (void*)pEx->ExceptionRecord->ExceptionInformation[1],
                 (ULONG)pEx->ExceptionRecord->ExceptionInformation[0]);
             OutputDebugStringA(buf);
-
-            PVOID frames[16];
-            USHORT count = CaptureStackBackTrace(0, 16, frames, NULL);
-            for (USHORT i = 0; i < count; i++) {
-                HMODULE fMod = NULL;
-                GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS, (LPCSTR)frames[i], &fMod);
-                char fName[MAX_PATH] = "Unknown";
-                uintptr_t fRva = 0;
-                if (fMod) {
-                    GetModuleFileNameA(fMod, fName, MAX_PATH);
-                    fRva = (uintptr_t)frames[i] - (uintptr_t)fMod;
-                }
-                char frameBuf[512];
-                sprintf_s(frameBuf, "  [Frame %u] %p (%s + 0x%zX)\n", i, frames[i], fName, fRva);
-                OutputDebugStringA(frameBuf);
-            }
+            AppendExitDiagLine(buf);
+            DumpExitStackToDiagLog("CrashFrame");
         }
     }
     return EXCEPTION_CONTINUE_SEARCH;

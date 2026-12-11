@@ -68,7 +68,7 @@ static bool s_chargeTableRead = false;
 static volatile LONG s_chargeActiveSkill = 0;
 static volatile LONG s_chargeCaster = 0;
 static ULONGLONG s_chargeActiveUntil = 0;
-static void* s_chargeConnection = nullptr;
+static void* volatile s_chargeConnection = nullptr;
 // Table row of the charge and the moment the server started it (S_USE_SKILL), for the stages.
 static volatile LONG s_chargeIndex = -1;
 static volatile LONG64 s_chargeStartTick = 0;
@@ -175,10 +175,10 @@ static void __fastcall ChargeRequestActionHook(void* player, int action, int id,
 
 static INT_PTR __fastcall ChargeSendPacketHook(void* connection, BYTE* body, int length) {
     __try {
-        if (connection) s_chargeConnection = connection;
+        if (connection) InterlockedExchangePointer(&s_chargeConnection, connection);
         if (body && length >= 9 && *(const WORD*)(body + 2) == kChargeUseSkillWire) {
             if (!s_chargeTableRead) ChargeReadTable();
-            s_chargeConnection = connection;
+            InterlockedExchangePointer(&s_chargeConnection, connection);
             const int index = ChargeFind(*(const WORD*)(body + 7));
             InterlockedExchange(&s_chargeCaster, 0);
             if (index >= 0) {

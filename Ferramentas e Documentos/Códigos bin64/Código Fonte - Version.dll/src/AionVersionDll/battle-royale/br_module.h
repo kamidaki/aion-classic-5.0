@@ -52,15 +52,17 @@ static inline bool BrIsServerActive() {
     return InterlockedCompareExchange(&s_brServerActive, 0, 0) != 0;
 }
 
-static inline void BrSetServerActive(bool active) {
-    InterlockedExchange(&s_brServerActive, active ? 1 : 0);
-}
-
 // Cross-TU hooks into battle-royale/hud/battleroyale_hud.h (compiled in shader_fix.cpp)
+extern void BrHudSetServerActive(bool active);
 extern void BrHudUpdateLobbyState(
     bool inLobby, bool isPtBr, int onlinePlayers, int pingMs, int queuedModeIdx,
     const int* counts, const int* targets, const int* statuses);
 extern void BrHudClearLobbyState();
+
+static inline void BrSetServerActive(bool active) {
+    InterlockedExchange(&s_brServerActive, active ? 1 : 0);
+    BrHudSetServerActive(active);
+}
 
 // Forward declarations for session lifecycle callbacks
 static void BrOnServerActivated();
@@ -87,6 +89,11 @@ static void BrResetServerSession() {
     BrSetServerActive(false);
     BrApplyServerCapabilities(0);
     BrRestoreAllDescBackups();
+#if defined(_M_AMD64)
+    AcquireSRWLockExclusive(&s_brSyncDataLock);
+    DpClearActionTextOverridesLocked();
+    ReleaseSRWLockExclusive(&s_brSyncDataLock);
+#endif
     BrRestoreUiCleanupNow();
     BrHudClearLobbyState();
 #if defined(_M_AMD64)
