@@ -26,9 +26,9 @@ Os indicadores abaixo refletem o estágio atual conhecido do emulador em relaç�
 
 | Frente de Desenvolvimento | Progresso Atual | Observações |
 | :--- | :---: | :--- |
-| **PvE** | **90% concluído** | Base de mundos, spawns, missões, drops e instâncias em evolução contínua rumo à paridade oficial. |
+| **PvE** | **95% concluído** | Mapas, missões, sistemas, npcs, habilidades, objetivos, aion look, siel envil, auction house, wardrobe, daeva pass, Siege e todos demais. |
 | **Full PvP** | **100% concluído** | Mecânicas e fluxos PvP operacionais dentro da arquitetura do servidor. |
-| **Classe Bard** | **96% concluído** | Implementação avançada de habilidades e comportamentos da classe em refinamento progressivo. |
+| **Classe Bard** | **99.3% concluído** | A classe está completamente implementada e funcional, faltando apenas a checagem em PvP real. |
 
 > [!WARNING]
 > Esses percentuais representam **indicadores gerais do estado atual do projeto** e **não constituem garantia** de que todas as funcionalidades individuais estejam livres de bugs ou divergências.
@@ -71,17 +71,6 @@ O objetivo principal deste projeto é alcançar **100% de fidelidade PvE ao Aion
 O único servidor de referência adotado para o desenvolvimento Open Source é exclusivamente:
 
 **GameServer 1 — GameForge (`GSID 1`)** (`Código Fonte - Emulador/game-server-gameforge`).
-
-O emulador busca reproduzir com precisão o comportamento oficial da referência Gameforge GSID 1, abrangendo:
-
-- Sistemas centrais de jogo e regras de servidor;
-- Mecânicas de combate e atributos de personagens;
-- Habilidades, cadeias e efeitos (`skills`);
-- NPCs, diálogos e inteligência artificial;
-- Quests e campanhas (`player_quests` / `questEngine`);
-- Tabelas e regras de drops;
-- Instâncias e eventos oficiais;
-- Progressão de personagens, monstros e demais funcionalidades PvE.
 
 Toda implementação deve ser **idêntica à referência oficial Gameforge**, sendo aceita alteração superior apenas quando se tratar de correção de bug comprovadamente existente no servidor oficial.
 
@@ -242,29 +231,32 @@ Ele representa a junção de **Aion Retail** com **Aion Classic 5.0**, tendo rec
 **POC Variant:** [https://github.com/acottis/aion](https://github.com/acottis/aion)
 **Beyond Aion:** [https://github.com/beyond-aion/aion-server](https://github.com/beyond-aion/aion-server)
 
-Este emulador possui origem técnica direta no código **Retail 4.8 da Beyond Aion**, conforme o fluxo de evolução abaixo:
+Este emulador possui origem técnica direta no código **PoC Variant** com integração da base **Beyond Aion Emulator**, conforme o fluxo de evolução abaixo:
 
 ```text
-Versão POC em Rust
+Nascimento da primeira versão 3.0, "PoC Rust Emulator".
 ↓
-Primeiro emulador em Rust funcional
+Atualização e adaptação para o primeiro emulador em Rust funcional 4.5
 ↓
-Emulador estável em Rust na 4.5 EU GameForge
+Emulador estável em Rust na 4.5 EU GameForge, parcialmente jogável.
 ↓
-Atualização do Emulador em Rust para versão 5.0 EU GameForge
+Atualização do Emulador em Rust para versão 5.0 EU GameForge, parcialmente jogável.
 ↓
 Estabilização de OPCODES e OFFSETS, marcando emulador Rust totalmente compatível com o CLIENT 5.0 Oficial
 ↓ 
 Portabilidade completa do emulador RUST 5.0 para dentro do JAVA Retail 4.8 da Beyond Aion
 ↓
-Modificação pesada e reestruturação
+Reestruturação da arquitetura de Chat e Login para corresponder ao funcionamento do Classic
+↓
+Correção Pacote por Pacote em todos Servidores, garantindo pareamento 1:1 entre jogo e servidor.
+↓
+Integração de todas funcionalidades e serviços do Classic 5.0
 ↓
 Aion Classic 5.0 — Lost Academy Group (Java 25 LTS)
 ```
 
-O projeto nasceu a partir da POC escrita em Rust, foi onde nós adaptamos e corrigimos para ficar compatível inicialmente com a versão 4.5 Classic, conseguimos desenvolver toda base inicial de login, criação de personagens, entrar no jogo e conseguir executar funções básicas, em sequência a GameForge atualizou para 5.0, foi quando nós também atualizamos nosso emulador Rust para 5.0, realizamos toda adaptação necessária, depois nós baixamos o emulador base Retail 4.8 da Beyond Aion e portamos o emulador Rust para dentro dele, realizando modificações profundas, adaptações de protocolo e reestruturação estrutural para operar como o atual **Aion Classic 5.0**. Por esse motivo, diversos códigos, estruturas, definições e comportamentos ainda guardam herança da implementação Retail 4.8.
+O projeto nasceu a partir da POC escrita em Rust, foi onde nós adaptamos e corrigimos para ficar compatível inicialmente com a versão 4.5 Classic, conseguimos desenvolver toda base inicial de login, criação de personagens, entrar no jogo e conseguir executar funções básicas, em sequência a GameForge atualizou para 5.0, foi quando nós também atualizamos nosso emulador Rust para 5.0, realizamos toda adaptação necessária de protocolos, roteamento e funcionalidades, depois nós baixamos o emulador base Retail 4.8 da Beyond Aion e portamos o emulador Rust para dentro dele, realizando modificações profundas principalmente no Chat-Server e Login-Server, onde a estrutura muda radicalmente, no Game-server muitos comportamentos do jogo se mantiveram integros durante todos esses anos, sem grandes alterações comportamentais, porém toda relação de pacotes CM e SM precisou ser auditada e testada 1 a 1, garantindo que nada ficasse para trás e fora do escopo de pacotes do 5.0 EU, hoje podemos dizer que esse emulador é um verdadeiro AION CLASSIC 5.0 com uma estrutura sólida e otimizada.
 
-A identificação e a correção dessas heranças devem acontecer **individualmente, código por código, sem substituições indiscriminadas**.
 
 ### Créditos e Avisos Legais
 - Créditos preservados aos autores originais da base **Rust POC - Acottis** e **Beyond Aion** e colaboradores da comunidade de emulação Aion (`LICENSE`).
