@@ -1,0 +1,182 @@
+[
+  {
+    "binary_sha256": "26dc343465c976c0c0cb81e5fe274811f5cb1ba090fcf7e44f3c7768defbe8e2",
+    "client_profile_id": "client-default-gf50",
+    "finished_at": "2026-12-01T09:11:00.639707200+00:00",
+    "id": "re-9b4e4bd3356d486d8921ca34901b95d7",
+    "json": "{\"id\":\"re-9b4e4bd3356d486d8921ca34901b95d7\",\"client_profile_id\":\"client-default-gf50\",\"binary_path\":\"\\\\\\\\?\\\\D:\\\\GameForge\\\\aionclassic\\\\bin64\\\\Game.dll\",\"binary_sha256\":\"26dc343465c976c0c0cb81e5fe274811f5cb1ba090fcf7e44f3c7768defbe8e2\",\"binary_size\":31753496,\"architecture\":\"x86_64\",\"ghidra_version\":\"12.1.4\",\"packed_detected\":true,\"status\":\"COMPLETED\",\"functions_count\":0,\"symbols_count\":0,\"strings_count\":603,\"opcodes_extracted\":603,\"cache_hit\":false,\"report_path\":\"D:\\\\AION CLASSIC 5.0 - EMULADOR\\\\Ferramentas e Documentos\\\\Aion Emulator Generator - Lost Academy Group\\\\Produto Compilado\\\\runtime\\\\analyses\\\\reverse_engineering\\\\re_Game_dll_26dc343465.md\",\"started_at\":\"2026-12-01T09:11:00.638636300Z\",\"finished_at\":\"2026-12-01T09:11:00.639707200Z\"}",
+    "started_at": "2026-12-01T09:11:00.638636300+00:00",
+    "status": "COMPLETED"
+  },
+  {
+    "binary_sha256": "26dc343465c976c0c0cb81e5fe274811f5cb1ba090fcf7e44f3c7768defbe8e2",
+    "client_profile_id": "client-default-gf50",
+    "finished_at": "2026-12-01T10:35:06.865300300+00:00",
+    "id": "re-495d78ed9c26448f8d9ea16aa8bb8afc",
+    "json": "{\"id\":\"re-495d78ed9c26448f8d9ea16aa8bb8afc\",\"client_profile_id\":\"client-default-gf50\",\"binary_path\":\"\\\\\\\\?\\\\D:\\\\GameForge\\\\aionclassic\\\\bin64\\\\Game.dll\",\"binary_sha256\":\"26dc343465c976c0c0cb81e5fe274811f5cb1ba090fcf7e44f3c7768defbe8e2\",\"binary_size\":31753496,\"architecture\":\"x86_64\",\"ghidra_version\":\"12.1.4\",\"packed_detected\":true,\"status\":\"COMPLETED\",\"functions_count\":0,\"symbols_count\":0,\"strings_count\":603,\"opcodes_extracted\":603,\"cache_hit\":false,\"report_path\":\"D:\\\\AION CLASSIC 5.0 - EMULADOR\\\\Ferramentas e Documentos\\\\Aion Emulator Generator - Lost Academy Group\\\\Produto Compilado\\\\runtime\\\\analyses\\\\reverse_engineering\\\\re_Game_dll_26dc343465.md\",\"started_at\":\"2026-12-01T10:35:06.863765Z\",\"finished_at\":\"2026-12-01T10:35:06.865300300Z\"}",
+    "started_at": "2026-12-01T10:35:06.863765+00:00",
+    "status": "COMPLETED"
+  },
+  {
+    "binary_sha256": "78bca8fb6a0067d52ffd151e3d2987bdaa534f7d7961afee1890fc56c3962224",
+    "client_profile_id": "client-default-gf50",
+    "finished_at": "2026-12-01T10:35:06.939610200+00:00",
+    "id": "re-720f929db0b1449f91c8dd40aac33489",
+    "json": "{\"id\":\"re-720f929db0b1449f91c8dd40aac33489\",\"client_profile_id\":\"client-default-gf50\",\"binary_path\":\"\\\\\\\\?\\\\D:\\\\GameForge\\\\aionclassic\\\\bin64\\\\CrySystem.dll\",\"binary_sha256\":\"78bca8fb6a0067d52ffd151e3d2987bdaa534f7d7961afee1890fc56c3962224\",\"binary_size\":8079136,\"architecture\":\"x86_64\",\"ghidra_version\":\"12.1.4\",\"packed_detected\":true,\"status\":\"COMPLETED\",\"functions_count\":0,\"symbols_count\":0,\"strings_count\":0,\"opcodes_extracted\":0,\"cache_hit\":false,\"report_path\":\"D:\\\\AION CLASSIC 5.0 - EMULADOR\\\\Ferramentas e Documentos\\\\Aion Emulator Generator - Lost Academy Group\\\\Produto Compilado\\\\runtime\\\\analyses\\\\reverse_engineering\\\\re_CrySystem_dll_78bca8fb6a.md\",\"started_at\":\"2026-12-01T10:35:06.939082200Z\",\"finished_at\":\"2026-12-01T10:35:06.939610200Z\"}",
+    "started_at": "2026-12-01T10:35:06.939082200+00:00",
+    "status": "COMPLETED"
+  },
+  {
+    "binary_sha256": "c967552a52992dc6a44e51bf1ce79365add151b7e237e5ddc8ca1fb43858abf8",
+    "client_profile_id": "client-default-gf50",
+    "finished_at": "2026-12-01T10:35:07.114156700+00:00",
+    "id": "re-9ca994e4b51e44beb952ccce30ad8b83",
+    "json": "{\"id\":\"re-9ca994e4b51e44beb952ccce30ad8b83\",\"client_profile_id\":\"client-default-gf50\",\"binary_path\":\"\\\\\\\\?\\\\D:\\\\GameForge\\\\aionclassic\\\\bin64\\\\TextEngine.dll\",\"binary_sha256\":\"c967552a52992dc6a44e51bf1ce79365add151b7e237e5ddc8ca1fb43858abf8\",\"binary_size\":78848,\"architecture\":\"x86_64\",\"ghidra_version\":\"12.1.4\",\"packed_detected\":false,\"status\":\"COMPLETED\",\"functions_count\":0,\"symbols_count\":0,\"strings_count\":0,\"opcodes_extracted\":0,\"cache_hit\":false,\"report_path\":\"D:\\\\AION CLASSIC 5.0 - EMULADOR\\\\Ferramentas e Documentos\\\\Aion Emulator Generator - Lost Academy Group\\\\Produto Compilado\\\\runtime\\\\analyses\\\\reverse_engineering\\\\re_TextEngine_dll_c967552a52.md\",\"started_at\":\"2026-12-01T10:35:07.113363600Z\",\"finished_at\":\"2026-12-01T10:35:07.114156700Z\"}",
+    "started_at": "2026-12-01T10:35:07.113363600+00:00",
+    "status": "COMPLETED"
+  },
+  {
+    "binary_sha256": "26dc343465c976c0c0cb81e5fe274811f5cb1ba090fcf7e44f3c7768defbe8e2",
+    "client_profile_id": "client-default-gf50",
+    "finished_at": "2026-12-01T10:41:41.799748100+00:00",
+    "id": "re-70d3c1e821e641fc8594330da0c93303",
+    "json": "{\"id\":\"re-70d3c1e821e641fc8594330da0c93303\",\"client_profile_id\":\"client-default-gf50\",\"binary_path\":\"\\\\\\\\?\\\\D:\\\\GameForge\\\\aionclassic\\\\bin64\\\\Game.dll\",\"binary_sha256\":\"26dc343465c976c0c0cb81e5fe274811f5cb1ba090fcf7e44f3c7768defbe8e2\",\"binary_size\":31753496,\"architecture\":\"x86_64\",\"ghidra_version\":\"12.1.4\",\"packed_detected\":true,\"status\":\"COMPLETED\",\"functions_count\":0,\"symbols_count\":0,\"strings_count\":603,\"opcodes_extracted\":603,\"cache_hit\":false,\"report_path\":\"D:\\\\AION CLASSIC 5.0 - EMULADOR\\\\Ferramentas e Documentos\\\\Aion Emulator Generator - Lost Academy Group\\\\Produto Compilado\\\\runtime\\\\analyses\\\\reverse_engineering\\\\re_Game_dll_26dc343465.md\",\"started_at\":\"2026-12-01T10:41:41.798614100Z\",\"finished_at\":\"2026-12-01T10:41:41.799748100Z\"}",
+    "started_at": "2026-12-01T10:41:41.798614100+00:00",
+    "status": "COMPLETED"
+  },
+  {
+    "binary_sha256": "78bca8fb6a0067d52ffd151e3d2987bdaa534f7d7961afee1890fc56c3962224",
+    "client_profile_id": "client-default-gf50",
+    "finished_at": "2026-12-01T10:41:41.857597400+00:00",
+    "id": "re-7124390f9b36461a94b4269ba1b8194d",
+    "json": "{\"id\":\"re-7124390f9b36461a94b4269ba1b8194d\",\"client_profile_id\":\"client-default-gf50\",\"binary_path\":\"\\\\\\\\?\\\\D:\\\\GameForge\\\\aionclassic\\\\bin64\\\\CrySystem.dll\",\"binary_sha256\":\"78bca8fb6a0067d52ffd151e3d2987bdaa534f7d7961afee1890fc56c3962224\",\"binary_size\":8079136,\"architecture\":\"x86_64\",\"ghidra_version\":\"12.1.4\",\"packed_detected\":true,\"status\":\"COMPLETED\",\"functions_count\":0,\"symbols_count\":0,\"strings_count\":0,\"opcodes_extracted\":0,\"cache_hit\":false,\"report_path\":\"D:\\\\AION CLASSIC 5.0 - EMULADOR\\\\Ferramentas e Documentos\\\\Aion Emulator Generator - Lost Academy Group\\\\Produto Compilado\\\\runtime\\\\analyses\\\\reverse_engineering\\\\re_CrySystem_dll_78bca8fb6a.md\",\"started_at\":\"2026-12-01T10:41:41.857184600Z\",\"finished_at\":\"2026-12-01T10:41:41.857597400Z\"}",
+    "started_at": "2026-12-01T10:41:41.857184600+00:00",
+    "status": "COMPLETED"
+  },
+  {
+    "binary_sha256": "c967552a52992dc6a44e51bf1ce79365add151b7e237e5ddc8ca1fb43858abf8",
+    "client_profile_id": "client-default-gf50",
+    "finished_at": "2026-12-01T10:41:52.709376600+00:00",
+    "id": "re-3c3c9d3c3b8142f8a5395f4414ba1f19",
+    "json": "{\"id\":\"re-3c3c9d3c3b8142f8a5395f4414ba1f19\",\"client_profile_id\":\"client-default-gf50\",\"binary_path\":\"\\\\\\\\?\\\\D:\\\\GameForge\\\\aionclassic\\\\bin64\\\\TextEngine.dll\",\"binary_sha256\":\"c967552a52992dc6a44e51bf1ce79365add151b7e237e5ddc8ca1fb43858abf8\",\"binary_size\":78848,\"architecture\":\"x86_64\",\"ghidra_version\":\"12.1.4\",\"packed_detected\":false,\"status\":\"COMPLETED\",\"functions_count\":0,\"symbols_count\":0,\"strings_count\":0,\"opcodes_extracted\":0,\"cache_hit\":false,\"report_path\":\"D:\\\\AION CLASSIC 5.0 - EMULADOR\\\\Ferramentas e Documentos\\\\Aion Emulator Generator - Lost Academy Group\\\\Produto Compilado\\\\runtime\\\\analyses\\\\reverse_engineering\\\\re_TextEngine_dll_c967552a52.md\",\"started_at\":\"2026-12-01T10:41:52.708923500Z\",\"finished_at\":\"2026-12-01T10:41:52.709376600Z\"}",
+    "started_at": "2026-12-01T10:41:52.708923500+00:00",
+    "status": "COMPLETED"
+  },
+  {
+    "binary_sha256": "c967552a52992dc6a44e51bf1ce79365add151b7e237e5ddc8ca1fb43858abf8",
+    "client_profile_id": "client-default-gf50",
+    "finished_at": "2026-12-01T10:46:41.525111400+00:00",
+    "id": "re-0352549a6b124c75bdd9a79ef6424377",
+    "json": "{\"id\":\"re-0352549a6b124c75bdd9a79ef6424377\",\"client_profile_id\":\"client-default-gf50\",\"binary_path\":\"\\\\\\\\?\\\\D:\\\\GameForge\\\\aionclassic\\\\bin64\\\\TextEngine.dll\",\"binary_sha256\":\"c967552a52992dc6a44e51bf1ce79365add151b7e237e5ddc8ca1fb43858abf8\",\"binary_size\":78848,\"architecture\":\"x86_64\",\"ghidra_version\":\"12.1.4\",\"packed_detected\":false,\"status\":\"COMPLETED\",\"functions_count\":0,\"symbols_count\":0,\"strings_count\":0,\"opcodes_extracted\":0,\"cache_hit\":false,\"report_path\":\"D:\\\\AION CLASSIC 5.0 - EMULADOR\\\\Ferramentas e Documentos\\\\Aion Emulator Generator - Lost Academy Group\\\\Produto Compilado\\\\runtime\\\\analyses\\\\reverse_engineering\\\\re_TextEngine_dll_c967552a52.md\",\"started_at\":\"2026-12-01T10:46:41.522295700Z\",\"finished_at\":\"2026-12-01T10:46:41.525111400Z\"}",
+    "started_at": "2026-12-01T10:46:41.522295700+00:00",
+    "status": "COMPLETED"
+  },
+  {
+    "binary_sha256": "c967552a52992dc6a44e51bf1ce79365add151b7e237e5ddc8ca1fb43858abf8",
+    "client_profile_id": "client-default-gf50",
+    "finished_at": "2026-12-01T10:51:04.335878+00:00",
+    "id": "re-a1efbb6b65884e8e9ff9960945600d99",
+    "json": "{\"id\":\"re-a1efbb6b65884e8e9ff9960945600d99\",\"client_profile_id\":\"client-default-gf50\",\"binary_path\":\"\\\\\\\\?\\\\D:\\\\GameForge\\\\aionclassic\\\\bin64\\\\TextEngine.dll\",\"binary_sha256\":\"c967552a52992dc6a44e51bf1ce79365add151b7e237e5ddc8ca1fb43858abf8\",\"binary_size\":78848,\"architecture\":\"x86_64\",\"ghidra_version\":\"12.1.4\",\"packed_detected\":false,\"status\":\"COMPLETED\",\"functions_count\":240,\"symbols_count\":1462,\"strings_count\":78,\"opcodes_extracted\":0,\"cache_hit\":false,\"report_path\":\"D:\\\\AION CLASSIC 5.0 - EMULADOR\\\\Ferramentas e Documentos\\\\Aion Emulator Generator - Lost Academy Group\\\\Produto Compilado\\\\runtime\\\\analyses\\\\reverse_engineering\\\\re_TextEngine_dll_c967552a52.md\",\"started_at\":\"2026-12-01T10:51:04.334134200Z\",\"finished_at\":\"2026-12-01T10:51:04.335878Z\"}",
+    "started_at": "2026-12-01T10:51:04.334134200+00:00",
+    "status": "COMPLETED"
+  },
+  {
+    "binary_sha256": "45cffb70e2733c01c47d9d6b7c8a93fef125aaf26a42dedae2dd2d10473b8c59",
+    "client_profile_id": "classic-50-eu",
+    "finished_at": "2026-12-01T13:42:45.030714500+00:00",
+    "id": "re-439827419b40400dbb3260b48cbe7876",
+    "json": "{\"id\":\"re-439827419b40400dbb3260b48cbe7876\",\"client_profile_id\":\"classic-50-eu\",\"binary_path\":\"\\\\\\\\?\\\\D:\\\\GameForge\\\\aionclassic\\\\bin64\\\\CryScriptSystem.dll\",\"binary_sha256\":\"45cffb70e2733c01c47d9d6b7c8a93fef125aaf26a42dedae2dd2d10473b8c59\",\"binary_size\":190464,\"architecture\":\"x86_64\",\"ghidra_version\":\"12.1.4\",\"packed_detected\":false,\"status\":\"COMPLETED\",\"functions_count\":787,\"symbols_count\":6771,\"strings_count\":493,\"opcodes_extracted\":0,\"cache_hit\":false,\"report_path\":\"D:\\\\AION CLASSIC 5.0 - EMULADOR\\\\Ferramentas e Documentos\\\\Aion Emulator Generator - Lost Academy Group\\\\Produto Compilado\\\\runtime\\\\analyses\\\\reverse_engineering\\\\re_CryScriptSystem_dll_45cffb70e2.md\",\"started_at\":\"2026-12-01T13:42:45.022253600Z\",\"finished_at\":\"2026-12-01T13:42:45.030714500Z\"}",
+    "started_at": "2026-12-01T13:42:45.022253600+00:00",
+    "status": "COMPLETED"
+  },
+  {
+    "binary_sha256": "9af110b159a17f3fcd1430b5078f83ee70aacefdba8f176ff3c9c382639029fa",
+    "client_profile_id": "classic-50-eu",
+    "finished_at": "2026-12-01T13:47:26.726693600+00:00",
+    "id": "re-4e1eeeac86dd4bafbc852586c3f81726",
+    "json": "{\"id\":\"re-4e1eeeac86dd4bafbc852586c3f81726\",\"client_profile_id\":\"classic-50-eu\",\"binary_path\":\"\\\\\\\\?\\\\D:\\\\GameForge\\\\aionclassic\\\\bin64\\\\ScriptDLL64.dll\",\"binary_sha256\":\"9af110b159a17f3fcd1430b5078f83ee70aacefdba8f176ff3c9c382639029fa\",\"binary_size\":21736960,\"architecture\":\"x86_64\",\"ghidra_version\":\"12.1.4\",\"packed_detected\":false,\"status\":\"COMPLETED\",\"functions_count\":0,\"symbols_count\":0,\"strings_count\":0,\"opcodes_extracted\":0,\"cache_hit\":false,\"report_path\":\"D:\\\\AION CLASSIC 5.0 - EMULADOR\\\\Ferramentas e Documentos\\\\Aion Emulator Generator - Lost Academy Group\\\\Produto Compilado\\\\runtime\\\\analyses\\\\reverse_engineering\\\\re_ScriptDLL64_dll_9af110b159.md\",\"started_at\":\"2026-12-01T13:47:26.725821300Z\",\"finished_at\":\"2026-12-01T13:47:26.726693600Z\"}",
+    "started_at": "2026-12-01T13:47:26.725821300+00:00",
+    "status": "COMPLETED"
+  },
+  {
+    "binary_sha256": "a65807f4160c029900363a84b6ca1ec600251040f5afd38ce3adea592272cf22",
+    "client_profile_id": "classic-50-eu",
+    "finished_at": "2026-12-01T13:48:59.289092300+00:00",
+    "id": "re-4e788051beb04d2e82db7a6822ed644e",
+    "json": "{\"id\":\"re-4e788051beb04d2e82db7a6822ed644e\",\"client_profile_id\":\"classic-50-eu\",\"binary_path\":\"\\\\\\\\?\\\\D:\\\\GameForge\\\\aionclassic\\\\bin64\\\\CryEntitySystem.dll\",\"binary_sha256\":\"a65807f4160c029900363a84b6ca1ec600251040f5afd38ce3adea592272cf22\",\"binary_size\":462336,\"architecture\":\"x86_64\",\"ghidra_version\":\"12.1.4\",\"packed_detected\":false,\"status\":\"COMPLETED\",\"functions_count\":1269,\"symbols_count\":11588,\"strings_count\":541,\"opcodes_extracted\":0,\"cache_hit\":false,\"report_path\":\"D:\\\\AION CLASSIC 5.0 - EMULADOR\\\\Ferramentas e Documentos\\\\Aion Emulator Generator - Lost Academy Group\\\\Produto Compilado\\\\runtime\\\\analyses\\\\reverse_engineering\\\\re_CryEntitySystem_dll_a65807f416.md\",\"started_at\":\"2026-12-01T13:48:59.284826500Z\",\"finished_at\":\"2026-12-01T13:48:59.289092300Z\"}",
+    "started_at": "2026-12-01T13:48:59.284826500+00:00",
+    "status": "COMPLETED"
+  },
+  {
+    "binary_sha256": "696fec26b8571e6f30aa950dc4907d703decbd8404136dc1f499259fd68f00d2",
+    "client_profile_id": "classic-50-eu",
+    "finished_at": "2026-12-01T13:51:10.273724700+00:00",
+    "id": "re-a8406c7932f1443b954f05f13dbc5f3f",
+    "json": "{\"id\":\"re-a8406c7932f1443b954f05f13dbc5f3f\",\"client_profile_id\":\"classic-50-eu\",\"binary_path\":\"\\\\\\\\?\\\\D:\\\\GameForge\\\\aionclassic\\\\bin64\\\\CryMovie.dll\",\"binary_sha256\":\"696fec26b8571e6f30aa950dc4907d703decbd8404136dc1f499259fd68f00d2\",\"binary_size\":817664,\"architecture\":\"x86_64\",\"ghidra_version\":\"12.1.4\",\"packed_detected\":false,\"status\":\"COMPLETED\",\"functions_count\":2145,\"symbols_count\":18262,\"strings_count\":1044,\"opcodes_extracted\":0,\"cache_hit\":false,\"report_path\":\"D:\\\\AION CLASSIC 5.0 - EMULADOR\\\\Ferramentas e Documentos\\\\Aion Emulator Generator - Lost Academy Group\\\\Produto Compilado\\\\runtime\\\\analyses\\\\reverse_engineering\\\\re_CryMovie_dll_696fec26b8.md\",\"started_at\":\"2026-12-01T13:51:10.266711500Z\",\"finished_at\":\"2026-12-01T13:51:10.273724700Z\"}",
+    "started_at": "2026-12-01T13:51:10.266711500+00:00",
+    "status": "COMPLETED"
+  },
+  {
+    "binary_sha256": "d13cdab19395923afe9ea6207cea381f8b3a37fc73c9e3af664d57f8461adddb",
+    "client_profile_id": "classic-50-eu",
+    "finished_at": "2026-12-01T13:51:10.334259300+00:00",
+    "id": "re-58ec2996fe5048dfb631ab47e0e45975",
+    "json": "{\"id\":\"re-58ec2996fe5048dfb631ab47e0e45975\",\"client_profile_id\":\"classic-50-eu\",\"binary_path\":\"\\\\\\\\?\\\\D:\\\\GameForge\\\\aionclassic\\\\bin64\\\\Cry3DEngine.dll\",\"binary_sha256\":\"d13cdab19395923afe9ea6207cea381f8b3a37fc73c9e3af664d57f8461adddb\",\"binary_size\":2436096,\"architecture\":\"x86_64\",\"ghidra_version\":\"12.1.4\",\"packed_detected\":false,\"status\":\"COMPLETED\",\"functions_count\":0,\"symbols_count\":0,\"strings_count\":0,\"opcodes_extracted\":0,\"cache_hit\":false,\"report_path\":\"D:\\\\AION CLASSIC 5.0 - EMULADOR\\\\Ferramentas e Documentos\\\\Aion Emulator Generator - Lost Academy Group\\\\Produto Compilado\\\\runtime\\\\analyses\\\\reverse_engineering\\\\re_Cry3DEngine_dll_d13cdab193.md\",\"started_at\":\"2026-12-01T13:51:10.333733900Z\",\"finished_at\":\"2026-12-01T13:51:10.334259300Z\"}",
+    "started_at": "2026-12-01T13:51:10.333733900+00:00",
+    "status": "COMPLETED"
+  },
+  {
+    "binary_sha256": "e53062aa39caedf01297dfb67f87980288186f8601ac65aee4a6a513d8f934d0",
+    "client_profile_id": "classic-50-eu",
+    "finished_at": "2026-12-01T13:52:51.211523200+00:00",
+    "id": "re-3da977f054bd43929517626859c316df",
+    "json": "{\"id\":\"re-3da977f054bd43929517626859c316df\",\"client_profile_id\":\"classic-50-eu\",\"binary_path\":\"\\\\\\\\?\\\\D:\\\\GameForge\\\\aionclassic\\\\bin64\\\\CryPhysics.dll\",\"binary_sha256\":\"e53062aa39caedf01297dfb67f87980288186f8601ac65aee4a6a513d8f934d0\",\"binary_size\":1321984,\"architecture\":\"x86_64\",\"ghidra_version\":\"12.1.4\",\"packed_detected\":false,\"status\":\"COMPLETED\",\"functions_count\":1036,\"symbols_count\":15768,\"strings_count\":245,\"opcodes_extracted\":0,\"cache_hit\":false,\"report_path\":\"D:\\\\AION CLASSIC 5.0 - EMULADOR\\\\Ferramentas e Documentos\\\\Aion Emulator Generator - Lost Academy Group\\\\Produto Compilado\\\\runtime\\\\analyses\\\\reverse_engineering\\\\re_CryPhysics_dll_e53062aa39.md\",\"started_at\":\"2026-12-01T13:52:51.205846Z\",\"finished_at\":\"2026-12-01T13:52:51.211523200Z\"}",
+    "started_at": "2026-12-01T13:52:51.205846+00:00",
+    "status": "COMPLETED"
+  },
+  {
+    "binary_sha256": "26dc343465c976c0c0cb81e5fe274811f5cb1ba090fcf7e44f3c7768defbe8e2",
+    "client_profile_id": "client-default-gf50",
+    "finished_at": "2026-12-01T16:46:06.629402600+00:00",
+    "id": "re-57354e7251ff4792ba26d3b768ba26da",
+    "json": "{\"id\":\"re-57354e7251ff4792ba26d3b768ba26da\",\"client_profile_id\":\"client-default-gf50\",\"binary_path\":\"\\\\\\\\?\\\\D:\\\\GameForge\\\\aionclassic\\\\bin64\\\\Game.dll\",\"binary_sha256\":\"26dc343465c976c0c0cb81e5fe274811f5cb1ba090fcf7e44f3c7768defbe8e2\",\"binary_size\":31753496,\"architecture\":\"x86_64\",\"ghidra_version\":\"12.1.4\",\"packed_detected\":true,\"status\":\"COMPLETED\",\"functions_count\":0,\"symbols_count\":0,\"strings_count\":603,\"opcodes_extracted\":603,\"cache_hit\":false,\"report_path\":\"D:\\\\AION CLASSIC 5.0 - EMULADOR\\\\Ferramentas e Documentos\\\\Aion Emulator Generator - Lost Academy Group\\\\Produto Compilado\\\\runtime\\\\analyses\\\\reverse_engineering\\\\re_Game_dll_26dc343465.md\",\"started_at\":\"2026-12-01T16:46:06.628284900Z\",\"finished_at\":\"2026-12-01T16:46:06.629402600Z\"}",
+    "started_at": "2026-12-01T16:46:06.628284900+00:00",
+    "status": "COMPLETED"
+  },
+  {
+    "binary_sha256": "78bca8fb6a0067d52ffd151e3d2987bdaa534f7d7961afee1890fc56c3962224",
+    "client_profile_id": "client-default-gf50",
+    "finished_at": "2026-12-01T16:46:06.689376900+00:00",
+    "id": "re-13bc55f1e64a4ed5a43b5ed35d056c3d",
+    "json": "{\"id\":\"re-13bc55f1e64a4ed5a43b5ed35d056c3d\",\"client_profile_id\":\"client-default-gf50\",\"binary_path\":\"\\\\\\\\?\\\\D:\\\\GameForge\\\\aionclassic\\\\bin64\\\\CrySystem.dll\",\"binary_sha256\":\"78bca8fb6a0067d52ffd151e3d2987bdaa534f7d7961afee1890fc56c3962224\",\"binary_size\":8079136,\"architecture\":\"x86_64\",\"ghidra_version\":\"12.1.4\",\"packed_detected\":true,\"status\":\"COMPLETED\",\"functions_count\":0,\"symbols_count\":0,\"strings_count\":0,\"opcodes_extracted\":0,\"cache_hit\":false,\"report_path\":\"D:\\\\AION CLASSIC 5.0 - EMULADOR\\\\Ferramentas e Documentos\\\\Aion Emulator Generator - Lost Academy Group\\\\Produto Compilado\\\\runtime\\\\analyses\\\\reverse_engineering\\\\re_CrySystem_dll_78bca8fb6a.md\",\"started_at\":\"2026-12-01T16:46:06.688853Z\",\"finished_at\":\"2026-12-01T16:46:06.689376900Z\"}",
+    "started_at": "2026-12-01T16:46:06.688853+00:00",
+    "status": "COMPLETED"
+  },
+  {
+    "binary_sha256": "c967552a52992dc6a44e51bf1ce79365add151b7e237e5ddc8ca1fb43858abf8",
+    "client_profile_id": "client-default-gf50",
+    "finished_at": "2026-12-01T16:46:30.914785900+00:00",
+    "id": "re-f94f99e004264dd18583d9179e9c5b89",
+    "json": "{\"id\":\"re-f94f99e004264dd18583d9179e9c5b89\",\"client_profile_id\":\"client-default-gf50\",\"binary_path\":\"\\\\\\\\?\\\\D:\\\\GameForge\\\\aionclassic\\\\bin64\\\\TextEngine.dll\",\"binary_sha256\":\"c967552a52992dc6a44e51bf1ce79365add151b7e237e5ddc8ca1fb43858abf8\",\"binary_size\":78848,\"architecture\":\"x86_64\",\"ghidra_version\":\"12.1.4\",\"packed_detected\":false,\"status\":\"COMPLETED\",\"functions_count\":240,\"symbols_count\":1462,\"strings_count\":78,\"opcodes_extracted\":0,\"cache_hit\":false,\"report_path\":\"D:\\\\AION CLASSIC 5.0 - EMULADOR\\\\Ferramentas e Documentos\\\\Aion Emulator Generator - Lost Academy Group\\\\Produto Compilado\\\\runtime\\\\analyses\\\\reverse_engineering\\\\re_TextEngine_dll_c967552a52.md\",\"started_at\":\"2026-12-01T16:46:30.913190400Z\",\"finished_at\":\"2026-12-01T16:46:30.914785900Z\"}",
+    "started_at": "2026-12-01T16:46:30.913190400+00:00",
+    "status": "COMPLETED"
+  },
+  {
+    "binary_sha256": "26dc343465c976c0c0cb81e5fe274811f5cb1ba090fcf7e44f3c7768defbe8e2",
+    "client_profile_id": "client-default-gf50",
+    "finished_at": "2026-12-01T22:53:30.840400400+00:00",
+    "id": "re-7545088696214bd2b150b3bc594ae13b",
+    "json": "{\"id\":\"re-7545088696214bd2b150b3bc594ae13b\",\"client_profile_id\":\"client-default-gf50\",\"binary_path\":\"\\\\\\\\?\\\\D:\\\\GameForge\\\\aionclassic\\\\bin64\\\\Game.dll\",\"binary_sha256\":\"26dc343465c976c0c0cb81e5fe274811f5cb1ba090fcf7e44f3c7768defbe8e2\",\"binary_size\":31753496,\"architecture\":\"x86_64\",\"ghidra_version\":\"12.1.4\",\"packed_detected\":true,\"status\":\"COMPLETED\",\"functions_count\":0,\"symbols_count\":0,\"strings_count\":603,\"opcodes_extracted\":603,\"cache_hit\":false,\"report_path\":\"D:\\\\AION CLASSIC 5.0 - EMULADOR\\\\Ferramentas e Documentos\\\\Aion Emulator Generator - Lost Academy Group\\\\Produto Compilado\\\\runtime\\\\analyses\\\\reverse_engineering\\\\re_Game_dll_26dc343465.md\",\"started_at\":\"2026-12-01T22:53:30.839356500Z\",\"finished_at\":\"2026-12-01T22:53:30.840400400Z\"}",
+    "started_at": "2026-12-01T22:53:30.839356500+00:00",
+    "status": "COMPLETED"
+  },
+  {
+    "binary_sha256": "78bca8fb6a0067d52ffd151e3d2987bdaa534f7d7961afee1890fc56c3962224",
+    "client_profile_id": "client-default-gf50",
+    "finished_at": "2026-12-01T22:53:37.973460900+00:00",
+    "id": "re-234fee50b7be498da3d7393577ed7dc7",
+    "json": "{\"id\":\"re-234fee50b7be498da3d7393577ed7dc7\",\"client_profile_id\":\"client-default-gf50\",\"binary_path\":\"\\\\\\\\?\\\\D:\\\\GameForge\\\\aionclassic\\\\bin64\\\\CrySystem.dll\",\"binary_sha256\":\"78bca8fb6a0067d52ffd151e3d2987bdaa534f7d7961afee1890fc56c3962224\",\"binary_size\":8079136,\"architecture\":\"x86_64\",\"ghidra_version\":\"12.1.4\",\"packed_detected\":true,\"status\":\"COMPLETED\",\"functions_count\":0,\"symbols_count\":0,\"strings_count\":0,\"opcodes_extracted\":0,\"cache_hit\":false,\"report_path\":\"D:\\\\AION CLASSIC 5.0 - EMULADOR\\\\Ferramentas e Documentos\\\\Aion Emulator Generator - Lost Academy Group\\\\Produto Compilado\\\\runtime\\\\analyses\\\\reverse_engineering\\\\re_CrySystem_dll_78bca8fb6a.md\",\"started_at\":\"2026-12-01T22:53:37.973013100Z\",\"finished_at\":\"2026-12-01T22:53:37.973460900Z\"}",
+    "started_at": "2026-12-01T22:53:37.973013100+00:00",
+    "status": "COMPLETED"
+  }
+]

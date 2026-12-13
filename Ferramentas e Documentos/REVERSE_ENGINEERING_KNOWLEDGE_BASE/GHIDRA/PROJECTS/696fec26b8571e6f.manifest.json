@@ -1,0 +1,80 @@
+{
+  "backup": {
+    "bytes": 4048558,
+    "path": "Ferramentas e Documentos/Aion Emulator Generator - Lost Academy Group/Produto Compilado/runtime/backups/re_knowledge/ghidra/696fec26b8571e6f_a541b95b80b9.zip",
+    "sha256": "efc8acf9c30922e40d460c9c807f7a4c86576f8d5d01f7228bb568bd93c3e98b"
+  },
+  "binary_sha256": "696fec26b8571e6f30aa950dc4907d703decbd8404136dc1f499259fd68f00d2",
+  "export_path": "Ferramentas e Documentos/REVERSE_ENGINEERING_KNOWLEDGE_BASE/GHIDRA/EXPORTS/696fec26b8571e6f30aa950dc4907d703decbd8404136dc1f499259fd68f00d2.json",
+  "export_sha256": "bb060f558794423b8032bed3ba1fc77670a0e2ec45b771de5e7b7a00d5e7ea9f",
+  "file_manifest": [
+    {
+      "path": "aion_696fec26b857.gpr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "aion_696fec26b857.rep/idata/00/00000000.prp",
+      "sha256": "350b227492581dabc93c60baab5bee9f50075a0cc13e1a3586306482ed84248f",
+      "size": 500
+    },
+    {
+      "path": "aion_696fec26b857.rep/idata/00/~00000000.db/db.1.gbf",
+      "sha256": "8d90e753def863e5cc282270dca4684a75e07cafe55c6254d0021c0e4810f5a4",
+      "size": 15106048
+    },
+    {
+      "path": "aion_696fec26b857.rep/idata/~index.bak",
+      "sha256": "afed071b228a87fbbb18d8bf39667792d6912c1d1ad2ea2f4f41dac320db8b2f",
+      "size": 63
+    },
+    {
+      "path": "aion_696fec26b857.rep/idata/~index.dat",
+      "sha256": "84d1f4ded0f84da80225c397644d11780a8b08dbbd13f91b902fff79c897aee1",
+      "size": 114
+    },
+    {
+      "path": "aion_696fec26b857.rep/idata/~journal.bak",
+      "sha256": "55aa3f6ab27204b17aa82ba50761bccaf905366b6a5973e55f2821ea1dce3c5c",
+      "size": 76
+    },
+    {
+      "path": "aion_696fec26b857.rep/project.prp",
+      "sha256": "62dd755f443a7882ca41e30a08d2f87dcc101560fc74ddff68e544abda3ff642",
+      "size": 163
+    },
+    {
+      "path": "aion_696fec26b857.rep/user/~index.dat",
+      "sha256": "afed071b228a87fbbb18d8bf39667792d6912c1d1ad2ea2f4f41dac320db8b2f",
+      "size": 63
+    },
+    {
+      "path": "aion_696fec26b857.rep/versioned/~index.bak",
+      "sha256": "afed071b228a87fbbb18d8bf39667792d6912c1d1ad2ea2f4f41dac320db8b2f",
+      "size": 63
+    },
+    {
+      "path": "aion_696fec26b857.rep/versioned/~index.dat",
+      "sha256": "afed071b228a87fbbb18d8bf39667792d6912c1d1ad2ea2f4f41dac320db8b2f",
+      "size": 63
+    },
+    {
+      "path": "ghidra_export.json",
+      "sha256": "bb060f558794423b8032bed3ba1fc77670a0e2ec45b771de5e7b7a00d5e7ea9f",
+      "size": 658152
+    }
+  ],
+  "ghidra_version": "12.1.4",
+  "limitations": [
+    "Projeto original fica no runtime ignorado pelo Git.",
+    "O export é limitado ao script existente e não substitui o banco original."
+  ],
+  "program_name": "CryMovie.dll",
+  "project_bytes": 15765305,
+  "project_directory": "Ferramentas e Documentos/Aion Emulator Generator - Lost Academy Group/Produto Compilado/runtime/ghidra_projects/696fec26b8571e6f",
+  "project_file": "Ferramentas e Documentos/Aion Emulator Generator - Lost Academy Group/Produto Compilado/runtime/ghidra_projects/696fec26b8571e6f/aion_696fec26b857.gpr",
+  "project_files": 11,
+  "project_id": "696fec26b8571e6f",
+  "project_tree_sha256": "a541b95b80b9a5ff30f7cc1db42ba1e0c8a6e5e27a2a8bb626b345372ec31a6c",
+  "state": "PARTIAL"
+}

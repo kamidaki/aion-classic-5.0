@@ -1,0 +1,334 @@
+{
+  "address": "180001000",
+  "binary_sha256": "45cffb70e2733c01c47d9d6b7c8a93fef125aaf26a42dedae2dd2d10473b8c59",
+  "evidence_path": "Ferramentas e Documentos/REVERSE_ENGINEERING_KNOWLEDGE_BASE/REA/EVIDENCE/ghidra_45cffb70e2733c01_180001000_46d3ed35d993.json",
+  "incoming_truncated": false,
+  "items": [
+    {
+      "from": "180000144",
+      "to": "180001000",
+      "type": "DATA"
+    },
+    {
+      "from": "18000022c",
+      "to": "180001000",
+      "type": "DATA"
+    },
+    {
+      "from": "18002e000",
+      "to": "180001000",
+      "type": "DATA"
+    },
+    {
+      "from": "180001004",
+      "to": "180024500",
+      "type": "DATA"
+    },
+    {
+      "from": "18000100b",
+      "to": "180024010",
+      "type": "READ"
+    },
+    {
+      "from": "18000100b",
+      "to": "EXTERNAL:00000003",
+      "type": "COMPUTED_CALL"
+    },
+    {
+      "from": "180001011",
+      "to": "18002d018",
+      "type": "WRITE"
+    },
+    {
+      "from": "18000101b",
+      "to": "180001123",
+      "type": "CONDITIONAL_JUMP"
+    },
+    {
+      "from": "180001021",
+      "to": "180024510",
+      "type": "DATA"
+    },
+    {
+      "from": "18000102b",
+      "to": "180024008",
+      "type": "READ"
+    },
+    {
+      "from": "18000102b",
+      "to": "EXTERNAL:00000002",
+      "type": "COMPUTED_CALL"
+    },
+    {
+      "from": "180001031",
+      "to": "18002d018",
+      "type": "READ"
+    },
+    {
+      "from": "180001038",
+      "to": "180024520",
+      "type": "DATA"
+    },
+    {
+      "from": "18000103f",
+      "to": "18002d020",
+      "type": "WRITE"
+    },
+    {
+      "from": "180001046",
+      "to": "180024008",
+      "type": "READ"
+    },
+    {
+      "from": "180001046",
+      "to": "EXTERNAL:00000002",
+      "type": "COMPUTED_CALL"
+    },
+    {
+      "from": "18000104c",
+      "to": "18002d018",
+      "type": "READ"
+    },
+    {
+      "from": "180001053",
+      "to": "180024530",
+      "type": "DATA"
+    },
+    {
+      "from": "18000105a",
+      "to": "18002d028",
+      "type": "WRITE"
+    },
+    {
+      "from": "180001061",
+      "to": "180024008",
+      "type": "READ"
+    },
+    {
+      "from": "180001061",
+      "to": "EXTERNAL:00000002",
+      "type": "COMPUTED_CALL"
+    },
+    {
+      "from": "180001067",
+      "to": "18002d018",
+      "type": "READ"
+    },
+    {
+      "from": "18000106e",
+      "to": "180024540",
+      "type": "DATA"
+    },
+    {
+      "from": "180001075",
+      "to": "18002d030",
+      "type": "WRITE"
+    },
+    {
+      "from": "18000107c",
+      "to": "180024008",
+      "type": "READ"
+    },
+    {
+      "from": "18000107c",
+      "to": "EXTERNAL:00000002",
+      "type": "COMPUTED_CALL"
+    },
+    {
+      "from": "180001082",
+      "to": "18002d018",
+      "type": "READ"
+    },
+    {
+      "from": "180001089",
+      "to": "180024550",
+      "type": "DATA"
+    },
+    {
+      "from": "180001090",
+      "to": "18002d038",
+      "type": "WRITE"
+    },
+    {
+      "from": "180001097",
+      "to": "180024008",
+      "type": "READ"
+    },
+    {
+      "from": "180001097",
+      "to": "EXTERNAL:00000002",
+      "type": "COMPUTED_CALL"
+    },
+    {
+      "from": "18000109d",
+      "to": "18002d018",
+      "type": "READ"
+    },
+    {
+      "from": "1800010a4",
+      "to": "180024558",
+      "type": "DATA"
+    },
+    {
+      "from": "1800010ab",
+      "to": "18002d040",
+      "type": "WRITE"
+    },
+    {
+      "from": "1800010b2",
+      "to": "180024008",
+      "type": "READ"
+    },
+    {
+      "from": "1800010b2",
+      "to": "EXTERNAL:00000002",
+      "type": "COMPUTED_CALL"
+    },
+    {
+      "from": "1800010b8",
+      "to": "18002d018",
+      "type": "READ"
+    },
+    {
+      "from": "1800010bf",
+      "to": "18002d048",
+      "type": "WRITE"
+    },
+    {
+      "from": "1800010c9",
+      "to": "180001123",
+      "type": "CONDITIONAL_JUMP"
+    },
+    {
+      "from": "1800010cb",
+      "to": "18002d020",
+      "type": "READ"
+    },
+    {
+      "from": "1800010d3",
+      "to": "180001123",
+      "type": "CONDITIONAL_JUMP"
+    },
+    {
+      "from": "1800010d5",
+      "to": "18002d028",
+      "type": "READ"
+    },
+    {
+      "from": "1800010dd",
+      "to": "180001123",
+      "type": "CONDITIONAL_JUMP"
+    },
+    {
+      "from": "1800010df",
+      "to": "18002d038",
+      "type": "READ"
+    },
+    {
+      "from": "1800010e7",
+      "to": "180001123",
+      "type": "CONDITIONAL_JUMP"
+    },
+    {
+      "from": "1800010e9",
+      "to": "18002d030",
+      "type": "READ"
+    },
+    {
+      "from": "1800010f1",
+      "to": "180001123",
+      "type": "CONDITIONAL_JUMP"
+    },
+    {
+      "from": "1800010f3",
+      "to": "18002d040",
+      "type": "READ"
+    },
+    {
+      "from": "1800010fb",
+      "to": "180001123",
+      "type": "CONDITIONAL_JUMP"
+    },
+    {
+      "from": "180001100",
+      "to": "180001123",
+      "type": "CONDITIONAL_JUMP"
+    },
+    {
+      "from": "180001102",
+      "to": "180024000",
+      "type": "READ"
+    },
+    {
+      "from": "180001102",
+      "to": "EXTERNAL:00000001",
+      "type": "COMPUTED_CALL"
+    },
+    {
+      "from": "180001108",
+      "to": "180023400",
+      "type": "DATA"
+    },
+    {
+      "from": "18000110f",
+      "to": "18002d018",
+      "type": "WRITE"
+    },
+    {
+      "from": "18000111e",
+      "to": "180022010",
+      "type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "from": "180001126",
+      "to": "180024568",
+      "type": "DATA"
+    },
+    {
+      "from": "18000112d",
+      "to": "180024578",
+      "type": "DATA"
+    },
+    {
+      "from": "180001136",
+      "to": "1800240f0",
+      "type": "READ"
+    },
+    {
+      "from": "180001136",
+      "to": "EXTERNAL:0000001c",
+      "type": "COMPUTED_CALL"
+    },
+    {
+      "from": "18000113c",
+      "to": "18002d018",
+      "type": "READ"
+    },
+    {
+      "from": "180001146",
+      "to": "18000114e",
+      "type": "CONDITIONAL_JUMP"
+    },
+    {
+      "from": "180001148",
+      "to": "180024000",
+      "type": "READ"
+    },
+    {
+      "from": "180001148",
+      "to": "EXTERNAL:00000001",
+      "type": "COMPUTED_CALL"
+    },
+    {
+      "from": "180001153",
+      "to": "180024258",
+      "type": "READ"
+    },
+    {
+      "from": "180001153",
+      "to": "EXTERNAL:0000002c",
+      "type": "COMPUTED_CALL_TERMINATOR"
+    }
+  ],
+  "outgoing_truncated": false
+}

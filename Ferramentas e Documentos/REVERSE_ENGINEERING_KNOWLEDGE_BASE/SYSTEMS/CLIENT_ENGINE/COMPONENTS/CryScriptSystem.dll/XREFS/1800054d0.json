@@ -1,0 +1,294 @@
+{
+  "address": "1800054d0",
+  "binary_sha256": "45cffb70e2733c01c47d9d6b7c8a93fef125aaf26a42dedae2dd2d10473b8c59",
+  "covered": [
+    "incoming_references",
+    "outgoing_references",
+    "pseudocode"
+  ],
+  "evidence_path": "Ferramentas e Documentos/REVERSE_ENGINEERING_KNOWLEDGE_BASE/REA/EVIDENCE/ghidra_45cffb70e2733c01_1800054d0_7166104f2fdf_a28f90ad.json",
+  "incoming_truncated": false,
+  "items": [
+    {
+      "from": "18002bcd8",
+      "to": "1800054d0",
+      "type": "DATA"
+    },
+    {
+      "from": "18002e5d0",
+      "to": "1800054d0",
+      "type": "DATA"
+    },
+    {
+      "from": "180028f08",
+      "to": "1800054d0",
+      "type": "DATA"
+    },
+    {
+      "from": "180028f40",
+      "to": "1800054d0",
+      "type": "DATA"
+    },
+    {
+      "from": "180028f50",
+      "to": "1800054d0",
+      "type": "DATA"
+    },
+    {
+      "from": "Entry Point",
+      "to": "1800054d0",
+      "type": "EXTERNAL"
+    },
+    {
+      "from": "1800054d6",
+      "to": "Stack[0x10]",
+      "type": "WRITE"
+    },
+    {
+      "from": "1800054de",
+      "to": "Stack[0x18]",
+      "type": "WRITE"
+    },
+    {
+      "from": "1800054e3",
+      "to": "Stack[-0x10]",
+      "type": "WRITE"
+    },
+    {
+      "from": "1800054ec",
+      "to": "18002d1e0",
+      "type": "WRITE"
+    },
+    {
+      "from": "1800054f8",
+      "to": "Stack[-0x18]",
+      "type": "WRITE"
+    },
+    {
+      "from": "180005500",
+      "to": "180001160",
+      "type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "from": "18000550d",
+      "to": "1800055e8",
+      "type": "CONDITIONAL_JUMP"
+    },
+    {
+      "from": "180005513",
+      "to": "180025140",
+      "type": "DATA"
+    },
+    {
+      "from": "18000551a",
+      "to": "Stack[0x8]",
+      "type": "WRITE"
+    },
+    {
+      "from": "18000551f",
+      "to": "180025140",
+      "type": "DATA"
+    },
+    {
+      "from": "180005536",
+      "to": "180001230",
+      "type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "from": "180005547",
+      "to": "180009d60",
+      "type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "from": "180005577",
+      "to": "180009d20",
+      "type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "from": "18000557c",
+      "to": "Stack[0x8]",
+      "type": "READ"
+    },
+    {
+      "from": "1800055e6",
+      "to": "1800055eb",
+      "type": "UNCONDITIONAL_JUMP"
+    },
+    {
+      "from": "1800055f3",
+      "to": "18001aed0",
+      "type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "from": "180005610",
+      "to": "Stack[-0x18]",
+      "type": "READ"
+    },
+    {
+      "from": "180005615",
+      "to": "Stack[0x18]",
+      "type": "READ"
+    },
+    {
+      "from": "18000561a",
+      "to": "Stack[0x10]",
+      "type": "READ"
+    },
+    {
+      "from": "180005622",
+      "to": "18000564d",
+      "type": "CONDITIONAL_JUMP"
+    },
+    {
+      "from": "180005626",
+      "to": "18000564d",
+      "type": "CONDITIONAL_JUMP"
+    },
+    {
+      "from": "180005628",
+      "to": "180010f70",
+      "type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "from": "180005631",
+      "to": "180008ed0",
+      "type": "DATA"
+    },
+    {
+      "from": "180005638",
+      "to": "180011c40",
+      "type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "from": "180005641",
+      "to": "180008e30",
+      "type": "DATA"
+    },
+    {
+      "from": "180005648",
+      "to": "180011c30",
+      "type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "from": "180005650",
+      "to": "Stack[-0x10]",
+      "type": "READ"
+    },
+    {
+      "from": "180005655",
+      "to": "180005684",
+      "type": "CONDITIONAL_JUMP"
+    },
+    {
+      "from": "18000565b",
+      "to": "18000d130",
+      "type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "from": "180005664",
+      "to": "18001b580",
+      "type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "from": "18000566d",
+      "to": "180017070",
+      "type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "from": "180005676",
+      "to": "180013c80",
+      "type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "from": "18000567f",
+      "to": "18000f250",
+      "type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "from": "180005688",
+      "to": "180021980",
+      "type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "from": "180005694",
+      "to": "18000c520",
+      "type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "from": "18000569d",
+      "to": "180013c80",
+      "type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "from": "1800056a9",
+      "to": "180005bb0",
+      "type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "from": "1800056b8",
+      "to": "18000bed0",
+      "type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "from": "1800056ca",
+      "to": "18000bed0",
+      "type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "from": "1800056dc",
+      "to": "18000bed0",
+      "type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "from": "1800056ee",
+      "to": "18000bed0",
+      "type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "from": "1800056fd",
+      "to": "18000c460",
+      "type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "from": "180005706",
+      "to": "180008d90",
+      "type": "DATA"
+    },
+    {
+      "from": "180005713",
+      "to": "18000b300",
+      "type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "from": "18000571b",
+      "to": "180025470",
+      "type": "DATA"
+    },
+    {
+      "from": "180005726",
+      "to": "18001da50",
+      "type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "from": "180005730",
+      "to": "18000573e",
+      "type": "CONDITIONAL_JUMP"
+    },
+    {
+      "from": "180005732",
+      "to": "180025140",
+      "type": "PARAM"
+    },
+    {
+      "from": "180005738",
+      "to": "1800252c8",
+      "type": "READ"
+    },
+    {
+      "from": "180005738",
+      "to": "1800081b0",
+      "type": "COMPUTED_CALL"
+    }
+  ],
+  "outgoing_truncated": false
+}

@@ -1,0 +1,78 @@
+{
+  "analysis_profile": {
+    "digest": "8a7583fcb8add0ce2e74f904fa7cd79dacde5b543bea21deeb4fd251179a0b08",
+    "parameters": {
+      "noanalysis": true,
+      "project_id": "45cffb70e2733c01",
+      "schema_version": 1,
+      "script": "ExportFunctionEvidence.java",
+      "source": "existing-ghidra-project"
+    }
+  },
+  "binary_sha256": "45cffb70e2733c01c47d9d6b7c8a93fef125aaf26a42dedae2dd2d10473b8c59",
+  "body_bytes": 631,
+  "collected_at": "2026-12-13T19:08:47-03:00",
+  "compiler_spec": "windows",
+  "decompile_error": "",
+  "entry_address": "1800054d0",
+  "evidence_id": "ghidra:45cffb70e2733c01:1800054d0:7166104f2fdf:1fe6f827",
+  "execution_log": "Ferramentas e Documentos/REVERSE_ENGINEERING_KNOWLEDGE_BASE/REA/EXECUTION_HISTORY/ghidra_45cffb70e273_1800054d0_7166104f_1fe6f827.log",
+  "function_found": true,
+  "ghidra_version": "12.1.4",
+  "incoming_references": [
+    {
+      "from": "18002bcd8",
+      "to": "1800054d0",
+      "type": "DATA"
+    },
+    {
+      "from": "18002e5d0",
+      "to": "1800054d0",
+      "type": "DATA"
+    },
+    {
+      "from": "180028f08",
+      "to": "1800054d0",
+      "type": "DATA"
+    },
+    {
+      "from": "180028f40",
+      "to": "1800054d0",
+      "type": "DATA"
+    },
+    {
+      "from": "180028f50",
+      "to": "1800054d0",
+      "type": "DATA"
+    },
+    {
+      "from": "Entry Point",
+      "to": "1800054d0",
+      "type": "EXTERNAL"
+    }
+  ],
+  "incoming_references_truncated": false,
+  "input_project_tree_sha256": "010a48481cb3ce9c2ce8a0220caeb6ab0da7a23c93b5d5616b7075977fa3a89c",
+  "instructions": [],
+  "instructions_truncated": false,
+  "is_external": false,
+  "is_thunk": false,
+  "language_id": "x86:LE:64:default",
+  "limitations": [],
+  "name": "CreateScriptSystem",
+  "operation": "analyze_function",
+  "outgoing_references": [],
+  "outgoing_references_truncated": false,
+  "program_id": "45cffb70e2733c01",
+  "program_name": "CryScriptSystem.dll",
+  "provider": "Ghidra",
+  "pseudocode": "\r\nlonglong *\r\nCreateScriptSystem(undefined8 param_1,longlong param_2,longlong param_3,undefined8 param_4)\r\n\r\n{\r\n  int iVar1;\r\n  longlong *plVar2;\r\n  longlong lVar3;\r\n  code *pcVar4;\r\n  longlong *plVar5;\r\n  longlong lVar6;\r\n  undefined8 uVar7;\r\n  char cVar8;\r\n  undefined7 uVar9;\r\n  \r\n                    /* 0x54d0  1  CreateScriptSystem */\r\n  uVar9 = (undefined7)((ulonglong)param_4 >> 8);\r\n  lVar6 = param_3;\r\n  cVar8 = (char)param_4;\r\n  DAT_18002d1e0 = param_1;\r\n  plVar2 = (longlong *)FUN_180001160(0x100);\r\n  plVar5 = (longlong *)0x0;\r\n  if (plVar2 != (longlong *)0x0) {\r\n    *plVar2 = (longlong)CScriptSystem::vftable;\r\n    plVar2[8] = 0;\r\n    plVar2[9] = 0xf;\r\n    *(undefined1 *)(plVar2 + 6) = 0;\r\n    FUN_180001230(plVar2 + 10);\r\n    plVar2[0xc] = 0;\r\n    plVar2[0xd] = 0;\r\n    lVar3 = FUN_180009d60();\r\n    plVar2[0xc] = lVar3;\r\n    plVar2[0xf] = 0;\r\n    plVar2[0x10] = 0;\r\n    plVar2[0x11] = 0;\r\n    plVar2[0x12] = 0;\r\n    plVar2[0x13] = 0;\r\n    lVar3 = FUN_180009d20();\r\n    plVar2[0x12] = lVar3;\r\n    plVar2[0x17] = 0;\r\n    plVar2[0x18] = 0xf;\r\n    *(undefined1 *)(plVar2 + 0x15) = 0;\r\n    plVar2[0x1b] = 0;\r\n    plVar2[0x1c] = 0xf;\r\n    *(undefined1 *)(plVar2 + 0x19) = 0;\r\n    *(undefined4 *)(plVar2 + 0x1f) = 1;\r\n    plVar2[1] = 0;\r\n    *(undefined1 *)(plVar2 + 2) = 0;\r\n    plVar2[0x1e] = 0;\r\n    *(undefined4 *)(plVar2 + 5) = 0;\r\n    *(undefined4 *)((longlong)plVar2 + 0xec) = 3;\r\n    *(undefined4 *)(plVar2 + 0x14) = 0;\r\n    plVar5 = plVar2;\r\n  }\r\n  pcVar4 = (code *)0x0;\r\n  plVar5[0xe] = param_2;\r\n  lVar3 = FUN_18001aed0((ulonglong *)0x0,0);\r\n  plVar5[1] = lVar3;\r\n  *(bool *)(plVar5 + 2) = param_3 != 0;\r\n  plVar5[0x1e] = param_3;\r\n  if (((ulonglong *)plVar5[1] != (ulonglong *)0x0) && (param_3 != 0)) {\r\n    FUN_180010f70((ulonglong *)plVar5[1]);\r\n    FUN_180011c40(plVar5[1],FUN_180008ed0);\r\n    pcVar4 = FUN_180008e30;\r\n    FUN_180011c30(plVar5[1],FUN_180008e30);\r\n  }\r\n  if ((char)param_4 != '\\0') {\r\n    FUN_18000d130((ulonglong *)plVar5[1],pcVar4,lVar6,(uint *)CONCAT71(uVar9,cVar8));\r\n    FUN_18001b580((ulonglong *)plVar5[1]);\r\n    FUN_180017070((ulonglong *)plVar5[1],pcVar4,lVar6,(uint *)CONCAT71(uVar9,cVar8));\r\n    FUN_180013c80((ulonglong *)plVar5[1],pcVar4,lVar6,(uint *)CONCAT71(uVar9,cVar8));\r\n    FUN_18000f250((ulonglong *)plVar5[1]);\r\n  }\r\n  FUN_180021980((ulonglong *)plVar5[1],pcVar4,lVar6,CONCAT71(uVar9,cVar8));\r\n  plVar2 = plVar5;\r\n  FUN_18000c520(plVar5[1],plVar5);\r\n  FUN_180013c80((ulonglong *)plVar5[1],plVar2,lVar6,(uint *)CONCAT71(uVar9,cVar8));\r\n  FUN_180005bb0((longlong)plVar5,(char)plVar5[2],lVar6,(uint *)CONCAT71(uVar9,cVar8));\r\n  iVar1 = FUN_18000bed0((ulonglong *)plVar5[1],(void *)0x0,0xffffffff,CONCAT71(uVar9,cVar8));\r\n  *(int *)((longlong)plVar5 + 0x1c) = iVar1;\r\n  iVar1 = FUN_18000bed0((ulonglong *)plVar5[1],(void *)0x0,0xffffffff,CONCAT71(uVar9,cVar8));\r\n  *(int *)(plVar5 + 4) = iVar1;\r\n  iVar1 = FUN_18000bed0((ulonglong *)plVar5[1],(void *)0x0,0xffffffff,CONCAT71(uVar9,cVar8));\r\n  *(int *)((longlong)plVar5 + 0x24) = iVar1;\r\n  uVar7 = 0xffffffff;\r\n  iVar1 = FUN_18000bed0((ulonglong *)plVar5[1],(void *)0x0,0xffffffff,CONCAT71(uVar9,cVar8));\r\n  *(int *)(plVar5 + 5) = iVar1;\r\n  FUN_18000c460((ulonglong *)plVar5[1],plVar5,uVar7,(uint *)CONCAT71(uVar9,cVar8));\r\n  thunk_FUN_180020910((ulonglong *)plVar5[1],FUN_180008d90,1);\r\n  FUN_18001da50((longlong *)plVar5[1],*(uint *)(plVar5 + 5),0x180025470,CONCAT71(uVar9,cVar8));\r\n  if (plVar5[1] == 0) {\r\n    (**(code **)(*plVar5 + 0x188))(plVar5);\r\n  }\r\n  return plVar5;\r\n}\r\n\r\n",
+  "requested_address": "1800054d0",
+  "requested_fields": "incoming_references",
+  "result_project_tree_sha256": "2630df8ebf9220a8a57a70827fde3b266b5143935db8a238411b55de8c28b99a",
+  "schema_version": 1,
+  "signature": "longlong * CreateScriptSystem(undefined8 param_1, longlong param_2, longlong param_3, undefined8 param_4)",
+  "state": "COMPLETE",
+  "system": "CLIENT_ENGINE",
+  "tool_version": "12.1.4-persistent-project-single-function-v1"
+}

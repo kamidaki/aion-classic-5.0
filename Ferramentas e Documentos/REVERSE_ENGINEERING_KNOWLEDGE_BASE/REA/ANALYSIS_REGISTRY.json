@@ -1,0 +1,405 @@
+{
+  "active_REA_session": {
+    "open": false,
+    "reason": "REA binary_session reported no open target during this migration."
+  },
+  "cache_records": [
+    {
+      "analysis_profile": {
+        "integration": "eg-reverse-engineering/v2",
+        "parameters_not_in_cache": [
+          "analysis_timeout_seconds",
+          "max_java_memory_mb"
+        ],
+        "tool_version": "ghidra-12.1.4-v2-headless=true"
+      },
+      "binary_path": "\\\\?\\D:\\GameForge\\aionclassic\\bin64\\CryScriptSystem.dll",
+      "binary_sha256": "45cffb70e2733c01c47d9d6b7c8a93fef125aaf26a42dedae2dd2d10473b8c59",
+      "component": "CryScriptSystem.dll",
+      "coverage": {
+        "decompiled_functions": 36,
+        "functions": 787,
+        "strings": 493
+      },
+      "evidence": [
+        "Ferramentas e Documentos/REVERSE_ENGINEERING_KNOWLEDGE_BASE/REA/EVIDENCE/generator_cache_45cffb70e2733c01_dc4ad7392c.json"
+      ],
+      "fingerprint": "286138027f645db25ab6dcea2918644b22cc59b77dc72087120137f09d52320d",
+      "id": "generator:45cffb70e2733c01c47d9d6b7c8a93fef125aaf26a42dedae2dd2d10473b8c59:dc4ad7392c1a",
+      "limitations": [
+        "Pseudocódigo disponível para 36 funções; não há prova de cobertura integral."
+      ],
+      "operation": "binary-report",
+      "profile_digest": "501de0c6404cb13f00e34f899fe8914ae042cac082a17bde2c48e1fb3f16216d",
+      "provider": "Aion Emulator Generator / Ghidra + native scanner",
+      "source_status": "COMPLETED",
+      "state": "PARTIAL",
+      "system": "CLIENT_ENGINE",
+      "tool_version": "ghidra-12.1.4-v2-headless=true",
+      "updated_at": "2026-12-01T13:42:45.027782300+00:00"
+    },
+    {
+      "analysis_profile": {
+        "integration": "eg-reverse-engineering/v2",
+        "parameters_not_in_cache": [
+          "analysis_timeout_seconds",
+          "max_java_memory_mb"
+        ],
+        "tool_version": "ghidra-12.1.4-v2-headless=false"
+      },
+      "binary_path": "\\\\?\\D:\\GameForge\\aionclassic\\bin64\\ScriptDLL64.dll",
+      "binary_sha256": "9af110b159a17f3fcd1430b5078f83ee70aacefdba8f176ff3c9c382639029fa",
+      "component": "ScriptDLL64.dll",
+      "coverage": {
+        "decompiled_functions": 0,
+        "functions": 0,
+        "strings": 0
+      },
+      "evidence": [
+        "Ferramentas e Documentos/REVERSE_ENGINEERING_KNOWLEDGE_BASE/REA/EVIDENCE/generator_cache_9af110b159a17f3f_71964252d9.json"
+      ],
+      "fingerprint": "88327cf6825ea7b93dc4baebb5ddf73867dbfc75911213387f7751da92ae9204",
+      "id": "generator:9af110b159a17f3fcd1430b5078f83ee70aacefdba8f176ff3c9c382639029fa:71964252d966",
+      "limitations": [
+        "Ghidra não foi executado para este registro; a evidência contém apenas o escopo do scanner existente."
+      ],
+      "operation": "binary-report",
+      "profile_digest": "51ef085e30c83453d01a6dc840b27cff6094ab63d1ce96da3bab0c9ac60c9ce4",
+      "provider": "Aion Emulator Generator / Ghidra + native scanner",
+      "source_status": "COMPLETED",
+      "state": "PARTIAL",
+      "system": "CLIENT_ENGINE",
+      "tool_version": "ghidra-12.1.4-v2-headless=false",
+      "updated_at": "2026-12-01T13:47:26.726468900+00:00"
+    },
+    {
+      "analysis_profile": {
+        "integration": "eg-reverse-engineering/v2",
+        "parameters_not_in_cache": [
+          "analysis_timeout_seconds",
+          "max_java_memory_mb"
+        ],
+        "tool_version": "ghidra-12.1.4-v2-headless=true"
+      },
+      "binary_path": "\\\\?\\D:\\GameForge\\aionclassic\\bin64\\CryEntitySystem.dll",
+      "binary_sha256": "a65807f4160c029900363a84b6ca1ec600251040f5afd38ce3adea592272cf22",
+      "component": "CryEntitySystem.dll",
+      "coverage": {
+        "decompiled_functions": 80,
+        "functions": 1269,
+        "strings": 541
+      },
+      "evidence": [
+        "Ferramentas e Documentos/REVERSE_ENGINEERING_KNOWLEDGE_BASE/REA/EVIDENCE/generator_cache_a65807f4160c0299_dc4ad7392c.json"
+      ],
+      "fingerprint": "27ed2c3434d81c14a7cac217c6403fb09b3e4b0ce51bbb87c44375b6a3313a15",
+      "id": "generator:a65807f4160c029900363a84b6ca1ec600251040f5afd38ce3adea592272cf22:dc4ad7392c1a",
+      "limitations": [
+        "Pseudocódigo disponível para 80 funções; não há prova de cobertura integral."
+      ],
+      "operation": "binary-report",
+      "profile_digest": "501de0c6404cb13f00e34f899fe8914ae042cac082a17bde2c48e1fb3f16216d",
+      "provider": "Aion Emulator Generator / Ghidra + native scanner",
+      "source_status": "COMPLETED",
+      "state": "PARTIAL",
+      "system": "CLIENT_ENGINE",
+      "tool_version": "ghidra-12.1.4-v2-headless=true",
+      "updated_at": "2026-12-01T13:48:59.286751200+00:00"
+    },
+    {
+      "analysis_profile": {
+        "integration": "eg-reverse-engineering/v2",
+        "parameters_not_in_cache": [
+          "analysis_timeout_seconds",
+          "max_java_memory_mb"
+        ],
+        "tool_version": "ghidra-12.1.4-v2-headless=true"
+      },
+      "binary_path": "\\\\?\\D:\\GameForge\\aionclassic\\bin64\\CryMovie.dll",
+      "binary_sha256": "696fec26b8571e6f30aa950dc4907d703decbd8404136dc1f499259fd68f00d2",
+      "component": "CryMovie.dll",
+      "coverage": {
+        "decompiled_functions": 80,
+        "functions": 2145,
+        "strings": 1044
+      },
+      "evidence": [
+        "Ferramentas e Documentos/REVERSE_ENGINEERING_KNOWLEDGE_BASE/REA/EVIDENCE/generator_cache_696fec26b8571e6f_dc4ad7392c.json"
+      ],
+      "fingerprint": "0980e3b28bbb1a1ad402e9e8133b5c2b9f30af5b47bcd0e077964a8f9ca22ae8",
+      "id": "generator:696fec26b8571e6f30aa950dc4907d703decbd8404136dc1f499259fd68f00d2:dc4ad7392c1a",
+      "limitations": [
+        "Pseudocódigo disponível para 80 funções; não há prova de cobertura integral."
+      ],
+      "operation": "binary-report",
+      "profile_digest": "501de0c6404cb13f00e34f899fe8914ae042cac082a17bde2c48e1fb3f16216d",
+      "provider": "Aion Emulator Generator / Ghidra + native scanner",
+      "source_status": "COMPLETED",
+      "state": "PARTIAL",
+      "system": "CLIENT_ENGINE",
+      "tool_version": "ghidra-12.1.4-v2-headless=true",
+      "updated_at": "2026-12-01T13:51:10.268743100+00:00"
+    },
+    {
+      "analysis_profile": {
+        "integration": "eg-reverse-engineering/v2",
+        "parameters_not_in_cache": [
+          "analysis_timeout_seconds",
+          "max_java_memory_mb"
+        ],
+        "tool_version": "ghidra-12.1.4-v2-headless=false"
+      },
+      "binary_path": "\\\\?\\D:\\GameForge\\aionclassic\\bin64\\Cry3DEngine.dll",
+      "binary_sha256": "d13cdab19395923afe9ea6207cea381f8b3a37fc73c9e3af664d57f8461adddb",
+      "component": "Cry3DEngine.dll",
+      "coverage": {
+        "decompiled_functions": 0,
+        "functions": 0,
+        "strings": 0
+      },
+      "evidence": [
+        "Ferramentas e Documentos/REVERSE_ENGINEERING_KNOWLEDGE_BASE/REA/EVIDENCE/generator_cache_d13cdab19395923a_71964252d9.json"
+      ],
+      "fingerprint": "7d81a7c8aab6311d19bf56e7fddbbf79d503d831edf5e9faf21e3200214f7cfe",
+      "id": "generator:d13cdab19395923afe9ea6207cea381f8b3a37fc73c9e3af664d57f8461adddb:71964252d966",
+      "limitations": [
+        "Ghidra não foi executado para este registro; a evidência contém apenas o escopo do scanner existente."
+      ],
+      "operation": "binary-report",
+      "profile_digest": "51ef085e30c83453d01a6dc840b27cff6094ab63d1ce96da3bab0c9ac60c9ce4",
+      "provider": "Aion Emulator Generator / Ghidra + native scanner",
+      "source_status": "COMPLETED",
+      "state": "PARTIAL",
+      "system": "CLIENT_ENGINE",
+      "tool_version": "ghidra-12.1.4-v2-headless=false",
+      "updated_at": "2026-12-01T13:51:10.334165300+00:00"
+    },
+    {
+      "analysis_profile": {
+        "integration": "eg-reverse-engineering/v2",
+        "parameters_not_in_cache": [
+          "analysis_timeout_seconds",
+          "max_java_memory_mb"
+        ],
+        "tool_version": "ghidra-12.1.4-v2-headless=true"
+      },
+      "binary_path": "\\\\?\\D:\\GameForge\\aionclassic\\bin64\\CryPhysics.dll",
+      "binary_sha256": "e53062aa39caedf01297dfb67f87980288186f8601ac65aee4a6a513d8f934d0",
+      "component": "CryPhysics.dll",
+      "coverage": {
+        "decompiled_functions": 30,
+        "functions": 1036,
+        "strings": 245
+      },
+      "evidence": [
+        "Ferramentas e Documentos/REVERSE_ENGINEERING_KNOWLEDGE_BASE/REA/EVIDENCE/generator_cache_e53062aa39caedf0_dc4ad7392c.json"
+      ],
+      "fingerprint": "d3418f1a70a03bf672e86fa787251400c22a7b84124c1a8559a114da82322ae2",
+      "id": "generator:e53062aa39caedf01297dfb67f87980288186f8601ac65aee4a6a513d8f934d0:dc4ad7392c1a",
+      "limitations": [
+        "Pseudocódigo disponível para 30 funções; não há prova de cobertura integral."
+      ],
+      "operation": "binary-report",
+      "profile_digest": "501de0c6404cb13f00e34f899fe8914ae042cac082a17bde2c48e1fb3f16216d",
+      "provider": "Aion Emulator Generator / Ghidra + native scanner",
+      "source_status": "COMPLETED",
+      "state": "PARTIAL",
+      "system": "CLIENT_ENGINE",
+      "tool_version": "ghidra-12.1.4-v2-headless=true",
+      "updated_at": "2026-12-01T13:52:51.208101400+00:00"
+    },
+    {
+      "analysis_profile": {
+        "integration": "eg-reverse-engineering/v2",
+        "parameters_not_in_cache": [
+          "analysis_timeout_seconds",
+          "max_java_memory_mb"
+        ],
+        "tool_version": "ghidra-12.1.4-v2-headless=false"
+      },
+      "binary_path": "\\\\?\\D:\\GameForge\\aionclassic\\bin64\\Game.dll",
+      "binary_sha256": "26dc343465c976c0c0cb81e5fe274811f5cb1ba090fcf7e44f3c7768defbe8e2",
+      "component": "Game.dll",
+      "coverage": {
+        "decompiled_functions": 0,
+        "functions": 0,
+        "strings": 603
+      },
+      "evidence": [
+        "Ferramentas e Documentos/REVERSE_ENGINEERING_KNOWLEDGE_BASE/REA/EVIDENCE/generator_cache_26dc343465c976c0_71964252d9.json"
+      ],
+      "fingerprint": "cadc4341fd2f33113528a5998c19e0603c1e165d95afac2bf674435759ccae9b",
+      "id": "generator:26dc343465c976c0c0cb81e5fe274811f5cb1ba090fcf7e44f3c7768defbe8e2:71964252d966",
+      "limitations": [
+        "Binário 'Game.dll' apresenta indícios de proteção/empacotamento: Seção PE com nome anômalo/ofuscado: '   ' (entropia 4.83); Seção PE com nome anômalo/ofuscado: 'vdzakmlo' (entropia 5.54); Seção PE com nome anômalo/ofuscado: 'ixwinryb' (entropia 5.14); Seção padrão '.text' ausente (indício de packer/protetor); Tabela de imports extremamente reduzida (128 bytes) para binário de 31753496 bytes (IAT possivelmente protegida)",
+        "Binário protegido/empacotado em disco; a evidência não comprova comportamento interno desempacotado.",
+        "Ghidra não foi executado para este registro; a evidência contém apenas o escopo do scanner existente.",
+        "Para extração completa de funções e opcodes internos, recomenda-se fornecer também um dump desempacotado ou tabela de opcodes no perfil."
+      ],
+      "operation": "binary-report",
+      "profile_digest": "51ef085e30c83453d01a6dc840b27cff6094ab63d1ce96da3bab0c9ac60c9ce4",
+      "provider": "Aion Emulator Generator / Ghidra + native scanner",
+      "source_status": "COMPLETED",
+      "state": "PARTIAL",
+      "system": "CLIENT_ENGINE",
+      "tool_version": "ghidra-12.1.4-v2-headless=false",
+      "updated_at": "2026-12-01T16:46:06.628746500+00:00"
+    },
+    {
+      "analysis_profile": {
+        "integration": "eg-reverse-engineering/v2",
+        "parameters_not_in_cache": [
+          "analysis_timeout_seconds",
+          "max_java_memory_mb"
+        ],
+        "tool_version": "ghidra-12.1.4-v2-headless=false"
+      },
+      "binary_path": "\\\\?\\D:\\GameForge\\aionclassic\\bin64\\CrySystem.dll",
+      "binary_sha256": "78bca8fb6a0067d52ffd151e3d2987bdaa534f7d7961afee1890fc56c3962224",
+      "component": "CrySystem.dll",
+      "coverage": {
+        "decompiled_functions": 0,
+        "functions": 0,
+        "strings": 0
+      },
+      "evidence": [
+        "Ferramentas e Documentos/REVERSE_ENGINEERING_KNOWLEDGE_BASE/REA/EVIDENCE/generator_cache_78bca8fb6a0067d5_71964252d9.json"
+      ],
+      "fingerprint": "b11a55f366a7b1a3f1acd7672752ac8fbedc90f02a9ca05ec416a25d65a17f1f",
+      "id": "generator:78bca8fb6a0067d52ffd151e3d2987bdaa534f7d7961afee1890fc56c3962224:71964252d966",
+      "limitations": [
+        "Binário 'CrySystem.dll' apresenta indícios de proteção/empacotamento: Seção PE com nome anômalo/ofuscado: '   ' (entropia 6.32); Seção PE com nome anômalo/ofuscado: 'uacpcrod' (entropia 6.23); Seção PE com nome anômalo/ofuscado: 'rsxihxgf' (entropia 3.84); Seção padrão '.text' ausente (indício de packer/protetor); Tabela de imports extremamente reduzida (110 bytes) para binário de 8079136 bytes (IAT possivelmente protegida)",
+        "Binário protegido/empacotado em disco; a evidência não comprova comportamento interno desempacotado.",
+        "Ghidra não foi executado para este registro; a evidência contém apenas o escopo do scanner existente.",
+        "Para extração completa de funções e opcodes internos, recomenda-se fornecer também um dump desempacotado ou tabela de opcodes no perfil."
+      ],
+      "operation": "binary-report",
+      "profile_digest": "51ef085e30c83453d01a6dc840b27cff6094ab63d1ce96da3bab0c9ac60c9ce4",
+      "provider": "Aion Emulator Generator / Ghidra + native scanner",
+      "source_status": "COMPLETED",
+      "state": "PARTIAL",
+      "system": "CLIENT_ENGINE",
+      "tool_version": "ghidra-12.1.4-v2-headless=false",
+      "updated_at": "2026-12-01T16:46:06.689226600+00:00"
+    },
+    {
+      "analysis_profile": {
+        "integration": "eg-reverse-engineering/v2",
+        "parameters_not_in_cache": [
+          "analysis_timeout_seconds",
+          "max_java_memory_mb"
+        ],
+        "tool_version": "ghidra-12.1.4-v2-headless=true"
+      },
+      "binary_path": "\\\\?\\D:\\GameForge\\aionclassic\\bin64\\TextEngine.dll",
+      "binary_sha256": "c967552a52992dc6a44e51bf1ce79365add151b7e237e5ddc8ca1fb43858abf8",
+      "component": "TextEngine.dll",
+      "coverage": {
+        "decompiled_functions": 30,
+        "functions": 240,
+        "strings": 78
+      },
+      "evidence": [
+        "Ferramentas e Documentos/REVERSE_ENGINEERING_KNOWLEDGE_BASE/REA/EVIDENCE/generator_cache_c967552a52992dc6_dc4ad7392c.json"
+      ],
+      "fingerprint": "061aba4fc25a03b52d72cf6a9ec0451c044532b9cfdb1daa70c81844109e6118",
+      "id": "generator:c967552a52992dc6a44e51bf1ce79365add151b7e237e5ddc8ca1fb43858abf8:dc4ad7392c1a",
+      "limitations": [
+        "Pseudocódigo disponível para 30 funções; não há prova de cobertura integral."
+      ],
+      "operation": "binary-report",
+      "profile_digest": "501de0c6404cb13f00e34f899fe8914ae042cac082a17bde2c48e1fb3f16216d",
+      "provider": "Aion Emulator Generator / Ghidra + native scanner",
+      "source_status": "COMPLETED",
+      "state": "PARTIAL",
+      "system": "CLIENT_ENGINE",
+      "tool_version": "ghidra-12.1.4-v2-headless=true",
+      "updated_at": "2026-12-01T16:46:30.913818400+00:00"
+    },
+    {
+      "analysis_profile": {
+        "integration": "eg-reverse-engineering/v2",
+        "parameters_not_in_cache": [
+          "analysis_timeout_seconds",
+          "max_java_memory_mb"
+        ],
+        "tool_version": "ghidra-12.1.4-v2-headless=true"
+      },
+      "binary_path": "\\\\?\\D:\\GameForge\\aionclassic\\bin64\\Game.dll",
+      "binary_sha256": "26dc343465c976c0c0cb81e5fe274811f5cb1ba090fcf7e44f3c7768defbe8e2",
+      "component": "Game.dll",
+      "coverage": {
+        "decompiled_functions": 0,
+        "functions": 0,
+        "strings": 603
+      },
+      "evidence": [
+        "Ferramentas e Documentos/REVERSE_ENGINEERING_KNOWLEDGE_BASE/REA/EVIDENCE/generator_cache_26dc343465c976c0_dc4ad7392c.json"
+      ],
+      "fingerprint": "02a6b5c0abe94ba6c283238fd2355d4c11adafb2c90b5c7d65d6bb6096ba9ede",
+      "id": "generator:26dc343465c976c0c0cb81e5fe274811f5cb1ba090fcf7e44f3c7768defbe8e2:dc4ad7392c1a",
+      "limitations": [
+        "Binário 'Game.dll' apresenta indícios de proteção/empacotamento: Seção PE com nome anômalo/ofuscado: '   ' (entropia 4.83); Seção PE com nome anômalo/ofuscado: 'vdzakmlo' (entropia 5.54); Seção PE com nome anômalo/ofuscado: 'ixwinryb' (entropia 5.14); Seção padrão '.text' ausente (indício de packer/protetor); Tabela de imports extremamente reduzida (128 bytes) para binário de 31753496 bytes (IAT possivelmente protegida)",
+        "Binário protegido/empacotado em disco; a evidência não comprova comportamento interno desempacotado.",
+        "Ghidra não foi executado para este registro; a evidência contém apenas o escopo do scanner existente.",
+        "Para extração completa de funções e opcodes internos, recomenda-se fornecer também um dump desempacotado ou tabela de opcodes no perfil."
+      ],
+      "operation": "binary-report",
+      "profile_digest": "501de0c6404cb13f00e34f899fe8914ae042cac082a17bde2c48e1fb3f16216d",
+      "provider": "Aion Emulator Generator / Ghidra + native scanner",
+      "source_status": "COMPLETED",
+      "state": "PARTIAL",
+      "system": "CLIENT_ENGINE",
+      "tool_version": "ghidra-12.1.4-v2-headless=true",
+      "updated_at": "2026-12-01T22:53:30.839996400+00:00"
+    },
+    {
+      "analysis_profile": {
+        "integration": "eg-reverse-engineering/v2",
+        "parameters_not_in_cache": [
+          "analysis_timeout_seconds",
+          "max_java_memory_mb"
+        ],
+        "tool_version": "ghidra-12.1.4-v2-headless=true"
+      },
+      "binary_path": "\\\\?\\D:\\GameForge\\aionclassic\\bin64\\CrySystem.dll",
+      "binary_sha256": "78bca8fb6a0067d52ffd151e3d2987bdaa534f7d7961afee1890fc56c3962224",
+      "component": "CrySystem.dll",
+      "coverage": {
+        "decompiled_functions": 0,
+        "functions": 0,
+        "strings": 0
+      },
+      "evidence": [
+        "Ferramentas e Documentos/REVERSE_ENGINEERING_KNOWLEDGE_BASE/REA/EVIDENCE/generator_cache_78bca8fb6a0067d5_dc4ad7392c.json"
+      ],
+      "fingerprint": "5cc4f2f0b99db812929a467d6ac040b98052a8a04a8e3671ecb799220d48a3c0",
+      "id": "generator:78bca8fb6a0067d52ffd151e3d2987bdaa534f7d7961afee1890fc56c3962224:dc4ad7392c1a",
+      "limitations": [
+        "Binário 'CrySystem.dll' apresenta indícios de proteção/empacotamento: Seção PE com nome anômalo/ofuscado: '   ' (entropia 6.32); Seção PE com nome anômalo/ofuscado: 'uacpcrod' (entropia 6.23); Seção PE com nome anômalo/ofuscado: 'rsxihxgf' (entropia 3.84); Seção padrão '.text' ausente (indício de packer/protetor); Tabela de imports extremamente reduzida (110 bytes) para binário de 8079136 bytes (IAT possivelmente protegida)",
+        "Binário protegido/empacotado em disco; a evidência não comprova comportamento interno desempacotado.",
+        "Ghidra não foi executado para este registro; a evidência contém apenas o escopo do scanner existente.",
+        "Para extração completa de funções e opcodes internos, recomenda-se fornecer também um dump desempacotado ou tabela de opcodes no perfil."
+      ],
+      "operation": "binary-report",
+      "profile_digest": "501de0c6404cb13f00e34f899fe8914ae042cac082a17bde2c48e1fb3f16216d",
+      "provider": "Aion Emulator Generator / Ghidra + native scanner",
+      "source_status": "COMPLETED",
+      "state": "PARTIAL",
+      "system": "CLIENT_ENGINE",
+      "tool_version": "ghidra-12.1.4-v2-headless=true",
+      "updated_at": "2026-12-01T22:53:37.973330800+00:00"
+    }
+  ],
+  "migrated_at": "2026-12-13T19:02:03-03:00",
+  "reusable_cache_entries": {
+    "configuration": "See REA/README.md for the exact fingerprint profile; coverage is operation-scoped.",
+    "ghidra_call_graph_inventories": 5,
+    "ghidra_function_inventory": 5477,
+    "ghidra_pseudocode_functions": 256,
+    "ghidra_string_inventories": 5
+  },
+  "schema_version": 1,
+  "source_database": "Ferramentas e Documentos/Aion Emulator Generator - Lost Academy Group/Produto Compilado/runtime/aion_emulator_generator.sqlite",
+  "source_database_sha256": "68e8bacc9bf8198b5ed91b6a4571dcae00a16a41e574f628ea5d183ccb4a429a"
+}

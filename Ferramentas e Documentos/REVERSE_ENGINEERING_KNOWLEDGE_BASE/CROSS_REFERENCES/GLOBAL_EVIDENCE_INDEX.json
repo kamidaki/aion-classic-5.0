@@ -1,0 +1,50 @@
+{
+  "count": 4,
+  "items": [
+    {
+      "address": "180001000",
+      "binary_sha256": "45cffb70e2733c01c47d9d6b7c8a93fef125aaf26a42dedae2dd2d10473b8c59",
+      "evidence_id": "ghidra:45cffb70e2733c01:180001000:b40254ccb3e9",
+      "evidence_path": "Ferramentas e Documentos/REVERSE_ENGINEERING_KNOWLEDGE_BASE/REA/EVIDENCE/ghidra_45cffb70e2733c01_180001000_b40254ccb3e9.json",
+      "fingerprint": "b40254ccb3e9fc8fcdb7c4e572171a57e62a0575f476be9277f714fa2a38a7cb",
+      "name": "FUN_180001000",
+      "operation": "analyze_function",
+      "state": "COMPLETE",
+      "system": "CLIENT_ENGINE"
+    },
+    {
+      "address": "180001000",
+      "binary_sha256": "45cffb70e2733c01c47d9d6b7c8a93fef125aaf26a42dedae2dd2d10473b8c59",
+      "evidence_id": "ghidra:45cffb70e2733c01:180001000:8a4f7f84b416",
+      "evidence_path": "Ferramentas e Documentos/REVERSE_ENGINEERING_KNOWLEDGE_BASE/REA/EVIDENCE/ghidra_45cffb70e2733c01_180001000_46d3ed35d993.json",
+      "fingerprint": "8a4f7f84b416ec960d8bd651c8ec2c492d5aa4de1781af08b1615a95f8f374d1",
+      "name": "FUN_180001000",
+      "operation": "analyze_function",
+      "state": "COMPLETE",
+      "system": "CLIENT_ENGINE"
+    },
+    {
+      "address": "1800054d0",
+      "binary_sha256": "45cffb70e2733c01c47d9d6b7c8a93fef125aaf26a42dedae2dd2d10473b8c59",
+      "evidence_id": "ghidra:45cffb70e2733c01:1800054d0:7166104f2fdf:1fe6f827",
+      "evidence_path": "Ferramentas e Documentos/REVERSE_ENGINEERING_KNOWLEDGE_BASE/REA/EVIDENCE/ghidra_45cffb70e2733c01_1800054d0_7166104f2fdf_1fe6f827.json",
+      "fingerprint": "7166104f2fdf6c45178e428c6927349269cf519d5c79a3bc84b6a841b4b477f3",
+      "name": "CreateScriptSystem",
+      "operation": "analyze_function",
+      "state": "PARTIAL",
+      "system": "CLIENT_ENGINE"
+    },
+    {
+      "address": "1800054d0",
+      "binary_sha256": "45cffb70e2733c01c47d9d6b7c8a93fef125aaf26a42dedae2dd2d10473b8c59",
+      "evidence_id": "ghidra:45cffb70e2733c01:1800054d0:7166104f2fdf:a28f90ad",
+      "evidence_path": "Ferramentas e Documentos/REVERSE_ENGINEERING_KNOWLEDGE_BASE/REA/EVIDENCE/ghidra_45cffb70e2733c01_1800054d0_7166104f2fdf_a28f90ad.json",
+      "fingerprint": "7166104f2fdf6c45178e428c6927349269cf519d5c79a3bc84b6a841b4b477f3",
+      "name": "CreateScriptSystem",
+      "operation": "analyze_function",
+      "state": "COMPLETE",
+      "system": "CLIENT_ENGINE"
+    }
+  ],
+  "schema_version": 1
+}

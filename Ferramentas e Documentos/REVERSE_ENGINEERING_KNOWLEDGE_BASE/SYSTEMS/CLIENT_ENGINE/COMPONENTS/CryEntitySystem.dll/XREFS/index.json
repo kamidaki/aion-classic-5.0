@@ -1,0 +1,28 @@
+{
+  "count": 3,
+  "items": [
+    {
+      "from_address": "180052f26",
+      "function": "FUN_180052ad0",
+      "ref_type": "DATA",
+      "symbol_or_string": "CLipSync::LoadDialog",
+      "to_address": "180060700"
+    },
+    {
+      "from_address": "180052fde",
+      "function": "FUN_180052ad0",
+      "ref_type": "DATA",
+      "symbol_or_string": "LoadDialog: Unload previous dialog",
+      "to_address": "180060718"
+    },
+    {
+      "from_address": "180052e6e",
+      "function": "FUN_180052ad0",
+      "ref_type": "DATA",
+      "symbol_or_string": "LoadDialog: Loading sound",
+      "to_address": "180060748"
+    }
+  ],
+  "scope": "export Ghidra preservado",
+  "source_export": "Ferramentas e Documentos/REVERSE_ENGINEERING_KNOWLEDGE_BASE/GHIDRA/EXPORTS/a65807f4160c029900363a84b6ca1ec600251040f5afd38ce3adea592272cf22.json"
+}

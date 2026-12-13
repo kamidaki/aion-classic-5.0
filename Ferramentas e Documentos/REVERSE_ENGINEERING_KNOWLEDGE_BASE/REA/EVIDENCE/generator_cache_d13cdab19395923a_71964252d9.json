@@ -1,0 +1,99 @@
+{
+  "analyzed_at": "2026-12-01T13:51:10.333733900Z",
+  "binary_name": "Cry3DEngine.dll",
+  "binary_path": "\\\\?\\D:\\GameForge\\aionclassic\\bin64\\Cry3DEngine.dll",
+  "binary_sha256": "d13cdab19395923afe9ea6207cea381f8b3a37fc73c9e3af664d57f8461adddb",
+  "binary_size": 2436096,
+  "cache_hit": false,
+  "call_edges": [],
+  "decompiled_functions": [],
+  "functions": [],
+  "ghidra_executed": false,
+  "ghidra_version": "12.1.4",
+  "opcode_candidates": [],
+  "packed_limitation": null,
+  "packet_flows": [],
+  "pe": {
+    "architecture": "x86_64",
+    "entry_point_rva": 1890684,
+    "export_dir_rva": 2240672,
+    "file_entropy": 6.2618,
+    "image_base": 6442450944,
+    "import_dir_rva": 2240792,
+    "is_pe64": true,
+    "machine": 34404,
+    "packed_or_protected": false,
+    "protection_reasons": [],
+    "sections": [
+      {
+        "entropy": 6.3455,
+        "name": ".text",
+        "raw_offset": 1024,
+        "raw_size": 1911808,
+        "virtual_address": 4096,
+        "virtual_size": 1911716
+      },
+      {
+        "entropy": 5.438,
+        "name": "TEXT",
+        "raw_offset": 1912832,
+        "raw_size": 1536,
+        "virtual_address": 1916928,
+        "virtual_size": 1473
+      },
+      {
+        "entropy": 5.4171,
+        "name": ".rdata",
+        "raw_offset": 1914368,
+        "raw_size": 324096,
+        "virtual_address": 1921024,
+        "virtual_size": 323752
+      },
+      {
+        "entropy": 0.8523,
+        "name": ".data",
+        "raw_offset": 2238464,
+        "raw_size": 99328,
+        "virtual_address": 2248704,
+        "virtual_size": 134888
+      },
+      {
+        "entropy": 6.2997,
+        "name": ".pdata",
+        "raw_offset": 2337792,
+        "raw_size": 90624,
+        "virtual_address": 2383872,
+        "virtual_size": 90516
+      },
+      {
+        "entropy": 4.7247,
+        "name": ".rsrc",
+        "raw_offset": 2428416,
+        "raw_size": 512,
+        "virtual_address": 2478080,
+        "virtual_size": 480
+      },
+      {
+        "entropy": 5.3999,
+        "name": ".reloc",
+        "raw_offset": 2428928,
+        "raw_size": 7168,
+        "virtual_address": 2482176,
+        "virtual_size": 6972
+      }
+    ],
+    "security_dir_rva": 0,
+    "timestamp": 1791901627,
+    "tls_dir_rva": 2049856
+  },
+  "report_markdown_path": "D:\\AION CLASSIC 5.0 - EMULADOR\\Ferramentas e Documentos\\Aion Emulator Generator - Lost Academy Group\\Produto Compilado\\runtime\\analyses\\reverse_engineering\\re_Cry3DEngine_dll_d13cdab193.md",
+  "session_id": "re-58ec2996fe5048dfb631ab47e0e45975",
+  "strings": [],
+  "structs": [],
+  "symbols": [],
+  "total_functions": 0,
+  "total_strings": 0,
+  "total_symbols": 0,
+  "warnings": [],
+  "xrefs": []
+}

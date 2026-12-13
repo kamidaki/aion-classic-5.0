@@ -1,0 +1,117 @@
+{
+  "generated_at": "2026-12-13T19:02:44-03:00",
+  "items": [
+    {
+      "name": "CryScriptSystem.dll",
+      "path": "Ferramentas e Documentos/Patch final - Client 5.0/bin64/CryScriptSystem.dll",
+      "sha256": "45cffb70e2733c01c47d9d6b7c8a93fef125aaf26a42dedae2dd2d10473b8c59",
+      "size_bytes": 190464,
+      "workspace_hash_match": true
+    },
+    {
+      "name": "ScriptDLL64.dll",
+      "path": "Ferramentas e Documentos/Patch final - Client 5.0/bin64/ScriptDLL64.dll",
+      "sha256": "9af110b159a17f3fcd1430b5078f83ee70aacefdba8f176ff3c9c382639029fa",
+      "size_bytes": 21736960,
+      "workspace_hash_match": true
+    },
+    {
+      "name": "CryEntitySystem.dll",
+      "path": "Ferramentas e Documentos/Patch final - Client 5.0/bin64/CryEntitySystem.dll",
+      "sha256": "a65807f4160c029900363a84b6ca1ec600251040f5afd38ce3adea592272cf22",
+      "size_bytes": 462336,
+      "workspace_hash_match": true
+    },
+    {
+      "name": "CryMovie.dll",
+      "path": "Ferramentas e Documentos/Patch final - Client 5.0/bin64/CryMovie.dll",
+      "sha256": "696fec26b8571e6f30aa950dc4907d703decbd8404136dc1f499259fd68f00d2",
+      "size_bytes": 817664,
+      "workspace_hash_match": true
+    },
+    {
+      "name": "Cry3DEngine.dll",
+      "path": "Ferramentas e Documentos/Patch final - Client 5.0/bin64/Cry3DEngine.dll",
+      "sha256": "d13cdab19395923afe9ea6207cea381f8b3a37fc73c9e3af664d57f8461adddb",
+      "size_bytes": 2436096,
+      "workspace_hash_match": true
+    },
+    {
+      "name": "CryPhysics.dll",
+      "path": "Ferramentas e Documentos/Patch final - Client 5.0/bin64/CryPhysics.dll",
+      "sha256": "e53062aa39caedf01297dfb67f87980288186f8601ac65aee4a6a513d8f934d0",
+      "size_bytes": 1321984,
+      "workspace_hash_match": true
+    },
+    {
+      "name": "Game.dll",
+      "path": "Ferramentas e Documentos/Patch final - Client 5.0/bin64/Game.dll",
+      "sha256": "26dc343465c976c0c0cb81e5fe274811f5cb1ba090fcf7e44f3c7768defbe8e2",
+      "size_bytes": 31753496,
+      "workspace_hash_match": true
+    },
+    {
+      "name": "CrySystem.dll",
+      "path": "Ferramentas e Documentos/Patch final - Client 5.0/bin64/CrySystem.dll",
+      "sha256": "78bca8fb6a0067d52ffd151e3d2987bdaa534f7d7961afee1890fc56c3962224",
+      "size_bytes": 8079136,
+      "workspace_hash_match": true
+    },
+    {
+      "name": "TextEngine.dll",
+      "path": "Ferramentas e Documentos/Patch final - Client 5.0/bin64/TextEngine.dll",
+      "sha256": "c967552a52992dc6a44e51bf1ce79365add151b7e237e5ddc8ca1fb43858abf8",
+      "size_bytes": 78848,
+      "workspace_hash_match": true
+    },
+    {
+      "name": "weather_table.xml",
+      "path": "Código Fonte - Emulador/game-server-remake/data/static_data/weather_table.xml",
+      "sha256": "8eb203aea0db8680d962ad889debb66cbcb442730451e7ef002f2549d6206ea3",
+      "size_bytes": 9225
+    },
+    {
+      "name": "zones_weather.xml",
+      "path": "Código Fonte - Emulador/game-server-remake/data/static_data/zones/zones_weather.xml",
+      "sha256": "b099df6c2e1f96b50baac0e53aad6c66fbce88c6ecb78460811c45ac68683379",
+      "size_bytes": 54643
+    },
+    {
+      "name": "weather_table.xml",
+      "path": "Código Fonte - Emulador/game-server-gameforge/data/static_data/weather_table.xml",
+      "sha256": "8eb203aea0db8680d962ad889debb66cbcb442730451e7ef002f2549d6206ea3",
+      "size_bytes": 9225
+    },
+    {
+      "name": "zones_weather.xml",
+      "path": "Código Fonte - Emulador/game-server-gameforge/data/static_data/zones/zones_weather.xml",
+      "sha256": "b099df6c2e1f96b50baac0e53aad6c66fbce88c6ecb78460811c45ac68683379",
+      "size_bytes": 54643
+    },
+    {
+      "name": "weather_table.xml",
+      "path": "Emulador - Produto Final/GameServer-Remake/data/static_data/weather_table.xml",
+      "sha256": "76327dd4096f73859435c664d528ac4bba48a6e6865820234844b6c65440be52",
+      "size_bytes": 9386
+    },
+    {
+      "name": "zones_weather.xml",
+      "path": "Emulador - Produto Final/GameServer-Remake/data/static_data/zones/zones_weather.xml",
+      "sha256": "826ce155311d7132f58d01dc1b8aec966f210f34269d533d6510ff5e1d14c160",
+      "size_bytes": 55784
+    },
+    {
+      "name": "weather_table.xml",
+      "path": "Emulador - Produto Final/GameServer-GameForge/data/static_data/weather_table.xml",
+      "sha256": "76327dd4096f73859435c664d528ac4bba48a6e6865820234844b6c65440be52",
+      "size_bytes": 9386
+    },
+    {
+      "name": "zones_weather.xml",
+      "path": "Emulador - Produto Final/GameServer-GameForge/data/static_data/zones/zones_weather.xml",
+      "sha256": "826ce155311d7132f58d01dc1b8aec966f210f34269d533d6510ff5e1d14c160",
+      "size_bytes": 55784
+    }
+  ],
+  "schema_version": 1
+}

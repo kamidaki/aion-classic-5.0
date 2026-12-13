@@ -1,0 +1,25 @@
+{
+  "binary_sha256": "d13cdab19395923afe9ea6207cea381f8b3a37fc73c9e3af664d57f8461adddb",
+  "call_edges_exported": 0,
+  "component": "Cry3DEngine.dll",
+  "export_path": null,
+  "functions_exported": 0,
+  "ghidra_project_id": null,
+  "ghidra_version": null,
+  "knowledge_state": "RECOVERED",
+  "limitations": [
+    "Ghidra não foi executado para este registro; a evidência contém apenas o escopo do scanner existente."
+  ],
+  "original_path": "\\\\?\\D:\\GameForge\\aionclassic\\bin64\\Cry3DEngine.dll",
+  "pseudocode_functions": 0,
+  "report_path": "Ferramentas e Documentos/REVERSE_ENGINEERING_KNOWLEDGE_BASE/SYSTEMS/CLIENT_ENGINE/COMPONENTS/Cry3DEngine.dll/RAW_EVIDENCE/re_Cry3DEngine_dll_d13cdab193.md",
+  "schema_version": 1,
+  "size_bytes": 2436096,
+  "state": "PARTIAL",
+  "strings_exported": 0,
+  "symbols_exported": 0,
+  "system": "CLIENT_ENGINE",
+  "updated_at": "2026-12-13T19:02:05-03:00",
+  "workspace_path": "Ferramentas e Documentos/Patch final - Client 5.0/bin64/Cry3DEngine.dll",
+  "xrefs_exported": 0
+}

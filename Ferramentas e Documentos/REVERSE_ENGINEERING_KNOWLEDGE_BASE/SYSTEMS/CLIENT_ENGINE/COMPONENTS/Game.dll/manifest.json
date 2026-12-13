@@ -1,0 +1,28 @@
+{
+  "binary_sha256": "26dc343465c976c0c0cb81e5fe274811f5cb1ba090fcf7e44f3c7768defbe8e2",
+  "call_edges_exported": 0,
+  "component": "Game.dll",
+  "export_path": null,
+  "functions_exported": 0,
+  "ghidra_project_id": null,
+  "ghidra_version": null,
+  "knowledge_state": "RECOVERED",
+  "limitations": [
+    "Binário 'Game.dll' apresenta indícios de proteção/empacotamento: Seção PE com nome anômalo/ofuscado: '   ' (entropia 4.83); Seção PE com nome anômalo/ofuscado: 'vdzakmlo' (entropia 5.54); Seção PE com nome anômalo/ofuscado: 'ixwinryb' (entropia 5.14); Seção padrão '.text' ausente (indício de packer/protetor); Tabela de imports extremamente reduzida (128 bytes) para binário de 31753496 bytes (IAT possivelmente protegida)",
+    "Binário protegido/empacotado em disco; a evidência não comprova comportamento interno desempacotado.",
+    "Ghidra não foi executado para este registro; a evidência contém apenas o escopo do scanner existente.",
+    "Para extração completa de funções e opcodes internos, recomenda-se fornecer também um dump desempacotado ou tabela de opcodes no perfil."
+  ],
+  "original_path": "\\\\?\\D:\\GameForge\\aionclassic\\bin64\\Game.dll",
+  "pseudocode_functions": 0,
+  "report_path": "Ferramentas e Documentos/REVERSE_ENGINEERING_KNOWLEDGE_BASE/SYSTEMS/CLIENT_ENGINE/COMPONENTS/Game.dll/RAW_EVIDENCE/re_Game_dll_26dc343465.md",
+  "schema_version": 1,
+  "size_bytes": 31753496,
+  "state": "PARTIAL",
+  "strings_exported": 0,
+  "symbols_exported": 0,
+  "system": "CLIENT_ENGINE",
+  "updated_at": "2026-12-13T19:02:05-03:00",
+  "workspace_path": "Ferramentas e Documentos/Patch final - Client 5.0/bin64/Game.dll",
+  "xrefs_exported": 0
+}

@@ -1,0 +1,25 @@
+{
+  "binary_sha256": "c967552a52992dc6a44e51bf1ce79365add151b7e237e5ddc8ca1fb43858abf8",
+  "call_edges_exported": 75,
+  "component": "TextEngine.dll",
+  "export_path": "Ferramentas e Documentos/REVERSE_ENGINEERING_KNOWLEDGE_BASE/GHIDRA/EXPORTS/c967552a52992dc6a44e51bf1ce79365add151b7e237e5ddc8ca1fb43858abf8.json",
+  "functions_exported": 240,
+  "ghidra_project_id": "c967552a52992dc6",
+  "ghidra_version": "12.1.4",
+  "knowledge_state": "RECOVERED",
+  "limitations": [
+    "Pseudocódigo disponível para 30 funções; não há prova de cobertura integral."
+  ],
+  "original_path": "\\\\?\\D:\\GameForge\\aionclassic\\bin64\\TextEngine.dll",
+  "pseudocode_functions": 30,
+  "report_path": "Ferramentas e Documentos/REVERSE_ENGINEERING_KNOWLEDGE_BASE/SYSTEMS/CLIENT_ENGINE/COMPONENTS/TextEngine.dll/RAW_EVIDENCE/re_TextEngine_dll_c967552a52.md",
+  "schema_version": 1,
+  "size_bytes": 78848,
+  "state": "PARTIAL",
+  "strings_exported": 78,
+  "symbols_exported": 1462,
+  "system": "CLIENT_ENGINE",
+  "updated_at": "2026-12-13T19:02:05-03:00",
+  "workspace_path": "Ferramentas e Documentos/Patch final - Client 5.0/bin64/TextEngine.dll",
+  "xrefs_exported": 0
+}

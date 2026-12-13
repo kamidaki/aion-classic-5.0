@@ -1,0 +1,25 @@
+{
+  "binary_sha256": "9af110b159a17f3fcd1430b5078f83ee70aacefdba8f176ff3c9c382639029fa",
+  "call_edges_exported": 0,
+  "component": "ScriptDLL64.dll",
+  "export_path": null,
+  "functions_exported": 0,
+  "ghidra_project_id": null,
+  "ghidra_version": null,
+  "knowledge_state": "RECOVERED",
+  "limitations": [
+    "Ghidra não foi executado para este registro; a evidência contém apenas o escopo do scanner existente."
+  ],
+  "original_path": "\\\\?\\D:\\GameForge\\aionclassic\\bin64\\ScriptDLL64.dll",
+  "pseudocode_functions": 0,
+  "report_path": "Ferramentas e Documentos/REVERSE_ENGINEERING_KNOWLEDGE_BASE/SYSTEMS/CLIENT_ENGINE/COMPONENTS/ScriptDLL64.dll/RAW_EVIDENCE/re_ScriptDLL64_dll_9af110b159.md",
+  "schema_version": 1,
+  "size_bytes": 21736960,
+  "state": "PARTIAL",
+  "strings_exported": 0,
+  "symbols_exported": 0,
+  "system": "CLIENT_ENGINE",
+  "updated_at": "2026-12-13T19:02:04-03:00",
+  "workspace_path": "Ferramentas e Documentos/Patch final - Client 5.0/bin64/ScriptDLL64.dll",
+  "xrefs_exported": 0
+}

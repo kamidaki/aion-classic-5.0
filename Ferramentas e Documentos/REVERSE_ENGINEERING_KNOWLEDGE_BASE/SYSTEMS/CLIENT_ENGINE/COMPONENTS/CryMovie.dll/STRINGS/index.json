@@ -1,0 +1,3011 @@
+{
+  "count": 601,
+  "items": [
+    {
+      "address": "1800a3730",
+      "protocol_relevant": false,
+      "value": "Position"
+    },
+    {
+      "address": "1800a3740",
+      "protocol_relevant": false,
+      "value": "Rotation"
+    },
+    {
+      "address": "1800a3750",
+      "protocol_relevant": false,
+      "value": "Event"
+    },
+    {
+      "address": "1800a3758",
+      "protocol_relevant": false,
+      "value": "Target"
+    },
+    {
+      "address": "1800a3768",
+      "protocol_relevant": false,
+      "value": "DOF_focalDistance"
+    },
+    {
+      "address": "1800a3780",
+      "protocol_relevant": false,
+      "value": "DOF_focalArea"
+    },
+    {
+      "address": "1800a3790",
+      "protocol_relevant": false,
+      "value": "DOF_focalCoc"
+    },
+    {
+      "address": "1800a37a0",
+      "protocol_relevant": false,
+      "value": "Screen Fx"
+    },
+    {
+      "address": "1800a37b0",
+      "protocol_relevant": false,
+      "value": "r_mrt_dof"
+    },
+    {
+      "address": "1800a37c0",
+      "protocol_relevant": false,
+      "value": "r_mrt_dofFocalDist"
+    },
+    {
+      "address": "1800a37d8",
+      "protocol_relevant": false,
+      "value": "r_mrt_dofFocalRange"
+    },
+    {
+      "address": "1800a37f0",
+      "protocol_relevant": false,
+      "value": "r_mrt_dofCoc"
+    },
+    {
+      "address": "1800a3808",
+      "protocol_relevant": false,
+      "value": "vector<T> too long"
+    },
+    {
+      "address": "1800a4888",
+      "protocol_relevant": false,
+      "value": "%g,%g,%g"
+    },
+    {
+      "address": "1800a7a78",
+      "protocol_relevant": false,
+      "value": "Scale"
+    },
+    {
+      "address": "1800a7a80",
+      "protocol_relevant": false,
+      "value": "Visiblity"
+    },
+    {
+      "address": "1800a7a90",
+      "protocol_relevant": false,
+      "value": "AttachEvents"
+    },
+    {
+      "address": "1800a7aa0",
+      "protocol_relevant": false,
+      "value": "DetachEvents"
+    },
+    {
+      "address": "1800a7ab0",
+      "protocol_relevant": false,
+      "value": "DummyEvents"
+    },
+    {
+      "address": "1800a7ac0",
+      "protocol_relevant": false,
+      "value": "Equip_weapon"
+    },
+    {
+      "address": "1800a7ad0",
+      "protocol_relevant": false,
+      "value": "Camera"
+    },
+    {
+      "address": "1800a7ad8",
+      "protocol_relevant": false,
+      "value": "Sound1"
+    },
+    {
+      "address": "1800a7ae0",
+      "protocol_relevant": false,
+      "value": "Sound2"
+    },
+    {
+      "address": "1800a7ae8",
+      "protocol_relevant": false,
+      "value": "Sound3"
+    },
+    {
+      "address": "1800a7af0",
+      "protocol_relevant": false,
+      "value": "Sound4"
+    },
+    {
+      "address": "1800a7af8",
+      "protocol_relevant": false,
+      "value": "Sound5"
+    },
+    {
+      "address": "1800a7b00",
+      "protocol_relevant": false,
+      "value": "Sound6"
+    },
+    {
+      "address": "1800a7b08",
+      "protocol_relevant": false,
+      "value": "Sound7"
+    },
+    {
+      "address": "1800a7b10",
+      "protocol_relevant": false,
+      "value": "Sound8"
+    },
+    {
+      "address": "1800a7b18",
+      "protocol_relevant": false,
+      "value": "Sound9"
+    },
+    {
+      "address": "1800a7b20",
+      "protocol_relevant": false,
+      "value": "Sound10"
+    },
+    {
+      "address": "1800a7b28",
+      "protocol_relevant": false,
+      "value": "DefaultAnimation"
+    },
+    {
+      "address": "1800a7b40",
+      "protocol_relevant": false,
+      "value": "Animation2"
+    },
+    {
+      "address": "1800a7b50",
+      "protocol_relevant": false,
+      "value": "Animation3"
+    },
+    {
+      "address": "1800a7b60",
+      "protocol_relevant": false,
+      "value": "Animation4"
+    },
+    {
+      "address": "1800a7b70",
+      "protocol_relevant": false,
+      "value": "Animation5"
+    },
+    {
+      "address": "1800a7b80",
+      "protocol_relevant": false,
+      "value": "Animation6"
+    },
+    {
+      "address": "1800a7b90",
+      "protocol_relevant": false,
+      "value": "Animation7"
+    },
+    {
+      "address": "1800a7ba0",
+      "protocol_relevant": false,
+      "value": "Expression1"
+    },
+    {
+      "address": "1800a7bb0",
+      "protocol_relevant": false,
+      "value": "Expression2"
+    },
+    {
+      "address": "1800a7bc0",
+      "protocol_relevant": false,
+      "value": "Expression3"
+    },
+    {
+      "address": "1800a7bcc",
+      "protocol_relevant": false,
+      "value": "Effect"
+    },
+    {
+      "address": "1800a7bd8",
+      "protocol_relevant": false,
+      "value": "Effect2"
+    },
+    {
+      "address": "1800a7be0",
+      "protocol_relevant": false,
+      "value": "Effect3"
+    },
+    {
+      "address": "1800a7be8",
+      "protocol_relevant": false,
+      "value": "CustomEffect"
+    },
+    {
+      "address": "1800a7c00",
+      "protocol_relevant": false,
+      "value": "Sequence"
+    },
+    {
+      "address": "1800a7c10",
+      "protocol_relevant": false,
+      "value": "Decal/Console"
+    },
+    {
+      "address": "1800a7c20",
+      "protocol_relevant": false,
+      "value": "Decal/Console1"
+    },
+    {
+      "address": "1800a7c30",
+      "protocol_relevant": false,
+      "value": "Decal/Console2"
+    },
+    {
+      "address": "1800a7c40",
+      "protocol_relevant": false,
+      "value": "Decal/Console3"
+    },
+    {
+      "address": "1800a7c50",
+      "protocol_relevant": false,
+      "value": "DamageAct"
+    },
+    {
+      "address": "1800a7c60",
+      "protocol_relevant": false,
+      "value": "DamageAct1"
+    },
+    {
+      "address": "1800a7c70",
+      "protocol_relevant": false,
+      "value": "DamageAct2"
+    },
+    {
+      "address": "1800a7c7c",
+      "protocol_relevant": false,
+      "value": "Trail1"
+    },
+    {
+      "address": "1800a7c84",
+      "protocol_relevant": false,
+      "value": "Trail2"
+    },
+    {
+      "address": "1800a7c8c",
+      "protocol_relevant": false,
+      "value": "Trail3"
+    },
+    {
+      "address": "1800a7c94",
+      "protocol_relevant": false,
+      "value": "Trail4"
+    },
+    {
+      "address": "1800a7ca0",
+      "protocol_relevant": false,
+      "value": "SkillAttach"
+    },
+    {
+      "address": "1800a7cb0",
+      "protocol_relevant": false,
+      "value": "HitPoint"
+    },
+    {
+      "address": "1800a7cc0",
+      "protocol_relevant": false,
+      "value": "SkillFX"
+    },
+    {
+      "address": "1800a7cc8",
+      "protocol_relevant": false,
+      "value": "Screen"
+    },
+    {
+      "address": "1800a7cd0",
+      "protocol_relevant": false,
+      "value": "GameView"
+    },
+    {
+      "address": "1800a7cdc",
+      "protocol_relevant": false,
+      "value": "Speech"
+    },
+    {
+      "address": "1800a7ce8",
+      "protocol_relevant": false,
+      "value": "HeadRotate"
+    },
+    {
+      "address": "1800a7cf8",
+      "protocol_relevant": false,
+      "value": "Narration"
+    },
+    {
+      "address": "1800a7d08",
+      "protocol_relevant": false,
+      "value": "Grab_Rope"
+    },
+    {
+      "address": "1800a7d18",
+      "protocol_relevant": false,
+      "value": "Release_Rope"
+    },
+    {
+      "address": "1800a7d28",
+      "protocol_relevant": false,
+      "value": "Expression_face"
+    },
+    {
+      "address": "1800a7d38",
+      "protocol_relevant": false,
+      "value": "Expression_eye"
+    },
+    {
+      "address": "1800a7d48",
+      "protocol_relevant": false,
+      "value": "Expression_lip"
+    },
+    {
+      "address": "1800a7d58",
+      "protocol_relevant": false,
+      "value": "Music"
+    },
+    {
+      "address": "1800a7d60",
+      "protocol_relevant": false,
+      "value": "Value"
+    },
+    {
+      "address": "1800a7d68",
+      "protocol_relevant": false,
+      "value": "Parteff"
+    },
+    {
+      "address": "1800a7d70",
+      "protocol_relevant": false,
+      "value": "Image1"
+    },
+    {
+      "address": "1800a7d78",
+      "protocol_relevant": false,
+      "value": "Image2"
+    },
+    {
+      "address": "1800a7d80",
+      "protocol_relevant": false,
+      "value": "Image3"
+    },
+    {
+      "address": "1800a7d88",
+      "protocol_relevant": false,
+      "value": "Image4"
+    },
+    {
+      "address": "1800a7d90",
+      "protocol_relevant": false,
+      "value": "Image5"
+    },
+    {
+      "address": "1800a7d98",
+      "protocol_relevant": false,
+      "value": "Image6"
+    },
+    {
+      "address": "1800a7da0",
+      "protocol_relevant": false,
+      "value": "Image7"
+    },
+    {
+      "address": "1800a7da8",
+      "protocol_relevant": false,
+      "value": "Image8"
+    },
+    {
+      "address": "1800a7db0",
+      "protocol_relevant": false,
+      "value": "Image9"
+    },
+    {
+      "address": "1800a7db8",
+      "protocol_relevant": false,
+      "value": "Image10"
+    },
+    {
+      "address": "1800a7dc0",
+      "protocol_relevant": false,
+      "value": "Tod_Control"
+    },
+    {
+      "address": "1800a7dd0",
+      "protocol_relevant": false,
+      "value": "JumpPoint"
+    },
+    {
+      "address": "1800a7de0",
+      "protocol_relevant": false,
+      "value": "DOF_focal_distance"
+    },
+    {
+      "address": "1800a7df8",
+      "protocol_relevant": false,
+      "value": "DOF_foacl_area"
+    },
+    {
+      "address": "1800a7e08",
+      "protocol_relevant": false,
+      "value": "Skill_Detach"
+    },
+    {
+      "address": "1800a7e18",
+      "protocol_relevant": false,
+      "value": "Show_Weapon"
+    },
+    {
+      "address": "1800a7e28",
+      "protocol_relevant": false,
+      "value": "FxCameraEffect"
+    },
+    {
+      "address": "1800a7e38",
+      "protocol_relevant": false,
+      "value": "FxScreen"
+    },
+    {
+      "address": "1800a7e48",
+      "protocol_relevant": false,
+      "value": "PathInfo"
+    },
+    {
+      "address": "1800a7e54",
+      "protocol_relevant": false,
+      "value": "Light"
+    },
+    {
+      "address": "1800a7e60",
+      "protocol_relevant": false,
+      "value": "Animations"
+    },
+    {
+      "address": "1800a7e70",
+      "protocol_relevant": false,
+      "value": "animation"
+    },
+    {
+      "address": "1800a7e80",
+      "protocol_relevant": false,
+      "value": "Tool_ParamID"
+    },
+    {
+      "address": "1800a7e90",
+      "protocol_relevant": false,
+      "value": "ParamId"
+    },
+    {
+      "address": "1800a7e98",
+      "protocol_relevant": false,
+      "value": "Track"
+    },
+    {
+      "address": "1800a7ea0",
+      "protocol_relevant": false,
+      "value": "grab_rope"
+    },
+    {
+      "address": "1800a7eb0",
+      "protocol_relevant": false,
+      "value": "release_rope"
+    },
+    {
+      "address": "1800a7ec0",
+      "protocol_relevant": false,
+      "value": "hitpoint"
+    },
+    {
+      "address": "1800a7ecc",
+      "protocol_relevant": false,
+      "value": "trail"
+    },
+    {
+      "address": "1800a7ed4",
+      "protocol_relevant": false,
+      "value": "sound"
+    },
+    {
+      "address": "1800a7ee1",
+      "protocol_relevant": false,
+      "value": "killfx"
+    },
+    {
+      "address": "1800a7ee8",
+      "protocol_relevant": false,
+      "value": "jumppoint"
+    },
+    {
+      "address": "1800a7ef8",
+      "protocol_relevant": false,
+      "value": "equip_weapon"
+    },
+    {
+      "address": "1800a7f08",
+      "protocol_relevant": false,
+      "value": "attach"
+    },
+    {
+      "address": "1800a7f10",
+      "protocol_relevant": false,
+      "value": "detach"
+    },
+    {
+      "address": "1800a7f18",
+      "protocol_relevant": false,
+      "value": "expression"
+    },
+    {
+      "address": "1800a7f40",
+      "protocol_relevant": false,
+      "value": "parteff"
+    },
+    {
+      "address": "1800a7f48",
+      "protocol_relevant": false,
+      "value": "Decal"
+    },
+    {
+      "address": "1800a7f50",
+      "protocol_relevant": false,
+      "value": "TOOL_ParamId"
+    },
+    {
+      "address": "1800a7f60",
+      "protocol_relevant": false,
+      "value": "effect"
+    },
+    {
+      "address": "1800a7f68",
+      "protocol_relevant": false,
+      "value": "decal"
+    },
+    {
+      "address": "1800a7f70",
+      "protocol_relevant": false,
+      "value": "blends"
+    },
+    {
+      "address": "1800a7f78",
+      "protocol_relevant": false,
+      "value": "shoot"
+    },
+    {
+      "address": "1800a7f80",
+      "protocol_relevant": false,
+      "value": "default"
+    },
+    {
+      "address": "1800a7f98",
+      "protocol_relevant": false,
+      "value": "GroupName"
+    },
+    {
+      "address": "1800a7fa8",
+      "protocol_relevant": false,
+      "value": "NodeClass"
+    },
+    {
+      "address": "1800a7fc0",
+      "protocol_relevant": false,
+      "value": "ParentName"
+    },
+    {
+      "address": "1800a7fd0",
+      "protocol_relevant": false,
+      "value": "ParentEntityId"
+    },
+    {
+      "address": "1800a7fe0",
+      "protocol_relevant": false,
+      "value": "TargetId"
+    },
+    {
+      "address": "1800a7ff0",
+      "protocol_relevant": false,
+      "value": "EntityClassId"
+    },
+    {
+      "address": "1800a8000",
+      "protocol_relevant": false,
+      "value": "EntityId"
+    },
+    {
+      "address": "1800a8010",
+      "protocol_relevant": false,
+      "value": "IsBinded"
+    },
+    {
+      "address": "1800a8020",
+      "protocol_relevant": false,
+      "value": "BindedNodeName"
+    },
+    {
+      "address": "1800a8030",
+      "protocol_relevant": false,
+      "value": "RiderBoneName"
+    },
+    {
+      "address": "1800a8040",
+      "protocol_relevant": false,
+      "value": "HorseBoneName"
+    },
+    {
+      "address": "1800a8058",
+      "protocol_relevant": false,
+      "value": "Flags"
+    },
+    {
+      "address": "1800a8060",
+      "protocol_relevant": false,
+      "value": "StartTime"
+    },
+    {
+      "address": "1800a8070",
+      "protocol_relevant": false,
+      "value": "EndTime"
+    },
+    {
+      "address": "1800a8088",
+      "protocol_relevant": false,
+      "value": "direction"
+    },
+    {
+      "address": "1800a8098",
+      "protocol_relevant": false,
+      "value": "totarget"
+    },
+    {
+      "address": "1800a80a4",
+      "protocol_relevant": false,
+      "value": "toself"
+    },
+    {
+      "address": "1800a80ac",
+      "protocol_relevant": false,
+      "value": "zbone"
+    },
+    {
+      "address": "1800a80b8",
+      "protocol_relevant": false,
+      "value": "Tool_value"
+    },
+    {
+      "address": "1800a80d0",
+      "protocol_relevant": false,
+      "value": "Tool_name"
+    },
+    {
+      "address": "1800a80e0",
+      "protocol_relevant": false,
+      "value": "bActive"
+    },
+    {
+      "address": "1800a80e8",
+      "protocol_relevant": false,
+      "value": "where"
+    },
+    {
+      "address": "1800a810c",
+      "protocol_relevant": false,
+      "value": "value"
+    },
+    {
+      "address": "1800a812c",
+      "protocol_relevant": false,
+      "value": "easeto"
+    },
+    {
+      "address": "1800a8138",
+      "protocol_relevant": false,
+      "value": "easefrom"
+    },
+    {
+      "address": "1800a8148",
+      "protocol_relevant": false,
+      "value": "ignorePhys"
+    },
+    {
+      "address": "1800a8158",
+      "protocol_relevant": false,
+      "value": "normal"
+    },
+    {
+      "address": "1800a8590",
+      "protocol_relevant": false,
+      "value": "invalid string position"
+    },
+    {
+      "address": "1800a85a8",
+      "protocol_relevant": false,
+      "value": "string too long"
+    },
+    {
+      "address": "1800a8850",
+      "protocol_relevant": false,
+      "value": "Animation"
+    },
+    {
+      "address": "1800a885c",
+      "protocol_relevant": false,
+      "value": "Scene"
+    },
+    {
+      "address": "1800a8868",
+      "protocol_relevant": false,
+      "value": "TextFile"
+    },
+    {
+      "address": "1800a8874",
+      "protocol_relevant": false,
+      "value": "Nodes"
+    },
+    {
+      "address": "1800a8888",
+      "protocol_relevant": false,
+      "value": "blend_in"
+    },
+    {
+      "address": "1800a8898",
+      "protocol_relevant": false,
+      "value": "blend_out"
+    },
+    {
+      "address": "1800a88a8",
+      "protocol_relevant": false,
+      "value": "soundoptiontype"
+    },
+    {
+      "address": "1800a88b8",
+      "protocol_relevant": false,
+      "value": "Tool_NodeID"
+    },
+    {
+      "address": "1800a88c8",
+      "protocol_relevant": false,
+      "value": "TOOL_filename"
+    },
+    {
+      "address": "1800a88d8",
+      "protocol_relevant": false,
+      "value": "trailend"
+    },
+    {
+      "address": "1800a88e8",
+      "protocol_relevant": false,
+      "value": "cutscenetext"
+    },
+    {
+      "address": "1800a8908",
+      "protocol_relevant": false,
+      "value": "text"
+    },
+    {
+      "address": "1800a8918",
+      "protocol_relevant": false,
+      "value": "label"
+    },
+    {
+      "address": "1800a8928",
+      "protocol_relevant": false,
+      "value": "GameLang"
+    },
+    {
+      "address": "1800a8960",
+      "protocol_relevant": false,
+      "value": "GameLang"
+    },
+    {
+      "address": "1800a8970",
+      "protocol_relevant": false,
+      "value": "map/set<T> too long"
+    },
+    {
+      "address": "1800a8998",
+      "protocol_relevant": false,
+      "value": "whole_face"
+    },
+    {
+      "address": "1800a89a8",
+      "protocol_relevant": false,
+      "value": "upperBody"
+    },
+    {
+      "address": "1800a89b8",
+      "protocol_relevant": false,
+      "value": "lowerBody"
+    },
+    {
+      "address": "1800a89c8",
+      "protocol_relevant": false,
+      "value": "wholeBody"
+    },
+    {
+      "address": "1800a89e0",
+      "protocol_relevant": false,
+      "value": "blend_flag"
+    },
+    {
+      "address": "1800a89f0",
+      "protocol_relevant": false,
+      "value": "TOOL_name"
+    },
+    {
+      "address": "1800a89fc",
+      "protocol_relevant": false,
+      "value": "length"
+    },
+    {
+      "address": "1800a8a04",
+      "protocol_relevant": false,
+      "value": "blend"
+    },
+    {
+      "address": "1800a8a0c",
+      "protocol_relevant": false,
+      "value": "speed"
+    },
+    {
+      "address": "1800a8a1c",
+      "protocol_relevant": false,
+      "value": "unload"
+    },
+    {
+      "address": "1800a8a24",
+      "protocol_relevant": false,
+      "value": "start"
+    },
+    {
+      "address": "1800a8a2c",
+      "protocol_relevant": false,
+      "value": "static"
+    },
+    {
+      "address": "1800a8a38",
+      "protocol_relevant": false,
+      "value": "animation_length"
+    },
+    {
+      "address": "1800a8a51",
+      "protocol_relevant": false,
+      "value": "CCharacterTrack::SerializeKey: couldn't find caf data... (%s)"
+    },
+    {
+      "address": "1800a8a90",
+      "protocol_relevant": false,
+      "value": "filename"
+    },
+    {
+      "address": "1800a8aa0",
+      "protocol_relevant": false,
+      "value": "damagetype"
+    },
+    {
+      "address": "1800a8ba8",
+      "protocol_relevant": false,
+      "value": "[ERROR] %s"
+    },
+    {
+      "address": "1800a8bb8",
+      "protocol_relevant": false,
+      "value": "BodyTypes"
+    },
+    {
+      "address": "1800a8bd0",
+      "protocol_relevant": false,
+      "value": "BodyScales"
+    },
+    {
+      "address": "1800a8bf8",
+      "protocol_relevant": false,
+      "value": "BodyScale"
+    },
+    {
+      "address": "1800a8c10",
+      "protocol_relevant": false,
+      "value": "name"
+    },
+    {
+      "address": "1800a8c20",
+      "protocol_relevant": false,
+      "value": "display"
+    },
+    {
+      "address": "1800a8c38",
+      "protocol_relevant": false,
+      "value": "Scale"
+    },
+    {
+      "address": "1800a8c48",
+      "protocol_relevant": false,
+      "value": "Trans"
+    },
+    {
+      "address": "1800a8c58",
+      "protocol_relevant": false,
+      "value": "bone"
+    },
+    {
+      "address": "1800a8c70",
+      "protocol_relevant": false,
+      "value": "minx"
+    },
+    {
+      "address": "1800a8c80",
+      "protocol_relevant": false,
+      "value": "miny"
+    },
+    {
+      "address": "1800a8c90",
+      "protocol_relevant": false,
+      "value": "minz"
+    },
+    {
+      "address": "1800a8ca0",
+      "protocol_relevant": false,
+      "value": "inverseDecrease"
+    },
+    {
+      "address": "1800a8cc0",
+      "protocol_relevant": false,
+      "value": "multiply"
+    },
+    {
+      "address": "1800a8cdf",
+      "protocol_relevant": false,
+      "value": ">command"
+    },
+    {
+      "address": "1800a8ce8",
+      "protocol_relevant": false,
+      "value": "Tool_x"
+    },
+    {
+      "address": "1800a8cf0",
+      "protocol_relevant": false,
+      "value": "Tool_y"
+    },
+    {
+      "address": "1800a8cf8",
+      "protocol_relevant": false,
+      "value": "Tool_z"
+    },
+    {
+      "address": "1800a8d00",
+      "protocol_relevant": false,
+      "value": "Tool_size"
+    },
+    {
+      "address": "1800a8d10",
+      "protocol_relevant": false,
+      "value": "Tool_lifetime"
+    },
+    {
+      "address": "1800a8d20",
+      "protocol_relevant": false,
+      "value": "Tool_filename"
+    },
+    {
+      "address": "1800a8d30",
+      "protocol_relevant": false,
+      "value": "Tool_attach"
+    },
+    {
+      "address": "1800a8d40",
+      "protocol_relevant": false,
+      "value": "CrySystem.dll"
+    },
+    {
+      "address": "1800a8d50",
+      "protocol_relevant": false,
+      "value": "CryMalloc"
+    },
+    {
+      "address": "1800a8d60",
+      "protocol_relevant": false,
+      "value": "CryRealloc"
+    },
+    {
+      "address": "1800a8d70",
+      "protocol_relevant": false,
+      "value": "CryReallocSize"
+    },
+    {
+      "address": "1800a8d80",
+      "protocol_relevant": false,
+      "value": "CryCalloc"
+    },
+    {
+      "address": "1800a8d90",
+      "protocol_relevant": false,
+      "value": "CryFree"
+    },
+    {
+      "address": "1800a8d98",
+      "protocol_relevant": false,
+      "value": "CryFreeSize"
+    },
+    {
+      "address": "1800a8da8",
+      "protocol_relevant": false,
+      "value": "Memory Manager"
+    },
+    {
+      "address": "1800a8db8",
+      "protocol_relevant": false,
+      "value": "Could not access CrySystem.dll (check working directory)"
+    },
+    {
+      "address": "1800a8df8",
+      "protocol_relevant": false,
+      "value": "screen_fx_name"
+    },
+    {
+      "address": "1800a9088",
+      "protocol_relevant": false,
+      "value": "target"
+    },
+    {
+      "address": "1800a9090",
+      "protocol_relevant": false,
+      "value": "FX_Trail_Front"
+    },
+    {
+      "address": "1800a90a0",
+      "protocol_relevant": false,
+      "value": "FX_Trail_End"
+    },
+    {
+      "address": "1800a90d0",
+      "protocol_relevant": false,
+      "value": "Joint16"
+    },
+    {
+      "address": "1800a90e0",
+      "protocol_relevant": false,
+      "value": "Joint14"
+    },
+    {
+      "address": "1800a90f0",
+      "protocol_relevant": false,
+      "value": "Joint12"
+    },
+    {
+      "address": "1800a9100",
+      "protocol_relevant": false,
+      "value": "Joint10"
+    },
+    {
+      "address": "1800a9150",
+      "protocol_relevant": false,
+      "value": "scale"
+    },
+    {
+      "address": "1800a9158",
+      "protocol_relevant": false,
+      "value": "bonename"
+    },
+    {
+      "address": "1800a9588",
+      "protocol_relevant": false,
+      "value": "TemplDecal"
+    },
+    {
+      "address": "1800a9618",
+      "protocol_relevant": false,
+      "value": "Data\\CustomPreset\\BodyTypes.xml"
+    },
+    {
+      "address": "1800a9640",
+      "protocol_relevant": false,
+      "value": "[MOVIE] CAnimEntityNode::OnEntityRemoved id = %d, class = %d, name = %s"
+    },
+    {
+      "address": "1800a9688",
+      "protocol_relevant": false,
+      "value": "Visibility"
+    },
+    {
+      "address": "1800a9694",
+      "protocol_relevant": false,
+      "value": "Event1"
+    },
+    {
+      "address": "1800a969c",
+      "protocol_relevant": false,
+      "value": "Event2"
+    },
+    {
+      "address": "1800a96a4",
+      "protocol_relevant": false,
+      "value": "Event3"
+    },
+    {
+      "address": "1800a96ac",
+      "protocol_relevant": false,
+      "value": "Event4"
+    },
+    {
+      "address": "1800a96b4",
+      "protocol_relevant": false,
+      "value": "Event5"
+    },
+    {
+      "address": "1800a96bc",
+      "protocol_relevant": false,
+      "value": "Event6"
+    },
+    {
+      "address": "1800a96c8",
+      "protocol_relevant": false,
+      "value": "Animation1"
+    },
+    {
+      "address": "1800a96d8",
+      "protocol_relevant": false,
+      "value": "Effect1"
+    },
+    {
+      "address": "1800a96e0",
+      "protocol_relevant": false,
+      "value": "DamageAct3"
+    },
+    {
+      "address": "1800a96f0",
+      "protocol_relevant": false,
+      "value": "windpath"
+    },
+    {
+      "address": "1800a9700",
+      "protocol_relevant": false,
+      "value": "e_enable_sync"
+    },
+    {
+      "address": "1800a9710",
+      "protocol_relevant": false,
+      "value": "FX_Trail_Front_Right"
+    },
+    {
+      "address": "1800a9728",
+      "protocol_relevant": false,
+      "value": "FX_Trail_End_Right"
+    },
+    {
+      "address": "1800a9740",
+      "protocol_relevant": false,
+      "value": "FX_Trail_Front_Left"
+    },
+    {
+      "address": "1800a9758",
+      "protocol_relevant": false,
+      "value": "FX_Trail_End_Left"
+    },
+    {
+      "address": "1800a9770",
+      "protocol_relevant": false,
+      "value": "Aion_Char_Weapon_TrailNormal"
+    },
+    {
+      "address": "1800a9790",
+      "protocol_relevant": false,
+      "value": "Aion_Char_Weapon_TrailDefault"
+    },
+    {
+      "address": "1800a97b0",
+      "protocol_relevant": false,
+      "value": "_hair.cgf"
+    },
+    {
+      "address": "1800a97c0",
+      "protocol_relevant": false,
+      "value": "_hair_lod1.cgf"
+    },
+    {
+      "address": "1800a97d0",
+      "protocol_relevant": false,
+      "value": "_hair_lod2.cgf"
+    },
+    {
+      "address": "1800a97e0",
+      "protocol_relevant": false,
+      "value": "_helmet.cgf"
+    },
+    {
+      "address": "1800a97f0",
+      "protocol_relevant": false,
+      "value": "_helmet_lod1.cgf"
+    },
+    {
+      "address": "1800a9808",
+      "protocol_relevant": false,
+      "value": "_helmet_lod2.cgf"
+    },
+    {
+      "address": "1800a9820",
+      "protocol_relevant": false,
+      "value": "_mane.cgf"
+    },
+    {
+      "address": "1800a9830",
+      "protocol_relevant": false,
+      "value": "_skirt.cgf"
+    },
+    {
+      "address": "1800a9840",
+      "protocol_relevant": false,
+      "value": "_skirt_lod1.cgf"
+    },
+    {
+      "address": "1800a9850",
+      "protocol_relevant": false,
+      "value": "_skirt_lod2.cgf"
+    },
+    {
+      "address": "1800a9860",
+      "protocol_relevant": false,
+      "value": "_tail.cgf"
+    },
+    {
+      "address": "1800a9870",
+      "protocol_relevant": false,
+      "value": "_emblem.cgf"
+    },
+    {
+      "address": "1800a9880",
+      "protocol_relevant": false,
+      "value": "_bip01.cgf"
+    },
+    {
+      "address": "1800a9890",
+      "protocol_relevant": false,
+      "value": "_bip01 r clavicle.cgf"
+    },
+    {
+      "address": "1800a98a8",
+      "protocol_relevant": false,
+      "value": "_bip01 l clavicle.cgf"
+    },
+    {
+      "address": "1800a98c0",
+      "protocol_relevant": false,
+      "value": "_bip01 r upperarm.cgf"
+    },
+    {
+      "address": "1800a98d8",
+      "protocol_relevant": false,
+      "value": "_bip01 l upperarm.cgf"
+    },
+    {
+      "address": "1800a98f0",
+      "protocol_relevant": false,
+      "value": "_bip01 r forearm.cgf"
+    },
+    {
+      "address": "1800a9908",
+      "protocol_relevant": false,
+      "value": "_bip01 l forearm.cgf"
+    },
+    {
+      "address": "1800a9920",
+      "protocol_relevant": false,
+      "value": "_wing_bone.cgf"
+    },
+    {
+      "address": "1800a9930",
+      "protocol_relevant": false,
+      "value": "_gwing_bone.cgf"
+    },
+    {
+      "address": "1800a9940",
+      "protocol_relevant": false,
+      "value": "_hairnpc.cgf"
+    },
+    {
+      "address": "1800a9958",
+      "protocol_relevant": false,
+      "value": "ATTACH"
+    },
+    {
+      "address": "1800a9960",
+      "protocol_relevant": false,
+      "value": "Bip01 Head"
+    },
+    {
+      "address": "1800a996c",
+      "protocol_relevant": false,
+      "value": "DETACH"
+    },
+    {
+      "address": "1800a9974",
+      "protocol_relevant": false,
+      "value": "TRAIL"
+    },
+    {
+      "address": "1800a997c",
+      "protocol_relevant": false,
+      "value": "right"
+    },
+    {
+      "address": "1800a9984",
+      "protocol_relevant": false,
+      "value": "Shrink"
+    },
+    {
+      "address": "1800a9990",
+      "protocol_relevant": false,
+      "value": "Expanded"
+    },
+    {
+      "address": "1800a99a0",
+      "protocol_relevant": false,
+      "value": "TRAILEND"
+    },
+    {
+      "address": "1800a99b0",
+      "protocol_relevant": false,
+      "value": "Ground"
+    },
+    {
+      "address": "1800a99c0",
+      "protocol_relevant": false,
+      "value": "bboxtop"
+    },
+    {
+      "address": "1800a99c8",
+      "protocol_relevant": false,
+      "value": "Uphead_fix"
+    },
+    {
+      "address": "1800a99d4",
+      "protocol_relevant": false,
+      "value": "Uphead"
+    },
+    {
+      "address": "1800a99e0",
+      "protocol_relevant": false,
+      "value": "Bip01 Spine"
+    },
+    {
+      "address": "1800a99f0",
+      "protocol_relevant": false,
+      "value": "bip01 spine1_fix"
+    },
+    {
+      "address": "1800a9a08",
+      "protocol_relevant": false,
+      "value": "bip01 spine1"
+    },
+    {
+      "address": "1800a9a18",
+      "protocol_relevant": false,
+      "value": "bip01 spine"
+    },
+    {
+      "address": "1800a9a28",
+      "protocol_relevant": false,
+      "value": "FX_HIT_fix"
+    },
+    {
+      "address": "1800a9a34",
+      "protocol_relevant": false,
+      "value": "FX_HIT"
+    },
+    {
+      "address": "1800a9a40",
+      "protocol_relevant": false,
+      "value": "bip01 spine1_pos"
+    },
+    {
+      "address": "1800a9a58",
+      "protocol_relevant": false,
+      "value": "FAKE_FIX_Bip01 spine"
+    },
+    {
+      "address": "1800a9a70",
+      "protocol_relevant": false,
+      "value": "FAKE_FIX_Bip01 spine1"
+    },
+    {
+      "address": "1800a9a88",
+      "protocol_relevant": false,
+      "value": "FX_HIT_pos"
+    },
+    {
+      "address": "1800a9a98",
+      "protocol_relevant": false,
+      "value": "FAKE_FIX_FX_HIT"
+    },
+    {
+      "address": "1800a9aa8",
+      "protocol_relevant": false,
+      "value": "WeaponBody"
+    },
+    {
+      "address": "1800a9ab8",
+      "protocol_relevant": false,
+      "value": "WeaponEnd"
+    },
+    {
+      "address": "1800a9ac8",
+      "protocol_relevant": false,
+      "value": "WeaponFront"
+    },
+    {
+      "address": "1800a9ad8",
+      "protocol_relevant": false,
+      "value": "WeaponGroup"
+    },
+    {
+      "address": "1800a9ae8",
+      "protocol_relevant": false,
+      "value": "Rhand_Bone"
+    },
+    {
+      "address": "1800a9af8",
+      "protocol_relevant": false,
+      "value": "WeaponGroupL"
+    },
+    {
+      "address": "1800a9b08",
+      "protocol_relevant": false,
+      "value": "Lhand_Bone"
+    },
+    {
+      "address": "1800a9b18",
+      "protocol_relevant": false,
+      "value": "WEAPON_GB_"
+    },
+    {
+      "address": "1800a9b28",
+      "protocol_relevant": false,
+      "value": "WeaponGroupFront"
+    },
+    {
+      "address": "1800a9b40",
+      "protocol_relevant": false,
+      "value": "WEAPON_GB_FRONT_"
+    },
+    {
+      "address": "1800a9b58",
+      "protocol_relevant": false,
+      "value": "Rhand_bone"
+    },
+    {
+      "address": "1800a9b64",
+      "protocol_relevant": false,
+      "value": "Blades"
+    },
+    {
+      "address": "1800a9b70",
+      "protocol_relevant": false,
+      "value": "Blades_R"
+    },
+    {
+      "address": "1800a9b80",
+      "protocol_relevant": false,
+      "value": "Lhand_bone"
+    },
+    {
+      "address": "1800a9b90",
+      "protocol_relevant": false,
+      "value": "Joint%02d"
+    },
+    {
+      "address": "1800a9ba0",
+      "protocol_relevant": false,
+      "value": "BladeLoop"
+    },
+    {
+      "address": "1800a9bb0",
+      "protocol_relevant": false,
+      "value": "BladeLoop_R"
+    },
+    {
+      "address": "1800a9bc0",
+      "protocol_relevant": false,
+      "value": "BladeHeadA"
+    },
+    {
+      "address": "1800a9bd0",
+      "protocol_relevant": false,
+      "value": "BladeHeadA_R"
+    },
+    {
+      "address": "1800a9be0",
+      "protocol_relevant": false,
+      "value": "BladeHeadB"
+    },
+    {
+      "address": "1800a9bf0",
+      "protocol_relevant": false,
+      "value": "BladeHeadB_R"
+    },
+    {
+      "address": "1800a9c00",
+      "protocol_relevant": false,
+      "value": "FX_effect_0"
+    },
+    {
+      "address": "1800a9c18",
+      "protocol_relevant": false,
+      "value": "Gauntlets"
+    },
+    {
+      "address": "1800a9c28",
+      "protocol_relevant": false,
+      "value": "Gauntlets_R"
+    },
+    {
+      "address": "1800a9c38",
+      "protocol_relevant": false,
+      "value": "Bip01 R Hand"
+    },
+    {
+      "address": "1800a9c48",
+      "protocol_relevant": false,
+      "value": "Bip01 L Hand"
+    },
+    {
+      "address": "1800a9c58",
+      "protocol_relevant": false,
+      "value": "fx_ammo"
+    },
+    {
+      "address": "1800a9c60",
+      "protocol_relevant": false,
+      "value": "fx_ammo_left"
+    },
+    {
+      "address": "1800a9c70",
+      "protocol_relevant": false,
+      "value": "fx_ammo_right"
+    },
+    {
+      "address": "1800a9c80",
+      "protocol_relevant": false,
+      "value": "weapon_fx_group"
+    },
+    {
+      "address": "1800a9c90",
+      "protocol_relevant": false,
+      "value": "fx_weapon_"
+    },
+    {
+      "address": "1800a9ca0",
+      "protocol_relevant": false,
+      "value": "fx_lwing_"
+    },
+    {
+      "address": "1800a9cb0",
+      "protocol_relevant": false,
+      "value": "fx_rwing_"
+    },
+    {
+      "address": "1800a9cc0",
+      "protocol_relevant": false,
+      "value": "RobotFXBody"
+    },
+    {
+      "address": "1800a9cd0",
+      "protocol_relevant": false,
+      "value": "RobotFXEnd"
+    },
+    {
+      "address": "1800a9ce0",
+      "protocol_relevant": false,
+      "value": "RobotFXFront"
+    },
+    {
+      "address": "1800a9cf0",
+      "protocol_relevant": false,
+      "value": "RobotFXGroup"
+    },
+    {
+      "address": "1800a9d00",
+      "protocol_relevant": false,
+      "value": "R_shoulder"
+    },
+    {
+      "address": "1800a9d10",
+      "protocol_relevant": false,
+      "value": "RobotFXGroupL"
+    },
+    {
+      "address": "1800a9d20",
+      "protocol_relevant": false,
+      "value": "L_shoulder"
+    },
+    {
+      "address": "1800a9d30",
+      "protocol_relevant": false,
+      "value": "ROBOTFX_GB_"
+    },
+    {
+      "address": "1800a9d40",
+      "protocol_relevant": false,
+      "value": "RobotFXGroupFront"
+    },
+    {
+      "address": "1800a9d58",
+      "protocol_relevant": false,
+      "value": "ROBOTFX_GB_FRONT_"
+    },
+    {
+      "address": "1800a9d70",
+      "protocol_relevant": false,
+      "value": "fx_berserk"
+    },
+    {
+      "address": "1800a9d80",
+      "protocol_relevant": false,
+      "value": "fx_berserk_left"
+    },
+    {
+      "address": "1800a9d90",
+      "protocol_relevant": false,
+      "value": "BERSERKFX_GB_"
+    },
+    {
+      "address": "1800a9e20",
+      "protocol_relevant": false,
+      "value": "WeaponFXGroup"
+    },
+    {
+      "address": "1800a9e30",
+      "protocol_relevant": false,
+      "value": "BIND_FX"
+    },
+    {
+      "address": "1800a9e38",
+      "protocol_relevant": false,
+      "value": "Effects\\fxshader"
+    },
+    {
+      "address": "1800a9e50",
+      "protocol_relevant": false,
+      "value": "Default"
+    },
+    {
+      "address": "1800a9e58",
+      "protocol_relevant": false,
+      "value": "UI/Bubble.tga"
+    },
+    {
+      "address": "1800a9e70",
+      "protocol_relevant": false,
+      "value": "[MOVIE] Fail to Start Animation: %s"
+    },
+    {
+      "address": "1800a9e98",
+      "protocol_relevant": false,
+      "value": "Rotate"
+    },
+    {
+      "address": "1800a9ea0",
+      "protocol_relevant": false,
+      "value": "ObjectName"
+    },
+    {
+      "address": "1800a9eb0",
+      "protocol_relevant": false,
+      "value": "BasicEntity"
+    },
+    {
+      "address": "1800a9ec0",
+      "protocol_relevant": false,
+      "value": "SubMesh%02d"
+    },
+    {
+      "address": "1800a9ed0",
+      "protocol_relevant": false,
+      "value": "SubMesh%02d_Color"
+    },
+    {
+      "address": "1800a9ee8",
+      "protocol_relevant": false,
+      "value": "FaceType"
+    },
+    {
+      "address": "1800a9ef8",
+      "protocol_relevant": false,
+      "value": "HairType"
+    },
+    {
+      "address": "1800a9f08",
+      "protocol_relevant": false,
+      "value": "Feature1"
+    },
+    {
+      "address": "1800a9f18",
+      "protocol_relevant": false,
+      "value": "Feature2"
+    },
+    {
+      "address": "1800a9f24",
+      "protocol_relevant": false,
+      "value": "Detail"
+    },
+    {
+      "address": "1800a9f30",
+      "protocol_relevant": false,
+      "value": "objects\\pc\\%s\\texture\\"
+    },
+    {
+      "address": "1800a9f50",
+      "protocol_relevant": false,
+      "value": "HairColor"
+    },
+    {
+      "address": "1800a9f60",
+      "protocol_relevant": false,
+      "value": "SkinColor"
+    },
+    {
+      "address": "1800a9f70",
+      "protocol_relevant": false,
+      "value": "EquipColor"
+    },
+    {
+      "address": "1800a9f80",
+      "protocol_relevant": false,
+      "value": "Equip2Color"
+    },
+    {
+      "address": "1800a9f90",
+      "protocol_relevant": false,
+      "value": "Eye2Color"
+    },
+    {
+      "address": "1800a9fa0",
+      "protocol_relevant": false,
+      "value": "%s%s001_Head.cgf"
+    },
+    {
+      "address": "1800a9fb8",
+      "protocol_relevant": false,
+      "value": "%s001_head_d%02d.dds"
+    },
+    {
+      "address": "1800a9fd0",
+      "protocol_relevant": false,
+      "value": "%s001_head_d%02d_mask.dds"
+    },
+    {
+      "address": "1800a9ff0",
+      "protocol_relevant": false,
+      "value": "%s001_head_d%02d_illum.dds"
+    },
+    {
+      "address": "1800aa010",
+      "protocol_relevant": false,
+      "value": "%s001_head_d%02d_sp.dds"
+    },
+    {
+      "address": "1800aa028",
+      "protocol_relevant": false,
+      "value": "%s001_head_d%02d_matid.dds"
+    },
+    {
+      "address": "1800aa048",
+      "protocol_relevant": false,
+      "value": "%s%s%03d_Hair.cgf"
+    },
+    {
+      "address": "1800aa060",
+      "protocol_relevant": false,
+      "value": "%s_Feature_%03d.dds"
+    },
+    {
+      "address": "1800aa078",
+      "protocol_relevant": false,
+      "value": "%s_Feature_%03d_illum.dds"
+    },
+    {
+      "address": "1800aa098",
+      "protocol_relevant": false,
+      "value": "%s_Feature_%03d_matid.dds"
+    },
+    {
+      "address": "1800aa0b8",
+      "protocol_relevant": false,
+      "value": "%s_Feature_%03d_sp.dds"
+    },
+    {
+      "address": "1800aa0d0",
+      "protocol_relevant": false,
+      "value": "%s%s%03d_Beard.cgf"
+    },
+    {
+      "address": "1800aa0e8",
+      "protocol_relevant": false,
+      "value": "%s_Tattoo_%03d.dds"
+    },
+    {
+      "address": "1800aa100",
+      "protocol_relevant": false,
+      "value": "%s_Tattoo_%03d_illum.dds"
+    },
+    {
+      "address": "1800aa120",
+      "protocol_relevant": false,
+      "value": "%s_Tattoo_%03d_matid.dds"
+    },
+    {
+      "address": "1800aa140",
+      "protocol_relevant": false,
+      "value": "%s_Tattoo_%03d_sp.dds"
+    },
+    {
+      "address": "1800aa158",
+      "protocol_relevant": false,
+      "value": "EntityClass"
+    },
+    {
+      "address": "1800aa168",
+      "protocol_relevant": false,
+      "value": "WorldEventEntity"
+    },
+    {
+      "address": "1800aa180",
+      "protocol_relevant": false,
+      "value": "%1.3f, %1.3f, %1.3f"
+    },
+    {
+      "address": "1800aa1a0",
+      "protocol_relevant": false,
+      "value": "Properties"
+    },
+    {
+      "address": "1800aa1b0",
+      "protocol_relevant": false,
+      "value": "bDynamic"
+    },
+    {
+      "address": "1800aa1c0",
+      "protocol_relevant": false,
+      "value": "bCastPointShadow"
+    },
+    {
+      "address": "1800aa1d8",
+      "protocol_relevant": false,
+      "value": "AnimationSpeed"
+    },
+    {
+      "address": "1800aa1e8",
+      "protocol_relevant": false,
+      "value": "bProjectInAllDirs"
+    },
+    {
+      "address": "1800aa200",
+      "protocol_relevant": false,
+      "value": "InnerRadius"
+    },
+    {
+      "address": "1800aa210",
+      "protocol_relevant": false,
+      "value": "OuterRadius"
+    },
+    {
+      "address": "1800aa220",
+      "protocol_relevant": false,
+      "value": "ProjectorFov"
+    },
+    {
+      "address": "1800aa230",
+      "protocol_relevant": false,
+      "value": "DiffuseMultiplier"
+    },
+    {
+      "address": "1800aa248",
+      "protocol_relevant": false,
+      "value": "vector_LightDir"
+    },
+    {
+      "address": "1800aa258",
+      "protocol_relevant": false,
+      "value": "clrDiffuse"
+    },
+    {
+      "address": "1800aa268",
+      "protocol_relevant": false,
+      "value": "texture_ProjectorTexture"
+    },
+    {
+      "address": "1800aa288",
+      "protocol_relevant": false,
+      "value": "LightStyle"
+    },
+    {
+      "address": "1800aa298",
+      "protocol_relevant": false,
+      "value": "AsCubemap"
+    },
+    {
+      "address": "1800aa2a8",
+      "protocol_relevant": false,
+      "value": "CoronaScale"
+    },
+    {
+      "address": "1800aa2b8",
+      "protocol_relevant": false,
+      "value": "shader_lightShader"
+    },
+    {
+      "address": "1800aa2d0",
+      "protocol_relevant": false,
+      "value": "fRadius"
+    },
+    {
+      "address": "1800aa2d8",
+      "protocol_relevant": false,
+      "value": "clrSpecular"
+    },
+    {
+      "address": "1800aa2e8",
+      "protocol_relevant": false,
+      "value": "bAion3dFlare"
+    },
+    {
+      "address": "1800aa2f8",
+      "protocol_relevant": false,
+      "value": "pAffectsThisAreaOnly"
+    },
+    {
+      "address": "1800aa310",
+      "protocol_relevant": false,
+      "value": "nUsedInRealTime"
+    },
+    {
+      "address": "1800aa320",
+      "protocol_relevant": false,
+      "value": "bHeatSource"
+    },
+    {
+      "address": "1800aa330",
+      "protocol_relevant": false,
+      "value": "pFakeLight"
+    },
+    {
+      "address": "1800aa340",
+      "protocol_relevant": false,
+      "value": "invalid vector<T> subscript"
+    },
+    {
+      "address": "1800aa430",
+      "protocol_relevant": false,
+      "value": "false"
+    },
+    {
+      "address": "1800aa440",
+      "protocol_relevant": false,
+      "value": "event"
+    },
+    {
+      "address": "1800aa448",
+      "protocol_relevant": false,
+      "value": "duration"
+    },
+    {
+      "address": "1800aa458",
+      "protocol_relevant": false,
+      "value": "Short Type"
+    },
+    {
+      "address": "1800aa468",
+      "protocol_relevant": false,
+      "value": "Skill_Attach"
+    },
+    {
+      "address": "1800aa48c",
+      "protocol_relevant": false,
+      "value": "color"
+    },
+    {
+      "address": "1800aa498",
+      "protocol_relevant": false,
+      "value": "show_basichair"
+    },
+    {
+      "address": "1800aa4b0",
+      "protocol_relevant": false,
+      "value": "Hitpoint"
+    },
+    {
+      "address": "1800aa4bc",
+      "protocol_relevant": false,
+      "value": "angle"
+    },
+    {
+      "address": "1800aa4c8",
+      "protocol_relevant": false,
+      "value": "left_ammo_skill"
+    },
+    {
+      "address": "1800aa4d8",
+      "protocol_relevant": false,
+      "value": "period"
+    },
+    {
+      "address": "1800aa4e0",
+      "protocol_relevant": false,
+      "value": "offset"
+    },
+    {
+      "address": "1800aa4e8",
+      "protocol_relevant": false,
+      "value": "ignorealpha"
+    },
+    {
+      "address": "1800aa4f8",
+      "protocol_relevant": false,
+      "value": "PreLoad"
+    },
+    {
+      "address": "1800aa508",
+      "protocol_relevant": false,
+      "value": "Attach"
+    },
+    {
+      "address": "1800aa510",
+      "protocol_relevant": false,
+      "value": "what_object"
+    },
+    {
+      "address": "1800aa51c",
+      "protocol_relevant": false,
+      "value": "Detach"
+    },
+    {
+      "address": "1800aa528",
+      "protocol_relevant": false,
+      "value": "Skill_Shoot"
+    },
+    {
+      "address": "1800aa53c",
+      "protocol_relevant": false,
+      "value": "Trail"
+    },
+    {
+      "address": "1800aa548",
+      "protocol_relevant": false,
+      "value": "texture"
+    },
+    {
+      "address": "1800aa550",
+      "protocol_relevant": false,
+      "value": "fadetime"
+    },
+    {
+      "address": "1800aa560",
+      "protocol_relevant": false,
+      "value": "TrailEnd"
+    },
+    {
+      "address": "1800aa570",
+      "protocol_relevant": false,
+      "value": "Jumppoint"
+    },
+    {
+      "address": "1800aa580",
+      "protocol_relevant": false,
+      "value": "paricle"
+    },
+    {
+      "address": "1800aa590",
+      "protocol_relevant": false,
+      "value": "blendin"
+    },
+    {
+      "address": "1800aa5a0",
+      "protocol_relevant": false,
+      "value": "blendout"
+    },
+    {
+      "address": "1800aa5ac",
+      "protocol_relevant": false,
+      "value": "Period"
+    },
+    {
+      "address": "1800aa5b8",
+      "protocol_relevant": false,
+      "value": "fx_name"
+    },
+    {
+      "address": "1800aa5d0",
+      "protocol_relevant": false,
+      "value": "fx_type"
+    },
+    {
+      "address": "1800aa5d8",
+      "protocol_relevant": false,
+      "value": "fx_amount"
+    },
+    {
+      "address": "1800aa5e8",
+      "protocol_relevant": false,
+      "value": "spgname"
+    },
+    {
+      "address": "1800aa5f0",
+      "protocol_relevant": false,
+      "value": "spawn_prob"
+    },
+    {
+      "address": "1800aa600",
+      "protocol_relevant": false,
+      "value": "tatgetId"
+    },
+    {
+      "address": "1800aa60c",
+      "protocol_relevant": false,
+      "value": "Label"
+    },
+    {
+      "address": "1800aa618",
+      "protocol_relevant": false,
+      "value": "speech_type"
+    },
+    {
+      "address": "1800aa624",
+      "protocol_relevant": false,
+      "value": "shout"
+    },
+    {
+      "address": "1800aa62c",
+      "protocol_relevant": false,
+      "value": "mutter"
+    },
+    {
+      "address": "1800aa634",
+      "protocol_relevant": false,
+      "value": "think"
+    },
+    {
+      "address": "1800aa63c",
+      "protocol_relevant": false,
+      "value": "height"
+    },
+    {
+      "address": "1800aa644",
+      "protocol_relevant": false,
+      "value": "border"
+    },
+    {
+      "address": "1800aa658",
+      "protocol_relevant": false,
+      "value": "object_title"
+    },
+    {
+      "address": "1800aa668",
+      "protocol_relevant": false,
+      "value": "show_image"
+    },
+    {
+      "address": "1800aa678",
+      "protocol_relevant": false,
+      "value": "image_name"
+    },
+    {
+      "address": "1800aa688",
+      "protocol_relevant": false,
+      "value": "TOOL_border_thickness_x"
+    },
+    {
+      "address": "1800aa6a0",
+      "protocol_relevant": false,
+      "value": "TOOL_border_thickness_y"
+    },
+    {
+      "address": "1800aa6b8",
+      "protocol_relevant": false,
+      "value": "border_thickness_x"
+    },
+    {
+      "address": "1800aa6d0",
+      "protocol_relevant": false,
+      "value": "border_thickness_y"
+    },
+    {
+      "address": "1800aa6e8",
+      "protocol_relevant": false,
+      "value": "TOOL_border_thickness_Y"
+    },
+    {
+      "address": "1800aa700",
+      "protocol_relevant": false,
+      "value": "target_entity"
+    },
+    {
+      "address": "1800aa710",
+      "protocol_relevant": false,
+      "value": "target_bone"
+    },
+    {
+      "address": "1800aa71c",
+      "protocol_relevant": false,
+      "value": "tex_l"
+    },
+    {
+      "address": "1800aa724",
+      "protocol_relevant": false,
+      "value": "tex_t"
+    },
+    {
+      "address": "1800aa72c",
+      "protocol_relevant": false,
+      "value": "tex_r"
+    },
+    {
+      "address": "1800aa734",
+      "protocol_relevant": false,
+      "value": "tex_b"
+    },
+    {
+      "address": "1800aa73c",
+      "protocol_relevant": false,
+      "value": "alpha"
+    },
+    {
+      "address": "1800aa748",
+      "protocol_relevant": false,
+      "value": "fadein"
+    },
+    {
+      "address": "1800aa750",
+      "protocol_relevant": false,
+      "value": "fadeout"
+    },
+    {
+      "address": "1800aa768",
+      "protocol_relevant": false,
+      "value": "end_l"
+    },
+    {
+      "address": "1800aa770",
+      "protocol_relevant": false,
+      "value": "end_t"
+    },
+    {
+      "address": "1800aa778",
+      "protocol_relevant": false,
+      "value": "absolute"
+    },
+    {
+      "address": "1800aa788",
+      "protocol_relevant": false,
+      "value": "inRadius"
+    },
+    {
+      "address": "1800aa798",
+      "protocol_relevant": false,
+      "value": "outRadius"
+    },
+    {
+      "address": "1800aaa28",
+      "protocol_relevant": false,
+      "value": "Opacity"
+    },
+    {
+      "address": "1800aaa30",
+      "protocol_relevant": false,
+      "value": "Ambient"
+    },
+    {
+      "address": "1800aaa38",
+      "protocol_relevant": false,
+      "value": "Diffuse"
+    },
+    {
+      "address": "1800aaa40",
+      "protocol_relevant": false,
+      "value": "Specular"
+    },
+    {
+      "address": "1800aaa50",
+      "protocol_relevant": false,
+      "value": "Emission"
+    },
+    {
+      "address": "1800aaa60",
+      "protocol_relevant": false,
+      "value": "Shininess"
+    },
+    {
+      "address": "1800aaa70",
+      "protocol_relevant": false,
+      "value": "Shader Param 1"
+    },
+    {
+      "address": "1800aaa80",
+      "protocol_relevant": false,
+      "value": "Shader Param 2"
+    },
+    {
+      "address": "1800aaa90",
+      "protocol_relevant": false,
+      "value": "Shader Param 3"
+    },
+    {
+      "address": "1800aaaa0",
+      "protocol_relevant": false,
+      "value": "Shader Param 4"
+    },
+    {
+      "address": "1800aaab0",
+      "protocol_relevant": false,
+      "value": "Shader Param 5"
+    },
+    {
+      "address": "1800aaac0",
+      "protocol_relevant": false,
+      "value": "Shader Param 6"
+    },
+    {
+      "address": "1800aaad0",
+      "protocol_relevant": false,
+      "value": "Shader Param 7"
+    },
+    {
+      "address": "1800aaae0",
+      "protocol_relevant": false,
+      "value": "Shader Param 8"
+    },
+    {
+      "address": "1800aaaf0",
+      "protocol_relevant": false,
+      "value": "Shader Param 9"
+    },
+    {
+      "address": "1800ab160",
+      "protocol_relevant": false,
+      "value": "Disable playing of Cut-Scenes"
+    },
+    {
+      "address": "1800ab180",
+      "protocol_relevant": false,
+      "value": "mov_NoCutscenes"
+    },
+    {
+      "address": "1800ab190",
+      "protocol_relevant": false,
+      "value": "e_weather_cutscene"
+    },
+    {
+      "address": "1800ab1a8",
+      "protocol_relevant": false,
+      "value": "e_weather_change_immediate"
+    },
+    {
+      "address": "1800ab1c8",
+      "protocol_relevant": false,
+      "value": "e_weather_enable"
+    },
+    {
+      "address": "1800ab1e0",
+      "protocol_relevant": false,
+      "value": "e_gametime_control_manual"
+    },
+    {
+      "address": "1800ab200",
+      "protocol_relevant": false,
+      "value": "e_editor_time_ratio"
+    },
+    {
+      "address": "1800ab218",
+      "protocol_relevant": false,
+      "value": "s_MusicVolume"
+    },
+    {
+      "address": "1800ab228",
+      "protocol_relevant": false,
+      "value": "s_SFXVolume_FX"
+    },
+    {
+      "address": "1800ab238",
+      "protocol_relevant": false,
+      "value": "s_SFXVolume_ENV"
+    },
+    {
+      "address": "1800ab248",
+      "protocol_relevant": false,
+      "value": "s_SFXVolume_UI"
+    },
+    {
+      "address": "1800ab258",
+      "protocol_relevant": false,
+      "value": "s_SFXVolume_WEATHER"
+    },
+    {
+      "address": "1800ab270",
+      "protocol_relevant": false,
+      "value": "s_SFXVolume_COMMENT_SYSTEM"
+    },
+    {
+      "address": "1800ab290",
+      "protocol_relevant": false,
+      "value": "s_SFXVolume_COMMENT_QUEST"
+    },
+    {
+      "address": "1800ab2b0",
+      "protocol_relevant": false,
+      "value": "s_SFXVolume_COMMENT_NPC"
+    },
+    {
+      "address": "1800ab2c8",
+      "protocol_relevant": false,
+      "value": "s_SFXVolume_COMMENT_GOSSIP"
+    },
+    {
+      "address": "1800ab2e8",
+      "protocol_relevant": false,
+      "value": "es_UpdatePhysics"
+    },
+    {
+      "address": "1800ab300",
+      "protocol_relevant": false,
+      "value": "e_holdload"
+    },
+    {
+      "address": "1800ab310",
+      "protocol_relevant": false,
+      "value": "e_cutscene_mode"
+    },
+    {
+      "address": "1800ab320",
+      "protocol_relevant": false,
+      "value": "e_shadow_maps_view_dist_ratio"
+    },
+    {
+      "address": "1800ab340",
+      "protocol_relevant": false,
+      "value": "NodeData"
+    },
+    {
+      "address": "1800ab350",
+      "protocol_relevant": false,
+      "value": "CMovieSystem::PlaySequence: Error: Sequence \"%s\" not found"
+    },
+    {
+      "address": "1800ab390",
+      "protocol_relevant": false,
+      "value": "list<T> too long"
+    },
+    {
+      "address": "1800ab3b0",
+      "protocol_relevant": false,
+      "value": "volramp_time"
+    },
+    {
+      "address": "1800ab3c0",
+      "protocol_relevant": false,
+      "value": "RampDown"
+    },
+    {
+      "address": "1800ab698",
+      "protocol_relevant": false,
+      "value": "Equip_Weapon"
+    },
+    {
+      "address": "1800ab6a8",
+      "protocol_relevant": false,
+      "value": "Console/Decal"
+    },
+    {
+      "address": "1800ab6b8",
+      "protocol_relevant": false,
+      "value": "Skill_FX"
+    },
+    {
+      "address": "1800ab6c8",
+      "protocol_relevant": false,
+      "value": "Event/dummyAttach"
+    },
+    {
+      "address": "1800ab6e0",
+      "protocol_relevant": false,
+      "value": "Attach/Deach"
+    },
+    {
+      "address": "1800ab6f0",
+      "protocol_relevant": false,
+      "value": "Attach(skill)"
+    },
+    {
+      "address": "1800ab700",
+      "protocol_relevant": false,
+      "value": "Detach(skill)"
+    },
+    {
+      "address": "1800ab710",
+      "protocol_relevant": false,
+      "value": "expression_face"
+    },
+    {
+      "address": "1800ab720",
+      "protocol_relevant": false,
+      "value": "expression_eye"
+    },
+    {
+      "address": "1800ab730",
+      "protocol_relevant": false,
+      "value": "expression_lip"
+    },
+    {
+      "address": "1800ab740",
+      "protocol_relevant": false,
+      "value": "Console"
+    },
+    {
+      "address": "1800ab748",
+      "protocol_relevant": false,
+      "value": "FX_FadeEffect"
+    },
+    {
+      "address": "1800ab758",
+      "protocol_relevant": false,
+      "value": "params"
+    },
+    {
+      "address": "1800ab760",
+      "protocol_relevant": false,
+      "value": "ScreenFade"
+    },
+    {
+      "address": "1800ab770",
+      "protocol_relevant": false,
+      "value": "ScreenFadeGray"
+    },
+    {
+      "address": "1800ab780",
+      "protocol_relevant": false,
+      "value": "ScreenBlur"
+    },
+    {
+      "address": "1800ab790",
+      "protocol_relevant": false,
+      "value": "LetterBox"
+    },
+    {
+      "address": "1800ab7a0",
+      "protocol_relevant": false,
+      "value": "[CryMovie] Camera entity %s not found"
+    },
+    {
+      "address": "1800ab7c8",
+      "protocol_relevant": false,
+      "value": "Event_"
+    },
+    {
+      "address": "1800ab7d0",
+      "protocol_relevant": false,
+      "value": "Play_WorldEventSound"
+    },
+    {
+      "address": "1800ab7e8",
+      "protocol_relevant": false,
+      "value": "Player"
+    },
+    {
+      "address": "1800ab7f0",
+      "protocol_relevant": false,
+      "value": "weather "
+    },
+    {
+      "address": "1800ab804",
+      "protocol_relevant": false,
+      "value": "time "
+    },
+    {
+      "address": "1800ab810",
+      "protocol_relevant": false,
+      "value": "ScreenPreFadeTime"
+    },
+    {
+      "address": "1800ab828",
+      "protocol_relevant": false,
+      "value": "ScreenFadeTime"
+    },
+    {
+      "address": "1800ab838",
+      "protocol_relevant": false,
+      "value": "ScreenFadeColorRed"
+    },
+    {
+      "address": "1800ab850",
+      "protocol_relevant": false,
+      "value": "ScreenFadeColorGreen"
+    },
+    {
+      "address": "1800ab868",
+      "protocol_relevant": false,
+      "value": "ScreenFadeColorBlue"
+    },
+    {
+      "address": "1800ab880",
+      "protocol_relevant": false,
+      "value": "ScreenFadeGrayCurTime"
+    },
+    {
+      "address": "1800ab898",
+      "protocol_relevant": false,
+      "value": "ScreenFadeGrayTotalTime"
+    },
+    {
+      "address": "1800ab8b0",
+      "protocol_relevant": false,
+      "value": "ScreenBlurAmount"
+    },
+    {
+      "address": "1800ab8c8",
+      "protocol_relevant": false,
+      "value": "ScreenBlurColorRed"
+    },
+    {
+      "address": "1800ab8e0",
+      "protocol_relevant": false,
+      "value": "ScreenBlurColorGreen"
+    },
+    {
+      "address": "1800ab8f8",
+      "protocol_relevant": false,
+      "value": "ScreenBlurColorBlue"
+    },
+    {
+      "address": "1800ab910",
+      "protocol_relevant": false,
+      "value": "FlashBang"
+    },
+    {
+      "address": "1800ab920",
+      "protocol_relevant": false,
+      "value": "FlashBangTimeScale"
+    },
+    {
+      "address": "1800ab938",
+      "protocol_relevant": false,
+      "value": "FlashBangForce"
+    },
+    {
+      "address": "1800ab948",
+      "protocol_relevant": false,
+      "value": "FlashBangFlashPosX"
+    },
+    {
+      "address": "1800ab960",
+      "protocol_relevant": false,
+      "value": "FlashBangFlashPosY"
+    },
+    {
+      "address": "1800ab978",
+      "protocol_relevant": false,
+      "value": "FlashBangFlashSizeX"
+    },
+    {
+      "address": "1800ab990",
+      "protocol_relevant": false,
+      "value": "FlashBangFlashSizeY"
+    },
+    {
+      "address": "1800ab9a8",
+      "protocol_relevant": false,
+      "value": "NightVision"
+    },
+    {
+      "address": "1800ab9b8",
+      "protocol_relevant": false,
+      "value": "HeatVision"
+    },
+    {
+      "address": "1800ab9c8",
+      "protocol_relevant": false,
+      "value": "movie_fontRatio"
+    },
+    {
+      "address": "1800aba0b",
+      "protocol_relevant": false,
+      "value": "?333?fade_in"
+    },
+    {
+      "address": "1800aba20",
+      "protocol_relevant": false,
+      "value": "fade_gray"
+    },
+    {
+      "address": "1800aba38",
+      "protocol_relevant": false,
+      "value": "flash_bang"
+    },
+    {
+      "address": "1800aba48",
+      "protocol_relevant": false,
+      "value": "night_vision"
+    },
+    {
+      "address": "1800aba58",
+      "protocol_relevant": false,
+      "value": "heat_vision"
+    },
+    {
+      "address": "1800aba68",
+      "protocol_relevant": false,
+      "value": "letter_box"
+    },
+    {
+      "address": "1800aba78",
+      "protocol_relevant": false,
+      "value": "TOOL_pre_fade_in_time"
+    },
+    {
+      "address": "1800aba90",
+      "protocol_relevant": false,
+      "value": "TOOL_fade_in_time"
+    },
+    {
+      "address": "1800abaa8",
+      "protocol_relevant": false,
+      "value": "TOOL_fade_in_red"
+    },
+    {
+      "address": "1800abac0",
+      "protocol_relevant": false,
+      "value": "TOOL_fade_in_green"
+    },
+    {
+      "address": "1800abad8",
+      "protocol_relevant": false,
+      "value": "TOOL_fade_in_blue"
+    },
+    {
+      "address": "1800abaf0",
+      "protocol_relevant": false,
+      "value": "TOOL_pre_fade_time"
+    },
+    {
+      "address": "1800abb08",
+      "protocol_relevant": false,
+      "value": "TOOL_fade_time"
+    },
+    {
+      "address": "1800abb18",
+      "protocol_relevant": false,
+      "value": "TOOL_fade_red"
+    },
+    {
+      "address": "1800abb28",
+      "protocol_relevant": false,
+      "value": "TOOL_fade_green"
+    },
+    {
+      "address": "1800abb38",
+      "protocol_relevant": false,
+      "value": "TOOL_fade_blue"
+    },
+    {
+      "address": "1800abb48",
+      "protocol_relevant": false,
+      "value": "TOOL_gray_time"
+    },
+    {
+      "address": "1800abb58",
+      "protocol_relevant": false,
+      "value": "TOOL_blur_amount"
+    },
+    {
+      "address": "1800abb70",
+      "protocol_relevant": false,
+      "value": "TOOL_blur_red"
+    },
+    {
+      "address": "1800abb80",
+      "protocol_relevant": false,
+      "value": "TOOL_blur_green"
+    },
+    {
+      "address": "1800abb90",
+      "protocol_relevant": false,
+      "value": "TOOL_blur_blue"
+    },
+    {
+      "address": "1800abba0",
+      "protocol_relevant": false,
+      "value": "TOOL_flash_time_scale"
+    },
+    {
+      "address": "1800abbb8",
+      "protocol_relevant": false,
+      "value": "TOOL_flash_time_out"
+    },
+    {
+      "address": "1800abbd0",
+      "protocol_relevant": false,
+      "value": "TOOL_flash_pos_x"
+    },
+    {
+      "address": "1800abbe8",
+      "protocol_relevant": false,
+      "value": "TOOL_flash_pos_y"
+    },
+    {
+      "address": "1800abc00",
+      "protocol_relevant": false,
+      "value": "TOOL_flash_size_x"
+    },
+    {
+      "address": "1800abc18",
+      "protocol_relevant": false,
+      "value": "TOOL_flash_size_y"
+    },
+    {
+      "address": "1800abc30",
+      "protocol_relevant": false,
+      "value": "pre_fade_in_time"
+    },
+    {
+      "address": "1800abc48",
+      "protocol_relevant": false,
+      "value": "fade_in_time"
+    },
+    {
+      "address": "1800abc58",
+      "protocol_relevant": false,
+      "value": "fade_in_red"
+    },
+    {
+      "address": "1800abc68",
+      "protocol_relevant": false,
+      "value": "fade_in_green"
+    },
+    {
+      "address": "1800abc78",
+      "protocol_relevant": false,
+      "value": "fade_in_blue"
+    },
+    {
+      "address": "1800abc88",
+      "protocol_relevant": false,
+      "value": "pre_fade_time"
+    },
+    {
+      "address": "1800abc98",
+      "protocol_relevant": false,
+      "value": "fade_time"
+    },
+    {
+      "address": "1800abca8",
+      "protocol_relevant": false,
+      "value": "fade_red"
+    },
+    {
+      "address": "1800abcb8",
+      "protocol_relevant": false,
+      "value": "fade_green"
+    },
+    {
+      "address": "1800abcc8",
+      "protocol_relevant": false,
+      "value": "fade_blue"
+    },
+    {
+      "address": "1800abcd8",
+      "protocol_relevant": false,
+      "value": "gray_time"
+    },
+    {
+      "address": "1800abce8",
+      "protocol_relevant": false,
+      "value": "gray_Length"
+    },
+    {
+      "address": "1800abcf8",
+      "protocol_relevant": false,
+      "value": "blur_amount"
+    },
+    {
+      "address": "1800abd08",
+      "protocol_relevant": false,
+      "value": "blur_red"
+    },
+    {
+      "address": "1800abd18",
+      "protocol_relevant": false,
+      "value": "blur_green"
+    },
+    {
+      "address": "1800abd28",
+      "protocol_relevant": false,
+      "value": "blur_blue"
+    },
+    {
+      "address": "1800abd38",
+      "protocol_relevant": false,
+      "value": "flash_time_scale"
+    },
+    {
+      "address": "1800abd50",
+      "protocol_relevant": false,
+      "value": "flash_time_out"
+    },
+    {
+      "address": "1800abd60",
+      "protocol_relevant": false,
+      "value": "flash_pos_x"
+    },
+    {
+      "address": "1800abd70",
+      "protocol_relevant": false,
+      "value": "flash_pos_y"
+    },
+    {
+      "address": "1800abd80",
+      "protocol_relevant": false,
+      "value": "flash_size_x"
+    },
+    {
+      "address": "1800abd90",
+      "protocol_relevant": false,
+      "value": "flash_size_y"
+    },
+    {
+      "address": "1800abda0",
+      "protocol_relevant": false,
+      "value": "FadeIn"
+    },
+    {
+      "address": "1800abda8",
+      "protocol_relevant": false,
+      "value": "FadeOut"
+    },
+    {
+      "address": "1800abdb0",
+      "protocol_relevant": false,
+      "value": "TOOL_fade_in_alpha"
+    },
+    {
+      "address": "1800abdc8",
+      "protocol_relevant": false,
+      "value": "TOOL_fade_alpha"
+    },
+    {
+      "address": "1800abdd8",
+      "protocol_relevant": false,
+      "value": "TOOL_blend_type"
+    },
+    {
+      "address": "1800abde8",
+      "protocol_relevant": false,
+      "value": "TOOL_tex_name"
+    },
+    {
+      "address": "1800abdf8",
+      "protocol_relevant": false,
+      "value": "fade_in_alpha"
+    },
+    {
+      "address": "1800abe08",
+      "protocol_relevant": false,
+      "value": "fade_alpha"
+    },
+    {
+      "address": "1800abe18",
+      "protocol_relevant": false,
+      "value": "blend_type"
+    },
+    {
+      "address": "1800c0e68",
+      "protocol_relevant": true,
+      "value": ".?AUICharInstanceSink@@"
+    }
+  ],
+  "source_export": "Ferramentas e Documentos/REVERSE_ENGINEERING_KNOWLEDGE_BASE/GHIDRA/EXPORTS/696fec26b8571e6f30aa950dc4907d703decbd8404136dc1f499259fd68f00d2.json"
+}

@@ -1,0 +1,41 @@
+{
+  "analysis_count": 11,
+  "binary_count": 9,
+  "ghidra_project_count": 5,
+  "knowledge_state": "RECOVERED_AND_INDEXED",
+  "schema_version": 1,
+  "state": "PARTIAL",
+  "system": "CLIENT_ENGINE",
+  "targeted_function_count": 2,
+  "targeted_functions": [
+    {
+      "address": "180001000",
+      "binary_sha256": "45cffb70e2733c01c47d9d6b7c8a93fef125aaf26a42dedae2dd2d10473b8c59",
+      "covered": [
+        "assembly",
+        "incoming_references",
+        "outgoing_references",
+        "pseudocode"
+      ],
+      "evidence": "Ferramentas e Documentos/REVERSE_ENGINEERING_KNOWLEDGE_BASE/REA/EVIDENCE/ghidra_45cffb70e2733c01_180001000_46d3ed35d993.json",
+      "name": "FUN_180001000",
+      "state": "COMPLETE"
+    },
+    {
+      "address": "1800054d0",
+      "binary_sha256": "45cffb70e2733c01c47d9d6b7c8a93fef125aaf26a42dedae2dd2d10473b8c59",
+      "covered": [
+        "incoming_references",
+        "outgoing_references",
+        "pseudocode"
+      ],
+      "evidence": "Ferramentas e Documentos/REVERSE_ENGINEERING_KNOWLEDGE_BASE/REA/EVIDENCE/ghidra_45cffb70e2733c01_1800054d0_7166104f2fdf_a28f90ad.json",
+      "name": "CreateScriptSystem",
+      "state": "COMPLETE"
+    }
+  ],
+  "targeted_pseudocode_count": 2,
+  "targeted_reference_record_count": 121,
+  "title": "Engine do cliente",
+  "updated_at": "2026-12-13T19:23:55-03:00"
+}

@@ -1,0 +1,91 @@
+{
+  "analyzed_at": "2026-12-01T13:47:26.725821300Z",
+  "binary_name": "ScriptDLL64.dll",
+  "binary_path": "\\\\?\\D:\\GameForge\\aionclassic\\bin64\\ScriptDLL64.dll",
+  "binary_sha256": "9af110b159a17f3fcd1430b5078f83ee70aacefdba8f176ff3c9c382639029fa",
+  "binary_size": 21736960,
+  "cache_hit": false,
+  "call_edges": [],
+  "decompiled_functions": [],
+  "functions": [],
+  "ghidra_executed": false,
+  "ghidra_version": "12.1.4",
+  "opcode_candidates": [],
+  "packed_limitation": null,
+  "packet_flows": [],
+  "pe": {
+    "architecture": "x86_64",
+    "entry_point_rva": 12308200,
+    "export_dir_rva": 18542688,
+    "file_entropy": 5.9827,
+    "image_base": 6442450944,
+    "import_dir_rva": 18542768,
+    "is_pe64": true,
+    "machine": 34404,
+    "packed_or_protected": false,
+    "protection_reasons": [],
+    "sections": [
+      {
+        "entropy": 6.3751,
+        "name": ".text",
+        "raw_offset": 1024,
+        "raw_size": 12659200,
+        "virtual_address": 4096,
+        "virtual_size": 12658972
+      },
+      {
+        "entropy": 3.5436,
+        "name": ".rdata",
+        "raw_offset": 12660224,
+        "raw_size": 5880320,
+        "virtual_address": 12664832,
+        "virtual_size": 5880184
+      },
+      {
+        "entropy": 4.8505,
+        "name": ".data",
+        "raw_offset": 18540544,
+        "raw_size": 1876480,
+        "virtual_address": 18546688,
+        "virtual_size": 49303116
+      },
+      {
+        "entropy": 6.2165,
+        "name": ".pdata",
+        "raw_offset": 20417024,
+        "raw_size": 893440,
+        "virtual_address": 67850240,
+        "virtual_size": 893184
+      },
+      {
+        "entropy": 3.9409,
+        "name": ".rsrc",
+        "raw_offset": 21310464,
+        "raw_size": 1536,
+        "virtual_address": 68747264,
+        "virtual_size": 1360
+      },
+      {
+        "entropy": 5.46,
+        "name": ".reloc",
+        "raw_offset": 21312000,
+        "raw_size": 424960,
+        "virtual_address": 68751360,
+        "virtual_size": 424832
+      }
+    ],
+    "security_dir_rva": 0,
+    "timestamp": 1793698172,
+    "tls_dir_rva": 14992016
+  },
+  "report_markdown_path": "D:\\AION CLASSIC 5.0 - EMULADOR\\Ferramentas e Documentos\\Aion Emulator Generator - Lost Academy Group\\Produto Compilado\\runtime\\analyses\\reverse_engineering\\re_ScriptDLL64_dll_9af110b159.md",
+  "session_id": "re-4e1eeeac86dd4bafbc852586c3f81726",
+  "strings": [],
+  "structs": [],
+  "symbols": [],
+  "total_functions": 0,
+  "total_strings": 0,
+  "total_symbols": 0,
+  "warnings": [],
+  "xrefs": []
+}

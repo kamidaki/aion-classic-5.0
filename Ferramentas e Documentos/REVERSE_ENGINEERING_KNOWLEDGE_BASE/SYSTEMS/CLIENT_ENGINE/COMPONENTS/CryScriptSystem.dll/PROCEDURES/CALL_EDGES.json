@@ -1,0 +1,840 @@
+{
+  "count": 139,
+  "items": [
+    {
+      "callee": "FUN_180011c30",
+      "callee_address": "180011c30",
+      "caller": "CreateScriptSystem",
+      "caller_address": "1800054d0"
+    },
+    {
+      "callee": "FUN_180001160",
+      "callee_address": "180001160",
+      "caller": "CreateScriptSystem",
+      "caller_address": "1800054d0"
+    },
+    {
+      "callee": "FUN_180009d20",
+      "callee_address": "180009d20",
+      "caller": "CreateScriptSystem",
+      "caller_address": "1800054d0"
+    },
+    {
+      "callee": "FUN_18001aed0",
+      "callee_address": "18001aed0",
+      "caller": "CreateScriptSystem",
+      "caller_address": "1800054d0"
+    },
+    {
+      "callee": "FUN_18001da50",
+      "callee_address": "18001da50",
+      "caller": "CreateScriptSystem",
+      "caller_address": "1800054d0"
+    },
+    {
+      "callee": "FUN_180011c40",
+      "callee_address": "180011c40",
+      "caller": "CreateScriptSystem",
+      "caller_address": "1800054d0"
+    },
+    {
+      "callee": "FUN_180017070",
+      "callee_address": "180017070",
+      "caller": "CreateScriptSystem",
+      "caller_address": "1800054d0"
+    },
+    {
+      "callee": "FUN_18000f250",
+      "callee_address": "18000f250",
+      "caller": "CreateScriptSystem",
+      "caller_address": "1800054d0"
+    },
+    {
+      "callee": "FUN_180021980",
+      "callee_address": "180021980",
+      "caller": "CreateScriptSystem",
+      "caller_address": "1800054d0"
+    },
+    {
+      "callee": "FUN_180001230",
+      "callee_address": "180001230",
+      "caller": "CreateScriptSystem",
+      "caller_address": "1800054d0"
+    },
+    {
+      "callee": "FUN_180005bb0",
+      "callee_address": "180005bb0",
+      "caller": "CreateScriptSystem",
+      "caller_address": "1800054d0"
+    },
+    {
+      "callee": "FUN_180010f70",
+      "callee_address": "180010f70",
+      "caller": "CreateScriptSystem",
+      "caller_address": "1800054d0"
+    },
+    {
+      "callee": "thunk_FUN_180020910",
+      "callee_address": "18000b300",
+      "caller": "CreateScriptSystem",
+      "caller_address": "1800054d0"
+    },
+    {
+      "callee": "FUN_180009d60",
+      "callee_address": "180009d60",
+      "caller": "CreateScriptSystem",
+      "caller_address": "1800054d0"
+    },
+    {
+      "callee": "FUN_18000d130",
+      "callee_address": "18000d130",
+      "caller": "CreateScriptSystem",
+      "caller_address": "1800054d0"
+    },
+    {
+      "callee": "FUN_1800081b0",
+      "callee_address": "1800081b0",
+      "caller": "CreateScriptSystem",
+      "caller_address": "1800054d0"
+    },
+    {
+      "callee": "FUN_180013c80",
+      "callee_address": "180013c80",
+      "caller": "CreateScriptSystem",
+      "caller_address": "1800054d0"
+    },
+    {
+      "callee": "FUN_18000c520",
+      "callee_address": "18000c520",
+      "caller": "CreateScriptSystem",
+      "caller_address": "1800054d0"
+    },
+    {
+      "callee": "FUN_18001b580",
+      "callee_address": "18001b580",
+      "caller": "CreateScriptSystem",
+      "caller_address": "1800054d0"
+    },
+    {
+      "callee": "FUN_18000bed0",
+      "callee_address": "18000bed0",
+      "caller": "CreateScriptSystem",
+      "caller_address": "1800054d0"
+    },
+    {
+      "callee": "FUN_18000c460",
+      "callee_address": "18000c460",
+      "caller": "CreateScriptSystem",
+      "caller_address": "1800054d0"
+    },
+    {
+      "callee": "deallocate",
+      "callee_address": "18000a4c0",
+      "caller": "Catch@1800232a0",
+      "caller_address": "1800232a0"
+    },
+    {
+      "callee": "FUN_180022028",
+      "callee_address": "180022028",
+      "caller": "deallocate",
+      "caller_address": "18000a4c0"
+    },
+    {
+      "callee": "_invalid_parameter_noinfo_noreturn",
+      "callee_address": "EXTERNAL:0000003d",
+      "caller": "deallocate",
+      "caller_address": "18000a4c0"
+    },
+    {
+      "callee": "deallocate",
+      "callee_address": "18000a510",
+      "caller": "Catch@1800232f0",
+      "caller_address": "1800232f0"
+    },
+    {
+      "callee": "FUN_180022028",
+      "callee_address": "180022028",
+      "caller": "deallocate",
+      "caller_address": "18000a510"
+    },
+    {
+      "callee": "_invalid_parameter_noinfo_noreturn",
+      "callee_address": "EXTERNAL:0000003d",
+      "caller": "deallocate",
+      "caller_address": "18000a510"
+    },
+    {
+      "callee": "FID_conflict:sprintf_s",
+      "callee_address": "18000a840",
+      "caller": "FUN_180008560",
+      "caller_address": "180008560"
+    },
+    {
+      "callee": "FUN_1800054c0",
+      "callee_address": "1800054c0",
+      "caller": "FID_conflict:sprintf_s",
+      "caller_address": "18000a840"
+    },
+    {
+      "callee": "__stdio_common_vsprintf_s",
+      "callee_address": "EXTERNAL:00000044",
+      "caller": "FID_conflict:sprintf_s",
+      "caller_address": "18000a840"
+    },
+    {
+      "callee": "__scrt_acquire_startup_lock",
+      "callee_address": "180021c0c",
+      "caller": "FUN_180022754",
+      "caller_address": "180022754"
+    },
+    {
+      "callee": "__scrt_acquire_startup_lock",
+      "callee_address": "180021c0c",
+      "caller": "FUN_180022638",
+      "caller_address": "180022638"
+    },
+    {
+      "callee": "__scrt_is_ucrt_dll_in_use",
+      "callee_address": "180022b00",
+      "caller": "__scrt_acquire_startup_lock",
+      "caller_address": "180021c0c"
+    },
+    {
+      "callee": "__scrt_dllmain_after_initialize_c",
+      "callee_address": "180021c48",
+      "caller": "FUN_180022638",
+      "caller_address": "180022638"
+    },
+    {
+      "callee": "_initialize_narrow_environment",
+      "callee_address": "18002316e",
+      "caller": "__scrt_dllmain_after_initialize_c",
+      "caller_address": "180021c48"
+    },
+    {
+      "callee": "__scrt_is_ucrt_dll_in_use",
+      "callee_address": "180022b00",
+      "caller": "__scrt_dllmain_after_initialize_c",
+      "caller_address": "180021c48"
+    },
+    {
+      "callee": "__isa_available_init",
+      "callee_address": "18002297c",
+      "caller": "__scrt_dllmain_after_initialize_c",
+      "caller_address": "180021c48"
+    },
+    {
+      "callee": "_configure_narrow_argv",
+      "callee_address": "180023168",
+      "caller": "__scrt_dllmain_after_initialize_c",
+      "caller_address": "180021c48"
+    },
+    {
+      "callee": "FUN_180022af8",
+      "callee_address": "180022af8",
+      "caller": "__scrt_dllmain_after_initialize_c",
+      "caller_address": "180021c48"
+    },
+    {
+      "callee": "__scrt_dllmain_exception_filter",
+      "callee_address": "180021cd4",
+      "caller": "FUN_1800233c5",
+      "caller_address": "1800233c5"
+    },
+    {
+      "callee": "__scrt_is_ucrt_dll_in_use",
+      "callee_address": "180022b00",
+      "caller": "__scrt_dllmain_exception_filter",
+      "caller_address": "180021cd4"
+    },
+    {
+      "callee": "_guard_dispatch_icall",
+      "callee_address": "180023260",
+      "caller": "__scrt_dllmain_exception_filter",
+      "caller_address": "180021cd4"
+    },
+    {
+      "callee": "_seh_filter_dll",
+      "callee_address": "180023162",
+      "caller": "__scrt_dllmain_exception_filter",
+      "caller_address": "180021cd4"
+    },
+    {
+      "callee": "__scrt_dllmain_uninitialize_c",
+      "callee_address": "180021d34",
+      "caller": "FUN_180022754",
+      "caller_address": "180022754"
+    },
+    {
+      "callee": "__scrt_is_ucrt_dll_in_use",
+      "callee_address": "180022b00",
+      "caller": "__scrt_dllmain_uninitialize_c",
+      "caller_address": "180021d34"
+    },
+    {
+      "callee": "FUN_180023248",
+      "callee_address": "180023248",
+      "caller": "__scrt_dllmain_uninitialize_c",
+      "caller_address": "180021d34"
+    },
+    {
+      "callee": "_execute_onexit_table",
+      "callee_address": "180023180",
+      "caller": "__scrt_dllmain_uninitialize_c",
+      "caller_address": "180021d34"
+    },
+    {
+      "callee": "_cexit",
+      "callee_address": "180023192",
+      "caller": "__scrt_dllmain_uninitialize_c",
+      "caller_address": "180021d34"
+    },
+    {
+      "callee": "__scrt_initialize_crt",
+      "callee_address": "180021d78",
+      "caller": "FUN_180022638",
+      "caller_address": "180022638"
+    },
+    {
+      "callee": "__isa_available_init",
+      "callee_address": "18002297c",
+      "caller": "__scrt_initialize_crt",
+      "caller_address": "180021d78"
+    },
+    {
+      "callee": "FUN_180023234",
+      "callee_address": "180023234",
+      "caller": "__scrt_initialize_crt",
+      "caller_address": "180021d78"
+    },
+    {
+      "callee": "FUN_180023240",
+      "callee_address": "180023240",
+      "caller": "__scrt_initialize_crt",
+      "caller_address": "180021d78"
+    },
+    {
+      "callee": "__scrt_is_nonwritable_in_current_image",
+      "callee_address": "180021e9c",
+      "caller": "FUN_180022638",
+      "caller_address": "180022638"
+    },
+    {
+      "callee": "__scrt_release_startup_lock",
+      "callee_address": "180021f38",
+      "caller": "FUN_180023392",
+      "caller_address": "180023392"
+    },
+    {
+      "callee": "__scrt_release_startup_lock",
+      "callee_address": "180021f38",
+      "caller": "FUN_180022754",
+      "caller_address": "180022754"
+    },
+    {
+      "callee": "__scrt_release_startup_lock",
+      "callee_address": "180021f38",
+      "caller": "FUN_1800233a9",
+      "caller_address": "1800233a9"
+    },
+    {
+      "callee": "__scrt_release_startup_lock",
+      "callee_address": "180021f38",
+      "caller": "FUN_180022638",
+      "caller_address": "180022638"
+    },
+    {
+      "callee": "__scrt_is_ucrt_dll_in_use",
+      "callee_address": "180022b00",
+      "caller": "__scrt_release_startup_lock",
+      "caller_address": "180021f38"
+    },
+    {
+      "callee": "__scrt_uninitialize_crt",
+      "callee_address": "180021f5c",
+      "caller": "FUN_180022754",
+      "caller_address": "180022754"
+    },
+    {
+      "callee": "FUN_180023240",
+      "callee_address": "180023240",
+      "caller": "__scrt_uninitialize_crt",
+      "caller_address": "180021f5c"
+    },
+    {
+      "callee": "_onexit",
+      "callee_address": "180021f88",
+      "caller": "atexit",
+      "caller_address": "180022010"
+    },
+    {
+      "callee": "_crt_atexit",
+      "callee_address": "180023186",
+      "caller": "_onexit",
+      "caller_address": "180021f88"
+    },
+    {
+      "callee": "_register_onexit_function",
+      "callee_address": "18002317a",
+      "caller": "_onexit",
+      "caller_address": "180021f88"
+    },
+    {
+      "callee": "atexit",
+      "callee_address": "180022010",
+      "caller": "FUN_180001000",
+      "caller_address": "180001000"
+    },
+    {
+      "callee": "atexit",
+      "callee_address": "180022010",
+      "caller": "FUN_180009010",
+      "caller_address": "180009010"
+    },
+    {
+      "callee": "atexit",
+      "callee_address": "180022010",
+      "caller": "FUN_1800220d4",
+      "caller_address": "1800220d4"
+    },
+    {
+      "callee": "_onexit",
+      "callee_address": "180021f88",
+      "caller": "atexit",
+      "caller_address": "180022010"
+    },
+    {
+      "callee": "_alloca_probe",
+      "callee_address": "180022080",
+      "caller": "FUN_1800053e0",
+      "caller_address": "1800053e0"
+    },
+    {
+      "callee": "_alloca_probe",
+      "callee_address": "180022080",
+      "caller": "FUN_180005340",
+      "caller_address": "180005340"
+    },
+    {
+      "callee": "EnterCriticalSection",
+      "callee_address": "EXTERNAL:00000019",
+      "caller": "_Init_thread_abort",
+      "caller_address": "180022408"
+    },
+    {
+      "callee": "_Init_thread_notify",
+      "callee_address": "180022510",
+      "caller": "_Init_thread_abort",
+      "caller_address": "180022408"
+    },
+    {
+      "callee": "LeaveCriticalSection",
+      "callee_address": "EXTERNAL:00000018",
+      "caller": "_Init_thread_abort",
+      "caller_address": "180022408"
+    },
+    {
+      "callee": "_Init_thread_footer",
+      "callee_address": "180022438",
+      "caller": "FUN_180009010",
+      "caller_address": "180009010"
+    },
+    {
+      "callee": "EnterCriticalSection",
+      "callee_address": "EXTERNAL:00000019",
+      "caller": "_Init_thread_footer",
+      "caller_address": "180022438"
+    },
+    {
+      "callee": "_Init_thread_notify",
+      "callee_address": "180022510",
+      "caller": "_Init_thread_footer",
+      "caller_address": "180022438"
+    },
+    {
+      "callee": "LeaveCriticalSection",
+      "callee_address": "EXTERNAL:00000018",
+      "caller": "_Init_thread_footer",
+      "caller_address": "180022438"
+    },
+    {
+      "callee": "_Init_thread_header",
+      "callee_address": "180022498",
+      "caller": "FUN_180009010",
+      "caller_address": "180009010"
+    },
+    {
+      "callee": "_Init_thread_wait",
+      "callee_address": "180022570",
+      "caller": "_Init_thread_header",
+      "caller_address": "180022498"
+    },
+    {
+      "callee": "EnterCriticalSection",
+      "callee_address": "EXTERNAL:00000019",
+      "caller": "_Init_thread_header",
+      "caller_address": "180022498"
+    },
+    {
+      "callee": "_Init_thread_notify",
+      "callee_address": "180022510",
+      "caller": "_Init_thread_abort",
+      "caller_address": "180022408"
+    },
+    {
+      "callee": "_Init_thread_notify",
+      "callee_address": "180022510",
+      "caller": "_Init_thread_footer",
+      "caller_address": "180022438"
+    },
+    {
+      "callee": "SetEvent",
+      "callee_address": "EXTERNAL:00000015",
+      "caller": "_Init_thread_notify",
+      "caller_address": "180022510"
+    },
+    {
+      "callee": "_Init_thread_wait",
+      "callee_address": "180022570",
+      "caller": "_Init_thread_header",
+      "caller_address": "180022498"
+    },
+    {
+      "callee": "WaitForSingleObjectEx",
+      "callee_address": "EXTERNAL:00000013",
+      "caller": "_Init_thread_wait",
+      "caller_address": "180022570"
+    },
+    {
+      "callee": "LeaveCriticalSection",
+      "callee_address": "EXTERNAL:00000018",
+      "caller": "_Init_thread_wait",
+      "caller_address": "180022570"
+    },
+    {
+      "callee": "dllmain_dispatch",
+      "callee_address": "1800227e4",
+      "caller": "entry",
+      "caller_address": "18002293c"
+    },
+    {
+      "callee": "FUN_180001220",
+      "callee_address": "180001220",
+      "caller": "dllmain_dispatch",
+      "caller_address": "1800227e4"
+    },
+    {
+      "callee": "FUN_1800225e8",
+      "callee_address": "1800225e8",
+      "caller": "dllmain_dispatch",
+      "caller_address": "1800227e4"
+    },
+    {
+      "callee": "_guard_dispatch_icall",
+      "callee_address": "180023260",
+      "caller": "dllmain_dispatch",
+      "caller_address": "1800227e4"
+    },
+    {
+      "callee": "__security_init_cookie",
+      "callee_address": "180022ddc",
+      "caller": "entry",
+      "caller_address": "18002293c"
+    },
+    {
+      "callee": "dllmain_dispatch",
+      "callee_address": "1800227e4",
+      "caller": "entry",
+      "caller_address": "18002293c"
+    },
+    {
+      "callee": "__isa_available_init",
+      "callee_address": "18002297c",
+      "caller": "__scrt_dllmain_after_initialize_c",
+      "caller_address": "180021c48"
+    },
+    {
+      "callee": "__isa_available_init",
+      "callee_address": "18002297c",
+      "caller": "__scrt_initialize_crt",
+      "caller_address": "180021d78"
+    },
+    {
+      "callee": "__scrt_is_ucrt_dll_in_use",
+      "callee_address": "180022b00",
+      "caller": "FUN_180021dc4",
+      "caller_address": "180021dc4"
+    },
+    {
+      "callee": "__scrt_is_ucrt_dll_in_use",
+      "callee_address": "180022b00",
+      "caller": "__scrt_dllmain_after_initialize_c",
+      "caller_address": "180021c48"
+    },
+    {
+      "callee": "__scrt_is_ucrt_dll_in_use",
+      "callee_address": "180022b00",
+      "caller": "__scrt_release_startup_lock",
+      "caller_address": "180021f38"
+    },
+    {
+      "callee": "__scrt_is_ucrt_dll_in_use",
+      "callee_address": "180022b00",
+      "caller": "__scrt_dllmain_uninitialize_c",
+      "caller_address": "180021d34"
+    },
+    {
+      "callee": "__scrt_is_ucrt_dll_in_use",
+      "callee_address": "180022b00",
+      "caller": "__scrt_dllmain_exception_filter",
+      "caller_address": "180021cd4"
+    },
+    {
+      "callee": "__scrt_is_ucrt_dll_in_use",
+      "callee_address": "180022b00",
+      "caller": "__scrt_acquire_startup_lock",
+      "caller_address": "180021c0c"
+    },
+    {
+      "callee": "__scrt_fastfail",
+      "callee_address": "180022b14",
+      "caller": "FUN_180021dc4",
+      "caller_address": "180021dc4"
+    },
+    {
+      "callee": "__scrt_fastfail",
+      "callee_address": "180022b14",
+      "caller": "FUN_1800222a4",
+      "caller_address": "1800222a4"
+    },
+    {
+      "callee": "__scrt_fastfail",
+      "callee_address": "180022b14",
+      "caller": "FUN_180022754",
+      "caller_address": "180022754"
+    },
+    {
+      "callee": "__scrt_fastfail",
+      "callee_address": "180022b14",
+      "caller": "FUN_1800220d4",
+      "caller_address": "1800220d4"
+    },
+    {
+      "callee": "__scrt_fastfail",
+      "callee_address": "180022b14",
+      "caller": "FUN_180022638",
+      "caller_address": "180022638"
+    },
+    {
+      "callee": "SetUnhandledExceptionFilter",
+      "callee_address": "EXTERNAL:0000000b",
+      "caller": "__scrt_fastfail",
+      "caller_address": "180022b14"
+    },
+    {
+      "callee": "IsProcessorFeaturePresent",
+      "callee_address": "180023210",
+      "caller": "__scrt_fastfail",
+      "caller_address": "180022b14"
+    },
+    {
+      "callee": "RtlCaptureContext",
+      "callee_address": "EXTERNAL:00000010",
+      "caller": "__scrt_fastfail",
+      "caller_address": "180022b14"
+    },
+    {
+      "callee": "UnhandledExceptionFilter",
+      "callee_address": "EXTERNAL:0000000c",
+      "caller": "__scrt_fastfail",
+      "caller_address": "180022b14"
+    },
+    {
+      "callee": "memset",
+      "callee_address": "180022f46",
+      "caller": "__scrt_fastfail",
+      "caller_address": "180022b14"
+    },
+    {
+      "callee": "RtlLookupFunctionEntry",
+      "callee_address": "EXTERNAL:0000000f",
+      "caller": "__scrt_fastfail",
+      "caller_address": "180022b14"
+    },
+    {
+      "callee": "IsDebuggerPresent",
+      "callee_address": "EXTERNAL:0000000d",
+      "caller": "__scrt_fastfail",
+      "caller_address": "180022b14"
+    },
+    {
+      "callee": "FUN_180022b0c",
+      "callee_address": "180022b0c",
+      "caller": "__scrt_fastfail",
+      "caller_address": "180022b14"
+    },
+    {
+      "callee": "RtlVirtualUnwind",
+      "callee_address": "EXTERNAL:0000000e",
+      "caller": "__scrt_fastfail",
+      "caller_address": "180022b14"
+    },
+    {
+      "callee": "memset",
+      "callee_address": "180022f46",
+      "caller": "__scrt_get_show_window_mode",
+      "caller_address": "180022c60"
+    },
+    {
+      "callee": "GetStartupInfoW",
+      "callee_address": "EXTERNAL:0000000a",
+      "caller": "__scrt_get_show_window_mode",
+      "caller_address": "180022c60"
+    },
+    {
+      "callee": "GetModuleHandleW",
+      "callee_address": "EXTERNAL:00000011",
+      "caller": "__scrt_is_managed_app",
+      "caller_address": "180022ca8"
+    },
+    {
+      "callee": "__security_init_cookie",
+      "callee_address": "180022ddc",
+      "caller": "entry",
+      "caller_address": "18002293c"
+    },
+    {
+      "callee": "GetSystemTimeAsFileTime",
+      "callee_address": "EXTERNAL:00000005",
+      "caller": "__security_init_cookie",
+      "caller_address": "180022ddc"
+    },
+    {
+      "callee": "GetCurrentProcessId",
+      "callee_address": "EXTERNAL:00000007",
+      "caller": "__security_init_cookie",
+      "caller_address": "180022ddc"
+    },
+    {
+      "callee": "QueryPerformanceCounter",
+      "callee_address": "EXTERNAL:00000008",
+      "caller": "__security_init_cookie",
+      "caller_address": "180022ddc"
+    },
+    {
+      "callee": "GetCurrentThreadId",
+      "callee_address": "EXTERNAL:00000006",
+      "caller": "__security_init_cookie",
+      "caller_address": "180022ddc"
+    },
+    {
+      "callee": "_guard_dispatch_icall",
+      "callee_address": "180023260",
+      "caller": "FUN_180022638",
+      "caller_address": "180022638"
+    },
+    {
+      "callee": "_guard_dispatch_icall",
+      "callee_address": "180023260",
+      "caller": "FUN_1800220d4",
+      "caller_address": "1800220d4"
+    },
+    {
+      "callee": "_guard_dispatch_icall",
+      "callee_address": "180023260",
+      "caller": "FUN_180022f04",
+      "caller_address": "180022f04"
+    },
+    {
+      "callee": "_guard_dispatch_icall",
+      "callee_address": "180023260",
+      "caller": "FUN_1800222a4",
+      "caller_address": "1800222a4"
+    },
+    {
+      "callee": "_guard_dispatch_icall",
+      "callee_address": "180023260",
+      "caller": "dllmain_dispatch",
+      "caller_address": "1800227e4"
+    },
+    {
+      "callee": "_guard_dispatch_icall",
+      "callee_address": "180023260",
+      "caller": "__scrt_dllmain_exception_filter",
+      "caller_address": "180021cd4"
+    },
+    {
+      "callee": "_guard_dispatch_icall",
+      "callee_address": "180023260",
+      "caller": "FUN_180022ec8",
+      "caller_address": "180022ec8"
+    },
+    {
+      "callee": "_CxxThrowException",
+      "callee_address": "180022f4c",
+      "caller": "Catch@180023270",
+      "caller_address": "180023270"
+    },
+    {
+      "callee": "FUN_18000a260",
+      "callee_address": "18000a260",
+      "caller": "Catch@180023270",
+      "caller_address": "180023270"
+    },
+    {
+      "callee": "_CxxThrowException",
+      "callee_address": "180022f4c",
+      "caller": "Catch@1800232a0",
+      "caller_address": "1800232a0"
+    },
+    {
+      "callee": "deallocate",
+      "callee_address": "18000a4c0",
+      "caller": "Catch@1800232a0",
+      "caller_address": "1800232a0"
+    },
+    {
+      "callee": "_CxxThrowException",
+      "callee_address": "180022f4c",
+      "caller": "Catch@1800232d0",
+      "caller_address": "1800232d0"
+    },
+    {
+      "callee": "deallocate",
+      "callee_address": "18000a510",
+      "caller": "Catch@1800232f0",
+      "caller_address": "1800232f0"
+    },
+    {
+      "callee": "_CxxThrowException",
+      "callee_address": "180022f4c",
+      "caller": "Catch@1800232f0",
+      "caller_address": "1800232f0"
+    },
+    {
+      "callee": "_CxxThrowException",
+      "callee_address": "180022f4c",
+      "caller": "Catch@180023320",
+      "caller_address": "180023320"
+    },
+    {
+      "callee": "FUN_18000a560",
+      "callee_address": "18000a560",
+      "caller": "Catch@180023320",
+      "caller_address": "180023320"
+    },
+    {
+      "callee": "_CxxThrowException",
+      "callee_address": "180022f4c",
+      "caller": "Catch@180023350",
+      "caller_address": "180023350"
+    },
+    {
+      "callee": "FUN_18000a560",
+      "callee_address": "18000a560",
+      "caller": "Catch@180023350",
+      "caller_address": "180023350"
+    }
+  ],
+  "source_export": "Ferramentas e Documentos/REVERSE_ENGINEERING_KNOWLEDGE_BASE/GHIDRA/EXPORTS/45cffb70e2733c01c47d9d6b7c8a93fef125aaf26a42dedae2dd2d10473b8c59.json"
+}

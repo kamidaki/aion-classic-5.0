@@ -1,0 +1,17 @@
+{
+  "analysis_count": 0,
+  "knowledge_state": "HISTORICAL_INVENTORY_RECOVERED",
+  "client_file_records": 6581,
+  "archive_member_records": 29161,
+  "hashless_member_records": true,
+  "source_evidence": "../../BINARY_DATABASE/RAW_EVIDENCE/latest_client_analysis.json",
+  "limitations": [
+    "O inventário não preserva hashes e bytes de todos os membros de PAK.",
+    "A extração dos XMLs climáticos por Oriel, Poeta e Inggison não foi recuperada."
+  ],
+  "schema_version": 1,
+  "state": "PARTIAL",
+  "system": "PACK_FILES",
+  "title": "Arquivos PAK",
+  "updated_at": "2026-12-13T18:29:41-03:00"
+}

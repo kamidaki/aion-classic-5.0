@@ -1,0 +1,2471 @@
+{
+  "count": 493,
+  "items": [
+    {
+      "address": "180024500",
+      "protocol_relevant": false,
+      "value": "CrySystem.dll"
+    },
+    {
+      "address": "180024510",
+      "protocol_relevant": false,
+      "value": "CryMalloc"
+    },
+    {
+      "address": "180024520",
+      "protocol_relevant": false,
+      "value": "CryRealloc"
+    },
+    {
+      "address": "180024530",
+      "protocol_relevant": false,
+      "value": "CryReallocSize"
+    },
+    {
+      "address": "180024540",
+      "protocol_relevant": false,
+      "value": "CryCalloc"
+    },
+    {
+      "address": "180024550",
+      "protocol_relevant": false,
+      "value": "CryFree"
+    },
+    {
+      "address": "180024558",
+      "protocol_relevant": false,
+      "value": "CryFreeSize"
+    },
+    {
+      "address": "180024568",
+      "protocol_relevant": false,
+      "value": "Memory Manager"
+    },
+    {
+      "address": "180024578",
+      "protocol_relevant": false,
+      "value": "Could not access CrySystem.dll (check working directory)"
+    },
+    {
+      "address": "180024778",
+      "protocol_relevant": false,
+      "value": "Bytecode"
+    },
+    {
+      "address": "180024788",
+      "protocol_relevant": false,
+      "value": "Functions"
+    },
+    {
+      "address": "180024798",
+      "protocol_relevant": false,
+      "value": "User Data"
+    },
+    {
+      "address": "1800247a8",
+      "protocol_relevant": false,
+      "value": "Strings"
+    },
+    {
+      "address": "1800247b0",
+      "protocol_relevant": false,
+      "value": "Reference Registry"
+    },
+    {
+      "address": "1800247c8",
+      "protocol_relevant": false,
+      "value": "Global Table"
+    },
+    {
+      "address": "180024cf8",
+      "protocol_relevant": false,
+      "value": "Access to deleted script object"
+    },
+    {
+      "address": "180024d19",
+      "protocol_relevant": false,
+      "value": " ERROR! Passing NULL IScriptObject to SETVALUE CHAIN!"
+    },
+    {
+      "address": "180024d50",
+      "protocol_relevant": false,
+      "value": "settable"
+    },
+    {
+      "address": "180024d60",
+      "protocol_relevant": false,
+      "value": "pThis->m_pSetGetParams->m_pGetThunk!=NULL"
+    },
+    {
+      "address": "180024d90",
+      "protocol_relevant": false,
+      "value": "<ScriptSystem> ASSERT %s"
+    },
+    {
+      "address": "180024db0",
+      "protocol_relevant": false,
+      "value": "lua_istable(L,1)"
+    },
+    {
+      "address": "180024dd0",
+      "protocol_relevant": false,
+      "value": "<CScriptObject::IndexTagHandler> Access to deleted script object"
+    },
+    {
+      "address": "180024e14",
+      "protocol_relevant": false,
+      "value": "index"
+    },
+    {
+      "address": "180024f18",
+      "protocol_relevant": false,
+      "value": "string too long"
+    },
+    {
+      "address": "180025350",
+      "protocol_relevant": false,
+      "value": "%4d:  "
+    },
+    {
+      "address": "180025360",
+      "protocol_relevant": false,
+      "value": "function `%.50s'"
+    },
+    {
+      "address": "180025378",
+      "protocol_relevant": false,
+      "value": "method `%.50s'"
+    },
+    {
+      "address": "180025388",
+      "protocol_relevant": false,
+      "value": "`%.50s' tag method"
+    },
+    {
+      "address": "1800253a0",
+      "protocol_relevant": false,
+      "value": "main of %.70s"
+    },
+    {
+      "address": "1800253b0",
+      "protocol_relevant": false,
+      "value": "%.70s"
+    },
+    {
+      "address": "1800253b8",
+      "protocol_relevant": false,
+      "value": "function <%d:%.70s>"
+    },
+    {
+      "address": "1800253d0",
+      "protocol_relevant": false,
+      "value": "description"
+    },
+    {
+      "address": "1800253e8",
+      "protocol_relevant": false,
+      "value": "sourcefile"
+    },
+    {
+      "address": "1800253f8",
+      "protocol_relevant": false,
+      "value": "lua_stackonmalloc"
+    },
+    {
+      "address": "180025411",
+      "protocol_relevant": false,
+      "value": "--- Lua Call Stack Trace N%d\n"
+    },
+    {
+      "address": "180025439",
+      "protocol_relevant": false,
+      "value": "%s, %s (%d)\n"
+    },
+    {
+      "address": "180025448",
+      "protocol_relevant": false,
+      "value": "undefined"
+    },
+    {
+      "address": "180025458",
+      "protocol_relevant": false,
+      "value": "_ERRORMESSAGE"
+    },
+    {
+      "address": "180025468",
+      "protocol_relevant": false,
+      "value": "_ALERT"
+    },
+    {
+      "address": "180025478",
+      "protocol_relevant": false,
+      "value": "setglobal"
+    },
+    {
+      "address": "180025488",
+      "protocol_relevant": false,
+      "value": "getglobal"
+    },
+    {
+      "address": "180025498",
+      "protocol_relevant": false,
+      "value": "ScriptSystem:error while running the chunk"
+    },
+    {
+      "address": "1800254c8",
+      "protocol_relevant": false,
+      "value": "ScriptSystem:precompiling the file"
+    },
+    {
+      "address": "1800254f0",
+      "protocol_relevant": false,
+      "value": "ScriptSystem:memory allocation error in"
+    },
+    {
+      "address": "180025518",
+      "protocol_relevant": false,
+      "value": "error while running _ERRORMESSAGE"
+    },
+    {
+      "address": "180025540",
+      "protocol_relevant": false,
+      "value": "Error opening/parsing file "
+    },
+    {
+      "address": "180025560",
+      "protocol_relevant": false,
+      "value": "Unable to open %s"
+    },
+    {
+      "address": "180025588",
+      "protocol_relevant": false,
+      "value": "F3926DF0191189A"
+    },
+    {
+      "address": "1800255b0",
+      "protocol_relevant": false,
+      "value": "Error reloading \"%s\" the file was not loaded"
+    },
+    {
+      "address": "1800255e0",
+      "protocol_relevant": false,
+      "value": "__script_buffer__"
+    },
+    {
+      "address": "1800255f8",
+      "protocol_relevant": false,
+      "value": "(BeginCall) failed NULL parameter"
+    },
+    {
+      "address": "180025620",
+      "protocol_relevant": false,
+      "value": "Function Ptr:%d not found"
+    },
+    {
+      "address": "180025640",
+      "protocol_relevant": false,
+      "value": "(BeginCall)Tried to call %s:%s(), Table %s not found (check for syntax errors or if the file wasn't loaded)"
+    },
+    {
+      "address": "1800256b0",
+      "protocol_relevant": false,
+      "value": "Function %s:%s not found(check for syntax errors or if the file wasn't loaded)"
+    },
+    {
+      "address": "180025700",
+      "protocol_relevant": false,
+      "value": "<ScriptSystem> CScriptSystem::GetGlobalValue: Key %s cannot be converted to string."
+    },
+    {
+      "address": "180025758",
+      "protocol_relevant": false,
+      "value": "vector<T> too long"
+    },
+    {
+      "address": "180025770",
+      "protocol_relevant": false,
+      "value": "map/set<T> too long"
+    },
+    {
+      "address": "1800257a0",
+      "protocol_relevant": false,
+      "value": "$Lua: Lua 4.1 (alpha) Copyright (C) 1994-2001 TeCGraf, PUC-Rio $\n$Authors: W. Celes, R. Ierusalimschy & L. H. de Figueiredo $"
+    },
+    {
+      "address": "180025820",
+      "protocol_relevant": false,
+      "value": "no value"
+    },
+    {
+      "address": "180025830",
+      "protocol_relevant": false,
+      "value": "invalid basic type (%d) for new type"
+    },
+    {
+      "address": "180025858",
+      "protocol_relevant": false,
+      "value": "type name '%.30s' already exists"
+    },
+    {
+      "address": "180025880",
+      "protocol_relevant": false,
+      "value": "%d is not a valid tag"
+    },
+    {
+      "address": "180025898",
+      "protocol_relevant": false,
+      "value": "tag %d can only be used for type '%.20s'"
+    },
+    {
+      "address": "1800258c8",
+      "protocol_relevant": false,
+      "value": "cannot change the tag of a %.20s"
+    },
+    {
+      "address": "1800258f0",
+      "protocol_relevant": false,
+      "value": "bad argument #%d to `%.50s' (%.100s)"
+    },
+    {
+      "address": "180025918",
+      "protocol_relevant": false,
+      "value": "%.25s expected, got %.25s"
+    },
+    {
+      "address": "180025938",
+      "protocol_relevant": false,
+      "value": "stack overflow (%.30s)"
+    },
+    {
+      "address": "180025950",
+      "protocol_relevant": false,
+      "value": "value expected"
+    },
+    {
+      "address": "180025960",
+      "protocol_relevant": false,
+      "value": "error: "
+    },
+    {
+      "address": "180025968",
+      "protocol_relevant": false,
+      "value": "\n  <%.70s: line %d>"
+    },
+    {
+      "address": "180025980",
+      "protocol_relevant": false,
+      "value": "tostring"
+    },
+    {
+      "address": "180025990",
+      "protocol_relevant": false,
+      "value": "`tostring' must return a string to `print'"
+    },
+    {
+      "address": "1800259c0",
+      "protocol_relevant": false,
+      "value": "base out of range"
+    },
+    {
+      "address": "1800259d8",
+      "protocol_relevant": false,
+      "value": "'%.30s' is not a valid type name"
+    },
+    {
+      "address": "180025a00",
+      "protocol_relevant": false,
+      "value": "tag or type name expected"
+    },
+    {
+      "address": "180025a20",
+      "protocol_relevant": false,
+      "value": "function or nil expected"
+    },
+    {
+      "address": "180025a40",
+      "protocol_relevant": false,
+      "value": "deprecated use: cannot set the `gc' tag method from Lua"
+    },
+    {
+      "address": "180025a78",
+      "protocol_relevant": false,
+      "value": "deprecated use: cannot get the `gc' tag method from Lua"
+    },
+    {
+      "address": "180025d88",
+      "protocol_relevant": false,
+      "value": "run-time error"
+    },
+    {
+      "address": "180025d98",
+      "protocol_relevant": false,
+      "value": "file error"
+    },
+    {
+      "address": "180025da8",
+      "protocol_relevant": false,
+      "value": "syntax error"
+    },
+    {
+      "address": "180025db8",
+      "protocol_relevant": false,
+      "value": "memory error"
+    },
+    {
+      "address": "180025dc8",
+      "protocol_relevant": false,
+      "value": "error in error handling"
+    },
+    {
+      "address": "180025de0",
+      "protocol_relevant": false,
+      "value": "LUA_PATH"
+    },
+    {
+      "address": "180025df8",
+      "protocol_relevant": false,
+      "value": "could not load package `%.20s' from path `%.200s'"
+    },
+    {
+      "address": "180025e30",
+      "protocol_relevant": false,
+      "value": "table too big to unpack"
+    },
+    {
+      "address": "180025e48",
+      "protocol_relevant": false,
+      "value": "deprecated option `p' in `call'"
+    },
+    {
+      "address": "180025e68",
+      "protocol_relevant": false,
+      "value": "%.40s: %p"
+    },
+    {
+      "address": "180025e78",
+      "protocol_relevant": false,
+      "value": "function: %p"
+    },
+    {
+      "address": "180025e88",
+      "protocol_relevant": false,
+      "value": "userdata"
+    },
+    {
+      "address": "180025e98",
+      "protocol_relevant": false,
+      "value": "userdata(%d): %p"
+    },
+    {
+      "address": "180025eb0",
+      "protocol_relevant": false,
+      "value": "assertion failed!  %.90s"
+    },
+    {
+      "address": "180025ed0",
+      "protocol_relevant": false,
+      "value": "invalid order function for sorting"
+    },
+    {
+      "address": "180025f00",
+      "protocol_relevant": false,
+      "value": "collectgarbage"
+    },
+    {
+      "address": "180025f10",
+      "protocol_relevant": false,
+      "value": "copytagmethods"
+    },
+    {
+      "address": "180025f20",
+      "protocol_relevant": false,
+      "value": "dofile"
+    },
+    {
+      "address": "180025f28",
+      "protocol_relevant": false,
+      "value": "dostring"
+    },
+    {
+      "address": "180025f34",
+      "protocol_relevant": false,
+      "value": "error"
+    },
+    {
+      "address": "180025f40",
+      "protocol_relevant": false,
+      "value": "foreach"
+    },
+    {
+      "address": "180025f48",
+      "protocol_relevant": false,
+      "value": "foreachi"
+    },
+    {
+      "address": "180025f54",
+      "protocol_relevant": false,
+      "value": "gcinfo"
+    },
+    {
+      "address": "180025f60",
+      "protocol_relevant": false,
+      "value": "gettagmethod"
+    },
+    {
+      "address": "180025f70",
+      "protocol_relevant": false,
+      "value": "globals"
+    },
+    {
+      "address": "180025f78",
+      "protocol_relevant": false,
+      "value": "loadfile"
+    },
+    {
+      "address": "180025f88",
+      "protocol_relevant": false,
+      "value": "loadstring"
+    },
+    {
+      "address": "180025f98",
+      "protocol_relevant": false,
+      "value": "newtype"
+    },
+    {
+      "address": "180025fa0",
+      "protocol_relevant": false,
+      "value": "newtag"
+    },
+    {
+      "address": "180025fb0",
+      "protocol_relevant": false,
+      "value": "print"
+    },
+    {
+      "address": "180025fb8",
+      "protocol_relevant": false,
+      "value": "rawget"
+    },
+    {
+      "address": "180025fc0",
+      "protocol_relevant": false,
+      "value": "rawset"
+    },
+    {
+      "address": "180025fc8",
+      "protocol_relevant": false,
+      "value": "rawgettable"
+    },
+    {
+      "address": "180025fd8",
+      "protocol_relevant": false,
+      "value": "rawsettable"
+    },
+    {
+      "address": "180025fe8",
+      "protocol_relevant": false,
+      "value": "rawtype"
+    },
+    {
+      "address": "180025ff0",
+      "protocol_relevant": false,
+      "value": "require"
+    },
+    {
+      "address": "180025ff8",
+      "protocol_relevant": false,
+      "value": "settag"
+    },
+    {
+      "address": "180026000",
+      "protocol_relevant": false,
+      "value": "settype"
+    },
+    {
+      "address": "180026008",
+      "protocol_relevant": false,
+      "value": "settagmethod"
+    },
+    {
+      "address": "180026020",
+      "protocol_relevant": false,
+      "value": "tonumber"
+    },
+    {
+      "address": "180026034",
+      "protocol_relevant": false,
+      "value": "assert"
+    },
+    {
+      "address": "180026050",
+      "protocol_relevant": false,
+      "value": "tinsert"
+    },
+    {
+      "address": "180026058",
+      "protocol_relevant": false,
+      "value": "tremove"
+    },
+    {
+      "address": "180026060",
+      "protocol_relevant": false,
+      "value": "unpack"
+    },
+    {
+      "address": "180026068",
+      "protocol_relevant": false,
+      "value": "weakmode"
+    },
+    {
+      "address": "180026078",
+      "protocol_relevant": false,
+      "value": "__getregistry"
+    },
+    {
+      "address": "180026088",
+      "protocol_relevant": false,
+      "value": "Lua 4.1 (alpha)"
+    },
+    {
+      "address": "180026098",
+      "protocol_relevant": false,
+      "value": "_VERSION"
+    },
+    {
+      "address": "180026154",
+      "protocol_relevant": false,
+      "value": "lshift"
+    },
+    {
+      "address": "18002615c",
+      "protocol_relevant": false,
+      "value": "rshift"
+    },
+    {
+      "address": "180026168",
+      "protocol_relevant": false,
+      "value": "arshift"
+    },
+    {
+      "address": "180026178",
+      "protocol_relevant": false,
+      "value": "control structure too long"
+    },
+    {
+      "address": "180026198",
+      "protocol_relevant": false,
+      "value": "function or expression too complex"
+    },
+    {
+      "address": "1800261c0",
+      "protocol_relevant": false,
+      "value": "constant table overflow"
+    },
+    {
+      "address": "180026238",
+      "protocol_relevant": false,
+      "value": "line info overflow"
+    },
+    {
+      "address": "180026250",
+      "protocol_relevant": false,
+      "value": "code size overflow"
+    },
+    {
+      "address": "180026280",
+      "protocol_relevant": false,
+      "value": "flnSu"
+    },
+    {
+      "address": "180026288",
+      "protocol_relevant": false,
+      "value": ">%.10s"
+    },
+    {
+      "address": "180026290",
+      "protocol_relevant": false,
+      "value": "function or level expected"
+    },
+    {
+      "address": "1800262b0",
+      "protocol_relevant": false,
+      "value": "invalid option"
+    },
+    {
+      "address": "1800262c0",
+      "protocol_relevant": false,
+      "value": "source"
+    },
+    {
+      "address": "1800262c8",
+      "protocol_relevant": false,
+      "value": "short_src"
+    },
+    {
+      "address": "1800262d8",
+      "protocol_relevant": false,
+      "value": "linedefined"
+    },
+    {
+      "address": "1800262f0",
+      "protocol_relevant": false,
+      "value": "currentline"
+    },
+    {
+      "address": "180026310",
+      "protocol_relevant": false,
+      "value": "namewhat"
+    },
+    {
+      "address": "180026328",
+      "protocol_relevant": false,
+      "value": "level out of range"
+    },
+    {
+      "address": "180026340",
+      "protocol_relevant": false,
+      "value": "luadblibCallhook"
+    },
+    {
+      "address": "180026358",
+      "protocol_relevant": false,
+      "value": "luadblibLinehook"
+    },
+    {
+      "address": "180026370",
+      "protocol_relevant": false,
+      "value": "function expected"
+    },
+    {
+      "address": "1800263e0",
+      "protocol_relevant": false,
+      "value": "getlocal"
+    },
+    {
+      "address": "1800263f0",
+      "protocol_relevant": false,
+      "value": "getinfo"
+    },
+    {
+      "address": "1800263f8",
+      "protocol_relevant": false,
+      "value": "setcallhook"
+    },
+    {
+      "address": "180026408",
+      "protocol_relevant": false,
+      "value": "setlinehook"
+    },
+    {
+      "address": "180026418",
+      "protocol_relevant": false,
+      "value": "setlocal"
+    },
+    {
+      "address": "180026428",
+      "protocol_relevant": false,
+      "value": "value for `lua_getinfo' is not a function"
+    },
+    {
+      "address": "180026464",
+      "protocol_relevant": false,
+      "value": "global"
+    },
+    {
+      "address": "180026470",
+      "protocol_relevant": false,
+      "value": "tag-method"
+    },
+    {
+      "address": "18002647c",
+      "protocol_relevant": false,
+      "value": "local"
+    },
+    {
+      "address": "180026484",
+      "protocol_relevant": false,
+      "value": "field"
+    },
+    {
+      "address": "180026490",
+      "protocol_relevant": false,
+      "value": "attempt to %.30s %.20s `%.40s' (a %.10s value)"
+    },
+    {
+      "address": "1800264c0",
+      "protocol_relevant": false,
+      "value": "attempt to %.30s a %.10s value"
+    },
+    {
+      "address": "1800264e0",
+      "protocol_relevant": false,
+      "value": "concat"
+    },
+    {
+      "address": "1800264e8",
+      "protocol_relevant": false,
+      "value": "perform arithmetic on"
+    },
+    {
+      "address": "180026500",
+      "protocol_relevant": false,
+      "value": "attempt to compare two %.10s values"
+    },
+    {
+      "address": "180026528",
+      "protocol_relevant": false,
+      "value": "attempt to compare %.10s with %.10s"
+    },
+    {
+      "address": "180026550",
+      "protocol_relevant": false,
+      "value": "stack overflow"
+    },
+    {
+      "address": "180026560",
+      "protocol_relevant": false,
+      "value": "return"
+    },
+    {
+      "address": "180026570",
+      "protocol_relevant": false,
+      "value": "(stdin)"
+    },
+    {
+      "address": "180026578",
+      "protocol_relevant": false,
+      "value": "unable to recover; exiting\n"
+    },
+    {
+      "address": "1800267b0",
+      "protocol_relevant": false,
+      "value": "_INPUT"
+    },
+    {
+      "address": "1800267b8",
+      "protocol_relevant": false,
+      "value": "_OUTPUT"
+    },
+    {
+      "address": "1800267c0",
+      "protocol_relevant": false,
+      "value": "FileHandle"
+    },
+    {
+      "address": "1800267d0",
+      "protocol_relevant": false,
+      "value": "ClosedFileHandle"
+    },
+    {
+      "address": "1800267e8",
+      "protocol_relevant": false,
+      "value": "file is closed"
+    },
+    {
+      "address": "1800267f8",
+      "protocol_relevant": false,
+      "value": "(invalid value)"
+    },
+    {
+      "address": "180026808",
+      "protocol_relevant": false,
+      "value": "global variable `%.10s' is not a valid file handle"
+    },
+    {
+      "address": "180026848",
+      "protocol_relevant": false,
+      "value": "too many arguments"
+    },
+    {
+      "address": "180026860",
+      "protocol_relevant": false,
+      "value": "invalid `read' option"
+    },
+    {
+      "address": "180026878",
+      "protocol_relevant": false,
+      "value": "option `*w' is deprecated"
+    },
+    {
+      "address": "180026898",
+      "protocol_relevant": false,
+      "value": "invalid read-until length"
+    },
+    {
+      "address": "1800268b8",
+      "protocol_relevant": false,
+      "value": "invalid format"
+    },
+    {
+      "address": "1800268c8",
+      "protocol_relevant": false,
+      "value": "%.16g"
+    },
+    {
+      "address": "1800268e0",
+      "protocol_relevant": false,
+      "value": "invalid mode"
+    },
+    {
+      "address": "1800268f0",
+      "protocol_relevant": false,
+      "value": "unable to generate a unique filename"
+    },
+    {
+      "address": "180026918",
+      "protocol_relevant": false,
+      "value": "field `%.20s' missing in date table"
+    },
+    {
+      "address": "180026958",
+      "protocol_relevant": false,
+      "value": "month"
+    },
+    {
+      "address": "180026978",
+      "protocol_relevant": false,
+      "value": "isdst"
+    },
+    {
+      "address": "180026980",
+      "protocol_relevant": false,
+      "value": "invalid `date' format"
+    },
+    {
+      "address": "1800269a0",
+      "protocol_relevant": false,
+      "value": "collate"
+    },
+    {
+      "address": "1800269a8",
+      "protocol_relevant": false,
+      "value": "ctype"
+    },
+    {
+      "address": "1800269b0",
+      "protocol_relevant": false,
+      "value": "monetary"
+    },
+    {
+      "address": "1800269c0",
+      "protocol_relevant": false,
+      "value": "numeric"
+    },
+    {
+      "address": "1800269d0",
+      "protocol_relevant": false,
+      "value": "lua_debug> "
+    },
+    {
+      "address": "1800269dc",
+      "protocol_relevant": false,
+      "value": "cont\n"
+    },
+    {
+      "address": "1800269e8",
+      "protocol_relevant": false,
+      "value": "appendto"
+    },
+    {
+      "address": "1800269f4",
+      "protocol_relevant": false,
+      "value": "clock"
+    },
+    {
+      "address": "180026a00",
+      "protocol_relevant": false,
+      "value": "closefile"
+    },
+    {
+      "address": "180026a14",
+      "protocol_relevant": false,
+      "value": "debug"
+    },
+    {
+      "address": "180026a20",
+      "protocol_relevant": false,
+      "value": "difftime"
+    },
+    {
+      "address": "180026a30",
+      "protocol_relevant": false,
+      "value": "execute"
+    },
+    {
+      "address": "180026a40",
+      "protocol_relevant": false,
+      "value": "flush"
+    },
+    {
+      "address": "180026a48",
+      "protocol_relevant": false,
+      "value": "getenv"
+    },
+    {
+      "address": "180026a50",
+      "protocol_relevant": false,
+      "value": "openfile"
+    },
+    {
+      "address": "180026a68",
+      "protocol_relevant": false,
+      "value": "readfrom"
+    },
+    {
+      "address": "180026a74",
+      "protocol_relevant": false,
+      "value": "remove"
+    },
+    {
+      "address": "180026a7c",
+      "protocol_relevant": false,
+      "value": "rename"
+    },
+    {
+      "address": "180026a90",
+      "protocol_relevant": false,
+      "value": "setlocale"
+    },
+    {
+      "address": "180026aa0",
+      "protocol_relevant": false,
+      "value": "tmpfile"
+    },
+    {
+      "address": "180026aa8",
+      "protocol_relevant": false,
+      "value": "tmpname"
+    },
+    {
+      "address": "180026ab0",
+      "protocol_relevant": false,
+      "value": "write"
+    },
+    {
+      "address": "180026ab8",
+      "protocol_relevant": false,
+      "value": "writeto"
+    },
+    {
+      "address": "180026ac0",
+      "protocol_relevant": false,
+      "value": "_STDIN"
+    },
+    {
+      "address": "180026ac8",
+      "protocol_relevant": false,
+      "value": "_STDOUT"
+    },
+    {
+      "address": "180026ad0",
+      "protocol_relevant": false,
+      "value": "stack traceback:\n"
+    },
+    {
+      "address": "180026ae8",
+      "protocol_relevant": false,
+      "value": "       ...\n"
+    },
+    {
+      "address": "180026af8",
+      "protocol_relevant": false,
+      "value": " at line %d"
+    },
+    {
+      "address": "180026b08",
+      "protocol_relevant": false,
+      "value": " [%.70s]"
+    },
+    {
+      "address": "180026b18",
+      "protocol_relevant": false,
+      "value": "_STDERR"
+    },
+    {
+      "address": "180026c24",
+      "protocol_relevant": false,
+      "value": "break"
+    },
+    {
+      "address": "180026c38",
+      "protocol_relevant": false,
+      "value": "elseif"
+    },
+    {
+      "address": "180026c48",
+      "protocol_relevant": false,
+      "value": "function"
+    },
+    {
+      "address": "180026c64",
+      "protocol_relevant": false,
+      "value": "repeat"
+    },
+    {
+      "address": "180026c74",
+      "protocol_relevant": false,
+      "value": "until"
+    },
+    {
+      "address": "180026c7c",
+      "protocol_relevant": false,
+      "value": "while"
+    },
+    {
+      "address": "180026c9c",
+      "protocol_relevant": false,
+      "value": "<eof>"
+    },
+    {
+      "address": "180026ca8",
+      "protocol_relevant": false,
+      "value": "too many %.40s (limit=%d)"
+    },
+    {
+      "address": "180026cc8",
+      "protocol_relevant": false,
+      "value": "%.99s;\n  last token read: `%.30s' at line %d in %.80s"
+    },
+    {
+      "address": "180026d00",
+      "protocol_relevant": false,
+      "value": "0x%02X"
+    },
+    {
+      "address": "180026d08",
+      "protocol_relevant": false,
+      "value": "invalid control char"
+    },
+    {
+      "address": "180026d20",
+      "protocol_relevant": false,
+      "value": "lines in a chunk"
+    },
+    {
+      "address": "180026d38",
+      "protocol_relevant": false,
+      "value": "ambiguous syntax (decimal point x string concatenation)"
+    },
+    {
+      "address": "180026d70",
+      "protocol_relevant": false,
+      "value": "malformed number"
+    },
+    {
+      "address": "180026d88",
+      "protocol_relevant": false,
+      "value": "unfinished long string"
+    },
+    {
+      "address": "180026da0",
+      "protocol_relevant": false,
+      "value": "unfinished string"
+    },
+    {
+      "address": "180026db8",
+      "protocol_relevant": false,
+      "value": "escape sequence too large"
+    },
+    {
+      "address": "180026dd8",
+      "protocol_relevant": false,
+      "value": "unexpected `$' (pragmas are no longer supported)"
+    },
+    {
+      "address": "180026e10",
+      "protocol_relevant": false,
+      "value": "interval is empty"
+    },
+    {
+      "address": "180026e28",
+      "protocol_relevant": false,
+      "value": "wrong number of arguments"
+    },
+    {
+      "address": "180026fe8",
+      "protocol_relevant": false,
+      "value": "atan2"
+    },
+    {
+      "address": "180026ff8",
+      "protocol_relevant": false,
+      "value": "floor"
+    },
+    {
+      "address": "180027004",
+      "protocol_relevant": false,
+      "value": "frexp"
+    },
+    {
+      "address": "18002700c",
+      "protocol_relevant": false,
+      "value": "ldexp"
+    },
+    {
+      "address": "180027024",
+      "protocol_relevant": false,
+      "value": "log10"
+    },
+    {
+      "address": "180027038",
+      "protocol_relevant": false,
+      "value": "random"
+    },
+    {
+      "address": "180027040",
+      "protocol_relevant": false,
+      "value": "randomseed"
+    },
+    {
+      "address": "180027090",
+      "protocol_relevant": false,
+      "value": "file `...%.99s'"
+    },
+    {
+      "address": "1800270a0",
+      "protocol_relevant": false,
+      "value": "file `%.99s'"
+    },
+    {
+      "address": "1800270b0",
+      "protocol_relevant": false,
+      "value": "string \""
+    },
+    {
+      "address": "1800270c8",
+      "protocol_relevant": false,
+      "value": "string \"%.99s\""
+    },
+    {
+      "address": "180027120",
+      "protocol_relevant": false,
+      "value": "`%.10s' expected"
+    },
+    {
+      "address": "180027138",
+      "protocol_relevant": false,
+      "value": "`%.10s' expected (to close `%.10s' at line %d)"
+    },
+    {
+      "address": "180027168",
+      "protocol_relevant": false,
+      "value": "<name> expected"
+    },
+    {
+      "address": "180027178",
+      "protocol_relevant": false,
+      "value": "local variables"
+    },
+    {
+      "address": "180027188",
+      "protocol_relevant": false,
+      "value": "cannot access a variable in outer function"
+    },
+    {
+      "address": "1800271b8",
+      "protocol_relevant": false,
+      "value": "upvalues"
+    },
+    {
+      "address": "1800271c8",
+      "protocol_relevant": false,
+      "value": "cannot access an upvalue at top level"
+    },
+    {
+      "address": "1800271f0",
+      "protocol_relevant": false,
+      "value": "upvalue must be global or local to immediately outer function"
+    },
+    {
+      "address": "180027230",
+      "protocol_relevant": false,
+      "value": "parameters"
+    },
+    {
+      "address": "180027240",
+      "protocol_relevant": false,
+      "value": "<eof> expected"
+    },
+    {
+      "address": "180027250",
+      "protocol_relevant": false,
+      "value": "function arguments expected"
+    },
+    {
+      "address": "180027270",
+      "protocol_relevant": false,
+      "value": "<name> or `[' expected"
+    },
+    {
+      "address": "180027288",
+      "protocol_relevant": false,
+      "value": "`item groups' in a list initializer"
+    },
+    {
+      "address": "1800272b0",
+      "protocol_relevant": false,
+      "value": "invalid constructor syntax"
+    },
+    {
+      "address": "1800272d0",
+      "protocol_relevant": false,
+      "value": "elements in a table constructor"
+    },
+    {
+      "address": "1800272f0",
+      "protocol_relevant": false,
+      "value": "unexpected symbol"
+    },
+    {
+      "address": "180027308",
+      "protocol_relevant": false,
+      "value": "(limit)"
+    },
+    {
+      "address": "180027310",
+      "protocol_relevant": false,
+      "value": "(step)"
+    },
+    {
+      "address": "180027318",
+      "protocol_relevant": false,
+      "value": "(table)"
+    },
+    {
+      "address": "180027320",
+      "protocol_relevant": false,
+      "value": "(index)"
+    },
+    {
+      "address": "180027328",
+      "protocol_relevant": false,
+      "value": "`=' or `,' expected"
+    },
+    {
+      "address": "180027340",
+      "protocol_relevant": false,
+      "value": "no loop to break"
+    },
+    {
+      "address": "180027358",
+      "protocol_relevant": false,
+      "value": "<name> or `...' expected"
+    },
+    {
+      "address": "180027390",
+      "protocol_relevant": false,
+      "value": "out of range"
+    },
+    {
+      "address": "1800273a0",
+      "protocol_relevant": false,
+      "value": "invalid value"
+    },
+    {
+      "address": "1800273b0",
+      "protocol_relevant": false,
+      "value": "invalid capture index"
+    },
+    {
+      "address": "1800273c8",
+      "protocol_relevant": false,
+      "value": "invalid pattern capture"
+    },
+    {
+      "address": "1800273e0",
+      "protocol_relevant": false,
+      "value": "malformed pattern (ends with `%')"
+    },
+    {
+      "address": "180027408",
+      "protocol_relevant": false,
+      "value": "malformed pattern (missing `]')"
+    },
+    {
+      "address": "180027428",
+      "protocol_relevant": false,
+      "value": "unbalanced pattern"
+    },
+    {
+      "address": "180027440",
+      "protocol_relevant": false,
+      "value": "too many captures"
+    },
+    {
+      "address": "180027458",
+      "protocol_relevant": false,
+      "value": "unfinished capture"
+    },
+    {
+      "address": "180027470",
+      "protocol_relevant": false,
+      "value": "^$*+?.([%-"
+    },
+    {
+      "address": "180027480",
+      "protocol_relevant": false,
+      "value": "string or function expected"
+    },
+    {
+      "address": "1800274a4",
+      "protocol_relevant": false,
+      "value": "-+ #0"
+    },
+    {
+      "address": "1800274b0",
+      "protocol_relevant": false,
+      "value": "invalid format (width or precision too long)"
+    },
+    {
+      "address": "1800274e0",
+      "protocol_relevant": false,
+      "value": "invalid format (too long)"
+    },
+    {
+      "address": "180027500",
+      "protocol_relevant": false,
+      "value": "obsolete `format' option (d$)"
+    },
+    {
+      "address": "180027520",
+      "protocol_relevant": false,
+      "value": "invalid option in `format'"
+    },
+    {
+      "address": "1800275e0",
+      "protocol_relevant": false,
+      "value": "strlen"
+    },
+    {
+      "address": "1800275e8",
+      "protocol_relevant": false,
+      "value": "strsub"
+    },
+    {
+      "address": "1800275f0",
+      "protocol_relevant": false,
+      "value": "strlower"
+    },
+    {
+      "address": "180027600",
+      "protocol_relevant": false,
+      "value": "strupper"
+    },
+    {
+      "address": "180027610",
+      "protocol_relevant": false,
+      "value": "strchar"
+    },
+    {
+      "address": "180027618",
+      "protocol_relevant": false,
+      "value": "strrep"
+    },
+    {
+      "address": "180027620",
+      "protocol_relevant": false,
+      "value": "strbyte"
+    },
+    {
+      "address": "180027628",
+      "protocol_relevant": false,
+      "value": "format"
+    },
+    {
+      "address": "180027630",
+      "protocol_relevant": false,
+      "value": "strfind"
+    },
+    {
+      "address": "180027640",
+      "protocol_relevant": false,
+      "value": "invalid key for `next'"
+    },
+    {
+      "address": "180027658",
+      "protocol_relevant": false,
+      "value": "table overflow"
+    },
+    {
+      "address": "180027668",
+      "protocol_relevant": false,
+      "value": "table index is nil"
+    },
+    {
+      "address": "1800277b0",
+      "protocol_relevant": false,
+      "value": "gettable"
+    },
+    {
+      "address": "1800277d8",
+      "protocol_relevant": false,
+      "value": "`%.50s' is not a valid event name"
+    },
+    {
+      "address": "1800277fc",
+      "protocol_relevant": false,
+      "value": "number"
+    },
+    {
+      "address": "180027804",
+      "protocol_relevant": false,
+      "value": "string"
+    },
+    {
+      "address": "18002780c",
+      "protocol_relevant": false,
+      "value": "table"
+    },
+    {
+      "address": "180027818",
+      "protocol_relevant": false,
+      "value": "tag table overflow"
+    },
+    {
+      "address": "180027830",
+      "protocol_relevant": false,
+      "value": " with default tag"
+    },
+    {
+      "address": "180027848",
+      "protocol_relevant": false,
+      "value": "cannot change `%.20s' tag method for type `%.20s'%.20s"
+    },
+    {
+      "address": "180027880",
+      "protocol_relevant": false,
+      "value": "tag method must be a function (or nil)"
+    },
+    {
+      "address": "1800278a8",
+      "protocol_relevant": false,
+      "value": "unexpected end of file in `%.99s'"
+    },
+    {
+      "address": "1800278d0",
+      "protocol_relevant": false,
+      "value": "bad constant type (%d) in `%.99s'"
+    },
+    {
+      "address": "1800278f8",
+      "protocol_relevant": false,
+      "value": "bad code in `%.99s'"
+    },
+    {
+      "address": "180027918",
+      "protocol_relevant": false,
+      "value": "bad signature in `%.99s'"
+    },
+    {
+      "address": "180027940",
+      "protocol_relevant": false,
+      "value": "virtual machine mismatch in `%.99s':\n  size of %.20s is %d but read %d"
+    },
+    {
+      "address": "180027988",
+      "protocol_relevant": false,
+      "value": "`%.99s' too new:\n  read version %d.%d; expected at most %d.%d"
+    },
+    {
+      "address": "1800279c8",
+      "protocol_relevant": false,
+      "value": "`%.99s' too old:\n  read version %d.%d; expected at least %d.%d"
+    },
+    {
+      "address": "180027a0c",
+      "protocol_relevant": false,
+      "value": "size_t"
+    },
+    {
+      "address": "180027a20",
+      "protocol_relevant": false,
+      "value": "unknown number format in `%.99s':\n  read %.16g; expected %.16g"
+    },
+    {
+      "address": "180027a60",
+      "protocol_relevant": false,
+      "value": "`%.99s' apparently contains more than one chunk"
+    },
+    {
+      "address": "180027aa8",
+      "protocol_relevant": false,
+      "value": "`for' initial value must be a number"
+    },
+    {
+      "address": "180027ad0",
+      "protocol_relevant": false,
+      "value": "`for' limit must be a number"
+    },
+    {
+      "address": "180027af0",
+      "protocol_relevant": false,
+      "value": "`for' step must be a number"
+    },
+    {
+      "address": "180027b10",
+      "protocol_relevant": false,
+      "value": "`for' index must be a number"
+    },
+    {
+      "address": "180027b30",
+      "protocol_relevant": false,
+      "value": "`for' table must be a table"
+    },
+    {
+      "address": "180027b50",
+      "protocol_relevant": false,
+      "value": "mutiplying a vector with an invalid type"
+    },
+    {
+      "address": "180027b80",
+      "protocol_relevant": false,
+      "value": "adding a vector with an invalid type"
+    },
+    {
+      "address": "180027ba8",
+      "protocol_relevant": false,
+      "value": "dividing a vector with an invalid type"
+    },
+    {
+      "address": "180027bd0",
+      "protocol_relevant": false,
+      "value": "subtracting a vector with an invalid type"
+    },
+    {
+      "address": "180027c00",
+      "protocol_relevant": false,
+      "value": "cross product between vector and an invalid type"
+    },
+    {
+      "address": "180027c34",
+      "protocol_relevant": false,
+      "value": "vector"
+    },
+    {
+      "address": "180027ca0",
+      "protocol_relevant": false,
+      "value": "api-ms-win-core-synch-l1-2-0.dll"
+    },
+    {
+      "address": "180027ce8",
+      "protocol_relevant": false,
+      "value": "kernel32.dll"
+    },
+    {
+      "address": "180027d08",
+      "protocol_relevant": false,
+      "value": "InitializeConditionVariable"
+    },
+    {
+      "address": "180027d28",
+      "protocol_relevant": false,
+      "value": "SleepConditionVariableCS"
+    },
+    {
+      "address": "180027d48",
+      "protocol_relevant": false,
+      "value": "WakeAllConditionVariable"
+    },
+    {
+      "address": "18002842c",
+      "protocol_relevant": false,
+      "value": ".rdata"
+    },
+    {
+      "address": "180028510",
+      "protocol_relevant": false,
+      "value": ".edata"
+    },
+    {
+      "address": "180028570",
+      "protocol_relevant": false,
+      "value": ".data"
+    },
+    {
+      "address": "1800285a0",
+      "protocol_relevant": false,
+      "value": ".pdata"
+    },
+    {
+      "address": "18002bce2",
+      "protocol_relevant": false,
+      "value": "CryScriptSystem.dll"
+    },
+    {
+      "address": "18002bcf6",
+      "protocol_relevant": false,
+      "value": "CreateScriptSystem"
+    },
+    {
+      "address": "18002c2ca",
+      "protocol_relevant": false,
+      "value": "FreeLibrary"
+    },
+    {
+      "address": "18002c2d8",
+      "protocol_relevant": false,
+      "value": "GetProcAddress"
+    },
+    {
+      "address": "18002c2ea",
+      "protocol_relevant": false,
+      "value": "LoadLibraryA"
+    },
+    {
+      "address": "18002c2fa",
+      "protocol_relevant": false,
+      "value": "DebugBreak"
+    },
+    {
+      "address": "18002c306",
+      "protocol_relevant": false,
+      "value": "KERNEL32.dll"
+    },
+    {
+      "address": "18002c316",
+      "protocol_relevant": false,
+      "value": "MessageBoxA"
+    },
+    {
+      "address": "18002c322",
+      "protocol_relevant": false,
+      "value": "USER32.dll"
+    },
+    {
+      "address": "18002c330",
+      "protocol_relevant": false,
+      "value": "?_Xlength_error@std@@YAXPEBD@Z"
+    },
+    {
+      "address": "18002c350",
+      "protocol_relevant": false,
+      "value": "MSVCP140.dll"
+    },
+    {
+      "address": "18002c360",
+      "protocol_relevant": false,
+      "value": "_purecall"
+    },
+    {
+      "address": "18002c36c",
+      "protocol_relevant": false,
+      "value": "memset"
+    },
+    {
+      "address": "18002c376",
+      "protocol_relevant": false,
+      "value": "_CxxThrowException"
+    },
+    {
+      "address": "18002c38c",
+      "protocol_relevant": false,
+      "value": "__CxxFrameHandler3"
+    },
+    {
+      "address": "18002c3a2",
+      "protocol_relevant": false,
+      "value": "memcmp"
+    },
+    {
+      "address": "18002c3ac",
+      "protocol_relevant": false,
+      "value": "memcpy"
+    },
+    {
+      "address": "18002c3b6",
+      "protocol_relevant": false,
+      "value": "memmove"
+    },
+    {
+      "address": "18002c3c0",
+      "protocol_relevant": false,
+      "value": "strchr"
+    },
+    {
+      "address": "18002c3ca",
+      "protocol_relevant": false,
+      "value": "longjmp"
+    },
+    {
+      "address": "18002c3d4",
+      "protocol_relevant": false,
+      "value": "memchr"
+    },
+    {
+      "address": "18002c3de",
+      "protocol_relevant": false,
+      "value": "__C_specific_handler"
+    },
+    {
+      "address": "18002c3f6",
+      "protocol_relevant": false,
+      "value": "__std_terminate"
+    },
+    {
+      "address": "18002c408",
+      "protocol_relevant": false,
+      "value": "__intrinsic_setjmp"
+    },
+    {
+      "address": "18002c41e",
+      "protocol_relevant": false,
+      "value": "__std_type_info_destroy_list"
+    },
+    {
+      "address": "18002c43c",
+      "protocol_relevant": false,
+      "value": "VCRUNTIME140.dll"
+    },
+    {
+      "address": "18002c450",
+      "protocol_relevant": false,
+      "value": "exit"
+    },
+    {
+      "address": "18002c458",
+      "protocol_relevant": false,
+      "value": "__stdio_common_vsprintf_s"
+    },
+    {
+      "address": "18002c474",
+      "protocol_relevant": false,
+      "value": "_invalid_parameter_noinfo_noreturn"
+    },
+    {
+      "address": "18002c49a",
+      "protocol_relevant": false,
+      "value": "strcpy_s"
+    },
+    {
+      "address": "18002c4a6",
+      "protocol_relevant": false,
+      "value": "_stricmp"
+    },
+    {
+      "address": "18002c4b2",
+      "protocol_relevant": false,
+      "value": "_strlwr_s"
+    },
+    {
+      "address": "18002c4be",
+      "protocol_relevant": false,
+      "value": "fopen_s"
+    },
+    {
+      "address": "18002c4c8",
+      "protocol_relevant": false,
+      "value": "fclose"
+    },
+    {
+      "address": "18002c4d2",
+      "protocol_relevant": false,
+      "value": "feof"
+    },
+    {
+      "address": "18002c4da",
+      "protocol_relevant": false,
+      "value": "fflush"
+    },
+    {
+      "address": "18002c4e4",
+      "protocol_relevant": false,
+      "value": "fgets"
+    },
+    {
+      "address": "18002c4ec",
+      "protocol_relevant": false,
+      "value": "fread"
+    },
+    {
+      "address": "18002c4f4",
+      "protocol_relevant": false,
+      "value": "fseek"
+    },
+    {
+      "address": "18002c4fc",
+      "protocol_relevant": false,
+      "value": "fwrite"
+    },
+    {
+      "address": "18002c506",
+      "protocol_relevant": false,
+      "value": "getc"
+    },
+    {
+      "address": "18002c50e",
+      "protocol_relevant": false,
+      "value": "ungetc"
+    },
+    {
+      "address": "18002c518",
+      "protocol_relevant": false,
+      "value": "__stdio_common_vfprintf"
+    },
+    {
+      "address": "18002c532",
+      "protocol_relevant": false,
+      "value": "__stdio_common_vfscanf"
+    },
+    {
+      "address": "18002c54c",
+      "protocol_relevant": false,
+      "value": "abort"
+    },
+    {
+      "address": "18002c554",
+      "protocol_relevant": false,
+      "value": "__stdio_common_vsprintf"
+    },
+    {
+      "address": "18002c56e",
+      "protocol_relevant": false,
+      "value": "isspace"
+    },
+    {
+      "address": "18002c578",
+      "protocol_relevant": false,
+      "value": "__acrt_iob_func"
+    },
+    {
+      "address": "18002c58a",
+      "protocol_relevant": false,
+      "value": "fputs"
+    },
+    {
+      "address": "18002c592",
+      "protocol_relevant": false,
+      "value": "strtoul"
+    },
+    {
+      "address": "18002c59c",
+      "protocol_relevant": false,
+      "value": "getenv"
+    },
+    {
+      "address": "18002c5a6",
+      "protocol_relevant": false,
+      "value": "strcspn"
+    },
+    {
+      "address": "18002c5b0",
+      "protocol_relevant": false,
+      "value": "strcmp"
+    },
+    {
+      "address": "18002c5ba",
+      "protocol_relevant": false,
+      "value": "fopen"
+    },
+    {
+      "address": "18002c5c2",
+      "protocol_relevant": false,
+      "value": "_errno"
+    },
+    {
+      "address": "18002c5cc",
+      "protocol_relevant": false,
+      "value": "strerror"
+    },
+    {
+      "address": "18002c5d8",
+      "protocol_relevant": false,
+      "value": "system"
+    },
+    {
+      "address": "18002c5e2",
+      "protocol_relevant": false,
+      "value": "ftell"
+    },
+    {
+      "address": "18002c5ea",
+      "protocol_relevant": false,
+      "value": "remove"
+    },
+    {
+      "address": "18002c5f4",
+      "protocol_relevant": false,
+      "value": "rename"
+    },
+    {
+      "address": "18002c5fe",
+      "protocol_relevant": false,
+      "value": "tmpfile"
+    },
+    {
+      "address": "18002c608",
+      "protocol_relevant": false,
+      "value": "tmpnam"
+    },
+    {
+      "address": "18002c612",
+      "protocol_relevant": false,
+      "value": "clock"
+    },
+    {
+      "address": "18002c61a",
+      "protocol_relevant": false,
+      "value": "_difftime64"
+    },
+    {
+      "address": "18002c628",
+      "protocol_relevant": false,
+      "value": "_gmtime64"
+    },
+    {
+      "address": "18002c634",
+      "protocol_relevant": false,
+      "value": "_localtime64"
+    },
+    {
+      "address": "18002c644",
+      "protocol_relevant": false,
+      "value": "_mktime64"
+    },
+    {
+      "address": "18002c650",
+      "protocol_relevant": false,
+      "value": "strftime"
+    },
+    {
+      "address": "18002c65c",
+      "protocol_relevant": false,
+      "value": "_time64"
+    },
+    {
+      "address": "18002c666",
+      "protocol_relevant": false,
+      "value": "setlocale"
+    },
+    {
+      "address": "18002c672",
+      "protocol_relevant": false,
+      "value": "isalpha"
+    },
+    {
+      "address": "18002c67c",
+      "protocol_relevant": false,
+      "value": "isdigit"
+    },
+    {
+      "address": "18002c686",
+      "protocol_relevant": false,
+      "value": "isalnum"
+    },
+    {
+      "address": "18002c690",
+      "protocol_relevant": false,
+      "value": "iscntrl"
+    },
+    {
+      "address": "18002c69a",
+      "protocol_relevant": false,
+      "value": "srand"
+    },
+    {
+      "address": "18002c6a2",
+      "protocol_relevant": false,
+      "value": "rand"
+    },
+    {
+      "address": "18002c6aa",
+      "protocol_relevant": false,
+      "value": "frexp"
+    },
+    {
+      "address": "18002c6b2",
+      "protocol_relevant": false,
+      "value": "ldexp"
+    },
+    {
+      "address": "18002c6ba",
+      "protocol_relevant": false,
+      "value": "acos"
+    },
+    {
+      "address": "18002c6c2",
+      "protocol_relevant": false,
+      "value": "asin"
+    },
+    {
+      "address": "18002c6ca",
+      "protocol_relevant": false,
+      "value": "atan"
+    },
+    {
+      "address": "18002c6d2",
+      "protocol_relevant": false,
+      "value": "atan2"
+    },
+    {
+      "address": "18002c6da",
+      "protocol_relevant": false,
+      "value": "ceil"
+    },
+    {
+      "address": "18002c6e2",
+      "protocol_relevant": false,
+      "value": "cos"
+    },
+    {
+      "address": "18002c6e8",
+      "protocol_relevant": false,
+      "value": "exp"
+    },
+    {
+      "address": "18002c6ee",
+      "protocol_relevant": false,
+      "value": "floor"
+    },
+    {
+      "address": "18002c6f6",
+      "protocol_relevant": false,
+      "value": "fmod"
+    },
+    {
+      "address": "18002c6fe",
+      "protocol_relevant": false,
+      "value": "log"
+    },
+    {
+      "address": "18002c704",
+      "protocol_relevant": false,
+      "value": "log10"
+    },
+    {
+      "address": "18002c70c",
+      "protocol_relevant": false,
+      "value": "pow"
+    },
+    {
+      "address": "18002c712",
+      "protocol_relevant": false,
+      "value": "sin"
+    },
+    {
+      "address": "18002c718",
+      "protocol_relevant": false,
+      "value": "sqrt"
+    },
+    {
+      "address": "18002c720",
+      "protocol_relevant": false,
+      "value": "tan"
+    },
+    {
+      "address": "18002c726",
+      "protocol_relevant": false,
+      "value": "strtod"
+    },
+    {
+      "address": "18002c730",
+      "protocol_relevant": false,
+      "value": "strncpy"
+    },
+    {
+      "address": "18002c73a",
+      "protocol_relevant": false,
+      "value": "isupper"
+    },
+    {
+      "address": "18002c744",
+      "protocol_relevant": false,
+      "value": "islower"
+    },
+    {
+      "address": "18002c74e",
+      "protocol_relevant": false,
+      "value": "isxdigit"
+    },
+    {
+      "address": "18002c75a",
+      "protocol_relevant": false,
+      "value": "ispunct"
+    },
+    {
+      "address": "18002c764",
+      "protocol_relevant": false,
+      "value": "toupper"
+    },
+    {
+      "address": "18002c76e",
+      "protocol_relevant": false,
+      "value": "tolower"
+    },
+    {
+      "address": "18002c778",
+      "protocol_relevant": false,
+      "value": "strpbrk"
+    },
+    {
+      "address": "18002c782",
+      "protocol_relevant": false,
+      "value": "strcoll"
+    },
+    {
+      "address": "18002c78c",
+      "protocol_relevant": false,
+      "value": "_seh_filter_dll"
+    },
+    {
+      "address": "18002c79e",
+      "protocol_relevant": false,
+      "value": "_configure_narrow_argv"
+    },
+    {
+      "address": "18002c7b8",
+      "protocol_relevant": false,
+      "value": "_initialize_narrow_environment"
+    },
+    {
+      "address": "18002c7da",
+      "protocol_relevant": false,
+      "value": "_initialize_onexit_table"
+    },
+    {
+      "address": "18002c7f6",
+      "protocol_relevant": false,
+      "value": "_register_onexit_function"
+    },
+    {
+      "address": "18002c812",
+      "protocol_relevant": false,
+      "value": "_execute_onexit_table"
+    },
+    {
+      "address": "18002c82a",
+      "protocol_relevant": false,
+      "value": "_crt_atexit"
+    },
+    {
+      "address": "18002c838",
+      "protocol_relevant": false,
+      "value": "_crt_at_quick_exit"
+    },
+    {
+      "address": "18002c84e",
+      "protocol_relevant": false,
+      "value": "_cexit"
+    },
+    {
+      "address": "18002c858",
+      "protocol_relevant": false,
+      "value": "_initterm"
+    },
+    {
+      "address": "18002c864",
+      "protocol_relevant": false,
+      "value": "_initterm_e"
+    },
+    {
+      "address": "18002c872",
+      "protocol_relevant": false,
+      "value": "terminate"
+    },
+    {
+      "address": "18002c87c",
+      "protocol_relevant": false,
+      "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+    },
+    {
+      "address": "18002c89e",
+      "protocol_relevant": false,
+      "value": "api-ms-win-crt-stdio-l1-1-0.dll"
+    },
+    {
+      "address": "18002c8be",
+      "protocol_relevant": false,
+      "value": "api-ms-win-crt-string-l1-1-0.dll"
+    },
+    {
+      "address": "18002c8e0",
+      "protocol_relevant": false,
+      "value": "api-ms-win-crt-convert-l1-1-0.dll"
+    },
+    {
+      "address": "18002c902",
+      "protocol_relevant": false,
+      "value": "api-ms-win-crt-environment-l1-1-0.dll"
+    },
+    {
+      "address": "18002c928",
+      "protocol_relevant": false,
+      "value": "api-ms-win-crt-filesystem-l1-1-0.dll"
+    },
+    {
+      "address": "18002c94e",
+      "protocol_relevant": false,
+      "value": "api-ms-win-crt-time-l1-1-0.dll"
+    },
+    {
+      "address": "18002c96e",
+      "protocol_relevant": false,
+      "value": "api-ms-win-crt-locale-l1-1-0.dll"
+    },
+    {
+      "address": "18002c990",
+      "protocol_relevant": false,
+      "value": "api-ms-win-crt-utility-l1-1-0.dll"
+    },
+    {
+      "address": "18002c9b2",
+      "protocol_relevant": false,
+      "value": "api-ms-win-crt-math-l1-1-0.dll"
+    },
+    {
+      "address": "18002c9d4",
+      "protocol_relevant": false,
+      "value": "CloseHandle"
+    },
+    {
+      "address": "18002c9e2",
+      "protocol_relevant": false,
+      "value": "EnterCriticalSection"
+    },
+    {
+      "address": "18002c9fa",
+      "protocol_relevant": false,
+      "value": "LeaveCriticalSection"
+    },
+    {
+      "address": "18002ca12",
+      "protocol_relevant": false,
+      "value": "InitializeCriticalSectionAndSpinCount"
+    },
+    {
+      "address": "18002ca3a",
+      "protocol_relevant": false,
+      "value": "DeleteCriticalSection"
+    },
+    {
+      "address": "18002ca52",
+      "protocol_relevant": false,
+      "value": "SetEvent"
+    },
+    {
+      "address": "18002ca5e",
+      "protocol_relevant": false,
+      "value": "ResetEvent"
+    },
+    {
+      "address": "18002ca6c",
+      "protocol_relevant": false,
+      "value": "WaitForSingleObjectEx"
+    },
+    {
+      "address": "18002ca84",
+      "protocol_relevant": false,
+      "value": "CreateEventW"
+    },
+    {
+      "address": "18002ca94",
+      "protocol_relevant": false,
+      "value": "GetModuleHandleW"
+    },
+    {
+      "address": "18002caa8",
+      "protocol_relevant": false,
+      "value": "RtlCaptureContext"
+    },
+    {
+      "address": "18002cabc",
+      "protocol_relevant": false,
+      "value": "RtlLookupFunctionEntry"
+    },
+    {
+      "address": "18002cad6",
+      "protocol_relevant": false,
+      "value": "RtlVirtualUnwind"
+    },
+    {
+      "address": "18002caea",
+      "protocol_relevant": false,
+      "value": "IsDebuggerPresent"
+    },
+    {
+      "address": "18002cafe",
+      "protocol_relevant": false,
+      "value": "UnhandledExceptionFilter"
+    },
+    {
+      "address": "18002cb1a",
+      "protocol_relevant": false,
+      "value": "SetUnhandledExceptionFilter"
+    },
+    {
+      "address": "18002cb38",
+      "protocol_relevant": false,
+      "value": "GetStartupInfoW"
+    },
+    {
+      "address": "18002cb4a",
+      "protocol_relevant": false,
+      "value": "IsProcessorFeaturePresent"
+    },
+    {
+      "address": "18002cb66",
+      "protocol_relevant": false,
+      "value": "QueryPerformanceCounter"
+    },
+    {
+      "address": "18002cb80",
+      "protocol_relevant": false,
+      "value": "GetCurrentProcessId"
+    },
+    {
+      "address": "18002cb96",
+      "protocol_relevant": false,
+      "value": "GetCurrentThreadId"
+    },
+    {
+      "address": "18002cbac",
+      "protocol_relevant": false,
+      "value": "GetSystemTimeAsFileTime"
+    },
+    {
+      "address": "18002cbc6",
+      "protocol_relevant": false,
+      "value": "InitializeSListHead"
+    },
+    {
+      "address": "18002d0c8",
+      "protocol_relevant": false,
+      "value": ".?AUIFunctionHandler@@"
+    },
+    {
+      "address": "18002d0f0",
+      "protocol_relevant": false,
+      "value": ".?AVCFunctionHandler@@"
+    },
+    {
+      "address": "18002d118",
+      "protocol_relevant": false,
+      "value": ".?AUIScriptObject@@"
+    },
+    {
+      "address": "18002d140",
+      "protocol_relevant": false,
+      "value": ".?AVCScriptObject@@"
+    },
+    {
+      "address": "18002d168",
+      "protocol_relevant": false,
+      "value": ".?AUIScriptSystem@@"
+    },
+    {
+      "address": "18002d190",
+      "protocol_relevant": false,
+      "value": ".?AVCScriptSystem@@"
+    },
+    {
+      "address": "18002d1b8",
+      "protocol_relevant": false,
+      "value": ".?AVtype_info@@"
+    },
+    {
+      "address": "180031060",
+      "protocol_relevant": false,
+      "value": "<?xml version='1.0' encoding='UTF-8' standalone='yes'?>\r\n<assembly xmlns='urn:schemas-microsoft-com:asm.v1' manifestVersion='1.0'>\r\n  <trustInfo xmlns=\"urn:schemas-microsoft-com:as"
+    }
+  ],
+  "source_export": "Ferramentas e Documentos/REVERSE_ENGINEERING_KNOWLEDGE_BASE/GHIDRA/EXPORTS/45cffb70e2733c01c47d9d6b7c8a93fef125aaf26a42dedae2dd2d10473b8c59.json"
+}

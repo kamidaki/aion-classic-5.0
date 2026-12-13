@@ -1,0 +1,678 @@
+{
+  "analysis_profile": {
+    "digest": "6000cbd6f1163a91f6f13fa9abc9ef5a8b93a3a19d9bf39920aa233fc12099c6",
+    "parameters": {
+      "noanalysis": true,
+      "project_id": "45cffb70e2733c01",
+      "project_tree_sha256": "77c8e2d8c54ea1a7b62d57b72f967d556b94ca6318e92b42f198e1ddb77094b8",
+      "schema_version": 1,
+      "script": "ExportFunctionEvidence.java",
+      "source": "existing-ghidra-project"
+    }
+  },
+  "binary_sha256": "45cffb70e2733c01c47d9d6b7c8a93fef125aaf26a42dedae2dd2d10473b8c59",
+  "body_bytes": 345,
+  "collected_at": "2026-12-13T18:42:46-03:00",
+  "compiler_spec": "windows",
+  "decompile_error": "",
+  "entry_address": "180001000",
+  "evidence_id": "ghidra:45cffb70e2733c01:180001000:b40254ccb3e9",
+  "execution_log": "Ferramentas e Documentos/REVERSE_ENGINEERING_KNOWLEDGE_BASE/REA/EXECUTION_HISTORY/ghidra_45cffb70e273_180001000_b40254cc.log",
+  "function_found": true,
+  "ghidra_version": "12.1.4",
+  "incoming_references": [
+    {
+      "from": "180000144",
+      "to": "180001000",
+      "type": "DATA"
+    },
+    {
+      "from": "18000022c",
+      "to": "180001000",
+      "type": "DATA"
+    },
+    {
+      "from": "18002e000",
+      "to": "180001000",
+      "type": "DATA"
+    }
+  ],
+  "incoming_references_truncated": false,
+  "instructions": [
+    {
+      "address": "180001000",
+      "mnemonic": "SUB",
+      "text": "SUB RSP,0x28"
+    },
+    {
+      "address": "180001004",
+      "mnemonic": "LEA",
+      "text": "LEA RCX,[0x180024500]"
+    },
+    {
+      "address": "18000100b",
+      "mnemonic": "CALL",
+      "text": "CALL qword ptr [0x180024010]"
+    },
+    {
+      "address": "180001011",
+      "mnemonic": "MOV",
+      "text": "MOV qword ptr [0x18002d018],RAX"
+    },
+    {
+      "address": "180001018",
+      "mnemonic": "TEST",
+      "text": "TEST RAX,RAX"
+    },
+    {
+      "address": "18000101b",
+      "mnemonic": "JZ",
+      "text": "JZ 0x180001123"
+    },
+    {
+      "address": "180001021",
+      "mnemonic": "LEA",
+      "text": "LEA RDX,[0x180024510]"
+    },
+    {
+      "address": "180001028",
+      "mnemonic": "MOV",
+      "text": "MOV RCX,RAX"
+    },
+    {
+      "address": "18000102b",
+      "mnemonic": "CALL",
+      "text": "CALL qword ptr [0x180024008]"
+    },
+    {
+      "address": "180001031",
+      "mnemonic": "MOV",
+      "text": "MOV RCX,qword ptr [0x18002d018]"
+    },
+    {
+      "address": "180001038",
+      "mnemonic": "LEA",
+      "text": "LEA RDX,[0x180024520]"
+    },
+    {
+      "address": "18000103f",
+      "mnemonic": "MOV",
+      "text": "MOV qword ptr [0x18002d020],RAX"
+    },
+    {
+      "address": "180001046",
+      "mnemonic": "CALL",
+      "text": "CALL qword ptr [0x180024008]"
+    },
+    {
+      "address": "18000104c",
+      "mnemonic": "MOV",
+      "text": "MOV RCX,qword ptr [0x18002d018]"
+    },
+    {
+      "address": "180001053",
+      "mnemonic": "LEA",
+      "text": "LEA RDX,[0x180024530]"
+    },
+    {
+      "address": "18000105a",
+      "mnemonic": "MOV",
+      "text": "MOV qword ptr [0x18002d028],RAX"
+    },
+    {
+      "address": "180001061",
+      "mnemonic": "CALL",
+      "text": "CALL qword ptr [0x180024008]"
+    },
+    {
+      "address": "180001067",
+      "mnemonic": "MOV",
+      "text": "MOV RCX,qword ptr [0x18002d018]"
+    },
+    {
+      "address": "18000106e",
+      "mnemonic": "LEA",
+      "text": "LEA RDX,[0x180024540]"
+    },
+    {
+      "address": "180001075",
+      "mnemonic": "MOV",
+      "text": "MOV qword ptr [0x18002d030],RAX"
+    },
+    {
+      "address": "18000107c",
+      "mnemonic": "CALL",
+      "text": "CALL qword ptr [0x180024008]"
+    },
+    {
+      "address": "180001082",
+      "mnemonic": "MOV",
+      "text": "MOV RCX,qword ptr [0x18002d018]"
+    },
+    {
+      "address": "180001089",
+      "mnemonic": "LEA",
+      "text": "LEA RDX,[0x180024550]"
+    },
+    {
+      "address": "180001090",
+      "mnemonic": "MOV",
+      "text": "MOV qword ptr [0x18002d038],RAX"
+    },
+    {
+      "address": "180001097",
+      "mnemonic": "CALL",
+      "text": "CALL qword ptr [0x180024008]"
+    },
+    {
+      "address": "18000109d",
+      "mnemonic": "MOV",
+      "text": "MOV RCX,qword ptr [0x18002d018]"
+    },
+    {
+      "address": "1800010a4",
+      "mnemonic": "LEA",
+      "text": "LEA RDX,[0x180024558]"
+    },
+    {
+      "address": "1800010ab",
+      "mnemonic": "MOV",
+      "text": "MOV qword ptr [0x18002d040],RAX"
+    },
+    {
+      "address": "1800010b2",
+      "mnemonic": "CALL",
+      "text": "CALL qword ptr [0x180024008]"
+    },
+    {
+      "address": "1800010b8",
+      "mnemonic": "MOV",
+      "text": "MOV RCX,qword ptr [0x18002d018]"
+    },
+    {
+      "address": "1800010bf",
+      "mnemonic": "MOV",
+      "text": "MOV qword ptr [0x18002d048],RAX"
+    },
+    {
+      "address": "1800010c6",
+      "mnemonic": "TEST",
+      "text": "TEST RCX,RCX"
+    },
+    {
+      "address": "1800010c9",
+      "mnemonic": "JZ",
+      "text": "JZ 0x180001123"
+    },
+    {
+      "address": "1800010cb",
+      "mnemonic": "CMP",
+      "text": "CMP qword ptr [0x18002d020],0x0"
+    },
+    {
+      "address": "1800010d3",
+      "mnemonic": "JZ",
+      "text": "JZ 0x180001123"
+    },
+    {
+      "address": "1800010d5",
+      "mnemonic": "CMP",
+      "text": "CMP qword ptr [0x18002d028],0x0"
+    },
+    {
+      "address": "1800010dd",
+      "mnemonic": "JZ",
+      "text": "JZ 0x180001123"
+    },
+    {
+      "address": "1800010df",
+      "mnemonic": "CMP",
+      "text": "CMP qword ptr [0x18002d038],0x0"
+    },
+    {
+      "address": "1800010e7",
+      "mnemonic": "JZ",
+      "text": "JZ 0x180001123"
+    },
+    {
+      "address": "1800010e9",
+      "mnemonic": "CMP",
+      "text": "CMP qword ptr [0x18002d030],0x0"
+    },
+    {
+      "address": "1800010f1",
+      "mnemonic": "JZ",
+      "text": "JZ 0x180001123"
+    },
+    {
+      "address": "1800010f3",
+      "mnemonic": "CMP",
+      "text": "CMP qword ptr [0x18002d040],0x0"
+    },
+    {
+      "address": "1800010fb",
+      "mnemonic": "JZ",
+      "text": "JZ 0x180001123"
+    },
+    {
+      "address": "1800010fd",
+      "mnemonic": "TEST",
+      "text": "TEST RAX,RAX"
+    },
+    {
+      "address": "180001100",
+      "mnemonic": "JZ",
+      "text": "JZ 0x180001123"
+    },
+    {
+      "address": "180001102",
+      "mnemonic": "CALL",
+      "text": "CALL qword ptr [0x180024000]"
+    },
+    {
+      "address": "180001108",
+      "mnemonic": "LEA",
+      "text": "LEA RCX,[0x180023400]"
+    },
+    {
+      "address": "18000110f",
+      "mnemonic": "MOV",
+      "text": "MOV qword ptr [0x18002d018],0x0"
+    },
+    {
+      "address": "18000111a",
+      "mnemonic": "ADD",
+      "text": "ADD RSP,0x28"
+    },
+    {
+      "address": "18000111e",
+      "mnemonic": "JMP",
+      "text": "JMP 0x180022010"
+    },
+    {
+      "address": "180001123",
+      "mnemonic": "XOR",
+      "text": "XOR R9D,R9D"
+    },
+    {
+      "address": "180001126",
+      "mnemonic": "LEA",
+      "text": "LEA R8,[0x180024568]"
+    },
+    {
+      "address": "18000112d",
+      "mnemonic": "LEA",
+      "text": "LEA RDX,[0x180024578]"
+    },
+    {
+      "address": "180001134",
+      "mnemonic": "XOR",
+      "text": "XOR ECX,ECX"
+    },
+    {
+      "address": "180001136",
+      "mnemonic": "CALL",
+      "text": "CALL qword ptr [0x1800240f0]"
+    },
+    {
+      "address": "18000113c",
+      "mnemonic": "MOV",
+      "text": "MOV RCX,qword ptr [0x18002d018]"
+    },
+    {
+      "address": "180001143",
+      "mnemonic": "TEST",
+      "text": "TEST RCX,RCX"
+    },
+    {
+      "address": "180001146",
+      "mnemonic": "JZ",
+      "text": "JZ 0x18000114e"
+    },
+    {
+      "address": "180001148",
+      "mnemonic": "CALL",
+      "text": "CALL qword ptr [0x180024000]"
+    },
+    {
+      "address": "18000114e",
+      "mnemonic": "MOV",
+      "text": "MOV ECX,0x1"
+    },
+    {
+      "address": "180001153",
+      "mnemonic": "CALL",
+      "text": "CALL qword ptr [0x180024258]"
+    }
+  ],
+  "instructions_truncated": false,
+  "is_external": false,
+  "is_thunk": false,
+  "language_id": "x86:LE:64:default",
+  "limitations": [],
+  "name": "FUN_180001000",
+  "operation": "analyze_function",
+  "outgoing_references": [
+    {
+      "from": "180001004",
+      "to": "180024500",
+      "type": "DATA"
+    },
+    {
+      "from": "18000100b",
+      "to": "180024010",
+      "type": "READ"
+    },
+    {
+      "from": "18000100b",
+      "to": "EXTERNAL:00000003",
+      "type": "COMPUTED_CALL"
+    },
+    {
+      "from": "180001011",
+      "to": "18002d018",
+      "type": "WRITE"
+    },
+    {
+      "from": "18000101b",
+      "to": "180001123",
+      "type": "CONDITIONAL_JUMP"
+    },
+    {
+      "from": "180001021",
+      "to": "180024510",
+      "type": "DATA"
+    },
+    {
+      "from": "18000102b",
+      "to": "180024008",
+      "type": "READ"
+    },
+    {
+      "from": "18000102b",
+      "to": "EXTERNAL:00000002",
+      "type": "COMPUTED_CALL"
+    },
+    {
+      "from": "180001031",
+      "to": "18002d018",
+      "type": "READ"
+    },
+    {
+      "from": "180001038",
+      "to": "180024520",
+      "type": "DATA"
+    },
+    {
+      "from": "18000103f",
+      "to": "18002d020",
+      "type": "WRITE"
+    },
+    {
+      "from": "180001046",
+      "to": "180024008",
+      "type": "READ"
+    },
+    {
+      "from": "180001046",
+      "to": "EXTERNAL:00000002",
+      "type": "COMPUTED_CALL"
+    },
+    {
+      "from": "18000104c",
+      "to": "18002d018",
+      "type": "READ"
+    },
+    {
+      "from": "180001053",
+      "to": "180024530",
+      "type": "DATA"
+    },
+    {
+      "from": "18000105a",
+      "to": "18002d028",
+      "type": "WRITE"
+    },
+    {
+      "from": "180001061",
+      "to": "180024008",
+      "type": "READ"
+    },
+    {
+      "from": "180001061",
+      "to": "EXTERNAL:00000002",
+      "type": "COMPUTED_CALL"
+    },
+    {
+      "from": "180001067",
+      "to": "18002d018",
+      "type": "READ"
+    },
+    {
+      "from": "18000106e",
+      "to": "180024540",
+      "type": "DATA"
+    },
+    {
+      "from": "180001075",
+      "to": "18002d030",
+      "type": "WRITE"
+    },
+    {
+      "from": "18000107c",
+      "to": "180024008",
+      "type": "READ"
+    },
+    {
+      "from": "18000107c",
+      "to": "EXTERNAL:00000002",
+      "type": "COMPUTED_CALL"
+    },
+    {
+      "from": "180001082",
+      "to": "18002d018",
+      "type": "READ"
+    },
+    {
+      "from": "180001089",
+      "to": "180024550",
+      "type": "DATA"
+    },
+    {
+      "from": "180001090",
+      "to": "18002d038",
+      "type": "WRITE"
+    },
+    {
+      "from": "180001097",
+      "to": "180024008",
+      "type": "READ"
+    },
+    {
+      "from": "180001097",
+      "to": "EXTERNAL:00000002",
+      "type": "COMPUTED_CALL"
+    },
+    {
+      "from": "18000109d",
+      "to": "18002d018",
+      "type": "READ"
+    },
+    {
+      "from": "1800010a4",
+      "to": "180024558",
+      "type": "DATA"
+    },
+    {
+      "from": "1800010ab",
+      "to": "18002d040",
+      "type": "WRITE"
+    },
+    {
+      "from": "1800010b2",
+      "to": "180024008",
+      "type": "READ"
+    },
+    {
+      "from": "1800010b2",
+      "to": "EXTERNAL:00000002",
+      "type": "COMPUTED_CALL"
+    },
+    {
+      "from": "1800010b8",
+      "to": "18002d018",
+      "type": "READ"
+    },
+    {
+      "from": "1800010bf",
+      "to": "18002d048",
+      "type": "WRITE"
+    },
+    {
+      "from": "1800010c9",
+      "to": "180001123",
+      "type": "CONDITIONAL_JUMP"
+    },
+    {
+      "from": "1800010cb",
+      "to": "18002d020",
+      "type": "READ"
+    },
+    {
+      "from": "1800010d3",
+      "to": "180001123",
+      "type": "CONDITIONAL_JUMP"
+    },
+    {
+      "from": "1800010d5",
+      "to": "18002d028",
+      "type": "READ"
+    },
+    {
+      "from": "1800010dd",
+      "to": "180001123",
+      "type": "CONDITIONAL_JUMP"
+    },
+    {
+      "from": "1800010df",
+      "to": "18002d038",
+      "type": "READ"
+    },
+    {
+      "from": "1800010e7",
+      "to": "180001123",
+      "type": "CONDITIONAL_JUMP"
+    },
+    {
+      "from": "1800010e9",
+      "to": "18002d030",
+      "type": "READ"
+    },
+    {
+      "from": "1800010f1",
+      "to": "180001123",
+      "type": "CONDITIONAL_JUMP"
+    },
+    {
+      "from": "1800010f3",
+      "to": "18002d040",
+      "type": "READ"
+    },
+    {
+      "from": "1800010fb",
+      "to": "180001123",
+      "type": "CONDITIONAL_JUMP"
+    },
+    {
+      "from": "180001100",
+      "to": "180001123",
+      "type": "CONDITIONAL_JUMP"
+    },
+    {
+      "from": "180001102",
+      "to": "180024000",
+      "type": "READ"
+    },
+    {
+      "from": "180001102",
+      "to": "EXTERNAL:00000001",
+      "type": "COMPUTED_CALL"
+    },
+    {
+      "from": "180001108",
+      "to": "180023400",
+      "type": "DATA"
+    },
+    {
+      "from": "18000110f",
+      "to": "18002d018",
+      "type": "WRITE"
+    },
+    {
+      "from": "18000111e",
+      "to": "180022010",
+      "type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "from": "180001126",
+      "to": "180024568",
+      "type": "DATA"
+    },
+    {
+      "from": "18000112d",
+      "to": "180024578",
+      "type": "DATA"
+    },
+    {
+      "from": "180001136",
+      "to": "1800240f0",
+      "type": "READ"
+    },
+    {
+      "from": "180001136",
+      "to": "EXTERNAL:0000001c",
+      "type": "COMPUTED_CALL"
+    },
+    {
+      "from": "18000113c",
+      "to": "18002d018",
+      "type": "READ"
+    },
+    {
+      "from": "180001146",
+      "to": "18000114e",
+      "type": "CONDITIONAL_JUMP"
+    },
+    {
+      "from": "180001148",
+      "to": "180024000",
+      "type": "READ"
+    },
+    {
+      "from": "180001148",
+      "to": "EXTERNAL:00000001",
+      "type": "COMPUTED_CALL"
+    },
+    {
+      "from": "180001153",
+      "to": "180024258",
+      "type": "READ"
+    },
+    {
+      "from": "180001153",
+      "to": "EXTERNAL:0000002c",
+      "type": "COMPUTED_CALL_TERMINATOR"
+    }
+  ],
+  "outgoing_references_truncated": false,
+  "program_id": "45cffb70e2733c01",
+  "program_name": "CryScriptSystem.dll",
+  "provider": "Ghidra",
+  "pseudocode": "\r\n/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */\r\n\r\nvoid FUN_180001000(void)\r\n\r\n{\r\n  DAT_18002d018 = LoadLibraryA(\"CrySystem.dll\");\r\n  if (DAT_18002d018 != (HMODULE)0x0) {\r\n    DAT_18002d020 = GetProcAddress(DAT_18002d018,\"CryMalloc\");\r\n    DAT_18002d028 = GetProcAddress(DAT_18002d018,\"CryRealloc\");\r\n    DAT_18002d030 = GetProcAddress(DAT_18002d018,\"CryReallocSize\");\r\n    DAT_18002d038 = GetProcAddress(DAT_18002d018,\"CryCalloc\");\r\n    DAT_18002d040 = GetProcAddress(DAT_18002d018,\"CryFree\");\r\n    _DAT_18002d048 = GetProcAddress(DAT_18002d018,\"CryFreeSize\");\r\n    if ((((DAT_18002d018 != (HMODULE)0x0) && (DAT_18002d020 != (FARPROC)0x0)) &&\r\n        (DAT_18002d028 != (FARPROC)0x0)) &&\r\n       (((DAT_18002d038 != (FARPROC)0x0 && (DAT_18002d030 != (FARPROC)0x0)) &&\r\n        ((DAT_18002d040 != (FARPROC)0x0 && (_DAT_18002d048 != (FARPROC)0x0)))))) {\r\n      FreeLibrary(DAT_18002d018);\r\n      DAT_18002d018 = (HMODULE)0x0;\r\n      atexit(FUN_180023400);\r\n      return;\r\n    }\r\n  }\r\n  MessageBoxA((HWND)0x0,\"Could not access CrySystem.dll (check working directory)\",\"Memory Manager\",\r\n              0);\r\n  if (DAT_18002d018 != (HMODULE)0x0) {\r\n    FreeLibrary(DAT_18002d018);\r\n  }\r\n                    /* WARNING: Subroutine does not return */\r\n  exit(1);\r\n}\r\n\r\n",
+  "requested_address": "180001000",
+  "schema_version": 1,
+  "signature": "undefined FUN_180001000(void)",
+  "state": "COMPLETE",
+  "system": "CLIENT_ENGINE",
+  "tool_version": "12.1.4-persistent-project-single-function-v1"
+}

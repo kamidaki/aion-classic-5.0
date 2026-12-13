@@ -1,0 +1,396 @@
+{
+  "count": 78,
+  "items": [
+    {
+      "address": "18000fa20",
+      "protocol_relevant": false,
+      "value": "d:\\_build\\src\\client64\\client\\gameclient\\textengine\\util\\mem.h"
+    },
+    {
+      "address": "18000fa88",
+      "protocol_relevant": false,
+      "value": "a(n)"
+    },
+    {
+      "address": "18000fac0",
+      "protocol_relevant": false,
+      "value": "un(e)"
+    },
+    {
+      "address": "18000faf8",
+      "protocol_relevant": false,
+      "value": "le(la)"
+    },
+    {
+      "address": "18000fb28",
+      "protocol_relevant": false,
+      "value": "eine"
+    },
+    {
+      "address": "18000fb68",
+      "protocol_relevant": false,
+      "value": "einen"
+    },
+    {
+      "address": "18000fb88",
+      "protocol_relevant": false,
+      "value": "einem"
+    },
+    {
+      "address": "18000fb98",
+      "protocol_relevant": false,
+      "value": "einer"
+    },
+    {
+      "address": "18000fbb8",
+      "protocol_relevant": false,
+      "value": "eines"
+    },
+    {
+      "address": "18000fc00",
+      "protocol_relevant": false,
+      "value": "delle"
+    },
+    {
+      "address": "18000fc20",
+      "protocol_relevant": false,
+      "value": "degli"
+    },
+    {
+      "address": "18000fce0",
+      "protocol_relevant": false,
+      "value": "unos"
+    },
+    {
+      "address": "18000fcf0",
+      "protocol_relevant": false,
+      "value": "unas"
+    },
+    {
+      "address": "18000fd30",
+      "protocol_relevant": false,
+      "value": "d:\\_build\\src\\client64\\client\\gameclient\\textengine\\util\\array.cpp"
+    },
+    {
+      "address": "180010220",
+      "protocol_relevant": false,
+      "value": "d:\\_build\\src\\client64\\client\\gameclient\\textengine\\util\\str.cpp"
+    },
+    {
+      "address": "180011992",
+      "protocol_relevant": false,
+      "value": "TextEngine.dll"
+    },
+    {
+      "address": "1800119a1",
+      "protocol_relevant": false,
+      "value": "FixupText"
+    },
+    {
+      "address": "180014942",
+      "protocol_relevant": false,
+      "value": "GlobalMemoryStatus"
+    },
+    {
+      "address": "180014958",
+      "protocol_relevant": false,
+      "value": "WideCharToMultiByte"
+    },
+    {
+      "address": "18001496c",
+      "protocol_relevant": false,
+      "value": "KERNEL32.dll"
+    },
+    {
+      "address": "18001497c",
+      "protocol_relevant": false,
+      "value": "__std_terminate"
+    },
+    {
+      "address": "18001498e",
+      "protocol_relevant": false,
+      "value": "__CxxFrameHandler3"
+    },
+    {
+      "address": "1800149a4",
+      "protocol_relevant": false,
+      "value": "memcmp"
+    },
+    {
+      "address": "1800149ae",
+      "protocol_relevant": false,
+      "value": "memcpy"
+    },
+    {
+      "address": "1800149b8",
+      "protocol_relevant": false,
+      "value": "memmove"
+    },
+    {
+      "address": "1800149c2",
+      "protocol_relevant": false,
+      "value": "memset"
+    },
+    {
+      "address": "1800149cc",
+      "protocol_relevant": false,
+      "value": "__C_specific_handler"
+    },
+    {
+      "address": "1800149e4",
+      "protocol_relevant": false,
+      "value": "__std_type_info_destroy_list"
+    },
+    {
+      "address": "180014a02",
+      "protocol_relevant": false,
+      "value": "VCRUNTIME140.dll"
+    },
+    {
+      "address": "180014a16",
+      "protocol_relevant": false,
+      "value": "wcsncpy"
+    },
+    {
+      "address": "180014a20",
+      "protocol_relevant": false,
+      "value": "calloc"
+    },
+    {
+      "address": "180014a2a",
+      "protocol_relevant": false,
+      "value": "_expand"
+    },
+    {
+      "address": "180014a34",
+      "protocol_relevant": false,
+      "value": "free"
+    },
+    {
+      "address": "180014a3c",
+      "protocol_relevant": false,
+      "value": "malloc"
+    },
+    {
+      "address": "180014a46",
+      "protocol_relevant": false,
+      "value": "_msize"
+    },
+    {
+      "address": "180014a50",
+      "protocol_relevant": false,
+      "value": "realloc"
+    },
+    {
+      "address": "180014a5a",
+      "protocol_relevant": false,
+      "value": "__stdio_common_vswprintf"
+    },
+    {
+      "address": "180014a76",
+      "protocol_relevant": false,
+      "value": "__stdio_common_vsprintf"
+    },
+    {
+      "address": "180014a90",
+      "protocol_relevant": false,
+      "value": "wcstod"
+    },
+    {
+      "address": "180014a9a",
+      "protocol_relevant": false,
+      "value": "wcstol"
+    },
+    {
+      "address": "180014aa4",
+      "protocol_relevant": false,
+      "value": "wcstoul"
+    },
+    {
+      "address": "180014aae",
+      "protocol_relevant": false,
+      "value": "strtod"
+    },
+    {
+      "address": "180014ab8",
+      "protocol_relevant": false,
+      "value": "strtol"
+    },
+    {
+      "address": "180014ac2",
+      "protocol_relevant": false,
+      "value": "strtoul"
+    },
+    {
+      "address": "180014acc",
+      "protocol_relevant": false,
+      "value": "_seh_filter_dll"
+    },
+    {
+      "address": "180014ade",
+      "protocol_relevant": false,
+      "value": "_configure_narrow_argv"
+    },
+    {
+      "address": "180014af8",
+      "protocol_relevant": false,
+      "value": "_initialize_narrow_environment"
+    },
+    {
+      "address": "180014b1a",
+      "protocol_relevant": false,
+      "value": "_initialize_onexit_table"
+    },
+    {
+      "address": "180014b36",
+      "protocol_relevant": false,
+      "value": "_register_onexit_function"
+    },
+    {
+      "address": "180014b52",
+      "protocol_relevant": false,
+      "value": "_execute_onexit_table"
+    },
+    {
+      "address": "180014b6a",
+      "protocol_relevant": false,
+      "value": "_crt_atexit"
+    },
+    {
+      "address": "180014b78",
+      "protocol_relevant": false,
+      "value": "_crt_at_quick_exit"
+    },
+    {
+      "address": "180014b8e",
+      "protocol_relevant": false,
+      "value": "_cexit"
+    },
+    {
+      "address": "180014b98",
+      "protocol_relevant": false,
+      "value": "_initterm"
+    },
+    {
+      "address": "180014ba4",
+      "protocol_relevant": false,
+      "value": "_initterm_e"
+    },
+    {
+      "address": "180014bb2",
+      "protocol_relevant": false,
+      "value": "terminate"
+    },
+    {
+      "address": "180014bbc",
+      "protocol_relevant": false,
+      "value": "api-ms-win-crt-string-l1-1-0.dll"
+    },
+    {
+      "address": "180014bde",
+      "protocol_relevant": false,
+      "value": "api-ms-win-crt-heap-l1-1-0.dll"
+    },
+    {
+      "address": "180014bfe",
+      "protocol_relevant": false,
+      "value": "api-ms-win-crt-stdio-l1-1-0.dll"
+    },
+    {
+      "address": "180014c1e",
+      "protocol_relevant": false,
+      "value": "api-ms-win-crt-convert-l1-1-0.dll"
+    },
+    {
+      "address": "180014c40",
+      "protocol_relevant": false,
+      "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+    },
+    {
+      "address": "180014c64",
+      "protocol_relevant": false,
+      "value": "RtlCaptureContext"
+    },
+    {
+      "address": "180014c78",
+      "protocol_relevant": false,
+      "value": "RtlLookupFunctionEntry"
+    },
+    {
+      "address": "180014c92",
+      "protocol_relevant": false,
+      "value": "RtlVirtualUnwind"
+    },
+    {
+      "address": "180014ca6",
+      "protocol_relevant": false,
+      "value": "IsDebuggerPresent"
+    },
+    {
+      "address": "180014cba",
+      "protocol_relevant": false,
+      "value": "UnhandledExceptionFilter"
+    },
+    {
+      "address": "180014cd6",
+      "protocol_relevant": false,
+      "value": "SetUnhandledExceptionFilter"
+    },
+    {
+      "address": "180014cf4",
+      "protocol_relevant": false,
+      "value": "GetStartupInfoW"
+    },
+    {
+      "address": "180014d06",
+      "protocol_relevant": false,
+      "value": "IsProcessorFeaturePresent"
+    },
+    {
+      "address": "180014d22",
+      "protocol_relevant": false,
+      "value": "GetModuleHandleW"
+    },
+    {
+      "address": "180014d36",
+      "protocol_relevant": false,
+      "value": "GetCurrentProcess"
+    },
+    {
+      "address": "180014d4a",
+      "protocol_relevant": false,
+      "value": "TerminateProcess"
+    },
+    {
+      "address": "180014d5e",
+      "protocol_relevant": false,
+      "value": "QueryPerformanceCounter"
+    },
+    {
+      "address": "180014d78",
+      "protocol_relevant": false,
+      "value": "GetCurrentProcessId"
+    },
+    {
+      "address": "180014d8e",
+      "protocol_relevant": false,
+      "value": "GetCurrentThreadId"
+    },
+    {
+      "address": "180014da4",
+      "protocol_relevant": false,
+      "value": "GetSystemTimeAsFileTime"
+    },
+    {
+      "address": "180014dbe",
+      "protocol_relevant": false,
+      "value": "InitializeSListHead"
+    },
+    {
+      "address": "180016170",
+      "protocol_relevant": false,
+      "value": "<?xml version='1.0' encoding='UTF-8' standalone='yes'?>\r\n<assembly xmlns='urn:schemas-microsoft-com:asm.v1' manifestVersion='1.0'>\r\n  <trustInfo xmlns=\"urn:schemas-microsoft-com:as"
+    }
+  ],
+  "source_export": "Ferramentas e Documentos/REVERSE_ENGINEERING_KNOWLEDGE_BASE/GHIDRA/EXPORTS/c967552a52992dc6a44e51bf1ce79365add151b7e237e5ddc8ca1fb43858abf8.json"
+}

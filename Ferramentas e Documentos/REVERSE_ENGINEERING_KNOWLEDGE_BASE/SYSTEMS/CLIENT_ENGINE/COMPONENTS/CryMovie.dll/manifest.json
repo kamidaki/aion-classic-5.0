@@ -1,0 +1,25 @@
+{
+  "binary_sha256": "696fec26b8571e6f30aa950dc4907d703decbd8404136dc1f499259fd68f00d2",
+  "call_edges_exported": 255,
+  "component": "CryMovie.dll",
+  "export_path": "Ferramentas e Documentos/REVERSE_ENGINEERING_KNOWLEDGE_BASE/GHIDRA/EXPORTS/696fec26b8571e6f30aa950dc4907d703decbd8404136dc1f499259fd68f00d2.json",
+  "functions_exported": 2145,
+  "ghidra_project_id": "696fec26b8571e6f",
+  "ghidra_version": "12.1.4",
+  "knowledge_state": "RECOVERED",
+  "limitations": [
+    "Pseudocódigo disponível para 80 funções; não há prova de cobertura integral."
+  ],
+  "original_path": "\\\\?\\D:\\GameForge\\aionclassic\\bin64\\CryMovie.dll",
+  "pseudocode_functions": 80,
+  "report_path": "Ferramentas e Documentos/REVERSE_ENGINEERING_KNOWLEDGE_BASE/SYSTEMS/CLIENT_ENGINE/COMPONENTS/CryMovie.dll/RAW_EVIDENCE/re_CryMovie_dll_696fec26b8.md",
+  "schema_version": 1,
+  "size_bytes": 817664,
+  "state": "PARTIAL",
+  "strings_exported": 601,
+  "symbols_exported": 2500,
+  "system": "CLIENT_ENGINE",
+  "updated_at": "2026-12-13T19:02:04-03:00",
+  "workspace_path": "Ferramentas e Documentos/Patch final - Client 5.0/bin64/CryMovie.dll",
+  "xrefs_exported": 0
+}

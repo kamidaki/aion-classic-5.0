@@ -1,0 +1,78 @@
+# __isa_available_init
+
+- Endereço: `1801297c4`
+- Assinatura decompilada: `undefined __isa_available_init()`
+- Binário SHA-256: `e53062aa39caedf01297dfb67f87980288186f8601ac65aee4a6a513d8f934d0`
+- Evidência: `Ferramentas e Documentos/REVERSE_ENGINEERING_KNOWLEDGE_BASE/GHIDRA/EXPORTS/e53062aa39caedf01297dfb67f87980288186f8601ac65aee4a6a513d8f934d0.json`
+
+## Caller/callee observados
+
+- Caller: `__scrt_dllmain_after_initialize_c`
+- Caller: `__scrt_initialize_crt`
+- Nenhum callee listado.
+
+## Pseudocódigo do Ghidra
+
+```c
+
+/* WARNING: Removing unreachable block (ram,0x000180129892) */
+/* WARNING: Removing unreachable block (ram,0x000180129810) */
+/* WARNING: Removing unreachable block (ram,0x0001801297eb) */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* Library Function - Single Match
+    __isa_available_init
+   
+   Library: Visual Studio 2017 Release */
+
+undefined8 __isa_available_init(void)
+
+{
+  int *piVar1;
+  uint *puVar2;
+  longlong lVar3;
+  uint uVar4;
+  undefined8 uVar5;
+  uint uVar6;
+  uint uVar7;
+  byte in_XCR0;
+  
+  DAT_18013e7cc = 2;
+  DAT_18013e7c8 = 1;
+  piVar1 = (int *)cpuid_basic_info(0);
+  uVar7 = 0;
+  puVar2 = (uint *)cpuid_Version_info(1);
+  uVar4 = puVar2[3];
+  if ((piVar1[1] == 0x756e6547 && piVar1[3] == 0x6c65746e) && piVar1[2] == 0x49656e69) {
+    _DAT_18013e7d0 = 0xffffffffffffffff;
+    uVar6 = *puVar2 & 0xfff3ff0;
+    if ((((uVar6 == 0x106c0) || (uVar6 == 0x20660)) || (uVar6 == 0x20670)) ||
+       ((uVar6 - 0x30650 < 0x21 &&
+        ((0x100010001U >> ((ulonglong)(uVar6 - 0x30650) & 0x3f) & 1) != 0)))) {
+      DAT_18034d6c8 = DAT_18034d6c8 | 1;
+    }
+  }
+  if (6 < *piVar1) {
+    lVar3 = cpuid_Extended_Feature_Enumeration_info(7);
+    uVar7 = *(uint *)(lVar3 + 4);
+    if ((uVar7 >> 9 & 1) != 0) {
+      DAT_18034d6c8 = DAT_18034d6c8 | 2;
+    }
+  }
+  if ((uVar4 >> 0x14 & 1) != 0) {
+    DAT_18013e7c8 = 2;
+    DAT_18013e7cc = 6;
+    if ((((uVar4 >> 0x1b & 1) != 0) && ((uVar4 >> 0x1c & 1) != 0)) &&
+       (uVar5 = xinuse(0), (in_XCR0 & (byte)uVar5 & 6) == 6)) {
+      DAT_18013e7cc = 0xe;
+      DAT_18013e7c8 = 3;
+      if ((uVar7 & 0x20) != 0) {
+        DAT_18013e7c8 = 5;
+        DAT_18013e7cc = 0x2e;
+      }
+    }
+  }
+  return 0;
+}
+
+
+```

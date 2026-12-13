@@ -1,0 +1,4330 @@
+{
+  "analyzed_at": "2026-12-01T22:53:30.839356500Z",
+  "binary_name": "Game.dll",
+  "binary_path": "\\\\?\\D:\\GameForge\\aionclassic\\bin64\\Game.dll",
+  "binary_sha256": "26dc343465c976c0c0cb81e5fe274811f5cb1ba090fcf7e44f3c7768defbe8e2",
+  "binary_size": 31753496,
+  "cache_hit": false,
+  "call_edges": [],
+  "decompiled_functions": [],
+  "functions": [],
+  "ghidra_executed": false,
+  "ghidra_version": "12.1.4",
+  "opcode_candidates": [
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7382F2 → string 'C_2ND_PASSWORD' @ 0xE27210",
+      "name": "C_2ND_PASSWORD",
+      "opcode": 210,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x735939 → string 'C_ACCEPT_TELEPORT' @ 0xE26A10",
+      "name": "C_ACCEPT_TELEPORT",
+      "opcode": 15,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x73645B → string 'C_ACCEPT_XCHG' @ 0xE26870",
+      "name": "C_ACCEPT_XCHG",
+      "opcode": 68,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x736695 → string 'C_ACCOUNT_INSTANTDUNGEON' @ 0xE265A8",
+      "name": "C_ACCOUNT_INSTANTDUNGEON",
+      "opcode": 84,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x737E2A → string 'C_ACCUSE_CHARACTER' @ 0xE27618",
+      "name": "C_ACCUSE_CHARACTER",
+      "opcode": 192,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x735F03 → string 'C_ACTION' @ 0xE26810",
+      "name": "C_ACTION",
+      "opcode": 43,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x737FC2 → string 'C_ADDED_SERVICE_REQUEST' @ 0xE27338",
+      "name": "C_ADDED_SERVICE_REQUEST",
+      "opcode": 198,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7377CA → string 'C_ADD_BLOCK' @ 0xE27580",
+      "name": "C_ADD_BLOCK",
+      "opcode": 166,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x736B7B → string 'C_ADD_BUDDY' @ 0xE266B0",
+      "name": "C_ADD_BUDDY",
+      "opcode": 111,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x737786 → string 'C_ADD_BUDDY_ANS' @ 0xE27570",
+      "name": "C_ADD_BUDDY_ANS",
+      "opcode": 165,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x736377 → string 'C_ADD_XCHG' @ 0xE268B0",
+      "name": "C_ADD_XCHG",
+      "opcode": 64,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x735F3C → string 'C_ALIVE' @ 0xE26820",
+      "name": "C_ALIVE",
+      "opcode": 44,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x736908 → string 'C_ALLI_CHANGE_GROUP' @ 0xE26520",
+      "name": "C_ALLI_CHANGE_GROUP",
+      "opcode": 98,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7376FE → string 'C_ALL_FOG_CLEARED' @ 0xE275E0",
+      "name": "C_ALL_FOG_CLEARED",
+      "opcode": 163,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x736092 → string 'C_ANSWER' @ 0xE26760",
+      "name": "C_ANSWER",
+      "opcode": 50,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x738996 → string 'C_APPLY_JOIN_GUILD' @ 0xE26F70",
+      "name": "C_APPLY_JOIN_GUILD",
+      "opcode": 265,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x737EF6 → string 'C_ASK_BOT_POINT' @ 0xE272E8",
+      "name": "C_ASK_BOT_POINT",
+      "opcode": 195,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7382AE → string 'C_ASK_GLOBAL_PLAYTIME_FATIGUE_INFO' @ 0xE271E8",
+      "name": "C_ASK_GLOBAL_PLAYTIME_FATIGUE_INFO",
+      "opcode": 209,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x736305 → string 'C_ASK_LOG' @ 0xE26920",
+      "name": "C_ASK_LOG",
+      "opcode": 62,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7362CC → string 'C_ASK_PARTY_INFO' @ 0xE26908",
+      "name": "C_ASK_PARTY_INFO",
+      "opcode": 61,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x735E1F → string 'C_ASK_PC_INFO' @ 0xE26A88",
+      "name": "C_ASK_PC_INFO",
+      "opcode": 39,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x73568D → string 'C_ASK_QUIT' @ 0xE25780",
+      "name": "C_ASK_QUIT",
+      "opcode": 3,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x73633E → string 'C_ASK_XCHG' @ 0xE26930",
+      "name": "C_ASK_XCHG",
+      "opcode": 63,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x735C90 → string 'C_ATTACK' @ 0xE26B40",
+      "name": "C_ATTACK",
+      "opcode": 32,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7391D2 → string 'C_AWAY_STATE_REQUEST' @ 0xE26C90",
+      "name": "C_AWAY_STATE_REQUEST",
+      "opcode": 334,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7359AB → string 'C_BLINK' @ 0xE269A8",
+      "name": "C_BLINK",
+      "opcode": 17,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7361E8 → string 'C_BOOKMARK' @ 0xE26728",
+      "name": "C_BOOKMARK",
+      "opcode": 56,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x735E91 → string 'C_BUILDER_COMMAND' @ 0xE26AA0",
+      "name": "C_BUILDER_COMMAND",
+      "opcode": 41,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x735ECA → string 'C_BUILDER_CONTROL' @ 0xE267F8",
+      "name": "C_BUILDER_CONTROL",
+      "opcode": 42,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7360CB → string 'C_BUY_SELL' @ 0xE242B8",
+      "name": "C_BUY_SELL",
+      "opcode": 51,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7389DA → string 'C_CANCEL_APPLY_JOIN_GUILD' @ 0xE26EB8",
+      "name": "C_CANCEL_APPLY_JOIN_GUILD",
+      "opcode": 266,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x738EA2 → string 'C_CANCEL_ITEM_COMPOSE' @ 0xE270A0",
+      "name": "C_CANCEL_ITEM_COMPOSE",
+      "opcode": 317,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x738D4E → string 'C_CANCEL_ITEM_CRUSH' @ 0xE270E8",
+      "name": "C_CANCEL_ITEM_CRUSH",
+      "opcode": 338,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x738FF6 → string 'C_CANCEL_ITEM_UPGRADE' @ 0xE27058",
+      "name": "C_CANCEL_ITEM_UPGRADE",
+      "opcode": 322,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x736494 → string 'C_CANCEL_XCHG' @ 0xE26880",
+      "name": "C_CANCEL_XCHG",
+      "opcode": 69,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x738DD6 → string 'C_CANCLE_SPECIAL_COMBINE' @ 0xE27118",
+      "name": "C_CANCLE_SPECIAL_COMBINE",
+      "opcode": 313,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x735900 → string 'C_CAPTCHA' @ 0xE26A00",
+      "name": "C_CAPTCHA",
+      "opcode": 14,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x737B3E → string 'C_CHANGE_BLOCK_MEMO' @ 0xE27740",
+      "name": "C_CHANGE_BLOCK_MEMO",
+      "opcode": 179,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x737896 → string 'C_CHANGE_BLOCK_NAME' @ 0xE27520",
+      "name": "C_CHANGE_BLOCK_NAME",
+      "opcode": 169,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x737962 → string 'C_CHANGE_CHANNEL' @ 0xE27558",
+      "name": "C_CHANGE_CHANNEL",
+      "opcode": 172,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7358C7 → string 'C_CHANGE_DIRECTION' @ 0xE269E8",
+      "name": "C_CHANGE_DIRECTION",
+      "opcode": 13,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x736293 → string 'C_CHANGE_EMBLEM_VER' @ 0xE268F0",
+      "name": "C_CHANGE_EMBLEM_VER",
+      "opcode": 59,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7367B2 → string 'C_CHANGE_ITEM_SKIN' @ 0xE26548",
+      "name": "C_CHANGE_ITEM_SKIN",
+      "opcode": 90,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x73588E → string 'C_CHANGE_OPTION_FLAGS' @ 0xE269D0",
+      "name": "C_CHANGE_OPTION_FLAGS",
+      "opcode": 12,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x739216 → string 'C_CHANGE_SKILL_SKIN' @ 0xE26CA8",
+      "name": "C_CHANGE_SKILL_SKIN",
+      "opcode": 335,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x735C57 → string 'C_CHANGE_TARGET' @ 0xE26B30",
+      "name": "C_CHANGE_TARGET",
+      "opcode": 31,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x737145 → string 'C_CHANGE_TITLE' @ 0xE26278",
+      "name": "C_CHANGE_TITLE",
+      "opcode": 139,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x73929E → string 'C_CHARACTER_CHANGE_APPLY' @ 0xE26C00",
+      "name": "C_CHARACTER_CHANGE_APPLY",
+      "opcode": 331,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7392E2 → string 'C_CHARACTER_CHANGE_CANCEL' @ 0xE26C20",
+      "name": "C_CHARACTER_CHANGE_CANCEL",
+      "opcode": 332,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x73925A → string 'C_CHARACTER_CHANGE_REQUEST' @ 0xE26BE0",
+      "name": "C_CHARACTER_CHANGE_REQUEST",
+      "opcode": 330,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7373B8 → string 'C_CHARACTER_LIST' @ 0xE26430",
+      "name": "C_CHARACTER_LIST",
+      "opcode": 150,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7365EA → string 'C_CHARGE_ITEM' @ 0xE24288",
+      "name": "C_CHARGE_ITEM",
+      "opcode": 78,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x737AB6 → string 'C_CHECK_EXIST' @ 0xE27718",
+      "name": "C_CHECK_EXIST",
+      "opcode": 177,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x735738 → string 'C_CHECK_LEVEL_DATA_VERSION' @ 0xE24298",
+      "name": "C_CHECK_LEVEL_DATA_VERSION",
+      "opcode": 6,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x737DE6 → string 'C_CHECK_MESSAGE' @ 0xE27608",
+      "name": "C_CHECK_MESSAGE",
+      "opcode": 191,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x736422 → string 'C_CHECK_XCHG' @ 0xE268E0",
+      "name": "C_CHECK_XCHG",
+      "opcode": 67,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x738B72 → string 'C_CLASSCHANGE_APPLY' @ 0xE26E88",
+      "name": "C_CLASSCHANGE_APPLY",
+      "opcode": 285,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x738BB6 → string 'C_CLASSCHANGE_CANCEL' @ 0xE26EA0",
+      "name": "C_CLASSCHANGE_CANCEL",
+      "opcode": 286,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x738BFA → string 'C_CLASSCHANGE_EXPECTED_RESULT' @ 0xE27138",
+      "name": "C_CLASSCHANGE_EXPECTED_RESULT",
+      "opcode": 309,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x738B2E → string 'C_CLASSCHANGE_REQUEST' @ 0xE26E70",
+      "name": "C_CLASSCHANGE_REQUEST",
+      "opcode": 284,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x738A1E → string 'C_CLEAN_GUILD_IN_LOBBY' @ 0xE26ED8",
+      "name": "C_CLEAN_GUILD_IN_LOBBY",
+      "opcode": 267,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x738116 → string 'C_CLIENTSIDE_NPC_ACTION' @ 0xE27220",
+      "name": "C_CLIENTSIDE_NPC_ACTION",
+      "opcode": 203,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x73815A → string 'C_CLIENTSIDE_NPC_ATTACK' @ 0xE27238",
+      "name": "C_CLIENTSIDE_NPC_ATTACK",
+      "opcode": 204,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x73819E → string 'C_CLIENTSIDE_NPC_BLINK' @ 0xE27250",
+      "name": "C_CLIENTSIDE_NPC_BLINK",
+      "opcode": 205,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7380D2 → string 'C_CLIENTSIDE_NPC_MOVE' @ 0xE272D0",
+      "name": "C_CLIENTSIDE_NPC_MOVE",
+      "opcode": 202,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7381E2 → string 'C_CLIENTSIDE_NPC_USE_SKILL' @ 0xE27268",
+      "name": "C_CLIENTSIDE_NPC_USE_SKILL",
+      "opcode": 206,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x738C82 → string 'C_COMBAT_POWER_RANK_BUFF' @ 0xE27178",
+      "name": "C_COMBAT_POWER_RANK_BUFF",
+      "opcode": 308,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x738CC6 → string 'C_COMBAT_POWER_RANK_COMMENT' @ 0xE27198",
+      "name": "C_COMBAT_POWER_RANK_COMMENT",
+      "opcode": 310,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x738C3E → string 'C_COMBAT_POWER_RANK_USER_DATA' @ 0xE27158",
+      "name": "C_COMBAT_POWER_RANK_USER_DATA",
+      "opcode": 307,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7371B7 → string 'C_COMBINE' @ 0xE24268",
+      "name": "C_COMBINE",
+      "opcode": 141,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x736F7D → string 'C_COMMPACKET' @ 0xE26308",
+      "name": "C_COMMPACKET",
+      "opcode": 131,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x738226 → string 'C_COMPOUND_2H_WEAPON' @ 0xE271B8",
+      "name": "C_COMPOUND_2H_WEAPON",
+      "opcode": 207,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7373F8 → string 'C_CREATE_CHARACTER' @ 0xE26448",
+      "name": "C_CREATE_CHARACTER",
+      "opcode": 151,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7378DA → string 'C_CUR_STATUS' @ 0xE27538",
+      "name": "C_CUR_STATUS",
+      "opcode": 170,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x736506 → string 'C_CUSTOM_ANIM' @ 0xE24220",
+      "name": "C_CUSTOM_ANIM",
+      "opcode": 71,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7356FF → string 'C_DEAD_RESTART' @ 0xE257A0",
+      "name": "C_DEAD_RESTART",
+      "opcode": 5,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x737B82 → string 'C_DEBUG_COMMAND' @ 0xE27758",
+      "name": "C_DEBUG_COMMAND",
+      "opcode": 180,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x736221 → string 'C_DELETE_BOOKMARK' @ 0xE26738",
+      "name": "C_DELETE_BOOKMARK",
+      "opcode": 57,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x737436 → string 'C_DELETE_CHARACTER' @ 0xE26460",
+      "name": "C_DELETE_CHARACTER",
+      "opcode": 152,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x737A72 → string 'C_DELETE_MACRO' @ 0xE27510",
+      "name": "C_DELETE_MACRO",
+      "opcode": 176,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x737346 → string 'C_DESTINATION_AIRPORT' @ 0xE264B0",
+      "name": "C_DESTINATION_AIRPORT",
+      "opcode": 148,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x736C5F → string 'C_DESTROY_ITEM' @ 0xE26660",
+      "name": "C_DESTROY_ITEM",
+      "opcode": 116,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x73710C → string 'C_DICE' @ 0xE262E8",
+      "name": "C_DICE",
+      "opcode": 138,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x739326 → string 'C_DISASSEMBLY_RETRY' @ 0xE26C40",
+      "name": "C_DISASSEMBLY_RETRY",
+      "opcode": 337,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x736C26 → string 'C_DUEL' @ 0xE26658",
+      "name": "C_DUEL",
+      "opcode": 114,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x735771 → string 'C_EDIT_CHARACTER' @ 0xE257B0",
+      "name": "C_EDIT_CHARACTER",
+      "opcode": 7,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x73653F → string 'C_ENCHANT_ITEM' @ 0xE268A0",
+      "name": "C_ENCHANT_ITEM",
+      "opcode": 74,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x73613D → string 'C_END_DIALOG' @ 0xE26780",
+      "name": "C_END_DIALOG",
+      "opcode": 53,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7357AA → string 'C_ENTER_WORLD' @ 0xE26A28",
+      "name": "C_ENTER_WORLD",
+      "opcode": 8,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x738E1A → string 'C_EXTRACT_ITEM_PROC' @ 0xE27070",
+      "name": "C_EXTRACT_ITEM_PROC",
+      "opcode": 315,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x736740 → string 'C_FATIGUE_KOREA' @ 0xE265F0",
+      "name": "C_FATIGUE_KOREA",
+      "opcode": 87,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x735855 → string 'C_FIND_NPC_POS' @ 0xE26A60",
+      "name": "C_FIND_NPC_POS",
+      "opcode": 11,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7379A6 → string 'C_FOLLOW_CHANNEL' @ 0xE274D8",
+      "name": "C_FOLLOW_CHANNEL",
+      "opcode": 173,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x735AC8 → string 'C_FUNCTIONAL_PET' @ 0xE26968",
+      "name": "C_FUNCTIONAL_PET",
+      "opcode": 22,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x735A8F → string 'C_FUNCTIONAL_PET_MOVE' @ 0xE26950",
+      "name": "C_FUNCTIONAL_PET_MOVE",
+      "opcode": 21,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x735A1D → string 'C_GATHER' @ 0xE269C0",
+      "name": "C_GATHER",
+      "opcode": 19,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x73685D → string 'C_GET_OFF_VEHICLE' @ 0xE26590",
+      "name": "C_GET_OFF_VEHICLE",
+      "opcode": 94,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x736824 → string 'C_GET_ON_VEHICLE' @ 0xE26578",
+      "name": "C_GET_ON_VEHICLE",
+      "opcode": 93,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x736B09 → string 'C_GET_PK_COUNT' @ 0xE26700",
+      "name": "C_GET_PK_COUNT",
+      "opcode": 109,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x73804A → string 'C_GGAUTH_CHECK_ANSWER' @ 0xE272A0",
+      "name": "C_GGAUTH_CHECK_ANSWER",
+      "opcode": 200,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x736D7C → string 'C_GIVE_EXP_TO_PET' @ 0xE26610",
+      "name": "C_GIVE_EXP_TO_PET",
+      "opcode": 122,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x735B73 → string 'C_GIVE_ITEM' @ 0xE26B70",
+      "name": "C_GIVE_ITEM",
+      "opcode": 25,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7367EB → string 'C_GIVE_ITEM_PROC' @ 0xE26560",
+      "name": "C_GIVE_ITEM_PROC",
+      "opcode": 91,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x736623 → string 'C_GIVE_UP_QUEST' @ 0xE26850",
+      "name": "C_GIVE_UP_QUEST",
+      "opcode": 80,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7386AA → string 'C_GLOBAL_TRADE_AVG_PRICE' @ 0xE27350",
+      "name": "C_GLOBAL_TRADE_AVG_PRICE",
+      "opcode": 259,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x738556 → string 'C_GLOBAL_TRADE_BUY' @ 0xE27468",
+      "name": "C_GLOBAL_TRADE_BUY",
+      "opcode": 254,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7385DE → string 'C_GLOBAL_TRADE_CANCEL' @ 0xE273D0",
+      "name": "C_GLOBAL_TRADE_CANCEL",
+      "opcode": 256,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x738666 → string 'C_GLOBAL_TRADE_COLLECT' @ 0xE27400",
+      "name": "C_GLOBAL_TRADE_COLLECT",
+      "opcode": 258,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x73859A → string 'C_GLOBAL_TRADE_COMMIT' @ 0xE273B8",
+      "name": "C_GLOBAL_TRADE_COMMIT",
+      "opcode": 255,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x738732 → string 'C_GLOBAL_TRADE_HISTORY' @ 0xE27388",
+      "name": "C_GLOBAL_TRADE_HISTORY",
+      "opcode": 261,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7384CE → string 'C_GLOBAL_TRADE_LIST' @ 0xE24240",
+      "name": "C_GLOBAL_TRADE_LIST",
+      "opcode": 252,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x738512 → string 'C_GLOBAL_TRADE_MYLIST' @ 0xE27450",
+      "name": "C_GLOBAL_TRADE_MYLIST",
+      "opcode": 253,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x738622 → string 'C_GLOBAL_TRADE_SALESLOG' @ 0xE273E8",
+      "name": "C_GLOBAL_TRADE_SALESLOG",
+      "opcode": 257,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7386EE → string 'C_GLOBAL_TRADE_STATE' @ 0xE27370",
+      "name": "C_GLOBAL_TRADE_STATE",
+      "opcode": 260,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x738446 → string 'C_GPK_CHECK_HEARTBEAT' @ 0xE27418",
+      "name": "C_GPK_CHECK_HEARTBEAT",
+      "opcode": 228,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x737C92 → string 'C_GROUP_CHANGE_LOOTDIST' @ 0xE27700",
+      "name": "C_GROUP_CHANGE_LOOTDIST",
+      "opcode": 186,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x737C4E → string 'C_GROUP_ITEM_DIST' @ 0xE276E8",
+      "name": "C_GROUP_ITEM_DIST",
+      "opcode": 185,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x735F75 → string 'C_GUILD' @ 0xE26828",
+      "name": "C_GUILD",
+      "opcode": 45,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x736578 → string 'C_GUILD_FUND' @ 0xE26830",
+      "name": "C_GUILD_FUND",
+      "opcode": 76,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x738952 → string 'C_GUILD_LIST' @ 0xE26F60",
+      "name": "C_GUILD_LIST",
+      "opcode": 264,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x738AEA → string 'C_GUILD_REQUEST_ACTIVE_TREE' @ 0xE26E50",
+      "name": "C_GUILD_REQUEST_ACTIVE_TREE",
+      "opcode": 271,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x738A62 → string 'C_GUILD_REQUEST_OPEN_BUFF' @ 0xE26EF0",
+      "name": "C_GUILD_REQUEST_OPEN_BUFF",
+      "opcode": 269,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x738AA6 → string 'C_GUILD_USER_BUY_BUFF' @ 0xE26F10",
+      "name": "C_GUILD_USER_BUY_BUFF",
+      "opcode": 270,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x736176 → string 'C_HACTION' @ 0xE26790",
+      "name": "C_HACTION",
+      "opcode": 54,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x73903A → string 'C_HOTSPOT' @ 0xE26CC0",
+      "name": "C_HOTSPOT",
+      "opcode": 323,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x738886 → string 'C_HQ_LOGIN' @ 0xE26FE0",
+      "name": "C_HQ_LOGIN",
+      "opcode": 240,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x737E78 → string 'C_INSTANCE_DUNGEON_COOLTIMES' @ 0xE27630",
+      "name": "C_INSTANCE_DUNGEON_COOLTIMES",
+      "opcode": null,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x738D0A → string 'C_ITEM_CRUSH' @ 0xE270D8",
+      "name": "C_ITEM_CRUSH",
+      "opcode": 311,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x73737F → string 'C_L2AUTH_LOGIN' @ 0xE26420",
+      "name": "C_L2AUTH_LOGIN",
+      "opcode": 149,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x735FAE → string 'C_LEAVE_INSTANTDUNGEON' @ 0xE267A0",
+      "name": "C_LEAVE_INSTANTDUNGEON",
+      "opcode": 46,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7357EB → string 'C_LEVEL_READY' @ 0xE26A38",
+      "name": "C_LEVEL_READY",
+      "opcode": null,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7371F0 → string 'C_LOCATION' @ 0xE26298",
+      "name": "C_LOCATION",
+      "opcode": 142,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x735654 → string 'C_LOGOUT' @ 0xE25808",
+      "name": "C_LOGOUT",
+      "opcode": 2,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7374B2 → string 'C_LOOT' @ 0xE263E4",
+      "name": "C_LOOT",
+      "opcode": 154,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7374F0 → string 'C_LOOT_ITEM' @ 0xE263F0",
+      "name": "C_LOOT_ITEM",
+      "opcode": 155,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7370D3 → string 'C_MAIL_DELETE' @ 0xE24258",
+      "name": "C_MAIL_DELETE",
+      "opcode": 137,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x73709A → string 'C_MAIL_GETITEM' @ 0xE262D8",
+      "name": "C_MAIL_GETITEM",
+      "opcode": 136,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x736FEF → string 'C_MAIL_LIST' @ 0xE26328",
+      "name": "C_MAIL_LIST",
+      "opcode": 133,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7376BA → string 'C_MAIL_POSTMAN' @ 0xE275D0",
+      "name": "C_MAIL_POSTMAN",
+      "opcode": 162,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x737028 → string 'C_MAIL_READ' @ 0xE262B8",
+      "name": "C_MAIL_READ",
+      "opcode": 134,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x737061 → string 'C_MAIL_SETREAD' @ 0xE262C8",
+      "name": "C_MAIL_SETREAD",
+      "opcode": 135,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x736FB6 → string 'C_MAIL_WRITE' @ 0xE26318",
+      "name": "C_MAIL_WRITE",
+      "opcode": 132,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x73808E → string 'C_MATCHMAKER_REQ' @ 0xE272B8",
+      "name": "C_MATCHMAKER_REQ",
+      "opcode": 201,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x735A56 → string 'C_MINIGAME' @ 0xE26940",
+      "name": "C_MINIGAME",
+      "opcode": 20,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x737229 → string 'C_MOVEBACK' @ 0xE262A8",
+      "name": "C_MOVEBACK",
+      "opcode": 143,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x73752E → string 'C_MOVE_ITEM_TO_ANOTHER_SLOT' @ 0xE26400",
+      "name": "C_MOVE_ITEM_TO_ANOTHER_SLOT",
+      "opcode": 156,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x736020 → string 'C_MOVE_NEW' @ 0xE267D8",
+      "name": "C_MOVE_NEW",
+      "opcode": 48,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x73756C → string 'C_MOVE_STACKABLE_ITEM' @ 0xE26378",
+      "name": "C_MOVE_STACKABLE_ITEM",
+      "opcode": 157,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7369F4 → string 'C_NCGUARD' @ 0xE264E8",
+      "name": "C_NCGUARD",
+      "opcode": null,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x736896 → string 'C_PARTY' @ 0xE26508",
+      "name": "C_PARTY",
+      "opcode": 96,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7368CF → string 'C_PARTY_BY_NAME' @ 0xE26510",
+      "name": "C_PARTY_BY_NAME",
+      "opcode": 97,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7365B1 → string 'C_PARTY_MATCH' @ 0xE26840",
+      "name": "C_PARTY_MATCH",
+      "opcode": 77,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x736059 → string 'C_PATH_FLY' @ 0xE267E8",
+      "name": "C_PATH_FLY",
+      "opcode": 49,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x736CD1 → string 'C_PERSONAL_SHOP' @ 0xE242C8",
+      "name": "C_PERSONAL_SHOP",
+      "opcode": 119,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x735BAC → string 'C_PETITION' @ 0xE26B80",
+      "name": "C_PETITION",
+      "opcode": 26,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x736D43 → string 'C_PET_ORDER' @ 0xE26600",
+      "name": "C_PET_ORDER",
+      "opcode": 121,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7369B3 → string 'C_PING' @ 0xE264E0",
+      "name": "C_PING",
+      "opcode": 103,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x736A5E → string 'C_PLATE' @ 0xE266D8",
+      "name": "C_PLATE",
+      "opcode": 106,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x73729B → string 'C_POLL_ANSWER' @ 0xE24278",
+      "name": "C_POLL_ANSWER",
+      "opcode": 145,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x73936A → string 'C_PROTOCOL_MAX' @ 0xE26B98",
+      "name": "C_PROTOCOL_MAX",
+      "opcode": 340,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x737852 → string 'C_QUERY_BLOCK' @ 0xE275A0",
+      "name": "C_QUERY_BLOCK",
+      "opcode": 168,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x736B42 → string 'C_QUERY_BUDDY' @ 0xE266A0",
+      "name": "C_QUERY_BUDDY",
+      "opcode": 110,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x736707 → string 'C_QUERY_NUMBER_RESULT' @ 0xE265D8",
+      "name": "C_QUERY_NUMBER_RESULT",
+      "opcode": 86,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x73665C → string 'C_QUIT_CUTSCENE' @ 0xE26860",
+      "name": "C_QUIT_CUTSCENE",
+      "opcode": 81,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7390C2 → string 'C_RACECHANGE_APPLY' @ 0xE26CE8",
+      "name": "C_RACECHANGE_APPLY",
+      "opcode": 325,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x739106 → string 'C_RACECHANGE_CANCEL' @ 0xE26D00",
+      "name": "C_RACECHANGE_CANCEL",
+      "opcode": 326,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x73907E → string 'C_RACECHANGE_REQUEST' @ 0xE26CD0",
+      "name": "C_RACECHANGE_REQUEST",
+      "opcode": 324,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7388CA → string 'C_READY_ENTER_WORLD_ACK' @ 0xE26F28",
+      "name": "C_READY_ENTER_WORLD_ACK",
+      "opcode": 226,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7356C6 → string 'C_READY_TO_QUIT' @ 0xE25790",
+      "name": "C_READY_TO_QUIT",
+      "opcode": 4,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x737F3A → string 'C_RECALLED_BY_OTHER_ANSWER' @ 0xE272F8",
+      "name": "C_RECALLED_BY_OTHER_ANSWER",
+      "opcode": 196,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7375AA → string 'C_RECIPE_LIST' @ 0xE26390",
+      "name": "C_RECIPE_LIST",
+      "opcode": 158,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x737262 → string 'C_RECONNECT' @ 0xE26478",
+      "name": "C_RECONNECT",
+      "opcode": 144,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x737C0A → string 'C_RECONNECT_AUTH' @ 0xE276D0",
+      "name": "C_RECONNECT_AUTH",
+      "opcode": 184,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7372D4 → string 'C_REJECT_RESURRECT_BY_OTHER' @ 0xE26488",
+      "name": "C_REJECT_RESURRECT_BY_OTHER",
+      "opcode": 146,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x73780E → string 'C_REMOVE_BLOCK' @ 0xE27590",
+      "name": "C_REMOVE_BLOCK",
+      "opcode": 167,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x736BB4 → string 'C_REMOVE_BUDDY' @ 0xE266C0",
+      "name": "C_REMOVE_BUDDY",
+      "opcode": 112,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x73826A → string 'C_REMOVE_COMPOUND' @ 0xE271D0",
+      "name": "C_REMOVE_COMPOUND",
+      "opcode": 208,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x73717E → string 'C_REMOVE_TITLE' @ 0xE26288",
+      "name": "C_REMOVE_TITLE",
+      "opcode": 140,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7363B0 → string 'C_REMOVE_XCHG' @ 0xE268C0",
+      "name": "C_REMOVE_XCHG",
+      "opcode": 65,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x736C98 → string 'C_REQUEST_ABYSS_GUILD_INFO' @ 0xE26670",
+      "name": "C_REQUEST_ABYSS_GUILD_INFO",
+      "opcode": 118,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x737D5E → string 'C_REQUEST_ABYSS_RANKER_INFO' @ 0xE27690",
+      "name": "C_REQUEST_ABYSS_RANKER_INFO",
+      "opcode": 189,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7387FE → string 'C_REQUEST_CHANGE_RANKING_BADGE' @ 0xE26FA0",
+      "name": "C_REQUEST_CHANGE_RANKING_BADGE",
+      "opcode": 248,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x73918E → string 'C_REQUEST_CURRENT_REAL_RANKING' @ 0xE26C70",
+      "name": "C_REQUEST_CURRENT_REAL_RANKING",
+      "opcode": 329,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x735FE7 → string 'C_REQUEST_GUILD_EMBLEM_IMG' @ 0xE267B8",
+      "name": "C_REQUEST_GUILD_EMBLEM_IMG",
+      "opcode": 47,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7361AF → string 'C_REQUEST_GUILD_HISTORY' @ 0xE26710",
+      "name": "C_REQUEST_GUILD_HISTORY",
+      "opcode": 55,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x735972 → string 'C_REQUEST_GUILD_NAME' @ 0xE26990",
+      "name": "C_REQUEST_GUILD_NAME",
+      "opcode": 16,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x73848A → string 'C_REQUEST_NPSHOP_GOODS_COUNT' @ 0xE27430",
+      "name": "C_REQUEST_NPSHOP_GOODS_COUNT",
+      "opcode": 218,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x738842 → string 'C_REQUEST_RANKING_BADGE_LIST' @ 0xE26FC0",
+      "name": "C_REQUEST_RANKING_BADGE_LIST",
+      "opcode": 249,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7387BA → string 'C_REQUEST_RANK_INFO' @ 0xE26F88",
+      "name": "C_REQUEST_RANK_INFO",
+      "opcode": 244,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x738776 → string 'C_REQUEST_RANK_LIST' @ 0xE273A0",
+      "name": "C_REQUEST_RANK_LIST",
+      "opcode": 243,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x737F7E → string 'C_REQUEST_SERIAL_KILLER_LIST' @ 0xE27318",
+      "name": "C_REQUEST_SERIAL_KILLER_LIST",
+      "opcode": 197,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x73914A → string 'C_REQ_EXP_REWARD' @ 0xE26C58",
+      "name": "C_REQ_EXP_REWARD",
+      "opcode": 328,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x738F6E → string 'C_REQ_LOGIN_EVENT_INAROW_REWARD' @ 0xE27010",
+      "name": "C_REQ_LOGIN_EVENT_INAROW_REWARD",
+      "opcode": 320,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x738FB2 → string 'C_REQ_LOGIN_EVENT_REPLENISH_REWARD' @ 0xE27030",
+      "name": "C_REQ_LOGIN_EVENT_REPLENISH_REWARD",
+      "opcode": 321,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x738F2A → string 'C_REQ_LOGIN_EVENT_REWARD' @ 0xE26FF0",
+      "name": "C_REQ_LOGIN_EVENT_REWARD",
+      "opcode": 319,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x738EE6 → string 'C_REQ_UNKNOWN_OBJECT_INFO' @ 0xE270B8",
+      "name": "C_REQ_UNKNOWN_OBJECT_INFO",
+      "opcode": 318,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x737474 → string 'C_RESTORE_CHARACTER' @ 0xE263D0",
+      "name": "C_RESTORE_CHARACTER",
+      "opcode": 153,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x737DA2 → string 'C_ROUTE_INFO' @ 0xE276B0",
+      "name": "C_ROUTE_INFO",
+      "opcode": 190,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x735E58 → string 'C_SAVE' @ 0xE26A98",
+      "name": "C_SAVE",
+      "opcode": 40,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x73581C → string 'C_SAVE_CLIENT_SETTINGS' @ 0xE26A48",
+      "name": "C_SAVE_CLIENT_SETTINGS",
+      "opcode": 10,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x737A2E → string 'C_SAVE_MACRO' @ 0xE27500",
+      "name": "C_SAVE_MACRO",
+      "opcode": 175,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x735BE5 → string 'C_SAY' @ 0xE26B8C",
+      "name": "C_SAY",
+      "opcode": 27,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x737D1A → string 'C_SA_ACCOUNT_ITEM_ACK' @ 0xE27678",
+      "name": "C_SA_ACCOUNT_ITEM_ACK",
+      "opcode": 188,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x737CD6 → string 'C_SA_ACCOUNT_ITEM_QUERY' @ 0xE27660",
+      "name": "C_SA_ACCOUNT_ITEM_QUERY",
+      "opcode": 187,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x738402 → string 'C_SA_CONFIRMGOODS' @ 0xE274C0",
+      "name": "C_SA_CONFIRMGOODS",
+      "opcode": 214,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7383BE → string 'C_SA_GOODSLIST' @ 0xE274B0",
+      "name": "C_SA_GOODSLIST",
+      "opcode": 213,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7375EE → string 'C_SEARCH_USERS' @ 0xE263A0",
+      "name": "C_SEARCH_USERS",
+      "opcode": 159,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x737742 → string 'C_SHARE_QUEST' @ 0xE275F8",
+      "name": "C_SHARE_QUEST",
+      "opcode": 164,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x736D0A → string 'C_SHOP_MSG' @ 0xE26690",
+      "name": "C_SHOP_MSG",
+      "opcode": 120,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x737EB2 → string 'C_SHOP_REQUEST' @ 0xE27650",
+      "name": "C_SHOP_REQUEST",
+      "opcode": 194,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7379EA → string 'C_SIGN_CLIENT' @ 0xE274F0",
+      "name": "C_SIGN_CLIENT",
+      "opcode": 174,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x736A97 → string 'C_SIMPLE_DICE' @ 0xE266E0",
+      "name": "C_SIMPLE_DICE",
+      "opcode": 107,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x736BED → string 'C_SMS' @ 0xE266D0",
+      "name": "C_SMS",
+      "opcode": 113,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x738006 → string 'C_SNDC_CHECK_MESSAGE' @ 0xE27288",
+      "name": "C_SNDC_CHECK_MESSAGE",
+      "opcode": 199,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x73730D → string 'C_SPIN' @ 0xE264A4",
+      "name": "C_SPIN",
+      "opcode": 147,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x736AD0 → string 'C_SPLIT_GOLD' @ 0xE266F0",
+      "name": "C_SPLIT_GOLD",
+      "opcode": 108,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x736104 → string 'C_START_DIALOG' @ 0xE26770",
+      "name": "C_START_DIALOG",
+      "opcode": 52,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x738E5E → string 'C_START_ITEM_COMPOSE' @ 0xE27088",
+      "name": "C_START_ITEM_COMPOSE",
+      "opcode": 316,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x738D92 → string 'C_START_SPECIAL_COMBINE' @ 0xE27100",
+      "name": "C_START_SPECIAL_COMBINE",
+      "opcode": 312,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x737AFA → string 'C_SWAP_ITEM_SLOT' @ 0xE27728",
+      "name": "C_SWAP_ITEM_SLOT",
+      "opcode": 178,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7359E4 → string 'C_SYNC_TIME' @ 0xE269B0",
+      "name": "C_SYNC_TIME",
+      "opcode": 18,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x737BC6 → string 'C_TACTICS_SIGN' @ 0xE276C0",
+      "name": "C_TACTICS_SIGN",
+      "opcode": 181,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x73625A → string 'C_TODAY_WORDS' @ 0xE26750",
+      "name": "C_TODAY_WORDS",
+      "opcode": 58,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x735B3A → string 'C_TOGGLE_CHEST' @ 0xE26B60",
+      "name": "C_TOGGLE_CHEST",
+      "opcode": 24,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x735B01 → string 'C_TOGGLE_DOOR' @ 0xE26980",
+      "name": "C_TOGGLE_DOOR",
+      "opcode": 23,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x736779 → string 'C_TRADE_IN' @ 0xE24230",
+      "name": "C_TRADE_IN",
+      "opcode": 88,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x735D3B → string 'C_TURN_OFF_ABNORMAL_STATUS' @ 0xE26AD0",
+      "name": "C_TURN_OFF_ABNORMAL_STATUS",
+      "opcode": 35,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x735D74 → string 'C_TURN_OFF_MAINTAIN_SKILL' @ 0xE26AF0",
+      "name": "C_TURN_OFF_MAINTAIN_SKILL",
+      "opcode": 36,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x735D02 → string 'C_TURN_OFF_TOGGLE_SKILL' @ 0xE26AB8",
+      "name": "C_TURN_OFF_TOGGLE_SKILL",
+      "opcode": 34,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x736941 → string 'C_UNUSED_19' @ 0xE26538",
+      "name": "C_UNUSED_19",
+      "opcode": 99,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x736A25 → string 'C_UNUSED_21' @ 0xE264F8",
+      "name": "C_UNUSED_21",
+      "opcode": 105,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x738336 → string 'C_UNUSED_2ND_PASSWORD1' @ 0xE27480",
+      "name": "C_UNUSED_2ND_PASSWORD1",
+      "opcode": 211,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x73837A → string 'C_UNUSED_2ND_PASSWORD2' @ 0xE27498",
+      "name": "C_UNUSED_2ND_PASSWORD2",
+      "opcode": 212,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7366CE → string 'C_UNUSED_NEW_5' @ 0xE265C8",
+      "name": "C_UNUSED_NEW_5",
+      "opcode": 85,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x737632 → string 'C_UPLOAD_GUILD_EMBLEM_IMG_BEGIN' @ 0xE263B0",
+      "name": "C_UPLOAD_GUILD_EMBLEM_IMG_BEGIN",
+      "opcode": 160,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x737676 → string 'C_UPLOAD_GUILD_EMBLEM_IMG_DATA' @ 0xE275B0",
+      "name": "C_UPLOAD_GUILD_EMBLEM_IMG_DATA",
+      "opcode": 161,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x73890E → string 'C_USER_STORY_BOOK_REGISTER_ITEM' @ 0xE26F40",
+      "name": "C_USER_STORY_BOOK_REGISTER_ITEM",
+      "opcode": 268,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x735DE6 → string 'C_USE_EQUIPMENT_ITEM' @ 0xE26A70",
+      "name": "C_USE_EQUIPMENT_ITEM",
+      "opcode": 38,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x735DAD → string 'C_USE_ITEM' @ 0xE26B10",
+      "name": "C_USE_ITEM",
+      "opcode": 37,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x735CC9 → string 'C_USE_SKILL' @ 0xE26B50",
+      "name": "C_USE_SKILL",
+      "opcode": 33,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x736E60 → string 'C_VENDOR_BUY' @ 0xE26338",
+      "name": "C_VENDOR_BUY",
+      "opcode": 126,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x736ED2 → string 'C_VENDOR_CANCEL' @ 0xE26358",
+      "name": "C_VENDOR_CANCEL",
+      "opcode": 128,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x736F44 → string 'C_VENDOR_COLLECT' @ 0xE262F0",
+      "name": "C_VENDOR_COLLECT",
+      "opcode": 130,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x736E99 → string 'C_VENDOR_COMMIT' @ 0xE26348",
+      "name": "C_VENDOR_COMMIT",
+      "opcode": 127,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x736DB5 → string 'C_VENDOR_ITEMLIST_CATEGORY' @ 0xE26628",
+      "name": "C_VENDOR_ITEMLIST_CATEGORY",
+      "opcode": 123,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x736DEE → string 'C_VENDOR_ITEMLIST_NAME' @ 0xE242D8",
+      "name": "C_VENDOR_ITEMLIST_NAME",
+      "opcode": 124,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x736E27 → string 'C_VENDOR_MYLIST' @ 0xE26648",
+      "name": "C_VENDOR_MYLIST",
+      "opcode": 125,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x736F0B → string 'C_VENDOR_MYLOG' @ 0xE26368",
+      "name": "C_VENDOR_MYLOG",
+      "opcode": 129,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x73561B → string 'C_VERSION' @ 0xE257F8",
+      "name": "C_VERSION",
+      "opcode": 0,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x73697A → string 'C_VIEW_OTHER_INVENTORY' @ 0xE264C8",
+      "name": "C_VIEW_OTHER_INVENTORY",
+      "opcode": 100,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x73791E → string 'C_VIRTUAL_AUTH' @ 0xE27548",
+      "name": "C_VIRTUAL_AUTH",
+      "opcode": 171,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x735C1E → string 'C_WHISPER' @ 0xE26B20",
+      "name": "C_WHISPER",
+      "opcode": 28,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7364CD → string 'C_WIND_PATH' @ 0xE26890",
+      "name": "C_WIND_PATH",
+      "opcode": 70,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "C->S",
+      "evidence": "RIP-relative LEA em RVA 0x7363E9 → string 'C_XCHG_GOLD' @ 0xE268D0",
+      "name": "C_XCHG_GOLD",
+      "opcode": 66,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7323EE → string 'S_2ND_PASSWORD' @ 0xE24C68",
+      "name": "S_2ND_PASSWORD",
+      "opcode": 176,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7308CD → string 'S_ABNORMAL_STATUS' @ 0xE24388",
+      "name": "S_ABNORMAL_STATUS",
+      "opcode": 49,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x730906 → string 'S_ABNORMAL_STATUS_OTHER' @ 0xE243A0",
+      "name": "S_ABNORMAL_STATUS_OTHER",
+      "opcode": 50,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73105F → string 'S_ABYSS_CHANGE_NEXT_PVP_STATUS' @ 0xE24AF0",
+      "name": "S_ABYSS_CHANGE_NEXT_PVP_STATUS",
+      "opcode": 85,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x731AAC → string 'S_ABYSS_GUILD_INFOS' @ 0xE24808",
+      "name": "S_ABYSS_GUILD_INFOS",
+      "opcode": null,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x732C2A → string 'S_ABYSS_INFO' @ 0xE24B80",
+      "name": "S_ABYSS_INFO",
+      "opcode": 208,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x731026 → string 'S_ABYSS_NEXT_PVP_CHANGE_TIME' @ 0xE25360",
+      "name": "S_ABYSS_NEXT_PVP_CHANGE_TIME",
+      "opcode": 84,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7332CE → string 'S_ABYSS_POINT' @ 0xE261D8",
+      "name": "S_ABYSS_POINT",
+      "opcode": 237,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x731A5E → string 'S_ABYSS_RANKER_INFOS' @ 0xE24B28",
+      "name": "S_ABYSS_RANKER_INFOS",
+      "opcode": 137,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x732E8E → string 'S_ABYSS_SHIELD_INFO' @ 0xE24B90",
+      "name": "S_ABYSS_SHIELD_INFO",
+      "opcode": 217,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x730621 → string 'S_ACTION' @ 0xE25588",
+      "name": "S_ACTION",
+      "opcode": 37,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7310D1 → string 'S_ADDED_SERVICE_CHANGE' @ 0xE252D8",
+      "name": "S_ADDED_SERVICE_CHANGE",
+      "opcode": 87,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x730F09 → string 'S_ADDREMOVE_SOCIAL' @ 0xE24820",
+      "name": "S_ADDREMOVE_SOCIAL",
+      "opcode": 78,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x730BB2 → string 'S_ADD_BOOKMARK' @ 0xE25228",
+      "name": "S_ADD_BOOKMARK",
+      "opcode": 63,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x734632 → string 'S_ADD_CHANNEL_CHATTING_BLACKLIST' @ 0xE25A50",
+      "name": "S_ADD_CHANNEL_CHATTING_BLACKLIST",
+      "opcode": 299,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73491E → string 'S_ADD_GUILD_JOIN_APPLICANT' @ 0xE25938",
+      "name": "S_ADD_GUILD_JOIN_APPLICANT",
+      "opcode": 339,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73149A → string 'S_ADD_GUILD_MEMBER' @ 0xE24F38",
+      "name": "S_ADD_GUILD_MEMBER",
+      "opcode": 110,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7338EA → string 'S_ADD_INSTANCE_ENTRANCE_COUNT_ASK' @ 0xE25DC0",
+      "name": "S_ADD_INSTANCE_ENTRANCE_COUNT_ASK",
+      "opcode": 308,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7303E7 → string 'S_ADD_INVENTORY' @ 0xE243E0",
+      "name": "S_ADD_INVENTORY",
+      "opcode": 27,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73085B → string 'S_ADD_MAINTAIN_SKILL' @ 0xE254F0",
+      "name": "S_ADD_MAINTAIN_SKILL",
+      "opcode": 47,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x731DD2 → string 'S_ADD_PET' @ 0xE25000",
+      "name": "S_ADD_PET",
+      "opcode": 152,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7333DE → string 'S_ADD_RECIPE' @ 0xE26180",
+      "name": "S_ADD_RECIPE",
+      "opcode": 241,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7307B0 → string 'S_ADD_SKILL' @ 0xE24368",
+      "name": "S_ADD_SKILL",
+      "opcode": 44,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7353BE → string 'S_ADD_SKILL_SKIN' @ 0xE24708",
+      "name": "S_ADD_SKILL_SKIN",
+      "opcode": 442,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x732212 → string 'S_ADD_WAREHOUSE' @ 0xE249D8",
+      "name": "S_ADD_WAREHOUSE",
+      "opcode": 168,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x730E25 → string 'S_ADD_XCHG' @ 0xE25188",
+      "name": "S_ADD_XCHG",
+      "opcode": 74,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x731B6E → string 'S_ALIVE' @ 0xE25038",
+      "name": "S_ALIVE",
+      "opcode": 141,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7334EE → string 'S_ALLIANCE_INFO' @ 0xE24B50",
+      "name": "S_ALLIANCE_INFO",
+      "opcode": 245,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x733532 → string 'S_ALLIANCE_MEMBER_INFO' @ 0xE26130",
+      "name": "S_ALLIANCE_MEMBER_INFO",
+      "opcode": 246,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x732036 → string 'S_ALLOW_PET_USE_SKILL' @ 0xE24C98",
+      "name": "S_ALLOW_PET_USE_SKILL",
+      "opcode": 161,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x732ED2 → string 'S_ARTIFACT_INFO' @ 0xE24BA8",
+      "name": "S_ARTIFACT_INFO",
+      "opcode": 220,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x730978 → string 'S_ASK' @ 0xE25520",
+      "name": "S_ASK",
+      "opcode": 52,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x731227 → string 'S_ASK_INFO_RESULT' @ 0xE252B0",
+      "name": "S_ASK_INFO_RESULT",
+      "opcode": 98,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7311EE → string 'S_ASK_QUIT_RESULT' @ 0xE25298",
+      "name": "S_ASK_QUIT_RESULT",
+      "opcode": 97,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7309EA → string 'S_ATTACK' @ 0xE254A8",
+      "name": "S_ATTACK",
+      "opcode": 54,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73157E → string 'S_ATTACK_RESULT' @ 0xE24EE0",
+      "name": "S_ATTACK_RESULT",
+      "opcode": 114,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73427A → string 'S_BATTLEPASS_LIST' @ 0xE248E8",
+      "name": "S_BATTLEPASS_LIST",
+      "opcode": 279,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7342BE → string 'S_BATTLEPASS_UPDATED' @ 0xE25E98",
+      "name": "S_BATTLEPASS_UPDATED",
+      "opcode": 280,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x730291 → string 'S_BLINK' @ 0xE25490",
+      "name": "S_BLINK",
+      "opcode": 21,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x732F9E → string 'S_BLOCK_LIST' @ 0xE24A78",
+      "name": "S_BLOCK_LIST",
+      "opcode": 224,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x732F5A → string 'S_BLOCK_RESULT' @ 0xE26020",
+      "name": "S_BLOCK_RESULT",
+      "opcode": 223,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7337DA → string 'S_BM_PACK_LIST' @ 0xE24750",
+      "name": "S_BM_PACK_LIST",
+      "opcode": 257,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73190A → string 'S_BOOK_LIST' @ 0xE24A10",
+      "name": "S_BOOK_LIST",
+      "opcode": 132,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73339A → string 'S_BUDDY_DATA' @ 0xE26210",
+      "name": "S_BUDDY_DATA",
+      "opcode": 240,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7318C6 → string 'S_BUDDY_LIST' @ 0xE24A68",
+      "name": "S_BUDDY_LIST",
+      "opcode": 131,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x732F16 → string 'S_BUDDY_RESULT' @ 0xE26010",
+      "name": "S_BUDDY_RESULT",
+      "opcode": 222,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x733312 → string 'S_BUILDER_LEVEL' @ 0xE261E8",
+      "name": "S_BUILDER_LEVEL",
+      "opcode": 238,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73021F → string 'S_BUILDER_RESULT' @ 0xE25460",
+      "name": "S_BUILDER_RESULT",
+      "opcode": 19,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7309B1 → string 'S_CANCEL_ASK' @ 0xE25528",
+      "name": "S_CANCEL_ASK",
+      "opcode": 53,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x731098 → string 'S_CAPTCHA' @ 0xE25380",
+      "name": "S_CAPTCHA",
+      "opcode": 86,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x732C6E → string 'S_CHANGE_ABYSS_PVP_STATUS' @ 0xE260B8",
+      "name": "S_CHANGE_ABYSS_PVP_STATUS",
+      "opcode": 209,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x733466 → string 'S_CHANGE_ABYSS_TELEPORTER_STATUS' @ 0xE261A0",
+      "name": "S_CHANGE_ABYSS_TELEPORTER_STATUS",
+      "opcode": 243,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7330AE → string 'S_CHANGE_CHANNEL' @ 0xE25FD8",
+      "name": "S_CHANGE_CHANNEL",
+      "opcode": 229,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x730A95 → string 'S_CHANGE_DIRECTION' @ 0xE254D8",
+      "name": "S_CHANGE_DIRECTION",
+      "opcode": 57,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x732586 → string 'S_CHANGE_FLAG' @ 0xE24C18",
+      "name": "S_CHANGE_FLAG",
+      "opcode": 183,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x731F26 → string 'S_CHANGE_GUILD_INFO' @ 0xE24D08",
+      "name": "S_CHANGE_GUILD_INFO",
+      "opcode": 157,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7349A6 → string 'S_CHANGE_GUILD_JOIN_APPLICANT_INFO' @ 0xE25C28",
+      "name": "S_CHANGE_GUILD_JOIN_APPLICANT_INFO",
+      "opcode": 341,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73150C → string 'S_CHANGE_GUILD_MEMBER_INFO' @ 0xE24F68",
+      "name": "S_CHANGE_GUILD_MEMBER_INFO",
+      "opcode": 112,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x731629 → string 'S_CHANGE_GUILD_MEMBER_INTRO' @ 0xE24F18",
+      "name": "S_CHANGE_GUILD_MEMBER_INTRO",
+      "opcode": 118,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x730057 → string 'S_CHANGE_GUILD_MEMBER_NICKNAME' @ 0xE244D8",
+      "name": "S_CHANGE_GUILD_MEMBER_NICKNAME",
+      "opcode": 11,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x731545 → string 'S_CHANGE_GUILD_OTHER' @ 0xE24F88",
+      "name": "S_CHANGE_GUILD_OTHER",
+      "opcode": 113,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x730459 → string 'S_CHANGE_ITEM_DESC' @ 0xE253C8",
+      "name": "S_CHANGE_ITEM_DESC",
+      "opcode": 29,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x731E9E → string 'S_CHANGE_MASTER' @ 0xE24CF8",
+      "name": "S_CHANGE_MASTER",
+      "opcode": 155,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x731FAE → string 'S_CHANGE_NPC_STATUS' @ 0xE24D38",
+      "name": "S_CHANGE_NPC_STATUS",
+      "opcode": 159,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x731E5A → string 'S_CHANGE_PET_STATUS' @ 0xE25020",
+      "name": "S_CHANGE_PET_STATUS",
+      "opcode": 154,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73271E → string 'S_CHANGE_PVP_ENV' @ 0xE24E70",
+      "name": "S_CHANGE_PVP_ENV",
+      "opcode": 189,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7304CB → string 'S_CHANGE_STANCE' @ 0xE253F8",
+      "name": "S_CHANGE_STANCE",
+      "opcode": 31,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73229A → string 'S_CHANGE_WAREHOUSE_ITEM_DESC' @ 0xE24C48",
+      "name": "S_CHANGE_WAREHOUSE_ITEM_DESC",
+      "opcode": 170,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x734676 → string 'S_CHANNEL_CHATTING_BLACKLIST_SETTING' @ 0xE25978",
+      "name": "S_CHANNEL_CHATTING_BLACKLIST_SETTING",
+      "opcode": 300,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x734566 → string 'S_CHANNEL_CHATTING_PERMISSION' @ 0xE25A08",
+      "name": "S_CHANNEL_CHATTING_PERMISSION",
+      "opcode": 296,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x735446 → string 'S_CHARACTER_CHANGE_RESULT' @ 0xE25830",
+      "name": "S_CHARACTER_CHANGE_RESULT",
+      "opcode": 438,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73548A → string 'S_CHARACTER_CHANGE_SIMPLE_USERDATA' @ 0xE25850",
+      "name": "S_CHARACTER_CHANGE_SIMPLE_USERDATA",
+      "opcode": 439,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7329C6 → string 'S_CHARACTER_LIST' @ 0xE24BE0",
+      "name": "S_CHARACTER_LIST",
+      "opcode": 199,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73449A → string 'S_CHAT_ACCUSE' @ 0xE25AE0",
+      "name": "S_CHAT_ACCUSE",
+      "opcode": 289,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x730F42 → string 'S_CHECK_MESSAGE' @ 0xE25140",
+      "name": "S_CHECK_MESSAGE",
+      "opcode": 79,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x734F3A → string 'S_CLASSCHANGE_EXPECTED_RESULT' @ 0xE25760",
+      "name": "S_CLASSCHANGE_EXPECTED_RESULT",
+      "opcode": 416,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x734EF6 → string 'S_CLASSCHANGE_ITEMLIST' @ 0xE25748",
+      "name": "S_CLASSCHANGE_ITEMLIST",
+      "opcode": 381,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x734E2A → string 'S_CLASSCHANGE_RESULT' @ 0xE25B40",
+      "name": "S_CLASSCHANGE_RESULT",
+      "opcode": 378,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x734EB2 → string 'S_CLASSCHANGE_SIMPLE_USERDATA' @ 0xE25728",
+      "name": "S_CLASSCHANGE_SIMPLE_USERDATA",
+      "opcode": 380,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x734E6E → string 'S_CLASSCHANGE_USERDATA' @ 0xE25710",
+      "name": "S_CLASSCHANGE_USERDATA",
+      "opcode": 379,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7352F2 → string 'S_CLASS_SKILL_STACK_INFO' @ 0xE258B0",
+      "name": "S_CLASS_SKILL_STACK_INFO",
+      "opcode": 434,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x734B3E → string 'S_CLEAN_GUILD_IN_LOBBY' @ 0xE25BF0",
+      "name": "S_CLEAN_GUILD_IN_LOBBY",
+      "opcode": 347,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x734236 → string 'S_CLEAR_ACHIEVEMENT_EVENT' @ 0xE25E78",
+      "name": "S_CLEAR_ACHIEVEMENT_EVENT",
+      "opcode": 278,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73260E → string 'S_CLIENTSIDE_NPC_BLINK' @ 0xE24C30",
+      "name": "S_CLIENTSIDE_NPC_BLINK",
+      "opcode": 185,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x734F7E → string 'S_COMBAT_POWER_BUFF_LIST' @ 0xE25698",
+      "name": "S_COMBAT_POWER_BUFF_LIST",
+      "opcode": 415,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x734FC2 → string 'S_COMBAT_POWER_RANK_COMMENT_RESULT' @ 0xE256B8",
+      "name": "S_COMBAT_POWER_RANK_COMMENT_RESULT",
+      "opcode": 417,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73515A → string 'S_COMBAT_POWER_TOP_USER_LIST' @ 0xE25678",
+      "name": "S_COMBAT_POWER_TOP_USER_LIST",
+      "opcode": 428,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7324BA → string 'S_COMBINE' @ 0xE24C88",
+      "name": "S_COMBINE",
+      "opcode": 180,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x732476 → string 'S_COMBINE_OTHER' @ 0xE24C78",
+      "name": "S_COMBINE_OTHER",
+      "opcode": 179,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x734126 → string 'S_CREATE_ACHIEVEMENT_EVENT' @ 0xE24918",
+      "name": "S_CREATE_ACHIEVEMENT_EVENT",
+      "opcode": 274,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x732A0A → string 'S_CREATE_CHARACTER' @ 0xE24DB8",
+      "name": "S_CREATE_CHARACTER",
+      "opcode": 200,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x733030 → string 'S_CUR_STATUS' @ 0xE26040",
+      "name": "S_CUR_STATUS",
+      "opcode": null,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x731D06 → string 'S_CUSTOM_ANIM' @ 0xE24770",
+      "name": "S_CUSTOM_ANIM",
+      "opcode": 147,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73001E → string 'S_CUTSCENE_NPC_INFO' @ 0xE24558",
+      "name": "S_CUTSCENE_NPC_INFO",
+      "opcode": 10,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x731BB2 → string 'S_DEBUG_PUT_BEACON' @ 0xE25040",
+      "name": "S_DEBUG_PUT_BEACON",
+      "opcode": 142,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73416A → string 'S_DELETE_ACHIEVEMENT_EVENT' @ 0xE24938",
+      "name": "S_DELETE_ACHIEVEMENT_EVENT",
+      "opcode": 275,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x732A4E → string 'S_DELETE_CHARACTER' @ 0xE24DD0",
+      "name": "S_DELETE_CHARACTER",
+      "opcode": 201,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x734962 → string 'S_DELETE_GUILD_JOIN_APPLICANT' @ 0xE25958",
+      "name": "S_DELETE_GUILD_JOIN_APPLICANT",
+      "opcode": 340,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7314D3 → string 'S_DELETE_GUILD_MEMBER' @ 0xE24F50",
+      "name": "S_DELETE_GUILD_MEMBER",
+      "opcode": 111,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x730894 → string 'S_DELETE_MAINTAIN_SKILL' @ 0xE25508",
+      "name": "S_DELETE_MAINTAIN_SKILL",
+      "opcode": 48,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7307E9 → string 'S_DELETE_SKILL' @ 0xE25560",
+      "name": "S_DELETE_SKILL",
+      "opcode": 45,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x735512 → string 'S_DISASSEMBLY_RETRY_INFO_LIST' @ 0xE24720",
+      "name": "S_DISASSEMBLY_RETRY_INFO_LIST",
+      "opcode": 448,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x735556 → string 'S_DISASSEMBLY_RETRY_RESULT' @ 0xE257C8",
+      "name": "S_DISASSEMBLY_RETRY_RESULT",
+      "opcode": 449,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x72FF7B → string 'S_DP_USER' @ 0xE24530",
+      "name": "S_DP_USER",
+      "opcode": null,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7325CA → string 'S_DUEL' @ 0xE24C28",
+      "name": "S_DUEL",
+      "opcode": 184,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x730174 → string 'S_DUMMY_PACKET' @ 0xE244A8",
+      "name": "S_DUMMY_PACKET",
+      "opcode": 16,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7315B7 → string 'S_DYNCODE_DATA' @ 0xE24EF0",
+      "name": "S_DYNCODE_DATA",
+      "opcode": 116,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x730FB4 → string 'S_EDIT_CHARACTER' @ 0xE25348",
+      "name": "S_EDIT_CHARACTER",
+      "opcode": 82,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x730D08 → string 'S_EFFECT' @ 0xE251D8",
+      "name": "S_EFFECT",
+      "opcode": 69,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7300C9 → string 'S_ENTER_WORLD_CHECK' @ 0xE24508",
+      "name": "S_ENTER_WORLD_CHECK",
+      "opcode": 13,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x731CC2 → string 'S_ENTER_WORLD_NOTIFY' @ 0xE24FE8",
+      "name": "S_ENTER_WORLD_NOTIFY",
+      "opcode": 146,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7319D6 → string 'S_ETC_STATUS' @ 0xE250A0",
+      "name": "S_ETC_STATUS",
+      "opcode": 135,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x731888 → string 'S_EVENT' @ 0xE25108",
+      "name": "S_EVENT",
+      "opcode": 129,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7331BE → string 'S_EXIST_RESULT' @ 0xE26220",
+      "name": "S_EXIST_RESULT",
+      "opcode": 233,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x72FFAC → string 'S_EXP' @ 0xE2453C",
+      "name": "S_EXP",
+      "opcode": 8,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x733202 → string 'S_EXTRA_ITEM_CHANGE_CONTEXT' @ 0xE26230",
+      "name": "S_EXTRA_ITEM_CHANGE_CONTEXT",
+      "opcode": 234,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x731260 → string 'S_FATIGUE_INFO' @ 0xE252C8",
+      "name": "S_FATIGUE_INFO",
+      "opcode": 99,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x732432 → string 'S_FATIGUE_KOREA' @ 0xE24790",
+      "name": "S_FATIGUE_KOREA",
+      "opcode": 178,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73110A → string 'S_FIND_NPC_POS_RESULT' @ 0xE252F0",
+      "name": "S_FIND_NPC_POS_RESULT",
+      "opcode": 88,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7334AA → string 'S_FLIGHT_POINT' @ 0xE261C8",
+      "name": "S_FLIGHT_POINT",
+      "opcode": 244,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x732AD6 → string 'S_FORCE_BLINK' @ 0xE24D68",
+      "name": "S_FORCE_BLINK",
+      "opcode": 203,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x731299 → string 'S_FUNCTIONAL_PET' @ 0xE25238",
+      "name": "S_FUNCTIONAL_PET",
+      "opcode": 100,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x732652 → string 'S_FUNCTIONAL_PET_MOVE' @ 0xE24E38",
+      "name": "S_FUNCTIONAL_PET_MOVE",
+      "opcode": 186,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x733AC6 → string 'S_GAMEPASS_AND_PCROOM_CHARGE_INFO' @ 0xE25CC0",
+      "name": "S_GAMEPASS_AND_PCROOM_CHARGE_INFO",
+      "opcode": 281,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x733B0A → string 'S_GAMEPASS_OTHER_UPDATED' @ 0xE25CE8",
+      "name": "S_GAMEPASS_OTHER_UPDATED",
+      "opcode": 282,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7305AF → string 'S_GATHER' @ 0xE253B0",
+      "name": "S_GATHER",
+      "opcode": 35,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x730576 → string 'S_GATHER_OTHER' @ 0xE253A0",
+      "name": "S_GATHER_OTHER",
+      "opcode": 34,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7328FA → string 'S_GAUGE' @ 0xE24D98",
+      "name": "S_GAUGE",
+      "opcode": 196,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7313EF → string 'S_GET_OFF_VEHICLE' @ 0xE24FB8",
+      "name": "S_GET_OFF_VEHICLE",
+      "opcode": 106,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7313B6 → string 'S_GET_ON_VEHICLE' @ 0xE24FA0",
+      "name": "S_GET_ON_VEHICLE",
+      "opcode": 105,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7311B5 → string 'S_GGAUTH_CHECK_QUERY' @ 0xE25280",
+      "name": "S_GGAUTH_CHECK_QUERY",
+      "opcode": 96,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x734522 → string 'S_GLOBAL_EVENT_BOOST_LIST' @ 0xE246A8",
+      "name": "S_GLOBAL_EVENT_BOOST_LIST",
+      "opcode": 295,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x733E7E → string 'S_GLOBAL_TRADE_AVG_PRICE' @ 0xE25F38",
+      "name": "S_GLOBAL_TRADE_AVG_PRICE",
+      "opcode": 323,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x733D2A → string 'S_GLOBAL_TRADE_BUY' @ 0xE25F98",
+      "name": "S_GLOBAL_TRADE_BUY",
+      "opcode": 318,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x733DB2 → string 'S_GLOBAL_TRADE_CANCEL' @ 0xE25F08",
+      "name": "S_GLOBAL_TRADE_CANCEL",
+      "opcode": 320,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x733E3A → string 'S_GLOBAL_TRADE_COLLECT' @ 0xE25F20",
+      "name": "S_GLOBAL_TRADE_COLLECT",
+      "opcode": 322,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x733D6E → string 'S_GLOBAL_TRADE_COMMIT' @ 0xE25FB0",
+      "name": "S_GLOBAL_TRADE_COMMIT",
+      "opcode": 319,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x733F06 → string 'S_GLOBAL_TRADE_HISTORY' @ 0xE24690",
+      "name": "S_GLOBAL_TRADE_HISTORY",
+      "opcode": 325,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x733CA2 → string 'S_GLOBAL_TRADE_LIST' @ 0xE24648",
+      "name": "S_GLOBAL_TRADE_LIST",
+      "opcode": 316,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x733CE6 → string 'S_GLOBAL_TRADE_MYLIST' @ 0xE24660",
+      "name": "S_GLOBAL_TRADE_MYLIST",
+      "opcode": 317,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x733DF6 → string 'S_GLOBAL_TRADE_SALESLOG' @ 0xE24678",
+      "name": "S_GLOBAL_TRADE_SALESLOG",
+      "opcode": 321,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x733EC2 → string 'S_GLOBAL_TRADE_STATE' @ 0xE25F58",
+      "name": "S_GLOBAL_TRADE_STATE",
+      "opcode": 324,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7327A6 → string 'S_GM_COMMENT' @ 0xE24DE8",
+      "name": "S_GM_COMMENT",
+      "opcode": 191,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7346FE → string 'S_GOTCHA_NOTIFY' @ 0xE259C8",
+      "name": "S_GOTCHA_NOTIFY",
+      "opcode": 315,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73392E → string 'S_GPK_AUTH' @ 0xE25D18",
+      "name": "S_GPK_AUTH",
+      "opcode": 287,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x733972 → string 'S_GPK_HEARTBEAT' @ 0xE25D28",
+      "name": "S_GPK_HEARTBEAT",
+      "opcode": 288,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x733576 → string 'S_GROUP_INFO' @ 0xE26148",
+      "name": "S_GROUP_INFO",
+      "opcode": 247,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x731992 → string 'S_GROUP_ITEM_DIST' @ 0xE25088",
+      "name": "S_GROUP_ITEM_DIST",
+      "opcode": 134,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7335BA → string 'S_GROUP_MEMBER_INFO' @ 0xE26158",
+      "name": "S_GROUP_MEMBER_INFO",
+      "opcode": 248,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x733642 → string 'S_GROUP_READY' @ 0xE26170",
+      "name": "S_GROUP_READY",
+      "opcode": 250,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x734C92 → string 'S_GUILD_BUFF_OPENED' @ 0xE25B70",
+      "name": "S_GUILD_BUFF_OPENED",
+      "opcode": 352,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x734AFA → string 'S_GUILD_CRAFT' @ 0xE25BE0",
+      "name": "S_GUILD_CRAFT",
+      "opcode": 346,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x734A2E → string 'S_GUILD_DONATION' @ 0xE25C70",
+      "name": "S_GUILD_DONATION",
+      "opcode": 343,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x732D3A → string 'S_GUILD_EMBLEM_IMG_BEGIN' @ 0xE26110",
+      "name": "S_GUILD_EMBLEM_IMG_BEGIN",
+      "opcode": 212,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x732D7E → string 'S_GUILD_EMBLEM_IMG_DATA' @ 0xE26050",
+      "name": "S_GUILD_EMBLEM_IMG_DATA",
+      "opcode": 213,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x732DC2 → string 'S_GUILD_EMBLEM_UPDATED' @ 0xE26068",
+      "name": "S_GUILD_EMBLEM_UPDATED",
+      "opcode": 214,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x732CF6 → string 'S_GUILD_EMBLEM_UPLOAD_RESULT' @ 0xE260F0",
+      "name": "S_GUILD_EMBLEM_UPLOAD_RESULT",
+      "opcode": 211,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x734D5E → string 'S_GUILD_ESSENCE_CHANGED' @ 0xE25AF0",
+      "name": "S_GUILD_ESSENCE_CHANGED",
+      "opcode": 355,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x734DA2 → string 'S_GUILD_GROWTH_EXP_CHANGED' @ 0xE25B08",
+      "name": "S_GUILD_GROWTH_EXP_CHANGED",
+      "opcode": 356,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x730090 → string 'S_GUILD_HISTORY' @ 0xE244F8",
+      "name": "S_GUILD_HISTORY",
+      "opcode": 12,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x731461 → string 'S_GUILD_INFO' @ 0xE24FD8",
+      "name": "S_GUILD_INFO",
+      "opcode": 109,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7348DA → string 'S_GUILD_JOIN_APPILCANT_LIST' @ 0xE245B0",
+      "name": "S_GUILD_JOIN_APPILCANT_LIST",
+      "opcode": 338,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x734852 → string 'S_GUILD_LIST' @ 0xE25908",
+      "name": "S_GUILD_LIST",
+      "opcode": 336,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x731EE2 → string 'S_GUILD_MEMBER_INFO' @ 0xE24A88",
+      "name": "S_GUILD_MEMBER_INFO",
+      "opcode": 156,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x734C0A → string 'S_GUILD_OPENED_BUFF_TREE_INFO' @ 0xE25C08",
+      "name": "S_GUILD_OPENED_BUFF_TREE_INFO",
+      "opcode": 350,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x730B79 → string 'S_GUILD_OTHER_INFO' @ 0xE25210",
+      "name": "S_GUILD_OTHER_INFO",
+      "opcode": 62,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x730C24 → string 'S_GUILD_OTHER_MEMBER_INFO' @ 0xE24AA0",
+      "name": "S_GUILD_OTHER_MEMBER_INFO",
+      "opcode": 65,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x734D1A → string 'S_GUILD_TREE_ACTIVE_INFO' @ 0xE25BA0",
+      "name": "S_GUILD_TREE_ACTIVE_INFO",
+      "opcode": 354,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x734C4E → string 'S_GUILD_TREE_OPENED' @ 0xE25B58",
+      "name": "S_GUILD_TREE_OPENED",
+      "opcode": 351,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x72FE8F → string 'S_HIT_POINT' @ 0xE24570",
+      "name": "S_HIT_POINT",
+      "opcode": 3,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x72FF01 → string 'S_HIT_POINT_OTHER' @ 0xE24590",
+      "name": "S_HIT_POINT_OTHER",
+      "opcode": 5,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x735226 → string 'S_HOTSPOT' @ 0xE255F8",
+      "name": "S_HOTSPOT",
+      "opcode": 431,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x731B2A → string 'S_INSTANCE_DUNGEON_COOLTIMES' @ 0xE24838",
+      "name": "S_INSTANCE_DUNGEON_COOLTIMES",
+      "opcode": 140,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73169B → string 'S_INSTANT_DUNGEON_INFO' @ 0xE24EA8",
+      "name": "S_INSTANT_DUNGEON_INFO",
+      "opcode": 120,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73370E → string 'S_INVINCIBLE_TIME' @ 0xE25DF8",
+      "name": "S_INVINCIBLE_TIME",
+      "opcode": 254,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x730C96 → string 'S_INVISIBLE_LEVEL' @ 0xE251A8",
+      "name": "S_INVISIBLE_LEVEL",
+      "opcode": 67,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x735006 → string 'S_ITEM_CRUSH_EVENT' @ 0xE256E0",
+      "name": "S_ITEM_CRUSH_EVENT",
+      "opcode": 452,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73504A → string 'S_ITEM_CRUSH_RESULT' @ 0xE256F8",
+      "name": "S_ITEM_CRUSH_RESULT",
+      "opcode": 418,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x730BEB → string 'S_ITEM_LIST' @ 0xE24328",
+      "name": "S_ITEM_LIST",
+      "opcode": 64,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73519E → string 'S_ITEM_UPGRADE_EVENT' @ 0xE255C8",
+      "name": "S_ITEM_UPGRADE_EVENT",
+      "opcode": 429,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7351E2 → string 'S_ITEM_UPGRADE_RESULT' @ 0xE255E0",
+      "name": "S_ITEM_UPGRADE_RESULT",
+      "opcode": 430,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x730D7A → string 'S_KEY' @ 0xE25150",
+      "name": "S_KEY",
+      "opcode": 71,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x731428 → string 'S_KICK' @ 0xE24FCC",
+      "name": "S_KICK",
+      "opcode": 108,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x732982 → string 'S_L2AUTH_LOGIN_CHECK' @ 0xE24BC8",
+      "name": "S_L2AUTH_LOGIN_CHECK",
+      "opcode": 198,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73405A → string 'S_LOAD_ACHIEVEMENT' @ 0xE249C0",
+      "name": "S_LOAD_ACHIEVEMENT",
+      "opcode": 271,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7345B4 → string 'S_LOAD_CHANNEL_CHATTING_BLACKLIST' @ 0xE246C8",
+      "name": "S_LOAD_CHANNEL_CHATTING_BLACKLIST",
+      "opcode": null,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x730492 → string 'S_LOAD_CLIENT_SETTINGS' @ 0xE253E0",
+      "name": "S_LOAD_CLIENT_SETTINGS",
+      "opcode": 30,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x734412 → string 'S_LOAD_EQUIPMENT_CHANGE' @ 0xE24890",
+      "name": "S_LOAD_EQUIPMENT_CHANGE",
+      "opcode": 303,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x731714 → string 'S_LOAD_FINISHEDQUEST' @ 0xE24AC0",
+      "name": "S_LOAD_FINISHEDQUEST",
+      "opcode": 122,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x732102 → string 'S_LOAD_GATHERCOMBINE_COOLTIME' @ 0xE247E8",
+      "name": "S_LOAD_GATHERCOMBINE_COOLTIME",
+      "opcode": 164,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x734B82 → string 'S_LOAD_GUILD_ACHIEVEMENT' @ 0xE248A8",
+      "name": "S_LOAD_GUILD_ACHIEVEMENT",
+      "opcode": 348,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7303AE → string 'S_LOAD_INVENTORY' @ 0xE243C8",
+      "name": "S_LOAD_INVENTORY",
+      "opcode": 26,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73130B → string 'S_LOAD_ITEM_COOLTIME' @ 0xE24B10",
+      "name": "S_LOAD_ITEM_COOLTIME",
+      "opcode": 102,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x733136 → string 'S_LOAD_MACRO' @ 0xE24B40",
+      "name": "S_LOAD_MACRO",
+      "opcode": 231,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7343CE → string 'S_LOAD_PROMOTION' @ 0xE24978",
+      "name": "S_LOAD_PROMOTION",
+      "opcode": 265,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7326DA → string 'S_LOAD_PVP_ENV' @ 0xE24A00",
+      "name": "S_LOAD_PVP_ENV",
+      "opcode": 188,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73093F → string 'S_LOAD_SKILL_COOLTIME' @ 0xE24338",
+      "name": "S_LOAD_SKILL_COOLTIME",
+      "opcode": 51,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7321CE → string 'S_LOAD_WAREHOUSE' @ 0xE24A38",
+      "name": "S_LOAD_WAREHOUSE",
+      "opcode": 167,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x730D41 → string 'S_LOAD_WORKINGQUEST' @ 0xE24AD8",
+      "name": "S_LOAD_WORKINGQUEST",
+      "opcode": 70,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x72FFE5 → string 'S_LOGIN_CHECK' @ 0xE24548",
+      "name": "S_LOGIN_CHECK",
+      "opcode": 9,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x732B1A → string 'S_LOOT' @ 0xE24D78",
+      "name": "S_LOOT",
+      "opcode": 204,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x732B5E → string 'S_LOOT_ITEMLIST' @ 0xE24BF8",
+      "name": "S_LOOT_ITEMLIST",
+      "opcode": 205,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73317A → string 'S_MACRO_RESULT' @ 0xE26000",
+      "name": "S_MACRO_RESULT",
+      "opcode": 232,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x731FF2 → string 'S_MAIL' @ 0xE24A2C",
+      "name": "S_MAIL",
+      "opcode": 160,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x72FEC8 → string 'S_MANA_POINT' @ 0xE24580",
+      "name": "S_MANA_POINT",
+      "opcode": 4,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7316D4 → string 'S_MATCHMAKER_INFO' @ 0xE24EC0",
+      "name": "S_MATCHMAKER_INFO",
+      "opcode": 121,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73033C → string 'S_MESSAGE' @ 0xE25428",
+      "name": "S_MESSAGE",
+      "opcode": 24,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x730375 → string 'S_MESSAGE_CODE' @ 0xE25438",
+      "name": "S_MESSAGE_CODE",
+      "opcode": 25,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x732872 → string 'S_MOVEBACK' @ 0xE24E28",
+      "name": "S_MOVEBACK",
+      "opcode": 194,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x730A23 → string 'S_MOVE_NEW' @ 0xE254B8",
+      "name": "S_MOVE_NEW",
+      "opcode": 55,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x730A5C → string 'S_MOVE_OBJECT' @ 0xE254C8",
+      "name": "S_MOVE_OBJECT",
+      "opcode": 56,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x731790 → string 'S_NCGUARD' @ 0xE250E0",
+      "name": "S_NCGUARD",
+      "opcode": 124,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x732FE2 → string 'S_NOTIFY_BUDDY' @ 0xE26030",
+      "name": "S_NOTIFY_BUDDY",
+      "opcode": 225,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x735336 → string 'S_NOTIFY_FINISHED_EXP_REWARD' @ 0xE258D0",
+      "name": "S_NOTIFY_FINISHED_EXP_REWARD",
+      "opcode": 435,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7306CC → string 'S_NPC_CHANGED_TARGET' @ 0xE255B0",
+      "name": "S_NPC_CHANGED_TARGET",
+      "opcode": 40,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x730B40 → string 'S_NPC_HTML_MESSAGE' @ 0xE251F8",
+      "name": "S_NPC_HTML_MESSAGE",
+      "opcode": 60,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7339FA → string 'S_NPSHOP_GOODS_CHANGE' @ 0xE25D50",
+      "name": "S_NPSHOP_GOODS_CHANGE",
+      "opcode": 267,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7339B6 → string 'S_NPSHOP_GOODS_COUNT' @ 0xE25D38",
+      "name": "S_NPSHOP_GOODS_COUNT",
+      "opcode": 266,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x731143 → string 'S_PARTY_INFO' @ 0xE25308",
+      "name": "S_PARTY_INFO",
+      "opcode": 89,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x732146 → string 'S_PARTY_MATCH' @ 0xE24760",
+      "name": "S_PARTY_MATCH",
+      "opcode": 165,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x731184 → string 'S_PARTY_MEMBER_INFO' @ 0xE25318",
+      "name": "S_PARTY_MEMBER_INFO",
+      "opcode": null,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x731C3A → string 'S_PERSONAL_SHOP' @ 0xE25078",
+      "name": "S_PERSONAL_SHOP",
+      "opcode": 144,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x733356 → string 'S_PETITION_STATUS' @ 0xE261F8",
+      "name": "S_PETITION_STATUS",
+      "opcode": 239,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73180C → string 'S_PING' @ 0xE250EC",
+      "name": "S_PING",
+      "opcode": 127,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x731BF6 → string 'S_PLACEABLE_BINDSTONE_INFO' @ 0xE25058",
+      "name": "S_PLACEABLE_BINDSTONE_INFO",
+      "opcode": 143,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73137D → string 'S_PLAY_CUTSCENE' @ 0xE25270",
+      "name": "S_PLAY_CUTSCENE",
+      "opcode": 104,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7324FE → string 'S_PLAY_MODE' @ 0xE24C08",
+      "name": "S_PLAY_MODE",
+      "opcode": 181,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x732762 → string 'S_POLL_CONTENTS' @ 0xE24E88",
+      "name": "S_POLL_CONTENTS",
+      "opcode": 190,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x730ACE → string 'S_POLYMORPH' @ 0xE251E8",
+      "name": "S_POLYMORPH",
+      "opcode": 58,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73409E → string 'S_PROGRESS_ACHIEVEMENT' @ 0xE24900",
+      "name": "S_PROGRESS_ACHIEVEMENT",
+      "opcode": 272,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x734BC6 → string 'S_PROGRESS_GUILD_ACHIEVEMENT' @ 0xE248C8",
+      "name": "S_PROGRESS_GUILD_ACHIEVEMENT",
+      "opcode": 349,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73559A → string 'S_PROTOCOL_MAX' @ 0xE257E8",
+      "name": "S_PROTOCOL_MAX",
+      "opcode": 456,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x730102 → string 'S_PUT_NPC' @ 0xE24520",
+      "name": "S_PUT_NPC",
+      "opcode": 14,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7301AD → string 'S_PUT_OBJECT' @ 0xE244B8",
+      "name": "S_PUT_OBJECT",
+      "opcode": 17,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x730504 → string 'S_PUT_USER' @ 0xE25408",
+      "name": "S_PUT_USER",
+      "opcode": 32,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7301E6 → string 'S_PUT_VEHICLE' @ 0xE244C8",
+      "name": "S_PUT_VEHICLE",
+      "opcode": 18,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7312D2 → string 'S_QUERY_NUMBER' @ 0xE25250",
+      "name": "S_QUERY_NUMBER",
+      "opcode": 101,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x731752 → string 'S_QUEST' @ 0xE24ED8",
+      "name": "S_QUEST",
+      "opcode": 123,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73526A → string 'S_RACECHANGE_RESULT' @ 0xE25608",
+      "name": "S_RACECHANGE_RESULT",
+      "opcode": 432,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7352AE → string 'S_RACECHANGE_SIMPLE_USERDATA' @ 0xE25890",
+      "name": "S_RACECHANGE_SIMPLE_USERDATA",
+      "opcode": 433,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x733BD6 → string 'S_RANKING_BADGE' @ 0xE25F70",
+      "name": "S_RANKING_BADGE",
+      "opcode": 312,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x733C5E → string 'S_RANKING_BADGE_LIST' @ 0xE246F0",
+      "name": "S_RANKING_BADGE_LIST",
+      "opcode": 314,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x733C1A → string 'S_RANKING_BADGE_OTHER' @ 0xE25F80",
+      "name": "S_RANKING_BADGE_OTHER",
+      "opcode": 313,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x733B92 → string 'S_RANK_INFO' @ 0xE25D08",
+      "name": "S_RANK_INFO",
+      "opcode": 305,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x733B4E → string 'S_RANK_LIST' @ 0xE24990",
+      "name": "S_RANK_LIST",
+      "opcode": 304,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x733F8E → string 'S_READY_ENTER_WORLD' @ 0xE25EC0",
+      "name": "S_READY_ENTER_WORLD",
+      "opcode": 285,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x730CCF → string 'S_RECALLED_BY_OTHER' @ 0xE251C0",
+      "name": "S_RECALLED_BY_OTHER",
+      "opcode": 68,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x732BA2 → string 'S_RECIPE_LIST' @ 0xE24B70",
+      "name": "S_RECIPE_LIST",
+      "opcode": 206,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x733752 → string 'S_RECONNECT_KEY' @ 0xE25E10",
+      "name": "S_RECONNECT_KEY",
+      "opcode": 255,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x732696 → string 'S_RECONNECT_OTHER_SERVER' @ 0xE24E50",
+      "name": "S_RECONNECT_OTHER_SERVER",
+      "opcode": 187,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7346BA → string 'S_REMOVE_CHANNEL_CHATTING_BLACKLIST' @ 0xE259A0",
+      "name": "S_REMOVE_CHANNEL_CHATTING_BLACKLIST",
+      "opcode": 301,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x730420 → string 'S_REMOVE_INVENTORY' @ 0xE25448",
+      "name": "S_REMOVE_INVENTORY",
+      "opcode": 28,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7302CA → string 'S_REMOVE_OBJECT' @ 0xE25498",
+      "name": "S_REMOVE_OBJECT",
+      "opcode": 22,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x731E16 → string 'S_REMOVE_PET' @ 0xE25010",
+      "name": "S_REMOVE_PET",
+      "opcode": 153,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x733422 → string 'S_REMOVE_RECIPE' @ 0xE26190",
+      "name": "S_REMOVE_RECIPE",
+      "opcode": 242,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x735402 → string 'S_REMOVE_SKILL_SKIN' @ 0xE25818",
+      "name": "S_REMOVE_SKILL_SKIN",
+      "opcode": 443,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x732256 → string 'S_REMOVE_WAREHOUSE' @ 0xE24CE0",
+      "name": "S_REMOVE_WAREHOUSE",
+      "opcode": 169,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x730E5E → string 'S_REMOVE_XCHG' @ 0xE25110",
+      "name": "S_REMOVE_XCHG",
+      "opcode": 75,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7338A6 → string 'S_REPLY_NP_AUTH_TOKEN' @ 0xE25DA8",
+      "name": "S_REPLY_NP_AUTH_TOKEN",
+      "opcode": 264,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x733862 → string 'S_REPLY_NP_CONSUME_TOKEN_RESULT' @ 0xE25D88",
+      "name": "S_REPLY_NP_CONSUME_TOKEN_RESULT",
+      "opcode": 263,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73381E → string 'S_REPLY_NP_LOGIN_GAMESVR' @ 0xE25D68",
+      "name": "S_REPLY_NP_LOGIN_GAMESVR",
+      "opcode": 262,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x730258 → string 'S_REQUEST_TELEPORT' @ 0xE25478",
+      "name": "S_REQUEST_TELEPORT",
+      "opcode": 20,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x730DB3 → string 'S_RESET_SKILL_COOLING_TIME' @ 0xE25158",
+      "name": "S_RESET_SKILL_COOLING_TIME",
+      "opcode": 72,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7345EE → string 'S_RESPONSE_CHANNEL_CHATTING_TELLER' @ 0xE25A28",
+      "name": "S_RESPONSE_CHANNEL_CHATTING_TELLER",
+      "opcode": 298,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x733A3E → string 'S_RESPONSE_NPSHOP_GOODS_LIST' @ 0xE249A0",
+      "name": "S_RESPONSE_NPSHOP_GOODS_LIST",
+      "opcode": 268,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x733A82 → string 'S_RESPONSE_NPSHOP_GOODS_RECV' @ 0xE25CA0",
+      "name": "S_RESPONSE_NPSHOP_GOODS_RECV",
+      "opcode": 269,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x732A92 → string 'S_RESTORE_CHARACTER' @ 0xE24D50",
+      "name": "S_RESTORE_CHARACTER",
+      "opcode": 202,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x734016 → string 'S_RESULT_PASSPORT' @ 0xE25EF0",
+      "name": "S_RESULT_PASSPORT",
+      "opcode": 307,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x733FD2 → string 'S_RESULT_PASSPORT_FIRST' @ 0xE25ED8",
+      "name": "S_RESULT_PASSPORT_FIRST",
+      "opcode": 306,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73282E → string 'S_RESURRECT_BY_OTHER' @ 0xE24E10",
+      "name": "S_RESURRECT_BY_OTHER",
+      "opcode": 193,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7327EA → string 'S_RESURRECT_INFO' @ 0xE24DF8",
+      "name": "S_RESURRECT_INFO",
+      "opcode": 192,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x733246 → string 'S_RESURRECT_LOC_INFO' @ 0xE26250",
+      "name": "S_RESURRECT_LOC_INFO",
+      "opcode": 235,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73537A → string 'S_RES_EXP_REWARD_RESULT' @ 0xE258F0",
+      "name": "S_RES_EXP_REWARD_RESULT",
+      "opcode": 436,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7341F2 → string 'S_REWARD_ACHIEVEMENT_EVENT_RESULT' @ 0xE25E50",
+      "name": "S_REWARD_ACHIEVEMENT_EVENT_RESULT",
+      "opcode": 277,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7340E2 → string 'S_REWARD_ACHIEVEMENT_RESULT' @ 0xE25E30",
+      "name": "S_REWARD_ACHIEVEMENT_RESULT",
+      "opcode": 273,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7328B6 → string 'S_ROUTEMAP_INFO' @ 0xE24BB8",
+      "name": "S_ROUTEMAP_INFO",
+      "opcode": 195,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x731A1A → string 'S_SA_ACCOUNT_ITEM_NOTI' @ 0xE250B0",
+      "name": "S_SA_ACCOUNT_ITEM_NOTI",
+      "opcode": 136,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x732CB2 → string 'S_SEARCH_USER_RESULT' @ 0xE260D8",
+      "name": "S_SEARCH_USER_RESULT",
+      "opcode": 210,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x730FED → string 'S_SERIAL_KILLER_LIST' @ 0xE247D0",
+      "name": "S_SERIAL_KILLER_LIST",
+      "opcode": 83,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x733F4A → string 'S_SERVER_ENV' @ 0xE25EB0",
+      "name": "S_SERVER_ENV",
+      "opcode": 270,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x731D4A → string 'S_SHOPAGENT2' @ 0xE24780",
+      "name": "S_SHOPAGENT2",
+      "opcode": 148,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7322DE → string 'S_SHOP_CATEGORY_INFO' @ 0xE24858",
+      "name": "S_SHOP_CATEGORY_INFO",
+      "opcode": 171,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x732366 → string 'S_SHOP_GOODS_INFO' @ 0xE247B8",
+      "name": "S_SHOP_GOODS_INFO",
+      "opcode": 173,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x732322 → string 'S_SHOP_GOODS_LIST' @ 0xE247A0",
+      "name": "S_SHOP_GOODS_LIST",
+      "opcode": 172,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x731F6A → string 'S_SHOP_POINT_INFO' @ 0xE24D20",
+      "name": "S_SHOP_POINT_INFO",
+      "opcode": 158,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73184A → string 'S_SHOP_RESULT' @ 0xE250F8",
+      "name": "S_SHOP_RESULT",
+      "opcode": 128,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73194E → string 'S_SHOP_SELL_LIST' @ 0xE24310",
+      "name": "S_SHOP_SELL_LIST",
+      "opcode": 133,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73293E → string 'S_SHOW_NPC_MOTION' @ 0xE24DA0",
+      "name": "S_SHOW_NPC_MOTION",
+      "opcode": 197,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7330F2 → string 'S_SIGN_CLIENT' @ 0xE25FF0",
+      "name": "S_SIGN_CLIENT",
+      "opcode": 230,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x732BE6 → string 'S_SKILL_ACTIVATED' @ 0xE24D80",
+      "name": "S_SKILL_ACTIVATED",
+      "opcode": 207,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73073E → string 'S_SKILL_CANCELED' @ 0xE25548",
+      "name": "S_SKILL_CANCELED",
+      "opcode": 42,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x730B07 → string 'S_SKILL_OTHER' @ 0xE24378",
+      "name": "S_SKILL_OTHER",
+      "opcode": 59,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x732E06 → string 'S_SKILL_PENALTY_STATUS' @ 0xE26080",
+      "name": "S_SKILL_PENALTY_STATUS",
+      "opcode": 215,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x732E4A → string 'S_SKILL_PENALTY_STATUS_OTHER' @ 0xE26098",
+      "name": "S_SKILL_PENALTY_STATUS_OTHER",
+      "opcode": 216,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x730777 → string 'S_SKILL_SUCCEDED' @ 0xE243F0",
+      "name": "S_SKILL_SUCCEDED",
+      "opcode": 43,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7315F0 → string 'S_SNDC_CHECK_MESSAGE' @ 0xE24F00",
+      "name": "S_SNDC_CHECK_MESSAGE",
+      "opcode": 117,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7344DE → string 'S_SPAM_FILTER_FLAG' @ 0xE259F0",
+      "name": "S_SPAM_FILTER_FLAG",
+      "opcode": 294,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73508E → string 'S_SPECIAL_COMBINE_EVENT' @ 0xE25620",
+      "name": "S_SPECIAL_COMBINE_EVENT",
+      "opcode": 419,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x735116 → string 'S_SPECIAL_COMBINE_RECIPE_INFO' @ 0xE25658",
+      "name": "S_SPECIAL_COMBINE_RECIPE_INFO",
+      "opcode": 427,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7350D2 → string 'S_SPECIAL_COMBINE_RESULT' @ 0xE25638",
+      "name": "S_SPECIAL_COMBINE_RESULT",
+      "opcode": 420,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x72FE1D → string 'S_STATUS' @ 0xE24430",
+      "name": "S_STATUS",
+      "opcode": 1,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x72FE56 → string 'S_STATUS_OTHER' @ 0xE24440",
+      "name": "S_STATUS_OTHER",
+      "opcode": 2,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7336CA → string 'S_STORE_SALE_INFO' @ 0xE24350",
+      "name": "S_STORE_SALE_INFO",
+      "opcode": 253,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x730693 → string 'S_SYNC_TIME' @ 0xE255A0",
+      "name": "S_SYNC_TIME",
+      "opcode": 39,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7335FE → string 'S_TACTICS_SIGN' @ 0xE24B60",
+      "name": "S_TACTICS_SIGN",
+      "opcode": 249,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7354CE → string 'S_TARGETLOCK_INFO' @ 0xE25878",
+      "name": "S_TARGETLOCK_INFO",
+      "opcode": 447,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x730705 → string 'S_TARGET_INFO' @ 0xE25538",
+      "name": "S_TARGET_INFO",
+      "opcode": 41,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x733686 → string 'S_TAX_INFO' @ 0xE25DE8",
+      "name": "S_TAX_INFO",
+      "opcode": 252,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73065A → string 'S_TIME' @ 0xE25594",
+      "name": "S_TIME",
+      "opcode": 38,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7323AA → string 'S_TITLE' @ 0xE249E8",
+      "name": "S_TITLE",
+      "opcode": 175,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x731344 → string 'S_TODAY_WORDS' @ 0xE25260",
+      "name": "S_TODAY_WORDS",
+      "opcode": 103,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x730822 → string 'S_TOGGLE_SKILL_ON_OFF' @ 0xE25570",
+      "name": "S_TOGGLE_SKILL_ON_OFF",
+      "opcode": 46,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x731D8E → string 'S_TRADE_IN' @ 0xE24740",
+      "name": "S_TRADE_IN",
+      "opcode": 150,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7341AE → string 'S_UPDATE_ACHIEVEMENT_EVENT' @ 0xE24958",
+      "name": "S_UPDATE_ACHIEVEMENT_EVENT",
+      "opcode": 276,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7317CE → string 'S_UPDATE_ZONE_QUEST' @ 0xE24A50",
+      "name": "S_UPDATE_ZONE_QUEST",
+      "opcode": 126,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x734896 → string 'S_USER_APPLY_JOIN_GUILD_INFO' @ 0xE25918",
+      "name": "S_USER_APPLY_JOIN_GUILD_INFO",
+      "opcode": 337,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x734456 → string 'S_USER_BIND_STONE_INFO' @ 0xE25AC8",
+      "name": "S_USER_BIND_STONE_INFO",
+      "opcode": 326,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x730F7B → string 'S_USER_CHANGED_TARGET' @ 0xE25330",
+      "name": "S_USER_CHANGED_TARGET",
+      "opcode": 80,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73438A → string 'S_USER_CLASSIC_WARDROBE_DATA_UPDATED' @ 0xE25AA0",
+      "name": "S_USER_CLASSIC_WARDROBE_DATA_UPDATED",
+      "opcode": 292,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x734346 → string 'S_USER_CLASSIC_WARDROBE_INFO_UPDATED' @ 0xE25A78",
+      "name": "S_USER_CLASSIC_WARDROBE_INFO_UPDATED",
+      "opcode": 291,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x734302 → string 'S_USER_CLASSIC_WARDROBE_LOAD' @ 0xE24870",
+      "name": "S_USER_CLASSIC_WARDROBE_LOAD",
+      "opcode": 290,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x734CD6 → string 'S_USER_GUILD_BUFF_INFO' @ 0xE25B88",
+      "name": "S_USER_GUILD_BUFF_INFO",
+      "opcode": 353,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x734DE6 → string 'S_USER_GUILD_COIN' @ 0xE25B28",
+      "name": "S_USER_GUILD_COIN",
+      "opcode": 357,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7349EA → string 'S_USER_GUILD_CONTRIBUTION' @ 0xE25C50",
+      "name": "S_USER_GUILD_CONTRIBUTION",
+      "opcode": 342,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x734A72 → string 'S_USER_GUILD_DONATION' @ 0xE25C88",
+      "name": "S_USER_GUILD_DONATION",
+      "opcode": 344,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x734AB6 → string 'S_USER_GUILD_DONATION_LIST' @ 0xE25BC0",
+      "name": "S_USER_GUILD_DONATION_LIST",
+      "opcode": 345,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73218A → string 'S_USER_SELL_HISTORY_LIST' @ 0xE242F0",
+      "name": "S_USER_SELL_HISTORY_LIST",
+      "opcode": 166,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x734742 → string 'S_USER_STORY_BOOK_FINISHED_LIST_LOAD' @ 0xE245D0",
+      "name": "S_USER_STORY_BOOK_FINISHED_LIST_LOAD",
+      "opcode": 332,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x734786 → string 'S_USER_STORY_BOOK_REGISTERED_ITEM_LIST_LOAD' @ 0xE245F8",
+      "name": "S_USER_STORY_BOOK_REGISTERED_ITEM_LIST_LOAD",
+      "opcode": 333,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73480E → string 'S_USER_STORY_BOOK_RESET' @ 0xE259D8",
+      "name": "S_USER_STORY_BOOK_RESET",
+      "opcode": 335,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7347CA → string 'S_USER_STORY_BOOK_UPDATE_RESULT' @ 0xE24628",
+      "name": "S_USER_STORY_BOOK_UPDATE_RESULT",
+      "opcode": 334,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x732542 → string 'S_USE_ITEM' @ 0xE249F0",
+      "name": "S_USE_ITEM",
+      "opcode": 182,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73053D → string 'S_USE_SKILL' @ 0xE25390",
+      "name": "S_USE_SKILL",
+      "opcode": 33,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x731C7E → string 'S_VENDOR' @ 0xE24A20",
+      "name": "S_VENDOR",
+      "opcode": 145,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x72FDAB → string 'S_VERSION_CHECK' @ 0xE243B8",
+      "name": "S_VERSION_CHECK",
+      "opcode": 0,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73306A → string 'S_VIRTUAL_AUTH' @ 0xE25FC8",
+      "name": "S_VIRTUAL_AUTH",
+      "opcode": 228,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x730303 → string 'S_WAIT_LIST' @ 0xE25418",
+      "name": "S_WAIT_LIST",
+      "opcode": 23,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x731662 → string 'S_WANTED_LOGIN' @ 0xE24E98",
+      "name": "S_WANTED_LOGIN",
+      "opcode": 119,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x730C5D → string 'S_WEATHER' @ 0xE25198",
+      "name": "S_WEATHER",
+      "opcode": 66,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x733796 → string 'S_WEB_NOTI' @ 0xE25E20",
+      "name": "S_WEB_NOTI",
+      "opcode": 256,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7305E8 → string 'S_WIELD' @ 0xE253C0",
+      "name": "S_WIELD",
+      "opcode": 36,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73207A → string 'S_WIND_PATH_RESULT' @ 0xE24CB0",
+      "name": "S_WIND_PATH_RESULT",
+      "opcode": 162,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x7320BE → string 'S_WIND_STATE_INFO' @ 0xE24CC8",
+      "name": "S_WIND_STATE_INFO",
+      "opcode": 163,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73013B → string 'S_WORLD' @ 0xE244A0",
+      "name": "S_WORLD",
+      "opcode": 15,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x73328A → string 'S_WORLD_INFO' @ 0xE26268",
+      "name": "S_WORLD_INFO",
+      "opcode": 236,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x731AE6 → string 'S_WORLD_SCENE_STATUS' @ 0xE250C8",
+      "name": "S_WORLD_SCENE_STATUS",
+      "opcode": 139,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x730E97 → string 'S_XCHG_GOLD' @ 0xE25120",
+      "name": "S_XCHG_GOLD",
+      "opcode": 76,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x730ED0 → string 'S_XCHG_RESULT' @ 0xE25130",
+      "name": "S_XCHG_RESULT",
+      "opcode": 77,
+      "source": "Native PE64 Scanner"
+    },
+    {
+      "direction": "S->C",
+      "evidence": "RIP-relative LEA em RVA 0x730DEC → string 'S_XCHG_START' @ 0xE25178",
+      "name": "S_XCHG_START",
+      "opcode": 73,
+      "source": "Native PE64 Scanner"
+    }
+  ],
+  "packed_limitation": "Binário 'Game.dll' está protegido/empacotado em disco (Seção PE com nome anômalo/ofuscado: '   ' (entropia 4.83); Seção PE com nome anômalo/ofuscado: 'vdzakmlo' (entropia 5.54); Seção PE com nome anômalo/ofuscado: 'ixwinryb' (entropia 5.14); Seção padrão '.text' ausente (indício de packer/protetor); Tabela de imports extremamente reduzida (128 bytes) para binário de 31753496 bytes (IAT possivelmente protegida)). Ghidra Headless foi pulado automaticamente para evitar resultados incompletos; forneça um dump desempacotado ou utilize correlação PCAP/CSV/Java AST.",
+  "packet_flows": [],
+  "pe": {
+    "architecture": "x86_64",
+    "entry_point_rva": 31744000,
+    "export_dir_rva": 31163432,
+    "file_entropy": 5.091,
+    "image_base": 6442450944,
+    "import_dir_rva": 24531052,
+    "is_pe64": true,
+    "machine": 34404,
+    "packed_or_protected": true,
+    "protection_reasons": [
+      "Seção PE com nome anômalo/ofuscado: '   ' (entropia 4.83)",
+      "Seção PE com nome anômalo/ofuscado: 'vdzakmlo' (entropia 5.54)",
+      "Seção PE com nome anômalo/ofuscado: 'ixwinryb' (entropia 5.14)",
+      "Seção padrão '.text' ausente (indício de packer/protetor)",
+      "Tabela de imports extremamente reduzida (128 bytes) para binário de 31753496 bytes (IAT possivelmente protegida)"
+    ],
+    "sections": [
+      {
+        "entropy": 4.8298,
+        "name": "   ",
+        "raw_offset": 4096,
+        "raw_size": 24518656,
+        "virtual_address": 4096,
+        "virtual_size": 24518656
+      },
+      {
+        "entropy": 4.4301,
+        "name": ".rsrc",
+        "raw_offset": 24522752,
+        "raw_size": 4608,
+        "virtual_address": 24522752,
+        "virtual_size": 4320
+      },
+      {
+        "entropy": 1.2149,
+        "name": ".idata  ",
+        "raw_offset": 24527360,
+        "raw_size": 512,
+        "virtual_address": 24530944,
+        "virtual_size": 4096
+      },
+      {
+        "entropy": 5.5414,
+        "name": "vdzakmlo",
+        "raw_offset": 24527872,
+        "raw_size": 6628864,
+        "virtual_address": 24535040,
+        "virtual_size": 6631424
+      },
+      {
+        "entropy": 5.1365,
+        "name": "ixwinryb",
+        "raw_offset": 31156736,
+        "raw_size": 512,
+        "virtual_address": 31166464,
+        "virtual_size": 4096
+      },
+      {
+        "entropy": 6.5706,
+        "name": ".pdata",
+        "raw_offset": 31157248,
+        "raw_size": 571904,
+        "virtual_address": 31170560,
+        "virtual_size": 573440
+      },
+      {
+        "entropy": 3.6906,
+        "name": ".taggant",
+        "raw_offset": 31729152,
+        "raw_size": 8704,
+        "virtual_address": 31744000,
+        "virtual_size": 12288
+      }
+    ],
+    "security_dir_rva": 31737856,
+    "timestamp": 1791903905,
+    "tls_dir_rva": 31163320
+  },
+  "report_markdown_path": "D:\\AION CLASSIC 5.0 - EMULADOR\\Ferramentas e Documentos\\Aion Emulator Generator - Lost Academy Group\\Produto Compilado\\runtime\\analyses\\reverse_engineering\\re_Game_dll_26dc343465.md",
+  "session_id": "re-7545088696214bd2b150b3bc594ae13b",
+  "strings": [],
+  "structs": [],
+  "symbols": [],
+  "total_functions": 0,
+  "total_strings": 603,
+  "total_symbols": 0,
+  "warnings": [
+    "Binário 'Game.dll' apresenta indícios de proteção/empacotamento: Seção PE com nome anômalo/ofuscado: '   ' (entropia 4.83); Seção PE com nome anômalo/ofuscado: 'vdzakmlo' (entropia 5.54); Seção PE com nome anômalo/ofuscado: 'ixwinryb' (entropia 5.14); Seção padrão '.text' ausente (indício de packer/protetor); Tabela de imports extremamente reduzida (128 bytes) para binário de 31753496 bytes (IAT possivelmente protegida)",
+    "Para extração completa de funções e opcodes internos, recomenda-se fornecer também um dump desempacotado ou tabela de opcodes no perfil."
+  ],
+  "xrefs": []
+}

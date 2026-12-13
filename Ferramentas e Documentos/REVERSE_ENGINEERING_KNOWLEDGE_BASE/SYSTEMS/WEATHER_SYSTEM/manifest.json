@@ -1,0 +1,63 @@
+{
+  "client_package": "Sounds/weather/weather.pak",
+  "client_package_members_reported": 19,
+  "knowledge_state": "FILES_IDENTIFIED_ANALYSIS_MISSING",
+  "limitations": [
+    "Não foi recuperada extração REA dos membros de Sounds/weather/weather.pak.",
+    "O snapshot antigo não traz XML nominal de Oriel, Poeta ou Inggison nem hashes de membros.",
+    "XMLs de configuração do servidor foram localizados/hashados, sem declarar análise comportamental."
+  ],
+  "schema_version": 1,
+  "source_xml_files": [
+    {
+      "path": "Código Fonte - Emulador/game-server-remake/data/static_data/weather_table.xml",
+      "sha256": "8eb203aea0db8680d962ad889debb66cbcb442730451e7ef002f2549d6206ea3",
+      "size_bytes": 9225,
+      "status": "FILE_IDENTIFIED_NOT_REA_ANALYZED"
+    },
+    {
+      "path": "Código Fonte - Emulador/game-server-remake/data/static_data/zones/zones_weather.xml",
+      "sha256": "b099df6c2e1f96b50baac0e53aad6c66fbce88c6ecb78460811c45ac68683379",
+      "size_bytes": 54643,
+      "status": "FILE_IDENTIFIED_NOT_REA_ANALYZED"
+    },
+    {
+      "path": "Código Fonte - Emulador/game-server-gameforge/data/static_data/weather_table.xml",
+      "sha256": "8eb203aea0db8680d962ad889debb66cbcb442730451e7ef002f2549d6206ea3",
+      "size_bytes": 9225,
+      "status": "FILE_IDENTIFIED_NOT_REA_ANALYZED"
+    },
+    {
+      "path": "Código Fonte - Emulador/game-server-gameforge/data/static_data/zones/zones_weather.xml",
+      "sha256": "b099df6c2e1f96b50baac0e53aad6c66fbce88c6ecb78460811c45ac68683379",
+      "size_bytes": 54643,
+      "status": "FILE_IDENTIFIED_NOT_REA_ANALYZED"
+    },
+    {
+      "path": "Emulador - Produto Final/GameServer-Remake/data/static_data/weather_table.xml",
+      "sha256": "76327dd4096f73859435c664d528ac4bba48a6e6865820234844b6c65440be52",
+      "size_bytes": 9386,
+      "status": "FILE_IDENTIFIED_NOT_REA_ANALYZED"
+    },
+    {
+      "path": "Emulador - Produto Final/GameServer-Remake/data/static_data/zones/zones_weather.xml",
+      "sha256": "826ce155311d7132f58d01dc1b8aec966f210f34269d533d6510ff5e1d14c160",
+      "size_bytes": 55784,
+      "status": "FILE_IDENTIFIED_NOT_REA_ANALYZED"
+    },
+    {
+      "path": "Emulador - Produto Final/GameServer-GameForge/data/static_data/weather_table.xml",
+      "sha256": "76327dd4096f73859435c664d528ac4bba48a6e6865820234844b6c65440be52",
+      "size_bytes": 9386,
+      "status": "FILE_IDENTIFIED_NOT_REA_ANALYZED"
+    },
+    {
+      "path": "Emulador - Produto Final/GameServer-GameForge/data/static_data/zones/zones_weather.xml",
+      "sha256": "826ce155311d7132f58d01dc1b8aec966f210f34269d533d6510ff5e1d14c160",
+      "size_bytes": 55784,
+      "status": "FILE_IDENTIFIED_NOT_REA_ANALYZED"
+    }
+  ],
+  "state": "PENDING",
+  "system": "WEATHER_SYSTEM"
+}

@@ -1,0 +1,1231 @@
+{
+  "count": 245,
+  "items": [
+    {
+      "address": "18012d338",
+      "protocol_relevant": false,
+      "value": "SetBit resize failed"
+    },
+    {
+      "address": "18012d350",
+      "protocol_relevant": false,
+      "value": "CStream::Debug (%zu/%zu/%zu %c)%s\n"
+    },
+    {
+      "address": "18012d378",
+      "protocol_relevant": false,
+      "value": "CStream:WriteNumberinBits"
+    },
+    {
+      "address": "18012d398",
+      "protocol_relevant": false,
+      "value": "CStream:ReadNumberinBits int %d>32"
+    },
+    {
+      "address": "18012d3c1",
+      "protocol_relevant": false,
+      "value": "%s: (%.50s @ %.1f,%.1f,%.1f) Validation Error: %s is invalid"
+    },
+    {
+      "address": "18012d411",
+      "protocol_relevant": false,
+      "value": "%s: (%.50s @ %.1f,%.1f,%.1f) Validation Error: %s is invalid or unnormalized"
+    },
+    {
+      "address": "18012d460",
+      "protocol_relevant": false,
+      "value": "pivot"
+    },
+    {
+      "address": "18012d481",
+      "protocol_relevant": false,
+      "value": "%s: (%.50s @ %.1f,%.1f,%.1f) Validation Error: %s is invalid or out of range"
+    },
+    {
+      "address": "18012d4d0",
+      "protocol_relevant": false,
+      "value": "impulse"
+    },
+    {
+      "address": "18012d4d8",
+      "protocol_relevant": false,
+      "value": "momentum"
+    },
+    {
+      "address": "18012d4e4",
+      "protocol_relevant": false,
+      "value": "point"
+    },
+    {
+      "address": "18012d4ec",
+      "protocol_relevant": false,
+      "value": "ipart"
+    },
+    {
+      "address": "18012dd28",
+      "protocol_relevant": false,
+      "value": "CArticulatedEntity:SetParams(params_joint)"
+    },
+    {
+      "address": "18012dd58",
+      "protocol_relevant": false,
+      "value": "CArticulatedEntity:Action(action_impulse)"
+    },
+    {
+      "address": "18012dd88",
+      "protocol_relevant": false,
+      "value": "CArticulatedEntity::Step"
+    },
+    {
+      "address": "18012df10",
+      "protocol_relevant": false,
+      "value": "FX_Trail_Front"
+    },
+    {
+      "address": "18012df20",
+      "protocol_relevant": false,
+      "value": "FX_Trail_End"
+    },
+    {
+      "address": "18012df50",
+      "protocol_relevant": false,
+      "value": "Joint16"
+    },
+    {
+      "address": "18012df60",
+      "protocol_relevant": false,
+      "value": "Joint14"
+    },
+    {
+      "address": "18012df70",
+      "protocol_relevant": false,
+      "value": "Joint12"
+    },
+    {
+      "address": "18012df80",
+      "protocol_relevant": false,
+      "value": "Joint10"
+    },
+    {
+      "address": "18012dfd0",
+      "protocol_relevant": false,
+      "value": "CStream:ReadNumberinBits ulong %d>32"
+    },
+    {
+      "address": "18012dff8",
+      "protocol_relevant": false,
+      "value": "heightPivot"
+    },
+    {
+      "address": "18012e008",
+      "protocol_relevant": false,
+      "value": "heightEye"
+    },
+    {
+      "address": "18012e018",
+      "protocol_relevant": false,
+      "value": "sizeCollider"
+    },
+    {
+      "address": "18012e508",
+      "protocol_relevant": false,
+      "value": "CLivingEntity:SetParams(player_dimensions)"
+    },
+    {
+      "address": "18012e538",
+      "protocol_relevant": false,
+      "value": "CLivingEntity:Action(action_move)"
+    },
+    {
+      "address": "18012e560",
+      "protocol_relevant": false,
+      "value": "CLivingEntity:Action(action_impulse)"
+    },
+    {
+      "address": "18012e588",
+      "protocol_relevant": false,
+      "value": "CLivingEntity::StartStep"
+    },
+    {
+      "address": "18012e5a8",
+      "protocol_relevant": false,
+      "value": "CLivingEntity::Step"
+    },
+    {
+      "address": "18012e718",
+      "protocol_relevant": false,
+      "value": "thickness"
+    },
+    {
+      "address": "18012e728",
+      "protocol_relevant": false,
+      "value": "heading"
+    },
+    {
+      "address": "18012e730",
+      "protocol_relevant": false,
+      "value": "normal"
+    },
+    {
+      "address": "18012e8e0",
+      "protocol_relevant": false,
+      "value": "CParticleEntity:SetParams(pe_params_particle)"
+    },
+    {
+      "address": "18012e910",
+      "protocol_relevant": false,
+      "value": "CParticleEntity::Step"
+    },
+    {
+      "address": "18012e968",
+      "protocol_relevant": false,
+      "value": "CStream:CStream()"
+    },
+    {
+      "address": "18012e980",
+      "protocol_relevant": false,
+      "value": "(perhaps non-uniform scaling was used?)"
+    },
+    {
+      "address": "18012e9b1",
+      "protocol_relevant": false,
+      "value": "%s: (%.50s @ %.1f,%.1f,%.1f) Validation Error: %s is invalid or unnormalized %s"
+    },
+    {
+      "address": "18012ea08",
+      "protocol_relevant": false,
+      "value": " pos: %.1f,%.1f,%.1f"
+    },
+    {
+      "address": "18012ea20",
+      "protocol_relevant": false,
+      "value": "scale"
+    },
+    {
+      "address": "18012ea28",
+      "protocol_relevant": false,
+      "value": "BBox[0]"
+    },
+    {
+      "address": "18012ea30",
+      "protocol_relevant": false,
+      "value": "BBox[1]"
+    },
+    {
+      "address": "18012ea38",
+      "protocol_relevant": false,
+      "value": "density"
+    },
+    {
+      "address": "18012ed70",
+      "protocol_relevant": false,
+      "value": "CPhysicalEntity:SetParams(pe_params_pos)"
+    },
+    {
+      "address": "18012eda0",
+      "protocol_relevant": false,
+      "value": "CPhysicalEntity::SetParams(pe_params_bbox)"
+    },
+    {
+      "address": "18012edd0",
+      "protocol_relevant": false,
+      "value": "CPhysicalEntity:SetParams(pe_params_part)"
+    },
+    {
+      "address": "18012ee00",
+      "protocol_relevant": false,
+      "value": "CPhysicalEntity:AddGeometry"
+    },
+    {
+      "address": "18012ee41",
+      "protocol_relevant": false,
+      "value": "Error: physical entity on-demand creation failed (type: %d, id: %d)"
+    },
+    {
+      "address": "18012f460",
+      "protocol_relevant": false,
+      "value": "CPhysicalWorld::DestroyPhysicalEntity"
+    },
+    {
+      "address": "18012f488",
+      "protocol_relevant": false,
+      "value": "CPhysicalWorld::GetEntitiesAround"
+    },
+    {
+      "address": "18012f4c1",
+      "protocol_relevant": false,
+      "value": "GetEntitiesInBox: too many cells requested by %s (%d, (%.1f,%.1f,%.1f)-(%.1f,%.1f,%.1f))"
+    },
+    {
+      "address": "18012f520",
+      "protocol_relevant": false,
+      "value": "CPhysicalWorld::GetEntitiesAround_CellMargin"
+    },
+    {
+      "address": "18012f550",
+      "protocol_relevant": false,
+      "value": "CPhysicalWorld::TimeStep"
+    },
+    {
+      "address": "18012f571",
+      "protocol_relevant": false,
+      "value": "Error: %s @ %.1f,%.1f,%.1f is too large or invalid"
+    },
+    {
+      "address": "18012f5b0",
+      "protocol_relevant": false,
+      "value": "CPhysicalWorld::RayWorldIntersection"
+    },
+    {
+      "address": "18012f5d8",
+      "protocol_relevant": false,
+      "value": "RayWorldIntersection: ray is out of bounds"
+    },
+    {
+      "address": "18012f608",
+      "protocol_relevant": false,
+      "value": "CPhysicalWorld::BoxWorldIntersection"
+    },
+    {
+      "address": "18012f630",
+      "protocol_relevant": false,
+      "value": "CPhysicalWorld::SphereWorldIntersection"
+    },
+    {
+      "address": "18012f658",
+      "protocol_relevant": false,
+      "value": "CPhysicalWorld::SimulateExplosion"
+    },
+    {
+      "address": "18012f681",
+      "protocol_relevant": false,
+      "value": "%s @ %7.2f,%7.2f,%7.2f, mass %.2f, v %.1f, w %.1f, #polies %d, id %d"
+    },
+    {
+      "address": "18012f6c9",
+      "protocol_relevant": false,
+      "value": "%d active object(s)"
+    },
+    {
+      "address": "18012f6e0",
+      "protocol_relevant": false,
+      "value": "static entities"
+    },
+    {
+      "address": "18012f6f0",
+      "protocol_relevant": false,
+      "value": "physical entities"
+    },
+    {
+      "address": "18012f708",
+      "protocol_relevant": false,
+      "value": "living entities"
+    },
+    {
+      "address": "18012f718",
+      "protocol_relevant": false,
+      "value": "detached entities"
+    },
+    {
+      "address": "18012f730",
+      "protocol_relevant": false,
+      "value": "deleted entities"
+    },
+    {
+      "address": "18012f748",
+      "protocol_relevant": false,
+      "value": "world structures"
+    },
+    {
+      "address": "18012f760",
+      "protocol_relevant": false,
+      "value": "placeholders"
+    },
+    {
+      "address": "18012f770",
+      "protocol_relevant": false,
+      "value": "entities"
+    },
+    {
+      "address": "18012f780",
+      "protocol_relevant": false,
+      "value": "geometries"
+    },
+    {
+      "address": "18012f78c",
+      "protocol_relevant": false,
+      "value": "noname"
+    },
+    {
+      "address": "18012f79c",
+      "protocol_relevant": false,
+      "value": "Bridge"
+    },
+    {
+      "address": "18012f7a8",
+      "protocol_relevant": false,
+      "value": "AbyssDoor"
+    },
+    {
+      "address": "18012f7b8",
+      "protocol_relevant": false,
+      "value": "Cooking"
+    },
+    {
+      "address": "18012f7c0",
+      "protocol_relevant": false,
+      "value": "Weapon_craft"
+    },
+    {
+      "address": "18012f7d0",
+      "protocol_relevant": false,
+      "value": "Armor_craft"
+    },
+    {
+      "address": "18012f7e0",
+      "protocol_relevant": false,
+      "value": "Leatherwork"
+    },
+    {
+      "address": "18012f7f0",
+      "protocol_relevant": false,
+      "value": "Tailoring"
+    },
+    {
+      "address": "18012f800",
+      "protocol_relevant": false,
+      "value": "Handiwork"
+    },
+    {
+      "address": "18012f810",
+      "protocol_relevant": false,
+      "value": "Alchemy"
+    },
+    {
+      "address": "18012f818",
+      "protocol_relevant": false,
+      "value": "Carpentry"
+    },
+    {
+      "address": "18012f828",
+      "protocol_relevant": false,
+      "value": "menuisier"
+    },
+    {
+      "address": "18012f838",
+      "protocol_relevant": false,
+      "value": "PlaceableObject"
+    },
+    {
+      "address": "18012f848",
+      "protocol_relevant": false,
+      "value": "AbyssArtifacts"
+    },
+    {
+      "address": "18012f858",
+      "protocol_relevant": false,
+      "value": "JumpTrigger"
+    },
+    {
+      "address": "18012f868",
+      "protocol_relevant": false,
+      "value": "OpenableFieldObject"
+    },
+    {
+      "address": "18012f938",
+      "protocol_relevant": false,
+      "value": "InvokeContactSolver"
+    },
+    {
+      "address": "18012f94c",
+      "protocol_relevant": false,
+      "value": "PreCG"
+    },
+    {
+      "address": "18012f954",
+      "protocol_relevant": false,
+      "value": "LCPMC"
+    },
+    {
+      "address": "18012f95c",
+      "protocol_relevant": false,
+      "value": "LCPCG"
+    },
+    {
+      "address": "18012f968",
+      "protocol_relevant": false,
+      "value": "LCPCG-unproj"
+    },
+    {
+      "address": "18012fbc1",
+      "protocol_relevant": false,
+      "value": "CRigidEntity::AddGeometry: (at %.1f,%.1f,%.1f) Trying to add bad geometry"
+    },
+    {
+      "address": "18012fc10",
+      "protocol_relevant": false,
+      "value": "CRigidEntity:Action(action_impulse)"
+    },
+    {
+      "address": "18012fc39",
+      "protocol_relevant": false,
+      "value": "Error: trying to awake deleted rigid entity"
+    },
+    {
+      "address": "18012fc68",
+      "protocol_relevant": false,
+      "value": "CRigidEntity::RegisterContactPoint"
+    },
+    {
+      "address": "18012fc90",
+      "protocol_relevant": false,
+      "value": "CRigidEntity::UpdatePenaltyContact"
+    },
+    {
+      "address": "18012fcb8",
+      "protocol_relevant": false,
+      "value": "CRigidEntity::Step"
+    },
+    {
+      "address": "18012fcd0",
+      "protocol_relevant": false,
+      "value": "CRigidEntity::RegisterContacts"
+    },
+    {
+      "address": "18012fcf1",
+      "protocol_relevant": false,
+      "value": "Error: Rigid Body (@%.1f,%.1f,%.1f; id %d) lost its geometry after loading"
+    },
+    {
+      "address": "18012ff58",
+      "protocol_relevant": false,
+      "value": "CRopeEntity::Step"
+    },
+    {
+      "address": "180130138",
+      "protocol_relevant": false,
+      "value": "CSoftEntity:Action(action_impulse)"
+    },
+    {
+      "address": "180130160",
+      "protocol_relevant": false,
+      "value": "CSoftEntity::Step"
+    },
+    {
+      "address": "180130440",
+      "protocol_relevant": false,
+      "value": "ReadPacked i==%i"
+    },
+    {
+      "address": "180130540",
+      "protocol_relevant": false,
+      "value": "AABB trees"
+    },
+    {
+      "address": "180130880",
+      "protocol_relevant": false,
+      "value": "CGeometry::Intersect"
+    },
+    {
+      "address": "180130898",
+      "protocol_relevant": false,
+      "value": "CPrimitive::Intersect"
+    },
+    {
+      "address": "1801309c0",
+      "protocol_relevant": false,
+      "value": "OBB trees"
+    },
+    {
+      "address": "1801309ff",
+      "protocol_relevant": false,
+      "value": "?SingleBox trees"
+    },
+    {
+      "address": "180130cf8",
+      "protocol_relevant": false,
+      "value": "CTriMesh::RegisterIntersection"
+    },
+    {
+      "address": "180130d18",
+      "protocol_relevant": false,
+      "value": "mesh data"
+    },
+    {
+      "address": "180130d28",
+      "protocol_relevant": false,
+      "value": "auxilary data"
+    },
+    {
+      "address": "180130d50",
+      "protocol_relevant": false,
+      "value": "CrySystem.dll"
+    },
+    {
+      "address": "180130d60",
+      "protocol_relevant": false,
+      "value": "CryMalloc"
+    },
+    {
+      "address": "180130d70",
+      "protocol_relevant": false,
+      "value": "CryRealloc"
+    },
+    {
+      "address": "180130d80",
+      "protocol_relevant": false,
+      "value": "CryReallocSize"
+    },
+    {
+      "address": "180130d90",
+      "protocol_relevant": false,
+      "value": "CryCalloc"
+    },
+    {
+      "address": "180130da0",
+      "protocol_relevant": false,
+      "value": "CryFree"
+    },
+    {
+      "address": "180130da8",
+      "protocol_relevant": false,
+      "value": "CryFreeSize"
+    },
+    {
+      "address": "180130db8",
+      "protocol_relevant": false,
+      "value": "Memory Manager"
+    },
+    {
+      "address": "180130dc8",
+      "protocol_relevant": false,
+      "value": "Could not access CrySystem.dll (check working directory)"
+    },
+    {
+      "address": "180130f60",
+      "protocol_relevant": false,
+      "value": "api-ms-win-core-synch-l1-2-0.dll"
+    },
+    {
+      "address": "180130fa8",
+      "protocol_relevant": false,
+      "value": "kernel32.dll"
+    },
+    {
+      "address": "180130fc8",
+      "protocol_relevant": false,
+      "value": "InitializeConditionVariable"
+    },
+    {
+      "address": "180130fe8",
+      "protocol_relevant": false,
+      "value": "SleepConditionVariableCS"
+    },
+    {
+      "address": "180131008",
+      "protocol_relevant": false,
+      "value": "WakeAllConditionVariable"
+    },
+    {
+      "address": "18013272c",
+      "protocol_relevant": false,
+      "value": ".rdata"
+    },
+    {
+      "address": "180132810",
+      "protocol_relevant": false,
+      "value": ".edata"
+    },
+    {
+      "address": "180132870",
+      "protocol_relevant": false,
+      "value": ".data"
+    },
+    {
+      "address": "1801328a0",
+      "protocol_relevant": false,
+      "value": ".pdata"
+    },
+    {
+      "address": "1801328b0",
+      "protocol_relevant": false,
+      "value": "_RDATA"
+    },
+    {
+      "address": "18013ca6c",
+      "protocol_relevant": false,
+      "value": "CryPhysics.dll"
+    },
+    {
+      "address": "18013ca7b",
+      "protocol_relevant": false,
+      "value": "CreatePhysicalWorld"
+    },
+    {
+      "address": "18013ca8f",
+      "protocol_relevant": false,
+      "value": "CryModuleGetMemoryInfo"
+    },
+    {
+      "address": "18013cdca",
+      "protocol_relevant": false,
+      "value": "TlsGetValue"
+    },
+    {
+      "address": "18013cdd8",
+      "protocol_relevant": false,
+      "value": "TlsSetValue"
+    },
+    {
+      "address": "18013cde6",
+      "protocol_relevant": false,
+      "value": "InitializeCriticalSection"
+    },
+    {
+      "address": "18013ce02",
+      "protocol_relevant": false,
+      "value": "EnterCriticalSection"
+    },
+    {
+      "address": "18013ce1a",
+      "protocol_relevant": false,
+      "value": "LeaveCriticalSection"
+    },
+    {
+      "address": "18013ce32",
+      "protocol_relevant": false,
+      "value": "DeleteCriticalSection"
+    },
+    {
+      "address": "18013ce4a",
+      "protocol_relevant": false,
+      "value": "TlsAlloc"
+    },
+    {
+      "address": "18013ce56",
+      "protocol_relevant": false,
+      "value": "TlsFree"
+    },
+    {
+      "address": "18013ce60",
+      "protocol_relevant": false,
+      "value": "FreeLibrary"
+    },
+    {
+      "address": "18013ce6e",
+      "protocol_relevant": false,
+      "value": "GetProcAddress"
+    },
+    {
+      "address": "18013ce80",
+      "protocol_relevant": false,
+      "value": "LoadLibraryA"
+    },
+    {
+      "address": "18013ce8e",
+      "protocol_relevant": false,
+      "value": "KERNEL32.dll"
+    },
+    {
+      "address": "18013ce9e",
+      "protocol_relevant": false,
+      "value": "MessageBoxA"
+    },
+    {
+      "address": "18013ceaa",
+      "protocol_relevant": false,
+      "value": "USER32.dll"
+    },
+    {
+      "address": "18013ceb8",
+      "protocol_relevant": false,
+      "value": "_purecall"
+    },
+    {
+      "address": "18013cec4",
+      "protocol_relevant": false,
+      "value": "memcpy"
+    },
+    {
+      "address": "18013cece",
+      "protocol_relevant": false,
+      "value": "memmove"
+    },
+    {
+      "address": "18013ced8",
+      "protocol_relevant": false,
+      "value": "memset"
+    },
+    {
+      "address": "18013cee2",
+      "protocol_relevant": false,
+      "value": "__std_terminate"
+    },
+    {
+      "address": "18013cef4",
+      "protocol_relevant": false,
+      "value": "__CxxFrameHandler3"
+    },
+    {
+      "address": "18013cf0a",
+      "protocol_relevant": false,
+      "value": "__C_specific_handler"
+    },
+    {
+      "address": "18013cf22",
+      "protocol_relevant": false,
+      "value": "__std_type_info_destroy_list"
+    },
+    {
+      "address": "18013cf40",
+      "protocol_relevant": false,
+      "value": "VCRUNTIME140.dll"
+    },
+    {
+      "address": "18013cf54",
+      "protocol_relevant": false,
+      "value": "__stdio_common_vsprintf"
+    },
+    {
+      "address": "18013cf6e",
+      "protocol_relevant": false,
+      "value": "__stdio_common_vsprintf_s"
+    },
+    {
+      "address": "18013cf8a",
+      "protocol_relevant": false,
+      "value": "asin"
+    },
+    {
+      "address": "18013cf92",
+      "protocol_relevant": false,
+      "value": "atan2"
+    },
+    {
+      "address": "18013cf9a",
+      "protocol_relevant": false,
+      "value": "sqrt"
+    },
+    {
+      "address": "18013cfa2",
+      "protocol_relevant": false,
+      "value": "acos"
+    },
+    {
+      "address": "18013cfaa",
+      "protocol_relevant": false,
+      "value": "cos"
+    },
+    {
+      "address": "18013cfb0",
+      "protocol_relevant": false,
+      "value": "_isnan"
+    },
+    {
+      "address": "18013cfba",
+      "protocol_relevant": false,
+      "value": "sin"
+    },
+    {
+      "address": "18013cfc0",
+      "protocol_relevant": false,
+      "value": "atan"
+    },
+    {
+      "address": "18013cfc8",
+      "protocol_relevant": false,
+      "value": "tan"
+    },
+    {
+      "address": "18013cfce",
+      "protocol_relevant": false,
+      "value": "srand"
+    },
+    {
+      "address": "18013cfd6",
+      "protocol_relevant": false,
+      "value": "rand"
+    },
+    {
+      "address": "18013cfde",
+      "protocol_relevant": false,
+      "value": "exp"
+    },
+    {
+      "address": "18013cfe4",
+      "protocol_relevant": false,
+      "value": "log"
+    },
+    {
+      "address": "18013cfea",
+      "protocol_relevant": false,
+      "value": "exit"
+    },
+    {
+      "address": "18013cff2",
+      "protocol_relevant": false,
+      "value": "_seh_filter_dll"
+    },
+    {
+      "address": "18013d004",
+      "protocol_relevant": false,
+      "value": "_configure_narrow_argv"
+    },
+    {
+      "address": "18013d01e",
+      "protocol_relevant": false,
+      "value": "_initialize_narrow_environment"
+    },
+    {
+      "address": "18013d040",
+      "protocol_relevant": false,
+      "value": "_initialize_onexit_table"
+    },
+    {
+      "address": "18013d05c",
+      "protocol_relevant": false,
+      "value": "_register_onexit_function"
+    },
+    {
+      "address": "18013d078",
+      "protocol_relevant": false,
+      "value": "_execute_onexit_table"
+    },
+    {
+      "address": "18013d090",
+      "protocol_relevant": false,
+      "value": "_crt_atexit"
+    },
+    {
+      "address": "18013d09e",
+      "protocol_relevant": false,
+      "value": "_crt_at_quick_exit"
+    },
+    {
+      "address": "18013d0b4",
+      "protocol_relevant": false,
+      "value": "_cexit"
+    },
+    {
+      "address": "18013d0be",
+      "protocol_relevant": false,
+      "value": "_initterm"
+    },
+    {
+      "address": "18013d0ca",
+      "protocol_relevant": false,
+      "value": "_initterm_e"
+    },
+    {
+      "address": "18013d0d8",
+      "protocol_relevant": false,
+      "value": "terminate"
+    },
+    {
+      "address": "18013d0e4",
+      "protocol_relevant": false,
+      "value": "_stricmp"
+    },
+    {
+      "address": "18013d0ee",
+      "protocol_relevant": false,
+      "value": "api-ms-win-crt-stdio-l1-1-0.dll"
+    },
+    {
+      "address": "18013d10e",
+      "protocol_relevant": false,
+      "value": "api-ms-win-crt-math-l1-1-0.dll"
+    },
+    {
+      "address": "18013d12e",
+      "protocol_relevant": false,
+      "value": "api-ms-win-crt-utility-l1-1-0.dll"
+    },
+    {
+      "address": "18013d150",
+      "protocol_relevant": false,
+      "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+    },
+    {
+      "address": "18013d172",
+      "protocol_relevant": false,
+      "value": "api-ms-win-crt-string-l1-1-0.dll"
+    },
+    {
+      "address": "18013d196",
+      "protocol_relevant": false,
+      "value": "CloseHandle"
+    },
+    {
+      "address": "18013d1a4",
+      "protocol_relevant": false,
+      "value": "InitializeCriticalSectionAndSpinCount"
+    },
+    {
+      "address": "18013d1cc",
+      "protocol_relevant": false,
+      "value": "SetEvent"
+    },
+    {
+      "address": "18013d1d8",
+      "protocol_relevant": false,
+      "value": "ResetEvent"
+    },
+    {
+      "address": "18013d1e6",
+      "protocol_relevant": false,
+      "value": "WaitForSingleObjectEx"
+    },
+    {
+      "address": "18013d1fe",
+      "protocol_relevant": false,
+      "value": "CreateEventW"
+    },
+    {
+      "address": "18013d20e",
+      "protocol_relevant": false,
+      "value": "GetModuleHandleW"
+    },
+    {
+      "address": "18013d222",
+      "protocol_relevant": false,
+      "value": "RtlCaptureContext"
+    },
+    {
+      "address": "18013d236",
+      "protocol_relevant": false,
+      "value": "RtlLookupFunctionEntry"
+    },
+    {
+      "address": "18013d250",
+      "protocol_relevant": false,
+      "value": "RtlVirtualUnwind"
+    },
+    {
+      "address": "18013d264",
+      "protocol_relevant": false,
+      "value": "IsDebuggerPresent"
+    },
+    {
+      "address": "18013d278",
+      "protocol_relevant": false,
+      "value": "UnhandledExceptionFilter"
+    },
+    {
+      "address": "18013d294",
+      "protocol_relevant": false,
+      "value": "SetUnhandledExceptionFilter"
+    },
+    {
+      "address": "18013d2b2",
+      "protocol_relevant": false,
+      "value": "GetStartupInfoW"
+    },
+    {
+      "address": "18013d2c4",
+      "protocol_relevant": false,
+      "value": "IsProcessorFeaturePresent"
+    },
+    {
+      "address": "18013d2e0",
+      "protocol_relevant": false,
+      "value": "QueryPerformanceCounter"
+    },
+    {
+      "address": "18013d2fa",
+      "protocol_relevant": false,
+      "value": "GetCurrentProcessId"
+    },
+    {
+      "address": "18013d310",
+      "protocol_relevant": false,
+      "value": "GetCurrentThreadId"
+    },
+    {
+      "address": "18013d326",
+      "protocol_relevant": false,
+      "value": "GetSystemTimeAsFileTime"
+    },
+    {
+      "address": "18013d340",
+      "protocol_relevant": false,
+      "value": "InitializeSListHead"
+    },
+    {
+      "address": "18013e808",
+      "protocol_relevant": false,
+      "value": ".?AVIGeometry@@"
+    },
+    {
+      "address": "18013e828",
+      "protocol_relevant": false,
+      "value": ".?AVCGeometry@@"
+    },
+    {
+      "address": "18013e848",
+      "protocol_relevant": false,
+      "value": ".?AVCBVTree@@"
+    },
+    {
+      "address": "18013e868",
+      "protocol_relevant": false,
+      "value": ".?AVCPrimitive@@"
+    },
+    {
+      "address": "18013e890",
+      "protocol_relevant": false,
+      "value": ".?AVCSingleBoxTree@@"
+    },
+    {
+      "address": "18013e8b8",
+      "protocol_relevant": false,
+      "value": ".?AVCCylinderGeom@@"
+    },
+    {
+      "address": "18013e8e0",
+      "protocol_relevant": false,
+      "value": ".?AVIRigidBodyOwner@@"
+    },
+    {
+      "address": "18013e908",
+      "protocol_relevant": false,
+      "value": ".?AVCArticulatedEntity@@"
+    },
+    {
+      "address": "18013e938",
+      "protocol_relevant": false,
+      "value": ".?AVCRigidEntity@@"
+    },
+    {
+      "address": "18013e960",
+      "protocol_relevant": false,
+      "value": ".?AVCPhysicalEntity@@"
+    },
+    {
+      "address": "18013e988",
+      "protocol_relevant": false,
+      "value": ".?AVCPhysicalPlaceholder@@"
+    },
+    {
+      "address": "18013e9b8",
+      "protocol_relevant": false,
+      "value": ".?AVIPhysicalEntity@@"
+    },
+    {
+      "address": "18013e9e0",
+      "protocol_relevant": false,
+      "value": ".?AVCSphereGeom@@"
+    },
+    {
+      "address": "18013ea08",
+      "protocol_relevant": false,
+      "value": ".?AVCRayBV@@"
+    },
+    {
+      "address": "18013ea28",
+      "protocol_relevant": false,
+      "value": ".?AVCRayGeom@@"
+    },
+    {
+      "address": "18013ea48",
+      "protocol_relevant": false,
+      "value": ".?AVCLivingEntity@@"
+    },
+    {
+      "address": "18013ea70",
+      "protocol_relevant": false,
+      "value": ".?AVCParticleEntity@@"
+    },
+    {
+      "address": "18013ea98",
+      "protocol_relevant": false,
+      "value": ".?AVCStream@@"
+    },
+    {
+      "address": "18013eab8",
+      "protocol_relevant": false,
+      "value": ".?AVIPhysicalWorld@@"
+    },
+    {
+      "address": "18013eae0",
+      "protocol_relevant": false,
+      "value": ".?AVIGeomManager@@"
+    },
+    {
+      "address": "18013eb08",
+      "protocol_relevant": false,
+      "value": ".?AVIPhysUtils@@"
+    },
+    {
+      "address": "18013eb30",
+      "protocol_relevant": false,
+      "value": ".?AVCGeomManager@@"
+    },
+    {
+      "address": "18013eb58",
+      "protocol_relevant": false,
+      "value": ".?AVCPhysicalWorld@@"
+    },
+    {
+      "address": "18013eb80",
+      "protocol_relevant": false,
+      "value": ".?AVCBoxGeom@@"
+    },
+    {
+      "address": "18013eba0",
+      "protocol_relevant": false,
+      "value": ".?AVRigidBody@@"
+    },
+    {
+      "address": "18013ebc0",
+      "protocol_relevant": false,
+      "value": ".?AVCRopeEntity@@"
+    },
+    {
+      "address": "18013ebe8",
+      "protocol_relevant": false,
+      "value": ".?AVCSoftEntity@@"
+    },
+    {
+      "address": "18013ec10",
+      "protocol_relevant": false,
+      "value": ".?AVCWheeledVehicleEntity@@"
+    },
+    {
+      "address": "18013ec40",
+      "protocol_relevant": false,
+      "value": ".?AVCHeightfieldBV@@"
+    },
+    {
+      "address": "18013ec68",
+      "protocol_relevant": false,
+      "value": ".?AVCHeightfield@@"
+    },
+    {
+      "address": "18013ec90",
+      "protocol_relevant": false,
+      "value": ".?AVCTriMesh@@"
+    },
+    {
+      "address": "18013ecb0",
+      "protocol_relevant": false,
+      "value": ".?AVCAABBTree@@"
+    },
+    {
+      "address": "18013ecd0",
+      "protocol_relevant": false,
+      "value": ".?AVCOBBTree@@"
+    },
+    {
+      "address": "18013ecf0",
+      "protocol_relevant": false,
+      "value": ".?AVtype_info@@"
+    },
+    {
+      "address": "180354060",
+      "protocol_relevant": false,
+      "value": "<?xml version='1.0' encoding='UTF-8' standalone='yes'?>\r\n<assembly xmlns='urn:schemas-microsoft-com:asm.v1' manifestVersion='1.0'>\r\n  <trustInfo xmlns=\"urn:schemas-microsoft-com:as"
+    }
+  ],
+  "source_export": "Ferramentas e Documentos/REVERSE_ENGINEERING_KNOWLEDGE_BASE/GHIDRA/EXPORTS/e53062aa39caedf01297dfb67f87980288186f8601ac65aee4a6a513d8f934d0.json"
+}
