@@ -118,7 +118,7 @@ def connect() -> sqlite3.Connection:
       CREATE TABLE IF NOT EXISTS search_entries(id INTEGER PRIMARY KEY,kind TEXT,system TEXT,name TEXT,path TEXT,binary_sha256 TEXT,address TEXT,content TEXT,evidence_path TEXT);
       CREATE INDEX IF NOT EXISTS search_hash ON search_entries(binary_sha256);
       CREATE INDEX IF NOT EXISTS search_addr ON search_entries(address);
-      CREATE TABLE IF NOT EXISTS indexed_files(path TEXT PRIMARY KEY,size INTEGER,mtime_ns INTEGER);
+      CREATE TABLE IF NOT EXISTS indexed_files(path TEXT PRIMARY KEY,size INTEGER,content_sha256 TEXT);
       CREATE TABLE IF NOT EXISTS analysis_cache(
         fingerprint TEXT PRIMARY KEY,artifact_path TEXT,binary_sha256 TEXT,system TEXT,program_id TEXT,target_id TEXT,
         operation TEXT,provider TEXT,tool_version TEXT,profile_digest TEXT,
@@ -126,6 +126,10 @@ def connect() -> sqlite3.Connection:
         covered_json TEXT,evidence_json TEXT,rationale TEXT,created_at TEXT,updated_at TEXT);
       CREATE INDEX IF NOT EXISTS cache_path_scope ON analysis_cache(artifact_path,target_id,operation);
     """)
+    indexed_columns={row[1] for row in c.execute("PRAGMA table_info(indexed_files)")}
+    if "content_sha256" not in indexed_columns:
+        c.execute("ALTER TABLE indexed_files ADD COLUMN content_sha256 TEXT")
+        c.execute("DELETE FROM indexed_files")
     try:
         fts_schema=c.execute("SELECT sql FROM sqlite_master WHERE type='table' AND name='search_fts'").fetchone()
         if fts_schema and "detail=column" not in (fts_schema[0] or ""):
@@ -145,9 +149,9 @@ def index_files() -> list[Path]:
 def rebuild(force: bool = False) -> dict[str, int]:
     layout()
     paths = index_files()
-    current = {rel(p): (p.stat().st_size, p.stat().st_mtime_ns) for p in paths}
+    current = {rel(p): (p.stat().st_size, sha(p)) for p in paths}
     c = connect()
-    prior = {r["path"]: (r["size"], r["mtime_ns"]) for r in c.execute("SELECT path,size,mtime_ns FROM indexed_files")}
+    prior = {r["path"]: (r["size"], r["content_sha256"]) for r in c.execute("SELECT path,size,content_sha256 FROM indexed_files")}
     rebuilt = force or prior != current
     if rebuilt:
         c.execute("DELETE FROM search_entries")
@@ -169,7 +173,7 @@ def rebuild(force: bool = False) -> dict[str, int]:
             cur = c.execute("INSERT INTO search_entries(kind,system,name,path,binary_sha256,address,content,evidence_path) VALUES(?,?,?,?,?,?,?,?)", (kind, system, p.name, path, "", "", indexed_text, path))
             if has_fts:
                 c.execute("INSERT INTO search_fts(rowid,name,content,path,system) VALUES(?,?,?,?,?)", (cur.lastrowid, p.name, indexed_text, path, system))
-            c.execute("INSERT INTO indexed_files VALUES(?,?,?)", (path, p.stat().st_size, p.stat().st_mtime_ns))
+            c.execute("INSERT INTO indexed_files(path,size,content_sha256) VALUES(?,?,?)", (path, p.stat().st_size, current[path][1]))
             # Add exact-address/function rows from the compact global indices.
             if p.suffix.lower() == ".json" and "CROSS_REFERENCES/" in path:
                 try:
