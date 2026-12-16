@@ -4,7 +4,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public interface ReadStH {
 

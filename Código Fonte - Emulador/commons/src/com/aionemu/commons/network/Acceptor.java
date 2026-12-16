@@ -6,7 +6,7 @@ import java.nio.channels.ServerSocketChannel;
 import java.nio.channels.SocketChannel;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class Acceptor {
 

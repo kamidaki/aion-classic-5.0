@@ -24,6 +24,8 @@ import java.util.regex.Pattern;
 /**
  * Helpers de compatibilidade JDBC/SQLite partilhados entre {@link ScrollableCachedResultSet},
  * {@link FailoverConnectionProxy} e os DAOs dos GameServers.
+ *
+ * @author Lost Academy Group
  */
 public final class SqliteResultSetSupport {
 

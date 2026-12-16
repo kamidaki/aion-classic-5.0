@@ -5,6 +5,8 @@ import ch.qos.logback.core.status.Status;
 
 /**
  * Suppresses all informational messages
+ *
+ * @author Lost Academy Group
  */
 public class OnConsoleWarningStatusListener extends OnErrorConsoleStatusListener {
 

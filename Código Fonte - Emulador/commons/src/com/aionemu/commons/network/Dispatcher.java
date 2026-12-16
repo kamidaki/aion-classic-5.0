@@ -16,7 +16,7 @@ import com.aionemu.commons.options.Assertion;
 import com.aionemu.commons.utils.NetworkUtils;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public abstract class Dispatcher extends Thread {
 

@@ -20,6 +20,8 @@ import com.alibaba.fastjson2.JSONArray;
 /**
  * Replays pending SQLite local_outbox DML operations back into MySQL idempotently per entity_scope
  * using sync_applied_ops(op_uuid). Conflicting entity chains are quarantined without blocking others.
+ *
+ * @author Lost Academy Group
  */
 public final class OutboxReconciler {
 

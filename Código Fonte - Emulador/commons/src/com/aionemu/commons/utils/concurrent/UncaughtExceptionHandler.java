@@ -7,7 +7,7 @@ import com.aionemu.commons.scripting.ScriptCompilerCache;
 import com.aionemu.commons.utils.ExitCode;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class UncaughtExceptionHandler implements Thread.UncaughtExceptionHandler {
 

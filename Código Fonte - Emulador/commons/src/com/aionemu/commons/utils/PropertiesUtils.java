@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Properties;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class PropertiesUtils {
 

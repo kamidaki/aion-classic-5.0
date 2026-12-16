@@ -26,6 +26,8 @@ import com.aionemu.commons.configs.DatabaseConfig;
  * Testes automatizados da arquitetura centralizada de fallback de banco de dados
  * ({@code database.properties} -> {@code Config/config.json}).
  * Utiliza exclusivamente credenciais sintéticas de teste.
+ *
+ * @author Lost Academy Group
  */
 class DatabaseFactoryFallbackTest {
 

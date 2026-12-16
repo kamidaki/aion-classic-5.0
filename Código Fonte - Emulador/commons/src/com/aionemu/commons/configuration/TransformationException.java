@@ -3,7 +3,7 @@ package com.aionemu.commons.configuration;
 import com.aionemu.commons.configuration.transformers.PropertyTransformer;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class TransformationException extends RuntimeException {
 

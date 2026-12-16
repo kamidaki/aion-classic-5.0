@@ -6,7 +6,7 @@ import java.util.Iterator;
 import java.util.concurrent.Executor;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class AcceptDispatcherImpl extends Dispatcher {
 

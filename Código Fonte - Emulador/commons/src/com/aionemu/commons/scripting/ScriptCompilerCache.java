@@ -21,7 +21,7 @@ import com.aionemu.commons.scripting.impl.javacompiler.BinaryClass;
 import com.aionemu.commons.utils.PropertiesUtils;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class ScriptCompilerCache {
 

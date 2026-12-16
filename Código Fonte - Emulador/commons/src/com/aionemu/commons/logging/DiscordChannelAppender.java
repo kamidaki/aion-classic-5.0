@@ -24,7 +24,7 @@ import ch.qos.logback.core.encoder.Encoder;
 import ch.qos.logback.core.status.StatusManager;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class DiscordChannelAppender<E> extends AppenderBase<E> {
 

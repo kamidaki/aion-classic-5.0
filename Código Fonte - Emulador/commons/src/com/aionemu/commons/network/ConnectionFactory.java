@@ -4,7 +4,7 @@ import java.io.IOException;
 import java.nio.channels.SocketChannel;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public interface ConnectionFactory {
 

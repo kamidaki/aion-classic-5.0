@@ -12,7 +12,7 @@ import com.aionemu.commons.network.packet.BaseServerPacket;
 import com.aionemu.commons.options.Assertion;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public abstract class AConnection<T extends BaseServerPacket> {
 

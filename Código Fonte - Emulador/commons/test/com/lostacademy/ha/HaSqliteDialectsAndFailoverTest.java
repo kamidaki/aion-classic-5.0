@@ -18,6 +18,8 @@ import com.lostacademy.ha.SqliteSchemaBootstrap.Domain;
 /**
  * Verifies MySQL->SQLite DDL/DML dialect translation, PK manifest coverage,
  * SQLite schema bootstrap integrity, additive Quna upserts, and outbox journaling.
+ *
+ * @author Lost Academy Group
  */
 class HaSqliteDialectsAndFailoverTest {
 

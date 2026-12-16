@@ -8,6 +8,8 @@ import java.util.regex.Pattern;
 /**
  * Propagates logical entity ownership scope across threads for per-entity SQLite outbox ordering
  * and conflict isolation, with deterministic inference fallback from SQL DML and parameters.
+ *
+ * @author Lost Academy Group
  */
 public final class FailoverEntityContext {
 

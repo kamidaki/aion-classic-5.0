@@ -21,6 +21,9 @@ import java.util.zip.ZipOutputStream;
 
 import ch.qos.logback.classic.ClassicConstants;
 
+/**
+ * @author Lost Academy Group
+ */
 public class Logging {
 
 	/**

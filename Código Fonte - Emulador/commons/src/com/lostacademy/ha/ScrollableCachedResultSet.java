@@ -19,6 +19,8 @@ import java.util.Map;
  * Lightweight ResultSet wrapper materializing a TYPE_FORWARD_ONLY cursor into memory so DAOs
  * requesting TYPE_SCROLL_INSENSITIVE (such as IDFactory getUsedIDs queries calling rs.last()
  * and rs.beforeFirst()) run without SQLFeatureNotSupportedException on sqlite-jdbc.
+ *
+ * @author Lost Academy Group
  */
 public final class ScrollableCachedResultSet implements InvocationHandler {
 

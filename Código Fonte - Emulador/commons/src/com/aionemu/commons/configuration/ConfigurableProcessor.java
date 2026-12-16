@@ -16,7 +16,7 @@ import com.aionemu.commons.configuration.transformers.MapTransformer;
 import com.aionemu.commons.configuration.transformers.PropertyTransformers;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class ConfigurableProcessor {
 

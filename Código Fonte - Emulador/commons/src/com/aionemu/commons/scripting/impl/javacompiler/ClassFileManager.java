@@ -11,7 +11,7 @@ import javax.tools.JavaFileObject.Kind;
 import com.aionemu.commons.scripting.ScriptClassLoader;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class ClassFileManager extends ForwardingJavaFileManager<JavaFileManager> {
 

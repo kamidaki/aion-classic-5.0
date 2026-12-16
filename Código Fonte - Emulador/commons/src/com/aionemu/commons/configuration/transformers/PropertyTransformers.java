@@ -22,6 +22,8 @@ import java.util.List;
  * <li>{@link java.util.TimeZone}</li>
  * <li>{@link java.time.ZoneId}</li>
  * </ul>
+ *
+ * @author Lost Academy Group
  */
 public class PropertyTransformers {
 

@@ -34,7 +34,7 @@ import com.zaxxer.hikari.pool.HikariPool;
  * para reconciliar dados e retornar automaticamente assim que o MySQL se restabelecer.</li>
  * </ol>
  *
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class DatabaseFactory {
 

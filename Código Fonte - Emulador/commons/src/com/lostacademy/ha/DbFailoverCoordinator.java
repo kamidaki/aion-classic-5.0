@@ -51,6 +51,8 @@ import com.lostacademy.ha.SqliteSchemaBootstrap.Domain;
 /**
  * Central HA database circuit-breaker, warm SQLite mirror, exponential backoff health probe,
  * and outbox reconciliation coordinator shared by LS, CS, GS1, GS2, and Dashboard.
+ *
+ * @author Lost Academy Group
  */
 public final class DbFailoverCoordinator {
 

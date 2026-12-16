@@ -8,6 +8,8 @@ import com.aionemu.commons.configuration.transformers.PropertyTransformers;
  * This annotation is used to mark fields that should be processed by {@link com.aionemu.commons.configuration.ConfigurableProcessor}
  * <p/>
  * Supported field types are controlled by {@link PropertyTransformers}.
+ *
+ * @author Lost Academy Group
  */
 @Documented
 @Target(ElementType.FIELD)

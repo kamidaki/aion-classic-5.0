@@ -9,7 +9,7 @@ import java.net.URLConnection;
 import com.aionemu.commons.scripting.ScriptClassLoader;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class VirtualClassURLConnection extends URLConnection {
 

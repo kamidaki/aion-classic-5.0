@@ -6,7 +6,7 @@ import java.net.URI;
 import com.aionemu.commons.configuration.TransformationTypeInfo;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class InetSocketAddressTransformer extends PropertyTransformer<InetSocketAddress> {
 

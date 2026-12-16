@@ -4,6 +4,8 @@ import com.aionemu.commons.configuration.TransformationTypeInfo;
 
 /**
  * Transforms string representation of character to character. Character may be represented only by string.
+ *
+ * @author Lost Academy Group
  */
 public class CharTransformer extends PropertyTransformer<Character> {
 

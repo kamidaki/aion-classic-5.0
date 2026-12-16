@@ -4,7 +4,7 @@ import java.io.File;
 import java.util.Map;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public interface ScriptCompiler {
 

@@ -2,6 +2,8 @@ package com.lostacademy.ha;
 
 /**
  * Operational database availability states for the Lost Academy hybrid MySQL + SQLite HA layer.
+ *
+ * @author Lost Academy Group
  */
 public enum SqlAvailabilityMode {
 	/** Booting and checking local outbox / remote MySQL connectivity before opening client ports. */

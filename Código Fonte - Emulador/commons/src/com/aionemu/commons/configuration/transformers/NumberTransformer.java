@@ -5,7 +5,7 @@ import java.util.Map;
 import com.aionemu.commons.configuration.TransformationTypeInfo;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class NumberTransformer extends PropertyTransformer<Number> {
 

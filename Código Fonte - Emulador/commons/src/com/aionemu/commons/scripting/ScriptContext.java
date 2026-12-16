@@ -4,6 +4,8 @@ import com.aionemu.commons.scripting.classlistener.ClassListener;
 
 /**
  * This class represents script context that can be loaded, unloaded, etc...<br>
+ *
+ * @author Lost Academy Group
  */
 public interface ScriptContext {
 

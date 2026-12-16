@@ -38,6 +38,8 @@ import com.lostacademy.ha.SqlDialectTranslator.TranslatedSql;
  * transparently when MySQL disconnects mid-query.
  * In DEGRADED_SQLITE / RECONCILING mode: rewrites MySQL SQL to SQLite, materializes scrollable
  * cursors, and records original MySQL DML + typed params atomically in local_outbox.
+ *
+ * @author Lost Academy Group
  */
 public final class FailoverConnectionProxy implements InvocationHandler {
 

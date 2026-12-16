@@ -18,7 +18,7 @@ import com.aionemu.commons.scripting.ScriptClassLoader;
 import com.aionemu.commons.utils.ClassUtils;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class ScriptClassLoaderImpl extends ScriptClassLoader {
 

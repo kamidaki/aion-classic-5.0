@@ -81,9 +81,6 @@
   "global_trade_listings": [
     "id"
   ],
-  "guides": [
-    "guide_id"
-  ],
   "inventory": [
     "item_unique_id"
   ],
@@ -200,9 +197,6 @@
   "player_npc_factions": [
     "player_id",
     "faction_id"
-  ],
-  "player_participation_points": [
-    "account_id"
   ],
   "player_passkey": [
     "account_id",

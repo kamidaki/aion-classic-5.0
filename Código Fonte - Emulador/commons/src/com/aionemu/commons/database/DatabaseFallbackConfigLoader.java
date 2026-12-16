@@ -19,7 +19,7 @@ import java.util.Set;
  * com {@code url} ou {@code host/port/database/user/password}) quanto o formato compacto
  * de bloco único ({@code database: { url, user, password }}).
  *
- * @author Lost Academy Team
+ * @author Lost Academy Group
  */
 public final class DatabaseFallbackConfigLoader {
 

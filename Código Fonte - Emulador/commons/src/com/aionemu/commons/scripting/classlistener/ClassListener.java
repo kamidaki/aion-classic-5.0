@@ -1,7 +1,7 @@
 package com.aionemu.commons.scripting.classlistener;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public interface ClassListener {
 

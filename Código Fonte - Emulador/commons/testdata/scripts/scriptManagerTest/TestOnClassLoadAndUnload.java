@@ -2,6 +2,9 @@ import com.aionemu.commons.scripting.metadata.OnClassLoad;
 import com.aionemu.commons.scripting.metadata.OnClassUnload;
 import com.aionemu.commons.scripting.ScriptManagerTest;
 
+/**
+ * @author Lost Academy Group
+ */
 public class TestOnClassLoadAndUnload {
 
 	@OnClassLoad

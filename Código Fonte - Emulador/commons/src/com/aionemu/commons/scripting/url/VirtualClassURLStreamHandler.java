@@ -8,7 +8,7 @@ import java.net.URLStreamHandler;
 import com.aionemu.commons.scripting.ScriptClassLoader;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class VirtualClassURLStreamHandler extends URLStreamHandler {
 

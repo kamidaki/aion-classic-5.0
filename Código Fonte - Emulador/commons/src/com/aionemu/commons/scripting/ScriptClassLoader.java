@@ -9,7 +9,7 @@ import org.slf4j.LoggerFactory;
 import com.aionemu.commons.scripting.url.VirtualClassURLStreamHandler;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public abstract class ScriptClassLoader extends URLClassLoader {
 

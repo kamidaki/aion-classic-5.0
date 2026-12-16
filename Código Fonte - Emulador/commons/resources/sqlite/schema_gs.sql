@@ -162,12 +162,6 @@ CREATE TABLE IF NOT EXISTS "global_trade_listings" (
   "collected_time" TEXT NULL DEFAULT NULL
 );
 CREATE INDEX IF NOT EXISTS "idx_global_trade_listings_state_seller_1" ON "global_trade_listings" ("state", "seller_id");
-CREATE TABLE IF NOT EXISTS "guides" (
-  "guide_id" INTEGER PRIMARY KEY AUTOINCREMENT,
-  "player_id" INTEGER NOT NULL,
-  "title" TEXT NOT NULL
-);
-CREATE INDEX IF NOT EXISTS "idx_guides_player_id_1" ON "guides" ("player_id");
 CREATE TABLE IF NOT EXISTS "inventory" (
   "item_unique_id" INTEGER NOT NULL,
   "item_id" INTEGER NOT NULL,
@@ -740,12 +734,6 @@ CREATE TABLE IF NOT EXISTS "player_hairstyle" (
   PRIMARY KEY ("object_id")
 );
 CREATE INDEX IF NOT EXISTS "idx_player_hairstyle_player_id_1" ON "player_hairstyle" ("player_id");
-CREATE TABLE IF NOT EXISTS "player_participation_points" (
-  "account_id" INTEGER NOT NULL,
-  "points" INTEGER NOT NULL DEFAULT 0,
-  "last_update" TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY ("account_id")
-);
 CREATE TABLE IF NOT EXISTS "player_hits" (
   "account_id" INTEGER NOT NULL,
   "player_id" INTEGER NOT NULL,

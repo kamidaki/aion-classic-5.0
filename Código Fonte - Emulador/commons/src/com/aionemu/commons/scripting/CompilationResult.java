@@ -5,7 +5,7 @@ import java.util.Collection;
 import com.aionemu.commons.scripting.impl.javacompiler.BinaryClass;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CompilationResult {
 

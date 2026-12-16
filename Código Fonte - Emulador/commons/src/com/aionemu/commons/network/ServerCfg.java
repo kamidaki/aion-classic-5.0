@@ -3,7 +3,7 @@ package com.aionemu.commons.network;
 import java.net.InetSocketAddress;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public record ServerCfg(InetSocketAddress address, String clientDescription, ConnectionFactory connectionFactory) {
 

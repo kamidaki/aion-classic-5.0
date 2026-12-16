@@ -23,6 +23,8 @@ import java.util.regex.Pattern;
  * Deterministic MySQL-to-SQLite dialect translator backed by the PK manifest generated from
  * live production schemas. Handles INSERT IGNORE, REPLACE INTO, ON DUPLICATE KEY UPDATE,
  * LIMIT offset,count, MySQL date/math functions, backticks, and external web-schema filtering.
+ *
+ * @author Lost Academy Group
  */
 public final class SqlDialectTranslator {
 

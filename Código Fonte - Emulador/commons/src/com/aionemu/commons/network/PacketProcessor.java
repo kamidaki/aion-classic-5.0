@@ -16,7 +16,7 @@ import org.slf4j.LoggerFactory;
 import com.aionemu.commons.network.packet.BaseClientPacket;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class PacketProcessor<T extends AConnection<?>> {
 
@@ -212,7 +212,7 @@ public class PacketProcessor<T extends AConnection<?>> {
 	}
 
 	/**
-	 * @author Lost Academy Team & Durak
+	 * @author Lost Academy Group
 	 */
 	private final class PacketProcessorTask implements Runnable {
 
@@ -239,7 +239,7 @@ public class PacketProcessor<T extends AConnection<?>> {
 	}
 
 	/**
-	 * @author Lost Academy Team & Durak
+	 * @author Lost Academy Group
 	 */
 	private final class CheckerTask implements Runnable {
 

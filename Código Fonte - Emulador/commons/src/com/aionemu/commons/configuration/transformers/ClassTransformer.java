@@ -5,7 +5,7 @@ import java.io.InvalidClassException;
 import com.aionemu.commons.configuration.TransformationTypeInfo;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class ClassTransformer extends PropertyTransformer<Class<?>> {
 

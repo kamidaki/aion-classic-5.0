@@ -2,6 +2,8 @@ package com.lostacademy.ha;
 
 /**
  * Immutable data records for persistent SQLite outbox entries, aggregate stats, and conflict audit items.
+ *
+ * @author Lost Academy Group
  */
 public record OutboxEntry(
 	long opSeq,

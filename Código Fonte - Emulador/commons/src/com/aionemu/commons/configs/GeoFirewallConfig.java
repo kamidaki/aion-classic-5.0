@@ -5,7 +5,7 @@ import com.aionemu.commons.configuration.Property;
 /**
  * Geographic Firewall configuration mapped from geo_firewall.properties.
  * 
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class GeoFirewallConfig {
 

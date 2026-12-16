@@ -24,6 +24,8 @@ import com.lostacademy.ha.OutboxEntry.OutboxStats;
 /**
  * ACID outbox journal persisted inside each domain's SQLite database alongside local state updates.
  * Captures original MySQL SQL plus typed JDBC parameters so reconciliation replays idempotently.
+ *
+ * @author Lost Academy Group
  */
 public final class OutboxJournalDao {
 

@@ -35,7 +35,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  *
  * Geographic Firewall & IP Allow-list Service.
  * <p>

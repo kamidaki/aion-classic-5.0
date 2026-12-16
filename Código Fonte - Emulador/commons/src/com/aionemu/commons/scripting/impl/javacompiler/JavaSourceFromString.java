@@ -6,7 +6,7 @@ import javax.tools.JavaFileObject;
 import javax.tools.SimpleJavaFileObject;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class JavaSourceFromString extends SimpleJavaFileObject {
 

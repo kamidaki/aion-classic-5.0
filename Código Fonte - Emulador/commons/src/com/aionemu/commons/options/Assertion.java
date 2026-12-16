@@ -1,7 +1,7 @@
 package com.aionemu.commons.options;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public final class Assertion {
 

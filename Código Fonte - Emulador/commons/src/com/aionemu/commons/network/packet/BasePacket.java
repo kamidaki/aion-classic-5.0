@@ -1,7 +1,7 @@
 package com.aionemu.commons.network.packet;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public abstract class BasePacket {
 

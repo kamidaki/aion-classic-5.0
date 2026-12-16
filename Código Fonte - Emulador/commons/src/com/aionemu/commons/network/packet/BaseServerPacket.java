@@ -3,7 +3,7 @@ package com.aionemu.commons.network.packet;
 import java.nio.ByteBuffer;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public abstract class BaseServerPacket extends BasePacket {
 

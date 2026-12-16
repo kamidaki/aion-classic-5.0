@@ -9,6 +9,9 @@ import java.util.Map;
 import com.aionemu.commons.configuration.TransformationException;
 import com.aionemu.commons.configuration.TransformationTypeInfo;
 
+/**
+ * @author Lost Academy Group
+ */
 public class MapTransformer {
 
 	public static Map<?, ?> transform(Map<String, String> values, Class<?> type, Type... genericTypeArgs) throws Exception {

@@ -30,6 +30,8 @@ import com.zaxxer.hikari.HikariDataSource;
  * Resolves the partitioned SQLite database file for the running Aion Classic 5.0 server domain
  * (LoginServer, ChatServer, GameForge, Remake, BattleRoyale), initializes WAL journaling and
  * schema DDL from embedded {@code /sqlite/schema_*.sql} resources, and validates DB integrity.
+ *
+ * @author Lost Academy Group
  */
 public final class SqliteSchemaBootstrap {
 

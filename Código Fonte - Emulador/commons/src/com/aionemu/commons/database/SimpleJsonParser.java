@@ -9,7 +9,7 @@ import java.util.Map;
  * Lightweight, zero-dependency RFC 8259 JSON parser used by {@link DatabaseFallbackConfigLoader}.
  * Avoids third-party reflection/Unsafe-based JSON libraries during early server bootstrap on JDK 25+.
  *
- * @author Lost Academy Team
+ * @author Lost Academy Group
  */
 final class SimpleJsonParser {
 

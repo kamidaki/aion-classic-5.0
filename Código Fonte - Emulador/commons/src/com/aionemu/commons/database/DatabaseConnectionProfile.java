@@ -10,7 +10,7 @@ import java.util.regex.Pattern;
  * Garante que credenciais de fontes diferentes nunca sejam combinadas e que senhas
  * nunca sejam expostas em logs ou mensagens de erro.
  *
- * @author Lost Academy Team
+ * @author Lost Academy Group
  */
 public record DatabaseConnectionProfile(
 	String sourceLabel,

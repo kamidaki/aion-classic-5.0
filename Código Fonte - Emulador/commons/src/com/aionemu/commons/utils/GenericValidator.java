@@ -3,6 +3,9 @@ package com.aionemu.commons.utils;
 import java.util.Collection;
 import java.util.Map;
 
+/**
+ * @author Lost Academy Group
+ */
 public class GenericValidator {
 
 	public static boolean isBlankOrNull(String s) {

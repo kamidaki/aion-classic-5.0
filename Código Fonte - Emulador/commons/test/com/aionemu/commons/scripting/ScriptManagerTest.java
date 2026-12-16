@@ -8,6 +8,9 @@ import org.junit.jupiter.api.Test;
 
 import com.aionemu.commons.scripting.classlistener.OnClassLoadUnloadListener;
 
+/**
+ * @author Lost Academy Group
+ */
 public class ScriptManagerTest {
 
 	public static final String SYSTEM_PROPERTY_KEY_CLASS_LOADED = "ScriptManagerClassLoaded";

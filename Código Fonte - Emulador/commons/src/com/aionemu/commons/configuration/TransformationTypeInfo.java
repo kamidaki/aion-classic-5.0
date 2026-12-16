@@ -5,7 +5,7 @@ import java.lang.reflect.Type;
 import java.lang.reflect.WildcardType;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class TransformationTypeInfo {
 

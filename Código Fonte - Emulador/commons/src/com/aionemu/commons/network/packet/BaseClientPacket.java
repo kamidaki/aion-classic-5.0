@@ -12,7 +12,7 @@ import com.aionemu.commons.network.AConnection;
 import com.aionemu.commons.utils.NetworkUtils;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public abstract class BaseClientPacket<T extends AConnection<?>> extends BasePacket implements Runnable {
 

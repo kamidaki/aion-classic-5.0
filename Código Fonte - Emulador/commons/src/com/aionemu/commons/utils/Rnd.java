@@ -9,7 +9,7 @@ import java.util.stream.LongStream;
 import org.slf4j.LoggerFactory;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public final class Rnd {
 

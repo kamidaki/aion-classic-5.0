@@ -5,7 +5,7 @@ import java.util.TimeZone;
 import com.aionemu.commons.configuration.TransformationTypeInfo;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class TimeZoneTransformer extends PropertyTransformer<TimeZone> {
 
