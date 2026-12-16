@@ -104,6 +104,7 @@ public class InstanceService {
 		}
 		instance.getInstanceHandler().onInstanceDestroy();
 		WalkerFormator.onInstanceDestroy(worldId, instanceId);
+		com.aionemu.gameserver.world.geo.GeoService.getInstance().removeInstance(worldId, instanceId);
 	}
 
 	public static WorldMapInstance getOrRegisterInstance(int worldId, Player player) {

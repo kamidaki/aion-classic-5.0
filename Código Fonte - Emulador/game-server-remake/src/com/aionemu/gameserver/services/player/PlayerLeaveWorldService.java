@@ -6,7 +6,7 @@ import java.util.concurrent.Future;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.lostacademy.nav.NavData;
+import com.aionemu.gameserver.world.geo.GeoService;
 import com.aionemu.gameserver.configs.main.AutoGroupConfig;
 import com.aionemu.gameserver.dao.*;
 import com.aionemu.gameserver.dataholders.DataManager;
@@ -140,7 +140,7 @@ public class PlayerLeaveWorldService {
 				}
 				safeRun(player, "MultiClientingService", () -> MultiClientingService.onLeaveWorld(player));
 				if (player.getPosition() != null) {
-					safeRun(player, "NavData", () -> NavData.getInstance().onPlayerLeaveMap(player.getWorldId()));
+					safeRun(player, "NavigationCache", () -> GeoService.getInstance().onRealPlayerLeaveWorld(player.getWorldId()));
 				}
 				safeRun(player, "InstanceService", () -> InstanceService.onLogout(player));
 				safeRun(player, "GMService", () -> GMService.getInstance().onPlayerLogout(player));

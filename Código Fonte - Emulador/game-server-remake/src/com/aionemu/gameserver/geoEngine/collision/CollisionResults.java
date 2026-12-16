@@ -13,6 +13,7 @@ public class CollisionResults implements Iterable<CollisionResult> {
 	private boolean onlyFirst;
 	private IgnoreProperties ignoreProperties;
 	private boolean invalidateSlopingSurface;
+	private boolean collectSurfaceNormals;
 
 	public CollisionResults(byte intentions, int instanceId, IgnoreProperties ignoreProperties) {
 		this(intentions, instanceId, false, ignoreProperties);
@@ -41,6 +42,7 @@ public class CollisionResults implements Iterable<CollisionResult> {
 		this.results.clear();
 		this.sorted = true;
 		this.invalidateSlopingSurface = false;
+		this.collectSurfaceNormals = false;
 		this.intentions = intentions;
 		this.instanceId = instanceId;
 		this.onlyFirst = searchFirst;
@@ -164,5 +166,13 @@ public class CollisionResults implements Iterable<CollisionResult> {
 
 	public void setInvalidateSlopingSurface(boolean invalidateSlopingSurface) {
 		this.invalidateSlopingSurface = invalidateSlopingSurface;
+	}
+
+	public boolean shouldCollectSurfaceNormals() {
+		return collectSurfaceNormals;
+	}
+
+	public void setCollectSurfaceNormals(boolean collectSurfaceNormals) {
+		this.collectSurfaceNormals = collectSurfaceNormals;
 	}
 }

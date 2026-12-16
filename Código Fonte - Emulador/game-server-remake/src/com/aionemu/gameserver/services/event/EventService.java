@@ -215,6 +215,7 @@ public class EventService {
 		}
 		if (oldEventTheme != newEventTheme) {
 			eventTheme = newEventTheme;
+			com.aionemu.gameserver.world.geo.GeoService.getInstance().invalidateBlockedNodes();
 			PacketSendUtility.broadcastToWorld(new SM_VERSION_CHECK(eventTheme)); // update city decoration (logged in players see changes after teleport)
 		}
 	}

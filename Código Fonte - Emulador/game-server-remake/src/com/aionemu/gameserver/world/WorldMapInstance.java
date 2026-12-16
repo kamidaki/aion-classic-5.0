@@ -131,6 +131,7 @@ public abstract class WorldMapInstance implements Iterable<VisibleObject> {
 			if (getParent().isFlightAllowed())
 				player.setInsideZoneType(ZoneType.FLY);
 			worldMapPlayers.put(object.getObjectId(), player);
+			com.aionemu.gameserver.world.geo.GeoService.getInstance().onRealPlayerEnterWorld(getMapId());
 		}
 	}
 
@@ -144,6 +145,7 @@ public abstract class WorldMapInstance implements Iterable<VisibleObject> {
 				player.getController().onLeaveFlyArea();
 			}
 			worldMapPlayers.remove(object.getObjectId());
+			com.aionemu.gameserver.world.geo.GeoService.getInstance().onRealPlayerLeaveWorld(getMapId());
 		} else if (object instanceof Npc) {
 			worldMapNpcs.remove(object.getObjectId());
 		}
@@ -151,6 +153,10 @@ public abstract class WorldMapInstance implements Iterable<VisibleObject> {
 
 	public int getPlayerCount() {
 		return worldMapPlayers.size();
+	}
+
+	public boolean hasRealPlayers() {
+		return !worldMapPlayers.isEmpty();
 	}
 
 	public List<Player> getPlayersInside() {

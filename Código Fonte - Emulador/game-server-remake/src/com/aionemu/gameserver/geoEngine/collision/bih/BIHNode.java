@@ -179,6 +179,7 @@ public final class BIHNode {
 					// fix invisible walls
 					if (worldSpaceDist > r.limit)
 						continue;
+					Vector3f surfaceNormal = results.shouldCollectSurfaceNormals() ? CollisionResult.upwardNormal(v1, v2, v3) : null;
 					if (results.shouldInvalidateSlopingSurface()) {
 						// taken from https://www.scratchapixel.com/lessons/3d-basic-rendering/ray-tracing-rendering-a-triangle/geometry-of-a-triangle
 						Vector3f planeNormal = v2.subtractLocal(v1).crossLocal(v3.subtractLocal(v1)).normalizeLocal();
@@ -188,7 +189,7 @@ public final class BIHNode {
 						if (elevationAngleRad > results.getSlopingSurfaceAngleRad())
 							tempVarsContactPoint.setZ(Float.NaN);
 					}
-					results.addCollision(new CollisionResult(new Vector3f(tempVarsContactPoint), worldSpaceDist));
+					results.addCollision(new CollisionResult(new Vector3f(tempVarsContactPoint), worldSpaceDist, surfaceNormal));
 					cols++;
 					if (results.isOnlyFirst())
 						break stackloop;

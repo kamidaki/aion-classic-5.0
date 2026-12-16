@@ -405,4 +405,11 @@ public class Npc extends Creature {
 	public SummonOwner getSummonOwner() {
 		return summonOwner;
 	}
+
+	/**
+	 * @return True if this NPC ignores physical wall collisions during navigation checks.
+	 */
+	public boolean passesWalls() {
+		return false;
+	}
 }

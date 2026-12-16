@@ -1,6 +1,6 @@
 package com.aionemu.gameserver.ai.manager;
 
-import com.lostacademy.nativepath.PathDatService;
+import com.aionemu.gameserver.world.geo.GeoService;
 import com.aionemu.gameserver.ai.AILogger;
 import com.aionemu.gameserver.ai.AIState;
 import com.aionemu.gameserver.ai.AISubState;
@@ -140,10 +140,9 @@ public class AttackManager {
 			if (!PositionUtil.isInRange(npc, target, 60.0f, false)) {
 				return true;
 			}
-			if (PathDatService.getInstance().usaGrade(npc)) {
-				// Mapa com grade: desiste só quando não há rota andando de até 100 m até o alvo, por 2 s seguidos (decisão de 27/10/2026:
-				// enquanto houver caminho, ele persegue, mesmo que a volta pela rampa leve mais que os 8 s do oficial)
-				if (PathDatService.getInstance().millisInalcancavel(npc) >= GIVEUP_INALCANCAVEL_MS) {
+			if (GeoService.getInstance().getNavigation(npc.getWorldId()) != null) {
+				// Mapa com grafo de navegação BANV v2: desiste quando não há rota até o alvo por 2 s seguidos
+				if (npc.getMoveController().getMillisUnreachable() >= GIVEUP_INALCANCAVEL_MS) {
 					return true;
 				}
 			} else if (!npc.isInInstance() && npc.getGameStats().getMillisSemAtacar() > GIVEUP_SEM_ATACAR_MS) {

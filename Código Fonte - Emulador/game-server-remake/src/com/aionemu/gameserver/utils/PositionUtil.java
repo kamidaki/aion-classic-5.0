@@ -1,11 +1,13 @@
 package com.aionemu.gameserver.utils;
 
 import com.aionemu.gameserver.controllers.movement.CreatureMoveController;
+import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.geometry.Point3D;
+import com.aionemu.gameserver.model.templates.world.WorldMapTemplate;
 import com.aionemu.gameserver.model.templates.zone.Point2D;
 import com.aionemu.gameserver.skillengine.properties.AreaDirections;
 
@@ -365,6 +367,24 @@ public class PositionUtil {
 		}
 
 		return closestPoint;
+	}
+
+	/**
+	 * The map bounds check: x and y in [0, world size), maximum exclusive.
+	 */
+	public static boolean isInsideMap(int worldId, float x, float y) {
+		WorldMapTemplate template = DataManager.WORLD_MAPS_DATA == null ? null : DataManager.WORLD_MAPS_DATA.getTemplate(worldId);
+		if (template == null)
+			return true;
+		int worldSize = template.getWorldSize();
+		return !(x < 0f || worldSize <= x || y < 0f || worldSize <= y);
+	}
+
+	/**
+	 * @return True if the point has at least three components and its x, y and z are all finite.
+	 */
+	public static boolean isFinite(float[] point) {
+		return point != null && point.length >= 3 && Float.isFinite(point[0]) && Float.isFinite(point[1]) && Float.isFinite(point[2]);
 	}
 
 	/**

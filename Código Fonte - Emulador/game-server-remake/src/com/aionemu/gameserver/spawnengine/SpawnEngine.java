@@ -93,11 +93,11 @@ public class SpawnEngine {
 
 	/**
 	 * Resolves the authoritative ground/walkable Z coordinate for a ground NPC spawn at (x, y) near referenceZ.
-	 * Uses active NavMesh triangle plane interpolation first, then GeoEngine collision raycasting within a safe vertical window
+	 * Uses the BANV v2 navigation graph when loaded, then GeoEngine collision raycasting within a safe vertical window
 	 * so NPCs do not spawn embedded underground or floating above terrain/floors.
 	 */
 	public static float resolveSpawnGroundZ(int worldId, float x, float y, float referenceZ, int instanceIndex) {
-		float navZ = com.lostacademy.nav.NavService.getInstance().getNavSurfaceZ(worldId, x, y, referenceZ);
+		float navZ = com.aionemu.gameserver.world.geo.GeoService.getInstance().getNavigationSurfaceZ(worldId, x, y, referenceZ);
 		if (!Float.isNaN(navZ)) {
 			float diff = navZ - referenceZ;
 			// Correct embedded spawns (up to 6m underground) or floating spawns (up to 5m above surface)

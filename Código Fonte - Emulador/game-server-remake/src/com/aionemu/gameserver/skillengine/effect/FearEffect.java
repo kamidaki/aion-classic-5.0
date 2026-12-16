@@ -29,7 +29,6 @@ import com.aionemu.gameserver.utils.PositionUtil;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 import com.aionemu.gameserver.configs.main.GeoDataConfig;
 import com.aionemu.gameserver.world.geo.GeoService;
-import com.lostacademy.nav.NavService;
 
 /**
  * @author Lost Academy Team & Durak
@@ -113,18 +112,21 @@ public class FearEffect extends EffectTemplate {
 				float maxDistance = effected.getGameStats().getMovementSpeedFloat() * FLEE_SECONDS;
 				boolean movedByNav = false;
 				float targetX = 0, targetY = 0, targetZ = 0;
-				if (GeoDataConfig.GEO_NAV_ENABLE) {
+				if (GeoDataConfig.NAVIGATION_ENABLE) {
 					double rad = Math.toRadians(angle);
 					float desiredX = effected.getX() + (float) Math.cos(rad) * maxDistance;
 					float desiredY = effected.getY() + (float) Math.sin(rad) * maxDistance;
-					float navZ = NavService.getInstance().getNavSurfaceZ(effected.getWorldId(), desiredX, desiredY, effected.getZ());
+					float navZ = GeoService.getInstance().getNavigationSurfaceZ(effected.getWorldId(), desiredX, desiredY, effected.getZ());
 					float testZ = Float.isNaN(navZ) ? effected.getZ() : navZ;
-					float[][] path = NavService.getInstance().navigateToLocation(effected, desiredX, desiredY, testZ);
-					if (path != null && path.length > 0 && path[0] != null && path[0].length >= 3) {
-						targetX = path[0][0];
-						targetY = path[0][1];
-						targetZ = path[0][2];
-						movedByNav = true;
+					float[][] path = GeoService.getInstance().findNavigationRoute(effected, desiredX, desiredY, testZ);
+					if (path != null && path.length > 0) {
+						float[] step = path.length > 1 && path[1] != null && path[1].length >= 3 ? path[1] : path[0];
+						if (step != null && step.length >= 3) {
+							targetX = step[0];
+							targetY = step[1];
+							targetZ = step[2];
+							movedByNav = true;
+						}
 					}
 				}
 				if (!movedByNav) {

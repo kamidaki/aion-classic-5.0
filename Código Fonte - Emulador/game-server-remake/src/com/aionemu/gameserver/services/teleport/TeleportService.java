@@ -5,9 +5,6 @@ import java.util.concurrent.FutureTask;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.lostacademy.nativepath.PathDatService;
-import com.lostacademy.nav.NavData;
-import com.lostacademy.nav.NavService;
 
 import com.aionemu.gameserver.configs.administration.AdminConfig;
 import com.aionemu.gameserver.configs.main.GeoDataConfig;
@@ -207,7 +204,7 @@ public class TeleportService {
 		abortPlayerActions(player);
 		com.lostacademy.Dps_Meter.DpsService.sendPlayerState(player, true, true);
 		if (player.getWorldId() != worldId) {
-			NavData.getInstance().onPlayerEnterMap(worldId);
+			GeoService.getInstance().onRealPlayerEnterWorld(worldId);
 		}
 		// despawn from world and send animation to others (also ends flying)
 		World.getInstance().despawn(player, animation.getDefaultObjectDeleteAnimation());
@@ -263,8 +260,8 @@ public class TeleportService {
 		if (currentWorldId != worldId || player.getInstanceId() != instanceId) {
 			InstanceService.onLeaveInstance(player);
 			if (currentWorldId != worldId) {
-				NavData.getInstance().onPlayerLeaveMap(currentWorldId);
-				NavData.getInstance().onPlayerEnterMap(worldId);
+				GeoService.getInstance().onRealPlayerLeaveWorld(currentWorldId);
+				GeoService.getInstance().onRealPlayerEnterWorld(worldId);
 			}
 		}
 		World.getInstance().setPosition(player, worldId, instanceId, x, y, z, heading);
@@ -367,13 +364,11 @@ public class TeleportService {
 
 	/**
 	 * Resolve uma posição segura, caminhável e livre de colisão dentro de no máximo {@link #MAX_QUEST_TELEPORT_RADIUS} (3.0m)
-	 * ao redor do NPC de destino, utilizando GeoData, PathDat e NavMesh já existentes, e sempre orienta o personagem para o NPC.
+	 * ao redor do NPC de destino, utilizando GeoData e o grafo de navegação BANV v2, e sempre orienta o personagem para o NPC.
 	 */
 	public static SafeTeleportSpot resolveSafeNpcTeleportPosition(int worldId, int instanceId, float npcX, float npcY, float npcZ, byte npcHeading,
 		float npcRadius) {
 		GeoService geo = GeoService.getInstance();
-		PathDatService pathDat = PathDatService.getInstance();
-		NavService nav = NavService.getInstance();
 
 		float baseNpcZ = npcZ;
 		boolean hasGeo = GeoDataConfig.GEO_ENABLE;
@@ -384,8 +379,7 @@ public class TeleportService {
 			}
 		}
 
-		boolean hasPathGrid = pathDat.temGrade(worldId);
-		boolean hasNav = !hasPathGrid && nav.hasNavMap(worldId);
+		boolean hasNav = GeoDataConfig.NAVIGATION_ENABLE && geo.getNavigation(worldId) != null;
 
 		float frontAngleDeg = PositionUtil.convertHeadingToAngle(npcHeading);
 		float idealRadius = Math.max(1.5f, Math.min(2.6f, 1.3f + Math.max(0.2f, npcRadius)));
@@ -431,20 +425,19 @@ public class TeleportService {
 					relaxedFallback = new SafeTeleportSpot(cx, cy, cz, facingNpc);
 				}
 
-				// 3. Valida superfície caminhável na grade PathDat ou NavMesh
-				if (hasPathGrid) {
-					float gridZ = pathDat.pisoZ(worldId, cx, cy, cz);
-					if (Float.isNaN(gridZ) || Math.abs(gridZ - cz) > 1.2f) {
+				// 3. Valida superfície caminhável e reta desobstruída no grafo BANV v2
+				if (hasNav) {
+					float navZ = geo.getNavigationSurfaceZ(worldId, cx, cy, cz);
+					if (Float.isNaN(navZ) || Math.abs(navZ - cz) > 1.2f) {
 						continue;
 					}
-					if (!pathDat.retaAndavel(worldId, cx, cy, gridZ, npcX, npcY, baseNpcZ)) {
+					if (!geo.isNavigationWalkable(worldId, instanceId, cx, cy, navZ)) {
 						continue;
 					}
-					cz = gridZ;
-				} else if (hasNav) {
-					if (!nav.isWalkablePoint(worldId, cx, cy, cz)) {
+					if (!geo.isStraightNavigationWalkable(worldId, instanceId, cx, cy, navZ, npcX, npcY, baseNpcZ)) {
 						continue;
 					}
+					cz = navZ;
 				}
 
 				// 4. Valida linha desobstruída até o NPC (sem paredes, pilares, grades ou balcões) + folga local do corpo
@@ -820,8 +813,8 @@ public class TeleportService {
 				hadInstanceLeave = DataManager.WORLD_MAPS_DATA.getTemplate(currentWorldId).isInstance();
 				InstanceService.onLeaveInstance(player);
 				if (currentWorldId != worldId) {
-					NavData.getInstance().onPlayerLeaveMap(currentWorldId);
-					NavData.getInstance().onPlayerEnterMap(worldId);
+					GeoService.getInstance().onRealPlayerLeaveWorld(currentWorldId);
+					GeoService.getInstance().onRealPlayerEnterWorld(worldId);
 				}
 			}
 			World.getInstance().setPosition(player, worldId, instanceId, x, y, z, h);

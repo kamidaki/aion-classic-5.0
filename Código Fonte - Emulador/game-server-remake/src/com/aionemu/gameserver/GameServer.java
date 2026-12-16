@@ -95,8 +95,6 @@ public class GameServer {
 			GeoService.getInstance()).parallel().forEach(GameEngine::init);
 		// ZoneService.getInstance().saveMaterialZones();
 
-		com.lostacademy.nav.NavService.getInstance().initializeNav();
-
 		World.getInstance();
 		GameTimeService.getInstance();
 

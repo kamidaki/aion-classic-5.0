@@ -234,6 +234,9 @@ public class World {
 		if (object.isSpawned())
 			despawn(object);
 		object.setPosition(pos);
+		if (object instanceof Player) {
+			com.aionemu.gameserver.world.geo.GeoService.getInstance().onRealPlayerEnterWorld(mapId);
+		}
 		return true;
 	}
 
