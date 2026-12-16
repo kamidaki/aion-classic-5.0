@@ -144,23 +144,7 @@ public class DatabaseSchemaService {
 			") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;"
 		);
 
-		// 10. player_hits (Rastreamento de combos e histórico de golpes)
-		executeSql(con,
-			"CREATE TABLE IF NOT EXISTS `player_hits` (" +
-			"  `account_id` INT NOT NULL," +
-			"  `player_id` INT NOT NULL," +
-			"  `cumulative_reward` INT NOT NULL DEFAULT '0'," +
-			"  `better_amount_hits` INT NOT NULL DEFAULT '0'," +
-			"  `daily_hits` INT NOT NULL DEFAULT '0'," +
-			"  `weekly_hits` INT NOT NULL DEFAULT '0'," +
-			"  `monthly_hits` INT NOT NULL DEFAULT '0'," +
-			"  `year_hits` INT NOT NULL DEFAULT '0'," +
-			"  `total_hits` INT NOT NULL DEFAULT '0'," +
-			"  PRIMARY KEY (`account_id`, `player_id`)" +
-			") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;"
-		);
-
-		// 11. player_secure_area_log (Registro e histórico de transições do Secure Area / FFA)
+		// 10. player_secure_area_log (Registro e histórico de transições do Secure Area / FFA)
 		executeSql(con,
 			"CREATE TABLE IF NOT EXISTS `player_secure_area_log` (" +
 			"  `id` INT NOT NULL AUTO_INCREMENT," +

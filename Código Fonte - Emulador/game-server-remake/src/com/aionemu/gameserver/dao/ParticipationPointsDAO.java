@@ -13,9 +13,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.aionemu.commons.database.DatabaseFactory;
-import com.aionemu.gameserver.model.gameobjects.player.Player;
-import com.aionemu.gameserver.world.World;
-import com.lostacademy.Dps_Meter.DpsService;
 
 public class ParticipationPointsDAO {
 
@@ -53,20 +50,6 @@ public class ParticipationPointsDAO {
 		} catch (SQLException e) {
 			log.error("Erro ao inicializar tabela player_participation_points", e);
 		}
-	}
-
-	private static Player findOnlinePlayerByAccount(int accountId) {
-		for (Player p : World.getInstance().getAllPlayers()) {
-			if (p.getAccount() != null && p.getAccount().getId() == accountId) {
-				return p;
-			}
-		}
-		return null;
-	}
-
-	private static void notifyAndLog(Player player, long delta, String source) {
-		if (player == null) return;
-		DpsService.getInstance().sendParticipationNotification(player, delta, getPoints(player.getAccount().getId()));
 	}
 
 	public static long getPoints(int accountId) {
@@ -107,7 +90,6 @@ public class ParticipationPointsDAO {
 			stmt.setTimestamp(5, now);
 			stmt.executeUpdate();
 			pointsCache.compute(accountId, (k, v) -> v == null ? null : Math.max(0L, v + pointsToAdd));
-			notifyAndLog(findOnlinePlayerByAccount(accountId), pointsToAdd, "participation_points");
 			return true;
 		} catch (SQLException e) {
 			log.error("Erro ao adicionar pontos de participacao para account_id={}", accountId, e);
@@ -146,7 +128,6 @@ public class ParticipationPointsDAO {
 					int accId = entry.getKey();
 					long d = entry.getValue();
 					pointsCache.compute(accId, (k, v) -> v == null ? null : Math.max(0L, v + d));
-					notifyAndLog(findOnlinePlayerByAccount(accId), d, "participation_points_batch");
 				}
 			}
 			return true;
@@ -168,7 +149,6 @@ public class ParticipationPointsDAO {
 			boolean debited = stmt.executeUpdate() == 1;
 			if (debited) {
 				pointsCache.compute(accountId, (k, v) -> v == null ? null : Math.max(0L, v - pointsToDebit));
-				notifyAndLog(findOnlinePlayerByAccount(accountId), -pointsToDebit, "participation_points");
 			}
 			return debited;
 		} catch (SQLException e) {
@@ -178,13 +158,11 @@ public class ParticipationPointsDAO {
 	}
 
 	public static void clearPoints(int accountId) {
-		long before = getPoints(accountId);
 		try (Connection con = DatabaseFactory.getConnection();
 			 PreparedStatement stmt = con.prepareStatement(CLEAR_QUERY)) {
 			stmt.setInt(1, accountId);
 			stmt.executeUpdate();
 			pointsCache.put(accountId, 0L);
-			notifyAndLog(findOnlinePlayerByAccount(accountId), -before, "participation_clear");
 		} catch (SQLException e) {
 			log.error("Erro ao limpar pontos de participacao para account_id={}", accountId, e);
 		}

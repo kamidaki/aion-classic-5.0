@@ -101,8 +101,6 @@ public class PlayerLeaveWorldService {
 			final PlayerCommonData pcd = player.getCommonData();
 
 			try {
-				safeRun(player, "DpsService", () -> com.lostacademy.Dps_Meter.DpsService.sendPlayerState(player, false, false));
-				safeRun(player, "ComboService", () -> com.lostacademy.lostsocket.combat.ComboService.getInstance().onPlayerLogout(player));
 				safeRun(player, "BattlePassService", () -> BattlePassService.getInstance().onLeaveWorld(player));
 
 				safeRun(player, "validatePosition", () -> {

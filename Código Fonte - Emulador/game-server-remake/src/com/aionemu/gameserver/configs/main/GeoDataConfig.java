@@ -67,7 +67,7 @@ public class GeoDataConfig {
 	/**
 	 * Maximum number of decoded navigation maps retained simultaneously in the LRU cache (active maps are never evicted).
 	 */
-	@Property(key = "gameserver.navigation.cache.max_maps", defaultValue = "15")
+	@Property(key = "gameserver.navigation.cache.max_maps", defaultValue = "30")
 	public static int NAVIGATION_CACHE_MAX_MAPS;
 
 	/**

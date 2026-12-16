@@ -215,40 +215,6 @@ public class WebSocketClientSession implements Runnable {
 						this.playerObjectId = id;
 						server.bindPlayer(id, this);
 						log.info("[LostSocket] Sessao vinculada ao jogador objId={} de {}", id, socket.getRemoteSocketAddress());
-						try {
-							var p = com.aionemu.gameserver.world.World.getInstance().getPlayer(id);
-							if (p != null) {
-								boolean inWorld = p.isSpawned();
-								boolean isMovie = p.isInCustomState(com.aionemu.gameserver.model.gameobjects.player.CustomPlayerState.WATCHING_CUTSCENE);
-								com.lostacademy.Dps_Meter.DpsService.sendPlayerState(p, inWorld, isMovie);
-							}
-						} catch (Exception ignored) {
-						}
-					}
-				}
-				return;
-			}
-
-			// Configuracao de visibilidade do Combo UI: aplicar APENAS para este jogador
-			if (msg.contains("SET_COMBO_VISIBILITY")) {
-				boolean visible = msg.contains("\"visible\":true") || msg.contains(":1") || msg.endsWith("1");
-				boolean hidden = !visible;
-				if (this.playerObjectId > 0) {
-					com.lostacademy.lostsocket.combat.ComboService.getInstance().setComboUiHidden(this.playerObjectId, hidden);
-					log.info("[LostSocket] Status do Combo UI do jogador objId={} atualizado para: visible={}", this.playerObjectId, visible);
-				} else {
-					// Fallback por IP
-					String ip = getClientIp();
-					if (ip != null) {
-						for (var p : com.aionemu.gameserver.world.World.getInstance().getAllPlayers()) {
-							if (p != null && p.isOnline() && p.getClientConnection() != null && ip.equals(p.getClientConnection().getIP())) {
-								this.playerObjectId = p.getObjectId();
-								server.bindPlayer(this.playerObjectId, this);
-								com.lostacademy.lostsocket.combat.ComboService.getInstance().setComboUiHidden(this.playerObjectId, hidden);
-								log.info("[LostSocket] Status do Combo UI do jogador objId={} (via IP) atualizado para: visible={}", this.playerObjectId, visible);
-								break;
-							}
-						}
 					}
 				}
 				return;

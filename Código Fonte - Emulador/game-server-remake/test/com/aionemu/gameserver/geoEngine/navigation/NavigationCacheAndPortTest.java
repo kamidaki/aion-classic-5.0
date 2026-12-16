@@ -234,7 +234,7 @@ public class NavigationCacheAndPortTest {
 		assertTrue(GeoDataConfig.NAVIGATION_ENABLE);
 		assertEquals("data/navigation", GeoDataConfig.NAVIGATION_DIRECTORY);
 		assertTrue(GeoDataConfig.NAVIGATION_LAZY_ENABLE);
-		assertEquals(15, GeoDataConfig.NAVIGATION_CACHE_MAX_MAPS);
+		assertEquals(30, GeoDataConfig.NAVIGATION_CACHE_MAX_MAPS);
 		assertEquals(300, GeoDataConfig.NAVIGATION_CACHE_IDLE_UNLOAD_SECONDS);
 
 		Path navDir = Path.of("data/navigation");
