@@ -223,7 +223,7 @@ Os sistemas legados **NavMesh Recast** (`com.lostacademy.nav`, `data/nav/`), **E
      - `gameserver.navigation.enable = true`
      - `gameserver.navigation.directory = data/navigation`
      - `gameserver.navigation.lazy.enable = true`
-     - `gameserver.navigation.cache.max_maps = 15`
+     - `gameserver.navigation.cache.max_maps = 30`
      - `gameserver.navigation.cache.idle_unload_seconds = 300`
 2. **Camada de Geometria e Colisão (`GeoService` em `com.aionemu.gameserver.world.geo` + `geoEngine/`):**
    - Arquivos `.geo`, `models.mesh` e heightmaps `.png` (`gameserver.geodata.enable`, `cansee.enable`, `fear.enable`, `npc.move`, `materials.enable`, `shields.enable`) para linha de visão (`canSee`), altura Z / normais de superfície (`Terrain.getBilinearZAt`, `GeoMap.getBestGroundZ`, `GeoMap.getSurfaceNormal`), portas dinâmicas, escudos e invalidação automática de `BlockedNodes`.

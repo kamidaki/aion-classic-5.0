@@ -155,7 +155,7 @@ gameserver.geodata.shields.enable = true
 gameserver.navigation.enable = true
 gameserver.navigation.directory = data/navigation
 gameserver.navigation.lazy.enable = true
-gameserver.navigation.cache.max_maps = 15
+gameserver.navigation.cache.max_maps = 30
 gameserver.navigation.cache.idle_unload_seconds = 300
 ```
 

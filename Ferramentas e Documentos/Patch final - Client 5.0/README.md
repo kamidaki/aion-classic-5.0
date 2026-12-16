@@ -11,6 +11,14 @@ Esta documentação centraliza os links oficiais de download, conteúdo técnico
 - **Data da publicação:** `24/11/2026`
 - **Conteúdo do patch:** Patch final do Client 5.0, incluindo portabilidade do Bard em 60%.
 
+> [!IMPORTANT]
+> ### Atualização Obrigatória da `version.dll` (`bin64`)
+> Após baixar e aplicar o patch do Google Drive no cliente, é **necessário e obrigatório** recompilar a `version.dll` atualizada a partir da pasta `Ferramentas e Documentos/Códigos bin64/Código Fonte - Version.dll` e copiar o binário compilado para dentro da pasta `bin64` do cliente — **somente se a `version.dll` atualmente em `Ferramentas e Documentos/Patch final - Client 5.0/bin64` estiver desatualizada em relação à última alteração efetuada no código-fonte dela**.
+>
+> - **Como validar:** compare a data/commit mais recente de `Ferramentas e Documentos/Códigos bin64/Código Fonte - Version.dll` com o binário em `Ferramentas e Documentos/Patch final - Client 5.0/bin64/version.dll`.
+> - **Se estiver desatualizada:** recompile a `version.dll` em `Ferramentas e Documentos/Códigos bin64/Código Fonte - Version.dll` (`build.bat` ou `AionVersionDll.sln`) e copie a DLL gerada para `bin64` do cliente (mantendo também `Ferramentas e Documentos/Patch final - Client 5.0/bin64/version.dll` sincronizada).
+> - **Se já estiver atualizada:** não é necessário recompilar; utilize diretamente a `version.dll` de `Ferramentas e Documentos/Patch final - Client 5.0/bin64` dentro da pasta `bin64` do cliente.
+
 ---
 
 ## Histórico de versões
