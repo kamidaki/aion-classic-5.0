@@ -46,14 +46,13 @@ public class Terrain {
         int y = i % heightmapYSize * heightmapUnitSize;
         throw new IOException("Encountered reserved value " + z + " at x: " + x + " y: " + y);
       }
-      int materialIndex = Byte.toUnsignedInt(landMapH32.get());
+      int materialIndex = landMapH32.get() & 0x3F;
       boolean isTerrainCutout = materialIndex == 0x3F;
       byte materialId;
       if (isTerrainCutout) {
         materialId = 0;
       } else if (materialIds == null || materialIndex >= materialIds.length) {
-        // Newer 7.x clients may reference material indices that exceed the surface types
-        // declared in leveldata.xml (e.g. map has 1 surface type but terrain uses index 5).
+        // Clients may reference material indices that exceed the surface types declared in leveldata.xml.
         // Treat as "no special material" — safe fallback that preserves terrain geometry.
         outOfRangeCount++;
         materialId = 0;
@@ -89,6 +88,41 @@ public class Terrain {
     return new Heightmap(materials.array(), heightmapXSize, heightmapYSize, "_materials");
   }
 
+  /**
+   * Exact bilinear terrain height matching server {@code Terrain.getBilinearZAt(float, float)}.
+   * Uses the same 2 m heightmap spacing, 0xFFFC low-2-bit masking, border=0 convention, and float operation order.
+   */
+  public float getBilinearZAt(float x, float y) {
+    if (heightmap == null || !(x >= 0) || !(y >= 0) || heightmapUnitSize <= 0) {
+      return Float.NaN;
+    }
+    float invUnit = 1f / heightmapUnitSize;
+    float gridX = x * invUnit;
+    float gridY = y * invUnit;
+    int left = (int) gridX;
+    int bottom = (int) gridY;
+    if (left >= heightmapXSize || bottom >= heightmapYSize) {
+      return Float.NaN;
+    }
+    float lowLow = getBilinearSample(left, bottom);
+    float highLow = getBilinearSample(left + 1, bottom);
+    float lowHigh = getBilinearSample(left, bottom + 1);
+    float highHigh = getBilinearSample(left + 1, bottom + 1);
+    float fractionX = gridX - left;
+    float fractionY = gridY - bottom;
+    float restX = 1f - fractionX;
+    float restY = 1f - fractionY;
+    return ((lowLow * restX + highLow * fractionX) * restY + (lowHigh * restX + highHigh * fractionX) * fractionY) * 2048f / (0xFFFF + 1f);
+  }
+
+  private float getBilinearSample(int xIndex, int yIndex) {
+    if (xIndex == 0 || yIndex == 0 || xIndex == heightmapXSize || yIndex == heightmapYSize) {
+      return 0f;
+    }
+    short sample = heightmap.get(yIndex + (xIndex * heightmapYSize));
+    return sample == TERRAIN_CUTOUT_MARKER ? Float.NaN : (Short.toUnsignedInt(sample) & 0xFFFC);
+  }
+
   public static class Heightmap {
     private final BufferedImage image;
     private final String fileNameSuffix;
@@ -111,10 +145,14 @@ public class Terrain {
     }
 
     public void write(Path outputFolder, boolean disableOxipng, Logger oxipngLogger) {
+      write(outputFolder, disableOxipng, false, oxipngLogger);
+    }
+
+    public void write(Path outputFolder, boolean disableOxipng, boolean forceOverwrite, Logger oxipngLogger) {
       List<String> fileNames = this.fileNames;
       String fileNameStart = fileNames.stream().sorted().collect(Collectors.joining(","));
       Path file = outputFolder.resolve(fileNameStart + fileNameSuffix + ".png");
-      if (Files.exists(file)) {
+      if (!forceOverwrite && Files.exists(file)) {
         return;
       }
       try {

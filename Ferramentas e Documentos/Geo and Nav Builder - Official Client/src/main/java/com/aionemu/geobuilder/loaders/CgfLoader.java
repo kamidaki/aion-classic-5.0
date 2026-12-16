@@ -50,7 +50,7 @@ public class CgfLoader {
         if (materialNamesAndIds.putIfAbsent(materialName, materialId) != null)
           throw new IllegalArgumentException(materialName + " is already registered");
         String materialSkillName = material.getChildText("skill_name");
-        if (materialSkillName != null || materialName.equalsIgnoreCase("mat_abyss_castle_shield"))
+        if (materialSkillName != null || materialName.equalsIgnoreCase("mat_abyss_castle_shield") || materialName.equalsIgnoreCase("mat_nobreathing"))
           useSkillMaterialIds.add(materialId);
       }
     }
@@ -205,8 +205,8 @@ public class CgfLoader {
     bb.position(bb.position() + 4); // skip vertAnim reference
 
     CgfBoneMeshData result = new CgfBoneMeshData();
-    result.vertices = new ArrayList<>();
-    result.indices = new ArrayList<>();
+    result.vertices = new ArrayList<>(verticesCount);
+    result.indices = new HashMap<>();
     for (int i = 0; i < verticesCount; i++) {
       Vector3 vec = new Vector3();
       vec.x = bb.getFloat() / 100f;
@@ -223,9 +223,9 @@ public class CgfLoader {
       meshFace.v2 = bb.getInt();
 
       int matIdx = bb.getInt();
-      CgfMaterialData material = materialDataByChunkId.get(materialIdx.get(matIdx));
-      if (isMaterialCollideable(material) || isUseSkillMaterial(material.materialId)) {
-        result.indices.add(meshFace);
+      CgfMaterialData material = getFaceMaterial(matIdx);
+      if (material.isCollision || isUseSkillMaterial(material.materialId)) {
+        result.indices.computeIfAbsent(matIdx, k -> new ArrayList<>()).add(meshFace);
       }
       bb.position(bb.position() + 4); //skip smoothing group
     }
@@ -278,6 +278,7 @@ public class CgfLoader {
     bb.get(nameBytes);
     String name = new String(nameBytes, StandardCharsets.UTF_8);
     name = name.substring(0, name.indexOf('\0'));
+    result.name = name;
     result.matType = bb.getInt();
 
     int multiCount = 0;
@@ -399,14 +400,9 @@ public class CgfLoader {
       meshFace.v2 = bb.getInt();
 
       int matIdx = bb.getInt();
-      CgfMaterialData material = materialDataByChunkId.get(materialIdx.get(matIdx));
-      if (isMaterialCollideable(material) || isUseSkillMaterial(material.materialId)) {
-        if (isUseSkillMaterial(material.materialId) || material.materialId >= 6 && material.materialId <= 9) {
-          result.indices.computeIfAbsent(matIdx, k -> new ArrayList<>()).add(meshFace);
-        } else {
-          result.indices.computeIfAbsent(0, k -> new ArrayList<>()).add(meshFace);
-        }
-      }
+      CgfMaterialData material = getFaceMaterial(matIdx);
+      if (material.isCollision || isUseSkillMaterial(material.materialId))
+        result.indices.computeIfAbsent(matIdx, k -> new ArrayList<>()).add(meshFace);
       bb.position(bb.position() + 4); //skip smoothing group
     }
     return result;
@@ -443,8 +439,43 @@ public class CgfLoader {
     boneMeshes.clear();
   }
 
+  /**
+   * Returns the axis-aligned bounds of all collidable node meshes before node transforms are applied.
+   * Matches the initial {@code CPhysicalEntity::AddGeometry} bounds registered in the client's entity grid before
+   * {@code CAnimObject::UpdatePhysics} applies node transforms.
+   */
+  public Vector3[] getInitialPhysicsBounds() {
+    float[] min = { Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY };
+    float[] max = { Float.NEGATIVE_INFINITY, Float.NEGATIVE_INFINITY, Float.NEGATIVE_INFINITY };
+    collectInitialPhysicsBounds(nodes, min, max);
+    if (min[0] == Float.POSITIVE_INFINITY)
+      return null;
+    return new Vector3[] { new Vector3(min[0], min[1], min[2]), new Vector3(max[0], max[1], max[2]) };
+  }
+
+  private void collectInitialPhysicsBounds(List<CgfNodeData> nodes, float[] min, float[] max) {
+    for (CgfNodeData node : nodes) {
+      if (node.helper != null) {
+        if (node.helper.helperType == 1 && node.children != null)
+          collectInitialPhysicsBounds(node.children, min, max);
+        continue;
+      }
+      if (!hasCollidableFaces(node))
+        continue;
+      for (Vector3 v : node.mesh.vertices) {
+        if (v.x < min[0]) min[0] = v.x;
+        if (v.y < min[1]) min[1] = v.y;
+        if (v.z < min[2]) min[2] = v.z;
+        if (v.x > max[0]) max[0] = v.x;
+        if (v.y > max[1]) max[1] = v.y;
+        if (v.z > max[2]) max[2] = v.z;
+      }
+    }
+  }
+
   public void traverseNodes(List<MeshData> meshes) {
-    traverseNodesInternal(0, meshes, nodes, new Vector3(0, 0, 0), new Vector3(1, 1, 1), null);
+    boolean hasCollidableSkillMaterialFaces = hasCollidableSkillMaterialFaces(nodes);
+    traverseNodesInternal(0, meshes, nodes, new Vector3(0, 0, 0), null, hasCollidableSkillMaterialFaces);
     for (CgfBoneAnimData bone : bones) {
       for (CgfBoneEntity entity : bone.bones) {
         Matrix4f matrix = new Matrix4f(entity.matrix[0], entity.matrix[1], entity.matrix[2], 0f,
@@ -452,17 +483,15 @@ public class CgfLoader {
           entity.matrix[6], entity.matrix[7], entity.matrix[8], 0f,
           entity.matrix[9] / 100f, entity.matrix[10] / 100f, entity.matrix[11] / 100f, 1f);
 
-        if (entity.mesh != null) {
-          MeshData meshData = new MeshData();
-          meshData.vertices = transform(entity.mesh.vertices, matrix);
-          meshData.faces = entity.mesh.indices;
-          meshes.add(meshData);
+        if (entity.mesh != null && !entity.mesh.indices.isEmpty()) {
+          addMeshFaces(meshes, transform(entity.mesh.vertices, matrix), entity.mesh.indices, hasCollidableSkillMaterialFaces);
         }
       }
     }
   }
 
-  private void traverseNodesInternal(int recursiveDepth, List<MeshData> meshes, List<CgfNodeData> nodes, Vector3 objOrigin, Vector3 parentScale, Matrix4f parentMatrix) {
+  private void traverseNodesInternal(int recursiveDepth, List<MeshData> meshes, List<CgfNodeData> nodes, Vector3 objOrigin, Matrix4f parentMatrix,
+    boolean hasCollidableSkillMaterialFaces) {
     for (CgfNodeData node : nodes) {
 
       Vector3 locPos = new Vector3(node.position.x + objOrigin.x, node.position.y + objOrigin.y, node.position.z + objOrigin.z); //node.position;
@@ -479,7 +508,7 @@ public class CgfLoader {
           if (node.isGroupHead) {
             locPos = new Vector3(locPos.x / node.scale.x, locPos.y / node.scale.y, locPos.z / node.scale.z);
           }
-          traverseNodesInternal(recursiveDepth + 1, meshes, node.children, locPos, node.scale, tMatrix);
+          traverseNodesInternal(recursiveDepth + 1, meshes, node.children, locPos, tMatrix, hasCollidableSkillMaterialFaces);
         }
         continue;
       }
@@ -491,35 +520,85 @@ public class CgfLoader {
         locPos.x / 100f, locPos.y / 100f, locPos.z / 100f, 1f);
       if (parentMatrix != null) {
         mat = mat.mult(parentMatrix);
-        mat = mat.mult(Matrix4f.IDENTITY);
       }
 
-      if (node.mesh.indices.size() > 0 && (isCollideable(node) || getCollidableMaterialId(node) > 0)) {
-        List<Vector3> vertices = transform(node.mesh.vertices, mat);
-        for (Map.Entry<Integer, ArrayList<MeshFace>> face : node.mesh.indices.entrySet()) {
-          MeshData meshData = new MeshData();
-          meshData.vertices = vertices;
-          meshData.faces = face.getValue();
-
-          CgfMaterialData matData = materialDataByChunkId.get(materialIdx.get(face.getKey()));
-          if (isUseSkillMaterial(matData.materialId)) {
-            if (!isMaterialCollideable(matData) || matData.materialId >= 14 && matData.materialId <= 16) { // exception for abyss core & abyss bases
-              meshData.collisionIntention = 0;
-            }
-            meshData.collisionIntention |= CollisionIntention.MATERIAL.getId();
-            meshData.materialId = matData.materialId;
-          }
-          if (matData.materialId >= 1 && matData.materialId <= 9) {
-            meshData.collisionIntention = 0;
-            if (matData.materialId <= 5) {
-              meshData.collisionIntention |= CollisionIntention.PHYSICAL_SEE_THROUGH.getId(); // players and npcs cant move but see through
-            }
-            meshData.collisionIntention |= CollisionIntention.WALK.getId(); // npcs cannot walk through
-          }
-          meshes.add(meshData);
-        }
+      if (hasCollidableFaces(node)) {
+        addMeshFaces(meshes, transform(node.mesh.vertices, mat), node.mesh.indices, hasCollidableSkillMaterialFaces);
       }
     }
+  }
+
+  private void addMeshFaces(List<MeshData> meshes, List<Vector3> vertices, Map<Integer, ArrayList<MeshFace>> indices, boolean hasCollidableSkillMaterialFaces) {
+    Map<Integer, MeshData> nodeMeshes = new TreeMap<>();
+    for (Map.Entry<Integer, ArrayList<MeshFace>> face : indices.entrySet()) {
+      CgfMaterialData matData = getFaceMaterial(face.getKey());
+      int materialId = 0;
+      int collisionIntention = CollisionIntention.PHYSICAL.getId();
+      if (isUseSkillMaterial(matData.materialId)) {
+        if (!matData.isCollision) {
+          if (hasCollidableSkillMaterialFaces || matData.name.contains("(NoDraw)"))
+            continue; // invisible ones can't be touched, visible ones are covered by the model's collidable skill material faces
+          collisionIntention = 0;
+        } else if (matData.materialId >= 14 && matData.materialId <= 16) { // exception for abyss core & abyss bases
+          collisionIntention = 0;
+        }
+        collisionIntention |= CollisionIntention.MATERIAL.getId();
+        materialId = matData.materialId;
+      } else if (matData.materialId >= 1 && matData.materialId <= 9) {
+        collisionIntention = CollisionIntention.WALK.getId(); // npcs cannot walk through
+        if (matData.materialId <= 5) {
+          collisionIntention |= CollisionIntention.PHYSICAL_SEE_THROUGH.getId(); // players and npcs cant move but see through
+        }
+      }
+
+      int key = (materialId << 16) | collisionIntention;
+      MeshData meshData = nodeMeshes.get(key);
+      if (meshData == null) {
+        meshData = new MeshData();
+        meshData.vertices = vertices;
+        meshData.faces = new ArrayList<>(face.getValue());
+        meshData.materialId = materialId;
+        meshData.collisionIntention = collisionIntention;
+        nodeMeshes.put(key, meshData);
+      } else {
+        meshData.faces.addAll(face.getValue());
+      }
+    }
+    meshes.addAll(nodeMeshes.values());
+  }
+
+  /**
+   * Models with a visible effect surface (e.g. fire on magma) mostly come with an invisible collidable copy that has the material the effect really
+   * applies (lava for that magma). Retail's server geo has only collidable faces, so it drops visible surfaces without such a copy as well. We keep
+   * those on purpose, so visible lava without collision still burns.
+   */
+  private boolean hasCollidableSkillMaterialFaces(List<CgfNodeData> nodes) {
+    for (CgfNodeData node : nodes) {
+      if (node.helper != null) {
+        if (node.helper.helperType == 1 && node.children != null && hasCollidableSkillMaterialFaces(node.children))
+          return true;
+        continue;
+      }
+      if (!hasCollidableFaces(node))
+        continue;
+      for (Integer faceMaterialIndex : node.mesh.indices.keySet()) {
+        CgfMaterialData matData = getFaceMaterial(faceMaterialIndex);
+        if (matData.isCollision && isUseSkillMaterial(matData.materialId))
+          return true;
+      }
+    }
+    return false;
+  }
+
+  private boolean hasCollidableFaces(CgfNodeData node) {
+    return node.mesh != null && !node.mesh.indices.isEmpty() && (isCollideable(node) || getCollidableMaterialId(node) > 0);
+  }
+
+  /**
+   * A face's material index points into the file's list of single materials, also for nodes with a multi material.
+   */
+  private CgfMaterialData getFaceMaterial(int faceMaterialIndex) {
+    return materialDataByChunkId.get(materialIdx.get(faceMaterialIndex));
   }
 
   public int getCollidableMaterialId(CgfNodeData node) {
@@ -624,48 +703,34 @@ public class CgfLoader {
     CgfLoader clone = new CgfLoader();
     bb.position(0);
     clone.load(bb);
-    for (CgfNodeData node : clone.nodes) {
+    clone.applyControllersAtTime(clone.nodes, time, bb);
+    return clone;
+  }
+
+  private void applyControllersAtTime(List<CgfNodeData> nodes, int time, ByteBuffer bb) throws IOException {
+    for (CgfNodeData node : nodes) {
+      if (node.children != null) {
+        applyControllersAtTime(node.children, time, bb);
+      }
       if (!isCollideable(node)) {
         continue;
       }
       if (node.positionControllerId != -1) {
-        List<CgfControllerData> cd = clone.getControllerData(node.positionControllerId, 9, bb); // TBC3
+        List<CgfControllerData> cd = getControllerData(node.positionControllerId, 9, bb); // TBC3
         for (int i = cd.size() - 1; i >= 0; i--) {
           if (time >= cd.get(i).time) {
             CgfControllerData d = cd.get(i);
-            Vector3 pos = new Vector3(d.params[0], d.params[1], d.params[2]);
-            node.position = pos;
+            node.position = new Vector3(d.params[0], d.params[1], d.params[2]);
             break;
           }
         }
       }
 
       if (node.rotationControllerId != -1) {
-        List<CgfControllerData> cd = clone.getControllerData(node.rotationControllerId, 10, bb); // TBCQ
+        List<CgfControllerData> cd = getControllerData(node.rotationControllerId, 10, bb); // TBCQ
         // FIXME doors in theo lab have nodes with broken rotations.
         // see librarydoor_04d controller=12 values: {0, 45 deg, 45 deg, 180 deg}
         // they appear in a 1-key set, so ignoring those for now.
-
-          /*
-            Quaternion rot = new Quaternion(node.rotQuat[0], node.rotQuat[1], node.rotQuat[2], node.rotQuat[3]);
-            int curTime = 0;
-            for (int i = 0; i < cd.size(); i++) {
-              CgfControllerData d = cd.get(i);
-              if (!(Math.abs(d.params[0] - 1) < 0.00001 &&
-                  Math.abs(d.params[1]) < 0.00001 &&
-                  Math.abs(d.params[2]) < 0.00001 &&
-                  Math.abs(d.params[3]) < 0.00001)) {
-                rot = Quaternion.mult(rot, Quaternion.createFromAxisAngle(new Vector3(d.params[0], d.params[1], d.params[2]), d.params[3]));
-              }
-              if ((i < cd.size() - 1 && time <= curTime + cd.get(i).time) || i == cd.size() - 1) {
-                node.rotQuat[0] = rot.x;
-                node.rotQuat[1] = rot.y;
-                node.rotQuat[2] = rot.z;
-                node.rotQuat[3] = rot.w;
-                break;
-              }
-            }
-            */
         for (int i = cd.size() - 1; i >= 0; i--) {
           if (time >= cd.get(i).time) {
             CgfControllerData d = cd.get(i);
@@ -680,7 +745,7 @@ public class CgfLoader {
       }
 
       if (node.scaleControllerId != -1) {
-        List<CgfControllerData> cd = clone.getControllerData(node.scaleControllerId, 9, bb); // TBC3
+        List<CgfControllerData> cd = getControllerData(node.scaleControllerId, 9, bb); // TBC3
         for (CgfControllerData d : cd) {
           if (d.params[0] != 1 || d.params[1] != 1 || d.params[2] != 1) {
             node.scale.x *= d.params[0];
@@ -690,7 +755,6 @@ public class CgfLoader {
         }
       }
     }
-    return clone;
   }
 
   /**
@@ -714,16 +778,16 @@ public class CgfLoader {
    * CONST = 15
    */
   private List<CgfControllerData> getControllerData(int idx, int type, ByteBuffer bb) throws IOException {
-    if (idx < 0 || idx > chunkHeaders.size()) {
+    if (idx < 0 || idx >= chunkHeaders.size()) {
       throw new IndexOutOfBoundsException();
     }
     if (chunkHeaders.get(idx).chunkType != 0xCCCC000D) { // ChunkType Controller
-      return null;
+      throw new IOException("Unexpected chunk type " + Integer.toHexString(chunkHeaders.get(idx).chunkType) + " for controller " + idx);
     }
     bb.position(chunkHeaders.get(idx).chunkOffset);
     bb.position(bb.position() + 4 * 4); // skip header
     int controllerType = bb.getInt();
-    if (controllerType != type && (controllerType != 6 && type == 9)) { // 9 = TCB3
+    if (controllerType != type && !(controllerType == 6 && type == 9)) { // 6 = BEZIER3, 9 = TCB3
       throw new IOException("Unexpected controller type. Found: " + controllerType + " expected: " + type);
     }
     int numKeys = bb.getInt();

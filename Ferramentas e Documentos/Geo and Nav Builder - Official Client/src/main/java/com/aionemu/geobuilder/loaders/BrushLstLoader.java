@@ -23,6 +23,9 @@ public class BrushLstLoader {
   public static BrushLstMeshData load(ByteBuffer brushLst) throws IOException {
     BrushLstMeshData meshData = new BrushLstMeshData();
 
+    if (brushLst.remaining() < SIGNATURE.length) {
+      throw new IOException("[BrushLstLoader] Empty or truncated brush.lst (" + brushLst.remaining() + " bytes)");
+    }
     byte[] signature = new byte[SIGNATURE.length];
     brushLst.get(signature);
     if (!Arrays.equals(SIGNATURE, signature)) {
@@ -90,12 +93,14 @@ public class BrushLstLoader {
         java.util.logging.Logger.getLogger("GeoBuilder").fine("Out of range event type " + eventType + " at index " + i + ". Resetting event type.");
         eventType = 0;
       }
-      if (eventType > 0) {
-        entry.eventType = eventType;
-        entry.type = EntryType.EVENT;
-        EVENT_MESHES.add(meshData.meshFileNames.get(entry.meshIndex));
+      if (!hasNonUniformScale(entry.matrix)) {
+        if (eventType > 0) {
+          entry.eventType = eventType;
+          entry.type = EntryType.EVENT;
+          EVENT_MESHES.add(meshData.meshFileNames.get(entry.meshIndex));
+        }
+        meshData.brushEntries.add(entry);
       }
-      meshData.brushEntries.add(entry);
       int nextPos = brushLst.position() + 4 * (meshDataBlockSize - 15);
       if (nextPos >= 0 && nextPos <= brushLst.limit()) {
         brushLst.position(nextPos);
@@ -105,5 +110,15 @@ public class BrushLstLoader {
       }
     }
     return meshData;
+  }
+
+  /**
+   * The client calls {@code Dephysicalize()} on brushes whose row scale lengths on their 3x3 matrix don't satisfy {@code |sx - sy| <= 0.01f && |sx - sz| <= 0.01f}.
+   */
+  private static boolean hasNonUniformScale(float[] m) {
+    float sx = (float) Math.sqrt(m[0] * m[0] + m[1] * m[1] + m[2] * m[2]);
+    float sy = (float) Math.sqrt(m[4] * m[4] + m[5] * m[5] + m[6] * m[6]);
+    float sz = (float) Math.sqrt(m[8] * m[8] + m[9] * m[9] + m[10] * m[10]);
+    return Math.abs(sx - sy) > 0.01f || Math.abs(sx - sz) > 0.01f;
   }
 }

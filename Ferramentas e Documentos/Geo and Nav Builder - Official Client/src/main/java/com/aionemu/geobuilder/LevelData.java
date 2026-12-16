@@ -16,6 +16,7 @@ public class LevelData {
   public final Path levelFolder;
   public final List<Path> levelPakFiles;
   public final Path clientLevelPakFile;
+  public int worldSize;
   public String missionPath;
   public boolean useTerrain;
   public volatile Terrain terrain;

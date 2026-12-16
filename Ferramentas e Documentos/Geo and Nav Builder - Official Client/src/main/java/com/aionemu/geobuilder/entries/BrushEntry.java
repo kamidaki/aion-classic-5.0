@@ -4,6 +4,6 @@ public class BrushEntry {
 
   public int meshIndex;
   public float[] matrix;
-  public int eventType = -1;
+  public int eventType = 0;
   public EntryType type = EntryType.NONE;
 }

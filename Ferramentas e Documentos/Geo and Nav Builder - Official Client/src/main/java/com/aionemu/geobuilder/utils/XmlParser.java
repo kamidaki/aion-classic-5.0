@@ -157,8 +157,7 @@ public class XmlParser {
     }
     val = val.trim();
     try {
-      int intVal = Integer.parseInt(val);
-      return intVal != 0;
+      return Float.parseFloat(val) != 0f;
     } catch (NumberFormatException e) {
       if (val.equalsIgnoreCase("true") || val.equalsIgnoreCase("yes") || val.equalsIgnoreCase("on")) {
         return true;
@@ -167,9 +166,9 @@ public class XmlParser {
         return false;
       }
       if (log.isLoggable(java.util.logging.Level.FINE)) {
-        log.fine("[XmlParser] Non-numeric attribute value for '" + attributeName + "': '" + val + "'. Fallback to true.");
+        log.fine("[XmlParser] Non-numeric attribute value for '" + attributeName + "': '" + val + "'. Fallback to " + defaultValue + ".");
       }
-      return true;
+      return defaultValue;
     }
   }
 }

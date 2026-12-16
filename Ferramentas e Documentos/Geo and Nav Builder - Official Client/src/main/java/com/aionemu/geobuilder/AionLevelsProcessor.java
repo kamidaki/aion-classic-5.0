@@ -9,6 +9,8 @@ import com.aionemu.geobuilder.meshData.CollisionIntention;
 import com.aionemu.geobuilder.meshData.MeshData;
 import com.aionemu.geobuilder.meshData.MeshFace;
 import com.aionemu.geobuilder.meshData.ObjectMeshData;
+import com.aionemu.geobuilder.nav.BanvNavBuilder;
+import com.aionemu.geobuilder.nav.SpawnSeedLoader;
 import com.aionemu.geobuilder.pakaccessor.PakFile;
 import com.aionemu.geobuilder.utils.Matrix4f;
 import com.aionemu.geobuilder.utils.PathSanitizer;
@@ -21,15 +23,6 @@ import org.jdom2.Element;
 import org.jdom2.JDOMException;
 import org.jdom2.input.SAXBuilder;
 
-import org.recast4j.recast.RecastBuilder;
-import org.recast4j.recast.RecastBuilder.RecastBuilderResult;
-import org.recast4j.recast.RecastConfig;
-import org.recast4j.recast.PolyMesh;
-import org.recast4j.recast.geom.SimpleInputGeomProvider;
-import org.recast4j.recast.RecastConstants;
-import org.recast4j.recast.RecastBuilderConfig;
-import org.recast4j.recast.AreaModification;
-
 import java.io.BufferedOutputStream;
 import java.io.DataOutputStream;
 import java.io.File;
@@ -38,7 +31,6 @@ import java.nio.ByteBuffer;
 import java.nio.ShortBuffer;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
-import java.nio.file.NoSuchFileException;
 import java.nio.file.NotDirectoryException;
 import java.nio.file.Path;
 import java.util.*;
@@ -77,6 +69,18 @@ public class AionLevelsProcessor {
 
   @Parameter(names = "-v", description = "Activate verbose logging", order = 8)
   protected boolean verbose;
+
+  @Parameter(names = { "-ng", "--no-geo" }, description = "Skip generating .geo, models.mesh, and terrain .png files (only generate BANV v2 .nav files)", order = 9)
+  protected boolean skipGeo;
+
+  @Parameter(names = { "-nn", "--no-nav" }, description = "Skip generating BANV v2 .nav navigation files (only generate .geo, models.mesh, and terrain .png files)", order = 10)
+  protected boolean skipNav;
+
+  @Parameter(names = { "-f", "--force" }, description = "Overwrite existing output files instead of skipping them incrementally", order = 11)
+  protected boolean forceOverwrite;
+
+  @Parameter(names = { "-s", "--spawns" }, description = "Optional server static_data directory (spawns/, portals/portal_loc.xml, teleport_location.xml) for BFS reachability pruning of BANV v2 .nav files", converter = PathConverter.class, order = 12)
+  protected List<Path> staticDataPaths;
 
   private static final Logger log = Logger.getLogger("GeoBuilder");
   private static final Logger oxipngLogger = Logger.getLogger("oxipng");
@@ -123,44 +127,66 @@ public class AionLevelsProcessor {
     oxipngLogger.setLevel(verbose ? Level.ALL : Level.WARNING);
     long time = System.currentTimeMillis();
     try {
+      if (skipGeo && skipNav) {
+        log.warning("Both --no-geo and --no-nav were specified; nothing to generate.");
+        return;
+      }
       log.info("Loading available levels\r");
       List<LevelData> levels = findLevelsToProcess();
       if (!levels.isEmpty()) {
         Path geoOutPath = outPath.resolve("geo");
-        Path navOutPath = outPath.resolve("nav");
+        Path navOutPath = outPath.resolve("navigation");
 
-        Files.createDirectories(geoOutPath);
-        Files.createDirectories(navOutPath);
+        if (!skipGeo) {
+          Files.createDirectories(geoOutPath);
+        }
+        if (!skipNav) {
+          Files.createDirectories(navOutPath);
+        }
 
-        boolean modelsMeshExists = Files.exists(geoOutPath.resolve("models.mesh"));
-        List<LevelData> levelsToProcess = levels.stream().filter(l -> {
-          boolean geoExists = Files.exists(geoOutPath.resolve(l.levelId + ".geo"));
-          boolean navExists = Files.exists(navOutPath.resolve(l.levelId + ".nav"));
-          boolean pngExists = !l.useTerrain || Files.exists(geoOutPath.resolve(l.levelId + ".png"));
-          return !(geoExists && navExists && pngExists);
-        }).toList();
+        if (!forceOverwrite) {
+          boolean modelsMeshOk = skipGeo || Files.exists(geoOutPath.resolve("models.mesh"));
+          List<LevelData> levelsToProcess = levels.stream().filter(l -> {
+            boolean geoOk = skipGeo || Files.exists(geoOutPath.resolve(l.levelId + ".geo"));
+            boolean navOk = skipNav || Files.exists(navOutPath.resolve(l.levelId + ".nav"));
+            boolean pngOk = skipGeo || !l.useTerrain || Files.exists(geoOutPath.resolve(l.levelId + ".png"));
+            return !(geoOk && navOk && pngOk);
+          }).toList();
 
-        if (levelsToProcess.isEmpty() && modelsMeshExists) {
-          log.info("All requested levels (" + levels.size() + ") already have .geo, .nav, models.mesh, and terrain files generated. Skipping all processing!");
-          log.info("Output folder: " + outPath.toRealPath());
-          log.info("Processing time: " + (System.currentTimeMillis() - time) / 1000 + " s");
-          return;
+          if (levelsToProcess.isEmpty() && modelsMeshOk) {
+            log.info("All requested levels (" + levels.size() + ") already have requested outputs generated. Use -f/--force to regenerate.");
+            log.info("Output folder: " + outPath.toRealPath());
+            log.info("Processing time: " + (System.currentTimeMillis() - time) / 1000 + " s");
+            return;
+          }
         }
 
         int materialsCount = CgfLoader.loadMaterials(clientPath);
         log.info("Found " + materialsCount + " materials");
         Map<String, Short> houseAddresses = loadHouseAddresses();
         processLevels(levels, houseAddresses);
-        Thread terrainTask = Thread.startVirtualThread(() -> createTerrains(geoOutPath, levels));
-        List<Path> meshPaks = collectMeshFilePaths();
-        Map<String, List<MeshData>> availableMeshes = createMeshes(geoOutPath, meshPaks, levels);
-        createGeoFiles(geoOutPath, levels);
-        if (terrainTask.isAlive()) {
-          log.info("Waiting for terrain generation to finish\r");
-          oxipngLogger.setLevel(verbose ? Level.ALL : Level.INFO);
-          terrainTask.join();
+
+        Thread terrainTask = null;
+        if (!skipGeo) {
+          terrainTask = Thread.startVirtualThread(() -> createTerrains(geoOutPath, levels));
         }
-        createNavFiles(navOutPath, levels, availableMeshes);
+
+        List<Path> meshPaks = collectMeshFilePaths();
+        Map<String, List<MeshData>> availableMeshes = createMeshes(geoOutPath, meshPaks, levels, !skipGeo);
+
+        if (!skipGeo) {
+          createGeoFiles(geoOutPath, levels);
+          if (terrainTask != null && terrainTask.isAlive()) {
+            log.info("Waiting for terrain generation to finish\r");
+            oxipngLogger.setLevel(verbose ? Level.ALL : Level.INFO);
+            terrainTask.join();
+          }
+        }
+
+        if (!skipNav) {
+          createNavFiles(navOutPath, levels, availableMeshes);
+        }
+
         log.info("Output folder: " + outPath.toRealPath());
         log.info("Processing time: " + (System.currentTimeMillis() - time) / 1000 + " s");
       }
@@ -174,10 +200,12 @@ public class AionLevelsProcessor {
     String worldIdXml = worldIdPath == null ? "client WorldId.xml" : worldIdPath.getFileName().toString();
 
     Path levelsRootFolder = clientPath.resolve("Levels");
-    Map<String, File> levelsByName = Files.list(levelsRootFolder)
-        .map(Path::toFile)
-        .filter(file -> file.isDirectory() && !file.getName().equalsIgnoreCase("common"))
-        .collect(Collectors.toMap(file -> file.getName().toLowerCase(), file -> file));
+    Map<String, File> levelsByName;
+    try (Stream<Path> s = Files.list(levelsRootFolder)) {
+      levelsByName = s.map(Path::toFile)
+          .filter(file -> file.isDirectory() && !file.getName().equalsIgnoreCase("common"))
+          .collect(Collectors.toMap(file -> file.getName().toLowerCase(), file -> file));
+    }
     log.fine("Found " + levelsByName.size() + " levels in " + levelsRootFolder);
 
     // read client maps
@@ -193,7 +221,8 @@ public class AionLevelsProcessor {
     for (Element element : worldIdXmlLevels) {
       String levelId = element.getAttributeValue("id");
       String levelName = clientXml ? element.getText() : element.getAttributeValue("cName");
-      File levelClientFolder = levelsByName.remove(levelName.toLowerCase());
+      int worldSize = clientXml ? 0 : XmlParser.parseSafeInt(element, "world_size", 0);
+      File levelClientFolder = levelName == null ? null : levelsByName.remove(levelName.toLowerCase());
       if (levelIds == null || levelIds.contains(levelId)) {
         if (levelClientFolder == null) {
           log.log(logLevel, "Ignoring " + levelName + ": Folder missing in " + levelsRootFolder);
@@ -209,15 +238,19 @@ public class AionLevelsProcessor {
             String n = p.getFileName().toString().toLowerCase();
             return n.equals("level.pak") || (n.startsWith("z_") && n.contains("level"));
           });
-          if (hasLevelPak)
-            levels.add(new LevelData(levelId, levelName, folderPath, levelPaks));
-          else
+          if (hasLevelPak) {
+            LevelData levelData = new LevelData(levelId, levelName, folderPath, levelPaks);
+            levelData.worldSize = worldSize;
+            levels.add(levelData);
+          } else {
             log.log(logLevel, "Ignoring " + levelName + ": Level.pak / z_Level.pak missing");
+          }
         }
       }
     }
     if (!levelsByName.isEmpty()) {
-      log.fine(levelsByName.size() + " levels from " + levelsRootFolder + " were not referenced in " + worldIdXml + ": " + levelsByName.values().stream().map(File::getName).sorted(String.CASE_INSENSITIVE_ORDER).collect(Collectors.joining(", ")));
+      log.fine(levelsByName.size() + " levels from " + levelsRootFolder + " were not referenced in " + worldIdXml + ": "
+          + levelsByName.values().stream().map(File::getName).sorted(String.CASE_INSENSITIVE_ORDER).collect(Collectors.joining(", ")));
     }
     if (levels.isEmpty() && levelIds != null && levelIds.size() == 1) {
       log.info("Level " + levelIds.iterator().next() + " wasn't found or is not processable");
@@ -254,23 +287,16 @@ public class AionLevelsProcessor {
     }
   }
 
-
   private ByteBuffer getClientWorldIdFile() throws IOException {
     try (PakFile pakFile = PakFile.open(clientPath.resolve("Data/World/World.pak"))) {
       return pakFile.unpak("worldid.xml");
     }
   }
 
-  private ByteBuffer getClientHouseAddressFile() throws IOException {
-    try (PakFile pakFile = PakFile.open(clientPath.resolve("Data/Housing/Housing.pak"))) {
-      return pakFile.unpak("client_housing_address.xml");
-    }
-  }
-
   private void processLevels(List<LevelData> levels, Map<String, Short> houseAddresses) {
     levels.parallelStream().forEach(level -> {
       parseLevelPak(level, houseAddresses);
-      level.streamAllMeshFileNames().filter(m -> !isIgnored(m, level)).forEach(requiredCgfs::add);
+      level.streamAllMeshFileNames().filter(m -> !isIgnoredMesh(m)).forEach(requiredCgfs::add);
     });
     log.info("Found " + requiredCgfs.size() + " mesh references in " + levels.size() + " level" + (levels.size() == 1 ? "" : "s"));
   }
@@ -463,36 +489,46 @@ public class AionLevelsProcessor {
     List<Path> meshPaks = new ArrayList<>();
     for (String relativeFolderPath : rootFolders) {
       Path folder = clientPath.resolve(relativeFolderPath);
-      if (!Files.isDirectory(folder))
+      if (!Files.isDirectory(folder)) {
+        if (relativeFolderPath.equalsIgnoreCase("Levels/idabpro")) {
+          log.fine("Optional mesh folder not present in client, skipping: " + folder);
+          continue;
+        }
         throw new NotDirectoryException(folder.toString());
-      Files.find(folder, Integer.MAX_VALUE, (path, attributes) -> {
+      }
+      try (Stream<Path> found = Files.find(folder, Integer.MAX_VALUE, (path, attributes) -> {
         if (!attributes.isRegularFile()) return false;
         String name = path.getFileName().toString().toLowerCase();
         return name.matches(".+_mesh.*\\.pak") || name.matches(".*meshes.*\\.pak")
             || name.equals("idabpro.pak") || (name.startsWith("z_") && name.endsWith(".pak"));
-      }).forEach(meshPaks::add);
+      })) {
+        found.forEach(meshPaks::add);
+      }
     }
     meshPaks.sort(Comparator.comparingInt(p -> p.getFileName().toString().toLowerCase().startsWith("z_") ? 0 : 1));
     return meshPaks;
   }
 
-  private Map<String, List<MeshData>> createMeshes(Path outputFolder, List<Path> meshPaks, List<LevelData> levels) throws IOException {
+  private Map<String, List<MeshData>> createMeshes(Path outputFolder, List<Path> meshPaks, List<LevelData> levels, boolean writeModelsMesh) throws IOException {
     Map<String, List<MeshData>> availableMeshes = new ConcurrentHashMap<>();
     if (requiredCgfs.isEmpty()) {
       log.info("No referenced meshes, skipping generating mesh file");
       return availableMeshes;
     }
-    log.info("Generating mesh file\r");
+    log.info("Generating mesh data\r");
     AtomicInteger totalMeshes = new AtomicInteger(requiredCgfs.size());
+    Map<String, Vector3[]> doorInitialBounds = new ConcurrentHashMap<>();
+    Map<String, Vector3[]> doorMeshBounds = new ConcurrentHashMap<>();
     meshPaks.parallelStream().forEach(meshPakFile -> {
       if (requiredCgfs.isEmpty())
         return;
       try (PakFile pakFile = PakFile.open(meshPakFile, clientPath)) {
-        processCgfFiles(pakFile, availableMeshes, totalMeshes);
+        processCgfFiles(pakFile, availableMeshes, totalMeshes, doorInitialBounds, doorMeshBounds);
       } catch (Exception e) {
         log.log(Level.SEVERE, "", e);
       }
     });
+    removeUnreachableDoors(levels, availableMeshes, doorInitialBounds, doorMeshBounds);
     List<String> missingMeshes = new ArrayList<>(requiredCgfs);
     int processedCount = processedCgfs.size() + missingMeshes.size();
     if (processedCount != totalMeshes.get()) // should only happen on parsing/processing error
@@ -516,53 +552,100 @@ public class AionLevelsProcessor {
     if (!disableMeshCompacting)
       compact(availableMeshes.values());
 
-    log.info("Merging duplicate meshes\r");
-    if (!disableMeshSorting)
-      availableMeshes.values().parallelStream().forEach(m -> m.forEach(MeshData::sort)); // this helps find duplicates
-    Map<List<MeshData>, String> uniqueMeshes = availableMeshes.entrySet().stream()
-        .sorted(Map.Entry.comparingByKey()) // sort to generate .mesh files with deterministic, comparable hashes
-        .collect(Collectors.groupingBy(Map.Entry::getValue, LinkedHashMap::new, Collectors.mapping(Map.Entry::getKey, Collectors.joining("|"))));
-    int duplicateCount = availableMeshes.size() - uniqueMeshes.size();
-    String meshes = uniqueMeshes.size() + " unique meshes (" + duplicateCount + " duplicates have been merged)";
-    log.info("Writing " + meshes + '\r');
+    if (writeModelsMesh) {
+      log.info("Merging duplicate meshes\r");
+      if (!disableMeshSorting) {
+        availableMeshes.values().parallelStream().forEach(m -> {
+          m.forEach(MeshData::sort); // this helps find duplicates
+          m.sort(null);
+        });
+      }
+      Map<List<MeshData>, String> uniqueMeshes = availableMeshes.entrySet().stream()
+          .sorted(Map.Entry.comparingByKey()) // sort to generate .mesh files with deterministic, comparable hashes
+          .collect(Collectors.groupingBy(Map.Entry::getValue, LinkedHashMap::new, Collectors.mapping(Map.Entry::getKey, Collectors.joining("|"))));
+      int duplicateCount = availableMeshes.size() - uniqueMeshes.size();
+      String meshes = uniqueMeshes.size() + " unique meshes (" + duplicateCount + " duplicates have been merged)";
+      log.info("Writing " + meshes + '\r');
 
-    Path meshFile = outputFolder.resolve("models.mesh");
-    try (DataOutputStream stream = new DataOutputStream(new BufferedOutputStream(Files.newOutputStream(meshFile)))) {
-      uniqueMeshes.forEach((data, paths) -> writeMeshes(paths, data, stream));
+      Path meshFile = outputFolder.resolve("models.mesh");
+      try (DataOutputStream stream = new DataOutputStream(new BufferedOutputStream(Files.newOutputStream(meshFile)))) {
+        uniqueMeshes.forEach((data, paths) -> writeMeshes(paths, data, stream));
+      }
+      log.info("Created " + meshFile.getFileName() + " with " + meshes);
     }
-    log.info("Created " + meshFile.getFileName() + " with " + meshes);
     return availableMeshes;
   }
 
   private void compact(Collection<List<MeshData>> meshes) {
     log.info("Compacting meshes\r");
     AtomicInteger oldSize = new AtomicInteger(), newSize = new AtomicInteger();
-    meshes.parallelStream().forEach(m -> m.parallelStream().forEach(meshData -> {
-      oldSize.addAndGet(meshData.getSize());
-      meshData.compact();
-      newSize.addAndGet(meshData.getSize());
-    }));
-    log.info("Compacted meshes to " + Math.round(10000f * newSize.get() / oldSize.get()) / 100f + " % of their original size (before: " + (oldSize.get() / 1024 / 1024) + " MiB, after: " + (newSize.get() / 1024 / 1024) + " MiB)");
+    meshes.parallelStream().forEach(modelMeshes -> {
+      modelMeshes.forEach(meshData -> {
+        oldSize.addAndGet(meshData.getSize());
+        meshData.compact();
+      });
+      mergeCompatibleMeshes(modelMeshes);
+      modelMeshes.forEach(meshData -> newSize.addAndGet(meshData.getSize()));
+    });
+    if (oldSize.get() > 0) {
+      log.info("Compacted meshes to " + Math.round(10000f * newSize.get() / oldSize.get()) / 100f + " % of their original size (before: " + (oldSize.get() / 1024 / 1024) + " MiB, after: " + (newSize.get() / 1024 / 1024) + " MiB)");
+    }
+  }
+
+  private void mergeCompatibleMeshes(List<MeshData> modelMeshes) {
+    if (modelMeshes.size() < 2)
+      return;
+    Map<Integer, List<MeshData>> byKey = new LinkedHashMap<>();
+    for (MeshData meshData : modelMeshes) {
+      int key = (meshData.materialId << 16) | meshData.collisionIntention;
+      byKey.computeIfAbsent(key, k -> new ArrayList<>()).add(meshData);
+    }
+    if (byKey.size() == modelMeshes.size())
+      return;
+    modelMeshes.clear();
+    for (List<MeshData> group : byKey.values()) {
+      if (group.size() == 1) {
+        modelMeshes.add(group.getFirst());
+        continue;
+      }
+      group.sort(Comparator.comparingInt((MeshData m) -> m.vertices.size()).reversed());
+      List<MeshData> mergedGroup = new ArrayList<>();
+      for (MeshData candidate : group) {
+        boolean merged = false;
+        for (int i = 0; i < mergedGroup.size(); i++) {
+          MeshData target = mergedGroup.get(i);
+          MeshData combined = MeshData.merge(target, candidate);
+          if (combined.vertices.size() <= 0xFFFF && combined.faces.size() <= 0xFFFF && combined.getSize() <= target.getSize() + candidate.getSize()) {
+            mergedGroup.set(i, combined);
+            merged = true;
+            break;
+          }
+        }
+        if (!merged)
+          mergedGroup.add(candidate);
+      }
+      modelMeshes.addAll(mergedGroup);
+    }
   }
 
   private void createTerrains(Path outputFolder, List<LevelData> levels) {
     log.info("Generating terrain files" + (disableOxipng ? '\r' : " using oxipng optimization"));
     Set<String> skipped = ConcurrentHashMap.newKeySet();
-    Map<ShortBuffer, Terrain.Heightmap> heightmaps = new ConcurrentHashMap<>();
-    Map<ByteBuffer, Terrain.Heightmap> materials = new ConcurrentHashMap<>();
+    Map<TerrainKey<ShortBuffer>, Terrain.Heightmap> heightmaps = new ConcurrentHashMap<>();
+    Map<TerrainKey<ByteBuffer>, Terrain.Heightmap> materials = new ConcurrentHashMap<>();
     levels.parallelStream().forEach(level -> {
-      if (!level.useTerrain) {
+      if (!level.useTerrain || level.terrain == null || level.terrain.heightmap == null) {
         skipped.add(level.levelId);
         return;
       }
-      heightmaps.compute(level.terrain.heightmap, (k, heightmap) -> {
+      heightmaps.compute(new TerrainKey<>(level.terrain.heightmapXSize, level.terrain.heightmapYSize, level.terrain.heightmap), (k, heightmap) -> {
         if (heightmap == null)
           heightmap = level.terrain.createHeightmap();
         heightmap.fileNames.add(level.levelId);
         return heightmap;
       });
       if (level.terrain.materials != null) {
-        materials.compute(level.terrain.materials, (k, matmap) -> {
+        materials.compute(new TerrainKey<>(level.terrain.heightmapXSize, level.terrain.heightmapYSize, level.terrain.materials), (k, matmap) -> {
           if (matmap == null)
             matmap = level.terrain.createMaterialmap();
           matmap.fileNames.add(level.levelId);
@@ -572,7 +655,7 @@ public class AionLevelsProcessor {
     });
     Stream.concat(heightmaps.values().stream(), materials.values().stream())
         .parallel()
-        .forEach(heightmap -> heightmap.write(outputFolder, disableOxipng, oxipngLogger));
+        .forEach(heightmap -> heightmap.write(outputFolder, disableOxipng, forceOverwrite, oxipngLogger));
     log.info("Created " + heightmaps.size() + " unique heightmaps and " + materials.size() + " unique material maps" + (skipped.isEmpty() ? "" : " (skipped " + skipped.size() + " levels with disabled terrain: " + skipped.stream().sorted().collect(Collectors.joining(", ")) + ")"));
   }
 
@@ -584,7 +667,7 @@ public class AionLevelsProcessor {
     levels.parallelStream().forEach(level -> {
       try {
         Path geoFile = outputFolder.resolve(level.levelId + ".geo");
-        if (Files.exists(geoFile)) {
+        if (!forceOverwrite && Files.exists(geoFile)) {
           skippedExisting.incrementAndGet();
           log.info(level.levelName + ": " + level.levelId + ".geo already exists, skipping.\r");
           return;
@@ -605,177 +688,124 @@ public class AionLevelsProcessor {
   }
 
   private boolean createGeoFile(Path outputFolder, LevelData level) throws IOException {
-    if (level.streamAllMeshFileNames().findAny().isEmpty()) {
+    Map<String, List<GeoEntry>> entriesByMesh = collectGeoEntries(level);
+    if (entriesByMesh.isEmpty()) {
       return false;
     }
     Path geoFile = outputFolder.resolve(level.levelId + ".geo");
-    if (Files.exists(geoFile)) {
-      log.fine(level + ": Skipping existing " + level.levelId + ".geo");
-      return true;
-    }
-    try (DataOutputStream stream = new DataOutputStream(new BufferedOutputStream(Files.newOutputStream(geoFile)))) {
-      // brushes
-      if (level.brushMeshData != null) {
-        for (BrushEntry entry : level.brushMeshData.brushEntries) {
-          String meshFileName = level.brushMeshData.meshFileNames.get(entry.meshIndex);
-          if (shouldSkip(meshFileName, level))
-            continue;
-          byte[] meshFileNameBytes = meshFileName.getBytes(StandardCharsets.US_ASCII);
-          stream.writeShort(meshFileNameBytes.length);
-          stream.write(meshFileNameBytes);
-          float[] matrix = entry.matrix;
-          // pos vector
-          for (int i = 0; i < 3; i++) { // 3, 7, 11
-            stream.writeFloat(matrix[i * 4 + 3]);
-          }
-          // orientation matrix
-          for (int i = 0; i < 3; i++) { // 0, 1, 2; 4, 5, 6; 8, 9, 10
-            stream.writeFloat(matrix[i * 4]);
-            stream.writeFloat(matrix[i * 4 + 1]);
-            stream.writeFloat(matrix[i * 4 + 2]);
-          }
-          // scale, always 1 in brushList
-          stream.writeFloat(1); // x
-          stream.writeFloat(1); // y
-          stream.writeFloat(1); // z
-          stream.writeByte(entry.type.getId());
-          stream.writeShort(entry.eventType);
-          stream.writeByte(0);
-        }
-      }
+    try (DataOutputStream out = new DataOutputStream(new BufferedOutputStream(Files.newOutputStream(geoFile)))) {
+      for (Map.Entry<String, List<GeoEntry>> group : entriesByMesh.entrySet()) {
+        byte[] nameBytes = group.getKey().getBytes(StandardCharsets.US_ASCII);
+        if (nameBytes.length > 0xFFFF)
+          throw new IOException("Mesh name too long (" + nameBytes.length + "): " + group.getKey());
+        List<GeoEntry> entries = group.getValue();
+        if (entries.size() > 0xFFFF)
+          throw new IOException("Too many .geo entries (" + entries.size() + ") for " + group.getKey());
 
-      // vegetation
-      if (level.objectMeshData != null) {
-        for (ObjectEntry entry : level.objectMeshData.objectEntries) {
-          String meshFileName = level.objectMeshData.meshFiles.get(entry.meshIndex);
-          if (shouldSkip(meshFileName, level))
-            continue;
-          byte[] meshFileNameBytes = meshFileName.getBytes(StandardCharsets.US_ASCII);
-          stream.writeShort(meshFileNameBytes.length);
-          stream.write(meshFileNameBytes);
-          // pos
-          stream.writeFloat(entry.x);
-          stream.writeFloat(entry.y);
-          stream.writeFloat(entry.z);
-          // transform
-          Matrix4f matrix = Matrix4f.createRotationMatrix(entry.rotX, entry.rotY, entry.rotZ);
-          stream.writeFloat(matrix.m11);
-          stream.writeFloat(matrix.m21);
-          stream.writeFloat(matrix.m31);
-          stream.writeFloat(matrix.m12);
-          stream.writeFloat(matrix.m22);
-          stream.writeFloat(matrix.m32);
-          stream.writeFloat(matrix.m13);
-          stream.writeFloat(matrix.m23);
-          stream.writeFloat(matrix.m33);
-
-
-          stream.writeFloat(entry.scale); // x
-          stream.writeFloat(entry.scale); // y
-          stream.writeFloat(entry.scale); // z
-
-          stream.writeByte(entry.type.getId());
-          stream.writeShort(0); // event id
-          stream.writeByte(0);
-        }
-      }
-
-      for (EntityEntry entry : level.entityEntries) {
-        if (entry instanceof HouseEntry houseEntry) {
-          writeHouseEntry(houseEntry, stream, level);
-        } else {
-          writeEntityEntry(entry, stream, level);
+        out.writeShort(nameBytes.length);
+        out.write(nameBytes);
+        out.writeShort(entries.size());
+        for (GeoEntry entry : entries) {
+          writeGeoEntry(out, entry);
         }
       }
     }
     return true;
   }
 
+  private Map<String, List<GeoEntry>> collectGeoEntries(LevelData level) {
+    Map<String, List<GeoEntry>> entriesByMesh = new LinkedHashMap<>();
+
+    // brushes
+    if (level.brushMeshData != null) {
+      for (BrushEntry entry : level.brushMeshData.brushEntries) {
+        String mesh = level.brushMeshData.meshFileNames.get(entry.meshIndex);
+        if (shouldSkip(mesh, level))
+          continue;
+        float[] m = entry.matrix;
+        entriesByMesh.computeIfAbsent(mesh, k -> new ArrayList<>()).add(
+          new GeoEntry(m[3], m[7], m[11], m[0], m[1], m[2], m[4], m[5], m[6], m[8], m[9], m[10], 1, 1, 1, // scale, always 1 in brushList
+            entry.type.getId(), (short) entry.eventType, (byte) 0));
+      }
+    }
+
+    // vegetation
+    if (level.objectMeshData != null) {
+      for (ObjectEntry entry : level.objectMeshData.objectEntries) {
+        String mesh = level.objectMeshData.meshFiles.get(entry.meshIndex);
+        if (shouldSkip(mesh, level))
+          continue;
+        Matrix4f m = Matrix4f.createRotationMatrix(entry.rotX, entry.rotY, entry.rotZ);
+        entriesByMesh.computeIfAbsent(mesh, k -> new ArrayList<>()).add(
+          new GeoEntry(entry.x, entry.y, entry.z, m, entry.scale, entry.scale, entry.scale, entry.type.getId(), (short) 0, (byte) 0));
+      }
+    }
+
+    for (EntityEntry entry : level.entityEntries) {
+      if (entry instanceof HouseEntry houseEntry) {
+        Matrix4f m = null;
+        for (String mesh : houseEntry.meshes) {
+          if (shouldSkip(mesh, level))
+            continue;
+          if (m == null)
+            m = houseEntry.getMatrix();
+          byte typeId = mesh.equalsIgnoreCase(houseEntry.mesh) ? EntryType.HOUSE_DOOR.getId() : houseEntry.type.getId();
+          entriesByMesh.computeIfAbsent(mesh, k -> new ArrayList<>()).add(
+            new GeoEntry(houseEntry.pos.x, houseEntry.pos.y, houseEntry.pos.z, m, houseEntry.scale.x, houseEntry.scale.y, houseEntry.scale.z, typeId,
+              houseEntry.address, (byte) 0));
+        }
+      } else {
+        String mesh = entry instanceof DoorEntry doorEntry ? entry.mesh + doorEntry.suffix : entry.mesh;
+        if (shouldSkip(entry.mesh, level) || (!mesh.equals(entry.mesh) && shouldSkip(mesh, level)))
+          continue;
+        short id = entry instanceof TownEntry townEntry ? (short) townEntry.townId : (short) entry.entityId;
+        byte extra = entry instanceof TownEntry townEntry ? (byte) townEntry.level : (byte) 0;
+        entriesByMesh.computeIfAbsent(mesh, k -> new ArrayList<>()).add(
+          new GeoEntry(entry.pos.x, entry.pos.y, entry.pos.z, entry.getMatrix(), entry.scale.x, entry.scale.y, entry.scale.z, entry.type.getId(), id,
+            extra));
+      }
+    }
+
+    return entriesByMesh;
+  }
+
   private boolean shouldSkip(String meshFileName, LevelData level) {
     if (!processedCgfs.contains(meshFileName)) { // skip ignored or missing cgf
-      if (!isIgnored(meshFileName, level) && !requiredCgfs.contains(meshFileName))
+      if (!isIgnoredMesh(meshFileName) && !requiredCgfs.contains(meshFileName))
         log.warning(level + ": " + meshFileName + " was not processed");
       return true;
     }
     return emptyCgfs.contains(meshFileName);
   }
 
-  private void writeHouseEntry(HouseEntry entry, DataOutputStream stream, LevelData level) throws IOException {
-    for (String mesh : entry.meshes) {
-      if (shouldSkip(mesh, level))
-        continue;
-      byte[] nameBytes = mesh.getBytes(StandardCharsets.US_ASCII);
-      stream.writeShort(nameBytes.length);
-      stream.write(nameBytes);
-
-      stream.writeFloat(entry.pos.x);
-      stream.writeFloat(entry.pos.y);
-      stream.writeFloat(entry.pos.z);
-
-      Matrix4f matrix = entry.getMatrix();
-      stream.writeFloat(matrix.m11);
-      stream.writeFloat(matrix.m21);
-      stream.writeFloat(matrix.m31);
-      stream.writeFloat(matrix.m12);
-      stream.writeFloat(matrix.m22);
-      stream.writeFloat(matrix.m32);
-      stream.writeFloat(matrix.m13);
-      stream.writeFloat(matrix.m23);
-      stream.writeFloat(matrix.m33);
-
-      stream.writeFloat(entry.scale.x);
-      stream.writeFloat(entry.scale.y);
-      stream.writeFloat(entry.scale.z);
-
-
-      if (mesh.equalsIgnoreCase(entry.mesh)) {
-        stream.writeByte(EntryType.HOUSE_DOOR.getId()); // node type 0 = none
-      } else {
-        stream.writeByte(entry.type.getId());
-      }
-      stream.writeShort(entry.address); // no static id
-      stream.writeByte(0);
+  private void writeGeoEntry(DataOutputStream out, GeoEntry e) throws IOException {
+    if ((e.typeId() & 0x80) != 0)
+      throw new IOException("typeId uses reserved bit 7: " + e.typeId());
+    boolean unitScale = e.scaleX() == 1f && e.scaleY() == 1f && e.scaleZ() == 1f;
+    out.writeFloat(e.posX());
+    out.writeFloat(e.posY());
+    out.writeFloat(e.posZ());
+    out.writeFloat(e.m00());
+    out.writeFloat(e.m01());
+    out.writeFloat(e.m02());
+    out.writeFloat(e.m10());
+    out.writeFloat(e.m11());
+    out.writeFloat(e.m12());
+    out.writeFloat(e.m20());
+    out.writeFloat(e.m21());
+    out.writeFloat(e.m22());
+    out.writeByte(unitScale ? e.typeId() | 0x80 : e.typeId()); // bit 7: scale (1,1,1) omitted (>90% of entries)
+    if (!unitScale) {
+      out.writeFloat(e.scaleX());
+      out.writeFloat(e.scaleY());
+      out.writeFloat(e.scaleZ());
     }
+    out.writeShort(e.id());
+    out.writeByte(e.extra());
   }
 
-  private void writeEntityEntry(EntityEntry entry, DataOutputStream stream, LevelData level) throws IOException {
-    if (shouldSkip(entry.mesh, level)) {
-      return;
-    }
-    String name = entry instanceof DoorEntry doorEntry ? entry.mesh + doorEntry.suffix : entry.mesh;
-    byte[] nameBytes = name.getBytes(StandardCharsets.US_ASCII);
-    stream.writeShort(nameBytes.length);
-    stream.write(nameBytes);
-
-    stream.writeFloat(entry.pos.x);
-    stream.writeFloat(entry.pos.y);
-    stream.writeFloat(entry.pos.z);
-
-    Matrix4f matrix = entry.getMatrix();
-    stream.writeFloat(matrix.m11);
-    stream.writeFloat(matrix.m21);
-    stream.writeFloat(matrix.m31);
-    stream.writeFloat(matrix.m12);
-    stream.writeFloat(matrix.m22);
-    stream.writeFloat(matrix.m32);
-    stream.writeFloat(matrix.m13);
-    stream.writeFloat(matrix.m23);
-    stream.writeFloat(matrix.m33);
-
-    stream.writeFloat(entry.scale.x);
-    stream.writeFloat(entry.scale.y);
-    stream.writeFloat(entry.scale.z);
-    stream.writeByte(entry.type.getId());
-    if (entry instanceof TownEntry townEntry) {
-      stream.writeShort(townEntry.townId);
-      stream.writeByte(townEntry.level);
-    } else {
-      stream.writeShort(entry.entityId);
-      stream.writeByte(0);
-    }
-  }
-
-  private void processCgfFiles(PakFile pakFile, Map<String, List<MeshData>> availableMeshes, AtomicInteger totalMeshes) {
+  private void processCgfFiles(PakFile pakFile, Map<String, List<MeshData>> availableMeshes, AtomicInteger totalMeshes,
+      Map<String, Vector3[]> doorInitialBounds, Map<String, Vector3[]> doorMeshBounds) {
     pakFile.getFileNames().parallelStream().forEach(name -> {
       if (!requiredCgfs.remove(name)) // not a required cgf or might also be a duplicate which has already been processed
         return;
@@ -785,22 +815,28 @@ public class AionLevelsProcessor {
         loader.load(file);
         List<MeshData> meshes = new ArrayList<>();
         loader.traverseNodes(meshes);
-        if (meshes.size() > 0) {
+        if (!meshes.isEmpty()) {
           if (availableMeshes.putIfAbsent(name, meshes) != null) // should never happen
             throw new IOException("Duplicate mesh name: " + name);
           if (requiredDoorCgas.contains(name)) {
+            Vector3[] initialBounds = loader.getInitialPhysicsBounds();
+            if (initialBounds != null)
+              doorInitialBounds.put(name, initialBounds);
+            doorMeshBounds.put(name, computeBounds(meshes));
             CgfLoader loaderState2 = loader.cloneAtTime(999999, file);
             List<MeshData> meshes2 = new ArrayList<>();
             loaderState2.traverseNodes(meshes2);
             String doorNameSecondaryState = name + "_state2";
-            if (meshes2.size() > 0 && availableMeshes.putIfAbsent(doorNameSecondaryState, meshes2) == null) {
+            if (!meshes2.isEmpty() && availableMeshes.putIfAbsent(doorNameSecondaryState, meshes2) == null) {
+              doorMeshBounds.put(doorNameSecondaryState, computeBounds(meshes2));
               if (BrushLstLoader.EVENT_MESHES.contains(name))
                 meshes2.forEach(mesh -> mesh.collisionIntention |= CollisionIntention.EVENT.getId());
               processedCgfs.add(doorNameSecondaryState);
               totalMeshes.incrementAndGet();
-            } else {
+            } else if (meshes2.isEmpty()) {
               emptyCgfs.add(doorNameSecondaryState);
               processedCgfs.add(doorNameSecondaryState);
+              totalMeshes.incrementAndGet();
             }
           }
           if (BrushLstLoader.EVENT_MESHES.contains(name))
@@ -865,692 +901,147 @@ public class AionLevelsProcessor {
   }
 
   private void createNavFiles(Path outputFolder, List<LevelData> levels, Map<String, List<MeshData>> availableMeshes) {
-    log.info("Generating nav files\r");
-    Set<String> skipped = ConcurrentHashMap.newKeySet();
-    AtomicInteger i = new AtomicInteger();
-    AtomicInteger skippedExisting = new AtomicInteger();
-    // Limit concurrent NAV builds to avoid heap exhaustion from simultaneous large geometry arrays
-    int maxParallel = Math.max(1, Runtime.getRuntime().availableProcessors() / 2);
-    Semaphore semaphore = new Semaphore(maxParallel);
-    levels.parallelStream().forEach(level -> {
+    Map<String, List<float[]>> seedsByMap = SpawnSeedLoader.loadSeeds(staticDataPaths);
+    log.info("Generating BANV v2 navigation files\r");
+    List<String> skipped = new ArrayList<>();
+    List<String> failed = new ArrayList<>();
+    int created = 0;
+    int skippedExisting = 0;
+    for (LevelData level : levels) {
       Path navFile = outputFolder.resolve(level.levelId + ".nav");
-      if (Files.exists(navFile)) {
-        skippedExisting.incrementAndGet();
+      if (!forceOverwrite && Files.exists(navFile)) {
+        skippedExisting++;
         log.info(level.levelName + ": " + level.levelId + ".nav already exists, skipping.\r");
-        return;
+        releaseLevelData(level);
+        continue;
       }
       try {
-        semaphore.acquire();
-      } catch (InterruptedException ie) {
-        Thread.currentThread().interrupt();
-        return;
-      }
-      try {
-        if (createNavFile(outputFolder, level, availableMeshes)) {
-          log.info("[" + i.incrementAndGet() + "/" + (levels.size() - skipped.size()) + "] " + level.levelName + ": " + level.levelId + ".nav Done\r");
+        List<float[]> mapSeeds = seedsByMap.get(level.levelId);
+        if (BanvNavBuilder.buildAndWrite(level, availableMeshes, mesh -> shouldSkip(mesh, level), mapSeeds, navFile)) {
+          created++;
+          log.info("[" + created + "/" + (levels.size() - skipped.size()) + "] " + level.levelName + ": " + level.levelId + ".nav Done\r");
         } else {
           skipped.add(level.levelId);
         }
-      } catch (Exception e) {
-        log.log(Level.SEVERE, "Error generating " + level.levelId + ".nav", e);
+      } catch (Throwable t) {
+        failed.add(level.levelId);
+        log.log(Level.SEVERE, "Error generating " + level.levelId + ".nav", t);
       } finally {
-        semaphore.release();
+        releaseLevelData(level);
       }
-    });
-    log.info("Created " + i.get() + " nav file" + (i.get() == 1 ? "" : "s") + (skippedExisting.get() == 0 ? "" : " (" + skippedExisting.get() + " already existed)") + (skipped.isEmpty() ? "" : " (skipped " + skipped.size() + " levels: " + skipped.stream().sorted().collect(Collectors.joining(", ")) + ")"));
-  }
-
-  private boolean createNavFile(Path outputFolder, LevelData level, Map<String, List<MeshData>> availableMeshes) throws IOException {
-    Path navFile = outputFolder.resolve(level.levelId + ".nav");
-    if (Files.exists(navFile)) {
-      log.fine(level + ": Skipping existing " + level.levelId + ".nav");
-      return true;
     }
-
-    // Use primitive-backed lists to avoid boxing overhead of ArrayList<Float>/ArrayList<Integer>
-    FloatList verticesList = new FloatList(1 << 18);
-    IntList indicesList = new IntList(1 << 20);
-
-    extractTerrainGeometry(level, verticesList, indicesList);
-    extractStaticGeometry(level, availableMeshes, verticesList, indicesList);
-
-    if (verticesList.size() == 0 || indicesList.size() == 0) {
-      return false;
-    }
-
-    float[] vertices = verticesList.toArray();
-    int[] indices   = indicesList.toArray();
-    // Release accumulators before Recast allocation
-    verticesList = null;
-    indicesList  = null;
-
-    NavMeshData navData = buildTiledNavMesh(vertices, indices);
-    vertices = null;
-    indices  = null;
-    if (navData == null || navData.npolys == 0) {
-      return false;
-    }
-
-    writeNavMeshFile(navFile, navData);
-    return true;
-  }
-
-  private void extractTerrainGeometry(LevelData level, FloatList vertices, IntList indices) {
-    if (level.useTerrain && level.terrain != null && level.terrain.heightmap != null) {
-      com.aionemu.geobuilder.Terrain terrain = level.terrain;
-      int hX = terrain.heightmapXSize;
-      int hY = terrain.heightmapYSize;
-      int unitSize = terrain.heightmapUnitSize;
-      short[] hbArray = terrain.heightmap.array();
-
-      int[] vertIndices = new int[hX * hY];
-      Arrays.fill(vertIndices, -1);
-
-      for (int gx = 0; gx < hX; gx++) {
-        for (int gy = 0; gy < hY; gy++) {
-          int idx = gy + gx * hY;
-          short hVal = hbArray[idx];
-          if (hVal != -1) {
-            float x = gx * unitSize;
-            float y = gy * unitSize;
-            float z = Short.toUnsignedInt(hVal) * 2048f / 65536.0f;
-
-            int vIdx = vertices.size() / 3;
-            vertIndices[idx] = vIdx;
-
-            vertices.add(x);
-            vertices.add(z); // Recast Y is vertical height
-            vertices.add(y); // Recast Z is Aion Y
-          }
-        }
-      }
-
-      for (int gx = 0; gx < hX - 1; gx++) {
-        for (int gy = 0; gy < hY - 1; gy++) {
-          int idx00 = gy + gx * hY;
-          int idx01 = (gy + 1) + gx * hY;
-          int idx10 = gy + (gx + 1) * hY;
-          int idx11 = (gy + 1) + (gx + 1) * hY;
-
-          int v00 = vertIndices[idx00];
-          int v01 = vertIndices[idx01];
-          int v10 = vertIndices[idx10];
-          int v11 = vertIndices[idx11];
-
-          if (v00 != -1 && v01 != -1 && v10 != -1) {
-            indices.add(v00);
-            indices.add(v01);
-            indices.add(v10);
-          }
-          if (v11 != -1 && v01 != -1 && v10 != -1) {
-            indices.add(v11);
-            indices.add(v10);
-            indices.add(v01);
-          }
-        }
-      }
+    log.info("Created " + created + " BANV v2 nav file" + (created == 1 ? "" : "s")
+        + (skippedExisting == 0 ? "" : " (" + skippedExisting + " already existed)")
+        + (skipped.isEmpty() ? "" : " (skipped " + skipped.size() + " levels: " + skipped.stream().sorted().collect(Collectors.joining(", ")) + ")")
+        + (failed.isEmpty() ? "" : " (FAILED " + failed.size() + " levels: " + failed.stream().sorted().collect(Collectors.joining(", ")) + ")"));
+    if (!failed.isEmpty()) {
+      throw new RuntimeException("Failed to generate " + failed.size() + " BANV v2 nav file(s): " + failed);
     }
   }
 
-  private void extractStaticGeometry(LevelData level, Map<String, List<MeshData>> availableMeshes, FloatList vertices, IntList indices) {
-    if (level.brushMeshData != null) {
-      for (BrushEntry entry : level.brushMeshData.brushEntries) {
-        String meshFileName = level.brushMeshData.meshFileNames.get(entry.meshIndex);
-        if (shouldSkip(meshFileName, level))
-          continue;
-        List<MeshData> meshes = availableMeshes.get(meshFileName);
-        if (meshes == null) continue;
-
-        float[] matrix = entry.matrix;
-
-        for (MeshData mesh : meshes) {
-          if ((mesh.collisionIntention & (CollisionIntention.PHYSICAL.getId() | CollisionIntention.WALK.getId() | CollisionIntention.DOOR.getId() | CollisionIntention.PHYSICAL_SEE_THROUGH.getId())) == 0) {
-            continue;
-          }
-          int vStart = vertices.size() / 3;
-          for (Vector3 v : mesh.vertices) {
-            float wx = matrix[0] * v.x + matrix[1] * v.y + matrix[2] * v.z + matrix[3];
-            float wy = matrix[4] * v.x + matrix[5] * v.y + matrix[6] * v.z + matrix[7];
-            float wz = matrix[8] * v.x + matrix[9] * v.y + matrix[10] * v.z + matrix[11];
-
-            vertices.add(wx);
-            vertices.add(wz);
-            vertices.add(wy);
-          }
-          for (MeshFace face : mesh.faces) {
-            indices.add(vStart + face.v0);
-            indices.add(vStart + face.v2);
-            indices.add(vStart + face.v1);
-          }
-        }
-      }
-    }
-
-    if (level.objectMeshData != null) {
-      for (ObjectEntry entry : level.objectMeshData.objectEntries) {
-        String meshFileName = level.objectMeshData.meshFiles.get(entry.meshIndex);
-        if (shouldSkip(meshFileName, level))
-          continue;
-        List<MeshData> meshes = availableMeshes.get(meshFileName);
-        if (meshes == null) continue;
-
-        Vector3 translation = new Vector3(entry.x, entry.y, entry.z);
-        Vector3 scale = new Vector3(entry.scale, entry.scale, entry.scale);
-        Matrix4f matrix = Matrix4f.createRotationMatrix(entry.rotX, entry.rotY, entry.rotZ);
-
-        for (MeshData mesh : meshes) {
-          if ((mesh.collisionIntention & (CollisionIntention.PHYSICAL.getId() | CollisionIntention.WALK.getId() | CollisionIntention.DOOR.getId() | CollisionIntention.PHYSICAL_SEE_THROUGH.getId())) == 0) {
-            continue;
-          }
-          int vStart = vertices.size() / 3;
-          for (Vector3 v : mesh.vertices) {
-            float vx = v.x * scale.x;
-            float vy = v.y * scale.y;
-            float vz = v.z * scale.z;
-
-            float wx = matrix.m11 * vx + matrix.m21 * vy + matrix.m31 * vz + translation.x;
-            float wy = matrix.m12 * vx + matrix.m22 * vy + matrix.m32 * vz + translation.y;
-            float wz = matrix.m13 * vx + matrix.m23 * vy + matrix.m33 * vz + translation.z;
-
-            vertices.add(wx);
-            vertices.add(wz);
-            vertices.add(wy);
-          }
-          for (MeshFace face : mesh.faces) {
-            indices.add(vStart + face.v0);
-            indices.add(vStart + face.v2);
-            indices.add(vStart + face.v1);
-          }
-        }
-      }
-    }
-
-    for (EntityEntry entry : level.entityEntries) {
-      if (entry instanceof HouseEntry houseEntry) {
-        for (String mesh : houseEntry.meshes) {
-          if (shouldSkip(mesh, level))
-            continue;
-          List<MeshData> meshes = availableMeshes.get(mesh);
-          if (meshes == null) continue;
-
-          Vector3 translation = houseEntry.pos;
-          Vector3 scale = houseEntry.scale;
-          Matrix4f matrix = houseEntry.getMatrix();
-
-          for (MeshData meshData : meshes) {
-            if ((meshData.collisionIntention & (CollisionIntention.PHYSICAL.getId() | CollisionIntention.WALK.getId() | CollisionIntention.DOOR.getId() | CollisionIntention.PHYSICAL_SEE_THROUGH.getId())) == 0) {
-              continue;
-            }
-            int vStart = vertices.size() / 3;
-            for (Vector3 v : meshData.vertices) {
-              float vx = v.x * scale.x;
-              float vy = v.y * scale.y;
-              float vz = v.z * scale.z;
-
-              float wx = matrix.m11 * vx + matrix.m21 * vy + matrix.m31 * vz + translation.x;
-              float wy = matrix.m12 * vx + matrix.m22 * vy + matrix.m32 * vz + translation.y;
-              float wz = matrix.m13 * vx + matrix.m23 * vy + matrix.m33 * vz + translation.z;
-
-              vertices.add(wx);
-              vertices.add(wz);
-              vertices.add(wy);
-            }
-            for (MeshFace face : meshData.faces) {
-              indices.add(vStart + face.v0);
-              indices.add(vStart + face.v2);
-              indices.add(vStart + face.v1);
-            }
-          }
-        }
-      } else {
-        String meshKey = entry instanceof DoorEntry doorEntry ? entry.mesh + doorEntry.suffix : entry.mesh;
-        if (shouldSkip(meshKey, level))
-          continue;
-        List<MeshData> meshes = availableMeshes.get(meshKey);
-        if (meshes == null) continue;
-
-        Vector3 translation = entry.pos;
-        Vector3 scale = entry.scale;
-        Matrix4f matrix = entry.getMatrix();
-
-        for (MeshData meshData : meshes) {
-          if ((meshData.collisionIntention & (CollisionIntention.PHYSICAL.getId() | CollisionIntention.WALK.getId() | CollisionIntention.DOOR.getId() | CollisionIntention.PHYSICAL_SEE_THROUGH.getId())) == 0) {
-            continue;
-          }
-          int vStart = vertices.size() / 3;
-          for (Vector3 v : meshData.vertices) {
-            float vx = v.x * scale.x;
-            float vy = v.y * scale.y;
-            float vz = v.z * scale.z;
-
-            float wx = matrix.m11 * vx + matrix.m21 * vy + matrix.m31 * vz + translation.x;
-            float wy = matrix.m12 * vx + matrix.m22 * vy + matrix.m32 * vz + translation.y;
-            float wz = matrix.m13 * vx + matrix.m23 * vy + matrix.m33 * vz + translation.z;
-
-            vertices.add(wx);
-            vertices.add(wz);
-            vertices.add(wy);
-          }
-          for (MeshFace face : meshData.faces) {
-            indices.add(vStart + face.v0);
-            indices.add(vStart + face.v2);
-            indices.add(vStart + face.v1);
-          }
-        }
-      }
-    }
-  }
-
-  private void writeIntLE(java.io.OutputStream stream, int value) throws IOException {
-    stream.write(value & 0xFF);
-    stream.write((value >>> 8) & 0xFF);
-    stream.write((value >>> 16) & 0xFF);
-    stream.write((value >>> 24) & 0xFF);
-  }
-
-  private void writeFloatLE(java.io.OutputStream stream, float value) throws IOException {
-    writeIntLE(stream, Float.floatToRawIntBits(value));
-  }
-
-  private void writeNavMeshFile(Path navFile, NavMeshData navData) throws IOException {
-    try (BufferedOutputStream stream = new BufferedOutputStream(Files.newOutputStream(navFile))) {
-      int nverts = navData.verts.length / 3;
-      writeIntLE(stream, nverts * 3);
-      // navData.verts is in Recast space: [Recast-X, Recast-Y(height), Recast-Z]
-      // Output order expected by server: Aion-X, Aion-Y, Aion-Z(height)
-      for (int i = 0; i < nverts; i++) {
-        writeFloatLE(stream, navData.verts[i * 3]);     // Recast X = Aion X
-        writeFloatLE(stream, navData.verts[i * 3 + 2]); // Recast Z = Aion Y
-        writeFloatLE(stream, navData.verts[i * 3 + 1]); // Recast Y = Aion Z (height)
-      }
-      writeIntLE(stream, navData.npolys);
-      for (int i = 0; i < navData.npolys; i++) {
-        // Swap vertices 1 and 2 to restore CCW winding in Aion space (nz > 0)
-        // Swap adjacencies 0 and 2 so neighbor indices correspond to the new edge indices
-        writeIntLE(stream, navData.polys[i * 6]);       // v0
-        writeIntLE(stream, navData.polys[i * 6 + 2]);   // v2 -> v1
-        writeIntLE(stream, navData.polys[i * 6 + 1]);   // v1 -> v2
-        writeIntLE(stream, navData.polys[i * 6 + 5]);   // adj2 -> adj0
-        writeIntLE(stream, navData.polys[i * 6 + 4]);   // adj1 -> adj1
-        writeIntLE(stream, navData.polys[i * 6 + 3]);   // adj0 -> adj2
-      }
-    }
-  }
-
-  // -----------------------------------------------------------------------
-  // Tiled NavMesh construction
-  // -----------------------------------------------------------------------
-
-  private NavMeshData buildTiledNavMesh(float[] srcVerts, int[] srcTris) {
-    if (srcTris.length == 0) return null;
-
-    float cellSize   = 0.4f;
-    float cellHeight = 0.2f;
-    float agentHeight = 2.0f;
-    float agentRadius = 0.5f;
-    float agentMaxClimb = 0.9f;
-    float agentMaxSlope = 50.0f;
-    int tileSize = 256;
-    int borderSize = RecastConfig.calcBorder(agentRadius, cellSize);
-
-    RecastConfig config = new RecastConfig(
-        true, tileSize, tileSize, borderSize,
-        RecastConstants.PartitionType.MONOTONE,
-        cellSize, cellHeight,
-        agentMaxSlope,
-        true, true, true,
-        agentHeight, agentRadius, agentMaxClimb,
-        16.0f, // minRegionArea
-        20.0f, // mergeRegionArea
-        12.0f, // maxEdgeLen
-        1.3f,  // maxSimplificationError
-        3,     // maxVertsPerPoly — triangles only
-        false, 6.0f, 1.0f,
-        new AreaModification(1, 1));
-
-    // Compute world bounds from raw vertex array
-    float[] bmin = {Float.MAX_VALUE,  Float.MAX_VALUE,  Float.MAX_VALUE};
-    float[] bmax = {-Float.MAX_VALUE, -Float.MAX_VALUE, -Float.MAX_VALUE};
-    int nverts = srcVerts.length / 3;
-    for (int i = 0; i < nverts; i++) {
-      for (int j = 0; j < 3; j++) {
-        float v = srcVerts[i * 3 + j];
-        if (v < bmin[j]) bmin[j] = v;
-        if (v > bmax[j]) bmax[j] = v;
-      }
-    }
-
-    float tcs     = tileSize * cellSize;
-    float clipPad = (borderSize + 2) * cellSize;
-
-    int tilesX = Math.max(1, (int) Math.ceil((bmax[0] - bmin[0]) / tcs));
-    int tilesZ = Math.max(1, (int) Math.ceil((bmax[2] - bmin[2]) / tcs));
-    int totalTiles = tilesX * tilesZ;
-
-    // Spatial binning: assign each triangle to overlapping tile bins in a single O(N) pass
-    IntList[] tileTriBins = new IntList[totalTiles];
-    int triCount = srcTris.length / 3;
-    for (int t = 0; t < triCount; t++) {
-      int vi0 = srcTris[t * 3], vi1 = srcTris[t * 3 + 1], vi2 = srcTris[t * 3 + 2];
-      float x0 = srcVerts[vi0 * 3],     x1 = srcVerts[vi1 * 3],     x2 = srcVerts[vi2 * 3];
-      float z0 = srcVerts[vi0 * 3 + 2], z1 = srcVerts[vi1 * 3 + 2], z2 = srcVerts[vi2 * 3 + 2];
-
-      float triXMin = Math.min(x0, Math.min(x1, x2)) - clipPad;
-      float triXMax = Math.max(x0, Math.max(x1, x2)) + clipPad;
-      float triZMin = Math.min(z0, Math.min(z1, z2)) - clipPad;
-      float triZMax = Math.max(z0, Math.max(z1, z2)) + clipPad;
-
-      int minTX = Math.max(0, Math.min(tilesX - 1, (int) ((triXMin - bmin[0]) / tcs)));
-      int maxTX = Math.max(0, Math.min(tilesX - 1, (int) ((triXMax - bmin[0]) / tcs)));
-      int minTZ = Math.max(0, Math.min(tilesZ - 1, (int) ((triZMin - bmin[2]) / tcs)));
-      int maxTZ = Math.max(0, Math.min(tilesZ - 1, (int) ((triZMax - bmin[2]) / tcs)));
-
-      for (int tz = minTZ; tz <= maxTZ; tz++) {
-        for (int tx = minTX; tx <= maxTX; tx++) {
-          int idx = tz * tilesX + tx;
-          if (tileTriBins[idx] == null) tileTriBins[idx] = new IntList(64);
-          tileTriBins[idx].add(t);
-        }
-      }
-    }
-
-    List<TileData> tiles = Collections.synchronizedList(new ArrayList<>(totalTiles));
-
-    java.util.stream.IntStream.range(0, totalTiles).parallel().forEach(tileIdx -> {
-      IntList bin = tileTriBins[tileIdx];
-      if (bin == null || bin.size() == 0) return;
-
-      int tx = tileIdx % tilesX;
-      int tz = tileIdx / tilesX;
-
-      float[] tileBmin = {bmin[0] + tx * tcs, bmin[1], bmin[2] + tz * tcs};
-      float[] tileBmax = {Math.min(bmin[0] + (tx + 1) * tcs, bmax[0]), bmax[1],
-                          Math.min(bmin[2] + (tz + 1) * tcs, bmax[2])};
-
-      ClippedGeom clipped = clipBinToTile(srcVerts, srcTris, bin, tileBmin, tileBmax, clipPad);
-      if (clipped == null) return;
-
-      try {
-        RecastBuilder builder = new RecastBuilder();
-        SimpleInputGeomProvider tileGeom = new SimpleInputGeomProvider(clipped.verts, clipped.tris);
-        RecastBuilderConfig bcfg = new RecastBuilderConfig(config, bmin, bmax, tx, tz);
-        RecastBuilderResult result = builder.build(tileGeom, bcfg);
-        if (result != null && result.getMesh() != null && result.getMesh().npolys > 0) {
-          tiles.add(new TileData(result.getMesh(), tileBmin, tileBmax, tx == tilesX - 1, tz == tilesZ - 1));
-        }
-      } catch (Exception e) {
-        log.log(Level.WARNING, "NAV tile [" + tx + "," + tz + "] failed, skipping: " + e.getMessage());
-      }
-    });
-
-    if (tiles.isEmpty()) return null;
-    // Deterministic ordering before merge
-    tiles.sort(Comparator.comparingDouble((TileData td) -> td.logicalBmin[2]).thenComparingDouble(td -> td.logicalBmin[0]));
-    return mergeNavMeshTiles(tiles);
+  private static void releaseLevelData(LevelData level) {
+    level.brushMeshData = null;
+    level.objectMeshData = null;
+    level.entityEntries = null;
+    level.terrain = null;
   }
 
   /**
-   * Returns a minimal vertex+triangle array containing only triangles from candidate bin
-   * whose axis-aligned bounding box overlaps [tileBmin − pad, tileBmax + pad].
+   * The client's {@code DoorObject} never sets {@code CAnimObject} flag {@code 0x8}, so {@code CAnimObject::UpdatePhysics}
+   * updates each part's transform and bounding box via {@code pe_params_part} without calling {@code RepositionEntity}.
+   * The door therefore stays registered only in the 4 m x 4 m {@code CPhysicalWorld} entity grid cells of its initial
+   * {@code AddGeometry} placement (untransformed node geometry at the entity origin). If the actual transformed geometry
+   * does not overlap those grid cells in XY, {@code CLivingEntity::Step}'s {@code GetEntitiesAround} never returns the door
+   * and players walk straight through it.
    */
-  private static ClippedGeom clipBinToTile(float[] srcVerts, int[] srcTris, IntList bin,
-                                          float[] tileBmin, float[] tileBmax, float pad) {
-    float xmin = tileBmin[0] - pad, xmax = tileBmax[0] + pad;
-    float zmin = tileBmin[2] - pad, zmax = tileBmax[2] + pad;
-
-    int candidateCount = bin.size();
-    int[] candidates = bin.toArray();
-    int[] validTris = new int[candidateCount];
-    int validCount  = 0;
-
-    for (int i = 0; i < candidateCount; i++) {
-      int t = candidates[i];
-      int vi0 = srcTris[t * 3], vi1 = srcTris[t * 3 + 1], vi2 = srcTris[t * 3 + 2];
-      float x0 = srcVerts[vi0 * 3],     x1 = srcVerts[vi1 * 3],     x2 = srcVerts[vi2 * 3];
-      float z0 = srcVerts[vi0 * 3 + 2], z1 = srcVerts[vi1 * 3 + 2], z2 = srcVerts[vi2 * 3 + 2];
-      if (Math.max(x0, Math.max(x1, x2)) >= xmin && Math.min(x0, Math.min(x1, x2)) <= xmax
-       && Math.max(z0, Math.max(z1, z2)) >= zmin && Math.min(z0, Math.min(z1, z2)) <= zmax) {
-        validTris[validCount++] = t;
-      }
-    }
-
-    if (validCount == 0) return null;
-
-    Map<Integer, Integer> vertRemap = new HashMap<>(validCount * 2);
-    FloatList newVerts = new FloatList(validCount * 9);
-    int[]     newTris  = new int[validCount * 3];
-    int newVI = 0, newTI = 0;
-
-    for (int i = 0; i < validCount; i++) {
-      int t = validTris[i];
-      for (int j = 0; j < 3; j++) {
-        int origVI = srcTris[t * 3 + j];
-        Integer mapped = vertRemap.get(origVI);
-        if (mapped == null) {
-          mapped = newVI++;
-          vertRemap.put(origVI, mapped);
-          newVerts.add(srcVerts[origVI * 3]);
-          newVerts.add(srcVerts[origVI * 3 + 1]);
-          newVerts.add(srcVerts[origVI * 3 + 2]);
+  private void removeUnreachableDoors(List<LevelData> levels, Map<String, List<MeshData>> availableMeshes,
+      Map<String, Vector3[]> doorInitialBounds, Map<String, Vector3[]> doorMeshBounds) {
+    Set<String> removedMeshes = new HashSet<>();
+    for (LevelData level : levels) {
+      level.entityEntries.removeIf(entry -> {
+        if (!(entry instanceof DoorEntry door))
+          return false;
+        String meshName = door.mesh + door.suffix;
+        Vector3[] initialBounds = doorInitialBounds.get(door.mesh);
+        Vector3[] physBounds = doorMeshBounds.get(meshName);
+        if (initialBounds != null && physBounds != null && isDisjointFromEntityGrid(door, initialBounds, physBounds)) {
+          log.fine(level + ": skipping unreachable door " + door.name + " (id=" + door.entityId + ", mesh=" + meshName + ")");
+          removedMeshes.add(meshName);
+          return true;
         }
-        newTris[newTI++] = mapped;
+        return false;
+      });
+    }
+    if (removedMeshes.isEmpty())
+      return;
+    Set<String> stillReferenced = new HashSet<>();
+    for (LevelData level : levels) {
+      level.streamAllMeshFileNames().forEach(stillReferenced::add);
+      for (EntityEntry entry : level.entityEntries)
+        if (entry instanceof DoorEntry door)
+          stillReferenced.add(door.mesh + door.suffix);
+    }
+    for (String meshName : removedMeshes)
+      if (!stillReferenced.contains(meshName))
+        availableMeshes.remove(meshName);
+  }
+
+  private static boolean isDisjointFromEntityGrid(DoorEntry door, Vector3[] initialBounds, Vector3[] physBounds) {
+    Matrix4f m = door.getMatrix();
+    float[] initXY = transformBoundsXY(initialBounds, m, door.pos, door.scale);
+    float gridMinX = (float) Math.floor(initXY[0] / 4f) * 4f;
+    float gridMinY = (float) Math.floor(initXY[1] / 4f) * 4f;
+    float gridMaxX = ((float) Math.floor(initXY[2] / 4f) + 1f) * 4f;
+    float gridMaxY = ((float) Math.floor(initXY[3] / 4f) + 1f) * 4f;
+    float[] physXY = transformBoundsXY(physBounds, m, door.pos, door.scale);
+    return physXY[2] < gridMinX || physXY[0] > gridMaxX || physXY[3] < gridMinY || physXY[1] > gridMaxY;
+  }
+
+  private static float[] transformBoundsXY(Vector3[] bounds, Matrix4f m, Vector3 pos, Vector3 scale) {
+    float minX = Float.POSITIVE_INFINITY, minY = Float.POSITIVE_INFINITY;
+    float maxX = Float.NEGATIVE_INFINITY, maxY = Float.NEGATIVE_INFINITY;
+    for (int i = 0; i < 8; i++) {
+      Vector3 c = new Vector3(bounds[i & 1].x * scale.x, bounds[(i >> 1) & 1].y * scale.y, bounds[(i >> 2) & 1].z * scale.z);
+      Vector3 w = Vector3.transform(c, m);
+      float x = w.x + pos.x, y = w.y + pos.y;
+      if (x < minX) minX = x;
+      if (x > maxX) maxX = x;
+      if (y < minY) minY = y;
+      if (y > maxY) maxY = y;
+    }
+    return new float[] { minX, minY, maxX, maxY };
+  }
+
+  private static Vector3[] computeBounds(List<MeshData> meshes) {
+    float minX = Float.POSITIVE_INFINITY, minY = Float.POSITIVE_INFINITY, minZ = Float.POSITIVE_INFINITY;
+    float maxX = Float.NEGATIVE_INFINITY, maxY = Float.NEGATIVE_INFINITY, maxZ = Float.NEGATIVE_INFINITY;
+    for (MeshData mesh : meshes) {
+      for (Vector3 v : mesh.vertices) {
+        if (v.x < minX) minX = v.x;
+        if (v.y < minY) minY = v.y;
+        if (v.z < minZ) minZ = v.z;
+        if (v.x > maxX) maxX = v.x;
+        if (v.y > maxY) maxY = v.y;
+        if (v.z > maxZ) maxZ = v.z;
       }
     }
-
-    return new ClippedGeom(newVerts.toArray(), newTris);
+    return new Vector3[] { new Vector3(minX, minY, minZ), new Vector3(maxX, maxY, maxZ) };
   }
 
-  private NavMeshData mergeNavMeshTiles(List<TileData> tiles) {
-    HashMap<Long, Integer> vertexMap  = new HashMap<>(tiles.size() * 512);
-    FloatList globalVerts = new FloatList(tiles.size() * 512 * 3);
-
-    // Phase 1: build per-tile vertex remapping + mark which polygons are within logical tile bounds
-    int[][] tileVertRemap    = new int[tiles.size()][];
-    boolean[][] tileValidPoly = new boolean[tiles.size()][];
-
-    for (int t = 0; t < tiles.size(); t++) {
-      TileData td   = tiles.get(t);
-      PolyMesh mesh = td.mesh;
-
-      int[] remap = new int[mesh.nverts];
-      for (int i = 0; i < mesh.nverts; i++) {
-        float wx = mesh.bmin[0] + mesh.verts[i * 3]     * mesh.cs;
-        float wy = mesh.bmin[1] + mesh.verts[i * 3 + 1] * mesh.ch;
-        float wz = mesh.bmin[2] + mesh.verts[i * 3 + 2] * mesh.cs;
-        long key = quantizeVertex(wx, wy, wz);
-        Integer existing = vertexMap.get(key);
-        if (existing == null) {
-          int idx = globalVerts.size() / 3;
-          vertexMap.put(key, idx);
-          globalVerts.add(wx); globalVerts.add(wy); globalVerts.add(wz);
-          remap[i] = idx;
-        } else {
-          remap[i] = existing;
-        }
-      }
-      tileVertRemap[t] = remap;
-
-      // Only keep polygons whose centroid falls within this tile's logical (non-border) bounds.
-      // Border polygons will be present in an adjacent tile's logical region — keeping them both
-      // would create duplicate triangles in the merged mesh.
-      boolean[] valid = new boolean[mesh.npolys];
-      for (int p = 0; p < mesh.npolys; p++) {
-        float cx = 0, cz = 0;
-        for (int vi = 0; vi < 3; vi++) {
-          int vIdx = mesh.polys[p * 6 + vi];
-          cx += mesh.bmin[0] + mesh.verts[vIdx * 3]     * mesh.cs;
-          cz += mesh.bmin[2] + mesh.verts[vIdx * 3 + 2] * mesh.cs;
-        }
-        cx /= 3f; cz /= 3f;
-        float eps = 1e-4f;
-        boolean inX = (cx >= td.logicalBmin[0] - eps) && (td.isMaxX ? cx <= td.logicalBmax[0] + eps : cx < td.logicalBmax[0] - eps);
-        boolean inZ = (cz >= td.logicalBmin[2] - eps) && (td.isMaxZ ? cz <= td.logicalBmax[2] + eps : cz < td.logicalBmax[2] - eps);
-        valid[p] = inX && inZ;
-      }
-      tileValidPoly[t] = valid;
-    }
-
-    // Phase 2: assign global polygon indices to valid polygons
-    int[][] tilePolyGlobal = new int[tiles.size()][];
-    int globalPolyCount    = 0;
-    for (int t = 0; t < tiles.size(); t++) {
-      int npolys = tiles.get(t).mesh.npolys;
-      int[] gIdx = new int[npolys];
-      Arrays.fill(gIdx, -1);
-      for (int p = 0; p < npolys; p++) {
-        if (tileValidPoly[t][p]) gIdx[p] = globalPolyCount++;
-      }
-      tilePolyGlobal[t] = gIdx;
-    }
-
-    if (globalPolyCount == 0) return null;
-
-    // Phase 3: populate global polygon array [v0,v1,v2, adj0,adj1,adj2] per poly
-    int[] globalPolys = new int[globalPolyCount * 6];
-    for (int t = 0; t < tiles.size(); t++) {
-      TileData td   = tiles.get(t);
-      PolyMesh mesh = td.mesh;
-      int[]    remap     = tileVertRemap[t];
-      boolean[]valid     = tileValidPoly[t];
-      int[]    gIdx      = tilePolyGlobal[t];
-
-      for (int p = 0; p < mesh.npolys; p++) {
-        if (!valid[p]) continue;
-        int gp = gIdx[p];
-        globalPolys[gp * 6]     = remap[mesh.polys[p * 6]];
-        globalPolys[gp * 6 + 1] = remap[mesh.polys[p * 6 + 1]];
-        globalPolys[gp * 6 + 2] = remap[mesh.polys[p * 6 + 2]];
-
-        for (int e = 0; e < 3; e++) {
-          int adj = mesh.polys[p * 6 + 3 + e];
-          if (adj == 0xffff || adj < 0 || adj >= mesh.npolys) {
-            globalPolys[gp * 6 + 3 + e] = -1;
-          } else {
-            globalPolys[gp * 6 + 3 + e] = tilePolyGlobal[t][adj]; // -1 if border poly was filtered
-          }
-        }
-      }
-    }
-
-    // Phase 4: rebuild cross-tile edge adjacency (edges that border between tiles)
-    buildEdgeAdjacency(globalPolys, globalPolyCount);
-
-    return new NavMeshData(globalVerts.toArray(), globalPolys, globalPolyCount);
-  }
-
-  private static void buildEdgeAdjacency(int[] polys, int npolys) {
-    // Map directed edge va->vb to the polygon index that owns it.
-    HashMap<Long, Integer> edgeMap = new HashMap<>(npolys * 3);
-    for (int p = 0; p < npolys; p++) {
-      for (int e = 0; e < 3; e++) {
-        int va = polys[p * 6 + e];
-        int vb = polys[p * 6 + (e + 1) % 3];
-        edgeMap.put(encodeEdge(va, vb), p);
-      }
-    }
-    // Fill in missing adjacency by finding polygons that share the reverse edge.
-    for (int p = 0; p < npolys; p++) {
-      for (int e = 0; e < 3; e++) {
-        if (polys[p * 6 + 3 + e] != -1) continue; // already linked
-        int va = polys[p * 6 + e];
-        int vb = polys[p * 6 + (e + 1) % 3];
-        Integer neighbor = edgeMap.get(encodeEdge(vb, va));
-        if (neighbor != null && neighbor != p) {
-          polys[p * 6 + 3 + e] = neighbor;
-        }
-      }
-    }
-  }
-
-  private static long encodeEdge(int va, int vb) {
-    return ((long) va << 32) | (vb & 0xFFFFFFFFL);
-  }
-
-  private static long quantizeVertex(float x, float y, float z) {
-    // Centimetre precision; 21-bit fields cover ±10 485.76 m per axis (sufficient for all Aion zones)
-    int ix = Math.round(x * 100f);
-    int iy = Math.round(y * 100f);
-    int iz = Math.round(z * 100f);
-    return ((long) (ix & 0x1FFFFF)) | ((long) (iy & 0x1FFFFF) << 21) | ((long) (iz & 0x1FFFFF) << 42);
-  }
-
-  // -----------------------------------------------------------------------
-  // Inner helper types
-  // -----------------------------------------------------------------------
-
-  /** Primitive float accumulator — avoids boxing overhead of ArrayList<Float>. */
-  private static final class FloatList {
-    private float[] data;
-    private int count;
-    FloatList(int capacity) { data = new float[capacity]; }
-    void add(float v) {
-      if (count == data.length) data = Arrays.copyOf(data, Math.max(count * 2, 16));
-      data[count++] = v;
-    }
-    int size() { return count; }
-    float[] toArray() { return Arrays.copyOf(data, count); }
-  }
-
-  /** Primitive int accumulator — avoids boxing overhead of ArrayList<Integer>. */
-  private static final class IntList {
-    private int[] data;
-    private int count;
-    IntList(int capacity) { data = new int[capacity]; }
-    void add(int v) {
-      if (count == data.length) data = Arrays.copyOf(data, Math.max(count * 2, 16));
-      data[count++] = v;
-    }
-    int size() { return count; }
-    int[] toArray() { return Arrays.copyOf(data, count); }
-  }
-
-  /** Merged nav-mesh ready to write: world-space vertices + [v0,v1,v2,adj0,adj1,adj2] polygons. */
-  private static final class NavMeshData {
-    final float[] verts;  // Recast-space: [X, Y(height), Z] per vertex
-    final int[]   polys;  // 6 ints per polygon: 3 vertex indices + 3 adjacency (-1 = boundary)
-    final int     npolys;
-    NavMeshData(float[] verts, int[] polys, int npolys) {
-      this.verts = verts; this.polys = polys; this.npolys = npolys;
-    }
-  }
-
-  /** Pre-clipped geometry for a single tile (compact vertex + triangle arrays). */
-  private static final class ClippedGeom {
-    final float[] verts;
-    final int[]   tris;
-    ClippedGeom(float[] verts, int[] tris) { this.verts = verts; this.tris = tris; }
-  }
-
-  /** A single processed tile: its PolyMesh plus the logical (non-border-expanded) bounds. */
-  private static final class TileData {
-    final PolyMesh mesh;
-    final float[]  logicalBmin;
-    final float[]  logicalBmax;
-    final boolean  isMaxX;
-    final boolean  isMaxZ;
-    TileData(PolyMesh mesh, float[] bmin, float[] bmax, boolean isMaxX, boolean isMaxZ) {
-      this.mesh = mesh;
-      this.logicalBmin = Arrays.copyOf(bmin, bmin.length);
-      this.logicalBmax = Arrays.copyOf(bmax, bmax.length);
-      this.isMaxX = isMaxX;
-      this.isMaxZ = isMaxZ;
-    }
-  }
-
-  private boolean isIgnored(String meshFileName, LevelData level) {
+  private boolean isIgnoredMesh(String meshFileName) {
     String lower = meshFileName.toLowerCase();
-    if (lower.endsWith("_light.cgf") || lower.contains("teleport_statue_light") || lower.contains("teleport_statue_dark")) {
-      return true;
-    }
-    // TODO remove this method after figuring out the correct collision logic
-    return switch (meshFileName) {
-      // Door ID 145 is invisible and clickable but can be walked through (actual obstacle is elemental_alchemyroom_collisionwall.cgf)
-      case "objects/npc/level_object/idyun_bridge/idyun_bridge_01a.cga" -> Set.of("300280000", "300620000").contains(level.levelId);
-      // mesh collides in 300040000 x:676.4767 y:1196.3914 z:143.58203 but doesn't in instances 300280000 or 300620000 (near Vasharti)
-      case "levels/common/light/structures/props/exterior/pr_l_caldron.cgf" -> Set.of("300280000", "300620000").contains(level.levelId);
-      default -> false;
-    };
+    return lower.endsWith("_light.cgf") || lower.contains("teleport_statue_light") || lower.contains("teleport_statue_dark");
   }
+
+  private record GeoEntry(float posX, float posY, float posZ, float m00, float m01, float m02, float m10, float m11, float m12, float m20, float m21,
+                          float m22, float scaleX, float scaleY, float scaleZ, byte typeId, short id, byte extra) {
+
+    GeoEntry(float posX, float posY, float posZ, Matrix4f m, float scaleX, float scaleY, float scaleZ, byte typeId, short id, byte extra) {
+      this(posX, posY, posZ, m.m11, m.m21, m.m31, m.m12, m.m22, m.m32, m.m13, m.m23, m.m33, scaleX, scaleY, scaleZ, typeId, id, extra);
+    }
+  }
+
+  private record TerrainKey<T>(int xSize, int ySize, T data) {}
 
   @FunctionalInterface
   interface ThrowingConsumer<T> {

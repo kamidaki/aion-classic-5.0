@@ -4,7 +4,7 @@ import com.aionemu.geobuilder.utils.Vector3;
 
 import java.util.*;
 
-public class MeshData {
+public class MeshData implements Comparable<MeshData> {
 
   public List<Vector3> vertices = Collections.emptyList();
   public List<MeshFace> faces = Collections.emptyList();
@@ -41,25 +41,43 @@ public class MeshData {
         newFaces.add(face);
       }
     }
-    BitSet oldIndices = new BitSet(vertices.size());
+    Arrays.fill(uniqueIndices, -1);
     List<Vector3> newVertices = new ArrayList<>();
     for (MeshFace face : newFaces) {
-      face.v0 = addUniqueVertexAndGetIndex(face.v0, oldIndices, uniqueIndices, newVertices);
-      face.v1 = addUniqueVertexAndGetIndex(face.v1, oldIndices, uniqueIndices, newVertices);
-      face.v2 = addUniqueVertexAndGetIndex(face.v2, oldIndices, uniqueIndices, newVertices);
+      face.v0 = addUniqueVertexAndGetIndex(face.v0, uniqueIndices, newVertices);
+      face.v1 = addUniqueVertexAndGetIndex(face.v1, uniqueIndices, newVertices);
+      face.v2 = addUniqueVertexAndGetIndex(face.v2, uniqueIndices, newVertices);
     }
     vertices = newVertices;
     faces = new ArrayList<>(newFaces);
     maxFaceVertexIndex = vertices.size() - 1; // all vertices are referenced by faces now
   }
 
-  private int addUniqueVertexAndGetIndex(int oldIndex, BitSet oldIndices, int[] newIndices, List<Vector3> newVertices) {
-    if (!oldIndices.get(oldIndex)) {
-      oldIndices.set(oldIndex);
+  private int addUniqueVertexAndGetIndex(int oldIndex, int[] newIndices, List<Vector3> newVertices) {
+    if (newIndices[oldIndex] == -1) {
       newIndices[oldIndex] = newVertices.size();
       newVertices.add(vertices.get(oldIndex));
     }
     return newIndices[oldIndex];
+  }
+
+  public static MeshData merge(MeshData a, MeshData b) {
+    MeshData merged = new MeshData();
+    merged.materialId = a.materialId;
+    merged.collisionIntention = a.collisionIntention;
+    merged.vertices = new ArrayList<>(a.vertices.size() + b.vertices.size());
+    merged.vertices.addAll(a.vertices);
+    merged.vertices.addAll(b.vertices);
+    int vertexOffset = a.vertices.size();
+    merged.faces = new ArrayList<>(a.faces.size() + b.faces.size());
+    for (MeshFace f : a.faces) {
+      merged.faces.add(new MeshFace(f.v0, f.v1, f.v2));
+    }
+    for (MeshFace f : b.faces) {
+      merged.faces.add(new MeshFace(f.v0 + vertexOffset, f.v1 + vertexOffset, f.v2 + vertexOffset));
+    }
+    merged.compact();
+    return merged;
   }
 
   public void sort() {
@@ -68,15 +86,18 @@ public class MeshData {
   }
 
   private void sortVertices() {
-    Map<Vector3, Integer> oldIndexByVertex = new HashMap<>();
-    for (int i = 0; i < vertices.size(); i++) {
-      oldIndexByVertex.put(vertices.get(i), i);
+    Integer[] order = new Integer[vertices.size()];
+    for (int i = 0; i < order.length; i++) {
+      order[i] = i;
     }
-    vertices.sort(null);
+    Arrays.sort(order, Comparator.comparing(vertices::get));
+    List<Vector3> sortedVertices = new ArrayList<>(vertices.size());
     int[] newIndices = new int[vertices.size()];
-    for (int i = 0; i < vertices.size(); i++) {
-      newIndices[oldIndexByVertex.get(vertices.get(i))] = i;
+    for (int i = 0; i < order.length; i++) {
+      sortedVertices.add(vertices.get(order[i]));
+      newIndices[order[i]] = i;
     }
+    vertices = sortedVertices;
     for (MeshFace face : faces) {
       face.v0 = newIndices[face.v0];
       face.v1 = newIndices[face.v1];
@@ -100,5 +121,32 @@ public class MeshData {
   @Override
   public int hashCode() {
     return Objects.hash(vertices.size(), faces.size(), materialId, collisionIntention);
+  }
+
+  @Override
+  public int compareTo(MeshData other) {
+    int diff = Integer.compare(materialId, other.materialId);
+    if (diff != 0)
+      return diff;
+    diff = Integer.compare(collisionIntention, other.collisionIntention);
+    if (diff != 0)
+      return diff;
+    diff = Integer.compare(vertices.size(), other.vertices.size());
+    if (diff != 0)
+      return diff;
+    diff = Integer.compare(faces.size(), other.faces.size());
+    if (diff != 0)
+      return diff;
+    for (int i = 0; i < vertices.size(); i++) {
+      diff = vertices.get(i).compareTo(other.vertices.get(i));
+      if (diff != 0)
+        return diff;
+    }
+    for (int i = 0; i < faces.size(); i++) {
+      diff = faces.get(i).compareTo(other.faces.get(i));
+      if (diff != 0)
+        return diff;
+    }
+    return 0;
   }
 }
