@@ -93,7 +93,7 @@ Toda implementação deve ser **idêntica à referência oficial Gameforge**, se
 │   ├── Auditorias e Relatórios/              # Relatórios e matrizes técnicas de auditoria
 │   ├── Blender - Plugins/                    # Plugins de mapas e modelos 3D para Blender (pastas e .zip)
 │   ├── Códigos bin64/                        # Módulos nativos C/C++ (incluindo version.dll e estudos RTTI)
-│   ├── Geo and Nav Builder - Official Client/# Gerador nativo Java de Geodata (.geo/.mesh/.png) e NavMesh (.nav) sem Blender
+│   ├── Geo and Nav Builder - Official Client/# Gerador nativo Java de Geodata (.geo/.mesh/.png) e Navegação BANV v2 (.nav) sem Blender
 │   ├── Opcodes Oficiais - Classic 5.0/        # Referências de opcodes do cliente oficial 5.0
 │   ├── Patch final - Client 5.0/             # Patch do cliente e guia de versões em README.md
 │   └── docs/                                 # Relatórios de auditoria, PRs, vulnerabilidades e validação final
