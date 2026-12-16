@@ -10,6 +10,8 @@ import com.aionemu.gameserver.services.LegionBuffService;
 /**
  * Opcode wire 0x019F (nat 0x010D) - C_GUILD_REQUEST_OPEN_BUFF (Game.dll 0x18078E546 -> serializer 0x18089B3B0).
  * Verified 16-byte payload: [D treeId][D stepId][D choiceId][D enchantLevel].
+ *
+ * @author Lost Academy Group
  */
 public class CM_LEGION_OPEN_BUFF extends AionClientPacket {
 

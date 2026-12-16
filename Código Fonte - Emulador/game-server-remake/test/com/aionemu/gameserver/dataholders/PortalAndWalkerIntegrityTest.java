@@ -22,6 +22,8 @@ import com.aionemu.gameserver.model.templates.walker.WalkerTemplate;
 /**
  * Regressao estrutural para Bug 3.1 (NPCs 730648/730649), Bug 5 (calibracao de altura Z em npc_walker.xml)
  * e Bug 6 (integridade de portal_loc.xml, portal_template2.xml e AI dos portais em npc_templates.xml).
+ *
+ * @author Lost Academy Group
  */
 class PortalAndWalkerIntegrityTest {
 

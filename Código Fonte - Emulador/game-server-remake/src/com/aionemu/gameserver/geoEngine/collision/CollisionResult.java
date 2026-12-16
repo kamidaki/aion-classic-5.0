@@ -6,7 +6,7 @@ import com.aionemu.gameserver.geoEngine.math.Vector3f;
 import com.aionemu.gameserver.geoEngine.scene.Geometry;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CollisionResult implements Comparable<CollisionResult> {
 

@@ -20,7 +20,7 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 import ai.AggressiveNpcAI;
 
 /**
- * @author Cheatkiller, Luzien, Estrayl
+ * @author Lost Academy Group
  */
 @AIName("tiamat_weakened_dragon")
 public class TiamatWeakenedDragonAI extends AggressiveNpcAI implements HpPhases.PhaseHandler {

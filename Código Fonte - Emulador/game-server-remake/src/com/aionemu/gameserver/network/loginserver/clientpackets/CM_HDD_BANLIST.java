@@ -7,7 +7,7 @@ import com.aionemu.gameserver.network.loginserver.LsClientPacket;
 import com.aionemu.gameserver.services.ban.HDDBanService;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CM_HDD_BANLIST extends LsClientPacket {
 

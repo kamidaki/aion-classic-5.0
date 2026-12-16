@@ -20,6 +20,8 @@ import com.aionemu.gameserver.questEngine.model.QuestStatus;
  * Testes automatizados do Wire Protocol das missões Classic 5.0 EU.
  * Compara diretamente os bytes gerados pelo servidor contra os pacotes capturados
  * em subida-1-60-2026-08-28.pcapng e 06_Sistemas_Novos_Poeta_5.0_2026-09-12.
+ *
+ * @author Lost Academy Group
  */
 class QuestPacketsWireTest {
 

@@ -14,7 +14,7 @@ import com.aionemu.gameserver.services.QuestService;
  * Title: Project Drakanhammer
  * Zone: Theobomos
  * 
- * @author Aion Classic 5.0 Parser Pipeline
+ * @author Lost Academy Group
  */
 public class _1094ProjectDrakanhammer extends AbstractQuestHandler {
 

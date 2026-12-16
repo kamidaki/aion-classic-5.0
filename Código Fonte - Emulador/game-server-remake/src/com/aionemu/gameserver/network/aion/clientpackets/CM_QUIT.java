@@ -16,7 +16,7 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_TARGET_SELECTED;
 import com.aionemu.gameserver.services.player.PlayerLeaveWorldService;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CM_QUIT extends AionClientPacket {
 

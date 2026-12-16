@@ -16,7 +16,11 @@ import com.aionemu.gameserver.model.templates.spawns.SpawnGroup;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 import com.aionemu.gameserver.world.WorldMapInstance;
 
-/** Rotação de um único NPC entre os pontos cadastrados, sem respawn independente. */
+/**
+ * Rotação de um único NPC entre os pontos cadastrados, sem respawn independente.
+ *
+ * @author Lost Academy Group
+ */
 public final class RotatingSpawnEngine {
 
 	private record Key(WorldMapInstance instance, SpawnGroup group) {}

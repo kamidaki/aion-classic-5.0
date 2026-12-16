@@ -11,7 +11,7 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 import com.aionemu.gameserver.utils.ChatUtil;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class SM_PLAYER_SEARCH extends AionServerPacket {
 

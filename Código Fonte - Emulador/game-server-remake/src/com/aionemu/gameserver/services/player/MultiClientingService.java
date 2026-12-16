@@ -16,6 +16,9 @@ import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.world.World;
 
+/**
+ * @author Lost Academy Group
+ */
 public class MultiClientingService {
 
 	private static final Logger log = LoggerFactory.getLogger(MultiClientingService.class);

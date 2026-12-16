@@ -15,7 +15,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.AggressiveNpcAI;
 
 /**
- * @author Luzien
+ * @author Lost Academy Group
  */
 @AIName("rm_1337")
 public class RM1337AI extends AggressiveNpcAI {

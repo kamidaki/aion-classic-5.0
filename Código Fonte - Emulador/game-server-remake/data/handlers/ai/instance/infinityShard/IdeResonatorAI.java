@@ -12,7 +12,7 @@ import com.aionemu.gameserver.skillengine.model.SkillTemplate;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 
 /**
- * @author Cheatkiller, Luzien, Estrayl
+ * @author Lost Academy Group
  */
 @AIName("ide_resonator")
 public class IdeResonatorAI extends NpcAI {

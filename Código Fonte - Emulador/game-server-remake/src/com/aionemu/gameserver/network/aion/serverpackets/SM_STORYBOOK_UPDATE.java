@@ -10,6 +10,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * [D jogador][D livro][C finished][H n][n x (D livro, D item, D quantidade)], só com os itens registrados agora.
  * <p>
  * Layout verificado no Game.dll (0x1808CB520, offset +8 = finished flag, 1 dispara conclusão na UI).
+ *
+ * @author Lost Academy Group
  */
 public class SM_STORYBOOK_UPDATE extends AionServerPacket {
 

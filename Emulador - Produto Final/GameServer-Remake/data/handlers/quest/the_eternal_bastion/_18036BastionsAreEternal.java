@@ -8,6 +8,9 @@ import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
 
+/**
+ * @author Lost Academy Group
+ */
 public class _18036BastionsAreEternal extends AbstractQuestHandler {
 
 	private static final int START_NPC_ID = 801281; // Demades

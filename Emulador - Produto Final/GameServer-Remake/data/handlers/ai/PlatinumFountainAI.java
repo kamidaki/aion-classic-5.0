@@ -8,7 +8,7 @@ import com.aionemu.gameserver.services.item.ItemService;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 
 /**
- * @author Luzien
+ * @author Lost Academy Group
  */
 @AIName("fountain")
 public class PlatinumFountainAI extends ActionItemNpcAI {

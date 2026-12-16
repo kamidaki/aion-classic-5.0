@@ -11,7 +11,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.NONE)
 @XmlRootElement(name = "tradelist_template")

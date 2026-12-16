@@ -7,7 +7,7 @@ import com.aionemu.gameserver.model.templates.L10n;
 import com.aionemu.gameserver.model.templates.stats.StatsTemplate;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlEnum
 public enum PlayerClass implements L10n {

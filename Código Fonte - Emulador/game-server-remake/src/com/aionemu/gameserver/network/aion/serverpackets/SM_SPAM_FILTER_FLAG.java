@@ -7,7 +7,7 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 /**
  * SM_SPAM_FILTER_FLAG (Opcode 0x0126 / 294 dec).
  *
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class SM_SPAM_FILTER_FLAG extends AionServerPacket {
 

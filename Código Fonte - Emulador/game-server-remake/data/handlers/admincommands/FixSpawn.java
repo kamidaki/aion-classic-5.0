@@ -27,7 +27,7 @@ import com.aionemu.gameserver.utils.chathandlers.AdminCommand;
  * Salva a alteracao diretamente no arquivo XML de spawn original onde o NPC reside,
  * preservando 100% dos comentarios, quebras de linha e formatacao.
  *
- * @author Lost Academy Team & Antigravity
+ * @author Lost Academy Group
  */
 public class FixSpawn extends AdminCommand {
 

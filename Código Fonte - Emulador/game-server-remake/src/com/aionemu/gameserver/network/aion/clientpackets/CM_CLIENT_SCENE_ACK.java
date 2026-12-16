@@ -7,6 +7,8 @@ import java.util.Set;
 
 /**
  * Client scene state acknowledgment (decOp 0x00CD, wire 0x01A7, len 0 in 5.0 Classic).
+ *
+ * @author Lost Academy Group
  */
 public class CM_CLIENT_SCENE_ACK extends AionClientPacket {
 

@@ -1,5 +1,8 @@
 package com.aionemu.gameserver.model.gameobjects.player.battlePass;
 
+/**
+ * @author Lost Academy Group
+ */
 public enum BattleQuestState {
 	START(1),
 	REWARD(2),

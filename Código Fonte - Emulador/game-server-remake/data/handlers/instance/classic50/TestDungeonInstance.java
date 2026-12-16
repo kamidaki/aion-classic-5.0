@@ -7,6 +7,8 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
  * IDTest Dungeon (Map 300020000) - Aion Classic 5.0 instance handler.
+ *
+ * @author Lost Academy Group
  */
 @InstanceID(300020000)
 public class TestDungeonInstance extends AbstractClassic50Instance {

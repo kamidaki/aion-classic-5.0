@@ -14,7 +14,7 @@ import com.aionemu.gameserver.services.QuestService;
  * Title: Blowing Up the Corridors
  * Zone: High Daeva Act 4
  * 
- * @author Aion Classic 5.0 Parser Pipeline
+ * @author Lost Academy Group
  */
 public class _30087BlowingUpTheCorridors extends AbstractQuestHandler {
 

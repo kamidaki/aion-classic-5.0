@@ -6,7 +6,7 @@ import com.aionemu.gameserver.instance.handlers.InstanceID;
 import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @InstanceID(320130000)
 public class AdmaStrongholdInstance extends GeneralInstanceHandler {

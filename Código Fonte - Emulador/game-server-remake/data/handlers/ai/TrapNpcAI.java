@@ -17,7 +17,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 
 /**
- * @author ATracer
+ * @author Lost Academy Group
  */
 @AIName("trap")
 public class TrapNpcAI extends NpcAI {

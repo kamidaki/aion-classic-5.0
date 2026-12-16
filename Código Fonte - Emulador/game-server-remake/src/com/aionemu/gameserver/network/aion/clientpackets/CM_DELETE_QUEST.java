@@ -11,6 +11,9 @@ import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_ACTION;
 import com.aionemu.gameserver.services.QuestService;
 
+/**
+ * @author Lost Academy Group
+ */
 public class CM_DELETE_QUEST extends AionClientPacket {
 
 	private int questId;

@@ -13,7 +13,7 @@ import com.aionemu.gameserver.model.templates.item.ExtractedItemsCollection;
 import com.aionemu.gameserver.model.templates.item.ResultedItem;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "decomposable_items")
 @XmlAccessorType(XmlAccessType.FIELD)

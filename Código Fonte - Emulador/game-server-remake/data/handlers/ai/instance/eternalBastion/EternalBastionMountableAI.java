@@ -17,7 +17,7 @@ import com.aionemu.gameserver.world.World;
 import ai.ActionItemNpcAI;
 
 /**
- * @author Cheatkiller, Estrayl
+ * @author Lost Academy Group
  */
 @AIName("eternal_bastion_mountable")
 public class EternalBastionMountableAI extends ActionItemNpcAI {

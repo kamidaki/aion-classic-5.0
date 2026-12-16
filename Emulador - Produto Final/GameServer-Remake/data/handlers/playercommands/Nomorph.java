@@ -7,6 +7,9 @@ import com.aionemu.gameserver.utils.ChatUtil;
 import com.aionemu.gameserver.utils.chathandlers.PlayerCommand;
 
 
+/**
+ * @author Lost Academy Group
+ */
 public class Nomorph extends PlayerCommand {
 
 	public Nomorph() {

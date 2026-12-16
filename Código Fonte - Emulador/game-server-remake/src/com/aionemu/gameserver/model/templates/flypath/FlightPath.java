@@ -1,5 +1,8 @@
 package com.aionemu.gameserver.model.templates.flypath;
 
+/**
+ * @author Lost Academy Group
+ */
 public class FlightPath {
 
 	private final Type type;

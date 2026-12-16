@@ -14,7 +14,7 @@ import com.aionemu.gameserver.services.QuestService;
  * Title: Lavirintos's Call
  * Zone: Cloister of Kaisinel
  * 
- * @author Aion Classic 5.0 Parser Pipeline
+ * @author Lost Academy Group
  */
 public class _10000LavirintosSCall extends AbstractQuestHandler {
 

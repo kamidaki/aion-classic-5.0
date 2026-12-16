@@ -39,6 +39,8 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
  * <li>C 0x130 [D item][D escolha]: 0 recusa (msg 1403748, S 0x194 [item][atual][atual][0]); a sorteada troca (S 0x1D, msg 1403749,
  * S 0x194 [item][antiga][nova][0]).</li>
  * </ul>
+ *
+ * @author Lost Academy Group
  */
 public final class ItemSkillService {
 

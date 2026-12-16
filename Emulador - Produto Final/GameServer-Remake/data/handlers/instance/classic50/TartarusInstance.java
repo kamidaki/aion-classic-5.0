@@ -7,6 +7,8 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
  * Tartarus (Map 300310000) - Aion Classic 5.0 instance handler.
+ *
+ * @author Lost Academy Group
  */
 @InstanceID(300310000)
 public class TartarusInstance extends AbstractClassic50Instance {

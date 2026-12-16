@@ -3,7 +3,7 @@ package com.aionemu.gameserver.model.craft;
 import com.aionemu.gameserver.model.Race;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public enum MasterQuestsList {
 	COOKING_ELYOS(new int[] { 19039, 19038 }, Race.ELYOS, 40001),

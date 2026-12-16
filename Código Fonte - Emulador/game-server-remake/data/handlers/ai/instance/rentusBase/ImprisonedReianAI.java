@@ -21,7 +21,7 @@ import com.aionemu.gameserver.utils.PositionUtil;
 import ai.GeneralNpcAI;
 
 /**
- * @author xTz
+ * @author Lost Academy Group
  */
 @AIName("imprisoned_reian")
 public class ImprisonedReianAI extends GeneralNpcAI {

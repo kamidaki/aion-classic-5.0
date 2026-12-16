@@ -9,6 +9,8 @@ import java.util.Set;
 
 /**
  * Client request for recipes list (Opcode 0x00B6 in 5.0 Classic).
+ *
+ * @author Lost Academy Group
  */
 public class CM_RECIPE_LIST extends AionClientPacket {
 

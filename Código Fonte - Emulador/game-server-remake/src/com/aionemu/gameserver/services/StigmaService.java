@@ -43,7 +43,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
  * <li>the stone teaches exactly its gain skills</li>
  * </ul>
  *
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class StigmaService {
 

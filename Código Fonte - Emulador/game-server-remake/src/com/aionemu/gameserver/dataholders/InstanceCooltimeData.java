@@ -22,7 +22,7 @@ import com.aionemu.gameserver.services.instance.InstanceService;
 import com.aionemu.gameserver.utils.time.ServerTime;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.NONE)
 @XmlRootElement(name = "instance_cooltimes")

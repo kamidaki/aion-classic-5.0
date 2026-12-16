@@ -10,7 +10,7 @@ import com.aionemu.gameserver.questEngine.model.ConditionOperation;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "QuestCondition")

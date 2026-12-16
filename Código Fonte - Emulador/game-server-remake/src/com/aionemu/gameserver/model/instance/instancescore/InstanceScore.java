@@ -8,7 +8,7 @@ import com.aionemu.gameserver.model.instance.InstanceProgressionType;
 import com.aionemu.gameserver.model.instance.playerreward.InstancePlayerReward;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class InstanceScore<T extends InstancePlayerReward> {
 

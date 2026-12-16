@@ -9,6 +9,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * 0x1A7, resultado da fusão no Altar of Transcendence. Layout confirmado com uma e duas fusões:
  * [D receita][H quantidade][quantidade x (H grau, D item, Q quantidade)]. Cada fusão ocupa um registro, inclusive quando vários resultados
  * têm o mesmo itemId. Grau: 0 SAME, 1 UP, 2 TOP.
+ *
+ * @author Lost Academy Group
  */
 public class SM_ITEM_COMPOSE_RESULT extends AionServerPacket {
 

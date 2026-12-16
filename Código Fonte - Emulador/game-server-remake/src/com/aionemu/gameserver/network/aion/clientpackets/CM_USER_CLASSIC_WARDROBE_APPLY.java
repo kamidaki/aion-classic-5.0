@@ -10,6 +10,8 @@ import com.aionemu.gameserver.services.player.PlayerWardrobeService;
 /**
  * Aplicar ou tirar o visual de um item, decodificado 0xFA (cru 0x188): [D item][D entrada], com entrada 0 para tirar. Captura 14:56 (5 de 5):
  * 3 aplicações e 2 remoções, em asa e torso que estavam no cubo.
+ *
+ * @author Lost Academy Group
  */
 public class CM_USER_CLASSIC_WARDROBE_APPLY extends AionClientPacket {
 

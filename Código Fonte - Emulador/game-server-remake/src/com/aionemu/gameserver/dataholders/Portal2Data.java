@@ -16,7 +16,7 @@ import com.aionemu.gameserver.model.templates.portal.PortalUse;
 import com.aionemu.gameserver.services.teleport.PortalService;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "", propOrder = { "portalUse", "portalDialog", "portalScroll" })

@@ -13,6 +13,8 @@ import com.aionemu.gameserver.model.templates.stats.ModifiersTemplate;
 
 /**
  * Um nível da sinergia de encantamento (client_accumulated_enchant_effect): vale com a soma dos encantamentos >= sum.
+ *
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "EnchantSynergyLevel")

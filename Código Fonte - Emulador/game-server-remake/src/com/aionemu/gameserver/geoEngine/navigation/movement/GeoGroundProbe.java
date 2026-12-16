@@ -15,6 +15,8 @@ import com.aionemu.gameserver.world.geo.GeoService;
  * <p>Surfaces come from the server's geometry. The nearest hit on the whole segment is returned. {@code ignoreId} is not used.
  * The ray uses the {@link CollisionIntention#DEFAULT_COLLISIONS} filter. The ground query takes physical surfaces, including
  * see-through ones such as gratings and bridges.
+ *
+ * @author Lost Academy Group
  */
 public final class GeoGroundProbe implements GroundProbe, EdgeObstacles {
 

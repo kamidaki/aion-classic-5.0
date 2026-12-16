@@ -54,6 +54,8 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
  * Regression tests for character creation (CM_CREATE_CHARACTER / PlayerService.newPlayer / RecipeService /
  * SkillLearnService / PacketSendUtility) and character deletion / lobby UI sync
  * (SM_DELETE_CHARACTER / SM_CHARACTER_LIST / Account sorting / PlayerAccountData date sync).
+ *
+ * @author Lost Academy Group
  */
 class CharacterCreationAndDeletionTest {
 

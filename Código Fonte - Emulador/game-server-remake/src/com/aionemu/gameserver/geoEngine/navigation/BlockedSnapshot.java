@@ -4,6 +4,8 @@ import java.util.Arrays;
 
 /**
  * The blocked nodes of one instance, for queries during a search. Built by {@link BlockedNodes#forInstance}.
+ *
+ * @author Lost Academy Group
  */
 public final class BlockedSnapshot {
 

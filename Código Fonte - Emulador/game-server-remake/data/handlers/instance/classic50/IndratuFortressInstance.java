@@ -6,6 +6,8 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
  * Indratu Fortress (IDLF3_Castle_indratoo) - Classic Elyos Balaur fortress.
+ *
+ * @author Lost Academy Group
  */
 @InstanceID(310090000)
 public class IndratuFortressInstance extends AbstractClassic50Instance {

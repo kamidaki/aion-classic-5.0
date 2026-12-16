@@ -3,7 +3,7 @@ package com.aionemu.gameserver.model.craft;
 import com.aionemu.gameserver.model.Race;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public enum ExpertQuestsList {
 	COOKING_ELYOS(new int[] { 1944, 1979, 1978, 3952, 3951, 3950 }, Race.ELYOS, 40001),

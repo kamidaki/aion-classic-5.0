@@ -8,7 +8,7 @@ import com.aionemu.gameserver.skillengine.model.HealType;
 import com.aionemu.gameserver.skillengine.model.ShieldType;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class ConvertHealEffect extends ShieldEffect {
 

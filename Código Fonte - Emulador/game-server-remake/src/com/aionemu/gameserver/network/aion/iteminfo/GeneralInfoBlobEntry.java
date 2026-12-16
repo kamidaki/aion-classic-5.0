@@ -8,6 +8,8 @@ import com.aionemu.gameserver.network.aion.iteminfo.ItemInfoBlob.ItemBlobType;
 /**
  * GeneralInfoBlobEntry (0x00) - Classic 5.0
  * Medido na captura oficial: 33 bytes (fecho com u16=0 e u16=15).
+ *
+ * @author Lost Academy Group
  */
 public class GeneralInfoBlobEntry extends ItemBlobEntry {
 

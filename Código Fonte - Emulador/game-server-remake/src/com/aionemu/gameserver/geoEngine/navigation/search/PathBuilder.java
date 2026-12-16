@@ -9,6 +9,8 @@ import com.aionemu.gameserver.geoEngine.navigation.model.Graph;
  * Turns a node chain into path points and smooths them:
  * exact start, the centres of the chain's nodes in between, exact end. A point is removed when the segment from its
  * predecessor to its successor is walkable.
+ *
+ * @author Lost Academy Group
  */
 final class PathBuilder {
 

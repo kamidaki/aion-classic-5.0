@@ -1,7 +1,7 @@
 package com.aionemu.gameserver.model.animations;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public enum TeleportAnimation {
 

@@ -7,6 +7,8 @@ import com.aionemu.gameserver.model.gameobjects.Npc;
 
 /**
  * Created by Yeats on 20.02.2016.
+ *
+ * @author Lost Academy Group
  */
 @AIName("aggressive_boss_summon")
 public class AggressiveBossSummonNpcAI extends AggressiveNpcAI {

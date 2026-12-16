@@ -5,7 +5,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public enum TeamCommand {
 

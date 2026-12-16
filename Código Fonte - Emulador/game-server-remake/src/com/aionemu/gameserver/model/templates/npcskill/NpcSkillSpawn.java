@@ -5,6 +5,9 @@ import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlAttribute;
 import javax.xml.bind.annotation.XmlType;
 
+/**
+ * @author Lost Academy Group
+ */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "spawn_npc")
 public class NpcSkillSpawn {

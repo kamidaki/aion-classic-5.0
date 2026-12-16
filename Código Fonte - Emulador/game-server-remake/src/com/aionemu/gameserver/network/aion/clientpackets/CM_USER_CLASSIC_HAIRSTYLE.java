@@ -16,6 +16,8 @@ import com.aionemu.gameserver.services.player.PlayerWardrobeService;
  * <li>apagar, op 0x117 = fio 0x195 (dec 0xDF), [D entrada]: evento 0x8A7;</li>
  * <li>trocar o penteado, op 0x11B = fio 0x199 (dec 0xEB), [D entrada]: evento 0x8A8; capturado em 2026-09-21 (20 Quna).</li>
  * </ul>
+ *
+ * @author Lost Academy Group
  */
 public class CM_USER_CLASSIC_HAIRSTYLE extends AionClientPacket {
 

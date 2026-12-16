@@ -5,6 +5,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 
 /**
  * Server packet for invincible time (Opcode 0x00FE / 254 in 5.0 Classic).
+ *
+ * @author Lost Academy Group
  */
 public class SM_INVINCIBLE_TIME extends AionServerPacket {
 

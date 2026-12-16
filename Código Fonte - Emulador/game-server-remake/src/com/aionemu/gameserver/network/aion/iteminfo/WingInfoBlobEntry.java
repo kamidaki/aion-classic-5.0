@@ -6,6 +6,9 @@ import com.aionemu.gameserver.model.gameobjects.Item;
 import com.aionemu.gameserver.model.items.ItemSlot;
 import com.aionemu.gameserver.network.aion.iteminfo.ItemInfoBlob.ItemBlobType;
 
+/**
+ * @author Lost Academy Group
+ */
 public class WingInfoBlobEntry extends ItemBlobEntry {
 
 	WingInfoBlobEntry() {

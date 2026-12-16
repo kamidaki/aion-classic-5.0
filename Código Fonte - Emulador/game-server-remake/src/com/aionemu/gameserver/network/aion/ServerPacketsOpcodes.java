@@ -6,7 +6,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import com.aionemu.gameserver.network.aion.serverpackets.*;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class ServerPacketsOpcodes {
 

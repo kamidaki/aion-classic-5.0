@@ -10,7 +10,7 @@ import com.aionemu.gameserver.utils.PositionUtil;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 
 /**
- * @author Cheatkiller
+ * @author Lost Academy Group
  */
 @AIName("timeaccelerator")
 public class TimeAcceleratorAI extends NpcAI {

@@ -15,7 +15,7 @@ import com.aionemu.gameserver.world.WorldPosition;
 import ai.AggressiveNpcAI;
 
 /**
- * @author Luzien
+ * @author Lost Academy Group
  */
 @AIName("king_consierd")
 public class KingConsierdAI extends AggressiveNpcAI implements HpPhases.PhaseHandler {

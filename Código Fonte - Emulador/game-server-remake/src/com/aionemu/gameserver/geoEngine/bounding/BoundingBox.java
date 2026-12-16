@@ -10,7 +10,7 @@ import com.aionemu.gameserver.geoEngine.math.*;
 import com.aionemu.gameserver.geoEngine.utils.TempVars;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class BoundingBox extends BoundingVolume {
 

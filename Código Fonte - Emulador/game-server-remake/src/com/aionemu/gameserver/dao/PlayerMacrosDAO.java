@@ -14,7 +14,7 @@ import com.aionemu.commons.database.IUStH;
 import com.aionemu.gameserver.model.gameobjects.player.Macros;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class PlayerMacrosDAO {
 

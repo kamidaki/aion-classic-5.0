@@ -14,10 +14,9 @@ import com.aionemu.gameserver.model.templates.spawns.basespawns.BaseSpawn;
 import com.aionemu.gameserver.model.templates.spawns.mercenaries.MercenarySpawn;
 import com.aionemu.gameserver.model.templates.spawns.riftspawns.RiftSpawn;
 import com.aionemu.gameserver.model.templates.spawns.siegespawns.SiegeSpawn;
-import com.aionemu.gameserver.model.templates.spawns.vortexspawns.VortexSpawn;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.NONE)
 @XmlType(name = "SpawnMap")
@@ -33,8 +32,6 @@ public class SpawnMap {
 	private List<SiegeSpawn> siegeSpawns;
 	@XmlElement(name = "mercenary_spawn")
 	private List<MercenarySpawn> mercenarySpawns;
-	@XmlElement(name = "vortex_spawn")
-	private List<VortexSpawn> vortexSpawns;
 	@XmlAttribute(name = "map_id")
 	private int mapId;
 
@@ -73,7 +70,4 @@ public class SpawnMap {
 		return siegeSpawns == null ? Collections.emptyList() : siegeSpawns;
 	}
 
-	public List<VortexSpawn> getVortexSpawns() {
-		return vortexSpawns == null ? Collections.emptyList() : vortexSpawns;
-	}
 }

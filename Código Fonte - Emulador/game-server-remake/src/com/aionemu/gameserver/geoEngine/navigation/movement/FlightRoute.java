@@ -35,6 +35,8 @@ import com.aionemu.gameserver.geoEngine.navigation.search.PathSearch;
  *
  * <p>Not modelled: the rule of the sight function that a ray outside the map gives the second try (the probe has no map), and the mode argument of
  * the sight function is not modelled. The log of the nothing-free case is not written.
+ *
+ * @author Lost Academy Group
  */
 public final class FlightRoute {
 

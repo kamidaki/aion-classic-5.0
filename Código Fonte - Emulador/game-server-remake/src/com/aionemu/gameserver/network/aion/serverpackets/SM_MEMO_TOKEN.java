@@ -9,6 +9,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * Resposta de autenticação / token do bloco de notas (MemoPad) no Classic 5.0.
  * Opcode servidor: 382 (0x017E), no fio 0x0296.
  * Formato oficial (abriritemetc.pcapng pacote 3608): [D comprimento=18][18 bytes token ASCII]
+ *
+ * @author Lost Academy Group
  */
 public class SM_MEMO_TOKEN extends AionServerPacket {
 

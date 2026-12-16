@@ -9,7 +9,7 @@ import com.aionemu.commons.scripting.classlistener.ClassListener;
 import com.aionemu.gameserver.questEngine.QuestEngine;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class QuestHandlerLoader implements ClassListener {
 

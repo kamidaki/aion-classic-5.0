@@ -25,6 +25,8 @@ import com.aionemu.gameserver.dao.PlayerHairstyleDAO;
  * Serviço responsável por validar e inicializar automaticamente tabelas e colunas
  * necessárias no banco de dados durante o boot do GameServer.
  * Previne falhas de runtime e elimina a necessidade de intervenção manual em migrations simples.
+ *
+ * @author Lost Academy Group
  */
 public class DatabaseSchemaService {
 
@@ -133,16 +135,6 @@ public class DatabaseSchemaService {
 		executeSql(con, LegionMissionDAO.CREATE_GROWTH_TABLE);
 		// legion_applicant (candidaturas da busca de Legion, S 0x151/0x152)
 		executeSql(con, LegionApplicantDAO.CREATE_TABLE);
-
-		// 9. player_participation_points (Pontos de Participação Lost Academy)
-		executeSql(con,
-			"CREATE TABLE IF NOT EXISTS `player_participation_points` (" +
-			"  `account_id` INT NOT NULL," +
-			"  `points` BIGINT NOT NULL DEFAULT '0'," +
-			"  `last_update` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP," +
-			"  PRIMARY KEY (`account_id`)" +
-			") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;"
-		);
 
 		// 10. player_secure_area_log (Registro e histórico de transições do Secure Area / FFA)
 		executeSql(con,

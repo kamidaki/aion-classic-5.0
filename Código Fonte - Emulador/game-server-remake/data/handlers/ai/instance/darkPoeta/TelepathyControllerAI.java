@@ -12,7 +12,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.AggressiveNpcAI;
 
 /**
- * @author Ritsu, Estrayl
+ * @author Lost Academy Group
  */
 @AIName("telepathy_controller")
 public class TelepathyControllerAI extends AggressiveNpcAI {

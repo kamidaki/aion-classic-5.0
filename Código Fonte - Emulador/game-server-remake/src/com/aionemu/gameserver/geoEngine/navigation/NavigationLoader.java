@@ -22,6 +22,8 @@ import com.aionemu.gameserver.geoEngine.navigation.model.TerrainHeightResolver;
 /**
  * Loads the navigation graphs written by the geobuilder: {@code <mapId>.nav} files, each an uncompressed NAV v2 container.
  * A missing, broken or unsupported file only means that the map has no navigation.
+ *
+ * @author Lost Academy Group
  */
 public final class NavigationLoader {
 

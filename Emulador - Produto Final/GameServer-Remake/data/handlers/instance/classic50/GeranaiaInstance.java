@@ -7,6 +7,8 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
  * Geranaia (Map 310040000) - Aion Classic 5.0 instance handler.
+ *
+ * @author Lost Academy Group
  */
 @InstanceID(310040000)
 public class GeranaiaInstance extends AbstractClassic50Instance {

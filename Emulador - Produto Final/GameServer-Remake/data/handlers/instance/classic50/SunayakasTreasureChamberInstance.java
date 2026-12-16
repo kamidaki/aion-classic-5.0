@@ -7,6 +7,8 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
  * Sunayaka's Treasure Chamber (IDEvent_01) - Classic 5.0 timed treasure event instance.
+ *
+ * @author Lost Academy Group
  */
 @InstanceID(300690000)
 public class SunayakasTreasureChamberInstance extends AbstractClassic50Instance {

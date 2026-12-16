@@ -7,7 +7,7 @@ import com.aionemu.gameserver.utils.chathandlers.ConsoleCommand;
 import admincommands.Stat;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class Attrbonus extends ConsoleCommand {
 

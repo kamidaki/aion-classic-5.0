@@ -14,7 +14,7 @@ import com.aionemu.gameserver.services.QuestService;
  * Title: Root of the Rot
  * Zone: Heiron
  * 
- * @author Aion Classic 5.0 Parser Pipeline
+ * @author Lost Academy Group
  */
 public class _1052RootOfTheRot extends AbstractQuestHandler {
 

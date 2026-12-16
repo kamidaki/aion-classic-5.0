@@ -14,7 +14,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 /**
  * CM_REMOVE_STIGMA (0x003C / 0x136) - Classic 5.0 Stigma window unequip request (4 bytes [D itemObjId]).
  *
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CM_REMOVE_STIGMA extends AionClientPacket {
 

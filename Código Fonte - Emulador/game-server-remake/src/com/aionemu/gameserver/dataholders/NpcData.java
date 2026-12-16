@@ -19,7 +19,7 @@ import com.aionemu.gameserver.model.templates.npc.NpcTemplate;
 import com.aionemu.gameserver.model.templates.stats.StatsTemplate;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "npc_templates")
 @XmlAccessorType(XmlAccessType.FIELD)

@@ -14,6 +14,8 @@ import com.aionemu.gameserver.world.World;
  * Wire 0x0161 (native 0x0093) - C_SPIN (Game.dll 0x18091653D..0x180916598).
  * Sent when the player rotates their facing direction in place.
  * Payload (1 byte): [C heading] (0..119).
+ *
+ * @author Lost Academy Group
  */
 public class CM_SPIN extends AionClientPacket {
 

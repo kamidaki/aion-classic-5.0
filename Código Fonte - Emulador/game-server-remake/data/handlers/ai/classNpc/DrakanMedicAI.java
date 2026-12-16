@@ -7,7 +7,7 @@ import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.templates.npc.NpcRating;
 
 /**
- * @author Cheatkiller
+ * @author Lost Academy Group
  */
 @AIName("drakanmedic")
 public class DrakanMedicAI extends DrakanPriestAI {

@@ -5,6 +5,9 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.stream.IntStream;
 
+/**
+ * @author Lost Academy Group
+ */
 public class HpPhases {
 
 	private final List<Integer> phaseHpPercents = new ArrayList<>();

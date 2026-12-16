@@ -6,6 +6,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 /**
  * S_GLOBAL_TRADE_CANCEL (0x140): [C 0][Q anúncio], por último no cancelamento, depois do item de volta ao cubo (cabeçalho 0x9E) e da
  * mensagem 1401790 (2 de 2 na captura de 2026-09-21).
+ *
+ * @author Lost Academy Group
  */
 public class SM_GLOBAL_TRADE_CANCEL extends AionServerPacket {
 

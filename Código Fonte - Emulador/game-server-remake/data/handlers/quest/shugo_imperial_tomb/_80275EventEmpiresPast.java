@@ -9,7 +9,7 @@ import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
 
 /**
- * @author Ritsu
+ * @author Lost Academy Group
  */
 public class _80275EventEmpiresPast extends AbstractQuestHandler {
 

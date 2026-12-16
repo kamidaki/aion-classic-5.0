@@ -13,7 +13,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.AggressiveNpcAI;
 
 /**
- * @author Luzien
+ * @author Lost Academy Group
  */
 @AIName("alukina_emp")
 public class QueenAlukinaAI extends AggressiveNpcAI implements HpPhases.PhaseHandler {

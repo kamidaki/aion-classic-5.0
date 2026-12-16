@@ -10,6 +10,8 @@ import com.aionemu.gameserver.questEngine.model.QuestStatus;
 
 /**
  * Returning Daeva Guide Quest 33019: Exploring Instances for Advancement.
+ *
+ * @author Lost Academy Group
  */
 public class _33019ExploringInstancesForAdvancement extends AbstractQuestHandler {
 

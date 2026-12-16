@@ -7,6 +7,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * Opcode 0x0181 (385) - SM_COMBAT_BURST_EFFECT (38 bytes)
  * Official Classic 5.0: Visual abnormal/burst effect application with 3D impact coordinates.
  * Counterpart of SM_COMBAT_BURST_REMOVE (0x0182).
+ *
+ * @author Lost Academy Group
  */
 public class SM_COMBAT_BURST_EFFECT extends AionServerPacket {
 

@@ -6,7 +6,7 @@ import javax.xml.bind.annotation.XmlType;
 import com.aionemu.gameserver.model.templates.L10n;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlType(name = "QuestRepeatCycle")
 @XmlEnum

@@ -16,7 +16,7 @@ import com.aionemu.gameserver.utils.PositionUtil;
 import ai.GeneralNpcAI;
 
 /**
- * @author Ritsu, Estrayl
+ * @author Lost Academy Group
  */
 @AIName("shugo_tomb_attacker")
 public class ShugoTombAttackerAI extends GeneralNpcAI {

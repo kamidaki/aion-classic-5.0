@@ -7,6 +7,8 @@ import java.util.Set;
 
 /**
  * Client environment / system report packet (decOp 0x00B5, wire 0x014F, len 20 in 5.0 Classic).
+ *
+ * @author Lost Academy Group
  */
 public class CM_CLIENT_ENV_REPORT extends AionClientPacket {
 

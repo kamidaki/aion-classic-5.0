@@ -11,6 +11,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * <p>
  * Nova Pasta 2026-09-29 16:49: a busca pelo nome deu a Lost Academy (77 b, [C 1] no fim); a lista geral veio em dois pacotes, 34 e 16 Legions,
  * com [C 0] e [C 1] no fim (sobra 0 nos quatro).
+ *
+ * @author Lost Academy Group
  */
 public class SM_LEGION_SEARCH_LIST extends AionServerPacket {
 

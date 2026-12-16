@@ -11,7 +11,7 @@ import com.aionemu.gameserver.model.templates.item.MultiReturnItem;
 import com.aionemu.gameserver.model.templates.item.ReturnLocList;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "multi_return_item")
 @XmlAccessorType(XmlAccessType.FIELD)

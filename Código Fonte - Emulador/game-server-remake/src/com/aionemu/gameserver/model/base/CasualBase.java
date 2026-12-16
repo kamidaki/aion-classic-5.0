@@ -3,7 +3,7 @@ package com.aionemu.gameserver.model.base;
 import com.aionemu.commons.utils.Rnd;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CasualBase extends Base<BaseLocation> {
 

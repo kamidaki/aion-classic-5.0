@@ -14,7 +14,7 @@ import com.aionemu.gameserver.services.QuestService;
  * Title: A Ruler's Duty
  * Zone: Eltnen
  * 
- * @author Aion Classic 5.0 Parser Pipeline
+ * @author Lost Academy Group
  */
 public class _1032ARulerSDuty extends AbstractQuestHandler {
 

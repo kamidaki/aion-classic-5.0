@@ -11,6 +11,8 @@ import com.aionemu.gameserver.network.aion.AionConnection.State;
 /**
  * Pedido com uma lista de itens do inventário, comum ao Moreth (0x111) e ao Book of Legends (0xDC, 0xDD): [H n][n x (D objeto, Q quantidade)].
  * Objeto repetido, quantidade zero ou tamanho que não fecha com n invalidam o pedido inteiro.
+ *
+ * @author Lost Academy Group
  */
 public abstract class CM_ITEM_COUNT_LIST extends AionClientPacket {
 

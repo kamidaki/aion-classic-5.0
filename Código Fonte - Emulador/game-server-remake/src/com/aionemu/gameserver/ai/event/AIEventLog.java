@@ -3,7 +3,7 @@ package com.aionemu.gameserver.ai.event;
 import java.util.concurrent.LinkedBlockingDeque;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class AIEventLog extends LinkedBlockingDeque<AIEventType> {
 

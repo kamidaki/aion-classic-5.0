@@ -1,7 +1,7 @@
 package com.aionemu.gameserver.model.skill;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public abstract class SkillEntry {
 

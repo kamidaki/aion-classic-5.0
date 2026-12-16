@@ -13,6 +13,8 @@ import com.aionemu.gameserver.services.sync.ClientTemplateSyncService;
 /**
  * Receives client language (-lang:ENG -> 0, -lang:BRA -> 1) from version.dll
  * and triggers localized item/NPC sync, Aion Look DB Shop catalog, and Daeva Pass L10n sync.
+ *
+ * @author Lost Academy Group
  */
 public class CM_BR_CLIENT_INFO extends AionClientPacket {
 

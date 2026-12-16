@@ -31,6 +31,8 @@ import com.aionemu.gameserver.model.templates.battle_pass.BattleQuestType;
  * <p>
  * Static season/mission/reward definitions NEVER reside in the database — they come
  * exclusively from {@code /data/static_data/battle_pass/}.
+ *
+ * @author Lost Academy Group
  */
 public final class PlayerBattlePassDAO {
 

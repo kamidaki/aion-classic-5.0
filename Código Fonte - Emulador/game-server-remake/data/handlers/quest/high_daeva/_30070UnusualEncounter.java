@@ -14,7 +14,7 @@ import com.aionemu.gameserver.services.QuestService;
  * Title: Unusual Encounter
  * Zone: High Daeva Act 1
  * 
- * @author Aion Classic 5.0 Parser Pipeline
+ * @author Lost Academy Group
  */
 public class _30070UnusualEncounter extends AbstractQuestHandler {
 

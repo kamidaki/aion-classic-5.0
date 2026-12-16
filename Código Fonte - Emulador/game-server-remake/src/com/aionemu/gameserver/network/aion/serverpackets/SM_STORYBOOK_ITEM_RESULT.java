@@ -10,6 +10,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * gastos e os S_ADD_INVENTORY: [D 0][H n][n x (D item, Q quantidade)], somado por item na ordem em que saiu.
  * <p>
  * Capturas: 0x171 com 12 itens (150 b, 17 unidades de 17 fragmentos desconhecidos) e 0x172 com 3 itens (42 b, 7 fragmentos desmontados).
+ *
+ * @author Lost Academy Group
  */
 public abstract class SM_STORYBOOK_ITEM_RESULT extends AionServerPacket {
 

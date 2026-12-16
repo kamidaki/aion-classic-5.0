@@ -57,6 +57,8 @@ import com.aionemu.gameserver.world.WorldMapType;
  *       {@code S_PROGRESS_ACHIEVEMENT} = 36 bytes for 1 entry (34B/entry),
  *       {@code S_REWARD_ACHIEVEMENT_EVENT_RESULT} = 15 bytes.</li>
  * </ul>
+ *
+ * @author Lost Academy Group
  */
 class DaevaPassAuditTest {
 

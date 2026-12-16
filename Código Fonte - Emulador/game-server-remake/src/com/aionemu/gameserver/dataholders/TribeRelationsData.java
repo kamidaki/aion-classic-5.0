@@ -11,7 +11,7 @@ import com.aionemu.gameserver.model.TribeClass;
 import com.aionemu.gameserver.model.templates.tribe.Tribe;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "tribe_relations")
 @XmlAccessorType(XmlAccessType.FIELD)

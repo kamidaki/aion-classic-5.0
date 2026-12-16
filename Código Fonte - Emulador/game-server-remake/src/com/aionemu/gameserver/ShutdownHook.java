@@ -21,7 +21,7 @@ import com.aionemu.gameserver.world.World;
 import ch.qos.logback.classic.LoggerContext;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class ShutdownHook extends Thread {
 

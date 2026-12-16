@@ -14,7 +14,7 @@ import com.aionemu.gameserver.services.QuestService;
  * Title: The High Priestess’ Command
  * Zone: Sanctum
  * 
- * @author Aion Classic 5.0 Parser Pipeline
+ * @author Lost Academy Group
  */
 public class _10150TheHighPriestessCommand extends AbstractQuestHandler {
 

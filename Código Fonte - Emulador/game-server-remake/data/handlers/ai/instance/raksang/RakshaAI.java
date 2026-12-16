@@ -18,7 +18,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.AggressiveNpcAI;
 
 /**
- * @author xTz
+ * @author Lost Academy Group
  */
 @AIName("raksha")
 public class RakshaAI extends AggressiveNpcAI implements HpPhases.PhaseHandler {

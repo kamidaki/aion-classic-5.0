@@ -16,7 +16,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import ai.ActionItemNpcAI;
 
 /**
- * @author Cheatkiller
+ * @author Lost Academy Group
  */
 @AIName("linkgateFoundryBossTeleport")
 public class LinkgateFoundryBossTeleportAI extends ActionItemNpcAI {

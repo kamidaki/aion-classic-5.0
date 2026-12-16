@@ -11,7 +11,7 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 import com.aionemu.gameserver.world.WorldPosition;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @InstanceID(310110000)
 public class TheobomosLabInstance extends GeneralInstanceHandler {

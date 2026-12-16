@@ -10,7 +10,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.AggressiveNpcAI;
 
 /**
- * @author xTz, Sykra
+ * @author Lost Academy Group
  */
 @AIName("mosquaegg")
 public class MosquaEggAI extends AggressiveNpcAI {

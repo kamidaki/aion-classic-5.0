@@ -21,7 +21,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
  * Reduz ou zera a recarga de um grupo de delay_id. No cliente: reserved1 = Delay_ID (lista em reserved2..8) ou Delay_ID_Range (reserved2..3), e
  * reserved11 = porcentagem da recarga restante que some (100 nas skills _high do Brawler).
  *
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "SkillCooltimeResetEffect")

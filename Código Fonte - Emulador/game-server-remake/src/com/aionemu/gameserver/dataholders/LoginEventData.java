@@ -17,6 +17,8 @@ import javax.xml.bind.annotation.XmlType;
 
 /**
  * Canonical Classic 5.0 Login Reward Events imported from PC/client_login_event.xml (login_event/login_events.xml).
+ *
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "login_events")
 @XmlAccessorType(XmlAccessType.FIELD)

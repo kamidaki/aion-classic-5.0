@@ -12,6 +12,8 @@ import com.aionemu.gameserver.services.player.PlayerService;
 
 /**
  * In this packet aion client is requesting character list.
+ *
+ * @author Lost Academy Group
  */
 public class CM_CHARACTER_LIST extends AionClientPacket {
 

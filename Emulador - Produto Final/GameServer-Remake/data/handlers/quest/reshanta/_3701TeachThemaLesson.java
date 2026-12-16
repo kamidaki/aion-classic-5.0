@@ -9,6 +9,9 @@ import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
 
+/**
+ * @author Lost Academy Group
+ */
 public class _3701TeachThemaLesson extends AbstractQuestHandler {
 
 	public _3701TeachThemaLesson() {

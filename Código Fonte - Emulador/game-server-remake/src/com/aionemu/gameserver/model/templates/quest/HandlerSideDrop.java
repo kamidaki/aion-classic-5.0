@@ -3,7 +3,7 @@ package com.aionemu.gameserver.model.templates.quest;
 import com.aionemu.gameserver.dataholders.DataManager;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class HandlerSideDrop extends QuestDrop {
 

@@ -1,7 +1,7 @@
 package com.aionemu.gameserver.model.stats.container;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public enum PlumStatEnum {
 

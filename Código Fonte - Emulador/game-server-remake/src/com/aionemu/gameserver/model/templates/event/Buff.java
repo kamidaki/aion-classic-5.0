@@ -12,7 +12,7 @@ import org.slf4j.LoggerFactory;
 import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlType(name = "Buff")
 @XmlAccessorType(XmlAccessType.FIELD)

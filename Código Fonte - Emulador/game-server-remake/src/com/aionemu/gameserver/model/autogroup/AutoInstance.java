@@ -16,7 +16,7 @@ import com.aionemu.gameserver.model.instance.instancescore.InstanceScore;
 import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public abstract class AutoInstance implements AutoInstanceHandler {
 

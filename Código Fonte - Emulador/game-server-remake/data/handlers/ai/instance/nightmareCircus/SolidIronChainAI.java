@@ -8,7 +8,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import ai.AggressiveNpcAI;
 
 /**
- * @author Ritsu
+ * @author Lost Academy Group
  */
 @AIName("solidironchain")
 public class SolidIronChainAI extends AggressiveNpcAI {

@@ -18,7 +18,7 @@ import com.aionemu.gameserver.model.templates.globaldrops.StringFunction;
 import com.aionemu.gameserver.model.templates.npc.NpcTemplate;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlRootElement(name = "global_rules")

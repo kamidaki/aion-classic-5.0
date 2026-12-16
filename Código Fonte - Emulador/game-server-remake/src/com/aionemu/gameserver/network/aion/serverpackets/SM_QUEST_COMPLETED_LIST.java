@@ -9,7 +9,7 @@ import com.aionemu.gameserver.questEngine.model.QuestState;
 
 /**
  * SM_QUEST_COMPLETED_LIST (0x007A) - 20 bytes per quest (Classic 5.0 wire verified).
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class SM_QUEST_COMPLETED_LIST extends AionServerPacket {
 

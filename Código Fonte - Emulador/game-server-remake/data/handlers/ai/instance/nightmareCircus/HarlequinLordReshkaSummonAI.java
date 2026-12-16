@@ -7,7 +7,7 @@ import com.aionemu.gameserver.model.gameobjects.Npc;
 import ai.AggressiveNpcAI;
 
 /**
- * @author Ritsu
+ * @author Lost Academy Group
  */
 @AIName("harlequinlordreshkasummon")
 public class HarlequinLordReshkaSummonAI extends AggressiveNpcAI {

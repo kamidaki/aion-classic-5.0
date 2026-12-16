@@ -8,7 +8,7 @@ import com.aionemu.gameserver.network.aion.serverpackets.S_SERVER_ENV;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_VERSION_CHECK;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CM_VERSION_CHECK extends AionClientPacket {
 

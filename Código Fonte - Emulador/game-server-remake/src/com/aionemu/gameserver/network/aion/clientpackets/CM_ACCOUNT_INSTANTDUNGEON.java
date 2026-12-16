@@ -10,6 +10,8 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_INSTANCE_INFO;
 /**
  * Opcode wire 0x02D6 (nat 0x0054) - C_ACCOUNT_INSTANTDUNGEON (Game.dll 0x18018D854).
  * Payload: 0 bytes. Requests account-wide instance cooldown sync.
+ *
+ * @author Lost Academy Group
  */
 public class CM_ACCOUNT_INSTANTDUNGEON extends AionClientPacket {
 

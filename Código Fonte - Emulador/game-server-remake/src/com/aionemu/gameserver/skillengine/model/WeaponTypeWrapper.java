@@ -3,7 +3,7 @@ package com.aionemu.gameserver.skillengine.model;
 import com.aionemu.gameserver.model.templates.item.enums.ItemGroup;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class WeaponTypeWrapper implements Comparable<WeaponTypeWrapper> {
 

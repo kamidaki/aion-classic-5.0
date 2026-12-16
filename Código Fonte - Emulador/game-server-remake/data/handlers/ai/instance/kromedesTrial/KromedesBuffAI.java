@@ -11,7 +11,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import ai.ActionItemNpcAI;
 
 /**
- * @author Tiger0319, Gigi, xTz
+ * @author Lost Academy Group
  */
 @AIName("krbuff")
 public class KromedesBuffAI extends ActionItemNpcAI {

@@ -14,7 +14,7 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  *   writeD(durationMs)      — duracao em ms (cliente divide por 1000.0)
  *   writeD(penaltyRegionId) — identificador da regiao de penalidade (0 = sem penalidade)
  *
- * @author Lost Academy Team / Durak
+ * @author Lost Academy Group
  */
 public class SM_PLAYER_ZONES extends AionServerPacket {
 

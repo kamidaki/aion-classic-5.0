@@ -9,6 +9,8 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_CHARACTER_CHANGE_RES
 /**
  * Opcode wire 0x0229 - C_CHARACTER_CHANGE_APPLY.
  * Payload: variable [C mode][H count] + entries. Responds with S_CHARACTER_CHANGE_RESULT (0x01B6).
+ *
+ * @author Lost Academy Group
  */
 public class CM_CHARACTER_CHANGE_APPLY extends AionClientPacket {
 

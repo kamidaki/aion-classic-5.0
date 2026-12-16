@@ -1,7 +1,7 @@
 package com.aionemu.gameserver.questEngine.model;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public enum QuestActionType {
 	ITEM_USE,

@@ -10,6 +10,9 @@ import com.aionemu.gameserver.model.gameobjects.player.equipmentset.EquipmentSet
 import com.aionemu.gameserver.network.aion.AionClientPacket;
 import com.aionemu.gameserver.network.aion.AionConnection.State;
 
+/**
+ * @author Lost Academy Group
+ */
 public class CM_EQUIPMENT_CHANGE extends AionClientPacket {
 
 	private int macrossId;

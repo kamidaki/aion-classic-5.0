@@ -8,7 +8,7 @@ import com.aionemu.gameserver.utils.chathandlers.ConsoleCommand;
 import admincommands.Quest;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class Deletecquest extends ConsoleCommand {
 

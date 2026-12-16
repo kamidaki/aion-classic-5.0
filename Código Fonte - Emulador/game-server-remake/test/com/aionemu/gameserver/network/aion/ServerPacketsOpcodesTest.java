@@ -47,6 +47,9 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_TUTORIAL_LOAD_COMPLE
 import com.aionemu.gameserver.network.aion.serverpackets.SM_CHALLENGE_GUIDE_TABS;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_ENTER_WORLD_HANDSHAKE_ACK;
 
+/**
+ * @author Lost Academy Group
+ */
 public class ServerPacketsOpcodesTest {
 
 	@Test

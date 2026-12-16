@@ -9,6 +9,8 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 /**
  * Sonsara (IDSunshara_Isle_War - Map 300680000).
  * Classic 5.0 timed island battlefield with PvP and PvE commander objectives.
+ *
+ * @author Lost Academy Group
  */
 @InstanceID(300680000)
 public class SonsaraInstance extends AbstractClassic50Instance {

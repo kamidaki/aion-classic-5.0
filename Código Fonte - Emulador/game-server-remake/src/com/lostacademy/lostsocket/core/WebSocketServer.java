@@ -18,6 +18,8 @@ import com.aionemu.gameserver.world.World;
  * High-performance, 0% CPU WebSocket server for real-time telemetry streaming to connected clients.
  * Executes on virtual threads (Java 21+) and accepts client connections on port 2130.
  * Supports targeted, secure per-player telemetry dispatch and team/group routing.
+ *
+ * @author Lost Academy Group
  */
 public class WebSocketServer {
 

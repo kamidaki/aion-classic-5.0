@@ -6,7 +6,7 @@ import com.aionemu.gameserver.model.templates.npcskill.NpcSkillConditionTemplate
 import com.aionemu.gameserver.model.templates.npcskill.NpcSkillTemplate;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public abstract class NpcSkillEntry extends SkillEntry {
 

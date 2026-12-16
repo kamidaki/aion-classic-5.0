@@ -7,6 +7,8 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
  * Elementis Forest (Map 300260000) - Aion Classic 5.0 instance handler.
+ *
+ * @author Lost Academy Group
  */
 @InstanceID(300260000)
 public class ElementisForestInstance extends AbstractClassic50Instance {

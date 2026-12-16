@@ -17,6 +17,8 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
  * Created by Yeats on 22.02.2016.
+ *
+ * @author Lost Academy Group
  */
 @AIName("sealed_danuar_mysticarium_portal")
 public class SealedDanuarMysticariumPortals extends PortalDialogAI {

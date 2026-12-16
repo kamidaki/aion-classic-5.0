@@ -10,6 +10,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  *   [D actionType=0][D flag1=1][D flag2=0][H count=0][D rank]
  * Wire for actionType=4 (empty list, 14 bytes):
  *   [D actionType=4][D flag1=1][D flag2=0][H count=0]
+ *
+ * @author Lost Academy Group
  */
 public class SM_CONQUEROR_PROTECTOR extends AionServerPacket {
 

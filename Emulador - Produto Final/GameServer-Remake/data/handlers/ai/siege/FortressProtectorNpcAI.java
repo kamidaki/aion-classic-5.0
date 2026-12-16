@@ -10,7 +10,7 @@ import com.aionemu.gameserver.model.templates.npc.NpcRating;
 import com.aionemu.gameserver.skillengine.model.Effect;
 
 /**
- * @author ATracer, Source
+ * @author Lost Academy Group
  */
 @AIName("fortress_protector")
 public class FortressProtectorNpcAI extends AbstractSiegeProtectorAI {

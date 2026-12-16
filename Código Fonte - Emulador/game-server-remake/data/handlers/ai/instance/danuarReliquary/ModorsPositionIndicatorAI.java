@@ -7,7 +7,7 @@ import com.aionemu.gameserver.skillengine.SkillEngine;
 import com.aionemu.gameserver.skillengine.model.SkillTemplate;
 
 /**
- * @author Yeats
+ * @author Lost Academy Group
  */
 @AIName("modors_position_indicator")
 public class ModorsPositionIndicatorAI extends NpcAI {

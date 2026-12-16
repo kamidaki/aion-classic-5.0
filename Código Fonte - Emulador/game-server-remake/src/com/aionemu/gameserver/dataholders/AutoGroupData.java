@@ -7,6 +7,9 @@ import javax.xml.bind.annotation.*;
 
 import com.aionemu.gameserver.model.autogroup.AutoGroup;
 
+/**
+ * @author Lost Academy Group
+ */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "", propOrder = { "autoGroup" })
 @XmlRootElement(name = "auto_groups")

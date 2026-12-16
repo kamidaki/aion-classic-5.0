@@ -252,18 +252,6 @@ CREATE TABLE `global_trade_listings` (
   KEY `state_seller` (`state`,`seller_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- ----------------------------
--- Table structure for `guides`
--- ----------------------------
-DROP TABLE IF EXISTS `guides`;
-CREATE TABLE `guides` (
-  `guide_id` int NOT NULL AUTO_INCREMENT,
-  `player_id` int NOT NULL,
-  `title` varchar(80) NOT NULL,
-  PRIMARY KEY (`guide_id`),
-  KEY `player_id` (`player_id`),
-  CONSTRAINT `guides_ibfk_1` FOREIGN KEY (`player_id`) REFERENCES `players` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- ----------------------------
 -- Table structure for `inventory`

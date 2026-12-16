@@ -6,7 +6,7 @@ import com.aionemu.gameserver.model.team.group.PlayerGroup;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_GROUP_INFO;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class ChangeGroupLootRulesEvent extends AlwaysTrueTeamEvent {
 

@@ -6,6 +6,8 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
  * Burning Blood Fortress (IDDragon_Twin) - Classic 5.0 6-player boss instance.
+ *
+ * @author Lost Academy Group
  */
 @InstanceID(300660000)
 public class BurningBloodFortressInstance extends AbstractClassic50Instance {

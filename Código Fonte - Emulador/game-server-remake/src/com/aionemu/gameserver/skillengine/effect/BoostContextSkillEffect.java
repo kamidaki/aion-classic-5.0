@@ -11,6 +11,8 @@ import com.aionemu.gameserver.skillengine.model.SkillTemplate;
 /**
  * Buff que troca skills pelas versões de contexto do client_context_skill_info (FeverCondition: as _high do Brawler). O cliente faz a troca ao ver o
  * ícone no 0x31; o servidor só usa o buff para aceitar a skill de contexto ({@link com.aionemu.gameserver.skillengine.condition.ContextSkillCondition}).
+ *
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "BoostContextSkillEffect")

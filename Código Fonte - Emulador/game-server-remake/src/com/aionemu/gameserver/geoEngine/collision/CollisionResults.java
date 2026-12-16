@@ -3,6 +3,9 @@ package com.aionemu.gameserver.geoEngine.collision;
 import java.util.ArrayList;
 import java.util.Iterator;
 
+/**
+ * @author Lost Academy Group
+ */
 public class CollisionResults implements Iterable<CollisionResult> {
 
 	private static final double SLOPING_SURFACE_ANGLE_RAD = Math.toRadians(45); // players can't walk or stand on surfaces with >= 45° elevation angle

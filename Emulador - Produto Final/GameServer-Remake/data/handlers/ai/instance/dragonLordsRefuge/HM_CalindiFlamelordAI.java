@@ -7,7 +7,7 @@ import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.skillengine.model.SkillTemplate;
 
 /**
- * @author Cheatkiller, Yeats, Estrayl
+ * @author Lost Academy Group
  */
 @AIName("IDTiamat_HM_calindi_flamelord")
 public class HM_CalindiFlamelordAI extends CalindiFlamelordAI {

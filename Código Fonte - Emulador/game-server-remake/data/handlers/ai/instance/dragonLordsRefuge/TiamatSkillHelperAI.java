@@ -12,7 +12,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import com.aionemu.gameserver.world.WorldPosition;
 
 /**
- * @author Estrayl March 8th, 2018
+ * @author Lost Academy Group
  */
 @AIName("tiamat_skill_helper")
 public class TiamatSkillHelperAI extends NpcAI {

@@ -11,7 +11,7 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * Lists active subscription/BM packs with remaining duration in seconds.
  * Wire (2 + 5*n bytes): [H count] + count * ([C packId][D remainingSeconds]).
  *
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class SM_PACKAGE_INFO_NOTIFY extends AionServerPacket {
 

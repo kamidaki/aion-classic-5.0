@@ -6,7 +6,7 @@ import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.team.TemporaryPlayerTeam;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public final class GroupRecruitment implements FindGroupEntry {
 

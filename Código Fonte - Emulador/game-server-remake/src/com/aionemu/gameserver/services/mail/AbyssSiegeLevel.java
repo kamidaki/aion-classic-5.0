@@ -1,7 +1,7 @@
 package com.aionemu.gameserver.services.mail;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public enum AbyssSiegeLevel {
 	NONE(0),

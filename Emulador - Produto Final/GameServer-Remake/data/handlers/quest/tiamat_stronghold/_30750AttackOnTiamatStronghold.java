@@ -12,7 +12,7 @@ import com.aionemu.gameserver.questEngine.model.QuestStatus;
  * Not sure about second to third step "Secure the way to the Dredgion Control Center."
  * For now, we consider Chantra's death, which opens the door leading to the mentioned room, as quest progress trigger.
  *
- * @author Estrayl
+ * @author Lost Academy Group
  */
 public class _30750AttackOnTiamatStronghold extends AbstractQuestHandler {
 

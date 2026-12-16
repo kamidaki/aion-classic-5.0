@@ -10,6 +10,8 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_RES_EXP_REWARD_RESUL
 /**
  * Opcode wire 0x022A (nat 0x014A) - C_REQ_EXP_REWARD (Game.dll 0x1804F52D3).
  * Payload: [D rewardId] (4 bytes). Responds with S_RES_EXP_REWARD_RESULT (0x01B4).
+ *
+ * @author Lost Academy Group
  */
 public class CM_REQ_EXP_REWARD extends AionClientPacket {
 

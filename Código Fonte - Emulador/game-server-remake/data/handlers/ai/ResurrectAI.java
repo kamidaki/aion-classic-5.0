@@ -32,7 +32,7 @@ import com.aionemu.gameserver.utils.PositionUtil;
 import com.aionemu.gameserver.world.WorldType;
 
 /**
- * @author ATracer
+ * @author Lost Academy Group
  */
 @AIName("resurrect")
 public class ResurrectAI extends NpcAI {

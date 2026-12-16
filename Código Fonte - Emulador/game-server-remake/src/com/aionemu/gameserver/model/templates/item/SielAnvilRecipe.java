@@ -6,7 +6,11 @@ import java.util.Map;
 import java.util.LinkedHashMap;
 import javax.xml.bind.annotation.*;
 
-/** Server-authoritative special crafting costs and weighted products (probability denominator: 10000). */
+/**
+ * Server-authoritative special crafting costs and weighted products (probability denominator: 10000).
+ *
+ * @author Lost Academy Group
+ */
 @XmlAccessorType(XmlAccessType.FIELD)
 public class SielAnvilRecipe {
 

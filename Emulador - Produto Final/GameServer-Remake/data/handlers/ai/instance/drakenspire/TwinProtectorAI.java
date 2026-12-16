@@ -13,7 +13,7 @@ import com.aionemu.gameserver.skillengine.model.SkillTemplate;
 import ai.AggressiveNoLootNpcAI;
 
 /**
- * @author Estrayl
+ * @author Lost Academy Group
  */
 @AIName("twin_protector")
 public class TwinProtectorAI extends AggressiveNoLootNpcAI implements HpPhases.PhaseHandler {

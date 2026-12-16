@@ -20,7 +20,7 @@ import com.aionemu.gameserver.utils.xml.JAXBUtil;
 import com.aionemu.gameserver.utils.xml.XmlUtil;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class Reload extends AdminCommand {
 

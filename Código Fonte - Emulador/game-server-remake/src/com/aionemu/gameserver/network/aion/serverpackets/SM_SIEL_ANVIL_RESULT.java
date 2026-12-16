@@ -3,7 +3,11 @@ package com.aionemu.gameserver.network.aion.serverpackets;
 import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.AionServerPacket;
 
-/** Recipe, completion flag, byte outcome vector, unsigned-short ceiling progress. */
+/**
+ * Recipe, completion flag, byte outcome vector, unsigned-short ceiling progress.
+ *
+ * @author Lost Academy Group
+ */
 public class SM_SIEL_ANVIL_RESULT extends AionServerPacket {
 	private final int recipeId;
 	private final java.util.List<Integer> results;

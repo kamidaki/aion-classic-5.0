@@ -5,6 +5,9 @@ import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.templates.zone.ZoneInfo;
 import com.aionemu.gameserver.model.templates.zone.ZoneType;
 
+/**
+ * @author Lost Academy Group
+ */
 public class NoFlyZoneInstance extends ZoneInstance {
 
 	public NoFlyZoneInstance(int mapId, ZoneInfo template) {

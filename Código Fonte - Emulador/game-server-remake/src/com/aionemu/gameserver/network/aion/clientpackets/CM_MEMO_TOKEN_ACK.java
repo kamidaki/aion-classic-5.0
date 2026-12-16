@@ -8,6 +8,8 @@ import com.aionemu.gameserver.network.aion.AionConnection.State;
 /**
  * Confirmação do token do bloco de notas (MemoPad) no Classic 5.0.
  * Opcode decodificado: 289 (0x0121), no fio 0x01D3 (22 a 24 bytes).
+ *
+ * @author Lost Academy Group
  */
 public class CM_MEMO_TOKEN_ACK extends AionClientPacket {
 

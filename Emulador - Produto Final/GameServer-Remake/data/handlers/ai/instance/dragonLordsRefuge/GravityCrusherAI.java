@@ -17,7 +17,7 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 import ai.AggressiveNpcAI;
 
 /**
- * @author Cheatkiller, Estrayl
+ * @author Lost Academy Group
  */
 @AIName("gravity_crusher")
 public class GravityCrusherAI extends AggressiveNpcAI {

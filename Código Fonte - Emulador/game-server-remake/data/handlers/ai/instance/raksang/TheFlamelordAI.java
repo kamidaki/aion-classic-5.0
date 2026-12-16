@@ -14,7 +14,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.AggressiveNpcAI;
 
 /**
- * @author xTz
+ * @author Lost Academy Group
  */
 @AIName("the_flamelord")
 public class TheFlamelordAI extends AggressiveNpcAI implements HpPhases.PhaseHandler {

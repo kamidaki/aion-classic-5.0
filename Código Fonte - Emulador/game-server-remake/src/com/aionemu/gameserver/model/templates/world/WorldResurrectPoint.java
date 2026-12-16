@@ -13,6 +13,8 @@ import com.aionemu.gameserver.model.Race;
  * 5.0 oficial (Balic Treasury.pcapng, 29/10): no 800070000 os três revives tipo 9 de um Asmodiano puseram o personagem no mesmo ponto
  * (753, 1460, 1197) do próprio mapa, só com o S_PUT_USER, sem S_WORLD. O cliente nomeia esses pontos no client_world_return
  * (PVPZone_Resurrect_Point_01 = Elyos, _02 = Asmodiano), mas a coordenada só sai da captura.
+ *
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "WorldResurrectPoint")

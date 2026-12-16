@@ -2,6 +2,9 @@ package com.aionemu.gameserver.model;
 
 import javax.xml.bind.annotation.XmlEnum;
 
+/**
+ * @author Lost Academy Group
+ */
 @XmlEnum
 public enum TribeClass {
 	ABDARK_AABDRAGON,

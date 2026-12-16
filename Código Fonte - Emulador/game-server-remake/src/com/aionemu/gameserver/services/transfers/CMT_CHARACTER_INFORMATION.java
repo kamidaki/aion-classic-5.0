@@ -45,7 +45,7 @@ import com.aionemu.gameserver.world.World;
 import com.aionemu.gameserver.world.WorldPosition;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CMT_CHARACTER_INFORMATION extends BaseClientPacket<AionConnection> {
 

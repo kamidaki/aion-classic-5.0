@@ -16,6 +16,8 @@ import ai.GeneralNpcAI;
  * Exit Abyss Rift portals (Apheta Beluslan 800861/800862, Laphsaran 801161/801166)
  * whose official Classic 5.0 client dialogs offer "Teleport to the registered Obelisk."
  * via {@code HACTION_SETPRO1} (10000).
+ *
+ * @author Lost Academy Group
  */
 @AIName("obelisk_return_portal")
 public class ObeliskReturnPortalAI extends GeneralNpcAI {

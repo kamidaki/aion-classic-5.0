@@ -17,6 +17,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 /**
  * Ascend, Moreth e Book of Legends contra as capturas oficiais: Outros/outros_2026-09-21_06-10-28 (Ascend), 06_Sistemas_Novos_Moreth_5.0 e
  * 06_Sistemas_Novos_Book_of_Legends5.0 (2026-09-11).
+ *
+ * @author Lost Academy Group
  */
 class ClassicProgressionPacketsTest {
 

@@ -8,7 +8,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 
 /**
- * @author Cheatkiller
+ * @author Lost Academy Group
  */
 @AIName("tiamateye")
 public class TiamatEyeAI extends NpcAI {

@@ -3,6 +3,9 @@ package com.aionemu.gameserver.model.gameobjects.player.battlePass;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
+/**
+ * @author Lost Academy Group
+ */
 public class PlayerBattlePass {
 
 	private Map<Integer, BattlePassSeason> battlePassSeason;

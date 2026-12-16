@@ -3,6 +3,9 @@ package com.aionemu.gameserver.world.knownlist;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.world.WorldMapInstance;
 
+/**
+ * @author Lost Academy Group
+ */
 public class FlagKnownList extends PlayerAwareKnownList {
 
 	public FlagKnownList(Npc owner) {

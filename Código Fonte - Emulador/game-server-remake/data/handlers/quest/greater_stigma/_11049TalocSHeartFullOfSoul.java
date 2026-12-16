@@ -14,7 +14,7 @@ import com.aionemu.gameserver.services.QuestService;
  * Title: Taloc's Heart Full of Soul
  * Zone: Greater Stigma
  * 
- * @author Aion Classic 5.0 Parser Pipeline
+ * @author Lost Academy Group
  */
 public class _11049TalocSHeartFullOfSoul extends AbstractQuestHandler {
 

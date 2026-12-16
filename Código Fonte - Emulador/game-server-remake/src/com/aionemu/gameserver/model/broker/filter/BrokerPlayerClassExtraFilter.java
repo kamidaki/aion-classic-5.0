@@ -4,7 +4,7 @@ import com.aionemu.gameserver.model.PlayerClass;
 import com.aionemu.gameserver.model.templates.item.ItemTemplate;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class BrokerPlayerClassExtraFilter extends BrokerPlayerClassFilter {
 

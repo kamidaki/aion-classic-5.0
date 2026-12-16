@@ -10,6 +10,7 @@ import com.aionemu.gameserver.questEngine.model.QuestStatus;
 
 /**
  * @Author Majka
+ * @author Lost Academy Group
  */
 public class _10033PetrifiedSubside extends AbstractQuestHandler {
 

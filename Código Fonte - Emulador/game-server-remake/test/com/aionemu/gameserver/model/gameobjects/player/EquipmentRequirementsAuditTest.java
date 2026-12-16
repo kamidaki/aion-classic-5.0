@@ -42,6 +42,8 @@ import com.aionemu.gameserver.skillengine.model.SkillLearnTemplate;
  *   <li>Administrative / GM account (accessLevel = 10) — ZERO bypass permitted</li>
  *   <li>Different weapon, armor, shield, and dual-wield categories + mislabeled item regression</li>
  * </ul>
+ *
+ * @author Lost Academy Group
  */
 class EquipmentRequirementsAuditTest {
 

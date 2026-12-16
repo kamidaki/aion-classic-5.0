@@ -24,7 +24,7 @@ import com.aionemu.gameserver.services.teleport.PortalService;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 
 /**
- * @author xTz, vlog
+ * @author Lost Academy Group
  */
 @AIName("portal_dialog")
 public class PortalDialogAI extends PortalAI {

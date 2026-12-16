@@ -12,6 +12,8 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
  * item-use flow (retail has no server-side marker for this on the combination tool item, the client alone knows to
  * send this packet for it), so unlike other item actions this isn't XML-bound and isn't invoked through
  * {@link AbstractItemAction}.
+ *
+ * @author Lost Academy Group
  */
 public class CompositionAction {
 

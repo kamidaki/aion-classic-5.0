@@ -18,6 +18,8 @@ import com.aionemu.gameserver.spawnengine.SpawnEngine;
  * instante: S_PUT_NPC do NPC invisível LDF4b_GetItem_*_Skill_NPC (mesh NoShownPC, ai LDF4b_Buff_NPC) na posição do anel, S_NPC_CHANGED_TARGET
  * para o jogador, S_USE_SKILL no jogador (nível 1), S_SKILL_SUCCEDED, e S_REMOVE_OBJECT com animação 1 do auxiliar e do anel. A skill vem da
  * lista do auxiliar (npc_skills): 802439 → 21382 velocidade e voo, 802438 → 21381 Hide, 802440 → 21383 FP. O respawn do anel é o do spawn.
+ *
+ * @author Lost Academy Group
  */
 @AIName("ldf4b_getitem_npc")
 public class LDF4bGetItemNpcAI extends TouchTriggerNpcAI {

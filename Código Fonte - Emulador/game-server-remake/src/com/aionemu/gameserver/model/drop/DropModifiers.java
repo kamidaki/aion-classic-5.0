@@ -2,6 +2,9 @@ package com.aionemu.gameserver.model.drop;
 
 import com.aionemu.gameserver.model.Race;
 
+/**
+ * @author Lost Academy Group
+ */
 public class DropModifiers {
 
 	private boolean isDropNpcChest;

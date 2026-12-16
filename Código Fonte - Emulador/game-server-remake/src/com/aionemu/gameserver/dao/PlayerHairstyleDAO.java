@@ -16,6 +16,8 @@ import com.aionemu.gameserver.model.gameobjects.player.WardrobeEntry;
 /**
  * Lista de cabelo do Wardrobe 5.0 (player_hairstyle): um penteado registrado por item, com a marca de favorito. O total de slots fica em
  * players.hairstyle_size ({@link PlayerWardrobeDAO#storeHairstyleSize}).
+ *
+ * @author Lost Academy Group
  */
 public class PlayerHairstyleDAO {
 

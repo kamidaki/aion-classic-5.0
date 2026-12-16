@@ -5,7 +5,7 @@ import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 
 /**
- * @author Source
+ * @author Lost Academy Group
  */
 @AIName("incarnate")
 public class IncarnateAI extends SiegeNpcAI {

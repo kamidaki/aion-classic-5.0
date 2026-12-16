@@ -1,7 +1,7 @@
 package com.aionemu.gameserver.model.team.legion;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public enum LegionPermissionsMask {
 

@@ -14,7 +14,7 @@ import com.aionemu.gameserver.services.QuestService;
  * Title: Secrets of the Temple
  * Zone: Eltnen
  * 
- * @author Aion Classic 5.0 Parser Pipeline
+ * @author Lost Academy Group
  */
 public class _1037SecretsOfTheTemple extends AbstractQuestHandler {
 

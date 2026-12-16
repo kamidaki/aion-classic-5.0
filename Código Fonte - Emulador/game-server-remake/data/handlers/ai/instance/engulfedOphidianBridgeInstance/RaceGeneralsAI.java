@@ -14,7 +14,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
- * @author Cheatkiller
+ * @author Lost Academy Group
  */
 @AIName("engulfedophidiangenerals")
 public class RaceGeneralsAI extends NpcAI {

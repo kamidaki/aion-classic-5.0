@@ -31,7 +31,7 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 import com.aionemu.gameserver.world.zone.ZoneName;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @InstanceID(300320000)
 public class CrucibleChallengeInstance extends CrucibleInstance {

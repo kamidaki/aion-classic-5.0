@@ -12,7 +12,7 @@ import com.aionemu.gameserver.skillengine.model.SkillTargetSlot;
  * S_ABNORMAL_STATUS (0x31). 5.0 oficial: cabeçalho de 15 b e 23 b por efeito.
  * Filtra estritamente pela máscara de slots e exclui NOSHOW/NONE para evitar duplicação de ícones no cliente.
  *
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class SM_ABNORMAL_STATE extends AionServerPacket {
 

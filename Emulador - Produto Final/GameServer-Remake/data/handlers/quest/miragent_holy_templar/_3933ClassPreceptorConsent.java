@@ -9,7 +9,7 @@ import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
 
 /**
- * @author Nanou
+ * @author Lost Academy Group
  */
 public class _3933ClassPreceptorConsent extends AbstractQuestHandler {
 

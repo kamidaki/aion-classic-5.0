@@ -13,7 +13,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import ai.GeneralNpcAI;
 
 /**
- * @author cheatkiller
+ * @author Lost Academy Group
  */
 @AIName("shulackdrudge")
 public class ShulackDrudgeAI extends GeneralNpcAI {

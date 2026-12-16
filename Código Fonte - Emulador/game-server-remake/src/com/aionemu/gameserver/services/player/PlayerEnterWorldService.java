@@ -40,7 +40,6 @@ import com.aionemu.gameserver.model.items.storage.StorageType;
 import com.aionemu.gameserver.model.siege.FortressLocation;
 import com.aionemu.gameserver.model.team.alliance.PlayerAllianceService;
 import com.aionemu.gameserver.model.team.group.PlayerGroupService;
-import com.aionemu.gameserver.model.vortex.VortexLocation;
 import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.serverpackets.*;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_ENTER_WORLD_CHECK.Msg;
@@ -66,6 +65,8 @@ import com.aionemu.gameserver.world.World;
 /**
  * PlayerEnterWorldService - Classic 5.0 (EU).
  * Sequencia estrita de login e entrada no mundo alinhada ao PCAP oficial e comprovada no 7 - BACKUP EMULADOR.
+ *
+ * @author Lost Academy Group
  */
 public final class PlayerEnterWorldService {
 
@@ -232,8 +233,7 @@ public final class PlayerEnterWorldService {
 			World.getInstance().storeObject(player);
 			GeoService.getInstance().onRealPlayerEnterWorld(player.getWorldId());
 
-			if (validateFortressZone(player))
-				validateVortexZone(player);
+			validateFortressZone(player);
 
 			if (TeleportService.hasCompletedTutorialIntro(player)) {
 				TeleportService.ensureNormalCapitalBindPoint(player, false);
@@ -595,20 +595,6 @@ public final class PlayerEnterWorldService {
 		return true;
 	}
 
-	private static void validateVortexZone(Player player) {
-		VortexLocation loc = VortexService.getInstance().getLocationByWorld(player.getWorldId());
-		if (loc != null && player.getRace().equals(loc.getInvadersRace())) {
-			if (loc.isInsideLocation(player) && loc.isActive() && loc.getVortexController().getPassedPlayers().containsKey(player.getObjectId()))
-				return;
-
-			int mapId = loc.getHomeWorldId();
-			float x = loc.getHomePoint().getX();
-			float y = loc.getHomePoint().getY();
-			float z = loc.getHomePoint().getZ();
-			byte h = loc.getHomePoint().getHeading();
-			World.getInstance().setPosition(player, mapId, x, y, z, h);
-		}
-	}
 }
 
 class GeneralUpdateTask implements Runnable {

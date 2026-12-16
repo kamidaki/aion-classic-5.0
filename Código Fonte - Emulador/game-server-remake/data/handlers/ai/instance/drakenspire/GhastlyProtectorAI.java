@@ -11,7 +11,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.AggressiveNoLootNpcAI;
 
 /**
- * @author Estrayl
+ * @author Lost Academy Group
  */
 @AIName("drakenspire_ghastly_protector")
 public class GhastlyProtectorAI extends AggressiveNoLootNpcAI {

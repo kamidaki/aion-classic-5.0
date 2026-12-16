@@ -6,6 +6,8 @@ import com.aionemu.gameserver.model.templates.item.ItemTemplate;
 /**
  * Um visual guardado no Wardrobe: o template do item registrado, a tinta e a marca de favorito. A cor segue o formato do {@link
  * com.aionemu.gameserver.model.gameobjects.Item}: RGB sem alfa, ou null sem tinta (há tinta preta, 000000, então 0 não serve de "sem cor").
+ *
+ * @author Lost Academy Group
  */
 public class WardrobeEntry {
 

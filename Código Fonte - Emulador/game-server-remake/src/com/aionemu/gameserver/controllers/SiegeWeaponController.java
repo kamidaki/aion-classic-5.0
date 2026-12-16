@@ -14,7 +14,7 @@ import com.aionemu.gameserver.model.templates.npcskill.NpcSkillTemplates;
 import com.aionemu.gameserver.world.geo.GeoService;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class SiegeWeaponController extends SummonController {
 

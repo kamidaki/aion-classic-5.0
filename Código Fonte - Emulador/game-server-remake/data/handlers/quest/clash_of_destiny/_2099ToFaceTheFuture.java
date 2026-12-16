@@ -14,7 +14,7 @@ import com.aionemu.gameserver.services.QuestService;
  * Title: To Face the Future
  * Zone: Carving out a Fortune
  * 
- * @author Aion Classic 5.0 Parser Pipeline
+ * @author Lost Academy Group
  */
 public class _2099ToFaceTheFuture extends AbstractQuestHandler {
 

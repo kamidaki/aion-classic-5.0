@@ -3,6 +3,9 @@ package com.aionemu.gameserver.skillengine.model;
 import javax.xml.bind.annotation.*;
 import java.util.List;
 
+/**
+ * @author Lost Academy Group
+ */
 @XmlType(name = "signet_data_template")
 @XmlAccessorType(XmlAccessType.FIELD)
 public class SignetDataTemplate {

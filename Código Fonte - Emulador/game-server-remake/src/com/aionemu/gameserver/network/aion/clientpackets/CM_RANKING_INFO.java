@@ -17,6 +17,8 @@ import com.aionemu.gameserver.services.ranking.RankingService;
 /**
  * Opcode wire 0x01B6 (dec 0x00BC) - CM_RANKING_INFO
  * Client requests ranking list and player ranking info for a rankingType (1000, 1001, 1002, 1003).
+ *
+ * @author Lost Academy Group
  */
 public class CM_RANKING_INFO extends AionClientPacket {
 

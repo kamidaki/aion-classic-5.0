@@ -13,7 +13,7 @@ import ai.AggressiveNpcAI;
 /**
  * This AI handles mobs which are blocking geysers in Inggison
  * 
- * @author Neon
+ * @author Lost Academy Group
  */
 @AIName("geyserblocker")
 public class GeyserBlockerAI extends AggressiveNpcAI {

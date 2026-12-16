@@ -33,6 +33,8 @@ import com.aionemu.gameserver.world.World;
 /**
  * Service for Classic 5.0 Combat Power Rankings (S_RANK_LIST / S_RANK_INFO).
  * Supports types 1000, 1001, 1002, 1003.
+ *
+ * @author Lost Academy Group
  */
 public class RankingService {
 

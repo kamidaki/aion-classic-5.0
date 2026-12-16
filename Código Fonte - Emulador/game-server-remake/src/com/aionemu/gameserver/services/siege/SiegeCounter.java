@@ -8,6 +8,9 @@ import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.siege.SiegeNpc;
 import com.aionemu.gameserver.model.siege.SiegeRace;
 
+/**
+ * @author Lost Academy Group
+ */
 public class SiegeCounter {
 
 	private final Map<SiegeRace, SiegeRaceCounter> siegeRaceCounters = new EnumMap<>(SiegeRace.class);

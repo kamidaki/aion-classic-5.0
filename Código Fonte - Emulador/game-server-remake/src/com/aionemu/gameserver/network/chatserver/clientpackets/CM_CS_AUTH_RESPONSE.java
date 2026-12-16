@@ -8,7 +8,7 @@ import com.aionemu.gameserver.network.chatserver.ChatServerConnection.State;
 import com.aionemu.gameserver.network.chatserver.CsClientPacket;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CM_CS_AUTH_RESPONSE extends CsClientPacket {
 

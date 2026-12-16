@@ -5,7 +5,7 @@ import com.aionemu.gameserver.ai.AIName;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 
 /**
- * @author Yeats
+ * @author Lost Academy Group
  */
 @AIName("conquest_offering_aggressive")
 public class ConquestOfferingAggressiveAI extends AggressiveNpcAI {

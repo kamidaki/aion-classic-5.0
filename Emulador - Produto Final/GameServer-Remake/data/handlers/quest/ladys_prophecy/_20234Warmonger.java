@@ -9,6 +9,8 @@ import com.aionemu.gameserver.utils.stats.AbyssRankEnum;
 /**
  * Campanha 20234 Warmonger. Tabela gerada por 6 - Ferramentas/parsersXML/gera_handlers_campanhas_50.py a partir de
  * dialogs/quest/quest_q20234.html e Quest/quest_script_monster.csv do cliente 5.0.
+ *
+ * @author Lost Academy Group
  */
 public class _20234Warmonger extends CampaignQuestHandler {
 

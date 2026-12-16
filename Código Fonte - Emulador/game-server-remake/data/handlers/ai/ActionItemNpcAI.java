@@ -19,7 +19,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 
 /**
- * @author xTz, vlog
+ * @author Lost Academy Group
  */
 @AIName("useitem")
 public class ActionItemNpcAI extends NpcAI {

@@ -13,6 +13,8 @@ import com.aionemu.gameserver.services.QuestService;
  * Quest ID: 14061
  * Title: Campaign Mission
  * Package: quest.inggison
+ *
+ * @author Lost Academy Group
  */
 public class _14061HolyProblems extends AbstractQuestHandler {
 

@@ -1,7 +1,7 @@
 package com.aionemu.gameserver.model.team.common.legacy;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public enum LootRuleType {
 

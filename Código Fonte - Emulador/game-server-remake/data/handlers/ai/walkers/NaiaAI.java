@@ -14,7 +14,7 @@ import com.aionemu.gameserver.utils.PositionUtil;
 import ai.GeneralNpcAI;
 
 /**
- * @author Rolandas
+ * @author Lost Academy Group
  */
 @AIName("naia")
 public class NaiaAI extends GeneralNpcAI {

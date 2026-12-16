@@ -9,7 +9,7 @@ import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
 
 /**
- * @author Tibald
+ * @author Lost Academy Group
  */
 public class _28910AStabbingInSauro extends AbstractQuestHandler {
 

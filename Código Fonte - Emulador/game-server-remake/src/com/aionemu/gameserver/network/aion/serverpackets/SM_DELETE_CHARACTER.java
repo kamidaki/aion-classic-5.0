@@ -7,7 +7,7 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * Classic 5.0 S_DELETE_CHARACTER (opcode 0xC9 / 201), verified against Game.dll 0x1808C0430:
  * {@code [D resultCode][D playerObjId][D deletionEpochSeconds]}.
  *
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class SM_DELETE_CHARACTER extends AionServerPacket {
 

@@ -12,6 +12,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * <p>
  * [C 1][C 1][C moeda][C 0][H 0][H anúncios] e cada anúncio no registro de 473 bytes ({@link GlobalTradeItemDetail#writeRegistered}):
  * 8 bytes sem anúncio, 481 com um (captura de 2026-09-21, um em Luna e um em kinah).
+ *
+ * @author Lost Academy Group
  */
 public class SM_GLOBAL_TRADE_MYLIST extends AionServerPacket {
 

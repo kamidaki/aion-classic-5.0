@@ -9,7 +9,7 @@ import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
 
 /**
- * @author Mr.Madison
+ * @author Lost Academy Group
  */
 public class _26960FacetheCommander extends AbstractQuestHandler {
 

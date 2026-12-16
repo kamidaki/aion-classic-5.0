@@ -10,6 +10,9 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * @author Lost Academy Group
+ */
 @XmlRootElement(name = "signet_data_templates")
 @XmlAccessorType(XmlAccessType.FIELD)
 public class SignetDataTemplates {

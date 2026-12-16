@@ -3,6 +3,9 @@ package com.aionemu.gameserver.skillengine.model;
 import javax.xml.bind.annotation.*;
 import java.util.List;
 
+/**
+ * @author Lost Academy Group
+ */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "alias_location")
 public class SkillAliasLocation {

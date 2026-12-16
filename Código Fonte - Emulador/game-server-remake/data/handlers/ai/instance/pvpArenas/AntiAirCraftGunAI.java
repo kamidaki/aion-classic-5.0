@@ -11,7 +11,7 @@ import com.aionemu.gameserver.skillengine.SkillEngine;
 import ai.ActionItemNpcAI;
 
 /**
- * @author xTz
+ * @author Lost Academy Group
  */
 @AIName("antiaircraftgun")
 public class AntiAirCraftGunAI extends ActionItemNpcAI {

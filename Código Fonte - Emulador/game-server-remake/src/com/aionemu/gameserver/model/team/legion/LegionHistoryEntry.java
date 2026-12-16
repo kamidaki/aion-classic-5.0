@@ -1,7 +1,7 @@
 package com.aionemu.gameserver.model.team.legion;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public record LegionHistoryEntry(int id, int epochSeconds, LegionHistoryAction action, String name, String description) {
 

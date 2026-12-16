@@ -5,7 +5,7 @@ import javax.xml.bind.annotation.*;
 import com.aionemu.gameserver.model.geometry.Point3D;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "FlyRing")

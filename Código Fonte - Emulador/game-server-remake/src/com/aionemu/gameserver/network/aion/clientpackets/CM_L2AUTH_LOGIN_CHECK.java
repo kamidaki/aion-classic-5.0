@@ -7,7 +7,7 @@ import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.network.loginserver.LoginServer;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CM_L2AUTH_LOGIN_CHECK extends AionClientPacket {
 

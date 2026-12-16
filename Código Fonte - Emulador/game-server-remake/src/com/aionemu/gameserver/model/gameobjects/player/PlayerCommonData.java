@@ -21,7 +21,7 @@ import com.aionemu.gameserver.utils.stats.XPLossEnum;
 import com.aionemu.gameserver.world.World;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class PlayerCommonData extends CreatureTemplate {
 
@@ -132,7 +132,7 @@ public class PlayerCommonData extends CreatureTemplate {
 	}
 
 	/**
-	 * @author Lost Academy Team & Durak
+	 * @author Lost Academy Group
 	 */
 	public void calculateExpLoss() {
 		long expLost = XPLossEnum.getExpLoss(getLevel(), this.getExpNeed());

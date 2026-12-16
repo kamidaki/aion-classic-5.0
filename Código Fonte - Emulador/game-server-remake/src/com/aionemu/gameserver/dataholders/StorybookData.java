@@ -20,6 +20,8 @@ import com.aionemu.gameserver.model.templates.storybook.StorybookTemplate;
 
 /**
  * Book of Legends (storybook/storybook.xml, gerado do client_storybook.xml, client_storybook_reward.xml e client_appraise_item.xml).
+ *
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "storybooks")
 @XmlAccessorType(XmlAccessType.FIELD)

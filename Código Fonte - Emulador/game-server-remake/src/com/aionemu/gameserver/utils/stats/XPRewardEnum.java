@@ -3,7 +3,7 @@ package com.aionemu.gameserver.utils.stats;
 import java.util.NoSuchElementException;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public enum XPRewardEnum {
 	MINUS_11(-11, 0),

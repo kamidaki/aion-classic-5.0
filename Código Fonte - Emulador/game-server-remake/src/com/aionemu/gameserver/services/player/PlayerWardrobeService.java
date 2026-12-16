@@ -46,6 +46,8 @@ import com.aionemu.gameserver.utils.idfactory.IDFactory;
  * <p>
  * A expansão de slot não tem captura oficial; opcode, corpo e resposta foram conferidos no cliente real (ver CM_USER_CLASSIC_WARDROBE_EXTEND e
  * SM_USER_CLASSIC_WARDROBE_INFO_UPDATED). A aba de cabelo (C 0xEB, S 0x177, 20 Quna) fica de fora.
+ *
+ * @author Lost Academy Group
  */
 public class PlayerWardrobeService {
 

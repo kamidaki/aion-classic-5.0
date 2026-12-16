@@ -15,6 +15,8 @@ import com.aionemu.gameserver.services.LegionService;
 
 /**
  * Classic 5.0 AbstractPlayerInfoPacket
+ *
+ * @author Lost Academy Group
  */
 public abstract class AbstractPlayerInfoPacket extends AionServerPacket {
 

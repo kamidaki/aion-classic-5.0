@@ -6,6 +6,8 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
  * Phaistos' Disc (IDPHAISTOS_DISC) - Classic 5.0 6-player endgame dungeon.
+ *
+ * @author Lost Academy Group
  */
 @InstanceID(300580000)
 public class PhaistosDiscInstance extends AbstractClassic50Instance {

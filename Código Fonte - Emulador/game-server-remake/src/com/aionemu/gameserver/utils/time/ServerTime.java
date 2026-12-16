@@ -8,7 +8,7 @@ import java.util.Date;
 import com.aionemu.gameserver.configs.main.GSConfig;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public final class ServerTime {
 

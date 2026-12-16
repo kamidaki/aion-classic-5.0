@@ -9,6 +9,8 @@ import com.aionemu.gameserver.model.gameobjects.Creature;
 
 /**
  * List of combined creature damages, grouped by their master (if present, like with Summons and summoned objects).
+ *
+ * @author Lost Academy Group
  */
 public class DamageList {
 

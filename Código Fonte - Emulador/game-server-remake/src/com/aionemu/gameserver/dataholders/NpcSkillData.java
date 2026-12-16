@@ -13,7 +13,7 @@ import org.slf4j.LoggerFactory;
 import com.aionemu.gameserver.model.templates.npcskill.NpcSkillTemplates;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "npc_skill_templates")
 @XmlAccessorType(XmlAccessType.FIELD)

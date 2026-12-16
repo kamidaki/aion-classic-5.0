@@ -25,6 +25,8 @@ import com.aionemu.gameserver.model.templates.item.actions.DecomposeAction;
 
 /**
  * Caixas do cliente 5.0 contra o que o oficial mostrou na subida 1-60 (wrap_newc_supply_enchant_04_weapon_a_u2_50, personagem asmodiano).
+ *
+ * @author Lost Academy Group
  */
 class DecomposableBoxTest {
 

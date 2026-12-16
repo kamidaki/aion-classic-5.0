@@ -7,7 +7,7 @@ import com.aionemu.gameserver.model.Race;
 import com.aionemu.gameserver.model.items.storage.Storage;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class Account implements Iterable<PlayerAccountData> {
 

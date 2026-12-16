@@ -9,7 +9,7 @@ import com.aionemu.commons.utils.Rnd;
 import com.aionemu.gameserver.model.templates.QuestTemplate;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "CraftItem")

@@ -10,7 +10,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.AggressiveNpcAI;
 
 /**
- * @author Luzien
+ * @author Lost Academy Group
  */
 @AIName("spectral_warrior")
 public class SpectralWarriorAI extends AggressiveNpcAI implements HpPhases.PhaseHandler {

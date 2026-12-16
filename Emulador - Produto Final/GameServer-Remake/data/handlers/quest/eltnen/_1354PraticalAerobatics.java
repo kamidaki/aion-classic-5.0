@@ -14,7 +14,7 @@ import com.aionemu.gameserver.services.QuestService;
 import com.aionemu.gameserver.skillengine.SkillEngine;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class _1354PraticalAerobatics extends AbstractQuestHandler {
 

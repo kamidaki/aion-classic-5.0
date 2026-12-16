@@ -10,7 +10,7 @@ import javax.xml.bind.annotation.*;
 import com.aionemu.gameserver.model.templates.TitleTemplate;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "player_titles")
 @XmlAccessorType(XmlAccessType.FIELD)

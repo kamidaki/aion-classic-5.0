@@ -4,6 +4,9 @@ import com.aionemu.gameserver.controllers.movement.MovementMask;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.network.aion.AionConnection;
 
+/**
+ * @author Lost Academy Group
+ */
 public class S_MOVE_NEW extends SM_MOVE {
 
 	private final int objectId;

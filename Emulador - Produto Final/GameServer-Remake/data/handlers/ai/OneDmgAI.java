@@ -7,7 +7,7 @@ import com.aionemu.gameserver.model.stats.calc.Stat2;
 import com.aionemu.gameserver.skillengine.model.Effect;
 
 /**
- * @author xTz, Neon
+ * @author Lost Academy Group
  */
 @AIName("onedmg_aggressive")
 public class OneDmgAI extends AggressiveNpcAI {

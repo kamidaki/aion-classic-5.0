@@ -8,7 +8,7 @@ import com.aionemu.gameserver.skillengine.model.Effect;
 import ai.AggressiveNpcAI;
 
 /**
- * @author Cheatkiller
+ * @author Lost Academy Group
  */
 @AIName("ascensationquestnpc")
 public class AscensationNpcAI extends AggressiveNpcAI {

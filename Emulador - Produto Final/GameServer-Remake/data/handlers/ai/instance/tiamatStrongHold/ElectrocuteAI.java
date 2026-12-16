@@ -10,7 +10,7 @@ import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 
 /**
- * @author Luzien
+ * @author Lost Academy Group
  */
 @AIName("electrocute")
 public class ElectrocuteAI extends NpcAI {

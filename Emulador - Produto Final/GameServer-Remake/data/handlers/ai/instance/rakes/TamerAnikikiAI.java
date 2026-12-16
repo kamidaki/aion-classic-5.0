@@ -20,7 +20,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.GeneralNpcAI;
 
 /**
- * @author xTz
+ * @author Lost Academy Group
  */
 @AIName("tamer_anikiki")
 public class TamerAnikikiAI extends GeneralNpcAI {

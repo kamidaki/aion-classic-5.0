@@ -1,7 +1,7 @@
 package com.aionemu.gameserver.model.gameobjects.state;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public enum CreatureVisualState {
 	VISIBLE(0), // Normal

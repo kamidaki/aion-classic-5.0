@@ -7,6 +7,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * Opcode 0x01BF (447) - S_TARGETLOCK_INFO (Game.dll 0x1808D11C0).
  * Updates the client's target-lock state for a target entity.
  * Wire (8 bytes): [D targetObjectId][D lockState]
+ *
+ * @author Lost Academy Group
  */
 public class SM_TARGETLOCK_INFO extends AionServerPacket {
 

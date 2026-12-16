@@ -14,7 +14,7 @@ import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.skill.NpcSkillEntry;
 
 /**
- * @author ATracer
+ * @author Lost Academy Group
  */
 @AIName("general")
 public class GeneralNpcAI extends NpcAI {

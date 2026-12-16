@@ -8,7 +8,7 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_DIALOG_WINDOW;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 
 /**
- * @author Rolandas
+ * @author Lost Academy Group
  */
 @AIName("book")
 public class BookAI extends NpcAI {

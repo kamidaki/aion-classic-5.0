@@ -3,7 +3,7 @@ package com.aionemu.gameserver.model.gameobjects;
 import java.sql.Timestamp;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class Letter extends AionObject implements Persistable {
 

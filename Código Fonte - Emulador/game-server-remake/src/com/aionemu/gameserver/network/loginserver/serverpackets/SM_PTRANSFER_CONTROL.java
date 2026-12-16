@@ -30,7 +30,7 @@ import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.services.transfers.TransferablePlayer;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class SM_PTRANSFER_CONTROL extends LsServerPacket {
 

@@ -14,6 +14,8 @@ import com.aionemu.gameserver.network.aion.iteminfo.ItemInfoBlob;
  * SM_INVENTORY_INFO (0x001A / S_LOAD_INVENTORY) - Canônico Classic 5.0.
  * Medido na captura oficial: cabeçalho de 9 bytes, itens com ItemInfoBlob 5.0, 0xFFFF no slot e isCloth no final.
  * Pacote de término vazio: exatamente 9 zeros.
+ *
+ * @author Lost Academy Group
  */
 public class SM_INVENTORY_INFO extends AionServerPacket {
 

@@ -14,7 +14,7 @@ import com.aionemu.gameserver.services.QuestService;
  * Title: The Three Keys
  * Zone: Morheim
  * 
- * @author Aion Classic 5.0 Parser Pipeline
+ * @author Lost Academy Group
  */
 public class _2035TheThreeKeys extends AbstractQuestHandler {
 

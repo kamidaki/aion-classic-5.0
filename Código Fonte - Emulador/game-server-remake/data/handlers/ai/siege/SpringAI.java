@@ -11,7 +11,7 @@ import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 
 /**
- * @author xTz, Sykra
+ * @author Lost Academy Group
  */
 @AIName("spring")
 public class SpringAI extends NpcAI {

@@ -10,6 +10,9 @@ import javax.xml.bind.annotation.*;
 
 import com.aionemu.gameserver.model.templates.event.EventTemplate;
 
+/**
+ * @author Lost Academy Group
+ */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "EventData")
 @XmlRootElement(name = "timed_events")

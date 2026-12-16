@@ -6,7 +6,7 @@ import com.aionemu.gameserver.services.RespawnService;
 import com.aionemu.gameserver.utils.idfactory.IDFactory;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public abstract class AionObject {
 

@@ -8,7 +8,7 @@ import com.aionemu.gameserver.model.templates.ai.Percentage;
 import ai.SummonerAI;
 
 /**
- * @author Luzien, xTz
+ * @author Lost Academy Group
  */
 @AIName("omega")
 public class OmegaAI extends SummonerAI {

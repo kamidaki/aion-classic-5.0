@@ -35,7 +35,7 @@ import com.aionemu.gameserver.world.World;
 import com.aionemu.gameserver.world.WorldType;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class SiegeService {
 

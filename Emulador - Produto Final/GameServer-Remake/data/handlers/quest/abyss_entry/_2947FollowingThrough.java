@@ -30,7 +30,7 @@ import com.aionemu.gameserver.services.teleport.TeleportService;
  * You succeeded! Talk with Garm.<br>
  * You failed! Talk with Garm again.<br>
  * 
- * @author Hellboy, aion4Free, Gigi, vlog
+ * @author Lost Academy Group
  */
 public class _2947FollowingThrough extends AbstractQuestHandler {
 

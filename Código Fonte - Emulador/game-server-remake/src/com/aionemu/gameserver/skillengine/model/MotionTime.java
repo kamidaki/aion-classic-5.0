@@ -10,6 +10,9 @@ import com.aionemu.gameserver.model.Gender;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.templates.item.enums.ItemGroup;
 
+/**
+ * @author Lost Academy Group
+ */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "motion_time")
 public class MotionTime {

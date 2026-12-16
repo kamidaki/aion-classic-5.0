@@ -7,6 +7,8 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
  * Test MRT IDZone (Map 300290000) - Aion Classic 5.0 instance handler.
+ *
+ * @author Lost Academy Group
  */
 @InstanceID(300290000)
 public class TestMrtZoneInstance extends AbstractClassic50Instance {

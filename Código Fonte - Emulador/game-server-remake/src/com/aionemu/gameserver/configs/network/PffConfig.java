@@ -7,7 +7,7 @@ import com.aionemu.commons.configuration.Property;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class PffConfig {
 

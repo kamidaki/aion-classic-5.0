@@ -7,6 +7,8 @@ import java.util.Set;
 
 /**
  * Client status heartbeat / ping packet (decOp 0x0225, wire 0x02DF, len 1 in 5.0 Classic).
+ *
+ * @author Lost Academy Group
  */
 public class CM_CLIENT_STATUS_HEARTBEAT extends AionClientPacket {
 

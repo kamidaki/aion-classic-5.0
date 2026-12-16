@@ -3,6 +3,8 @@ package com.aionemu.gameserver.geoEngine.navigation.search;
 /**
  * Obstacles of the search: blocked nodes and creatures that change edge costs. The search itself holds no world data, so the
  * caller supplies these, including the ignored object id of the moving NPC.
+ *
+ * @author Lost Academy Group
  */
 public interface EdgeObstacles {
 

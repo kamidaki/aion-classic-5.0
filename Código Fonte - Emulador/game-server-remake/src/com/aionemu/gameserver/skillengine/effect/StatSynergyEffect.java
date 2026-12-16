@@ -15,6 +15,8 @@ import com.aionemu.gameserver.skillengine.model.Effect;
 
 /**
  * Passive Classic 5.0 effect that derives one or two stats from another stat.
+ *
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "StatSynergyEffect")

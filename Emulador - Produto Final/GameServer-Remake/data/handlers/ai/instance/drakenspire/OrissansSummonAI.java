@@ -14,7 +14,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.GeneralNpcAI;
 
 /**
- * @author Estrayl
+ * @author Lost Academy Group
  */
 @AIName("orissans_summon")
 public class OrissansSummonAI extends GeneralNpcAI {

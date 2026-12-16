@@ -6,6 +6,9 @@ import com.aionemu.gameserver.model.gameobjects.player.battlePass.BattleQuestSta
 import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.AionServerPacket;
 
+/**
+ * @author Lost Academy Group
+ */
 public class S_PROGRESS_ACHIEVEMENT extends AionServerPacket {
 
 	private final List<BattlePassQuest> battlePassQuests;

@@ -9,6 +9,8 @@ import com.aionemu.gameserver.network.aion.AionConnection;
  * <p>
  * Tratador do Game.dll 0x8CC860 (corpo lido em 0x8D8BB0): 1 acrescenta o penteado à lista, 2 e 3 tiram/atualizam pelo objeto e 4 grava o
  * favorito. É o mesmo esquema do S 0x124 do guarda-roupa (1 registrar, 2 apagar, 3 tingir, 4 favorito).
+ *
+ * @author Lost Academy Group
  */
 public class SM_USER_CLASSIC_HAIRSTYLE_DATA_UPDATED extends AbstractHairstylePacket {
 

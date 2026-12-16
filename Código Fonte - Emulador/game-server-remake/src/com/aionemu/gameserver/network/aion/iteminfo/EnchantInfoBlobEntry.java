@@ -12,7 +12,7 @@ import com.aionemu.gameserver.model.items.ManaStone;
 import com.aionemu.gameserver.network.PacketWriteHelper;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class EnchantInfoBlobEntry extends PacketWriteHelper {
 

@@ -9,6 +9,8 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_CHARACTER_CHANGE_RES
 /**
  * Opcode wire 0x03DE - C_CHARACTER_CHANGE_CANCEL.
  * Payload: 0 bytes. Responds with S_CHARACTER_CHANGE_RESULT (0x01B6).
+ *
+ * @author Lost Academy Group
  */
 public class CM_CHARACTER_CHANGE_CANCEL extends AionClientPacket {
 

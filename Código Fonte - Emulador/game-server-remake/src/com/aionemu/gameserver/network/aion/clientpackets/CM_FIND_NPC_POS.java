@@ -13,6 +13,8 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_SHOW_NPC_ON_MAP;
  * Wire 0x00E9 (native 0x000B) - C_FIND_NPC_POS (Game.dll 0x1808DCE80).
  * Handles client /where NPC lookup and quest NPC map-pin requests, replying with S_FIND_NPC_POS_RESULT (0x0058).
  * Payload (4 bytes): [D npcTemplateId]
+ *
+ * @author Lost Academy Group
  */
 public class CM_FIND_NPC_POS extends AionClientPacket {
 

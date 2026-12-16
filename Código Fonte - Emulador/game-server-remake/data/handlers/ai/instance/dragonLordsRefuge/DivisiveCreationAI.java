@@ -23,7 +23,7 @@ import ai.AggressiveNpcAI;
  * 2k to 3k damage, which is about 50% of the current. The base damage of this skill is 4500 so it is reduced
  * by something on retail. Maybe remove this hard-coded adjustment if something changes in damage calculations.
  * 
- * @author Cheatkiller, Estrayl
+ * @author Lost Academy Group
  */
 @AIName("divisive_creation")
 public class DivisiveCreationAI extends AggressiveNpcAI {

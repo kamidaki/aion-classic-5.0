@@ -20,6 +20,8 @@ import com.aionemu.gameserver.model.Race;
  * <p>
  * A lista do dia tem um índice de cada grupo que vale para a raça da Legion; produzir consome {@code count} do item, soma {@code points} aos
  * pontos de produção e dá {@code coins} moedas.
+ *
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "legion_donation")
 @XmlAccessorType(XmlAccessType.FIELD)

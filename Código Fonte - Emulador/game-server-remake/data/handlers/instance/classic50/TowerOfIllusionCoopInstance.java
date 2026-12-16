@@ -10,6 +10,8 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 /**
  * Tower of Illusion (Coop) (IDInfinity_Party - Map 300640000).
  * Cooperative multi-floor illusion boss gauntlet with countdown timer and floor progression.
+ *
+ * @author Lost Academy Group
  */
 @InstanceID(300640000)
 public class TowerOfIllusionCoopInstance extends AbstractClassic50Instance {

@@ -7,7 +7,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.AggressiveNpcAI;
 
 /**
- * @author Luzien
+ * @author Lost Academy Group
  */
 @AIName("takun_gojira")
 public class TakunGojiraAI extends AggressiveNpcAI {

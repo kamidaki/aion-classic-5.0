@@ -38,6 +38,8 @@ import com.aionemu.gameserver.questEngine.model.QuestEnv;
  * Audit verification for Classic 5.0 secondary quests availability, XML schema compliance,
  * class_permitted mapping, PC_ALL level-up registration, and Classic 5.0 dialog fallback
  * (Part I §6 of the Classic 5.0 General Audit).
+ *
+ * @author Lost Academy Group
  */
 class SecondaryQuestsAuditTest {
 

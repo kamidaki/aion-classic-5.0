@@ -6,6 +6,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 /**
  * Opcode 0x01BD (445) - SM_HUNT_OBJECTIVE_PROGRESS (27 bytes)
  * Official Classic 5.0 quest/instance hunt objective progress notification.
+ *
+ * @author Lost Academy Group
  */
 public class SM_HUNT_OBJECTIVE_PROGRESS extends AionServerPacket {
 	public static final int BOSS = 0x15;

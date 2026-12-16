@@ -15,7 +15,7 @@ import com.aionemu.gameserver.utils.chathandlers.ChatProcessor;
 import com.aionemu.gameserver.utils.stats.AbyssRankEnum;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CM_CHAT_MESSAGE_PUBLIC extends AionClientPacket {
 

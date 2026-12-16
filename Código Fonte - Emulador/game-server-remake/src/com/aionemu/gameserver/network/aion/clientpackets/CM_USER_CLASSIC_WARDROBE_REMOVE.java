@@ -9,6 +9,8 @@ import com.aionemu.gameserver.services.player.PlayerWardrobeService;
 
 /**
  * Apagar uma entrada do Wardrobe, decodificado 0xEF (cru 0x185): [D entrada]. Captura 15:16 (2 de 2): S 0x124 ação 2 e msg 1401542, sem custo.
+ *
+ * @author Lost Academy Group
  */
 public class CM_USER_CLASSIC_WARDROBE_REMOVE extends AionClientPacket {
 

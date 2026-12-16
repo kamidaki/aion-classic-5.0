@@ -38,6 +38,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 /**
  * Pacotes de Legion contra as capturas oficiais 5.0: criação da Lost Academy (outros2 2026-09-22 10:23), AinzOO (Global Auction House
  * 2026-09-11), Org Asmo (06_Sistemas_Novos 2026-09-13 e 16) e o logoff do Kamidakii (06_Sistemas_Novos 2026-09-22 16:14).
+ *
+ * @author Lost Academy Group
  */
 class LegionPacketsTest {
 

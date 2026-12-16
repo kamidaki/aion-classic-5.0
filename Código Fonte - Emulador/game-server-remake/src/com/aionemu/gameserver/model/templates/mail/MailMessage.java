@@ -1,7 +1,7 @@
 package com.aionemu.gameserver.model.templates.mail;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public enum MailMessage {
 	MAIL_SEND_SUCCESS(0),

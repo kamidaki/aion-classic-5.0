@@ -16,6 +16,9 @@ import javax.xml.bind.annotation.XmlTransient;
 import com.aionemu.gameserver.model.drop.FlyRewardType;
 import com.aionemu.gameserver.model.templates.fly.FlyDropTemplate;
 
+/**
+ * @author Lost Academy Group
+ */
 @XmlRootElement(name = "fly_loot")
 @XmlAccessorType(XmlAccessType.FIELD)
 public class FlyLootData {

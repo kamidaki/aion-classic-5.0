@@ -16,6 +16,8 @@ import com.aionemu.gameserver.model.team.legion.LegionApplicant;
 
 /**
  * Candidaturas a Legion ({@code legion_applicant}, uma por personagem, como o S 0x151 mostra) e a busca de Legion por raça.
+ *
+ * @author Lost Academy Group
  */
 public final class LegionApplicantDAO {
 

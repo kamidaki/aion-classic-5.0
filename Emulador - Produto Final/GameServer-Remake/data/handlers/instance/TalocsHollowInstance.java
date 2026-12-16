@@ -29,7 +29,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @InstanceID(300190000)
 public class TalocsHollowInstance extends GeneralInstanceHandler {

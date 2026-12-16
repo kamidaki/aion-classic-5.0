@@ -22,7 +22,7 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * As capturas provam a posicao das 7 flags e que valem 0 nos candies. Qual restricao e cada uma nao foi medido: a ordem e a do layout
  * antigo, e nenhum template usa as restricoes. O byte 36 veio 1 so nas formas com painel (TH/EL/BM_D_start, reserved15=1 no cliente).
  *
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class SM_TRANSFORM extends AionServerPacket {
 

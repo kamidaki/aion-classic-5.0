@@ -16,6 +16,8 @@ import com.aionemu.gameserver.configs.main.CustomConfig;
 /**
  * Persists independent per-player cooldown timestamps for FREE Modify Appearance and
  * Change Gender edits (default 5 hours each via {@code gameserver.appearance.cooldown_hours}).
+ *
+ * @author Lost Academy Group
  */
 public final class AppearanceCooldownDAO {
 

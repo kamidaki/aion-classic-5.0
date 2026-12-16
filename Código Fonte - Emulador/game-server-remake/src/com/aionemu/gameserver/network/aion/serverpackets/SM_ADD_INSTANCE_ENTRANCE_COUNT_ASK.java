@@ -6,6 +6,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 /**
  * Opcode 0x0134 (308) - S_ADD_INSTANCE_ENTRANCE_COUNT_ASK (8 bytes).
  * Game.dll 0x1808A69A0: [D worldOrItemId][D count].
+ *
+ * @author Lost Academy Group
  */
 public class SM_ADD_INSTANCE_ENTRANCE_COUNT_ASK extends AionServerPacket {
 

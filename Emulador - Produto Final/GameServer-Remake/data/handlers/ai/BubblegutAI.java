@@ -5,7 +5,7 @@ import com.aionemu.gameserver.ai.AIName;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 
 /**
- * @author Luzien
+ * @author Lost Academy Group
  */
 @AIName("bubblegut")
 public class BubblegutAI extends GeneralNpcAI {

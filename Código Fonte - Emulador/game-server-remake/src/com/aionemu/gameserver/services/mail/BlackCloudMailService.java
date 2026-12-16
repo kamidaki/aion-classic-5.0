@@ -34,6 +34,8 @@ import com.aionemu.gameserver.world.World;
  * <li>C 0x9E C_SA_CONFIRMGOODS [Q id] → S 0x1B/0x1D com motivo 0x7A e S 0x10D S_RESPONSE_NPSHOP_GOODS_RECV [Q id][D 0].</li>
  * </ul>
  * A contagem também sai na autenticação da conta, antes da lista de personagens, e é por conta: os 4 goods da captura já aparecem ali.
+ *
+ * @author Lost Academy Group
  */
 public final class BlackCloudMailService {
 

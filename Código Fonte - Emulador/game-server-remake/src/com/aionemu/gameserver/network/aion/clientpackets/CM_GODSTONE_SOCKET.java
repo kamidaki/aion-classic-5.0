@@ -13,7 +13,7 @@ import com.aionemu.gameserver.services.item.ItemSocketService;
  * Socketing of a godstone. Classic 5.0 sends it from the game menu window, with no NPC involved, as the target weapon
  * followed by the godstone (measured on the official server).
  *
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CM_GODSTONE_SOCKET extends AionClientPacket {
 

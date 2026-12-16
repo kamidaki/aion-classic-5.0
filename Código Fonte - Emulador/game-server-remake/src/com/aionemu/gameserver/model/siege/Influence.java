@@ -11,7 +11,7 @@ import com.aionemu.gameserver.model.Race;
 import com.aionemu.gameserver.services.SiegeService;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class Influence {
 

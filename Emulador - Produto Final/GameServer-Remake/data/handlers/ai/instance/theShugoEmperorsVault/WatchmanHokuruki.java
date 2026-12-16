@@ -11,7 +11,7 @@ import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 
 /**
- * @author Yeats
+ * @author Lost Academy Group
  */
 @AIName("watchman_hokuruki")
 public class WatchmanHokuruki extends IDSweep_Bosses implements HpPhases.PhaseHandler {

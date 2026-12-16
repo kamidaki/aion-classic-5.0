@@ -9,7 +9,7 @@ import com.aionemu.gameserver.model.base.BaseOccupier;
 import com.aionemu.gameserver.model.base.BaseType;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Base")

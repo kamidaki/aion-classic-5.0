@@ -11,7 +11,7 @@ import com.aionemu.gameserver.skillengine.SkillEngine;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 
 /**
- * @author Cheatkiller
+ * @author Lost Academy Group
  */
 @AIName("vershakastatue")
 public class VershakaStatueAI extends NpcAI {

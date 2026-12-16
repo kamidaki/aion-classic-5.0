@@ -10,7 +10,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import ai.OneDmgAI;
 
 /**
- * @author xTz, Neon
+ * @author Lost Academy Group
  */
 @AIName("agrint")
 public class AgrintAI extends OneDmgAI implements HpPhases.PhaseHandler {

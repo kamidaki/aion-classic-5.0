@@ -9,6 +9,9 @@ import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.skillengine.model.Effect;
 
+/**
+ * @author Lost Academy Group
+ */
 @AIName("no_interaction")
 public class NoInteractionAI extends NpcAI {
 

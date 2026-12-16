@@ -8,7 +8,7 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_EMOTION;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 
 /**
- * @author xTz
+ * @author Lost Academy Group
  */
 @AIName("shifter")
 public class ShifterAI extends ActionItemNpcAI {

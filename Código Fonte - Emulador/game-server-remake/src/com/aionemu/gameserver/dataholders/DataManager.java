@@ -15,7 +15,7 @@ import com.aionemu.gameserver.model.templates.mail.Mails;
 import com.aionemu.gameserver.model.templates.npc.NpcTemplate;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public final class DataManager {
 
@@ -42,7 +42,6 @@ public final class DataManager {
 	public static FlyPathData FLY_PATH;
 	public static FlyRingData FLY_RING_DATA;
 	public static FlyLootData FLY_LOOT_DATA;
-	public static GuideHtmlData GUIDE_HTML_DATA;
 	public static ItemData ITEM_DATA;
 	public static ItemRandomBonusData ITEM_RANDOM_BONUSES;
 	public static ItemSetData ITEM_SET_DATA;
@@ -111,7 +110,6 @@ public final class DataManager {
 	public static TitleData TITLE_DATA;
 	public static TradeListData TRADE_LIST_DATA;
 	public static TribeRelationsData TRIBE_RELATIONS_DATA;
-	public static VortexData VORTEX_DATA;
 	public static WalkerData WALKER_DATA;
 	public static WalkerVersionsData WALKER_VERSIONS_DATA;
 	public static WarehouseExpandData WAREHOUSEEXPANDER_DATA;
@@ -179,7 +177,6 @@ public final class DataManager {
 		PET_SKILL_DATA = data.petSkillData;
 		CAMP_WORLD_STATE_DATA = data.campWorldStateData;
 		SIEGE_LOCATION_DATA = data.siegeLocationData;
-		VORTEX_DATA = data.vortexData;
 		RIFT_DATA = data.riftData;
 		BASE_DATA = data.baseData;
 		FLY_RING_DATA = data.flyRingData;
@@ -189,7 +186,6 @@ public final class DataManager {
 		PET_FEED_DATA = data.petFeedData;
 		PET_DOPING_DATA = data.petDopingData;
 		PET_BUFFS_DATA = data.petBuffsData;
-		GUIDE_HTML_DATA = data.guideData;
 		ROAD_DATA = data.roadData;
 		INSTANCE_COOLTIME_DATA = data.instanceCooltimeData;
 		DECOMPOSABLE_ITEMS_DATA = data.decomposableItemsData;

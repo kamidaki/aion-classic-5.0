@@ -10,7 +10,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 
 /**
- * @author Ritsu
+ * @author Lost Academy Group
  */
 @AIName("circusboxes")
 public class CircusBoxesAI extends NpcAI {

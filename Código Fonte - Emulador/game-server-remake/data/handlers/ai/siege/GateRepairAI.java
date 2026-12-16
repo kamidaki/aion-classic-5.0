@@ -32,7 +32,7 @@ import com.aionemu.gameserver.services.siege.SiegeException;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 
 /**
- * @author Source
+ * @author Lost Academy Group
  */
 @AIName("siege_gaterepair")
 public class GateRepairAI extends NpcAI {

@@ -10,7 +10,7 @@ import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
 
 /**
- * @author Hellboy, aion4Free
+ * @author Lost Academy Group
  */
 public class _2946AbyssGeneralKnowledge extends AbstractQuestHandler {
 

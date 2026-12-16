@@ -54,6 +54,8 @@ import com.aionemu.gameserver.world.WorldMapInstance;
  * </ul>
  * Os NPCs Asmodianos (gossip 804124-804133, Inggril 804135) viram os Elyos (804114-804123, Inggness 804134) no mesmo
  * ponto quando quem entra e Elyos: no cliente os dois lados tem o mesmo spot, e na captura so aparece o da raca.
+ *
+ * @author Lost Academy Group
  */
 @InstanceID(390000000)
 public class LandOfShadowsInstance extends GeneralInstanceHandler {

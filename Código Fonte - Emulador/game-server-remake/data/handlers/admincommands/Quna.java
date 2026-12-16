@@ -9,6 +9,8 @@ import com.aionemu.gameserver.utils.chathandlers.AdminCommand;
 
 /**
  * Saldo de Quna da conta de um personagem. O saldo é da conta: todos os personagens dela usam o mesmo.
+ *
+ * @author Lost Academy Group
  */
 public class Quna extends AdminCommand {
 

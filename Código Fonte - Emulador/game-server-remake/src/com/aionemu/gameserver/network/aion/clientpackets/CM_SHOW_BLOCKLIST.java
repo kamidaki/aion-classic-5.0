@@ -8,6 +8,8 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_BLOCK_LIST;
 
 /**
  * Send when the client requests the blocklist
+ *
+ * @author Lost Academy Group
  */
 public class CM_SHOW_BLOCKLIST extends AionClientPacket {
 

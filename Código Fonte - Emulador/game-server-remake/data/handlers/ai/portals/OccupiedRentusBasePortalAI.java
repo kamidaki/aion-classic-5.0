@@ -8,7 +8,7 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_DIALOG_WINDOW;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 
 /**
- * @author Tibald
+ * @author Lost Academy Group
  */
 @AIName("occupy_rentus_portal")
 public class OccupiedRentusBasePortalAI extends PortalDialogAI {

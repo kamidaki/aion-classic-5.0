@@ -9,6 +9,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * Wire:
  *   [C status (0=none, 1=open, 2=in_progress)][D petitionId][H queuePos]
  *   [S title][S content][C flag1][C flag2][D waitMinutes][S message]
+ *
+ * @author Lost Academy Group
  */
 public class SM_PETITION_STATUS extends AionServerPacket {
 

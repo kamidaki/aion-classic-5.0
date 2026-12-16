@@ -5,7 +5,11 @@ import java.util.Map;
 import java.util.TreeMap;
 import com.aionemu.commons.database.DatabaseFactory;
 
-/** Per-character guaranteed-craft progress. SQL errors must prevent a paid ceiling craft. */
+/**
+ * Per-character guaranteed-craft progress. SQL errors must prevent a paid ceiling craft.
+ *
+ * @author Lost Academy Group
+ */
 public final class SielAnvilDAO {
 	private static volatile boolean tableChecked = false;
 

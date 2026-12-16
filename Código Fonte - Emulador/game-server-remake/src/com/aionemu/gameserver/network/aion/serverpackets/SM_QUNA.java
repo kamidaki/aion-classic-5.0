@@ -10,6 +10,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * <p>
  * O cliente oficial lê o saldo do STS da NCSoft (porta 6600) e não o recebe no login; o emulador manda este pacote no login porque é o único
  * canal que o cliente tem aqui.
+ *
+ * @author Lost Academy Group
  */
 public class SM_QUNA extends AionServerPacket {
 

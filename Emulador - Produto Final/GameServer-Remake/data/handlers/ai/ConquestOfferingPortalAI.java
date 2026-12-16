@@ -17,7 +17,7 @@ import com.aionemu.gameserver.utils.PositionUtil;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 
 /**
- * @author Yeats, Sykra
+ * @author Lost Academy Group
  */
 @AIName("conquest_offering_portal")
 public class ConquestOfferingPortalAI extends ActionItemNpcAI {

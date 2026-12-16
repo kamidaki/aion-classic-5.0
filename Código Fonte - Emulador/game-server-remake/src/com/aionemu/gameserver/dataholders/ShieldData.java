@@ -12,7 +12,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 import com.aionemu.gameserver.model.templates.shield.ShieldTemplate;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "shields")
 @XmlAccessorType(XmlAccessType.FIELD)

@@ -6,7 +6,7 @@ import com.aionemu.commons.configuration.Property;
 import com.aionemu.gameserver.model.templates.item.ItemQuality;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class DropConfig {
 

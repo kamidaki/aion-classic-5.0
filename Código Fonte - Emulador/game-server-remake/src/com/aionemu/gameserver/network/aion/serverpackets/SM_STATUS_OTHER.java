@@ -21,6 +21,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * do fim (vazia em 3 amostras, 3 ícones na Tursia) e os dois D depois dela (0, 9 ou 281).</li>
  * </ul>
  * O comando de console "status" também usa este pacote.
+ *
+ * @author Lost Academy Group
  */
 public class SM_STATUS_OTHER extends AionServerPacket {
 

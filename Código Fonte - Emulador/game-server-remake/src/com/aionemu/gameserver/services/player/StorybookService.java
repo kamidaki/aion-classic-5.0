@@ -49,6 +49,8 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
  * </ul>
  * Capturas (06_Sistemas_Novos_Book_of_Legends, 11/09): 0x1C dos gastos antes do resultado (motivos 0xFC, 0xFE e 0xEC/0xED no 0x1D), e os
  * S_ADD_INVENTORY depois (cabeçalhos 0xFD e 0x50). Nenhum livro completo foi capturado: o S 0x14C sai vazio (ver SM_STORYBOOK_FINISHED_LIST).
+ *
+ * @author Lost Academy Group
  */
 public final class StorybookService {
 

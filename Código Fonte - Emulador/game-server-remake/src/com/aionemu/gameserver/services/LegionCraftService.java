@@ -44,6 +44,8 @@ import com.aionemu.gameserver.dao.InventoryDAO;
  * <p>
  * PENDENTE_DE_COMPROVACAO: o que acontece com a receita completa (início, tempo, produto, permissão 0x2000/0x4000), se os pontos são por unidade
  * doada (na captura foi 1 unidade de 1 ponto) e quem além do doador recebe as mensagens e o S 0x15A (a captura tem um membro só).
+ *
+ * @author Lost Academy Group
  */
 public class LegionCraftService {
 

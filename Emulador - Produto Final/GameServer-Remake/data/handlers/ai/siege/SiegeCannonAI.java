@@ -15,7 +15,7 @@ import com.aionemu.gameserver.skillengine.SkillEngine;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 
 /**
- * @author Whoop
+ * @author Lost Academy Group
  */
 @AIName("siege_cannon")
 public class SiegeCannonAI extends NpcAI {

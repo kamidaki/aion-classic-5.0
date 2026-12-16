@@ -9,7 +9,7 @@ import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
 
 /**
- * @author Pad
+ * @author Lost Academy Group
  */
 public class _26985GraveyardTreasure extends AbstractQuestHandler {
 

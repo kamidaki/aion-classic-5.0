@@ -12,6 +12,7 @@ import com.aionemu.gameserver.services.QuestService;
 
 /**
  * @Author Majka
+ * @author Lost Academy Group
  */
 public class _2263ShugoPotion extends AbstractQuestHandler {
 

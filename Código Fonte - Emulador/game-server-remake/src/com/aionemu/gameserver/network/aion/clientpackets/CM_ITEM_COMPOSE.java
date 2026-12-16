@@ -16,6 +16,8 @@ import com.aionemu.gameserver.services.item.ItemComposeService;
  * <p>
  * Capturas com uma e duas fusões (19 bytes): [D receita][H n][n x (D itemId, D quantidade por fusão)][D 0][C quantidade de fusões].
  * Com n = 1 o mesmo corpo também lê como [n x (D itemId, Q quantidade)][C], então os dois tamanhos são aceitos.
+ *
+ * @author Lost Academy Group
  */
 public class CM_ITEM_COMPOSE extends AionClientPacket {
 

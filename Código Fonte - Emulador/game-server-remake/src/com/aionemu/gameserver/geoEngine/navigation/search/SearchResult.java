@@ -9,6 +9,8 @@ package com.aionemu.gameserver.geoEngine.navigation.search;
  * @param stop   the stop point, only for {@link SearchStatus#PARTIAL}; null otherwise
  * @param points the route points, only from {@link PathSearch#findRoute}: from the exact start to the exact goal, or to the stop point
  *               for {@link SearchStatus#PARTIAL}; empty for a failure. Null from {@link PathSearch#find}, which stops at the node path.
+ *
+ * @author Lost Academy Group
  */
 public record SearchResult(SearchStatus status, int[] nodes, float cost, float[] stop, float[][] points) {
 

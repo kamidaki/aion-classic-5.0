@@ -10,7 +10,7 @@ import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 
 /**
- * @author Cheatkiller, Luzien
+ * @author Lost Academy Group
  */
 @AIName("gravity")
 public class GravityAI extends NpcAI {

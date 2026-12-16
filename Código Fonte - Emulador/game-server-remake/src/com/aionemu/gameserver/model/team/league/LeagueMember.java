@@ -4,7 +4,7 @@ import com.aionemu.gameserver.model.team.TeamMember;
 import com.aionemu.gameserver.model.team.alliance.PlayerAlliance;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class LeagueMember implements TeamMember<PlayerAlliance> {
 

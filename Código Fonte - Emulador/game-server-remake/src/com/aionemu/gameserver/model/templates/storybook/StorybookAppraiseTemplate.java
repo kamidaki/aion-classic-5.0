@@ -13,6 +13,8 @@ import javax.xml.bind.annotation.XmlType;
 /**
  * Identificação de um fragmento desconhecido do Book of Legends (client_appraise_item.xml): cada unidade vira um dos fragmentos da lista, com
  * chance em 1/10000.
+ *
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 public class StorybookAppraiseTemplate {

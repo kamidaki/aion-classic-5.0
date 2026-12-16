@@ -10,7 +10,7 @@ import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 
 /**
- * @author Estrayl
+ * @author Lost Academy Group
  */
 @AIName("sematariux_egg")
 public class SematariuxEggAI extends NpcAI {

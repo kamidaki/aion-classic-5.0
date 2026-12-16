@@ -13,7 +13,7 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 import com.aionemu.gameserver.world.WorldPosition;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @InstanceID(300160000)
 public class LowerUdasTempleInstance extends GeneralInstanceHandler {

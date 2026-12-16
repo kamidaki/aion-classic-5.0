@@ -16,6 +16,8 @@ import com.aionemu.gameserver.services.globaltrade.GlobalTradeService;
  * <p>
  * [C ordem][H página][D categoria][C moeda][C][H][H n][n x D itemId]. Os 4 bytes da moeda até antes do n voltam iguais no fim do cabeçalho
  * do S_GLOBAL_TRADE_LIST. Na busca o cliente resolve o texto e manda os itemIds; a categoria vem junto, mas a resposta traz 0.
+ *
+ * @author Lost Academy Group
  */
 public class CM_GLOBAL_TRADE_LIST extends AionClientPacket {
 

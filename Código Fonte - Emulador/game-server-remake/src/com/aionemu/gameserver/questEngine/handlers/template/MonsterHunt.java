@@ -15,19 +15,17 @@ import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.rift.RiftLocation;
 import com.aionemu.gameserver.model.templates.quest.QuestCategory;
 import com.aionemu.gameserver.model.templates.quest.QuestItems;
-import com.aionemu.gameserver.model.vortex.VortexLocation;
 import com.aionemu.gameserver.questEngine.handlers.models.Monster;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
 import com.aionemu.gameserver.services.QuestService;
 import com.aionemu.gameserver.services.RiftService;
-import com.aionemu.gameserver.services.VortexService;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.world.zone.ZoneName;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class MonsterHunt extends AbstractTemplateQuestHandler {
 
@@ -267,10 +265,9 @@ public class MonsterHunt extends AbstractTemplateQuestHandler {
 	public boolean onEnterWorldEvent(QuestEnv env) {
 		Player player = env.getPlayer();
 		QuestState qs = player.getQuestStateList().getQuestState(questId);
-		VortexLocation vortexLoc = VortexService.getInstance().getLocationByWorld(invasionWorldId);
 		if (player.getWorldId() == invasionWorldId) {
 			if (qs == null || qs.isStartable()) {
-				if (vortexLoc != null && vortexLoc.isActive() || searchOpenRift())
+				if (searchOpenRift())
 					return QuestService.startQuest(env);
 			}
 		}

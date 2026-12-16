@@ -16,7 +16,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.AggressiveNpcAI;
 
 /**
- * @author xTz
+ * @author Lost Academy Group
  */
 @AIName("vasuki_lifespark")
 public class VasukiLifesparkAI extends AggressiveNpcAI {

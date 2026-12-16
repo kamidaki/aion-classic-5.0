@@ -18,9 +18,7 @@ import com.aionemu.gameserver.model.templates.item.ItemUseLimits;
 import com.aionemu.gameserver.model.templates.item.actions.SkillUseAction;
 import com.aionemu.gameserver.model.templates.world.WorldResurrectPoint;
 import com.aionemu.gameserver.network.aion.serverpackets.*;
-import com.aionemu.gameserver.services.VortexService;
 import com.aionemu.gameserver.services.teleport.TeleportService;
-import com.aionemu.gameserver.services.vortex.DimensionalVortex;
 import com.aionemu.gameserver.skillengine.effect.EffectTemplate;
 import com.aionemu.gameserver.skillengine.effect.ResurrectEffect;
 import com.aionemu.gameserver.skillengine.model.Effect;
@@ -30,11 +28,11 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import com.aionemu.gameserver.utils.audit.AuditLogger;
 import com.aionemu.gameserver.world.World;
 import com.aionemu.gameserver.world.WorldMap;
-import com.aionemu.gameserver.world.WorldMapType;
 import com.aionemu.gameserver.world.WorldPosition;
+import com.aionemu.gameserver.world.WorldMapType;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class PlayerReviveService {
 
@@ -119,19 +117,8 @@ public class PlayerReviveService {
 		} else if (player.isInCustomState(CustomPlayerState.EVENT_MODE)) {
 			TeleportService.teleportToEvent(player);
 		} else {
-			WorldPosition resPos = null;
-			for (DimensionalVortex<?> vortex : VortexService.getInstance().getActiveInvasions().values()) {
-				if (player.getRace() == vortex.getVortexLocation().getInvadersRace() && vortex.getVortexLocation().isInsideLocation(player)) {
-					resPos = vortex.getVortexLocation().getResurrectionPoint();
-					break;
-				}
-			}
-
-			WorldResurrectPoint mapPoint = resPos != null ? null
-				: DataManager.WORLD_MAPS_DATA.getTemplate(player.getWorldId()).getResurrectPoint(player.getRace());
-			if (resPos != null)
-				TeleportService.teleportTo(player, resPos);
-			else if (mapPoint != null) // ponto fixo do mapa (oficial 5.0: Balic Treasury revive no próprio mapa, sem ir ao bind)
+			WorldResurrectPoint mapPoint = DataManager.WORLD_MAPS_DATA.getTemplate(player.getWorldId()).getResurrectPoint(player.getRace());
+			if (mapPoint != null) // ponto fixo do mapa (oficial 5.0: Balic Treasury revive no próprio mapa, sem ir ao bind)
 				TeleportService.teleportTo(player, player.getWorldId(), player.getInstanceId(), mapPoint.getX(), mapPoint.getY(), mapPoint.getZ(),
 					mapPoint.getHeading());
 			else

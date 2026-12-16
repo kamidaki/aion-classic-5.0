@@ -11,6 +11,8 @@ import com.aionemu.gameserver.questEngine.model.QuestStatus;
 
 /**
  * Classic 5.0 Memories Armor-to-Outfit Exchange Quest 19100.
+ *
+ * @author Lost Academy Group
  */
 public class _19100EliteGuardianSquadLeadersMemories extends AbstractQuestHandler {
 

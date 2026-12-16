@@ -1,5 +1,8 @@
 package com.aionemu.gameserver.controllers.effect;
 
+/**
+ * @author Lost Academy Group
+ */
 class CumulativeResist {
 
 	private int level;

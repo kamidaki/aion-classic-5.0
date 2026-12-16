@@ -38,6 +38,8 @@ import com.aionemu.gameserver.geoEngine.navigation.search.SearchResult;
  * lazy loading, single-flight deduplication, preload grace pin, idle eviction, LRU cap,
  * dynamic blocked-node invalidation, FFM zero-copy decoding, pathfinding, config binding,
  * and complete removal of legacy Navmesh/Eleanor/NativePath classes.
+ *
+ * @author Lost Academy Group
  */
 public class NavigationCacheAndPortTest {
 

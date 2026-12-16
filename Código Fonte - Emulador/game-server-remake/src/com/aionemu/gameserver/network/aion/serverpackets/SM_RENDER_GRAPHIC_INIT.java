@@ -6,6 +6,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 /**
  * Opcode 0x0191 (401) - SM_RENDER_GRAPHIC_INIT (8 bytes)
  * Render engine / graphic subsystem handshake.
+ *
+ * @author Lost Academy Group
  */
 public class SM_RENDER_GRAPHIC_INIT extends AionServerPacket {
     private final int val1;

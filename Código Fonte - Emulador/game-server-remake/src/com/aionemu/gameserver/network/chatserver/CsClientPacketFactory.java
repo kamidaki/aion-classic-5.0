@@ -17,7 +17,7 @@ import com.aionemu.gameserver.network.chatserver.clientpackets.CM_CS_AUTH_RESPON
 import com.aionemu.gameserver.network.chatserver.clientpackets.CM_CS_PLAYER_AUTH_RESPONSE;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CsClientPacketFactory {
 

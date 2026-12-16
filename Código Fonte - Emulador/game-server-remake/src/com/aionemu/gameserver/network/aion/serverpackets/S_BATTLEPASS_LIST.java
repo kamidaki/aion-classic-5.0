@@ -13,6 +13,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * S_BATTLEPASS_LIST (0x0117) - 2 bytes count + 232 bytes per season (wire verified).
  * Strictly STANDARD-only pass: {@code passType = 0} (Basic/Standard track ONLY; no Premium track),
  * with reward claim flags written in strict level order (1..100) and unlock flags permanently 0.
+ *
+ * @author Lost Academy Group
  */
 public class S_BATTLEPASS_LIST extends AionServerPacket {
 

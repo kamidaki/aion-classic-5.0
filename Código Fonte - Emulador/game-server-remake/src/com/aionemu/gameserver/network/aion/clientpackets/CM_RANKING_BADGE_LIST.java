@@ -10,6 +10,8 @@ import com.aionemu.gameserver.services.ranking.RankingService;
 /**
  * Opcode wire 0x01BB (nat 0x00F9) - C_REQUEST_RANKING_BADGE_LIST (Game.dll 0x1801B7E81).
  * Payload: [D targetPlayerObjId] (4 bytes). Responds with S_RANKING_BADGE_LIST (0x013A).
+ *
+ * @author Lost Academy Group
  */
 public class CM_RANKING_BADGE_LIST extends AionClientPacket {
 

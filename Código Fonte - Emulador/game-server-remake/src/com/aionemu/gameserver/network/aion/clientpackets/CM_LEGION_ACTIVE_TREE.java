@@ -10,6 +10,8 @@ import com.aionemu.gameserver.services.LegionBuffService;
 /**
  * Opcode wire 0x019D (nat 0x010F) - C_GUILD_REQUEST_ACTIVE_TREE (Game.dll 0x18078E786).
  * Payload: [D treeId] (4 bytes).
+ *
+ * @author Lost Academy Group
  */
 public class CM_LEGION_ACTIVE_TREE extends AionClientPacket {
 

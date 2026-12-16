@@ -33,6 +33,8 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
  * Capturas: o 0x169 sai no login logo depois do 0x14D e a cada gravação, depois dos 0x1C (motivo 0xFA), sem mensagem de sistema. A passiva não vai
  * no S_ADD_SKILL (o cliente mostra a skill pelo nível do 0x169), então é aplicada direto como efeito. Pontos por gravação: soma de ponto x
  * quantidade de cada item, vezes o valor em % do nível atual (captura: 1 ponto no nível 1, 200% = 2).
+ *
+ * @author Lost Academy Group
  */
 public final class MorosService {
 

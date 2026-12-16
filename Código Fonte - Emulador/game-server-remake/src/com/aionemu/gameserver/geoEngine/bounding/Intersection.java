@@ -10,7 +10,7 @@ import com.aionemu.gameserver.geoEngine.math.Vector3f;
 /**
  * Utility methods for computing intersection between bounding volumes and triangles.
  *
- * @author KAMIDAKI
+ * @author Lost Academy Group
  */
 public class Intersection {
 

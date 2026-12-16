@@ -9,6 +9,8 @@ import com.aionemu.gameserver.services.QuestService;
 
 /**
  * Steel Rake Key Item Hidden Quest 3220.
+ *
+ * @author Lost Academy Group
  */
 public class _3220KeyItemHiddenQuest02 extends AbstractQuestHandler {
 

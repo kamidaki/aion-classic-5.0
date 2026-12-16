@@ -1,5 +1,8 @@
 package com.aionemu.gameserver.model;
 
+/**
+ * @author Lost Academy Group
+ */
 public final class DescriptionId {
 
 	private int value;

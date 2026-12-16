@@ -17,7 +17,7 @@ import com.aionemu.gameserver.dataholders.loadingutils.StaticDataListener;
 import com.aionemu.gameserver.model.templates.mail.Mails;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "static_data")
 @XmlAccessorType(XmlAccessType.NONE)
@@ -134,9 +134,6 @@ public class StaticData {
 	@XmlElement(name = "siege_locations")
 	public SiegeLocationData siegeLocationData;
 
-	@XmlElement(name = "dimensional_vortex")
-	public VortexData vortexData;
-
 	@XmlElement(name = "rift_locations")
 	public RiftData riftData;
 
@@ -163,9 +160,6 @@ public class StaticData {
 
 	@XmlElement(name = "pet_buffs")
 	public PetBuffsData petBuffsData;
-
-	@XmlElement(name = "guides")
-	public GuideHtmlData guideData;
 
 	@XmlElement(name = "roads")
 	public RoadData roadData;
@@ -372,7 +366,6 @@ public class StaticData {
 		log.info("Loaded " + npcSkillData.size() + " npc skill list entries");
 		log.info("Loaded " + petSkillData.size() + " pet skill list entries");
 		log.info("Loaded " + siegeLocationData.size() + " siege location entries");
-		log.info("Loaded " + vortexData.size() + " vortex entries");
 		log.info("Loaded " + riftData.size() + " rift entries");
 		log.info("Loaded " + baseData.size() + " base entries");
 		log.info("Loaded " + flyRingData.size() + " fly ring entries");
@@ -381,7 +374,6 @@ public class StaticData {
 		}
 		log.info("Loaded " + shieldData.size() + " shield entries");
 		log.info("Loaded " + petData.size() + " pet entries");
-		log.info("Loaded " + guideData.size() + " guide entries");
 		log.info("Loaded " + roadData.size() + " road entries");
 		log.info("Loaded " + instanceCooltimeData.size() + " instance cooltime entries");
 		log.info("Loaded " + decomposableItemsData.size() + " decomposable items entries");

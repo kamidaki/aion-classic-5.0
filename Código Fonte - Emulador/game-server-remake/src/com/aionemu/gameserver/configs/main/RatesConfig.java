@@ -5,7 +5,7 @@ import com.aionemu.commons.configuration.Property;
 /**
  * Uniform server-wide gameplay rates (no VIP/Premium/Membership tiers).
  *
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class RatesConfig {
 

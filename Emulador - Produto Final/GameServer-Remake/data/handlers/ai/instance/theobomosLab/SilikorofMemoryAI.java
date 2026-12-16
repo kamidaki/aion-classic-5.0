@@ -11,7 +11,7 @@ import com.aionemu.gameserver.world.WorldPosition;
 import ai.AggressiveNpcAI;
 
 /**
- * @author Ritsu
+ * @author Lost Academy Group
  */
 @AIName("silikor")
 public class SilikorofMemoryAI extends AggressiveNpcAI implements HpPhases.PhaseHandler {

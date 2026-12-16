@@ -14,7 +14,7 @@ import com.aionemu.gameserver.services.QuestService;
  * Title: Altgard Duties
  * Zone: Altgard
  * 
- * @author Aion Classic 5.0 Parser Pipeline
+ * @author Lost Academy Group
  */
 public class _2200AltgardDuties extends AbstractQuestHandler {
 

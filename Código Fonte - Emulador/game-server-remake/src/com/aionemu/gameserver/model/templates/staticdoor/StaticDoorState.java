@@ -3,7 +3,7 @@ package com.aionemu.gameserver.model.templates.staticdoor;
 import java.util.EnumSet;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public enum StaticDoorState {
 	NONE(0),

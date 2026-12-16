@@ -8,7 +8,7 @@ import java.util.stream.Stream;
 import com.aionemu.gameserver.questEngine.QuestEngine;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class QuestNpc {
 

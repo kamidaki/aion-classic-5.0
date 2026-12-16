@@ -17,6 +17,8 @@ import com.aionemu.gameserver.skillengine.model.SkillBoosterTemplate;
 
 /**
  * Static data holder for Classic 5.0 skill booster rules (skills/skill_boosters.xml).
+ *
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "skill_boosters")
 @XmlAccessorType(XmlAccessType.FIELD)

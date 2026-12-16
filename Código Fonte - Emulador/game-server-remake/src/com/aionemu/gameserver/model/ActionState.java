@@ -5,6 +5,8 @@ import com.aionemu.gameserver.model.templates.L10n;
 /**
  * States the client puts into messages which name one, like STR_SKILL_CANT_CAST ("You cannot do that while you are %0.") or
  * STR_MSG_CANNOT_USE_ITEM_DURING_PATH_FLYING ("You cannot use an item while %0."). The comments show what each one reads as.
+ *
+ * @author Lost Academy Group
  */
 public enum ActionState implements L10n {
 

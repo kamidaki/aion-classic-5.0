@@ -20,7 +20,7 @@ import com.aionemu.gameserver.world.geo.GeoService;
 import com.aionemu.gameserver.world.zone.ZoneName;
 
 /**
- * @author Estrayl
+ * @author Lost Academy Group
  */
 public class _30721OminousDebrisEnergy extends AbstractQuestHandler {
 

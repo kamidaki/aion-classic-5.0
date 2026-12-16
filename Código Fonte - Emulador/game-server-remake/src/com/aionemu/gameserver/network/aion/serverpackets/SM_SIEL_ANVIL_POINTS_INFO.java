@@ -7,6 +7,8 @@ import java.util.Map;
 /**
  * Opcode 0x01AB (427) - SM_SIEL_ANVIL_POINTS_INFO (3+ bytes)
  * Siel Anvil points synchronization.
+ *
+ * @author Lost Academy Group
  */
 public class SM_SIEL_ANVIL_POINTS_INFO extends AionServerPacket {
     private final Map<Integer, Integer> points;

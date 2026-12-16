@@ -14,7 +14,7 @@ import com.aionemu.gameserver.services.QuestService;
  * Title: Failed Emergency Landing
  * Zone: Laphsaran
  * 
- * @author Aion Classic 5.0 Parser Pipeline
+ * @author Lost Academy Group
  */
 public class _20511FailedEmergencyLanding extends AbstractQuestHandler {
 

@@ -6,7 +6,7 @@ import java.io.ObjectOutput;
 import java.util.logging.Logger;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public final class Vector2f implements Cloneable {
 

@@ -6,6 +6,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 /**
  * Opcode 0x01A1 (417) - S_COMBAT_POWER_RANK_COMMENT_RESULT.
  * Game.dll 0x1808D24F0: [C success][S comment].
+ *
+ * @author Lost Academy Group
  */
 public class SM_COMBAT_POWER_RANK_COMMENT_RESULT extends AionServerPacket {
 

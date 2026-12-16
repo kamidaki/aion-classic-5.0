@@ -16,6 +16,8 @@ import com.aionemu.gameserver.model.templates.item.ItemUpgradeTemplate;
 
 /**
  * Receitas do Ascend (items/item_upgrade.xml, gerado do client_item_upgrade.xml).
+ *
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "item_upgrades")
 @XmlAccessorType(XmlAccessType.FIELD)

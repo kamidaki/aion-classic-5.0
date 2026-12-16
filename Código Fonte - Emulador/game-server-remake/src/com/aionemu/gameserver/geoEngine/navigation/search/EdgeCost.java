@@ -6,6 +6,8 @@ import com.aionemu.gameserver.geoEngine.navigation.model.Graph;
  * Edge costs in centimetres, shared by the node search and the link walk, and the cardinal step
  * both of them take. A footprint failure costs 200 in place of the distance, a creature 500, else the 3D length. Closed doors are
  * baked blocked nodes, so they have no edge cost of their own.
+ *
+ * @author Lost Academy Group
  */
 final class EdgeCost {
 

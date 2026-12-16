@@ -12,6 +12,8 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 /**
  * Wire 0x011C (native 0x008E) - C_LOCATION (Game.dll 0x1804C5795, 0 bytes).
  * Handles /loc in-game, reporting the player's current map, coordinates, and heading.
+ *
+ * @author Lost Academy Group
  */
 public class CM_LOCATION extends AionClientPacket {
 

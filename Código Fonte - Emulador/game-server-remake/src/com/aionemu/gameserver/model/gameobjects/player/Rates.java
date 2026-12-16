@@ -8,7 +8,7 @@ import com.aionemu.gameserver.model.stats.container.StatEnum;
 /**
  * Uniform gameplay rate calculations (no VIP/Premium/Membership differentiation).
  *
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public enum Rates {
 

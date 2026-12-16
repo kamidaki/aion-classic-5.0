@@ -6,6 +6,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 /**
  * Opcode 0x0131 (305) - SM_RANK_INFO (S_RANK_INFO)
  * Official Classic 5.0 player ranking info packet (40 bytes fixed, 10 ints).
+ *
+ * @author Lost Academy Group
  */
 public class SM_RANK_INFO extends AionServerPacket {
 

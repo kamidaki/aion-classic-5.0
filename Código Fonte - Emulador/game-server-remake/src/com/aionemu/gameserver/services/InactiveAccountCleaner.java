@@ -27,6 +27,8 @@ import com.aionemu.gameserver.world.World;
  * if the account is non-staff ({@code access_level = 0}) and has zero characters left
  * across all three GameServer schemas ({@code aionclassic_gs}, {@code aionclassic_gs2},
  * {@code aionclassic_gs3}).
+ *
+ * @author Lost Academy Group
  */
 public final class InactiveAccountCleaner {
 

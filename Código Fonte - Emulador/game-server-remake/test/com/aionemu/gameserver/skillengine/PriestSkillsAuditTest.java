@@ -45,6 +45,8 @@ import com.aionemu.gameserver.skillengine.model.SkillTemplate;
 /**
  * Validates full XSD compliance, Priest/Cleric/Chanter skill_tree.xml isolation,
  * and Classic 5.0 Cleric & Chanter audit fixes.
+ *
+ * @author Lost Academy Group
  */
 class PriestSkillsAuditTest {
 

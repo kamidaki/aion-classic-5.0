@@ -14,7 +14,7 @@ import com.aionemu.gameserver.services.QuestService;
  * Title: [Group] Stop the Shulacks!
  * Zone: Greater Stigma
  * 
- * @author Aion Classic 5.0 Parser Pipeline
+ * @author Lost Academy Group
  */
 public class _3932StopTheShulacks extends AbstractQuestHandler {
 

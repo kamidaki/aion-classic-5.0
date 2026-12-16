@@ -9,7 +9,7 @@ import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
 
 /**
- * @author Cheatkiller
+ * @author Lost Academy Group
  */
 public class _19064TemplarOfConstruction extends AbstractQuestHandler {
 

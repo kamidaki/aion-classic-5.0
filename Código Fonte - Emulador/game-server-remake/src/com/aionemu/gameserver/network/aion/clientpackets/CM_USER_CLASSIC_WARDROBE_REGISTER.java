@@ -10,6 +10,8 @@ import com.aionemu.gameserver.services.player.PlayerWardrobeService;
 /**
  * Registrar um item no Wardrobe, decodificado 0xEE (cru 0x184): [D item]. Captura 15:16 (1 de 1): o item some com S 0x1C motivo 0x81, depois
  * msg 1401541 e S 0x124 ação 1 com um objeto novo.
+ *
+ * @author Lost Academy Group
  */
 public class CM_USER_CLASSIC_WARDROBE_REGISTER extends AionClientPacket {
 

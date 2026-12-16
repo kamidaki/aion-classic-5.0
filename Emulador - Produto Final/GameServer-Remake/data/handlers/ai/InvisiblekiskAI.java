@@ -5,7 +5,7 @@ import com.aionemu.gameserver.ai.AIName;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 
 /**
- * @author Cheatkiller, Bobobear
+ * @author Lost Academy Group
  */
 @AIName("invisible_kisk")
 public class InvisiblekiskAI extends KiskAI {

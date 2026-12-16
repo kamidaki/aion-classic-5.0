@@ -10,7 +10,7 @@ import com.aionemu.gameserver.skillengine.model.SkillTemplate;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 
 /**
- * @author Ritsu, Estrayl, Yeats
+ * @author Lost Academy Group
  */
 @AIName("malicious_ice_storm")
 public class MaliciousIceStormAI extends NpcAI {

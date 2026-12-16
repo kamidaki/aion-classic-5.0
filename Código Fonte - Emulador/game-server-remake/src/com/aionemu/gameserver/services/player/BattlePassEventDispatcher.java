@@ -37,6 +37,8 @@ import com.aionemu.gameserver.model.templates.battle_pass.BattlePassTrigger;
  * and evaluates {@code SUM}, {@code SLIDING_WINDOW}, {@code DISTINCT}, and {@code COMPOSITE}
  * accumulators + reset triggers ({@code TRUE_DEATH}, {@code MATCH_END}, {@code MATCH_LOSS},
  * {@code ZONE_LEAVE}) with zero hardcoded mission logic.
+ *
+ * @author Lost Academy Group
  */
 public final class BattlePassEventDispatcher {
 

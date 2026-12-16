@@ -2,6 +2,9 @@ package com.aionemu.gameserver.configs.main;
 
 import com.aionemu.commons.configuration.Property;
 
+/**
+ * @author Lost Academy Group
+ */
 public class CraftConfig {
 
 	@Property(key = "gameserver.craft.skills.delete.excess.enable", defaultValue = "false")

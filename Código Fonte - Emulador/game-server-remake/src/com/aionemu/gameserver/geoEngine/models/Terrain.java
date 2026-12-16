@@ -6,6 +6,9 @@ import com.aionemu.gameserver.geoEngine.math.Ray;
 import com.aionemu.gameserver.geoEngine.math.Vector3f;
 import com.aionemu.gameserver.geoEngine.utils.TempVars;
 
+/**
+ * @author Lost Academy Group
+ */
 public class Terrain {
 
 	private static final int HEIGHTMAP_UNIT_SIZE = 2; // distance between points (always 2 m)

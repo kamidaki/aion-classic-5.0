@@ -17,12 +17,11 @@ import com.aionemu.gameserver.model.rift.RiftLocation;
 import com.aionemu.gameserver.model.templates.npc.NpcTemplate;
 import com.aionemu.gameserver.model.templates.spawns.SpawnGroup;
 import com.aionemu.gameserver.model.templates.spawns.SpawnTemplate;
-import com.aionemu.gameserver.model.vortex.VortexLocation;
 import com.aionemu.gameserver.world.World;
 import com.aionemu.gameserver.world.knownlist.NpcKnownList;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class RiftManager {
 
@@ -43,15 +42,10 @@ public class RiftManager {
 
 	public void spawnRift(RiftLocation loc, boolean isWithGuards) {
 		RiftEnum rift = RiftEnum.getRift(loc.getId());
-		spawnRift(rift, null, loc, isWithGuards);
+		spawnRift(rift, loc, isWithGuards);
 	}
 
-	public void spawnVortex(VortexLocation loc) {
-		RiftEnum rift = RiftEnum.getVortex(loc.getDefendersRace());
-		spawnRift(rift, loc, null, false);
-	}
-
-	private void spawnRift(RiftEnum rift, VortexLocation vl, RiftLocation rl, boolean isWithGuards) {
+	private void spawnRift(RiftEnum rift, RiftLocation rl, boolean isWithGuards) {
 		SpawnTemplate masterTemplate = riftGroups.get(rift.getMaster());
 		SpawnTemplate slaveTemplate = riftGroups.get(rift.getSlave());
 
@@ -69,16 +63,9 @@ public class RiftManager {
 			Npc slave = spawnInstance(i, slaveTemplate, new RVController(null, rift));
 			Npc master = spawnInstance(i, masterTemplate, new RVController(slave, rift, isWithGuards));
 
-			if (rift.isVortex()) {
-				vl.setVortexController((RVController) master.getController());
-				spawned = vl.getSpawned().size();
-				vl.getSpawned().add(master);
-				vl.getSpawned().add(slave);
-			} else {
-				spawned = rl.getSpawned().size();
-				rl.addSpawned(master);
-				rl.addSpawned(slave);
-			}
+			spawned = rl.getSpawned().size();
+			rl.addSpawned(master);
+			rl.addSpawned(slave);
 		}
 
 		log.info("Rift opened: " + rift.name() + ", spawned " + spawned + " Npcs (guards=" + isWithGuards + ").");

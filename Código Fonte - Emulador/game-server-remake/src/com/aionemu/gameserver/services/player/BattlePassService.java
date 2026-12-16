@@ -70,6 +70,8 @@ import com.aionemu.gameserver.world.zone.ZoneInstance;
  *   <li>Strictly STANDARD-only pass available from Level 1: ZERO Premium/Deluxe tracks, ZERO level/pass purchases.</li>
  *   <li>Player state in DB is strictly isolated by {@code season_cycle = year * 100 + month} so seasons never mix.</li>
  * </ul>
+ *
+ * @author Lost Academy Group
  */
 public class BattlePassService {
 

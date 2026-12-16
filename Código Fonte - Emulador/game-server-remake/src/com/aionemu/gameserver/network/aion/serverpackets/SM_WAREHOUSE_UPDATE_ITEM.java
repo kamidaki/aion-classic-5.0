@@ -12,7 +12,7 @@ import com.aionemu.gameserver.services.item.ItemPacketService.ItemUpdateType;
  * S_CHANGE_WAREHOUSE_ITEM_DESC (0xAA). Classic 5.0: [D obj][C armazém][H tamanho][blob][D motivo][C 0], sem nameId (captura
  * aumentariventario 2026-09-19: kinah entre cubo e armazém, 46 bytes, motivos 0x05 e 0x06).
  *
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class SM_WAREHOUSE_UPDATE_ITEM extends AionServerPacket {
 

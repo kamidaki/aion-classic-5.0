@@ -6,6 +6,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 /**
  * Opcode 0x010B (267) - S_NPSHOP_GOODS_CHANGE.
  * Game.dll 0x1808C74C0: [D changeType] (1 = goods added, 2 = goods updated/removed).
+ *
+ * @author Lost Academy Group
  */
 public class SM_NPSHOP_GOODS_CHANGE extends AionServerPacket {
 

@@ -7,6 +7,8 @@ import com.aionemu.gameserver.utils.stats.CalculationType;
 /**
  * Applies a rate expressed in tenths of a percent. Classic title data stores
  * ratio attributes in this unit (for example, {@code speedratio 58} is 5.8%).
+ *
+ * @author Lost Academy Group
  */
 public class StatPermilleFunction extends StatFunction {
 

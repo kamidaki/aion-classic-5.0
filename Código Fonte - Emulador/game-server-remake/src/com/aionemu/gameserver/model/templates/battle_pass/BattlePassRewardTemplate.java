@@ -10,6 +10,8 @@ import javax.xml.bind.annotation.XmlType;
  * Standard-only Battle Pass tier reward (Levels 1..40).
  * No Premium/Unlock track exists; {@code item_id} (and optional {@code item_id2}) are delivered
  * exclusively upon reaching {@code level} through legitimate mission progression.
+ *
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "BattlePassRewardTemplate")

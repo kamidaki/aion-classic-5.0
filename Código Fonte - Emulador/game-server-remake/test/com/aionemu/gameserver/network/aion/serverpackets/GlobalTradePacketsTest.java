@@ -20,6 +20,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 /**
  * Global Auction House e Altar of Transcendence contra as capturas oficiais de 2026-09-11 (06_Sistemas_Novos_Global_Auction_House_5.0 e
  * 06_Sistemas_Novo_Global_Auction_House_and_Altar_of_Transcendences_5.0).
+ *
+ * @author Lost Academy Group
  */
 class GlobalTradePacketsTest {
 

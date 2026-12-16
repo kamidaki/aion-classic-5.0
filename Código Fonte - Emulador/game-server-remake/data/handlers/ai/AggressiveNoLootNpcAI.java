@@ -5,7 +5,7 @@ import com.aionemu.gameserver.ai.poll.AIQuestion;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 
 /**
- * @author Estrayl
+ * @author Lost Academy Group
  */
 @AIName("aggressive_no_loot")
 public class AggressiveNoLootNpcAI extends AggressiveNpcAI {

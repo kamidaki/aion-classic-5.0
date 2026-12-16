@@ -13,6 +13,8 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 
 /**
  * In-memory GM petition queue service supporting Classic 5.0 C_PETITION (0x0098) and S_PETITION_STATUS (0x00EF).
+ *
+ * @author Lost Academy Group
  */
 public class PetitionService {
 

@@ -12,7 +12,7 @@ import com.aionemu.gameserver.network.aion.iteminfo.ItemInfoBlob.ItemBlobType;
  * Classic 5.0 layout, measured on the official Stigma/Stigma2 captures (24 stones, all matching client_items): the 258 bytes are followed
  * directly by the 0x0B MANA_SOCKETS blob.
  *
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class StigmaInfoBlobEntry extends ItemBlobEntry {
 

@@ -6,6 +6,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 /**
  * Opcode 0x01B6 (438) - S_CHARACTER_CHANGE_RESULT (37 bytes).
  * Game.dll 0x1808CCE50 / helper 0x1808D3EF0: [Q p1][Q p2][D resultCode][C f1][Q p3][D p4][C f2][C f3][C f4][C f5].
+ *
+ * @author Lost Academy Group
  */
 public class SM_CHARACTER_CHANGE_RESULT extends AionServerPacket {
 

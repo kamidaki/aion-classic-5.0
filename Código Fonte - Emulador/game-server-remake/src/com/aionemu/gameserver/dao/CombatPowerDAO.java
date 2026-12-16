@@ -16,6 +16,8 @@ import com.aionemu.gameserver.model.Race;
 
 /**
  * Persistência e consulta do Combat Power (Combat Talent) de todos os jogadores (online e offline).
+ *
+ * @author Lost Academy Group
  */
 public final class CombatPowerDAO {
 

@@ -8,6 +8,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * @author Lost Academy Group
+ */
 @XmlRootElement(name = "alias_locations")
 @XmlAccessorType(XmlAccessType.FIELD)
 public class SkillAliasLocationData {

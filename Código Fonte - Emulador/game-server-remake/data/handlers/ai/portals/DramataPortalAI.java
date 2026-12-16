@@ -16,7 +16,7 @@ import com.aionemu.gameserver.world.WorldPosition;
 import ai.ActionItemNpcAI;
 
 /**
- * @author Estrayl
+ * @author Lost Academy Group
  */
 @AIName("dramata_portal")
 public class DramataPortalAI extends ActionItemNpcAI {

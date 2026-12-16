@@ -7,6 +7,8 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
  * Space of Oblivion (Map 320060000) - Aion Classic 5.0 instance handler.
+ *
+ * @author Lost Academy Group
  */
 @InstanceID(320060000)
 public class SpaceOfOblivionInstance extends AbstractClassic50Instance {

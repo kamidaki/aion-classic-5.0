@@ -6,6 +6,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 /**
  * Opcode 0x0127 (295) - SM_CUBE_TAB_EXPANSION_INFO (20 bytes)
  * Cube / bag expansion tabs initialization.
+ *
+ * @author Lost Academy Group
  */
 public class SM_CUBE_TAB_EXPANSION_INFO extends AionServerPacket {
     @Override

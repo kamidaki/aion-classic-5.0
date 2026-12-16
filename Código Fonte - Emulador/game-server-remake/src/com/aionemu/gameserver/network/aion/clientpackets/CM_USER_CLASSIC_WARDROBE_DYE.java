@@ -10,6 +10,8 @@ import com.aionemu.gameserver.services.player.PlayerWardrobeService;
 /**
  * Tingir uma entrada do Wardrobe, decodificado 0xF8 (cru 0x18A): [D entrada][D tinta]. Captura 14:56 (1 de 1): S 0x1C da tinta (motivo 0x82),
  * S 0x124 ação 3 com a cor nova e msg 1401565.
+ *
+ * @author Lost Academy Group
  */
 public class CM_USER_CLASSIC_WARDROBE_DYE extends AionClientPacket {
 

@@ -35,6 +35,8 @@ import com.aionemu.gameserver.world.zone.ZoneName;
  * <li>no NPC de recompensa: {@code select_success} (10002) → ação 1009 → página de recompensa → ação 8..23 → COMPLETE com var 0, e a
  * seguinte da cadeia vai de LOCKED para START no mesmo instante.</li>
  * </ul>
+ *
+ * @author Lost Academy Group
  */
 public abstract class CampaignQuestHandler extends AbstractQuestHandler {
 

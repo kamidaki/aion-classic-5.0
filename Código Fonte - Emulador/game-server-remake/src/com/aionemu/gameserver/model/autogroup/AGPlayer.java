@@ -5,7 +5,7 @@ import com.aionemu.gameserver.model.Race;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public record AGPlayer(int objectId, Race race, PlayerClass playerClass, String name) {
 

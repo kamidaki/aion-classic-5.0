@@ -3,7 +3,7 @@ package com.aionemu.gameserver.model.animations;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_ACTION_ANIMATION;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public enum ActionAnimation {
 

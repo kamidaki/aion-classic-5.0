@@ -8,7 +8,7 @@ import javax.xml.bind.annotation.XmlList;
 import com.aionemu.gameserver.model.templates.event.Buff.BuffMapType;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class BuffRestriction {
 

@@ -3,7 +3,7 @@ package com.aionemu.gameserver.model.base;
 import com.aionemu.gameserver.model.templates.base.BaseTemplate;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class BaseLocation {
 

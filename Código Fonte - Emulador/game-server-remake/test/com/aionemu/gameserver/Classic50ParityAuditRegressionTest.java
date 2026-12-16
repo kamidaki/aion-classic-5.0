@@ -89,6 +89,8 @@ import com.aionemu.gameserver.world.zone.ZoneName;
 
 /**
  * End-to-end regression suite for the AION Classic 5.0 GameForge Parity Audit (§3 through §14, 22 acceptance criteria).
+ *
+ * @author Lost Academy Group
  */
 class Classic50ParityAuditRegressionTest {
 

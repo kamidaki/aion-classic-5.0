@@ -19,7 +19,7 @@ import javax.xml.bind.annotation.XmlTransient;
  * mundo (S_WORLD_VARIABLE, 0x180) e a lista inteira de zonas (S_ZONE_STATE_LIST, 0x19D). Gerado da captura por
  * {@code 6 - Ferramentas/parsersXML/gera_50_camp_world_states.py}.
  *
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "camp_world_states")
 @XmlAccessorType(XmlAccessType.FIELD)

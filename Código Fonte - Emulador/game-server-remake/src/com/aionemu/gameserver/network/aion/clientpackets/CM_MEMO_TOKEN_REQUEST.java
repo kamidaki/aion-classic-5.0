@@ -10,6 +10,8 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_MEMO_TOKEN;
 /**
  * Pedido de token de escrita do bloco de notas (MemoPad) no Classic 5.0.
  * Opcode decodificado: 288 (0x0120), no fio 0x01D2 (0 bytes).
+ *
+ * @author Lost Academy Group
  */
 public class CM_MEMO_TOKEN_REQUEST extends AionClientPacket {
 

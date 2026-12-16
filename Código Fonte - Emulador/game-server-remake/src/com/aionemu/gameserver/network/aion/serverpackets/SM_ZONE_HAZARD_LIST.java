@@ -7,6 +7,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * Opcode 0x0170 (368) - SM_ZONE_HAZARD_LIST (2 bytes)
  * Official Classic 5.0 wire: writeH(hazardZonesCount).
  * Transmits count of active dynamic hazard / weather sectors for the current world map.
+ *
+ * @author Lost Academy Group
  */
 public class SM_ZONE_HAZARD_LIST extends AionServerPacket {
 

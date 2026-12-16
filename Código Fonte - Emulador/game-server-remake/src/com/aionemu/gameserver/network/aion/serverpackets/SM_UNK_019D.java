@@ -6,6 +6,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 /**
  * Opcode 0x019D (413) - SM_UNK_019D (460 bytes)
  * Canonical payload extracted from official Classic 5.0 PCAP (client feature flag strings).
+ *
+ * @author Lost Academy Group
  */
 public class SM_UNK_019D extends AionServerPacket {
     private static final byte[] BASELINE = new byte[] {

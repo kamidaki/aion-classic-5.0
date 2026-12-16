@@ -10,6 +10,8 @@ import com.aionemu.gameserver.questEngine.model.QuestStatus;
 
 /**
  * Steel Rake Quest 4217.
+ *
+ * @author Lost Academy Group
  */
 public class _4217TheImprisonedExecutor extends AbstractQuestHandler {
 

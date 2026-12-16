@@ -6,7 +6,11 @@ import com.aionemu.gameserver.network.aion.AionClientPacket;
 import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.services.CombatTalentRewardService;
 
-/** C 0x010F: claim one Combat Talent milestone, payload [H rewardId]. */
+/**
+ * C 0x010F: claim one Combat Talent milestone, payload [H rewardId].
+ *
+ * @author Lost Academy Group
+ */
 public class CM_COMBAT_TALENT_REWARD extends AionClientPacket {
 
 	private int rewardId;

@@ -14,7 +14,7 @@ import com.aionemu.gameserver.services.QuestService;
  * Title: Time for an Attack
  * Zone: Laphsaran
  * 
- * @author Aion Classic 5.0 Parser Pipeline
+ * @author Lost Academy Group
  */
 public class _20510TimeForAnAttack extends AbstractQuestHandler {
 

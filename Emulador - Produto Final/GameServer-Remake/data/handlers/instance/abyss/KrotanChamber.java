@@ -5,7 +5,7 @@ import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @InstanceID(300140000)
 public class KrotanChamber extends AbstractInnerUpperAbyssInstance {

@@ -21,6 +21,8 @@ import com.aionemu.gameserver.model.team.legion.LegionDonationProgress;
 /**
  * Produção de moedas da Legion: a lista do dia e os pontos de cada Legion ({@code legion_donation}), o progresso de cada personagem
  * ({@code player_legion_donation}) e as doações para as receitas de produção ({@code legion_craft}).
+ *
+ * @author Lost Academy Group
  */
 public final class LegionDonationDAO {
 

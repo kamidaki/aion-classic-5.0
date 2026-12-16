@@ -3,7 +3,7 @@ package com.aionemu.gameserver.model;
 import com.aionemu.gameserver.model.stats.container.StatEnum;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public enum SkillElement {
 	NONE(null),

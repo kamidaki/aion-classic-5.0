@@ -5,7 +5,7 @@ import com.aionemu.gameserver.model.team.common.events.AlwaysTrueTeamEvent;
 import com.aionemu.gameserver.model.team.common.events.PlayerLeavedEvent.LeaveReson;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class AllianceDisbandEvent extends AlwaysTrueTeamEvent {
 

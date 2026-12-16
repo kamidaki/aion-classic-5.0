@@ -3,6 +3,8 @@ package com.aionemu.gameserver.geoEngine.navigation.search;
 /**
  * Outcome of {@link PathSearch#find} and {@link PathSearch#findRoute}.
  * {@link #NODE_PATH}, {@link #DIRECT} and {@link #PARTIAL} give a route; every other value is a failure.
+ *
+ * @author Lost Academy Group
  */
 public enum SearchStatus {
 	/** A node path from the start node to the goal node. */

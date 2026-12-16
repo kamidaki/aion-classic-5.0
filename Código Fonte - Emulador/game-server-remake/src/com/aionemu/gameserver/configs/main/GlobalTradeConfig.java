@@ -4,6 +4,8 @@ import com.aionemu.commons.configuration.Property;
 
 /**
  * Global Auction House (Classic 5.0). Os padrões vêm das capturas oficiais de 2026-09-11; o que não foi medido está marcado.
+ *
+ * @author Lost Academy Group
  */
 public class GlobalTradeConfig {
 

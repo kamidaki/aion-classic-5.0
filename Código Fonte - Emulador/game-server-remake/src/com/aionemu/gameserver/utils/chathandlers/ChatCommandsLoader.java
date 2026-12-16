@@ -6,7 +6,7 @@ import java.lang.reflect.Modifier;
 import com.aionemu.commons.scripting.classlistener.ClassListener;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class ChatCommandsLoader implements ClassListener {
 

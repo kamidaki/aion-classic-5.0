@@ -5,7 +5,7 @@ package com.aionemu.gameserver.geoEngine.math;
  */
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public final class Vector3f implements Cloneable {
 

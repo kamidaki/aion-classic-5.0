@@ -7,6 +7,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * Opcode 0x009F (159) - S_CHANGE_NPC_STATUS (Game.dll 0x1808BB4B0).
  * Updates an NPC's status byte, target object ID, and parameter.
  * Wire (13 bytes): [D npcObjectId][C status][D targetObjectId][D param]
+ *
+ * @author Lost Academy Group
  */
 public class SM_CHANGE_NPC_STATUS extends AionServerPacket {
 

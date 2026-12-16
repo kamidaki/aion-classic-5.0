@@ -12,7 +12,7 @@ import com.aionemu.gameserver.skillengine.model.Effect;
 import com.aionemu.gameserver.skillengine.model.SkillTemplate;
 
 /**
- * @author Estrayl
+ * @author Lost Academy Group
  */
 @AIName("eternal_bastion_snare_turret")
 public class EternalBastionSnareTurretAI extends EternalBastionAggressiveNpcAI {

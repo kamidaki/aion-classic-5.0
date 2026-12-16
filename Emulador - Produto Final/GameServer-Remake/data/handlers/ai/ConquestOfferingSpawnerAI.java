@@ -13,7 +13,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 /**
  * this ai handles (re-)spawns of random npc with the title "conquest offering"
  * 
- * @author Yeats
+ * @author Lost Academy Group
  */
 @AIName("conquest_offering_spawner")
 public class ConquestOfferingSpawnerAI extends NpcAI {

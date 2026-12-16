@@ -46,6 +46,8 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
  * <p>
  * PENDENTE_DE_COMPROVACAO: quem define a atividade da Legion, o critério da missão de retorno, o limite diário de recompensas
  * (STR_MSG_GUILD_MISSION_DAILY_REWARD_MAX) e a condição de mundo do PvP (devapass_exclusion_world_01, sem definição no cliente).
+ *
+ * @author Lost Academy Group
  */
 public class LegionMissionService {
 

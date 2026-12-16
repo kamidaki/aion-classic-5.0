@@ -3,7 +3,7 @@ package com.aionemu.gameserver.geoEngine.math;
 import java.util.Random;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 final public class FastMath {
 

@@ -3,7 +3,7 @@ package com.aionemu.gameserver.model;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public interface Expirable {
 

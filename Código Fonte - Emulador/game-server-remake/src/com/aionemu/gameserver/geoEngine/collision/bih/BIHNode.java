@@ -15,6 +15,8 @@ import com.aionemu.gameserver.geoEngine.utils.TempVars;
 /**
  * Bounding Interval Hierarchy. Based on: Instant Ray Tracing: The Bounding Interval Hierarchy By Carsten Wächter and
  * Alexander Keller
+ *
+ * @author Lost Academy Group
  */
 public final class BIHNode {
 

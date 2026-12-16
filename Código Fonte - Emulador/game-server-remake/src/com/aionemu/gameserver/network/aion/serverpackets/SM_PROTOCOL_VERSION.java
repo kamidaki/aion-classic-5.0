@@ -6,6 +6,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 /**
  * Opcode 0x017F (383) - SM_PROTOCOL_VERSION (10 bytes)
  * Official Classic 5.0 handshake: writeD(token) + writeS(version).
+ *
+ * @author Lost Academy Group
  */
 public class SM_PROTOCOL_VERSION extends AionServerPacket {
     private final int token;

@@ -18,7 +18,7 @@ import com.aionemu.gameserver.world.World;
 import consolecommands.Clearusercoolt;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class RemoveCd extends AdminCommand {
 

@@ -14,6 +14,8 @@ import com.aionemu.gameserver.model.team.legion.LegionMissionProgress;
 
 /**
  * Missões da Legion ({@code legion_mission}, uma linha por dono e missão) e crescimento da Legion ({@code legion_growth}).
+ *
+ * @author Lost Academy Group
  */
 public final class LegionMissionDAO {
 

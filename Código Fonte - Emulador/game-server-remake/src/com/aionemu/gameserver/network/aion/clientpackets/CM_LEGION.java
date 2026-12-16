@@ -25,7 +25,7 @@ import com.aionemu.gameserver.utils.Util;
  * 1 de 1 cada).
  * As demais seguem o layout da 4.8 (PENDENTE_DE_COMPROVACAO).
  *
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CM_LEGION extends AionClientPacket {
 

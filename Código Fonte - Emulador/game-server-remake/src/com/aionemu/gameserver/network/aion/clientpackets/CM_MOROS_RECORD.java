@@ -12,6 +12,8 @@ import com.aionemu.gameserver.services.player.MorosService;
 /**
  * Gravação no Moreth, Chronicle of Time, decodificado 0x111 (cru 0x1E3): um por espaço preenchido da janela (18 espaços). Captura (1 de 1, 14 b):
  * um capacete, quantidade 1. Layout no {@link CM_ITEM_COUNT_LIST}.
+ *
+ * @author Lost Academy Group
  */
 public class CM_MOROS_RECORD extends CM_ITEM_COUNT_LIST {
 

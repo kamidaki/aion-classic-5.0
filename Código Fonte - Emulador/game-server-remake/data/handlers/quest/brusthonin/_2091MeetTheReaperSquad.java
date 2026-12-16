@@ -14,7 +14,7 @@ import com.aionemu.gameserver.services.QuestService;
  * Title: Meet the Reaper Squad
  * Zone: Brusthonin
  * 
- * @author Aion Classic 5.0 Parser Pipeline
+ * @author Lost Academy Group
  */
 public class _2091MeetTheReaperSquad extends AbstractQuestHandler {
 

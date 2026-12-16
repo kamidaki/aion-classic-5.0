@@ -3,7 +3,7 @@ package com.aionemu.gameserver.controllers;
 import com.aionemu.gameserver.model.gameobjects.StaticObject;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class StaticObjectController extends VisibleObjectController<StaticObject> {
 

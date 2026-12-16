@@ -16,7 +16,7 @@ import org.slf4j.LoggerFactory;
 import com.aionemu.gameserver.model.drop.NpcDrop;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "custom_drop")
 @XmlAccessorType(XmlAccessType.FIELD)

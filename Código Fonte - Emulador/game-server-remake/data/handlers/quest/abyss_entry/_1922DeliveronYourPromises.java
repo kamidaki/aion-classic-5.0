@@ -15,7 +15,7 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 import com.aionemu.gameserver.world.WorldMapType;
 
 /**
- * @author Hellboy, aion4Free, Gigi, Rolandas, vlog
+ * @author Lost Academy Group
  */
 public class _1922DeliveronYourPromises extends AbstractQuestHandler {
 

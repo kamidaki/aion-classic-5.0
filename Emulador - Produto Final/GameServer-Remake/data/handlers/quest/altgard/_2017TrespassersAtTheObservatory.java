@@ -14,7 +14,7 @@ import com.aionemu.gameserver.services.QuestService;
  * Title: Trespassers at the Observatory
  * Zone: Altgard
  * 
- * @author Aion Classic 5.0 Parser Pipeline
+ * @author Lost Academy Group
  */
 public class _2017TrespassersAtTheObservatory extends AbstractQuestHandler {
 

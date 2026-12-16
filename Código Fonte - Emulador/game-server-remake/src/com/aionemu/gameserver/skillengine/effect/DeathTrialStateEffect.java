@@ -23,6 +23,8 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
  * (RB_SoulRemnant_G1_Heal, cura de 100%), que é o "volta ao estado original" da descrição.
  * <p>
  * client_skills 5.0: DeathTrialState, reserved2 = % do HP máximo por tick (7), reserved3 = intervalo (1000), reserved6 = skill do fim.
+ *
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "DeathTrialStateEffect")

@@ -11,7 +11,7 @@ import javax.xml.bind.annotation.XmlType;
 import com.aionemu.gameserver.model.siege.AssaulterType;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "AssaulterTemplate")

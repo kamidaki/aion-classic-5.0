@@ -21,6 +21,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  *   <li>+0x12 Q startEpochSec</li>
  *   <li>+0x1A Q endEpochSec</li>
  * </ul>
+ *
+ * @author Lost Academy Group
  */
 public class SM_LOGIN_EVENT_INFO extends AionServerPacket {
 

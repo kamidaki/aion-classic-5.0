@@ -3,7 +3,7 @@ package com.aionemu.gameserver.utils.collections;
 import java.util.ArrayList;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @SuppressWarnings("serial")
 public abstract class ListPart<Type> extends ArrayList<Type> {

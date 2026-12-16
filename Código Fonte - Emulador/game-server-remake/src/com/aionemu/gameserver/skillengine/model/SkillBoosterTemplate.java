@@ -9,6 +9,8 @@ import javax.xml.bind.annotation.XmlType;
 /**
  * Official Classic 5.0 skill booster rule from client_skill_booster.xml
  * (Soul Reaper PhyAttack <-> MagicalSkillBoost hybrid scaling).
+ *
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "SkillBoosterTemplate")

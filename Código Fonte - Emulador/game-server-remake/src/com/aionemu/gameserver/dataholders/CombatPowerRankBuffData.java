@@ -12,6 +12,8 @@ import com.aionemu.gameserver.model.templates.ranking.CombatPowerRankBuff;
 
 /**
  * Buffs do ranking de Combat Talent (ranking/combat_power_rank_buff.xml, gerado do system/client_combat_power_rank_buff.xml).
+ *
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "combat_power_rank_buffs")
 @XmlAccessorType(XmlAccessType.FIELD)

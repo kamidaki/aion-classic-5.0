@@ -14,6 +14,8 @@ import java.util.function.LongSupplier;
  * slot, and every attacker gets a slot.
  *
  * <p>The sector of a direction index is derived from the boundaries: direction 8, 23, ..., 113 start a new sector of 15 indices.
+ *
+ * @author Lost Academy Group
  */
 public final class AttackSlots {
 

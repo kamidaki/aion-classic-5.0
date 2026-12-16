@@ -6,6 +6,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 /**
  * Opcode 0x01A8 (424) - SM_AVATAR_PRESENCE_SYNC (6 bytes)
  * Secondary avatar presence sync.
+ *
+ * @author Lost Academy Group
  */
 public class SM_AVATAR_PRESENCE_SYNC extends AionServerPacket {
     private final int objectId;

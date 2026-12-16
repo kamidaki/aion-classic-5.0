@@ -15,6 +15,8 @@ import com.aionemu.gameserver.skillengine.SkillEngine;
  * 5.0 oficial (Tiamaranta.pcapng e 08_Spawns_Mapas/Tiamaranta_Mesa): não persegue nem ataca. Quando o jogador encosta, tudo no mesmo instante:
  * S_NPC_CHANGED_TARGET para si mesma, S_USE_SKILL em si mesma (21420 nível 4 / 21421 nível 2, área de 6 m), S_SKILL_SUCCEDED e S_REMOVE_OBJECT
  * com animação 1. A skill vem da lista de skills do NPC (npc_skills); o respawn é o do spawn.
+ *
+ * @author Lost Academy Group
  */
 @AIName("ldf4b_mine")
 public class LDF4bMineAI extends TouchTriggerNpcAI {

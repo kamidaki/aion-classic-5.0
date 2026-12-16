@@ -10,6 +10,8 @@ import com.aionemu.gameserver.services.item.ItemSkillService;
 /**
  * Decodificado 0x130 (cru 0x1C2), escolha depois do Reassign: [D item][D skill]. 0 mantém a skill atual (2 de 4 nas capturas); a skill
  * sorteada no S 0x193 troca (2 de 4).
+ *
+ * @author Lost Academy Group
  */
 public class CM_ITEM_SKILL_REASSIGN_SELECT extends AionClientPacket {
 

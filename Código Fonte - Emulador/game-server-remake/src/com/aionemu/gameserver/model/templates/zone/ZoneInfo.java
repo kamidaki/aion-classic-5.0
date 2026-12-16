@@ -3,7 +3,7 @@ package com.aionemu.gameserver.model.templates.zone;
 import com.aionemu.gameserver.model.geometry.Area;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class ZoneInfo {
 

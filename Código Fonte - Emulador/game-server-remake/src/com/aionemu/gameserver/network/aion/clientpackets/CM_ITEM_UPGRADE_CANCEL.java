@@ -13,6 +13,8 @@ import com.aionemu.gameserver.services.item.ItemUpgradeService;
  * Capturas: em Outros/outros_2026-09-21_14-43-57 (2 de 2) chega durante o Ascend da receita 1071 com o itemId de origem 123001182, e o oficial
  * interrompe com S 0x1AD [D 0][C 2][D 0], sem mensagem e sem gastar nada. Em Outros/outros_2026-09-21_06-10-28 (2 de 2) chega sem Ascend em
  * andamento, e o oficial não responde.
+ *
+ * @author Lost Academy Group
  */
 public class CM_ITEM_UPGRADE_CANCEL extends AionClientPacket {
 

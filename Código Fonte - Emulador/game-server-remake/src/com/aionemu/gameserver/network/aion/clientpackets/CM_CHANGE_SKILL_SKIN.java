@@ -10,6 +10,8 @@ import com.aionemu.gameserver.services.SkillSkinService;
 /**
  * Opcode wire 0x03DD (nat 0x014D) - C_CHANGE_SKILL_SKIN (Game.dll 0x18078F440).
  * Payload: [H skillId][H skinId] (4 bytes).
+ *
+ * @author Lost Academy Group
  */
 public class CM_CHANGE_SKILL_SKIN extends AionClientPacket {
 

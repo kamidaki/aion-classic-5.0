@@ -14,6 +14,8 @@ import com.aionemu.gameserver.model.templates.item.ItemComposeRecipe;
 /**
  * items/global_trade.xml e items/item_compose.xml (gerados por parse_global_trade_50.py e parse_item_compose_50.py) contra os itens das
  * capturas de 2026-09-11.
+ *
+ * @author Lost Academy Group
  */
 class GlobalTradeAndComposeDataTest {
 

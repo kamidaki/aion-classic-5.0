@@ -10,6 +10,9 @@ import com.aionemu.gameserver.model.siege.SiegeRace;
 import com.aionemu.gameserver.services.SiegeService;
 import com.aionemu.gameserver.services.event.EventService;
 
+/**
+ * @author Lost Academy Group
+ */
 public class DespawnableNode extends Node {
 
 	public DespawnableType type = DespawnableType.NONE;

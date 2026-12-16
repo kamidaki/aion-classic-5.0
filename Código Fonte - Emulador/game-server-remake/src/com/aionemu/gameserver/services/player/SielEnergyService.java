@@ -10,6 +10,9 @@ import com.aionemu.gameserver.network.aion.serverpackets.S_GAMEPASS_INFO;
 import com.aionemu.gameserver.network.aion.serverpackets.S_GAMEPASS_OTHER_UPDATED;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 
+/**
+ * @author Lost Academy Group
+ */
 public class SielEnergyService {
 
 	public void onLogout(Player player) {

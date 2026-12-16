@@ -2,6 +2,8 @@ package com.aionemu.gameserver.web;
 
 /**
  * Contém o HTML/CSS/JavaScript responsivo e moderno embutido para o Black Cloud Marketplace e Aion Today.
+ *
+ * @author Lost Academy Group
  */
 public class EmbeddedWebPages {
 

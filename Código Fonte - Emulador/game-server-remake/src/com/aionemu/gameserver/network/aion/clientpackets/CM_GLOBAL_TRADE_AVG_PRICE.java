@@ -10,6 +10,8 @@ import com.aionemu.gameserver.services.globaltrade.GlobalTradeService;
 
 /**
  * C_GLOBAL_TRADE_AVG_PRICE, decodificado 0x103 (cru 0x1F1): [D objeto][D moeda], ao pôr um item na aba de registro (2 de 2 na captura).
+ *
+ * @author Lost Academy Group
  */
 public class CM_GLOBAL_TRADE_AVG_PRICE extends AionClientPacket {
 

@@ -10,7 +10,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.GeneralNpcAI;
 
 /**
- * @author Yeats
+ * @author Lost Academy Group
  */
 @AIName("idsweep_healtower")
 public class IDSweep_HealTower extends GeneralNpcAI {

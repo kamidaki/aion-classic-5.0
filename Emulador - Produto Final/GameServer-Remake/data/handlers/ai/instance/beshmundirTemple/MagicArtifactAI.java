@@ -9,7 +9,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.AggressiveNpcAI;
 
 /**
- * @author Luzien
+ * @author Lost Academy Group
  */
 @AIName("magicartifact")
 public class MagicArtifactAI extends AggressiveNpcAI {

@@ -9,7 +9,7 @@ import com.aionemu.gameserver.world.zone.ZoneName;
 import com.aionemu.gameserver.world.zone.handler.ZoneNameAnnotation;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @ZoneNameAnnotation(value = "LC1_PVP_SUB_C_110010000 DC1_PVP_ZONE_120010000")
 public class PvPAreaZone extends PvPZone {

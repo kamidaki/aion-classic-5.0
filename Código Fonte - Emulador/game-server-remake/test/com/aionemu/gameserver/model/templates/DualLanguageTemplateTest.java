@@ -24,6 +24,8 @@ import com.aionemu.gameserver.skillengine.model.SkillTemplate;
 /**
  * Functional validation test for dual-language entity templates (PT-BR and EN).
  * Ensures getName() returns name_pt and getNameEn() returns name_en.
+ *
+ * @author Lost Academy Group
  */
 class DualLanguageTemplateTest {
 

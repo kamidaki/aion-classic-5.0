@@ -5,7 +5,7 @@ import javax.xml.bind.annotation.XmlEnum;
 import com.aionemu.gameserver.model.Race;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlEnum
 public enum ItemActivationTarget {

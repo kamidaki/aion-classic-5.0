@@ -10,7 +10,7 @@ import com.aionemu.gameserver.questEngine.model.QuestStatus;
 import com.aionemu.gameserver.services.QuestService;
 
 /**
- * @author Nanou
+ * @author Lost Academy Group
  */
 public class _3935ShoulderTheBurden extends AbstractQuestHandler {
 

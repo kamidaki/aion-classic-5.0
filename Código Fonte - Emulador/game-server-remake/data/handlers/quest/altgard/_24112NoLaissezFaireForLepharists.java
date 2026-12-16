@@ -11,6 +11,7 @@ import com.aionemu.gameserver.questEngine.model.QuestStatus;
 
 /**
  * @Author Majka
+ * @author Lost Academy Group
  */
 public class _24112NoLaissezFaireForLepharists extends AbstractQuestHandler {
 

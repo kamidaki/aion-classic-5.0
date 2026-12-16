@@ -16,6 +16,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 
 /**
  * Black Cloud Mail contra a captura oficial 06_Sistemas_Novos_Black_Cloud_Mail_5.0_2026-09-14 (S 0x10C e S 0x10D).
+ *
+ * @author Lost Academy Group
  */
 class NpshopGoodsTest {
 

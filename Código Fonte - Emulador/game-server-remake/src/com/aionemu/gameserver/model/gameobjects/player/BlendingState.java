@@ -9,7 +9,7 @@ import com.aionemu.gameserver.skillengine.effect.BlendingResolver;
 /**
  * Estado das 3 notas de Blending mantido pelo jogador Luminess.
  *
- * @author Antigravity
+ * @author Lost Academy Group
  */
 public class BlendingState {
 

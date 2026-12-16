@@ -7,6 +7,9 @@ import com.aionemu.gameserver.network.aion.AionClientPacket;
 import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.services.shop.AionLookShopService;
 
+/**
+ * @author Lost Academy Group
+ */
 public class CM_AIONLOOK_SHOP_REQUEST extends AionClientPacket {
 
 	private int langCode = -1;

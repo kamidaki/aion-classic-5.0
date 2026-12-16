@@ -9,6 +9,9 @@ import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
 import com.aionemu.gameserver.services.QuestService;
 
+/**
+ * @author Lost Academy Group
+ */
 public class _80001FestiveDaevasDay extends AbstractQuestHandler {
 
 	public _80001FestiveDaevasDay() {

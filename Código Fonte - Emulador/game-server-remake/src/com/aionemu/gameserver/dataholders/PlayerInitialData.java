@@ -10,7 +10,7 @@ import com.aionemu.gameserver.model.Race;
 import com.aionemu.gameserver.model.templates.item.ItemTemplate;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "player_initial_data")
 @XmlAccessorType(XmlAccessType.FIELD)

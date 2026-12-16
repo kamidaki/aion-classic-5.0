@@ -7,7 +7,7 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 /**
  * SM_CHAT_ACCUSE (Opcode 0x0121 / 289 dec).
  *
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class SM_CHAT_ACCUSE extends AionServerPacket {
 

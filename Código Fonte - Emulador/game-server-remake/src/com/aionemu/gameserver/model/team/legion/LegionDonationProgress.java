@@ -8,6 +8,8 @@ import java.time.LocalDate;
  * Capturas oficiais: S 0x158 [D produções hoje][D dias seguidos] (Kodra 1..10 com 1 no primeiro dia; o Chinike tinha 1 dia em 13/09 e voltou a 0
  * em 16/09 depois de ficar 3 dias sem produzir), S 0x156 [D pontos hoje][D pontos total] (a produção para craft também soma), S 0x165 [D moedas].
  * O texto do cliente confirma: a sequência só avança com ao menos uma produção no dia (STR_DLG_GUILD_DONATION_MY_TIP).
+ *
+ * @author Lost Academy Group
  */
 public class LegionDonationProgress {
 

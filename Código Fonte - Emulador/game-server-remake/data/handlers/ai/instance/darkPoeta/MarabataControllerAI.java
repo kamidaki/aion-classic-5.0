@@ -8,7 +8,7 @@ import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 
 /**
- * @author xTz
+ * @author Lost Academy Group
  */
 @AIName("marabata_controller")
 public class MarabataControllerAI extends NpcAI {

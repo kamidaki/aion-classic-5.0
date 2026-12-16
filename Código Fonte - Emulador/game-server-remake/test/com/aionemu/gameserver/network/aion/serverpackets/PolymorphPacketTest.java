@@ -16,6 +16,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 /**
  * S_POLYMORPH (0x3A) contra as capturas oficiais: candy de panda marinho, candy invisivel e fim da transformacao (outros2, 2026-09-22 10:23)
  * e o cubo do tutorial num NPC (subida 1-60, 2026-08-28).
+ *
+ * @author Lost Academy Group
  */
 class PolymorphPacketTest {
 

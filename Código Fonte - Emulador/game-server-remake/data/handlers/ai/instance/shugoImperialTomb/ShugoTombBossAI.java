@@ -20,7 +20,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 
 /**
- * @author Estrayl
+ * @author Lost Academy Group
  */
 @AIName("shugo_tomb_boss")
 public class ShugoTombBossAI extends ShugoTombAttackerAI {

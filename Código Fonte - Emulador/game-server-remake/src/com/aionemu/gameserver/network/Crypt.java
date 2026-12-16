@@ -9,7 +9,7 @@ import com.aionemu.commons.utils.Rnd;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_VERSION_CHECK;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class Crypt {
 

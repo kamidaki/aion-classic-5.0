@@ -19,6 +19,8 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_RANK_LIST.RankingEnt
 /**
  * Testes dos pacotes de Ranking 5.0 (SM_RANK_LIST, SM_RANK_INFO, SM_RANKING_BADGE)
  * contra os bytes exatos capturados nos tráfegos oficiais (CombatTalent e aumentariventario).
+ *
+ * @author Lost Academy Group
  */
 class RankingPacketsTest {
 

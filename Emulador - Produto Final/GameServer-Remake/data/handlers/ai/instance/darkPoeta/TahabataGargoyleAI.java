@@ -7,7 +7,7 @@ import com.aionemu.gameserver.skillengine.model.SkillTemplate;
 import ai.AggressiveNpcAI;
 
 /**
- * @author Estrayl
+ * @author Lost Academy Group
  */
 @AIName("tahabata_gargoyle")
 public class TahabataGargoyleAI extends AggressiveNpcAI {

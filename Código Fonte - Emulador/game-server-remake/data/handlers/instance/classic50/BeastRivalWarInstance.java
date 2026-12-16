@@ -6,6 +6,8 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
  * Beast Rival War (IDEvent_04) - Classic 5.0 6-player timed event arena.
+ *
+ * @author Lost Academy Group
  */
 @InstanceID(300900000)
 public class BeastRivalWarInstance extends AbstractClassic50Instance {

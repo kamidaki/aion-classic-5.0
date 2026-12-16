@@ -15,7 +15,7 @@ import com.aionemu.gameserver.skillengine.model.Effect;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 
 /**
- * @author Luzien, Estrayl
+ * @author Lost Academy Group
  */
 @AIName("dredgion_commander")
 public class DredgionCommanderAI extends SiegeNpcAI {

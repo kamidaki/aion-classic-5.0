@@ -16,6 +16,8 @@ import com.aionemu.gameserver.services.QuestService;
  * Quest ID: 2010
  * Title: Ascend
  * Zone: Sub-Class Selection (Asmodians)
+ *
+ * @author Lost Academy Group
  */
 public class _2010Ascend extends AbstractQuestHandler {
 

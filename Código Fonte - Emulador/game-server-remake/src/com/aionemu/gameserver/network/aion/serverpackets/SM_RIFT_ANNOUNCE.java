@@ -7,7 +7,7 @@ import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.AionServerPacket;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class SM_RIFT_ANNOUNCE extends AionServerPacket {
 
@@ -85,10 +85,8 @@ public class SM_RIFT_ANNOUNCE extends AionServerPacket {
 	}
 
 	private void writeRiftType() {
-		// 1 vortex, 2, concert hall, 3 pangaea, 4 chaos rift, 5 infiltration rift
-		if (rift.isVortex()) {
-			writeC(1);
-		} else if (rift.isVolatile()) {
+		// 2 concert hall, 3 pangaea, 4 chaos rift, 5 infiltration rift
+		if (rift.isVolatile()) {
 			writeC(4);
 		} else if (rift.isInvasion()) {
 			writeC(5);

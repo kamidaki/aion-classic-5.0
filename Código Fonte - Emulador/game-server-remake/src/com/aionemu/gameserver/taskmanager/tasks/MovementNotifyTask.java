@@ -8,7 +8,7 @@ import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.taskmanager.AbstractFIFOPeriodicTaskManager;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class MovementNotifyTask extends AbstractFIFOPeriodicTaskManager<Creature> {
 

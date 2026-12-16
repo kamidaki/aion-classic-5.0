@@ -8,6 +8,8 @@ import com.aionemu.gameserver.network.aion.AionConnection.State;
 /**
  * Wire 0x00E4 (native 0x0006) - C_CHECK_LEVEL_DATA_VERSION (Game.dll 0x18015D7DE).
  * Client level-data integrity/version report sent during world initialization.
+ *
+ * @author Lost Academy Group
  */
 public class CM_CHECK_LEVEL_DATA_VERSION extends AionClientPacket {
 

@@ -10,7 +10,7 @@ import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.utils.PositionUtil;
 
 /**
- * @author Cheatkiller
+ * @author Lost Academy Group
  */
 @AIName("slowedtime")
 public class SlowTimeAI extends NpcAI {

@@ -10,7 +10,7 @@ import ai.OneDmgNoActionAI;
 /**
  * recieve only 1 dmg with each attack(handled by super) Aggro the whole room on attack
  * 
- * @author Luzien
+ * @author Lost Academy Group
  */
 @AIName("surkana")
 public class SurkanaAI extends OneDmgNoActionAI {

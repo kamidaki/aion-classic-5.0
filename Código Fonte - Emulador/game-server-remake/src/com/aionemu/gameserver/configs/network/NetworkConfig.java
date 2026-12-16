@@ -4,6 +4,9 @@ import java.net.InetSocketAddress;
 
 import com.aionemu.commons.configuration.Property;
 
+/**
+ * @author Lost Academy Group
+ */
 public class NetworkConfig {
 
 	/**

@@ -16,7 +16,7 @@ import com.aionemu.gameserver.services.event.EventService;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class _80033EventAvertingTheGaze extends AbstractQuestHandler {
 

@@ -6,7 +6,7 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @Retention(RetentionPolicy.RUNTIME)
 @Target(ElementType.TYPE)

@@ -6,6 +6,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 /**
  * S 0x154, resposta ao aceite (C_GUILD 0x11) ou à recusa (0x12) de um candidato: [D personagem][C 1 aceito, 2 recusado] (Nova Pasta 2026-09-29
  * 16:49, 2 de 2).
+ *
+ * @author Lost Academy Group
  */
 public class SM_LEGION_APPLICANT_RESULT extends AionServerPacket {
 

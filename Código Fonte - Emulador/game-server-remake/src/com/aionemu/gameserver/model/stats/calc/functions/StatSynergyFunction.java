@@ -7,6 +7,8 @@ import com.aionemu.gameserver.utils.stats.CalculationType;
 
 /**
  * Adds a stat bonus derived from the current value of another stat.
+ *
+ * @author Lost Academy Group
  */
 public class StatSynergyFunction extends StatFunction {
 

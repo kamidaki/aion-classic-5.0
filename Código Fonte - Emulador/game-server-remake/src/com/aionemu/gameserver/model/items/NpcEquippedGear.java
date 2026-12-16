@@ -12,7 +12,7 @@ import com.aionemu.gameserver.dataholders.loadingutils.adapters.NpcEquippedGearA
 import com.aionemu.gameserver.model.templates.item.ItemTemplate;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlJavaTypeAdapter(NpcEquippedGearAdapter.class)
 public class NpcEquippedGear implements Iterable<Entry<ItemSlot, ItemTemplate>> {

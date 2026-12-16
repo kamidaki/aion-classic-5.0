@@ -3,7 +3,7 @@ package com.aionemu.gameserver.model.stats.calc;
 import com.aionemu.gameserver.model.stats.calc.functions.IStatFunction;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public interface StatCondition {
 

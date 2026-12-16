@@ -14,7 +14,7 @@ import com.aionemu.gameserver.services.QuestService;
  * Name: Search for the Chainblades
  * Zone: Telos
  * 
- * @author Aion Classic 5.0 Team
+ * @author Lost Academy Group
  */
 public class _10100SearchForTheChainblades extends AbstractQuestHandler {
 

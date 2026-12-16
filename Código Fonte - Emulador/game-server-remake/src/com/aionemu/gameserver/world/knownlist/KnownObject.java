@@ -4,6 +4,9 @@ import java.util.Objects;
 
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 
+/**
+ * @author Lost Academy Group
+ */
 public class KnownObject {
 
 	private final VisibleObject object;

@@ -8,7 +8,7 @@ import com.aionemu.gameserver.model.team.group.PlayerGroupService;
 import com.aionemu.gameserver.taskmanager.AbstractFIFOPeriodicTaskManager;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public final class TeamMoveUpdater extends AbstractFIFOPeriodicTaskManager<Player> {
 

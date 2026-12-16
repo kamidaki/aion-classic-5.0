@@ -12,7 +12,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 import com.aionemu.gameserver.model.templates.flyring.FlyRingTemplate;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "fly_rings")
 @XmlAccessorType(XmlAccessType.FIELD)

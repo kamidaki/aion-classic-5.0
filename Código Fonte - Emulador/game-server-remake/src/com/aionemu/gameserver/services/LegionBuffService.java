@@ -38,6 +38,8 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
  * Classic 5.0 Legion Buff Tree service (S 0x015E..0x0162, C 0x019C/0x019D/0x019F).
  * Driven by canonical {@link LegionBuffData} (PC/client_guild_buff.xml & guild/client_guild_buff_config.xml),
  * persisted in MySQL/SQLite HA via {@link LegionBuffDAO}, and applying real {@link StatOwner} modifiers.
+ *
+ * @author Lost Academy Group
  */
 public class LegionBuffService {
 

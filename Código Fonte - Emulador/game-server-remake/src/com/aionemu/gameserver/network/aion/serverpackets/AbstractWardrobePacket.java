@@ -6,6 +6,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 /**
  * Cabeçalho e entrada comuns aos pacotes do Wardrobe 5.0 (0x122, 0x123 e 0x124). O 0x122 é o cabeçalho seguido das entradas; o 0x124 é a ação
  * seguida de uma entrada, no mesmo formato.
+ *
+ * @author Lost Academy Group
  */
 public abstract class AbstractWardrobePacket extends AionServerPacket {
 

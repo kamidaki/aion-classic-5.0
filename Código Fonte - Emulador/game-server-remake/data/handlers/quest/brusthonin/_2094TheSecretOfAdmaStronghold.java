@@ -14,7 +14,7 @@ import com.aionemu.gameserver.services.QuestService;
  * Title: The Secret of Adma Stronghold
  * Zone: Brusthonin
  * 
- * @author Aion Classic 5.0 Parser Pipeline
+ * @author Lost Academy Group
  */
 public class _2094TheSecretOfAdmaStronghold extends AbstractQuestHandler {
 

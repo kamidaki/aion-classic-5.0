@@ -12,12 +12,10 @@ import com.aionemu.gameserver.model.templates.event.EventTemplate;
 import com.aionemu.gameserver.model.templates.spawns.basespawns.BaseSpawnTemplate;
 import com.aionemu.gameserver.model.templates.spawns.riftspawns.RiftSpawnTemplate;
 import com.aionemu.gameserver.model.templates.spawns.siegespawns.SiegeSpawnTemplate;
-import com.aionemu.gameserver.model.templates.spawns.vortexspawns.VortexSpawnTemplate;
-import com.aionemu.gameserver.model.vortex.VortexStateType;
 import com.aionemu.gameserver.spawnengine.SpawnHandlerType;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class SpawnGroup {
 
@@ -64,16 +62,6 @@ public class SpawnGroup {
 		for (SpawnSpotTemplate template : spawn.getSpawnSpotTemplates()) {
 			RiftSpawnTemplate spawnTemplate = new RiftSpawnTemplate(this, template);
 			spawnTemplate.setId(id);
-			spots.add(spawnTemplate);
-		}
-	}
-
-	public SpawnGroup(int worldId, Spawn spawn, int id, VortexStateType type) {
-		this(worldId, spawn, new ArrayList<>(spawn.getSpawnSpotTemplates().size()));
-		for (SpawnSpotTemplate template : spawn.getSpawnSpotTemplates()) {
-			VortexSpawnTemplate spawnTemplate = new VortexSpawnTemplate(this, template);
-			spawnTemplate.setId(id);
-			spawnTemplate.setStateType(type);
 			spots.add(spawnTemplate);
 		}
 	}

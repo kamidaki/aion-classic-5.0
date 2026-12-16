@@ -15,6 +15,8 @@ import com.aionemu.gameserver.model.templates.item.OptionClearTemplate;
 
 /**
  * Manastone and godstone removal rules of the Classic 5.0 option clear window, by socketed stone item id.
+ *
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "option_clears")
 @XmlAccessorType(XmlAccessType.FIELD)

@@ -6,7 +6,7 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 import com.aionemu.gameserver.services.abyss.AbyssRankingCache;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class SM_LEGION_EDIT extends AionServerPacket {
 

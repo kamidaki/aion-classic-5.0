@@ -6,6 +6,9 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import org.quartz.CronExpression;
 
+/**
+ * @author Lost Academy Group
+ */
 public class CronExpressions {
 
 	private static final Map<String, CronExpression> cronExpressions = new ConcurrentHashMap<>();

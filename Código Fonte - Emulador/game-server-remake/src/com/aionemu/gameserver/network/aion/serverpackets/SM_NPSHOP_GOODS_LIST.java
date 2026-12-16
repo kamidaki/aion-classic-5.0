@@ -14,6 +14,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * [D 0][D 0x7FFF][D 2][D 0][D 0x50]}. Os campos sem nome vieram iguais nas 4 mercadorias e são escritos como na captura. O Q de reembolso
  * é a coluna "tempo restante de reembolso" do mailbox_dialog; o oficial manda {@code 0 - agora} (negativo) para mercadoria sem
  * reembolso, que é o único caso do emulador.
+ *
+ * @author Lost Academy Group
  */
 public class SM_NPSHOP_GOODS_LIST extends AionServerPacket {
 

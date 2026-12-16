@@ -17,7 +17,7 @@ import ai.SummonerAI;
  * TODO: Aether Concentrators - currently not necessary since they are nearly impossible to use and need
  * about 100 player to be activated by default.
  * 
- * @author Estrayl
+ * @author Lost Academy Group
  */
 @AIName("enraged_agent")
 public class EnragedAgent extends SummonerAI {

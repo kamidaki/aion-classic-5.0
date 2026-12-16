@@ -18,6 +18,8 @@ import com.aionemu.gameserver.services.LegionBuffService.UserLegionBuff;
 
 /**
  * MySQL + SQLite HA persistence for Classic 5.0 Legion Buff Trees and active player Legion buffs.
+ *
+ * @author Lost Academy Group
  */
 public final class LegionBuffDAO {
 

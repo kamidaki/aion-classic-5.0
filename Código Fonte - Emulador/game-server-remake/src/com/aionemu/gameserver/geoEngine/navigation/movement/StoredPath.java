@@ -3,6 +3,8 @@ package com.aionemu.gameserver.geoEngine.navigation.movement;
 /**
  * The path an NPC stores between calls: the waypoints, the index of the waypoint being walked to, and the end point. The walk step changes the index in place. The end point is kept
  * apart from the waypoints.
+ *
+ * @author Lost Academy Group
  */
 public final class StoredPath {
 

@@ -24,7 +24,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.GeneralNpcAI;
 
 /**
- * @author Estrayl
+ * @author Lost Academy Group
  */
 @AIName("captured_drakan_scientist")
 public class CapturedDrakanScientistAI extends GeneralNpcAI {

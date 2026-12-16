@@ -3,7 +3,7 @@ package com.aionemu.gameserver.dataholders.loadingutils.adapters;
 import javax.xml.bind.annotation.adapters.XmlAdapter;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class SpaceSeparatedBytesAdapter extends XmlAdapter<String, byte[]> {
 

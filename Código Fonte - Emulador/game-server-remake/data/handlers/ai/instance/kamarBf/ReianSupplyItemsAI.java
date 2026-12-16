@@ -6,7 +6,7 @@ import com.aionemu.gameserver.model.gameobjects.Npc;
 import ai.ChestAI;
 
 /**
- * @author Cheatkiller
+ * @author Lost Academy Group
  */
 @AIName("reiansupplyitems")
 public class ReianSupplyItemsAI extends ChestAI {

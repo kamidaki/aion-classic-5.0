@@ -4,6 +4,9 @@ import com.aionemu.gameserver.model.account.SielEnergyType;
 import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.AionServerPacket;
 
+/**
+ * @author Lost Academy Group
+ */
 public class S_GAMEPASS_OTHER_UPDATED extends AionServerPacket {
 
 	private final int playerId;

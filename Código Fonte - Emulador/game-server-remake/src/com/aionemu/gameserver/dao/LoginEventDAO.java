@@ -16,6 +16,8 @@ import com.aionemu.commons.database.DatabaseFactory;
 
 /**
  * MySQL + SQLite HA persistence for Classic 5.0 Login Reward Event (Attendance) progress.
+ *
+ * @author Lost Academy Group
  */
 public final class LoginEventDAO {
 

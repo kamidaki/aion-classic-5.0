@@ -10,6 +10,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * <p>
  * Ação em andamento: estado 1 e o progresso (35 b, 153 nas capturas). Ação concluída: estado 2 e o progresso, seguida da missão com estado 1 e
  * as ações concluídas (68 b; Lost Academy 22/09: 1 e depois 3, quando veio a recompensa do estágio).
+ *
+ * @author Lost Academy Group
  */
 public class SM_LEGION_MISSION_UPDATE extends AionServerPacket {
 

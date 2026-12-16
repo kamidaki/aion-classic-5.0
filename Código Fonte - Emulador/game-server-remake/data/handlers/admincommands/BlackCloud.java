@@ -19,6 +19,8 @@ import com.aionemu.gameserver.world.World;
 /**
  * Entrega mercadorias no Black Cloud Mail (aba "Black Cloud" da janela do carteiro). A mercadoria é da conta: qualquer personagem dela
  * pode resgatar.
+ *
+ * @author Lost Academy Group
  */
 public class BlackCloud extends AdminCommand {
 

@@ -9,6 +9,9 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 import org.junit.jupiter.api.Test;
 
+/**
+ * @author Lost Academy Group
+ */
 class RotatingSpawnEngineTest {
 
 	@Test

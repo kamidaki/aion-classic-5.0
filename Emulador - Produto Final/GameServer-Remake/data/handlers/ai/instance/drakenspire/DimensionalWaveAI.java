@@ -10,7 +10,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.UseSkillAndDieAI;
 
 /**
- * @author Estrayl
+ * @author Lost Academy Group
  */
 @AIName("drakenspire_dimensional_wave")
 public class DimensionalWaveAI extends UseSkillAndDieAI {

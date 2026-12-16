@@ -14,6 +14,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 /**
  * S_CREATE_ACHIEVEMENT_EVENT (0x0112) - 66 bytes per quest (Classic 5.0 wire verified).
  * Fixed real Unix epoch timestamps instead of legacy XMLGregorianCalendar.getMillisecond().
+ *
+ * @author Lost Academy Group
  */
 public class S_CREATE_ACHIEVEMENT_EVENT extends AionServerPacket {
 

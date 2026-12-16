@@ -4,7 +4,7 @@ import com.aionemu.gameserver.model.gameobjects.Summon;
 import com.aionemu.gameserver.services.LifeStatsRestoreService;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class SummonLifeStats extends CreatureLifeStats<Summon> {
 

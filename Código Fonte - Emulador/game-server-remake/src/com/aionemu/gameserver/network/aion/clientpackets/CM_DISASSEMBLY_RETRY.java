@@ -11,6 +11,8 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_DISASSEMBLY_RETRY_RE
 /**
  * Opcode wire 0x0223 (nat 0x0151) - C_DISASSEMBLY_RETRY (Game.dll 0x180896EC0).
  * Payload: [Q itemUniqueId][D retryIndex][C flag] (13 bytes).
+ *
+ * @author Lost Academy Group
  */
 public class CM_DISASSEMBLY_RETRY extends AionClientPacket {
 

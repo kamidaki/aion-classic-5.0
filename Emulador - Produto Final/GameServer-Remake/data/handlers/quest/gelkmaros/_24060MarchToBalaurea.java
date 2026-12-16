@@ -13,6 +13,8 @@ import com.aionemu.gameserver.services.QuestService;
  * Quest ID: 24060
  * Title: Campaign Mission
  * Package: quest.gelkmaros
+ *
+ * @author Lost Academy Group
  */
 public class _24060MarchToBalaurea extends AbstractQuestHandler {
 

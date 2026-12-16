@@ -12,7 +12,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.world.zone.ZoneName;
 
 /**
- * @author xTz
+ * @author Lost Academy Group
  */
 @AIName("administratorarminos")
 public class AdministratorArminosAI extends NpcAI {

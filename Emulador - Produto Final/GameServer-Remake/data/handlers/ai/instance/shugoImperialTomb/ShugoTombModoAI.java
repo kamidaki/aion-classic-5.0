@@ -4,7 +4,7 @@ import com.aionemu.gameserver.ai.AIName;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 
 /**
- * @author Ritsu
+ * @author Lost Academy Group
  */
 @AIName("shugo_tomb_modo")
 public class ShugoTombModoAI extends ShugoTombAttackerAI {

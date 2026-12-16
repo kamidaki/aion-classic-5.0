@@ -1,7 +1,7 @@
 package com.aionemu.gameserver.model.gameobjects.player.npcFaction;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public enum ENpcFactionQuestState {
 	NOTING,

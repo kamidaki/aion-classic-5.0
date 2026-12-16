@@ -10,7 +10,7 @@ import com.aionemu.gameserver.questEngine.model.QuestStatus;
 import com.aionemu.gameserver.world.zone.ZoneName;
 
 /**
- * @author Cheatkiller
+ * @author Lost Academy Group
  */
 public class _30111CenterOfTheWeb extends AbstractQuestHandler {
 

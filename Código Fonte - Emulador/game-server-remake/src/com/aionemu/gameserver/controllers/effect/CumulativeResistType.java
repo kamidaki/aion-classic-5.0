@@ -2,6 +2,9 @@ package com.aionemu.gameserver.controllers.effect;
 
 import com.aionemu.gameserver.model.stats.container.StatEnum;
 
+/**
+ * @author Lost Academy Group
+ */
 public enum CumulativeResistType {
 
 	FEAR,

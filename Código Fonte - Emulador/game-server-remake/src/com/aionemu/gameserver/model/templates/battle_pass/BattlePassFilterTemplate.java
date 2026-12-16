@@ -15,6 +15,8 @@ import javax.xml.bind.annotation.XmlType;
 /**
  * Reusable declarative filter used on both {@code <action><filter .../></action>} and
  * {@code <mission><bind .../></mission>} / {@code <sub_action><bind .../></sub_action>}.
+ *
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "BattlePassFilterTemplate")

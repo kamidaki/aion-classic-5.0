@@ -7,6 +7,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * Opcode 0x006C (108) - S_KICK (Game.dll 0x1808A225F -> 0x1807795D0).
  * Notifies the client of a server-initiated disconnect/kick with optional system message ID.
  * Wire (7 bytes): [H kickType][C messageFlag][D messageId]
+ *
+ * @author Lost Academy Group
  */
 public class SM_KICK extends AionServerPacket {
 

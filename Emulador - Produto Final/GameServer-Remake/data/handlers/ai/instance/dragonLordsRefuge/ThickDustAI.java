@@ -7,7 +7,7 @@ import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 
 /**
- * @author Estrayl March 10th, 2018
+ * @author Lost Academy Group
  */
 @AIName("thick_dust")
 public class ThickDustAI extends NpcAI {

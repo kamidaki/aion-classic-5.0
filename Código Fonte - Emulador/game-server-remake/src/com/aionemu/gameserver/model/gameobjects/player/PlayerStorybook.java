@@ -16,6 +16,8 @@ import com.aionemu.gameserver.model.templates.storybook.StorybookTemplate;
 /**
  * Book of Legends de um personagem: quanto de cada item foi registrado em cada livro e os livros completos. É também o dono dos atributos dos
  * livros de fragmento completos, somados num efeito só.
+ *
+ * @author Lost Academy Group
  */
 public final class PlayerStorybook implements StatOwner {
 

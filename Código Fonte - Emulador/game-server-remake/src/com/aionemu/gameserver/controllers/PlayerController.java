@@ -69,7 +69,7 @@ import com.aionemu.gameserver.world.zone.ZoneInstance;
 import com.aionemu.gameserver.world.zone.ZoneName;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class PlayerController extends CreatureController<Player> {
 
@@ -619,8 +619,6 @@ public class PlayerController extends CreatureController<Player> {
 		player.getNpcFactions().onLevelUp();
 		QuestEngine.getInstance().onLevelChanged(player);
 		updateNearbyQuests();
-		if (HTMLConfig.ENABLE_GUIDES && player.isSpawned())
-			HTMLService.sendGuideHtml(player, minNewLevel, newLevel);
 		SkillLearnService.learnNewSkills(player, minNewLevel, newLevel);
 		com.aionemu.gameserver.services.player.MorosService.onLevelUp(player);
 	}

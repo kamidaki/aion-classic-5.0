@@ -14,7 +14,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import ai.ActionItemNpcAI;
 
 /**
- * @author Gigi, Neon
+ * @author Lost Academy Group
  */
 @AIName("door2")
 public class Door2AI extends ActionItemNpcAI {

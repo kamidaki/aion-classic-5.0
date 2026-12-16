@@ -12,7 +12,7 @@ import com.aionemu.gameserver.model.team.legion.Legion;
 import com.aionemu.gameserver.world.World;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class SiegeRaceCounter implements Comparable<SiegeRaceCounter> {
 

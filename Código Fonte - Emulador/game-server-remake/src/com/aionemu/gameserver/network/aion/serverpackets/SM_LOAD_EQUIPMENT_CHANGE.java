@@ -7,6 +7,9 @@ import com.aionemu.gameserver.model.gameobjects.player.equipmentset.EquipmentSet
 import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.AionServerPacket;
 
+/**
+ * @author Lost Academy Group
+ */
 public class SM_LOAD_EQUIPMENT_CHANGE extends AionServerPacket {
 
 	private final Player player;

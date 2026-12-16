@@ -95,7 +95,7 @@ import ai.AggressiveNoLootNpcAI;
  * - Players will receive help from NPCs after 10s of combat
  * - NPCs will sacrifice themselves and remove all buffs, causing Beritra to use "Rending Shadow" twice
  *
- * @author Estrayl
+ * @author Lost Academy Group
  */
 @AIName("drakenspire_lv1_human_beritra")
 public class Lv1HumanBeritraAI extends AggressiveNoLootNpcAI {

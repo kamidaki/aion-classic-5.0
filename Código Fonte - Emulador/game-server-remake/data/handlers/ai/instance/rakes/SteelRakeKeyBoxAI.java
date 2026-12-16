@@ -8,7 +8,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.ChestAI;
 
 /**
- * @author xTz
+ * @author Lost Academy Group
  */
 @AIName("steel_rake_key_box")
 public class SteelRakeKeyBoxAI extends ChestAI {

@@ -8,6 +8,9 @@ import java.util.Set;
 import javax.xml.bind.Unmarshaller;
 import javax.xml.bind.annotation.*;
 
+/**
+ * @author Lost Academy Group
+ */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "MeshList", propOrder = { "meshMaterials" })
 public class MeshList {

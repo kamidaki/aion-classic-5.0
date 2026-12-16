@@ -15,6 +15,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 
 /**
  * @Author Majka
+ * @author Lost Academy Group
  */
 public class _20033DranaSolution extends AbstractQuestHandler {
 

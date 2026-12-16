@@ -12,6 +12,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * 18 b). O início da produção é a hora em que a Lost Academy fez uma essência (receita 1, 0x6AB2FFCC, 22/09 19:22). PENDENTE_DE_COMPROVACAO: o
  * segundo D, 0 em todas as variantes. O C de cada receita é o favorito (C_GUILD 0x16): 1 nas receitas 1 a 3 e 13 nos logins da Nova Pasta
  * 2026-09-29 16:40 e 16:49 depois de marcá-las, 0 depois de desmarcar.
+ *
+ * @author Lost Academy Group
  */
 public class SM_LEGION_CRAFT_LIST extends AionServerPacket {
 

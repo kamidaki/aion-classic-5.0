@@ -14,7 +14,7 @@ import com.aionemu.gameserver.utils.audit.AuditLogger;
 import com.aionemu.gameserver.utils.collections.Predicates;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class PlayerStartMentoringEvent extends AlwaysTrueTeamEvent implements Consumer<Player> {
 

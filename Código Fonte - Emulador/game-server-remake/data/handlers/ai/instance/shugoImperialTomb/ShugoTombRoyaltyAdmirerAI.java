@@ -17,7 +17,7 @@ import com.aionemu.gameserver.skillengine.SkillEngine;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 
 /**
- * @author Ritsu
+ * @author Lost Academy Group
  */
 @AIName("shugo_tomb_royalty_admirer")
 public class ShugoTombRoyaltyAdmirerAI extends NpcAI {

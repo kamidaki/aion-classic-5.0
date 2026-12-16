@@ -14,6 +14,9 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
 
+/**
+ * @author Lost Academy Group
+ */
 public class CM_QUEST_TELEPORT extends AionClientPacket {
 
 	private static final ConcurrentHashMap<Integer, Long> cooldowns = new ConcurrentHashMap<>();

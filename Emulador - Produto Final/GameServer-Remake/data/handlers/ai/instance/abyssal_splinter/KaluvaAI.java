@@ -20,7 +20,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.SummonerAI;
 
 /**
- * @author Luzien
+ * @author Lost Academy Group
  */
 @AIName("kaluva")
 public class KaluvaAI extends SummonerAI {

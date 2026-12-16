@@ -14,6 +14,8 @@ import com.aionemu.gameserver.dataholders.LegionGrowthData;
 /**
  * Crescimento da Legion pelo legion/legion_growth.xml (client_guild_growth.xml) contra as capturas: Lost Academy com 3000 de exp no nível 1
  * depois da primeira recompensa (S 0x164, 22/09) e Org Asmo no nível 44 com 88500.
+ *
+ * @author Lost Academy Group
  */
 class LegionGrowthTest {
 

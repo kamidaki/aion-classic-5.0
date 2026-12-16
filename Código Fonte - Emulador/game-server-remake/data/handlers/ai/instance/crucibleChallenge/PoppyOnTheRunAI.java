@@ -12,7 +12,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import ai.GeneralNpcAI;
 
 /**
- * @author xTz
+ * @author Lost Academy Group
  */
 @AIName("poppyontherun")
 public class PoppyOnTheRunAI extends GeneralNpcAI {

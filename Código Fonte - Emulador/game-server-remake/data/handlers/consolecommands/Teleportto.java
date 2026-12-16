@@ -7,7 +7,7 @@ import com.aionemu.gameserver.utils.chathandlers.ConsoleCommand;
 import admincommands.GoTo;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class Teleportto extends ConsoleCommand {
 

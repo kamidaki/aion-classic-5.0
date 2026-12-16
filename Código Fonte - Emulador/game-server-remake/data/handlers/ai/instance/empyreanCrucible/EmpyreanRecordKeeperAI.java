@@ -13,7 +13,7 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_DIALOG_WINDOW;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 
 /**
- * @author xTz, Luzien
+ * @author Lost Academy Group
  */
 @AIName("empyreanrecordkeeper")
 public class EmpyreanRecordKeeperAI extends NpcAI {

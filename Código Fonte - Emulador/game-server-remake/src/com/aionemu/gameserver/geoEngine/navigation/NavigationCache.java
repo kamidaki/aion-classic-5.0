@@ -37,6 +37,8 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
  *   <li>Active maps (with real players or inside the preload grace window) are never evicted, even if cache size exceeds the soft cap.</li>
  *   <li>Empty maps are evicted after {@code idleUnloadMs} or oldest-empty-first under LRU pressure, without ever invoking {@code System.gc()}.</li>
  * </ul>
+ *
+ * @author Lost Academy Group
  */
 public final class NavigationCache {
 

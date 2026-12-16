@@ -37,6 +37,8 @@ import com.aionemu.gameserver.services.teleport.TeleportService;
 
 /**
  * Regressao consolidada da Auditoria Geral Aion Classic 5.0 (Secoes 4 a 16).
+ *
+ * @author Lost Academy Group
  */
 class Classic50GeneralAuditRegressionTest {
 

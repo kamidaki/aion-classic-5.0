@@ -9,6 +9,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * S 0x156, pontos de produção por membro: [H n] n x ([D objeto][D pontos hoje][D pontos total]) [C 1].
  * <p>
  * No login vem a Legion inteira (Org Asmo, 38 membros, 459 b); depois de cada produção, só quem produziu (15 b). O C final foi 1 nas 16 variantes.
+ *
+ * @author Lost Academy Group
  */
 public class SM_LEGION_DONATION_MEMBERS extends AionServerPacket {
 

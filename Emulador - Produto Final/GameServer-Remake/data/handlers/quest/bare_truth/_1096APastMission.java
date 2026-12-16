@@ -14,7 +14,7 @@ import com.aionemu.gameserver.services.QuestService;
  * Title: A Past Mission
  * Zone: The Hidden Truth
  * 
- * @author Aion Classic 5.0 Parser Pipeline
+ * @author Lost Academy Group
  */
 public class _1096APastMission extends AbstractQuestHandler {
 

@@ -5,7 +5,7 @@ import java.util.Set;
 import com.aionemu.commons.configuration.Property;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class EventsConfig {
 

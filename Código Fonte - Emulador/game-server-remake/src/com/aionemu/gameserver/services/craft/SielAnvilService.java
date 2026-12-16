@@ -24,7 +24,11 @@ import com.aionemu.gameserver.services.item.ItemService;
 import com.aionemu.gameserver.skillengine.task.AbstractInteractionTask;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 
-/** Siel's Anvil is menu crafting: no NPC, profession level or learned recipe is required. */
+/**
+ * Siel's Anvil is menu crafting: no NPC, profession level or learned recipe is required.
+ *
+ * @author Lost Academy Group
+ */
 public final class SielAnvilService {
 	private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(SielAnvilService.class);
 	private static final int DURATION = 3000;

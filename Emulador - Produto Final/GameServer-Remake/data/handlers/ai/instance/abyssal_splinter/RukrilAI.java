@@ -13,7 +13,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.AggressiveNpcAI;
 
 /**
- * @author Ritsu, Luzien
+ * @author Lost Academy Group
  */
 @AIName("rukril")
 public class RukrilAI extends AggressiveNpcAI implements HpPhases.PhaseHandler {

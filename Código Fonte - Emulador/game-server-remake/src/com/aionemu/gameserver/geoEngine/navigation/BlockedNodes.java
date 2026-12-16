@@ -15,6 +15,8 @@ import java.util.function.IntPredicate;
  * {@link #invalidate} a change in all instances (the GeoService of the world calls them on every change). {@link #removeInstance} drops
  * the cache of a destroyed instance. An instance that does not exist, according to {@code instanceExists}, is never cached: its snapshot
  * is built on every call, so a search that runs after the instance was destroyed does not leave a cache entry behind.
+ *
+ * @author Lost Academy Group
  */
 public final class BlockedNodes {
 

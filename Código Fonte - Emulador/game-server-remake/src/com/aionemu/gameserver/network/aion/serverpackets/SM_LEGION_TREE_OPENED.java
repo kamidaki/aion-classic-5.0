@@ -6,6 +6,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 /**
  * Opcode 0x015F (351) - S_GUILD_TREE_OPENED (17 bytes).
  * Game.dll 0x1808D2C40: [D treeId][D buffId][D state][D param][C success].
+ *
+ * @author Lost Academy Group
  */
 public class SM_LEGION_TREE_OPENED extends AionServerPacket {
 

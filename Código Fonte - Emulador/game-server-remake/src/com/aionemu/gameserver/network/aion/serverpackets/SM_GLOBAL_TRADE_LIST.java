@@ -12,6 +12,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * Cabeçalho de 19 bytes (48 pacotes nas capturas): [D total][C busca por itemIds][H página][D categoria, 0 na busca][H entradas neste
  * pacote][C primeiro][C último][4 bytes do pedido: C moeda, C, H]. Entrada de 480 bytes: [Q anúncio][D item][Q preço total][Q preço médio
  * unitário x100][D quantidade][D 0][441 bytes de detalhe][3 bytes 0].
+ *
+ * @author Lost Academy Group
  */
 public class SM_GLOBAL_TRADE_LIST extends AionServerPacket {
 

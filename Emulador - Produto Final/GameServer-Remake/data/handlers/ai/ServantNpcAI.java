@@ -19,7 +19,7 @@ import com.aionemu.gameserver.skillengine.model.SkillType;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 
 /**
- * @author ATracer
+ * @author Lost Academy Group
  */
 @AIName("servant")
 public class ServantNpcAI extends GeneralNpcAI {

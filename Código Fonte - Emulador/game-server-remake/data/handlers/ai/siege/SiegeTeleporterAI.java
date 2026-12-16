@@ -15,7 +15,7 @@ import ai.GeneralNpcAI;
 import com.aionemu.gameserver.model.siege.SiegeLocation;
 
 /**
- * @author Source
+ * @author Lost Academy Group
  */
 @AIName("siege_teleporter")
 public class SiegeTeleporterAI extends GeneralNpcAI {

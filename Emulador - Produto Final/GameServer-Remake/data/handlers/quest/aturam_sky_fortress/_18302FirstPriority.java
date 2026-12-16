@@ -9,7 +9,7 @@ import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
 
 /**
- * @author Luzien, Pad
+ * @author Lost Academy Group
  */
 public class _18302FirstPriority extends AbstractQuestHandler {
 

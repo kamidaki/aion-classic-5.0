@@ -9,7 +9,7 @@ import com.aionemu.gameserver.utils.chathandlers.PlayerCommand;
  * Permite a execucao do FixSpawn via comando de ponto ".fix".
  * Restrito estritamente a membros staff / administradores com acesso de GM.
  *
- * @author Lost Academy Team & Antigravity
+ * @author Lost Academy Group
  */
 public class PlayerFix extends PlayerCommand {
 

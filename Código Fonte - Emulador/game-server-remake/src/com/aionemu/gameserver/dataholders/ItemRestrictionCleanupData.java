@@ -11,7 +11,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 import com.aionemu.gameserver.model.templates.restriction.ItemCleanupTemplate;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "item_restriction_cleanups")
 @XmlAccessorType(XmlAccessType.FIELD)

@@ -7,6 +7,8 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
  * Space of Destiny (Map 320070000) - Aion Classic 5.0 instance handler.
+ *
+ * @author Lost Academy Group
  */
 @InstanceID(320070000)
 public class SpaceOfDestinyInstance extends AbstractClassic50Instance {

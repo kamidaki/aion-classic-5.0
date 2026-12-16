@@ -3,7 +3,7 @@ package com.aionemu.gameserver.questEngine.model;
 import org.slf4j.LoggerFactory;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class QuestVars {
 

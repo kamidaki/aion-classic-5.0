@@ -12,7 +12,7 @@ import com.aionemu.gameserver.network.aion.AionConnection.State;
  * Layout from the official capture motion.pcapng (2026-09-29), 9 changes of 6 bytes: [C 4][H count][count x (H motionId, C slot)].
  * Motion id 0 clears the slot: <tt>04 01 00 00 00 02</tt> turns off the run motion, <tt>04 01 00 02 00 02</tt> sets it again to motion 2.
  *
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CM_MOTION extends AionClientPacket {
 

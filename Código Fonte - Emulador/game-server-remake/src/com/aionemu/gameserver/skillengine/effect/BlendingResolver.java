@@ -17,7 +17,7 @@ import java.util.Collection;
  * - 2x C + 1x A -> 9007 (CCA)
  * - 2x C + 1x B -> 9008 (CCB)
  *
- * @author Antigravity
+ * @author Lost Academy Group
  */
 public final class BlendingResolver {
 

@@ -11,7 +11,7 @@ import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 
 /**
- * @author Cheatkiller, Luzien, Estrayl
+ * @author Lost Academy Group
  */
 @AIName("calindi_summon")
 public class CalindiSummonsAI extends NpcAI {

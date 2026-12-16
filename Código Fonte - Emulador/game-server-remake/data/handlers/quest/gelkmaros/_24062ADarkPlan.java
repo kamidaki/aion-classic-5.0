@@ -13,6 +13,8 @@ import com.aionemu.gameserver.services.QuestService;
  * Quest ID: 24062
  * Title: Campaign Mission
  * Package: quest.gelkmaros
+ *
+ * @author Lost Academy Group
  */
 public class _24062ADarkPlan extends AbstractQuestHandler {
 

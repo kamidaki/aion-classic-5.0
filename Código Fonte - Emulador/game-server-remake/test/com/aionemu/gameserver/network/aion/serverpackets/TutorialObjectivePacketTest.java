@@ -13,6 +13,9 @@ import org.junit.jupiter.api.Test;
 import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.AionServerPacket;
 
+/**
+ * @author Lost Academy Group
+ */
 class TutorialObjectivePacketTest {
 
 	@Test

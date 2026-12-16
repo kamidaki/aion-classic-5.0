@@ -12,7 +12,7 @@ import com.aionemu.gameserver.questEngine.model.QuestStatus;
 import com.aionemu.gameserver.services.QuestService;
 
 /**
- * @author Cheatkiller
+ * @author Lost Academy Group
  */
 public class _39515UntruthUpset extends AbstractQuestHandler {
 

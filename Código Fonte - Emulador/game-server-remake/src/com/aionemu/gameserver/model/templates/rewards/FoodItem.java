@@ -5,6 +5,9 @@ import javax.xml.bind.annotation.XmlAccessorType;
 
 import com.aionemu.commons.utils.Rnd;
 
+/**
+ * @author Lost Academy Group
+ */
 @XmlAccessorType(XmlAccessType.FIELD)
 public class FoodItem extends IdLevelReward {
 

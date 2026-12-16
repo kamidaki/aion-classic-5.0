@@ -6,7 +6,7 @@ import java.util.Base64;
 import com.aionemu.gameserver.model.account.Account;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class SecurityTokenService {
 

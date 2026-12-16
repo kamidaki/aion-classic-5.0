@@ -5,7 +5,7 @@ import org.slf4j.LoggerFactory;
 import com.aionemu.commons.network.packet.BaseClientPacket;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public abstract class LsClientPacket extends BaseClientPacket<LoginServerConnection> {
 

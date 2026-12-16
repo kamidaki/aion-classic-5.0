@@ -6,6 +6,8 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
  * Sky Temple Interior (IDDF2Flying) - Classic Asmodian dungeon.
+ *
+ * @author Lost Academy Group
  */
 @InstanceID(320050000)
 public class SkyTempleInteriorInstance extends AbstractClassic50Instance {

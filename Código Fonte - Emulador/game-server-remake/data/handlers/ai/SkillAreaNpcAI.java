@@ -5,7 +5,7 @@ import com.aionemu.gameserver.ai.NpcAI;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 
 /**
- * @author ATracer
+ * @author Lost Academy Group
  */
 @AIName("skillarea")
 public class SkillAreaNpcAI extends NpcAI {

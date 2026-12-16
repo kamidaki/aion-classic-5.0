@@ -25,7 +25,6 @@ import com.aionemu.gameserver.model.templates.pet.PetTemplate;
 import com.aionemu.gameserver.model.templates.spawns.SpawnTemplate;
 import com.aionemu.gameserver.model.templates.spawns.riftspawns.RiftSpawnTemplate;
 import com.aionemu.gameserver.model.templates.spawns.siegespawns.SiegeSpawnTemplate;
-import com.aionemu.gameserver.model.templates.spawns.vortexspawns.VortexSpawnTemplate;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_PLAYER_STATE;
 import com.aionemu.gameserver.services.RiftService;
 import com.aionemu.gameserver.skillengine.effect.SummonOwner;
@@ -40,7 +39,7 @@ import com.aionemu.gameserver.world.knownlist.NpcKnownList;
 import com.aionemu.gameserver.world.knownlist.PlayerAwareKnownList;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class VisibleObjectSpawner {
 
@@ -112,23 +111,6 @@ public class VisibleObjectSpawner {
 		return npc;
 	}
 
-	protected static VisibleObject spawnInvasionNpc(VortexSpawnTemplate spawn, int instanceIndex) {
-		if (!CustomConfig.VORTEX_ENABLED) {
-			return null;
-		}
-
-		NpcTemplate npcTemplate = DataManager.NPC_DATA.getNpcTemplate(spawn.getNpcId());
-		if (npcTemplate == null) {
-			log.debug("No template for NPC {}", spawn.getNpcId());
-			return null;
-		}
-		Npc npc = new Npc(new NpcController(), spawn, npcTemplate);
-		npc.setKnownlist(new NpcKnownList(npc));
-		npc.setEffectController(new EffectController(npc));
-		SpawnEngine.bringIntoWorld(npc, spawn, instanceIndex);
-		return npc;
-	}
-
 	public static Gatherable spawnGatherable(SpawnTemplate spawn, int instanceIndex) {
 		Gatherable gatherable = new Gatherable(spawn, new GatherableController());
 		SpawnEngine.bringIntoWorld(gatherable, spawn, instanceIndex);
@@ -155,7 +137,7 @@ public class VisibleObjectSpawner {
 	}
 
 	/**
-	 * @author Lost Academy Team & Durak
+	 * @author Lost Academy Group
 	 */
 	public static Npc spawnPostman(final Player owner) {
 		int npcId = owner.getRace() == Race.ELYOS ? 798100 : 798101;

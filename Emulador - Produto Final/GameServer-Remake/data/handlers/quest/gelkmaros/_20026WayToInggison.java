@@ -14,7 +14,7 @@ import com.aionemu.gameserver.services.QuestService;
  * Title: Way to Inggison
  * Zone: Gelkmaros
  * 
- * @author Aion Classic 5.0 Parser Pipeline
+ * @author Lost Academy Group
  */
 public class _20026WayToInggison extends AbstractQuestHandler {
 

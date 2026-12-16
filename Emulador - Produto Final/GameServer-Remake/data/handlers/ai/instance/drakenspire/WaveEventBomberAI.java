@@ -7,7 +7,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import ai.GeneralNpcAI;
 
 /**
- * @author Estrayl
+ * @author Lost Academy Group
  */
 @AIName("wave_event_bomber")
 public class WaveEventBomberAI extends GeneralNpcAI {

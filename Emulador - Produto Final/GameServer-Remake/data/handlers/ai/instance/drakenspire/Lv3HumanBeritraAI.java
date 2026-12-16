@@ -24,7 +24,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
  * The most effective way to deal with this is to remove the three buffs ASAP and not dealing major damage,
  * avoiding starting a new phase
  * 
- * @author Estrayl
+ * @author Lost Academy Group
  */
 @AIName("drakenspire_lv3_human_beritra")
 public class Lv3HumanBeritraAI extends Lv2HumanBeritraAI implements HpPhases.PhaseHandler {

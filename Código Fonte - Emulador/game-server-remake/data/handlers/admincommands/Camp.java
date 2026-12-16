@@ -12,7 +12,7 @@ import com.aionemu.gameserver.utils.chathandlers.AdminCommand;
 /**
  * Testa o camp war das torres de Tiamaranta Mesa sem esperar os 300/600/900 s de protecao.
  *
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class Camp extends AdminCommand {
 

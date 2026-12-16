@@ -3,7 +3,7 @@ package com.aionemu.gameserver.model.gameobjects.player;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class Cooldowns extends ConcurrentHashMap<Integer, Long> {
 

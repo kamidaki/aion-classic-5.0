@@ -19,6 +19,8 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 /**
  * Shared thread-safe lifecycle base for Aion Classic 5.0 instance handlers.
  * Manages countdown timers, static door unlocking, boss progression, and clean task disposal.
+ *
+ * @author Lost Academy Group
  */
 public abstract class AbstractClassic50Instance extends GeneralInstanceHandler {
 

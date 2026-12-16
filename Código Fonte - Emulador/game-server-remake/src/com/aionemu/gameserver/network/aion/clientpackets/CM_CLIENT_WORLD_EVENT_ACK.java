@@ -7,6 +7,8 @@ import java.util.Set;
 
 /**
  * Client world event acknowledgment (decOp 0x010E, wire 0x01E4, len 0 in 5.0 Classic).
+ *
+ * @author Lost Academy Group
  */
 public class CM_CLIENT_WORLD_EVENT_ACK extends AionClientPacket {
 

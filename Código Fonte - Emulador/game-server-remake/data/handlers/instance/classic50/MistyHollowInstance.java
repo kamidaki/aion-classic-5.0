@@ -6,6 +6,8 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
  * Misty Hollow (IDLDF1_Gate) - Classic 5.0 Telos gate instance with static door 311.
+ *
+ * @author Lost Academy Group
  */
 @InstanceID(300540000)
 public class MistyHollowInstance extends AbstractClassic50Instance {

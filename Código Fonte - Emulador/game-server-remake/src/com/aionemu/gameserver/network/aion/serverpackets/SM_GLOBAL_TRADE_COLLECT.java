@@ -9,6 +9,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * <p>
  * O D é a moeda, não a quantidade de vendas: o tratador do Game.dll (0x8BCD00) limpa as vendas a receber dessa moeda (0x823530) e
  * redesenha a aba Sold Items dela (+0x500 kinah, +0x4F8 Quna). Com a quantidade, 2 vendas ou mais deixavam a aba sem atualizar.
+ *
+ * @author Lost Academy Group
  */
 public class SM_GLOBAL_TRADE_COLLECT extends AionServerPacket {
 

@@ -23,6 +23,8 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
  * STR_EQUIP_ENCHANT_BONUS_CONDITION_DESC). O cliente só o mostra (STR_EQUIP_ENCHANT_BONUS_ALL) depois do S 0x173 [D soma]; sem ele fica
  * N/A. O servidor aplica o bônus do maior nível com enchant_sum <= soma: os atributos mais a activation_skill (drop e AP, 60+). Nenhuma
  * captura tem as skills 3989-3991/4218-4221 na lista de skills, por isso a skill entra como efeito passivo, sem S_ADD_SKILL.
+ *
+ * @author Lost Academy Group
  */
 public final class EnchantSynergyService {
 

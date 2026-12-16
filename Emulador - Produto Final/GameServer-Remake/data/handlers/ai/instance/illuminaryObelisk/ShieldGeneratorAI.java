@@ -26,7 +26,7 @@ import ai.GeneralNpcAI;
  * But there is still no logical need to implement double-checks for this special case, so we
  * spawn them event-based via {@link instance.IlluminaryObeliskInstance#onSpawn()}.
  * 
- * @author Estrayl
+ * @author Lost Academy Group
  */
 public abstract class ShieldGeneratorAI extends GeneralNpcAI {
 

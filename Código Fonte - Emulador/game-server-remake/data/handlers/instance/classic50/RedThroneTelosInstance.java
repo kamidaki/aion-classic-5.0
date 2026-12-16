@@ -6,6 +6,8 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
  * The Red Throne: Telos (IDLDF1_H) - Classic 5.0 endgame 6-player boss dungeon.
+ *
+ * @author Lost Academy Group
  */
 @InstanceID(300560000)
 public class RedThroneTelosInstance extends AbstractClassic50Instance {

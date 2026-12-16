@@ -10,7 +10,7 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  *  - readQ(): cooldownTimestamp (timestamp de término em millisegundos)
  *  - readD(): alterPoints (baixas / pontos do Livro de Eltar)
  * 
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class SM_ALTER_INFO extends AionServerPacket {
 

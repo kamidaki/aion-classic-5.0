@@ -15,7 +15,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.GeneralNpcAI;
 
 /**
- * @author Bobobear, Estrayl
+ * @author Lost Academy Group
  */
 @AIName("empyrean_lord")
 public class EmpyreanLordAI extends GeneralNpcAI implements HpPhases.PhaseHandler {

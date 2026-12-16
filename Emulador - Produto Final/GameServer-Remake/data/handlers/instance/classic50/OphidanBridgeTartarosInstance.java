@@ -7,6 +7,8 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
  * Ophidan Bridge / IDTartaros (Map 300590000) - Aion Classic 5.0 instance handler.
+ *
+ * @author Lost Academy Group
  */
 @InstanceID(300590000)
 public class OphidanBridgeTartarosInstance extends AbstractClassic50Instance {

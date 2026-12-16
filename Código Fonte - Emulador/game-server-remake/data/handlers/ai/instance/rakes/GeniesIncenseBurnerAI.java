@@ -8,7 +8,7 @@ import com.aionemu.gameserver.model.gameobjects.player.Player;
 import ai.ActionItemNpcAI;
 
 /**
- * @author xTz
+ * @author Lost Academy Group
  */
 @AIName("geniesincenseburner")
 public class GeniesIncenseBurnerAI extends ActionItemNpcAI {

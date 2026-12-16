@@ -18,7 +18,7 @@ import com.aionemu.gameserver.services.BaseService;
 import ai.AggressiveNpcAI;
 
 /**
- * @author Estrayl
+ * @author Lost Academy Group
  */
 @AIName("base_protector")
 public class BaseProtectorAI extends AggressiveNpcAI {

@@ -10,7 +10,7 @@ import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
 
 /**
- * @author Estrayl
+ * @author Lost Academy Group
  */
 public class _30760PetrifiedHeroOfTheAsmodians extends AbstractQuestHandler {
 

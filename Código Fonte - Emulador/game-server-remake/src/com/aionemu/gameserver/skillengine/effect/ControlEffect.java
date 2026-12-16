@@ -10,6 +10,8 @@ import com.aionemu.gameserver.skillengine.model.Effect;
 /**
  * Primeiro estágio das skills de Frenzy: resolve a resistência e mantém o
  * efeito ativo. O Deform encadeado aplica a transformação e o estado anormal.
+ *
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "ControlEffect")

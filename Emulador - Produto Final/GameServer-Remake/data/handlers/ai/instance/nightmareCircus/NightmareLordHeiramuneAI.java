@@ -12,7 +12,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.AggressiveNpcAI;
 
 /**
- * @author Ritsu
+ * @author Lost Academy Group
  */
 @AIName("nightmarelordheiramune")
 public class NightmareLordHeiramuneAI extends AggressiveNpcAI implements HpPhases.PhaseHandler {

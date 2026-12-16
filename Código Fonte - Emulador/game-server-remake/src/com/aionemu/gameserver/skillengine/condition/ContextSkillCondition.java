@@ -12,6 +12,8 @@ import com.aionemu.gameserver.skillengine.model.Skill;
 /**
  * Skill de contexto (client_context_skill_info): só pode ser usada enquanto o jogador tem o buff que a libera, por exemplo as _high do Brawler durante
  * o Fever (FeverCondition).
+ *
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "ContextSkillCondition")

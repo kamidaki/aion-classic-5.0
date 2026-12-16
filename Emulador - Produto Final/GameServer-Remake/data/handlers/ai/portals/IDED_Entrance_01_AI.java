@@ -22,6 +22,8 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
  *   <li>{@code 1693} ({@code select3}): erro de entrada em grupo/aliança (instância estritamente solo).</li>
  *   <li>{@code 1352} ({@code select2}): erro de nível mínimo (Lv 60+) ou entradas/recarga esgotadas.</li>
  * </ul>
+ *
+ * @author Lost Academy Group
  */
 @AIName("ided_entrance")
 public class IDED_Entrance_01_AI extends PortalDialogAI {

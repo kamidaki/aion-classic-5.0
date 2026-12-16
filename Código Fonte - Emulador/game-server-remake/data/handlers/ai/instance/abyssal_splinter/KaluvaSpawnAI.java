@@ -11,6 +11,9 @@ import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 import com.aionemu.gameserver.world.WorldPosition;
 
+/**
+ * @author Lost Academy Group
+ */
 @AIName("kaluvaspawn")
 public class KaluvaSpawnAI extends NpcAI {
 

@@ -14,7 +14,7 @@ import com.aionemu.gameserver.skillengine.model.SkillTemplate;
 import com.aionemu.gameserver.utils.PositionUtil;
 
 /**
- * @author Estrayl
+ * @author Lost Academy Group
  */
 @AIName("eternal_bastion_dragon")
 public class EternalBastionDragonAI extends EternalBastionAggressiveNpcAI {

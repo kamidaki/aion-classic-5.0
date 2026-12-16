@@ -9,7 +9,7 @@ import com.aionemu.gameserver.utils.PositionUtil;
 import ai.AggressiveNpcAI;
 
 /**
- * @author Estrayl
+ * @author Lost Academy Group
  */
 @AIName("destroyer_kunax")
 public class DestroyerKunaxAI extends AggressiveNpcAI {

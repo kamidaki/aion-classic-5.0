@@ -7,6 +7,8 @@ import javax.xml.bind.annotation.XmlType;
 
 /**
  * Uma linha do system/client_combat_power_rank_buff.xml: o buff que se compra de quem está em {@link #getRank()} na aba {@link #getRankId()}.
+ *
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.NONE)
 @XmlType(name = "CombatPowerRankBuff")

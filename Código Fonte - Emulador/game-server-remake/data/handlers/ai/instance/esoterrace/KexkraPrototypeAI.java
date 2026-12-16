@@ -11,7 +11,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import ai.AggressiveNpcAI;
 
 /**
- * @author xTz
+ * @author Lost Academy Group
  */
 @AIName("kexkraprototype")
 public class KexkraPrototypeAI extends AggressiveNpcAI implements HpPhases.PhaseHandler {

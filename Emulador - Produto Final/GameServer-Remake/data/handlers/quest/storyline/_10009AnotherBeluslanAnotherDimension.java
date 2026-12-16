@@ -14,7 +14,7 @@ import com.aionemu.gameserver.services.QuestService;
  * Title: Another Beluslan, Another Dimension
  * Zone: Storyline
  * 
- * @author Aion Classic 5.0 Parser Pipeline
+ * @author Lost Academy Group
  */
 public class _10009AnotherBeluslanAnotherDimension extends AbstractQuestHandler {
 

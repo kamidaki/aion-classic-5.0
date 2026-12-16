@@ -24,6 +24,8 @@ import com.aionemu.gameserver.skillengine.model.SkillTemplate;
 /**
  * Passivas do Moreth (Moros_Promise) contra o client_skills.xml: sem a chance do provoker elas disparavam o proc em todo ataque, e sem a
  * restrição de raça o proc valia contra qualquer alvo (visto em jogo em 28/09).
+ *
+ * @author Lost Academy Group
  */
 class MorosPassiveSkillTest {
 

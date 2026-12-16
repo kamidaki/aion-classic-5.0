@@ -14,7 +14,7 @@ import com.aionemu.gameserver.services.QuestService;
  * Title: A Spy Among the Lepharists
  * Zone: Beluslan
  * 
- * @author Aion Classic 5.0 Parser Pipeline
+ * @author Lost Academy Group
  */
 public class _2058ASpyAmongTheLepharists extends AbstractQuestHandler {
 

@@ -10,6 +10,8 @@ import com.aionemu.gameserver.model.templates.item.ItemUseLimits;
 
 /**
  * Immutable catalog entry for the unified static-data Aion Look (SHIFT+R -> SHOP) store.
+ *
+ * @author Lost Academy Group
  */
 public final class AionLookGoods {
 

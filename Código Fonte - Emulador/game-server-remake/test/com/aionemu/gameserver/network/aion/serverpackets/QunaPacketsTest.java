@@ -17,6 +17,8 @@ import com.aionemu.gameserver.services.player.QunaService;
 /**
  * S 0x11B e mensagens de Quna contra as capturas: retune do Brawler (14/09), compra na Auction House (21/09 05:50) e troca de cabelo (21/09
  * 14:56), todas da mesma conta.
+ *
+ * @author Lost Academy Group
  */
 class QunaPacketsTest {
 

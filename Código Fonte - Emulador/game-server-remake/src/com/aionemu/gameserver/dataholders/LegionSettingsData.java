@@ -17,6 +17,8 @@ import javax.xml.bind.annotation.XmlType;
  * <p>
  * Níveis de 1 ao máximo, sem buraco. {@code kinah}, {@code required_members} e {@code required_contribution} são o que se exige para chegar ao
  * nível (o nível 1 é a criação); {@code max_members} e {@code warehouse_slots} valem enquanto a Legion está nele.
+ *
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "legion_settings")
 @XmlAccessorType(XmlAccessType.FIELD)

@@ -21,6 +21,8 @@ import com.aionemu.gameserver.model.templates.stats.ModifiersTemplate;
 /**
  * Livro do Book of Legends (client_storybook.xml + client_storybook_reward.xml): os itens que o livro pede, com a quantidade de cada um, e a
  * recompensa ao completar (atributos para sempre, skill ou itens, conforme o tipo).
+ *
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 public class StorybookTemplate {

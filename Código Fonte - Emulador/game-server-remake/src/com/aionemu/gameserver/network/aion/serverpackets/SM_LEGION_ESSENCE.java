@@ -6,6 +6,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 /**
  * S 0x163, essência da Legion: [D essências][D 0][D fragmentos][D 0], em totais (Lost Academy 22/09: 0/10 depois da recompensa da missão;
  * depois 0/0 e 1/0 quando 10 fragmentos viraram uma essência, receita 1 do client_guild_craft).
+ *
+ * @author Lost Academy Group
  */
 public class SM_LEGION_ESSENCE extends AionServerPacket {
 

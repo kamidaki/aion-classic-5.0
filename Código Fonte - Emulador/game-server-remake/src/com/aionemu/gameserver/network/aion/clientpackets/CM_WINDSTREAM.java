@@ -18,6 +18,9 @@ import com.aionemu.gameserver.questEngine.QuestEngine;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 
+/**
+ * @author Lost Academy Group
+ */
 public class CM_WINDSTREAM extends AionClientPacket {
 
 	int teleportId;

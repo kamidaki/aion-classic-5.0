@@ -9,6 +9,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 /**
  * Opcode 0x01B3 (435) - S_NOTIFY_FINISHED_EXP_REWARD (legacy name SM_MAILBOX_INITIAL_STATUS).
  * Game.dll 0x1808D7030: [H count] + count * [D rewardId].
+ *
+ * @author Lost Academy Group
  */
 public class SM_MAILBOX_INITIAL_STATUS extends AionServerPacket {
 

@@ -42,6 +42,8 @@ import com.aionemu.gameserver.skillengine.model.SkillTemplate;
 /**
  * Validates full XSD compliance for skill_templates.xml & skill_boosters.xml,
  * plus Classic 5.0 audit fixes for Revenant, Brawler, Luminess, Phoenix, Soul Reaper & ALL_SHARED.
+ *
+ * @author Lost Academy Group
  */
 class ClassicNewClassesSkillsAuditTest {
 

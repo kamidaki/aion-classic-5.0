@@ -3,7 +3,7 @@ package com.aionemu.gameserver.world;
 import com.aionemu.gameserver.configs.main.WorldConfig;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class RegionUtil {
 

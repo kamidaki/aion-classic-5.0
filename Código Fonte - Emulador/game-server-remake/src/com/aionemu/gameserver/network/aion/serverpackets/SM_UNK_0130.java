@@ -6,6 +6,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 /**
  * Opcode 0x0130 (304) - SM_UNK_0130 (8003 bytes)
  * Canonical payload extracted from official Classic 5.0 PCAP.
+ *
+ * @author Lost Academy Group
  */
 public class SM_UNK_0130 extends AionServerPacket {
     private static final byte[] BASELINE = new byte[] {

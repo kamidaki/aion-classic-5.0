@@ -11,6 +11,8 @@ import com.aionemu.gameserver.services.LegionBuffService.UserLegionBuff;
  * Opcode 0x0161 (353) - S_USER_GUILD_BUFF_INFO.
  * Game.dll 0x1808B5A10 / helper 0x1808D87F0:
  * [H count] + count * ([D treeId][D buffId][D level][D param4][Q expireTime][H param5][D param6][C active]) (2 + 31*n bytes).
+ *
+ * @author Lost Academy Group
  */
 public class SM_USER_LEGION_BUFF_INFO extends AionServerPacket {
 

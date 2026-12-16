@@ -15,7 +15,7 @@ import com.aionemu.gameserver.model.templates.tradelist.TradeListTemplate.TradeT
 import com.aionemu.gameserver.services.cron.CronService;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class LimitedItemTradeService {
 

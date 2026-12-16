@@ -14,7 +14,7 @@ import javax.xml.bind.annotation.XmlTransient;
 import com.aionemu.gameserver.model.templates.worldraid.WorldRaidLocation;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlRootElement(name = "world_raid_locations")

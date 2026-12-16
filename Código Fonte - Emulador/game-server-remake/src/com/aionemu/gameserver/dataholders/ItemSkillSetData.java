@@ -16,6 +16,8 @@ import com.aionemu.gameserver.model.templates.item.ItemSkillSet;
 
 /**
  * Skill de equipamento por item (items/item_skill_sets.xml, gerado do client_item_skill_enchant.xml + skill_set_name dos itens).
+ *
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "item_skill_sets")
 @XmlAccessorType(XmlAccessType.FIELD)

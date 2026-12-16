@@ -14,7 +14,7 @@ import com.aionemu.gameserver.services.QuestService;
  * Title: Traveling to Gelkmaros
  * Zone: Convent of Marchutan
  * 
- * @author Aion Classic 5.0 Parser Pipeline
+ * @author Lost Academy Group
  */
 public class _20001TravelingToGelkmaros extends AbstractQuestHandler {
 

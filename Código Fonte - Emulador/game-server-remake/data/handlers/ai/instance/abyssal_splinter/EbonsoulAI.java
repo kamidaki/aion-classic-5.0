@@ -13,7 +13,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.AggressiveNpcAI;
 
 /**
- * @author Ritsu, Luzien
+ * @author Lost Academy Group
  */
 @AIName("ebonsoul")
 public class EbonsoulAI extends AggressiveNpcAI implements HpPhases.PhaseHandler {

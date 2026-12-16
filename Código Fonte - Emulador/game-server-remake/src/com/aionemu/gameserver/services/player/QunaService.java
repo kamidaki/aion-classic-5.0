@@ -17,6 +17,8 @@ import com.aionemu.gameserver.world.World;
  * Os itens-moeda do cliente (182499000 QUNA e 182499001 FREE_QUNA, este dado pelas caixas wrap_quna_N) não vão para o cubo: viram saldo em
  * {@link com.aionemu.gameserver.services.item.ItemService}. A loja web credita com INSERT ... ON DUPLICATE KEY UPDATE; o jogador logado vê o
  * saldo novo no próximo login ou na próxima mudança.
+ *
+ * @author Lost Academy Group
  */
 public final class QunaService {
 

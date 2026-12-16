@@ -9,7 +9,7 @@ import javax.xml.bind.annotation.*;
 import com.aionemu.gameserver.utils.xml.JAXBUtil;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "siege_schedule")
 @XmlAccessorType(XmlAccessType.FIELD)

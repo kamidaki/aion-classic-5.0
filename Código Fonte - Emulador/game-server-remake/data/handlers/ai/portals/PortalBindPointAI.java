@@ -17,6 +17,8 @@ import ai.GeneralNpcAI;
  * 801995 (LDF4b_Combine_LF4_Teleport_01, saída Elyos de Tiamaranta): o diálogo do cliente diz "Teleport to the registered Obelisk"
  * (HACTION_SETPRO1). Captura oficial de 21/10: clique -> página 1011, ação 10000 -> o jogador volta ao bind point (Inggison 1383.59,
  * 307.36, 588.87, o mesmo ponto do Return).
+ *
+ * @author Lost Academy Group
  */
 @AIName("portal_bind_point")
 public class PortalBindPointAI extends GeneralNpcAI {

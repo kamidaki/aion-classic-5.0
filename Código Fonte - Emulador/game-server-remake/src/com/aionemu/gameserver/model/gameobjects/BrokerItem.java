@@ -8,7 +8,7 @@ import com.aionemu.gameserver.configs.main.CustomConfig;
 import com.aionemu.gameserver.model.broker.BrokerRace;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class BrokerItem implements Comparable<BrokerItem>, Persistable {
 

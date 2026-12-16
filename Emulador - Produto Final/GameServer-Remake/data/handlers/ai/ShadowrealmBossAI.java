@@ -9,7 +9,11 @@ import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 
-/** Boss estacionario do Land of Shadows: conserva o agro e a rotacao mesmo fora do alcance basico. */
+/**
+ * Boss estacionario do Land of Shadows: conserva o agro e a rotacao mesmo fora do alcance basico.
+ *
+ * @author Lost Academy Group
+ */
 @AIName("shadowrealm_boss")
 public class ShadowrealmBossAI extends AggressiveNpcAI {
 

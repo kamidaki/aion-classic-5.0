@@ -13,7 +13,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 import com.aionemu.gameserver.model.templates.assemblednpc.AssembledNpcTemplate;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "assembled_npcs")
 @XmlAccessorType(XmlAccessType.FIELD)

@@ -40,6 +40,8 @@ import com.aionemu.gameserver.utils.idfactory.IDFactory;
  *     writeC(isRate ? 1 : 0);
  *   writeB(new byte[7]); // 7 bytes de zeros de fechamento
  *   Total de payload = 462 + bonusModifiers.size() * 7 bytes.
+ *
+ * @author Lost Academy Group
  */
 public class CompositeItemBlobEntry extends ItemBlobEntry {
 

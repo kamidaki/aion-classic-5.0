@@ -16,7 +16,7 @@ import com.aionemu.commons.database.DatabaseFactory;
 import com.aionemu.gameserver.utils.time.ServerTime;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class EventDAO {
 

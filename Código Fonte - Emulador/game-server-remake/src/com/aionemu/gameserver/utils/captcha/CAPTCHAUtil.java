@@ -10,7 +10,7 @@ import java.nio.ByteBuffer;
 import org.slf4j.LoggerFactory;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CAPTCHAUtil {
 

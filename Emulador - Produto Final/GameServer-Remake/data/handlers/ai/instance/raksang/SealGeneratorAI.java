@@ -14,7 +14,7 @@ import com.aionemu.gameserver.utils.PositionUtil;
 import ai.AggressiveNpcAI;
 
 /**
- * @author xTz
+ * @author Lost Academy Group
  */
 @AIName("seal_generator")
 public class SealGeneratorAI extends AggressiveNpcAI {

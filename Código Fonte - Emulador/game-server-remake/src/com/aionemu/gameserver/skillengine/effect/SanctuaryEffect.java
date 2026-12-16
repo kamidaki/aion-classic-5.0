@@ -3,7 +3,7 @@ package com.aionemu.gameserver.skillengine.effect;
 import com.aionemu.gameserver.skillengine.model.Effect;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class SanctuaryEffect extends EffectTemplate {
 

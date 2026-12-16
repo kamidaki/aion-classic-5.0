@@ -1,5 +1,8 @@
 package com.aionemu.gameserver.model.gameobjects.player.equipmentset;
 
+/**
+ * @author Lost Academy Group
+ */
 public class EquipSettingActivator {
 
 	private int action;

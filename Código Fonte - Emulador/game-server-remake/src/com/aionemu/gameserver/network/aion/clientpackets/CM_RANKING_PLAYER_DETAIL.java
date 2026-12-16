@@ -26,6 +26,8 @@ import com.aionemu.gameserver.world.World;
  * <p>
  * Capturas outros 2026-09-21 06:10 e 06_Sistemas_Novos 2026-10-20 02:17/02:23: a resposta é o S 0x02 (S_STATUS_OTHER) e o equipamento sem
  * estigmas em S 0x40 com C 0x10. Os ranqueados costumam estar offline, então os dados vêm do banco quando o jogador não está no mundo.
+ *
+ * @author Lost Academy Group
  */
 public class CM_RANKING_PLAYER_DETAIL extends AionClientPacket {
 

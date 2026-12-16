@@ -4,6 +4,9 @@ import com.aionemu.gameserver.model.gameobjects.player.battlePass.BattlePassQues
 import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.AionServerPacket;
 
+/**
+ * @author Lost Academy Group
+ */
 public class S_REWARD_ACHIEVEMENT_EVENT_RESULT extends AionServerPacket {
 
 	private final BattlePassQuest battlePassQuest;

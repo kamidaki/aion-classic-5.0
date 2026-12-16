@@ -2,6 +2,8 @@ package com.aionemu.gameserver.geoEngine.navigation.movement;
 
 /**
  * World queries the walk step needs. The caller supplies them; the step does not implement them.
+ *
+ * @author Lost Academy Group
  */
 public interface GroundProbe {
 

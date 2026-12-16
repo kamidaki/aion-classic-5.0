@@ -10,6 +10,7 @@ import java.awt.geom.*;
  * This class is a Polygon with float coordinates.
  * 
  * @version $Id: Polygon2D.java 594018 2007-11-12 04:17:41Z cam $
+ * @author Lost Academy Group
  */
 public class Polygon2D implements Shape, Cloneable {
 

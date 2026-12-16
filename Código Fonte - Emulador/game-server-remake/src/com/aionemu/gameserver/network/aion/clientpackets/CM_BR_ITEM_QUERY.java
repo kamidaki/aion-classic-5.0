@@ -9,6 +9,9 @@ import com.aionemu.gameserver.network.aion.AionClientPacket;
 import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.services.sync.ClientTemplateSyncService;
 
+/**
+ * @author Lost Academy Group
+ */
 public class CM_BR_ITEM_QUERY extends AionClientPacket {
 
 	private static final int MAX_IDS_PER_REQUEST = 64;

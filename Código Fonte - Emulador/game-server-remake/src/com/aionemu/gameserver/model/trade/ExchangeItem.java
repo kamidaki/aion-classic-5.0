@@ -3,7 +3,7 @@ package com.aionemu.gameserver.model.trade;
 import com.aionemu.gameserver.model.gameobjects.Item;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class ExchangeItem {
 

@@ -6,7 +6,7 @@ import com.aionemu.gameserver.network.aion.instanceinfo.ArenaScoreWriter;
 import com.aionemu.gameserver.network.aion.instanceinfo.InstanceScoreWriter;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class SM_INSTANCE_SCORE extends AionServerPacket {
 

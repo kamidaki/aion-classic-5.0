@@ -11,7 +11,7 @@ import com.aionemu.gameserver.skillengine.model.SkillTemplate;
 import ai.AggressiveNpcAI;
 
 /**
- * @author Cheatkiller, Yeats, Estrayl
+ * @author Lost Academy Group
  */
 @AIName("IDTiamat_2_calindi_flamelord")
 public class CalindiFlamelordAI extends AggressiveNpcAI implements HpPhases.PhaseHandler {

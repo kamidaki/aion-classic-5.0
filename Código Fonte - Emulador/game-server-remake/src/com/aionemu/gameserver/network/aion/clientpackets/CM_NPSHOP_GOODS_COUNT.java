@@ -11,6 +11,8 @@ import com.aionemu.gameserver.services.mail.BlackCloudMailService;
  * [C_REQUEST_NPSHOP_GOODS_COUNT] (0xAA, sem corpo). Nas capturas vem depois de cada S_RESPONSE_NPSHOP_GOODS_LIST (3 de 3) e ao entrar no
  * mundo, sempre respondido pelo S_NPSHOP_GOODS_COUNT (0x10A). Antes o emulador registrava aqui o CM_PING_REQUEST (CUR_STATUS da 4.8), que
  * não respondia nada.
+ *
+ * @author Lost Academy Group
  */
 public class CM_NPSHOP_GOODS_COUNT extends AionClientPacket {
 

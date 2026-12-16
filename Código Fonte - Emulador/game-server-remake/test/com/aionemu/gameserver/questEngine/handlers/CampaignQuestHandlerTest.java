@@ -15,6 +15,8 @@ import com.aionemu.gameserver.questEngine.model.QuestStatus;
 
 /**
  * Máquina de etapas das campanhas contra o que as capturas e o quest_script_monster.csv oficiais mostram.
+ *
+ * @author Lost Academy Group
  */
 class CampaignQuestHandlerTest {
 

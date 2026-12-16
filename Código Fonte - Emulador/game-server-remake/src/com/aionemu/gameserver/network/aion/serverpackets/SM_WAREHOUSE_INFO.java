@@ -15,6 +15,9 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 import com.aionemu.gameserver.network.aion.iteminfo.ItemInfoBlob;
 import com.aionemu.gameserver.services.StigmaService;
 
+/**
+ * @author Lost Academy Group
+ */
 public class SM_WAREHOUSE_INFO extends AionServerPacket {
 
     private static final int HEADER_SIZE = 7;

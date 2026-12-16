@@ -19,6 +19,8 @@ import ai.GeneralNpcAI;
  * Conforme captura oficial 5.0 (subida-1-60-2026-08-28.pcapng):
  * Responde com página de diálogo 1011 e, na ação 104 (TELEPORT_SIMPLE),
  * teletransporta o jogador para Pandaemonium (120010000) em (1469.0f, 1450.0f, 176.93f, h30).
+ *
+ * @author Lost Academy Group
  */
 @AIName("idtutorialq_teleport_out_da")
 public class IDTutorialQ_Teleport_Out_Da_AI extends GeneralNpcAI {

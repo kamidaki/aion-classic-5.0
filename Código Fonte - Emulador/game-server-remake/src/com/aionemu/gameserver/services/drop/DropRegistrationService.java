@@ -42,7 +42,7 @@ import com.aionemu.gameserver.model.drop.FlyRewardType;
 import com.aionemu.gameserver.model.templates.fly.FlyDropTemplate;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class DropRegistrationService {
 

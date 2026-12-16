@@ -13,7 +13,7 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 import ai.AggressiveNpcAI;
 
 /**
- * @author Cheatkiller
+ * @author Lost Academy Group
  */
 @AIName("traitorkumbanda")
 public class TraitorKumbandaAI extends AggressiveNpcAI {

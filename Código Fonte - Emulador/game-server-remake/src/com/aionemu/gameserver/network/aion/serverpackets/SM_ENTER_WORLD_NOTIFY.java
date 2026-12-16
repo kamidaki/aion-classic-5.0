@@ -6,6 +6,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 /**
  * Opcode 0x0092 (146) - SM_ENTER_WORLD_NOTIFY (12 bytes)
  * Official Classic 5.0 enter world notification: writeD + writeD + writeD.
+ *
+ * @author Lost Academy Group
  */
 public class SM_ENTER_WORLD_NOTIFY extends AionServerPacket {
     private final int val1;

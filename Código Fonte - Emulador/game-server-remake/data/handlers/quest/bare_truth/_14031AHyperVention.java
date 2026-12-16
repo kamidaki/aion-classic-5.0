@@ -17,7 +17,7 @@ import com.aionemu.gameserver.world.WorldMapType;
 import com.aionemu.gameserver.world.zone.ZoneName;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class _14031AHyperVention extends AbstractQuestHandler {
 

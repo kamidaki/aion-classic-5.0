@@ -1,7 +1,7 @@
 package com.aionemu.gameserver.model.gameobjects.player;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class PortalCooldown {
 

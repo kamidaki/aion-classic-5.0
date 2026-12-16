@@ -9,7 +9,7 @@ import com.aionemu.gameserver.services.RecallService;
 import com.aionemu.gameserver.services.RecallService.CancelReason;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CM_RECALLED_BY_OTHER_ANSWER extends AionClientPacket {
 

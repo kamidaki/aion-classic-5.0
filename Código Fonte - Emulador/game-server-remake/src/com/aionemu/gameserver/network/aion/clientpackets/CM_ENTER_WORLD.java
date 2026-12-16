@@ -16,7 +16,7 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_CHARACTER_SELECT;
 import com.aionemu.gameserver.services.player.PlayerEnterWorldService;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CM_ENTER_WORLD extends AionClientPacket {
 

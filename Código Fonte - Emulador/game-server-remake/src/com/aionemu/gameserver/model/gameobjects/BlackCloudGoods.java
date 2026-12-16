@@ -7,6 +7,8 @@ package com.aionemu.gameserver.model.gameobjects;
  *
  * @param registerTime
  *          segundos Unix de quando a mercadoria chegou na conta
+ *
+ * @author Lost Academy Group
  */
 public record BlackCloudGoods(long id, int accountId, String name, int itemId, long itemCount, int registerTime) {
 }

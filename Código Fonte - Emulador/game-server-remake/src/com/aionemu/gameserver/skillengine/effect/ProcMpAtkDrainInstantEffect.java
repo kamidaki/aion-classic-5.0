@@ -6,6 +6,8 @@ import javax.xml.bind.annotation.XmlType;
 
 /**
  * Classic 5.0 {@code ProcMPATKDrain_Instant}: provoked MP attack & drain (e.g. Soulblade Training Bonus Effect).
+ *
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "ProcMpAtkDrainInstantEffect")

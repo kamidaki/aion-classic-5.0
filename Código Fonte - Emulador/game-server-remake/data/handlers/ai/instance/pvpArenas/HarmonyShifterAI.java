@@ -13,7 +13,7 @@ import com.aionemu.gameserver.skillengine.SkillEngine;
 import ai.ShifterAI;
 
 /**
- * @author xTz
+ * @author Lost Academy Group
  */
 @AIName("harmony_shifter")
 public class HarmonyShifterAI extends ShifterAI {

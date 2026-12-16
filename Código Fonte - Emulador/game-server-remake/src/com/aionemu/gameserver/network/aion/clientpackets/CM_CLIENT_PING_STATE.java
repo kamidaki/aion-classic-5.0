@@ -7,6 +7,8 @@ import java.util.Set;
 
 /**
  * Client packet for client state update / heartbeat (decOp 0x0150, wire 0x0222 in 5.0 Classic).
+ *
+ * @author Lost Academy Group
  */
 public class CM_CLIENT_PING_STATE extends AionClientPacket {
 

@@ -7,7 +7,7 @@ import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.skillengine.model.Effect;
 
 /**
- * @author Bobobear
+ * @author Lost Academy Group
  */
 @AIName("base_flag")
 public class FlagBaseNpcAI extends NpcAI {

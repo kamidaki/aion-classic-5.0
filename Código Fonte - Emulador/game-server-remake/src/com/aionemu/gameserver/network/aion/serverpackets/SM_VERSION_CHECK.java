@@ -10,6 +10,9 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 import com.aionemu.gameserver.network.chatserver.ChatServer;
 import com.aionemu.gameserver.utils.time.ServerTime;
 
+/**
+ * @author Lost Academy Group
+ */
 public class SM_VERSION_CHECK extends AionServerPacket {
 
 	private int version;

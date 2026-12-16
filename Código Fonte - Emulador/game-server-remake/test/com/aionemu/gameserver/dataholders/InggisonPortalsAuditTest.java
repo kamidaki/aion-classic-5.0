@@ -26,6 +26,8 @@ import com.aionemu.gameserver.model.templates.portal.QuestReq;
 /**
  * Audit verification for Sanctum/Kaisinel -> Inggison (and Pandaemonium/Marchutan -> Gelkmaros) portals
  * (Part I §5 of the Classic 5.0 General Audit).
+ *
+ * @author Lost Academy Group
  */
 class InggisonPortalsAuditTest {
 

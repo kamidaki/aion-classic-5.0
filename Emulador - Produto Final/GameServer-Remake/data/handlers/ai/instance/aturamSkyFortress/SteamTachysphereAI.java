@@ -18,7 +18,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import ai.ActionItemNpcAI;
 
 /**
- * @author xTz
+ * @author Lost Academy Group
  */
 @AIName("steam_tachysphere")
 public class SteamTachysphereAI extends ActionItemNpcAI {

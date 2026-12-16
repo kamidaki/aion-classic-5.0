@@ -17,6 +17,8 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
  * <p>
  * client_skills 5.0: DeathTriggerBuff, reserved1 = skill do Soul Rest, reserved3 = % do HP máximo (100 no G1, 150 no G2). O HP do servidor não
  * passa do máximo, então o G2 também volta com 100%.
+ *
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "DeathTriggerBuffEffect")

@@ -9,7 +9,7 @@ import com.aionemu.gameserver.model.instance.instancescore.InstanceScore;
 import ai.ActionItemNpcAI;
 
 /**
- * @author xTz
+ * @author Lost Academy Group
  */
 @AIName("pvparenarelics")
 public class RelicsAI extends ActionItemNpcAI {

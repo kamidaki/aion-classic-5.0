@@ -1,5 +1,8 @@
 package com.aionemu.gameserver.services.cron;
 
+/**
+ * @author Lost Academy Group
+ */
 public class CronServiceException extends RuntimeException {
 
 	private static final long serialVersionUID = -354186843536711803L;

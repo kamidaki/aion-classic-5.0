@@ -10,7 +10,7 @@ import com.aionemu.gameserver.skillengine.model.Effect;
 import ai.GeneralNpcAI;
 
 /**
- * @author cheatkiller
+ * @author Lost Academy Group
  */
 @AIName("klawspawn")
 public class KlawspawnAI extends GeneralNpcAI {

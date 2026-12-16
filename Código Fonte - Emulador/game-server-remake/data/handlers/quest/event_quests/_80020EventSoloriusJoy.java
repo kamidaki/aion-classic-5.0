@@ -10,6 +10,9 @@ import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
 
+/**
+ * @author Lost Academy Group
+ */
 public class _80020EventSoloriusJoy extends AbstractQuestHandler {
 
 	private final static int[] npcs = { 799769, 799768, 203170, 203140 };

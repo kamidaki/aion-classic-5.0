@@ -11,6 +11,9 @@ import org.slf4j.LoggerFactory;
 
 import com.aionemu.commons.database.DatabaseFactory;
 
+/**
+ * @author Lost Academy Group
+ */
 public class BookmarkDAO {
 
 	public static List<Bookmark> loadBookmarks(int playerId) {

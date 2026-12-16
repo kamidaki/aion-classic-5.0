@@ -5,6 +5,9 @@ import java.util.Set;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
 import com.aionemu.gameserver.network.aion.AionConnection.State;
 
+/**
+ * @author Lost Academy Group
+ */
 public class CM_HEADING_UPDATE extends AionClientPacket {
 
 	// Client sends this packet after spin effect to update the heading (in that case we already set the heading before we receive this packet)

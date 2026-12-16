@@ -18,7 +18,7 @@ import com.aionemu.gameserver.model.templates.siegelocation.SiegeLocationTemplat
  * Torre com {@code camp_reset_time} 0 (no cliente, {@code camp_war_reset_time} 40000000) nao entra no ciclo: fica
  * protegida para sempre, como nas capturas.
  *
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CampLocation extends SiegeLocation {
 

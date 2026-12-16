@@ -15,7 +15,7 @@ import com.aionemu.gameserver.world.WorldPosition;
 import ai.ActionItemNpcAI;
 
 /**
- * @author xTz
+ * @author Lost Academy Group
  */
 @AIName("explosive_drana_crystal")
 public class ExplosiveDranaCrystalAI extends ActionItemNpcAI {

@@ -21,6 +21,8 @@ import com.aionemu.gameserver.network.aion.iteminfo.ItemInfoBlob.ItemBlobType;
 /**
  * Cor e marca de visual do Wardrobe no blob do item, contra os S 0x1D da captura 06_Sistemas_Novos_5.0 de 2026-09-21 14:56: torso 110301347
  * com o visual 110900536 tingido de 198d94 (aplicado e depois removido) e asa 187000036 com o visual 187060068.
+ *
+ * @author Lost Academy Group
  */
 class WardrobeItemBlobTest {
 

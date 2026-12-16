@@ -9,7 +9,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import ai.portals.PortalAI;
 
 /**
- * @author Luzien
+ * @author Lost Academy Group
  */
 @AIName("kamar_teleport")
 public class KamarTeleportAI extends PortalAI {

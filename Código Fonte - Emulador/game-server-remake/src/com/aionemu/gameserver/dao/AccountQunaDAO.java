@@ -10,6 +10,8 @@ import com.aionemu.commons.database.DatabaseFactory;
 /**
  * Saldo de Quna da conta (account_quna). Toda mudança é uma soma ou subtração atômica no banco, para uma loja web poder creditar com um INSERT
  * ... ON DUPLICATE KEY UPDATE enquanto o jogador está logado.
+ *
+ * @author Lost Academy Group
  */
 public class AccountQunaDAO {
 

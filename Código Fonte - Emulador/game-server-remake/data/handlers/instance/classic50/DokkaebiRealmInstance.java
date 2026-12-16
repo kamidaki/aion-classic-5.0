@@ -6,6 +6,8 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
  * Dokkaebi Realm (IDDokkaebi) - Classic 5.0 6-player dungeon.
+ *
+ * @author Lost Academy Group
  */
 @InstanceID(300670000)
 public class DokkaebiRealmInstance extends AbstractClassic50Instance {

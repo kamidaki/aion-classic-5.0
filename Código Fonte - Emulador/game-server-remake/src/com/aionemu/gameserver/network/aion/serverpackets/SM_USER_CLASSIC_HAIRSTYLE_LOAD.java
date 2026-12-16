@@ -12,6 +12,8 @@ import com.aionemu.gameserver.network.aion.AionConnection;
  * <p>
  * Leitor do Game.dll: 0x8D3DB0 (lista em 0x8D89E0). A captura de 2026-09-21 14:56 traz 1 registro e 1/0 nos slots; o cliente guarda os slots
  * como gratuitos e gratuitos + comprados (0x8CC5F4).
+ *
+ * @author Lost Academy Group
  */
 public class SM_USER_CLASSIC_HAIRSTYLE_LOAD extends AbstractHairstylePacket {
 

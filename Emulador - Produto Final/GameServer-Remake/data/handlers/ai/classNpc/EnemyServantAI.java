@@ -12,7 +12,7 @@ import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 
 /**
- * @author Cheatkiller
+ * @author Lost Academy Group
  */
 @AIName("enemyservant")
 public class EnemyServantAI extends NpcAI {

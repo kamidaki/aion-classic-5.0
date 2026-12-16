@@ -16,7 +16,7 @@ import com.aionemu.gameserver.questEngine.model.QuestStatus;
  *
  * Second step is currently handled by {@link ai.instance.tiamatStrongHold.CapturedDrakanScientistAI}.
  *
- * @author Estrayl
+ * @author Lost Academy Group
  */
 public class _30758SuramaTheBitter extends AbstractQuestHandler {
 

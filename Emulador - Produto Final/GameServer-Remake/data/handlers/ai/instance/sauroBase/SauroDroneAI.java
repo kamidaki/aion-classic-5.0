@@ -7,7 +7,7 @@ import com.aionemu.gameserver.skillengine.model.SkillTemplate;
 import ai.AggressiveNpcAI;
 
 /**
- * @author Estrayl
+ * @author Lost Academy Group
  */
 @AIName("sauro_drone")
 public class SauroDroneAI extends AggressiveNpcAI {

@@ -21,12 +21,11 @@ import com.aionemu.gameserver.model.templates.zone.MaterialZoneTemplate;
 import com.aionemu.gameserver.model.templates.zone.WorldZoneTemplate;
 import com.aionemu.gameserver.model.templates.zone.ZoneInfo;
 import com.aionemu.gameserver.model.templates.zone.ZoneTemplate;
-import com.aionemu.gameserver.model.vortex.VortexLocation;
 import com.aionemu.gameserver.services.ShieldService;
 import com.aionemu.gameserver.world.zone.handler.*;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public final class ZoneService implements GameEngine {
 
@@ -131,45 +130,12 @@ public final class ZoneService implements GameEngine {
 					instance = new PvPZoneInstance(mapId, area);
 					break;
 				default:
-					InvasionZoneInstance invasionZone = getIZI(area);
-					if (invasionZone != null) {
-						instance = invasionZone;
-					} else {
-						instance = new ZoneInstance(mapId, area);
-					}
+					instance = new ZoneInstance(mapId, area);
 			}
 			instance.addHandler(getNewZoneHandler(area.getZoneTemplate().getName()));
 			zones.put(area.getZoneTemplate().getName(), instance);
 		}
 		return zones;
-	}
-
-	private InvasionZoneInstance getIZI(ZoneInfo area) {
-		if (area.getZoneTemplate().getName().name().equals("WAILING_CLIFFS_220050000")
-			|| area.getZoneTemplate().getName().name().equals("BALTASAR_CEMETERY_220050000")
-			|| area.getZoneTemplate().getName().name().equals("THE_LEGEND_SHRINE_220050000")
-			|| area.getZoneTemplate().getName().name().equals("SUDORVILLE_220050000")
-			|| area.getZoneTemplate().getName().name().equals("BALTASAR_HILL_VILLAGE_220050000")
-			|| area.getZoneTemplate().getName().name().equals("BRUSTHONIN_MITHRIL_MINE_220050000")) {
-			return validateZone(area);
-		} else if (area.getZoneTemplate().getName().name().equals("JAMANOK_INN_210060000")
-			|| area.getZoneTemplate().getName().name().equals("THE_STALKING_GROUNDS_210060000")
-			|| area.getZoneTemplate().getName().name().equals("BLACK_ROCK_HOT_SPRING_210060000")
-			|| area.getZoneTemplate().getName().name().equals("FREGIONS_FLAME_210060000")) {
-			return validateZone(area);
-		}
-		return null;
-	}
-
-	private InvasionZoneInstance validateZone(ZoneInfo area) {
-		int mapId = area.getZoneTemplate().getMapid();
-		VortexLocation vortex = DataManager.VORTEX_DATA.getVortexLocation(mapId);
-		if (vortex != null) {
-			InvasionZoneInstance instance = new InvasionZoneInstance(mapId, area);
-			vortex.addZone(instance);
-			return instance;
-		}
-		return null;
 	}
 
 	public void saveMaterialZones() {

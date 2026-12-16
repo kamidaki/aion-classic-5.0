@@ -9,6 +9,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * <li>0x193, resposta ao C 0x107: a outra é a skill sorteada, que o jogador aceita ou recusa;</li>
  * <li>0x194, resposta ao C 0x130: a outra é a skill que ficou no item (a atual, quando ele recusa).</li>
  * </ul>
+ *
+ * @author Lost Academy Group
  */
 public class SM_ITEM_SKILL_REASSIGN extends AionServerPacket {
 

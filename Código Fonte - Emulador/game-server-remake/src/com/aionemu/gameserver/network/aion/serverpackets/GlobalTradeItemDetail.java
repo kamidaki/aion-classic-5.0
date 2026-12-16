@@ -12,6 +12,8 @@ import com.aionemu.gameserver.network.aion.iteminfo.ItemInfoBlob.ItemBlobType;
  * Detalhe do item nos pacotes da Global Auction House: 441 bytes com o mesmo corpo da entrada 0x0B (mana sockets) do blob de item, sem o
  * id da entrada. Nas capturas: skin no offset 2, a cauda B7 D6 / 02 / 01 / 01 / 44 / 01 e o valor de 3 bytes no offset 430 iguais aos do
  * inventário. Item que não é equipamento vem só com a skin (ou zerado, ou com lixo de memória nos anúncios já vendidos): o cliente não lê.
+ *
+ * @author Lost Academy Group
  */
 final class GlobalTradeItemDetail {
 

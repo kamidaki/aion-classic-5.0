@@ -9,7 +9,7 @@ import com.aionemu.gameserver.model.templates.rewards.RewardItem;
 import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @InstanceID(300350000)
 public class ArenaOfChaosInstance extends ChaosTrainingGroundsInstance {

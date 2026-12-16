@@ -20,6 +20,8 @@ import java.time.temporal.TemporalAdjusters;
  *       (e.g. {@code 202612 -> 202701}) so player progress NEVER mixes across months or years</li>
  *   <li>Injectable {@link Clock} enables deterministic unit tests for every calendar boundary</li>
  * </ul>
+ *
+ * @author Lost Academy Group
  */
 public final class BattlePassSeasonCalendar {
 

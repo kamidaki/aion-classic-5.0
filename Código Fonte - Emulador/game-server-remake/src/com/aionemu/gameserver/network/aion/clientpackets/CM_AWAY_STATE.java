@@ -11,6 +11,8 @@ import com.aionemu.gameserver.network.aion.AionConnection.State;
  * Wire 0x03DC (native 0x014E) - C_AWAY_STATE_REQUEST (Game.dll 0x18089A534).
  * Notifies the server when the client enters or leaves AFK/Away state.
  * Payload (5 bytes): [C isAway (0|1)][D idleSeconds]
+ *
+ * @author Lost Academy Group
  */
 public class CM_AWAY_STATE extends AionClientPacket {
 

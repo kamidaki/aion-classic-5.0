@@ -1,7 +1,7 @@
 package com.aionemu.gameserver.model;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public enum EmotionType {
 	NONE(-1), // ACT_EVENT_NONE

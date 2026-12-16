@@ -5,6 +5,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 
 /**
  * EP (Ki do Brawler) do próprio jogador. 5.0 oficial: 0x175, 2 b, no tick de ~1 s seguinte à mudança e só quando o valor muda.
+ *
+ * @author Lost Academy Group
  */
 public class SM_EP_UPDATE extends AionServerPacket {
 

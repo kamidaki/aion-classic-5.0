@@ -9,7 +9,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.GeneralNpcAI;
 
 /**
- * @author Luzien
+ * @author Lost Academy Group
  */
 @AIName("spark_of_darkness")
 public class SparkOfDarknessAI extends GeneralNpcAI {

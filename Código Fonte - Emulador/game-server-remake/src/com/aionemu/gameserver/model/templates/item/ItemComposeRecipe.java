@@ -16,6 +16,8 @@ import javax.xml.bind.annotation.XmlTransient;
 /**
  * Receita do Altar of Transcendence (client_item_compose.xml): {@code material_count} itens do mesmo grupo e a taxa em kinah por fusão;
  * o resultado sai de uma das faixas SAME/UP/TOP, com chance em 1/10000.
+ *
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 public class ItemComposeRecipe {

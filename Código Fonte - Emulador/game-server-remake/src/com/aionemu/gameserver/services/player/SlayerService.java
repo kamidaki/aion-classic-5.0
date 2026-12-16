@@ -30,6 +30,8 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
  * Gerencia os pontos de Slayer acumulados ao abater jogadores de nível muito inferior em território inimigo
  * (Azphel's Curse / Ariel's Curse — rank 1; Azphel's / Ariel's Divine Punishment — rank 2) e o ritual oficial de
  * purificação ("Resolution" / HACTION_PURIFY = 79) realizado em Jucleas (203752, Sanctum) e Balder (204075, Pandaemonium).
+ *
+ * @author Lost Academy Group
  */
 public class SlayerService {
 

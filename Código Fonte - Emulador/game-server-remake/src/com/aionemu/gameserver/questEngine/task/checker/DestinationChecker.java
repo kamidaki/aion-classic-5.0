@@ -3,7 +3,7 @@ package com.aionemu.gameserver.questEngine.task.checker;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public abstract class DestinationChecker {
 

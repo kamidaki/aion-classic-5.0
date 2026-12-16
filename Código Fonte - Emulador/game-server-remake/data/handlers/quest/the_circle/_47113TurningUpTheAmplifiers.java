@@ -16,7 +16,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.PositionUtil;
 
 /**
- * @author Cheatkiller
+ * @author Lost Academy Group
  */
 public class _47113TurningUpTheAmplifiers extends AbstractQuestHandler {
 

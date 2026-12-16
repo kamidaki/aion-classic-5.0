@@ -11,6 +11,8 @@ import com.aionemu.gameserver.model.templates.battle_pass.BattlePassTrigger;
  * Immutable normalized gameplay event evaluated by {@link BattlePassEventDispatcher}.
  * Built strictly from verified server-side gameplay hooks (never from trades, mail, warehouse,
  * Aion Look Shop, duels, or self/same-account interactions).
+ *
+ * @author Lost Academy Group
  */
 public record BattlePassEvent(
 	BattlePassTrigger trigger,

@@ -10,6 +10,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * Opcode 0x019F (415) - S_COMBAT_POWER_BUFF_LIST (legacy name S_DAEVA_PASS_DATA).
  * Game.dll 0x1808CECC0 / helper 0x1808D9910:
  * [C resetFlag][H count] + count * ([D rankId][D rank][D classId][D buffId][S ownerNameOrComment][C flag]).
+ *
+ * @author Lost Academy Group
  */
 public class S_DAEVA_PASS_DATA extends AionServerPacket {
 

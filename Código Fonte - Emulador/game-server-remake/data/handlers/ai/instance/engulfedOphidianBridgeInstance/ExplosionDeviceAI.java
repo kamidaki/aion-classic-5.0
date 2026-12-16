@@ -14,7 +14,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.ActionItemNpcAI;
 
 /**
- * @author cheatkiller
+ * @author Lost Academy Group
  */
 @AIName("engulfedophidianexplosiondevice")
 public class ExplosionDeviceAI extends ActionItemNpcAI {

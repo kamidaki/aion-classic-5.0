@@ -6,6 +6,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 /**
  * Opcode 0x018C (396) - SM_TERRAIN_SECTOR_INFO (216 bytes)
  * Active terrain mesh and physical sector parameters.
+ *
+ * @author Lost Academy Group
  */
 public class SM_TERRAIN_SECTOR_INFO extends AionServerPacket {
     private static final byte[] BASELINE = new byte[] {

@@ -13,6 +13,8 @@ import java.util.Set;
  * ManaStoneInfoBlobEntry (0x0B) - Classic 5.0.
  * A entrada tem exatamente 441 bytes (60 bytes de corpo + 381 bytes da cauda canonica 5.0).
  * Comprovado em capturas Wireshark oficiais do Classic 5.0.
+ *
+ * @author Lost Academy Group
  */
 public class ManaStoneInfoBlobEntry extends ItemBlobEntry {
 

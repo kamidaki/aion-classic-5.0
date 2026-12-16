@@ -18,6 +18,8 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 /**
  * Classic target lock: links one caster to one target and applies the three
  * official damage modifiers while the link is active.
+ *
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "TargetLockEffect")

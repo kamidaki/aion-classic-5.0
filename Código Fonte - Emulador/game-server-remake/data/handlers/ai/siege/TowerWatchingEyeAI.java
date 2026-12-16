@@ -11,6 +11,8 @@ import com.aionemu.gameserver.model.gameobjects.Npc;
  * Watching Eye das torres de Tiamaranta Mesa (ai_name LDF4b_Tower_Boss no cliente). No oficial ele não ataca nem anda: só fica com o
  * aggro. O cliente não tem attack_range nem animação de golpe para o modelo, e as velocidades são 0. A conquista da torre na morte, o
  * "sem respawn" e o HP vêm do {@link BaseProtectorAI}.
+ *
+ * @author Lost Academy Group
  */
 @AIName("ldf4b_tower_boss")
 public class TowerWatchingEyeAI extends BaseProtectorAI {

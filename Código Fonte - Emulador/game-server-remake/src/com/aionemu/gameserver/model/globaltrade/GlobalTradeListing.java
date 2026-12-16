@@ -7,6 +7,8 @@ import com.aionemu.gameserver.model.gameobjects.Item;
  * ser comprado (vai para o comprador), cancelado ou vencido (volta ao vendedor). A linha do anúncio fica como histórico de venda.
  * <p>
  * Os campos mutáveis só mudam dentro do lock do GlobalTradeService.
+ *
+ * @author Lost Academy Group
  */
 public final class GlobalTradeListing {
 

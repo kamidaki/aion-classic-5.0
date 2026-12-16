@@ -30,6 +30,8 @@ import com.aionemu.gameserver.skillengine.model.SkillTemplate;
 
 /**
  * Validates full XSD compliance of skill_templates.xml and verifies Classic 5.0 Gladiator & Templar audit fixes.
+ *
+ * @author Lost Academy Group
  */
 class WarriorSkillsAuditTest {
 

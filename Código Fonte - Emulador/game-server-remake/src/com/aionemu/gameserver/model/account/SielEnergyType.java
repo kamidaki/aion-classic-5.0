@@ -1,5 +1,8 @@
 package com.aionemu.gameserver.model.account;
 
+/**
+ * @author Lost Academy Group
+ */
 public enum SielEnergyType {
 
 	NONE(1),

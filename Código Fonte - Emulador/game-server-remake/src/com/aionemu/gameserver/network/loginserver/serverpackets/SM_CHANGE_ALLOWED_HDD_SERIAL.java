@@ -5,7 +5,7 @@ import com.aionemu.gameserver.network.loginserver.LoginServerConnection;
 import com.aionemu.gameserver.network.loginserver.LsServerPacket;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class SM_CHANGE_ALLOWED_HDD_SERIAL extends LsServerPacket {
 

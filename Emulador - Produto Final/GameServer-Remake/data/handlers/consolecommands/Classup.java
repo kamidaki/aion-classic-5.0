@@ -6,7 +6,7 @@ import com.aionemu.gameserver.services.ClassChangeService;
 import com.aionemu.gameserver.utils.chathandlers.ConsoleCommand;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class Classup extends ConsoleCommand {
 

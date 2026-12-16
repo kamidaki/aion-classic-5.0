@@ -5,7 +5,11 @@ import com.aionemu.gameserver.network.aion.AionClientPacket;
 import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.services.craft.SielHammerService;
 
-/** C_CANCEL_ITEM_CRUSH, decoded 0x152 / wire 0x220, empty payload. */
+/**
+ * C_CANCEL_ITEM_CRUSH, decoded 0x152 / wire 0x220, empty payload.
+ *
+ * @author Lost Academy Group
+ */
 public class CM_SIEL_HAMMER_CANCEL extends AionClientPacket {
 	private boolean valid;
 	public CM_SIEL_HAMMER_CANCEL(int opcode, Set<State> states) { super(opcode, states); }

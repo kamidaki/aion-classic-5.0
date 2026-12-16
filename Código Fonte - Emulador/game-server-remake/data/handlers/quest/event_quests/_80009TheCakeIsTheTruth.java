@@ -8,6 +8,9 @@ import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
 
+/**
+ * @author Lost Academy Group
+ */
 public class _80009TheCakeIsTheTruth extends AbstractQuestHandler {
 
 	public _80009TheCakeIsTheTruth() {

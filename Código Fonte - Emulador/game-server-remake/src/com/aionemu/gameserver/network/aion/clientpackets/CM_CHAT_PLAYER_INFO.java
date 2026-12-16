@@ -11,7 +11,7 @@ import com.aionemu.gameserver.utils.ChatUtil;
 import com.aionemu.gameserver.world.World;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CM_CHAT_PLAYER_INFO extends AionClientPacket {
 

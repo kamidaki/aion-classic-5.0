@@ -16,6 +16,8 @@ import com.aionemu.gameserver.network.aion.AionConnection.State;
 
 /**
  * Leitura dos pedidos capturados do Ascend (C 0x106), do Moreth (C 0x111) e do Book of Legends (C 0xDC, 0xDD, 0xE4).
+ *
+ * @author Lost Academy Group
  */
 class ClassicProgressionClientPacketsTest {
 

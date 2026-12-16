@@ -20,7 +20,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.PositionUtil;
 
 /**
- * @author Source
+ * @author Lost Academy Group
  */
 @AIName("fortressgate")
 public class FortressGateAI extends NpcAI {

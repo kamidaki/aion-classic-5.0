@@ -7,6 +7,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * Opcode 0x0182 (386) - SM_COMBAT_BURST_REMOVE (8 bytes)
  * Official Classic 5.0 combat burst / abnormal effect visual removal.
  * Wire: writeD(effectId) + writeD(targetObjectId).
+ *
+ * @author Lost Academy Group
  */
 public class SM_COMBAT_BURST_REMOVE extends AionServerPacket {
 	private final int effectId;

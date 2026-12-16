@@ -11,7 +11,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 import com.aionemu.gameserver.model.templates.hotspot.HotspotTemplate;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "hotspot_template")
 @XmlAccessorType(XmlAccessType.FIELD)

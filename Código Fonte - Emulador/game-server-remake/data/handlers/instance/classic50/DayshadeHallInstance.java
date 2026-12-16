@@ -6,6 +6,8 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
  * Dayshade Hall (IDGods_Descent_Q) - Classic 5.0 progression instance with 9 static doors.
+ *
+ * @author Lost Academy Group
  */
 @InstanceID(300620000)
 public class DayshadeHallInstance extends AbstractClassic50Instance {

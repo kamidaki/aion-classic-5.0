@@ -12,6 +12,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * <p>
  * Layout verificado no Game.dll (0x1808CB1B0..0x1808CB21E, REA ev_e62f8d76):
  * [D playerObjectId][H count] + count * 9 bytes ([D playerObjectId][D storybookId][C 1]).
+ *
+ * @author Lost Academy Group
  */
 public class SM_STORYBOOK_FINISHED_LIST extends AionServerPacket {
 

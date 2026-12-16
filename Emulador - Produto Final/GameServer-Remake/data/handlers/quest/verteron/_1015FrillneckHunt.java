@@ -14,7 +14,7 @@ import com.aionemu.gameserver.services.QuestService;
  * Title: Frillneck Hunt
  * Zone: Verteron
  * 
- * @author Aion Classic 5.0 Parser Pipeline
+ * @author Lost Academy Group
  */
 public class _1015FrillneckHunt extends AbstractQuestHandler {
 

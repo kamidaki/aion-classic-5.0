@@ -10,7 +10,7 @@ import com.aionemu.gameserver.skillengine.SkillEngine;
 import ai.GeneralNpcAI;
 
 /**
- * @author xTz
+ * @author Lost Academy Group
  */
 @AIName("kuhara_bomb")
 public class KuharaBombAI extends GeneralNpcAI {

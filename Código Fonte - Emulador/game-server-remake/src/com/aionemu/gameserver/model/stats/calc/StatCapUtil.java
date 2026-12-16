@@ -12,7 +12,7 @@ import com.aionemu.gameserver.model.stats.container.RatioType;
 import com.aionemu.gameserver.model.stats.container.StatEnum;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class StatCapUtil {
 

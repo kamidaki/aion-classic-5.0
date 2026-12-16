@@ -13,6 +13,8 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 
 /**
  * Classic 5.0 Skill Skin service (C 0x03DD C_CHANGE_SKILL_SKIN, S 0x01BA S_ADD_SKILL_SKIN, S 0x01BB S_REMOVE_SKILL_SKIN).
+ *
+ * @author Lost Academy Group
  */
 public class SkillSkinService {
 

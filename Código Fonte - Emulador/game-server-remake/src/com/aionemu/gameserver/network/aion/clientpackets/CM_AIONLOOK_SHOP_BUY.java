@@ -10,6 +10,9 @@ import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.services.shop.AionLookShopService;
 import com.aionemu.gameserver.services.shop.AionLookShopService.PurchaseOrder;
 
+/**
+ * @author Lost Academy Group
+ */
 public class CM_AIONLOOK_SHOP_BUY extends AionClientPacket {
 
 	private List<PurchaseOrder> orders;

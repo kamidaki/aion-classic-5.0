@@ -8,6 +8,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * Official Classic 5.0 player object ID echo notification.
  * Dispatched on world entry handshake right after bind point and channel info.
  * Wire: writeD(objectId) + writeD(0).
+ *
+ * @author Lost Academy Group
  */
 public class SM_PLAYER_OBJECT_ID_ECHO extends AionServerPacket {
 	private final int objectId;

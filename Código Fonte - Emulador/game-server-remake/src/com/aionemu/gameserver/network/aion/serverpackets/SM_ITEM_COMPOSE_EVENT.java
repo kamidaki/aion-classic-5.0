@@ -6,6 +6,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 /**
  * 0x1A6, início da fusão no Altar of Transcendence: [D receita][C evento][D ms]. Captura (2 de 2): [D receita][C 1][D 1000], e o resultado
  * chega 1 s depois. Mesmo layout do SM_SIEL_ANVIL_START, de onde vêm os eventos 0 (recusado) e 2 (interrompido).
+ *
+ * @author Lost Academy Group
  */
 public class SM_ITEM_COMPOSE_EVENT extends AionServerPacket {
 

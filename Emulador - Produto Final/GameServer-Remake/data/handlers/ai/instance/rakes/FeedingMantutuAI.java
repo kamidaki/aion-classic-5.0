@@ -9,7 +9,7 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 import ai.ShifterAI;
 
 /**
- * @author xTz
+ * @author Lost Academy Group
  */
 @AIName("feeding_mantutu")
 public class FeedingMantutuAI extends ShifterAI {

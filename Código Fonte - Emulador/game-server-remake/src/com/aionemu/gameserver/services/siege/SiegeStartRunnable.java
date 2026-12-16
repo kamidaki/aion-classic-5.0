@@ -3,7 +3,7 @@ package com.aionemu.gameserver.services.siege;
 import com.aionemu.gameserver.services.SiegeService;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class SiegeStartRunnable implements Runnable {
 

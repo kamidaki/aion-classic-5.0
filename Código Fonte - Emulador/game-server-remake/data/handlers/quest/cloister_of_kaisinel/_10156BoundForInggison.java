@@ -14,6 +14,8 @@ import com.aionemu.gameserver.services.teleport.TeleportService;
 /**
  * Campanha 10156 Bound for Inggison (Classic 5.0).
  * Referência oficial: ScriptDLL64.dll (CQSibylle / CQCainus) e dialogs/10000_19999/quest_q10156.html.
+ *
+ * @author Lost Academy Group
  */
 public class _10156BoundForInggison extends CampaignQuestHandler {
 

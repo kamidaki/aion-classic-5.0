@@ -10,7 +10,7 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_LEGION_SEND_EMBLEM;
 import com.aionemu.gameserver.services.LegionService;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CM_LEGION_SEND_EMBLEM_INFO extends AionClientPacket {
 

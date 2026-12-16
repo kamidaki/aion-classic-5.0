@@ -12,7 +12,7 @@ import com.aionemu.gameserver.network.aion.iteminfo.ItemInfoBlob;
 import com.aionemu.gameserver.services.item.ItemPacketService.ItemAddType;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class SM_WAREHOUSE_ADD_ITEM extends AionServerPacket {
 

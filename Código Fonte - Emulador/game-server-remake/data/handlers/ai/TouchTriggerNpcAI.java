@@ -18,6 +18,8 @@ import com.aionemu.gameserver.utils.PositionUtil;
  * ({@code upper}) contra a altura do jogador. Nas capturas todo disparo caiu dentro dele (anel: até 1,7 m na horizontal e de +1,6 a +4,9 m acima
  * da base, dentro dos 7,5 m do anel). O aviso de movimento chega a cada 500 ms e o jogador voa a até 18 m/s, então o teste é feito ao longo do
  * trecho percorrido desde o último aviso, não só no ponto atual.
+ *
+ * @author Lost Academy Group
  */
 public abstract class TouchTriggerNpcAI extends GeneralNpcAI {
 

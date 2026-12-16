@@ -13,6 +13,8 @@ import com.aionemu.gameserver.network.aion.AionConnection.State;
  * 5.0 oficial (Balic Treasury.pcapng, 29/10): o cliente manda este pacote no lugar do C_DIALOG ao clicar no 802959 Blood Drana Products, e o
  * servidor responde com o S 0x195 ({@link com.aionemu.gameserver.network.aion.serverpackets.SM_COLLECT_OBJECT_PROGRESS}). Quem cuida da coleta é
  * a AI do objeto, pelo mesmo caminho do diálogo (alcance de conversa e evento DIALOG_START).
+ *
+ * @author Lost Academy Group
  */
 public class CM_COLLECT_OBJECT extends AionClientPacket {
 

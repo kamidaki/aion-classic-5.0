@@ -12,6 +12,9 @@ import com.aionemu.gameserver.geoEngine.math.Matrix4f;
 import com.aionemu.gameserver.geoEngine.math.Vector3f;
 import com.aionemu.gameserver.geoEngine.scene.mesh.IndexArray;
 
+/**
+ * @author Lost Academy Group
+ */
 public class Mesh {
 
 	/**

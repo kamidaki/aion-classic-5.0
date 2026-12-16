@@ -4,6 +4,9 @@ import java.nio.Buffer;
 import java.nio.ByteBuffer;
 import java.nio.ShortBuffer;
 
+/**
+ * @author Lost Academy Group
+ */
 public interface IndexArray {
 
 	int get(int i);
