@@ -5,8 +5,6 @@ import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.lostacademy.nav.NavData;
-import com.lostacademy.nav.NavService;
 import com.aionemu.commons.utils.Rnd;
 import com.aionemu.gameserver.ai.AIState;
 import com.aionemu.gameserver.ai.AISubState;
@@ -244,7 +242,7 @@ public class WalkManager {
 			float spawnX = owner.getSpawn().getX();
 			float spawnY = owner.getSpawn().getY();
 			float maxAllowedZDelta = Math.max(4.0f, randomWalkRange * 0.85f);
-			boolean hasNavMap = GeoDataConfig.GEO_NAV_ENABLE && NavData.getInstance().getNavMap(owner.getWorldId()) != null;
+			boolean hasNavMap = GeoDataConfig.NAVIGATION_ENABLE && GeoService.getInstance().getNavigation(owner.getWorldId()) != null;
 
 			for (int attempt = 0; attempt < 6; attempt++) {
 				float nextX = Rnd.nextFloat(diameter) - randomWalkRange + spawnX;
@@ -254,20 +252,20 @@ public class WalkManager {
 				}
 
 				if (hasNavMap) {
-					float targetZ = NavService.getInstance().getNavSurfaceZ(owner.getWorldId(), nextX, nextY, owner.getZ());
+					float targetZ = GeoService.getInstance().getNavigationSurfaceZ(owner.getWorldId(), nextX, nextY, owner.getZ());
 					if (Float.isNaN(targetZ) && GeoDataConfig.GEO_ENABLE) {
 						targetZ = GeoService.getInstance().getValidGroundZ(owner.getWorldId(), nextX, nextY, owner.getZ(), owner.getInstanceId());
 					}
 					if (Float.isNaN(targetZ) || Math.abs(targetZ - owner.getZ()) > maxAllowedZDelta) {
 						continue;
 					}
-					float[][] navPath = NavService.getInstance().navigateToLocation(owner, nextX, nextY, targetZ);
+					float[][] navPath = GeoService.getInstance().findNavigationRoute(owner, nextX, nextY, targetZ);
 					if (navPath != null && navPath.length > 0) {
 						float[] lastWp = navPath[navPath.length - 1];
 						float distToSpawn = (float) PositionUtil.getDistance(lastWp[0], lastWp[1], spawnX, spawnY);
 						float distFromOwner = (float) PositionUtil.getDistance(owner.getX(), owner.getY(), lastWp[0], lastWp[1]);
 						if (distToSpawn <= randomWalkRange * 1.5f && distFromOwner >= 0.8f) {
-							float validEndZ = NavService.getInstance().getNavSurfaceZ(owner.getWorldId(), lastWp[0], lastWp[1], lastWp[2]);
+							float validEndZ = GeoService.getInstance().getNavigationSurfaceZ(owner.getWorldId(), lastWp[0], lastWp[1], lastWp[2]);
 							if (!Float.isNaN(validEndZ)) {
 								lastWp[2] = validEndZ;
 							}

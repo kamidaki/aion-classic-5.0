@@ -19,8 +19,6 @@ import com.aionemu.gameserver.world.WorldMap;
 import com.aionemu.gameserver.world.WorldMapInstance;
 import com.aionemu.gameserver.world.WorldMapType;
 import com.aionemu.gameserver.world.geo.GeoService;
-import com.lostacademy.nativepath.PathDatService;
-import com.lostacademy.nav.NavService;
 
 /**
  * @author Lost Academy Team & Durak
@@ -121,7 +119,7 @@ public class GoTo extends AdminCommand {
 	}
 
 	/**
-	 * Validates and adjusts a .goto destination against GeoData, PathDat and NavMesh so the admin never lands
+	 * Validates and adjusts a .goto destination against GeoData and BANV v2 navigation so the admin never lands
 	 * underneath terrain, inside solid geometry, or on an unwalkable void.
 	 */
 	private static float[] resolveSafeDestination(int worldId, int instanceId, float x, float y, float z) {
@@ -151,15 +149,16 @@ public class GoTo extends AdminCommand {
 		if (!Float.isFinite(candidateZ) || candidateZ <= 0.5f || Math.abs(candidateZ - refZ) > 25f) {
 			return false;
 		}
-		PathDatService pathDat = PathDatService.getInstance();
-		if (pathDat != null && pathDat.temGrade(worldId) && !pathDat.retaAndavel(worldId, x, y, candidateZ, x + 0.25f, y, candidateZ)) {
-			return false;
+		GeoService geo = GeoService.getInstance();
+		if (geo.getNavigation(worldId) != null) {
+			if (!geo.isNavigationWalkable(worldId, instanceId, x, y, candidateZ)) {
+				return false;
+			}
+			if (!geo.isStraightNavigationWalkable(worldId, instanceId, x, y, candidateZ, x + 0.25f, y, candidateZ)) {
+				return false;
+			}
 		}
-		NavService nav = NavService.getInstance();
-		if (nav != null && nav.hasNavMap(worldId) && !nav.isWalkablePoint(worldId, x, y, candidateZ)) {
-			return false;
-		}
-		return GeoService.getInstance().canPass(worldId, x, y, candidateZ + 1.0f, x, y, candidateZ + 1.9f, 0.3f, instanceId);
+		return geo.canPass(worldId, x, y, candidateZ + 1.0f, x, y, candidateZ + 1.9f, 0.3f, instanceId);
 	}
 
 	private void listLocations(Player player) {

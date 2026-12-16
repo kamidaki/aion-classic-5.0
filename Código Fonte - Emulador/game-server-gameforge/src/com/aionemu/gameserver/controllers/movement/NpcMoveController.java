@@ -35,8 +35,6 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.PositionUtil;
 import com.aionemu.gameserver.world.World;
 import com.aionemu.gameserver.world.geo.GeoService;
-import com.lostacademy.nav.NavService;
-import com.lostacademy.nativepath.PathDatService;
 
 /**
  * @author Lost Academy Team & Durak
@@ -64,43 +62,30 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 	private RouteStep currentStep;
 
 	/**
-	 * Estado imutável da rota NavMesh em cache.
+	 * Estado imutável da rota BANV v2 em cache.
 	 *
 	 * Encapsula path + index num objeto único trocado atomicamente via AtomicReference,
 	 * eliminando a race condition entre clearCachedPath() e moveToDestination().
-	 * Qualquer thread que lê pathRef.get() obtém um snapshot coerente — não é possível
-	 * ver path != null mas index já resetado, ou vice-versa.
 	 */
 	private static final class PathState {
 		final float[][] path;
 		final int index;
-		/** caminho da grade oficial (path.dat): os pontos são seguidos um a um, sem cortar quina */
-		final boolean grade;
 
 		PathState(float[][] path, int index) {
-			this(path, index, false);
-		}
-
-		PathState(float[][] path, int index, boolean grade) {
 			this.path = path;
 			this.index = index;
-			this.grade = grade;
 		}
 
 		/** Retorna novo PathState com índice incrementado (imutável). */
 		PathState advance() {
-			return index < path.length - 1 ? new PathState(path, index + 1, grade) : this;
+			return index < path.length - 1 ? new PathState(path, index + 1) : this;
 		}
 
-		/**
-		 * O NPC já passou do ponto corrente. Na grade só quando chegou nele (pontos a 0,5 m numa quina ou numa queda não podem ser
-		 * pulados, senão o NPC corta a quina e entra na parede); na navmesh, dentro da tolerância antiga.
-		 */
+		/** O NPC já chegou ao ponto corrente da rota BANV v2. */
 		boolean chegou(Creature owner, float tolerance) {
 			float[] c = current();
-			if (grade)
-				return PositionUtil.getDistance(owner.getX(), owner.getY(), c[0], c[1]) <= 0.3f && Math.abs(owner.getZ() - c[2]) < 1.5f;
-			return PositionUtil.isInRange(owner, c[0], c[1], c[2], tolerance);
+			return PositionUtil.getDistance(owner.getX(), owner.getY(), c[0], c[1]) <= Math.min(tolerance, 0.75f)
+				&& Math.abs(owner.getZ() - c[2]) < 1.5f;
 		}
 
 		/** Retorna o waypoint corrente ou null se path vazio. */
@@ -117,6 +102,7 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 	/** Referência atômica ao estado da rota — null representa "sem rota válida". */
 	private final AtomicReference<PathState> pathRef = new AtomicReference<>(null);
 	private long lastPathCalcTime;
+	private volatile long unreachableSinceMs;
 	private float lastTargetX;
 	private float lastTargetY;
 	private float lastTargetZ;
@@ -242,17 +228,14 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 				float targetZ = creature.getZ();
 
 				// ========================================================
-				// CAMADA 1: NAVMESH (.nav 3D Navigation Mesh - Sistema Primário)
+				// CAMADA PRIMÁRIA: BANV v2 Navigation (GeoService + PathSearch / FlightRoute)
 				// ========================================================
 				cancelFollow();
-				if (GeoDataConfig.GEO_NAV_ENABLE) {
+				if (GeoDataConfig.NAVIGATION_ENABLE) {
 					long now = System.currentTimeMillis();
 					PathState ps = pathRef.get();
+					boolean hasNav = GeoService.getInstance().getNavigation(owner.getWorldId()) != null;
 
-					// Rerota se:
-					// a) Não há rota ou waypoints atuais foram concluídos
-					// b) Alvo moveu-se > 1.5m desde o último cálculo e já se passaram >= 400ms
-					// c) Tempo decorrido >= 1200ms
 					boolean needRepath = (ps == null || !ps.hasNext());
 					if (!needRepath && ps.path != null && ps.path.length > 0) {
 						float distFromTargetAtCalc = (float) PositionUtil.getDistance(targetX, targetY, targetZ, lastTargetX, lastTargetY, lastTargetZ);
@@ -265,30 +248,30 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 
 					if (needRepath) {
 						lastPathCalcTime = now;
-						// grade oficial (path.dat); a navmesh só onde o mapa não tem grade
-						boolean grade = PathDatService.getInstance().usaGrade(owner);
-						float[][] newPath = grade ? PathDatService.getInstance().caminhoAteAlvo(owner, targetX, targetY, targetZ)
-							: NavService.getInstance().navigateToTarget(owner, creature);
+						float[][] newPath = GeoService.getInstance().findNavigationRoute(owner, targetX, targetY, targetZ);
 						if (newPath != null && newPath.length > 0) {
+							unreachableSinceMs = 0L;
 							lastTargetX = targetX;
 							lastTargetY = targetY;
 							lastTargetZ = targetZ;
 
 							int startIdx = 0;
-							if (!grade && newPath.length > 1 && PositionUtil.isInRange(owner, newPath[0][0], newPath[0][1], newPath[0][2], 1.2f)) {
+							if (newPath.length > 1 && PositionUtil.isInRange(owner, newPath[0][0], newPath[0][1], newPath[0][2], 0.75f)) {
 								startIdx = 1;
 							}
-							ps = new PathState(newPath, startIdx, grade);
+							ps = new PathState(newPath, startIdx);
 							pathRef.set(ps);
 						} else {
-							// Se o mob já possui rota em andamento contornando o obstáculo, preserva-a
 							if (ps != null && ps.hasNext()) {
 								lastPathCalcTime = now + 400;
 							} else {
-								// sem caminho na grade o alvo é inalcançável: fica parado e desiste pelo tempo (AttackManager)
-								if (!grade && canWalkDirectly(owner, targetX, targetY, targetZ)) {
+								if (!hasNav && canWalkDirectly(owner, targetX, targetY, targetZ)) {
+									unreachableSinceMs = 0L;
 									moveToLocation(targetX, targetY, targetZ);
 									break;
+								}
+								if (hasNav && unreachableSinceMs == 0L) {
+									unreachableSinceMs = now;
 								}
 								lastPathCalcTime = now + 300;
 								break;
@@ -298,7 +281,7 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 
 					if (ps != null && ps.hasNext()) {
 						float speed = owner.getGameStats().getMovementSpeedFloat();
-						float tolerance = Math.max(1.2f, speed * 0.35f);
+						float tolerance = Math.max(0.75f, speed * 0.25f);
 
 						while (ps.hasNext()
 								&& ps.index < ps.path.length - 1
@@ -313,6 +296,8 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 							break;
 						}
 					}
+				} else if (canWalkDirectly(owner, targetX, targetY, targetZ)) {
+					moveToLocation(targetX, targetY, targetZ);
 				}
 				break;
 
@@ -326,41 +311,38 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 						break;
 					}
 				}
-				// Rota fixa (npc_walker): o oficial anda em linha reta de um passo ao outro, sem pathfind (a rota já é andável; em
-				// Pandaemonium uma rota oficial cruza uma faixa que o path.dat marca como bloqueada). Só a altura vem do chão.
+				// Rota fixa (npc_walker): anda em linha reta de um passo ao outro, ancorando altura ao chão
 				if (destination == Destination.POINT && owner.isPathWalker()
 					&& (owner.getAi().getState() == AIState.WALKING || owner.getAi().getState() == AIState.FORCED_WALKING)) {
 					moveToLocation(pointX, pointY, pointZ);
 					break;
 				}
-				if (GeoDataConfig.GEO_NAV_ENABLE && destination == Destination.POINT) {
+				if (GeoDataConfig.NAVIGATION_ENABLE && destination == Destination.POINT) {
 					PathState ps = pathRef.get();
+					boolean hasNav = GeoService.getInstance().getNavigation(owner.getWorldId()) != null;
 					if (ps == null || !ps.hasNext()) {
-						// grade oficial (path.dat) para ir a um ponto (volta, rota, andar aleatório); a navmesh só onde o mapa não tem grade
-						boolean grade = PathDatService.getInstance().usaGrade(owner);
-						float[][] newPath = grade ? PathDatService.getInstance().caminho(owner, pointX, pointY, pointZ)
-							: NavService.getInstance().navigateToLocation(owner, pointX, pointY, pointZ);
+						float[][] newPath = GeoService.getInstance().findNavigationRoute(owner, pointX, pointY, pointZ);
 						int startIdx = 0;
-						if (!grade && newPath != null && newPath.length > 1
-							&& PositionUtil.isInRange(owner, newPath[0][0], newPath[0][1], newPath[0][2], 1.2f)) {
+						if (newPath != null && newPath.length > 1
+							&& PositionUtil.isInRange(owner, newPath[0][0], newPath[0][1], newPath[0][2], 0.75f)) {
 							startIdx = 1;
 						}
-						ps = (newPath != null && newPath.length > 0) ? new PathState(newPath, startIdx, grade) : null;
+						ps = (newPath != null && newPath.length > 0) ? new PathState(newPath, startIdx) : null;
 						pathRef.set(ps);
 						if (ps == null) {
-							if (!grade && canWalkDirectly(owner, pointX, pointY, pointZ)) {
+							if (!hasNav && canWalkDirectly(owner, pointX, pointY, pointZ)) {
 								moveToLocation(pointX, pointY, pointZ);
 							} else if (owner.getAi().getState() == AIState.RETURNING) {
 								recoverReturningMovement();
 							} else {
-								abortMove(); // Não move através de obstáculos
+								abortMove();
 							}
 							break;
 						}
 					}
 					if (ps != null && ps.hasNext()) {
 						float speed = owner.getGameStats().getMovementSpeedFloat();
-						float tolerance = Math.max(1.2f, speed * 0.35f);
+						float tolerance = Math.max(0.75f, speed * 0.25f);
 
 						while (ps.index < ps.path.length - 1
 								&& ps.chegou(owner, tolerance)) {
@@ -441,8 +423,8 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 		}
 		float maxZDiff = distance2D + MOVE_CHECK_OFFSET;
 		float geoZ = Float.NaN;
-		if (GeoDataConfig.GEO_NAV_ENABLE) {
-			geoZ = NavService.getInstance().getNavSurfaceZ(owner.getWorldId(), targetX, targetY, pointZ);
+		if (GeoDataConfig.NAVIGATION_ENABLE) {
+			geoZ = GeoService.getInstance().getNavigationSurfaceZ(owner.getWorldId(), targetX, targetY, pointZ);
 		}
 		if (Float.isNaN(geoZ) && GeoDataConfig.GEO_ENABLE) {
 			geoZ = GeoService.getInstance().getZ(owner.getWorldId(), targetX, targetY, pointZ + maxZDiff, pointZ - maxZDiff, owner.getInstanceId());
@@ -478,17 +460,8 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 			tryStoreStep(ownerX, ownerY, ownerZ);
 		}
 
-		// Ponto de um caminho da grade oficial (path.dat): o z já é o piso oficial (erro de 1e-5 m nas capturas) e a reta até ele
-		// acompanha o chão a 0,5 m; o geo aqui escolheria o piso de cima numa queda de borda e o NPC nunca descia.
-		PathState psMov = pathRef.get();
-		boolean pelaGrade = psMov != null && psMov.grade && !owner.isFlying();
-
-		// O destino vai ao cliente com o mesmo piso (geo) em que o NPC é colado a cada tick. Com o z cru do passo (o das capturas
-		// oficiais fica ~0,2 m acima do piso) ou o da navmesh, o cliente subia o NPC até o destino e o pacote seguinte o
-		// baixava de volta: um degrau a cada passo. Também resolve estruturalmente waypoints elevados acima do chão sem nunca
-		// puxar NPCs terrestres para cornijas/tetos e preservando elevadores verticais e NPCs voadores.
 		boolean verticalRoute = isVerticalRoute();
-		if (!owner.isFlying() && GeoDataConfig.GEO_ENABLE && !pelaGrade && !verticalRoute) {
+		if (!owner.isFlying() && GeoDataConfig.GEO_ENABLE && !verticalRoute) {
 			boolean needResolve = targetX != pisoOrigemX || targetY != pisoOrigemY || targetZ != pisoOrigemZ
 				|| (Float.isNaN(pisoAnchorOwnerZ) || (Math.abs(ownerZ - pisoAnchorOwnerZ) > 2.0f && Math.abs(pisoZ - targetZ) > 0.5f));
 			if (needResolve) {
@@ -538,7 +511,7 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 			futureDistPassed = dist;
 		}
 
-		if (futureDistPassed == dist && GeoDataConfig.GEO_NAV_ENABLE
+		if (futureDistPassed == dist && GeoDataConfig.NAVIGATION_ENABLE
 				&& (destination == Destination.TARGET_OBJECT || destination == Destination.POINT)) {
 			// Avança índice ao chegar no waypoint atual (operação atômica CAS)
 			PathState ps = pathRef.get();
@@ -557,17 +530,15 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 		float newZ = (targetDestZ - ownerZ) * distFraction + ownerZ;
 
 		// Clamping de Z contínuo a cada tick para impedir flutuação ou afundamento sob o relevo/pontes.
-		// Primeiro o chão exato do geo (até um degrau de 0,6 m acima): a navmesh é uma aproximação com erro de até meio metro e,
-		// usada aqui, fazia o NPC subir e descer "degraus invisíveis" a cada tick. A navmesh fica para onde o geo não acha chão.
-		if (pelaGrade || verticalRoute) {
-			// na grade ou rota vertical (elevador) o z segue a reta até o ponto
+		if (verticalRoute) {
+			// em rota vertical (elevador) o z segue a reta até o ponto
 		} else if (!owner.isFlying()) {
 			float surfaceZ = Float.NaN;
 			if (GeoDataConfig.GEO_ENABLE)
 				surfaceZ = GeoService.getInstance().getZ(owner.getWorldId(), newX, newY, Math.max(ownerZ, newZ) + 0.6f, Math.min(ownerZ, newZ) - 2.0f,
 					owner.getInstanceId());
-			if (Float.isNaN(surfaceZ))
-				surfaceZ = NavService.getInstance().getNavSurfaceZ(owner.getWorldId(), newX, newY, newZ);
+			if (Float.isNaN(surfaceZ) && GeoDataConfig.NAVIGATION_ENABLE)
+				surfaceZ = GeoService.getInstance().getNavigationSurfaceZ(owner.getWorldId(), newX, newY, newZ);
 			if (Float.isNaN(surfaceZ) && GeoDataConfig.GEO_ENABLE) {
 				// Busca de fallback limitada a +1.6m acima (nunca puxa NPC terrestre para tetos/pilares/pontes acima)
 				float highZ = Math.max(ownerZ, newZ) + 1.6f;
@@ -579,8 +550,8 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 			}
 		} else if (owner.getAi().getState() == AIState.RETURNING) {
 			float surfaceZ = Float.NaN;
-			if (GeoDataConfig.GEO_NAV_ENABLE) {
-				surfaceZ = NavService.getInstance().getNavSurfaceZ(owner.getWorldId(), newX, newY, newZ);
+			if (GeoDataConfig.NAVIGATION_ENABLE) {
+				surfaceZ = GeoService.getInstance().getNavigationSurfaceZ(owner.getWorldId(), newX, newY, newZ);
 			}
 			if (Float.isNaN(surfaceZ) && GeoDataConfig.GEO_ENABLE) {
 				float highZ = Math.max(ownerZ, newZ) + 15.0f;
@@ -770,9 +741,9 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 				return piso;
 		}
 
-		// 3. NavMesh surface fallback anchored at owner elevation
-		if (GeoDataConfig.GEO_NAV_ENABLE) {
-			piso = NavService.getInstance().getNavSurfaceZ(worldId, targetX, targetY, refZ);
+		// 3. BANV v2 navigation graph fallback anchored at owner elevation
+		if (GeoDataConfig.NAVIGATION_ENABLE) {
+			piso = GeoService.getInstance().getNavigationSurfaceZ(worldId, targetX, targetY, refZ);
 			if (!Float.isNaN(piso) && piso <= ownerZ + maxClimb + 1.0f)
 				return piso;
 		}
@@ -866,15 +837,14 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 			}
 		}
 
-		// CAMADA 1: NAVMESH (Obedece o pathfinding 3D NavMesh até o ponto de spawn)
-		if (GeoDataConfig.GEO_NAV_ENABLE) {
+		// CAMADA PRIMÁRIA: BANV v2 Navigation (Obedece o grafo de navegação até o ponto de spawn)
+		if (GeoDataConfig.NAVIGATION_ENABLE) {
 			clearCachedPath();
-			boolean grade = PathDatService.getInstance().usaGrade(owner);
-			float[][] newPath = grade ? PathDatService.getInstance().caminho(owner, spawnX, spawnY, spawnZ)
-				: NavService.getInstance().navigateToLocation(owner, spawnX, spawnY, spawnZ);
+			float[][] newPath = GeoService.getInstance().findNavigationRoute(owner, spawnX, spawnY, spawnZ);
 			if (newPath != null && newPath.length > 0) {
 				boolean startedMoving = started.compareAndSet(false, true);
-				pathRef.set(new PathState(newPath, 0, grade));
+				int startIdx = (newPath.length > 1 && PositionUtil.isInRange(owner, newPath[0][0], newPath[0][1], newPath[0][2], 0.75f)) ? 1 : 0;
+				pathRef.set(new PathState(newPath, startIdx));
 				destination = Destination.POINT;
 				pointX = spawnX;
 				pointY = spawnY;
@@ -990,5 +960,14 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 	public void clearCachedPath() {
 		pathRef.set(null);
 		lastPathCalcTime = 0;
+	}
+
+	public long getMillisUnreachable() {
+		long since = unreachableSinceMs;
+		return since == 0L ? 0L : Math.max(0L, System.currentTimeMillis() - since);
+	}
+
+	public void resetUnreachable() {
+		unreachableSinceMs = 0L;
 	}
 }

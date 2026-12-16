@@ -213,4 +213,13 @@ public class WorldMap implements Iterable<WorldMapInstance> {
 	public void forEachObject(Consumer<VisibleObject> consumer) {
 		instances.values().forEach(instance -> instance.forEachObject(consumer));
 	}
+
+	public boolean hasRealPlayers() {
+		for (WorldMapInstance instance : instances.values()) {
+			if (instance.hasRealPlayers()) {
+				return true;
+			}
+		}
+		return false;
+	}
 }

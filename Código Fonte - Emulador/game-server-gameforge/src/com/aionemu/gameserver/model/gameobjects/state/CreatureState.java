@@ -20,7 +20,8 @@ public enum CreatureState {
 	CHAIR(FLYING.getId() + RESTING.getId(), true), // 2 + 4 (need to stand near a chair, otherwise shows resting state)
 	DEAD(ACTIVE.getId() + FLYING.getId() + RESTING.getId()), // 1 + 2 + 4
 	PRIVATE_SHOP(ACTIVE.getId() + FLYING.getId() + FLOATING_CORPSE.getId(), true), // 1 + 2 + 8
-	LOOTING(RESTING.getId() + FLOATING_CORPSE.getId()); // 4 + 8
+	LOOTING(RESTING.getId() + FLOATING_CORPSE.getId()), // 4 + 8
+	ANY_STANCE(ACTIVE.getId() + FLYING.getId() + RESTING.getId() + FLOATING_CORPSE.getId()); // 1 + 2 + 4 + 8
 
 	private int id;
 	private boolean mustMatchExact;
@@ -40,5 +41,20 @@ public enum CreatureState {
 
 	public boolean mustMatchExact() {
 		return mustMatchExact;
+	}
+
+	/**
+	 * @return true if the creature just stands there, meaning it is not flying, resting, sitting, dead, looting or running a private store
+	 */
+	public static boolean isStanding(int state) {
+		return (state & ANY_STANCE.id) == ACTIVE.id;
+	}
+
+	/**
+	 * @return true if the raw state value names a sitting stance: resting (active + resting) or sitting on a chair
+	 */
+	public static boolean isSitting(int state) {
+		int stance = state & ANY_STANCE.id;
+		return stance == ACTIVE.id + RESTING.id || stance == CHAIR.id;
 	}
 }

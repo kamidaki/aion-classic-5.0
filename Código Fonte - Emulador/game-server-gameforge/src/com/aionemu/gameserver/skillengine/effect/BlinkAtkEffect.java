@@ -16,7 +16,6 @@ import com.aionemu.gameserver.skillengine.model.EffectReserved.ResourceType;
 import com.aionemu.gameserver.utils.PositionUtil;
 import com.aionemu.gameserver.world.World;
 import com.aionemu.gameserver.world.geo.GeoService;
-import com.lostacademy.nav.NavService;
 
 /**
  * Classic 5.0 {@code BlinkAtk}: leaps backward away from the target without inflicting a separate physical weapon hit
@@ -51,8 +50,8 @@ public class BlinkAtkEffect extends EffectTemplate {
 		float targetX = closestCollision.getX();
 		float targetY = closestCollision.getY();
 		float targetZ = closestCollision.getZ();
-		if (GeoDataConfig.GEO_NAV_ENABLE) {
-			float navZ = NavService.getInstance().getNavSurfaceZ(effector.getWorldId(), targetX, targetY, targetZ);
+		if (GeoDataConfig.NAVIGATION_ENABLE) {
+			float navZ = GeoService.getInstance().getNavigationSurfaceZ(effector.getWorldId(), targetX, targetY, targetZ);
 			if (!Float.isNaN(navZ))
 				targetZ = navZ;
 		}

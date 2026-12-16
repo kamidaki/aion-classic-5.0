@@ -217,8 +217,6 @@ public class Node extends Spatial implements Cloneable {
 				if (child != null) {
 					if (child instanceof Node node) {
 						node.cleanUp();
-					} else if (child instanceof NavGeometry nav) {
-						nav.cleanUp();
 					}
 					child.setParent(null);
 				}

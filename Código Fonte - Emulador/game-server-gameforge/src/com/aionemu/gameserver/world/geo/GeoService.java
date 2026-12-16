@@ -1,5 +1,7 @@
 package com.aionemu.gameserver.world.geo;
 
+import java.nio.file.Path;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -14,6 +16,18 @@ import com.aionemu.gameserver.geoEngine.collision.CollisionResults;
 import com.aionemu.gameserver.geoEngine.collision.IgnoreProperties;
 import com.aionemu.gameserver.geoEngine.math.Vector3f;
 import com.aionemu.gameserver.geoEngine.models.GeoMap;
+import com.aionemu.gameserver.geoEngine.navigation.BlockedNodes;
+import com.aionemu.gameserver.geoEngine.navigation.BlockedSnapshot;
+import com.aionemu.gameserver.geoEngine.navigation.NavigationCache;
+import com.aionemu.gameserver.geoEngine.navigation.NavigationSnapshot;
+import com.aionemu.gameserver.geoEngine.navigation.model.Graph;
+import com.aionemu.gameserver.geoEngine.navigation.movement.FlightRoute;
+import com.aionemu.gameserver.geoEngine.navigation.movement.GeoGroundProbe;
+import com.aionemu.gameserver.geoEngine.navigation.movement.MovementCheck;
+import com.aionemu.gameserver.geoEngine.navigation.search.EdgeObstacles;
+import com.aionemu.gameserver.geoEngine.navigation.search.LinkWalk;
+import com.aionemu.gameserver.geoEngine.navigation.search.PathSearch;
+import com.aionemu.gameserver.geoEngine.navigation.search.SearchResult;
 import com.aionemu.gameserver.model.GameEngine;
 import com.aionemu.gameserver.model.Race;
 import com.aionemu.gameserver.model.gameobjects.Creature;
@@ -22,7 +36,8 @@ import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.templates.npc.NpcTemplate;
 import com.aionemu.gameserver.utils.PositionUtil;
-import com.aionemu.gameserver.world.WorldMapType;
+import com.aionemu.gameserver.world.World;
+import com.aionemu.gameserver.world.WorldMap;
 import com.aionemu.gameserver.world.WorldPosition;
 
 /**
@@ -30,16 +45,266 @@ import com.aionemu.gameserver.world.WorldPosition;
  */
 public class GeoService implements GameEngine {
 
+	private static final float[] SURFACE_Z_OFFSETS = { 0f, -1.2f, 1.2f, -2.4f, 2.4f };
+
 	private final Map<Integer, GeoMap> geoMaps = new HashMap<>();
+	private volatile NavigationCache navigationCache;
 
 	@Override
 	public void init() {
 		DataManager.WORLD_MAPS_DATA.forEach(map -> geoMaps.put(map.getMapId(), new GeoMap(map.getMapId())));
 		if (GeoDataConfig.GEO_ENABLE) {
 			GeoWorldLoader.load(geoMaps.values());
+			if (GeoDataConfig.NAVIGATION_ENABLE) {
+				NavigationCache cache = new NavigationCache(
+					Path.of(GeoDataConfig.NAVIGATION_DIRECTORY),
+					GeoDataConfig.NAVIGATION_LAZY_ENABLE,
+					() -> GeoDataConfig.NAVIGATION_CACHE_MAX_MAPS,
+					() -> Math.max(60, GeoDataConfig.NAVIGATION_CACHE_IDLE_UNLOAD_SECONDS) * 1000L,
+					(worldId, masks) -> new BlockedNodes(
+						masks,
+						(type, id, instanceId) -> isDespawnableActive(worldId, type, id, instanceId),
+						instanceId -> {
+							WorldMap map = World.getInstance().getWorldMap(worldId);
+							return map != null && map.getWorldMapInstance(instanceId) != null;
+						}),
+					worldId -> {
+						WorldMap map = World.getInstance().getWorldMap(worldId);
+						return map != null && map.hasRealPlayers();
+					});
+				cache.init(geoMaps.values());
+				navigationCache = cache;
+			}
 		} else {
 			LoggerFactory.getLogger(GeoService.class).warn("Geo data is disabled");
 		}
+	}
+
+	/**
+	 * @return The atomically paired navigation graph and blocked-node cache of the world, or null if unavailable or not loaded yet.
+	 */
+	public NavigationSnapshot getNavigation(int worldId) {
+		NavigationCache cache = navigationCache;
+		return cache != null ? cache.getNavigation(worldId) : null;
+	}
+
+	/**
+	 * @return The navigation graph of the world, or null if it has none (navigation disabled, not loaded yet, or its file is missing or broken).
+	 */
+	public Graph getNavigationGraph(int worldId) {
+		NavigationSnapshot snapshot = getNavigation(worldId);
+		return snapshot != null ? snapshot.graph() : null;
+	}
+
+	/**
+	 * @return The blocked nodes of the world's navigation graph, or null if it has none.
+	 */
+	public BlockedNodes getBlockedNodes(int worldId) {
+		NavigationSnapshot snapshot = getNavigation(worldId);
+		return snapshot != null ? snapshot.blockedNodes() : null;
+	}
+
+	/**
+	 * @return True if the world has a usable navigation file indexed (lazy mode) or loaded (eager mode).
+	 */
+	public boolean hasNavigationForWorld(int worldId) {
+		NavigationCache cache = navigationCache;
+		return cache != null && cache.hasNavigationForWorld(worldId);
+	}
+
+	/**
+	 * Signals that a real player is entering {@code worldId}, triggering non-blocking lazy navigation preload when enabled.
+	 */
+	public void onRealPlayerEnterWorld(int worldId) {
+		NavigationCache cache = navigationCache;
+		if (cache != null) {
+			cache.onRealPlayerEnter(worldId);
+		}
+	}
+
+	/**
+	 * Signals that a real player left {@code worldId}, allowing idle eviction once the map stays empty.
+	 */
+	public void onRealPlayerLeaveWorld(int worldId) {
+		NavigationCache cache = navigationCache;
+		if (cache != null) {
+			cache.onRealPlayerLeave(worldId);
+		}
+	}
+
+	/**
+	 * Cancels periodic navigation cache cleanup and releases cached navigation graphs on server shutdown.
+	 */
+	public void shutdown() {
+		NavigationCache cache = navigationCache;
+		if (cache != null) {
+			cache.shutdown();
+		}
+	}
+
+	/**
+	 * @return True if the despawnable with the baked type and id is active in the instance, see {@link GeoMap#isDespawnableActive}.
+	 */
+	public boolean isDespawnableActive(int worldId, int type, int id, int instanceId) {
+		GeoMap map = geoMaps.get(worldId);
+		return map != null && map.isDespawnableActive(type, id, instanceId);
+	}
+
+	/**
+	 * Resolves the walkable navigation graph surface height at (x, y) nearest to referenceZ, or {@link Float#NaN} if the map
+	 * graph is not loaded or no walkable node exists near that elevation.
+	 */
+	public float getNavigationSurfaceZ(int worldId, float x, float y, float referenceZ) {
+		if (!GeoDataConfig.NAVIGATION_ENABLE || !Float.isFinite(x) || !Float.isFinite(y) || !Float.isFinite(referenceZ)) {
+			return Float.NaN;
+		}
+		Graph graph = getNavigationGraph(worldId);
+		if (graph == null) {
+			return Float.NaN;
+		}
+		float[] probe = new float[3];
+		float[] out = new float[3];
+		float bestZ = Float.NaN;
+		float bestDiff = Float.MAX_VALUE;
+		for (float dz : SURFACE_Z_OFFSETS) {
+			probe[0] = x;
+			probe[1] = y;
+			probe[2] = referenceZ + dz;
+			int node = graph.nodeAt(probe);
+			if (node >= 0) {
+				graph.writePosition(node, out);
+				float diff = Math.abs(out[2] - referenceZ);
+				if (diff < bestDiff) {
+					bestDiff = diff;
+					bestZ = out[2];
+					if (dz == 0f) {
+						return bestZ;
+					}
+				}
+			}
+		}
+		return bestZ;
+	}
+
+	/**
+	 * @return True if (x, y, z) resolves to a walkable, unblocked node in the loaded BANV v2 graph for this world/instance.
+	 */
+	public boolean isNavigationWalkable(int worldId, int instanceId, float x, float y, float z) {
+		NavigationSnapshot snapshot = getNavigation(worldId);
+		if (snapshot == null) {
+			return true;
+		}
+		Graph graph = snapshot.graph();
+		float[] point = { x, y, z };
+		int node = graph.nodeAt(point);
+		if (node < 0) {
+			float surfaceZ = getNavigationSurfaceZ(worldId, x, y, z);
+			if (Float.isNaN(surfaceZ)) {
+				return false;
+			}
+			point[2] = surfaceZ;
+			node = graph.nodeAt(point);
+			if (node < 0) {
+				return false;
+			}
+		}
+		BlockedNodes blockedNodes = snapshot.blockedNodes();
+		BlockedSnapshot blocked = blockedNodes == null ? null : blockedNodes.forInstance(instanceId);
+		return blocked == null || !blocked.isBlocked(node);
+	}
+
+	/**
+	 * @return True if the straight half-metre Bresenham line between the two points is walkable on the loaded BANV v2 graph.
+	 */
+	public boolean isStraightNavigationWalkable(int worldId, int instanceId, float x1, float y1, float z1, float x2, float y2, float z2) {
+		NavigationSnapshot snapshot = getNavigation(worldId);
+		if (snapshot == null) {
+			return true;
+		}
+		BlockedNodes blockedNodes = snapshot.blockedNodes();
+		BlockedSnapshot blocked = blockedNodes == null ? null : blockedNodes.forInstance(instanceId);
+		EdgeObstacles obstacles = new EdgeObstacles() {
+			@Override
+			public boolean blocked(int node) {
+				return blocked != null && blocked.isBlocked(node);
+			}
+
+			@Override
+			public boolean creatureAt(float[] point) {
+				return false;
+			}
+		};
+		return LinkWalk.isWalkable(snapshot.graph(), obstacles, new float[] { x1, y1, z1 }, new float[] { x2, y2, z2 });
+	}
+
+	/**
+	 * Computes a BANV v2 navigation path (or 3D flight route for flying NPCs) from {@code creature} to the requested target point.
+	 *
+	 * @return Array of {@code [x, y, z]} waypoints, or null if no route could be computed.
+	 */
+	public float[][] findNavigationRoute(Creature creature, float targetX, float targetY, float targetZ) {
+		if (creature == null || !GeoDataConfig.NAVIGATION_ENABLE) {
+			return null;
+		}
+		int worldId = creature.getWorldId();
+		int instanceId = creature.getInstanceId();
+		float[] start = { creature.getX(), creature.getY(), creature.getZ() };
+		float[] goal = { targetX, targetY, targetZ };
+
+		NavigationSnapshot snapshot = getNavigation(worldId);
+		BlockedSnapshot blocked = (snapshot != null && snapshot.blockedNodes() != null)
+			? snapshot.blockedNodes().forInstance(instanceId)
+			: null;
+		GeoGroundProbe probe = new GeoGroundProbe(this, worldId, instanceId, blocked);
+
+		if (creature.isFlying()) {
+			float npcHeight = creature.getObjectTemplate() != null ? creature.getObjectTemplate().getBoundRadius().getUpper() : 2.0f;
+			float targetHeight = FlightRoute.DEFAULT_TARGET_HEIGHT;
+			float range2 = (float) PositionUtil.getDistance(start[0], start[1], goal[0], goal[1]);
+			FlightRoute route = FlightRoute.decide(probe, start, goal, range2 * range2, npcHeight, targetHeight, targetHeight, false);
+			if (route.path() != null && route.path().length >= 2) {
+				return route.path();
+			}
+			float[] adjustedGoal = route.goal();
+			if (adjustedGoal != null && probe.nearestHit(start, adjustedGoal, 0, 0.05f) == null) {
+				return new float[][] { start, adjustedGoal };
+			}
+			return null;
+		}
+
+		if (snapshot == null) {
+			return null;
+		}
+		SearchResult result = PathSearch.findRoute(snapshot.graph(), worldId, start, goal, 0, probe, new MovementCheck(probe, worldId));
+		float[][] points = result.points();
+		return (points != null && points.length > 0) ? points : null;
+	}
+
+	/**
+	 * Validates whether {@code effector} can safely pull {@code effected} using line-of-sight and BANV v2 navigation reachability.
+	 */
+	public boolean canPullTarget(Creature effected, Creature effector) {
+		if (effected == null || effector == null) {
+			return false;
+		}
+		if (!canSee(effected, effector)) {
+			return false;
+		}
+		if (!GeoDataConfig.NAVIGATION_ENABLE || effected.isFlying() || effector.isFlying()) {
+			return true;
+		}
+		int worldId = effector.getWorldId();
+		int instanceId = effector.getInstanceId();
+		NavigationSnapshot snapshot = getNavigation(worldId);
+		if (snapshot == null) {
+			return true;
+		}
+		if (isStraightNavigationWalkable(worldId, instanceId, effected.getX(), effected.getY(), effected.getZ(),
+			effector.getX(), effector.getY(), effector.getZ())) {
+			return true;
+		}
+		float[][] route = findNavigationRoute(effected, effector.getX(), effector.getY(), effector.getZ());
+		return route != null && route.length > 0;
 	}
 
 	/**
@@ -65,6 +330,31 @@ public class GeoService implements GameEngine {
 		return map == null ? Float.NaN : map.getZ(x, y, zMax, zMin, instanceId);
 	}
 
+	/**
+	 * @return The upward unit normal of the surface {@link #getZ(int, float, float, float, float, int)} finds, or null if there is none.
+	 */
+	public Vector3f getSurfaceNormal(int worldId, float x, float y, float zMax, float zMin, int instanceId) {
+		GeoMap map = geoMaps.get(worldId);
+		return map == null ? null : map.getSurfaceNormal(x, y, zMax, zMin, instanceId);
+	}
+
+	/**
+	 * @return The ground height at the position that is closest to checkZ, see {@link GeoMap#getBestGroundZ}, or {@link Float#NaN} if none.
+	 */
+	public float getBestGroundZ(int worldId, float x, float y, float checkZ, float maxDistance, int instanceId) {
+		GeoMap map = geoMaps.get(worldId);
+		return map == null ? Float.NaN : map.getBestGroundZ(x, y, checkZ, maxDistance, instanceId);
+	}
+
+	/**
+	 * @return The contact point of the nearest hit on the segment, see {@link GeoMap#getNearestCollisionPoint}, or null if the segment is free.
+	 */
+	public Vector3f getNearestCollisionPoint(int worldId, float x, float y, float z, float targetX, float targetY, float targetZ, int instanceId,
+		byte intentions, IgnoreProperties ignoreProperties) {
+		GeoMap map = geoMaps.get(worldId);
+		return map == null ? null : map.getNearestCollisionPoint(x, y, z, targetX, targetY, targetZ, instanceId, intentions, ignoreProperties);
+	}
+
 	public float getZ(int worldId, float x, float y) {
 		GeoMap map = geoMaps.get(worldId);
 		if (map == null)
@@ -73,8 +363,7 @@ public class GeoService implements GameEngine {
 	}
 
 	/**
-	 * @return z of the terrain heightmap only (no meshes) at x/y, NaN without terrain. Used by the path.dat grid for cells that inherit the
-	 *         terrain height.
+	 * @return z of the terrain heightmap only (no meshes) at x/y, NaN without terrain.
 	 */
 	public float getTerrainHeight(int worldId, float x, float y) {
 		GeoMap map = geoMaps.get(worldId);
@@ -83,29 +372,24 @@ public class GeoService implements GameEngine {
 
 	/**
 	 * Resolves valid ground height near currentZ using expanding vertical search windows.
-	 * Avoids shooting from sky (4000) which hits ceilings/roofs, while tolerating spawn elevation errors.
 	 */
 	public float getValidGroundZ(int worldId, float x, float y, float currentZ, int instanceId) {
 		GeoMap map = geoMaps.get(worldId);
 		if (map == null)
 			return Float.NaN;
 
-		// 1. Janela imediata (+2m / -3m)
 		float z = map.getZ(x, y, currentZ + 2.0f, currentZ - 3.0f, instanceId);
 		if (!Float.isNaN(z))
 			return z;
 
-		// 2. Janela intermediaria (+6m / -10m)
 		z = map.getZ(x, y, currentZ + 6.0f, currentZ - 10.0f, instanceId);
 		if (!Float.isNaN(z))
 			return z;
 
-		// 3. Janela ampla (+15m / -25m) para relevos acidentados e rampas
 		z = map.getZ(x, y, currentZ + 15.0f, currentZ - 25.0f, instanceId);
 		if (!Float.isNaN(z))
 			return z;
 
-		// 4. Fallback apenas se currentZ for zero ou proximo de zero
 		if (currentZ <= 0.1f) {
 			return map.getZ(x, y, 4000, 0, instanceId);
 		}
@@ -226,8 +510,6 @@ public class GeoService implements GameEngine {
 
 	/**
 	 * Terrain agnostic check. It will move along the terrain and only return collisions which are actual obstacles, like trees, walls or steep hills.
-	 * Inclines <= 45° will not be considered as collisions.
-	 * On steep slopes and cliffs it'll return the position nearest to where you can still walk.
 	 */
 	public Vector3f findMovementCollision(Creature creature, float directionAngle, float maxDistance) {
 		double rad = Math.toRadians(directionAngle);
@@ -253,7 +535,6 @@ public class GeoService implements GameEngine {
 		GeoMap geoMap = geoMaps.get(approximatePos.getMapId());
 		if (geoMap == null)
 			return new Vector3f(approximatePos.getX(), approximatePos.getY(), approximatePos.getZ());
-		// client sends CM_MOVE in intervals when moving straight, so we search for possible collisions between lastPos and the server side position
 		return geoMap.getClosestCollision(lastPos.getX(), lastPos.getY(), lastPos.getZ(), approximatePos.getX(),
 			approximatePos.getY(), approximatePos.getZ(), true, approximatePos.getInstanceId(), CollisionIntention.DEFAULT_COLLISIONS.getId(),
 			IgnoreProperties.ANY_RACE);
@@ -263,18 +544,56 @@ public class GeoService implements GameEngine {
 		GeoMap geoMap = geoMaps.get(worldId);
 		if (geoMap != null)
 			geoMap.spawnPlaceableObject(instanceId, staticId);
+		invalidateBlockedNodes(worldId, instanceId);
 	}
 
 	public void despawnPlaceableObject(int worldId, int instanceId, int staticId) {
 		GeoMap geoMap = geoMaps.get(worldId);
 		if (geoMap != null)
 			geoMap.despawnPlaceableObject(instanceId, staticId);
+		invalidateBlockedNodes(worldId, instanceId);
 	}
 
 	public void setDoorState(int worldId, int instanceId, int doorId, boolean open) {
 		GeoMap geoMap = geoMaps.get(worldId);
 		if (geoMap != null)
 			geoMap.setDoorState(instanceId, doorId, open);
+		invalidateBlockedNodes(worldId, instanceId);
+	}
+
+	private void invalidateBlockedNodes(int worldId, int instanceId) {
+		NavigationCache cache = navigationCache;
+		if (cache != null)
+			cache.invalidateInstance(worldId, instanceId);
+	}
+
+	/**
+	 * Releases the cached state of an instance that was destroyed.
+	 */
+	public void removeInstance(int worldId, int instanceId) {
+		NavigationCache cache = navigationCache;
+		if (cache != null)
+			cache.removeInstance(worldId, instanceId);
+		GeoMap map = geoMaps.get(worldId);
+		if (map != null)
+			map.removeInstance(instanceId);
+	}
+
+	/**
+	 * Invalidates the blocked-node cache of every instance of every world (e.g. when the active event theme changes).
+	 */
+	public void invalidateBlockedNodes() {
+		NavigationCache cache = navigationCache;
+		if (cache != null)
+			cache.invalidateAll();
+	}
+
+	public GeoMap getMap(int worldId) {
+		return geoMaps.get(worldId);
+	}
+
+	public Collection<GeoMap> getAllMaps() {
+		return geoMaps.values();
 	}
 
 	public boolean worldHasTerrainMaterials(int worldId) {

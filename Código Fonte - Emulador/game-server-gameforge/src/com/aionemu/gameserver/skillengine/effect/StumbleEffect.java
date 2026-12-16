@@ -17,7 +17,6 @@ import com.aionemu.gameserver.utils.PositionUtil;
 import com.aionemu.gameserver.world.World;
 import com.aionemu.gameserver.world.geo.GeoService;
 import com.aionemu.gameserver.configs.main.GeoDataConfig;
-import com.lostacademy.nav.NavService;
 
 /**
  * @author Lost Academy Team & Durak
@@ -72,9 +71,9 @@ public class StumbleEffect extends EffectTemplate {
 		float destX = closestCollision.getX();
 		float destY = closestCollision.getY();
 		float destZ = closestCollision.getZ();
-		// Corrige Z com NavMesh prioritário e fallback GeoService
-		if (GeoDataConfig.GEO_NAV_ENABLE) {
-			float navZ = NavService.getInstance().getNavSurfaceZ(effected.getWorldId(), destX, destY, destZ);
+		// Corrige Z com grafo de navegação BANV v2 e fallback GeoService
+		if (GeoDataConfig.NAVIGATION_ENABLE) {
+			float navZ = GeoService.getInstance().getNavigationSurfaceZ(effected.getWorldId(), destX, destY, destZ);
 			if (!Float.isNaN(navZ)) {
 				destZ = navZ;
 			} else if (GeoDataConfig.GEO_ENABLE) {

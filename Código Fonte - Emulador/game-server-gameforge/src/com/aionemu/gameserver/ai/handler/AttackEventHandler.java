@@ -22,7 +22,6 @@ import com.aionemu.gameserver.skillengine.model.SkillTemplate;
 import com.aionemu.gameserver.utils.PositionUtil;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 import com.aionemu.gameserver.world.geo.GeoService;
-import com.lostacademy.nav.NavService;
 import com.aionemu.gameserver.configs.main.GeoDataConfig;
 
 /**
@@ -306,22 +305,22 @@ public class AttackEventHandler {
 		float targetY = Float.NaN;
 		float targetZ = Float.NaN;
 
-		// 1. Search reachable NavMesh paths across candidate flee angles away from the airborne player
-		if (GeoDataConfig.GEO_NAV_ENABLE) {
+		// 1. Search reachable BANV v2 navigation paths across candidate flee angles away from the airborne player
+		if (GeoDataConfig.NAVIGATION_ENABLE) {
 			outer:
 			for (float dist : FLEE_DISTANCES) {
 				for (float offsetDeg : FLEE_ANGLE_OFFSETS_DEG) {
 					double rad = baseAngleRad + Math.toRadians(offsetDeg);
 					float candX = npc.getX() + (float) Math.cos(rad) * dist;
 					float candY = npc.getY() + (float) Math.sin(rad) * dist;
-					float candZ = NavService.getInstance().getNavSurfaceZ(npc.getWorldId(), candX, candY, npc.getZ());
+					float candZ = GeoService.getInstance().getNavigationSurfaceZ(npc.getWorldId(), candX, candY, npc.getZ());
 					if (Float.isNaN(candZ) && GeoDataConfig.GEO_ENABLE) {
 						candZ = GeoService.getInstance().getValidGroundZ(npc.getWorldId(), candX, candY, npc.getZ(), npc.getInstanceId());
 					}
 					if (Float.isNaN(candZ)) {
 						continue;
 					}
-					float[][] path = NavService.getInstance().navigateToLocation(npc, candX, candY, candZ);
+					float[][] path = GeoService.getInstance().findNavigationRoute(npc, candX, candY, candZ);
 					if (path != null && path.length > 0) {
 						float[] finalWp = path[path.length - 1];
 						double pathDist2D = PositionUtil.getDistance(npc.getX(), npc.getY(), finalWp[0], finalWp[1]);

@@ -15,7 +15,6 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.world.World;
 import com.aionemu.gameserver.world.geo.GeoService;
 import com.aionemu.gameserver.configs.main.GeoDataConfig;
-import com.lostacademy.nav.NavService;
 
 /**
  * @author Lost Academy Team & Durak
@@ -42,8 +41,8 @@ public class OpenAerialEffect extends EffectTemplate {
 		float z = effect.getEffected().getZ();
 		if (!effect.getEffected().isFlying()) {
 			float groundZ = Float.NaN;
-			if (GeoDataConfig.GEO_NAV_ENABLE) {
-				groundZ = NavService.getInstance().getNavSurfaceZ(
+			if (GeoDataConfig.NAVIGATION_ENABLE) {
+				groundZ = GeoService.getInstance().getNavigationSurfaceZ(
 					effect.getEffected().getWorldId(),
 					effect.getEffected().getX(),
 					effect.getEffected().getY(),
@@ -91,8 +90,8 @@ public class OpenAerialEffect extends EffectTemplate {
 		effected.getEffectController().unsetAbnormal(AbnormalState.OPENAERIAL);
 		if (!effected.isFlying()) {
 			float groundZ = Float.NaN;
-			if (GeoDataConfig.GEO_NAV_ENABLE) {
-				groundZ = NavService.getInstance().getNavSurfaceZ(
+			if (GeoDataConfig.NAVIGATION_ENABLE) {
+				groundZ = GeoService.getInstance().getNavigationSurfaceZ(
 					effected.getWorldId(),
 					effected.getX(),
 					effected.getY(),

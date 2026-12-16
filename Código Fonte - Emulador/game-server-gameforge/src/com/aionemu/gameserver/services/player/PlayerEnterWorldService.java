@@ -11,7 +11,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.lostacademy.nav.NavData;
+import com.aionemu.gameserver.world.geo.GeoService;
 import com.aionemu.gameserver.configs.administration.AdminConfig;
 import com.aionemu.gameserver.configs.main.GSConfig;
 import com.aionemu.gameserver.configs.main.PeriodicSaveConfig;
@@ -230,7 +230,7 @@ public final class PlayerEnterWorldService {
 			});
 
 			World.getInstance().storeObject(player);
-			NavData.getInstance().onPlayerEnterMap(player.getWorldId());
+			GeoService.getInstance().onRealPlayerEnterWorld(player.getWorldId());
 
 			if (validateFortressZone(player))
 				validateVortexZone(player);
@@ -260,7 +260,6 @@ public final class PlayerEnterWorldService {
 			}
 
 			StigmaService.onPlayerLogin(player);
-			player.getEquipment().validateEquippedItemsOnLogin();
 			InstanceService.onPlayerLogin(player);
 
 			// 1. SM_ENTER_WORLD_CHECK (0x0133)

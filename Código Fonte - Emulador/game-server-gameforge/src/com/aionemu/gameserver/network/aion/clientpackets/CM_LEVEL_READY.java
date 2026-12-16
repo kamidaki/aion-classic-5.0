@@ -7,7 +7,7 @@ import com.aionemu.gameserver.configs.main.GeoDataConfig;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.templates.world.WorldMapTemplate;
 import com.aionemu.gameserver.utils.PacketSendUtility;
-import com.lostacademy.nav.NavData;
+import com.aionemu.gameserver.world.geo.GeoService;
 import com.aionemu.gameserver.model.animations.ArrivalAnimation;
 import com.aionemu.gameserver.model.gameobjects.Pet;
 import com.aionemu.gameserver.model.gameobjects.Summon;
@@ -86,18 +86,18 @@ public class CM_LEVEL_READY extends AionClientPacket {
 		if (activePlayer.isSpawned()) {
 			World.getInstance().despawn(activePlayer);
 		}
-		// Gatilho sob demanda NavData: jogador concluiu carregamento do mapa
-		NavData.getInstance().onPlayerEnterMap(activePlayer.getWorldId());
+		// Trigger lazy BANV v2 navigation preload for the map the player entered
+		GeoService.getInstance().onRealPlayerEnterWorld(activePlayer.getWorldId());
 
 		// Spawn player into the world.
 		World.getInstance().spawn(activePlayer);
 
 		WorldMapTemplate templateMaps = DataManager.WORLD_MAPS_DATA.getTemplate(activePlayer.getWorldId());
 		String mapName = templateMaps != null && templateMaps.getName() != null ? templateMaps.getName() : "ID " + activePlayer.getWorldId();
-		boolean hasNavMesh = GeoDataConfig.GEO_NAV_ENABLE && NavData.getInstance().getNavMap(activePlayer.getWorldId()) != null;
+		boolean hasNav = GeoDataConfig.NAVIGATION_ENABLE && GeoService.getInstance().hasNavigationForWorld(activePlayer.getWorldId());
 		String navMessage;
-		if (hasNavMesh) {
-			navMessage = String.format("\uE0D0Mapa: %s | Navegação NPC: NavMesh (.nav) \uE0CB", mapName);
+		if (hasNav) {
+			navMessage = String.format("\uE0D0Mapa: %s | Navegação NPC: Navigation (.nav) \uE0CB", mapName);
 		} else {
 			navMessage = String.format("\uE0D0 Mapa: %s | Navegação NPC: Sem dados disponíveis \uE0CD", mapName);
 		}
@@ -162,7 +162,7 @@ public class CM_LEVEL_READY extends AionClientPacket {
 		sendPacket(new SM_FRIEND_STATUS(2));
 
 		EventService.getInstance().onEnterMap(activePlayer);
-		com.aionemu.gameserver.services.player.BattlePassService.getInstance().onLevelReady(activePlayer);
+		com.aionemu.gameserver.services.player.BattlePassService.getInstance().onEnterMap(activePlayer, activePlayer.getWorldId());
 
 		var team = activePlayer.getCurrentTeam();
 		if (team != null)

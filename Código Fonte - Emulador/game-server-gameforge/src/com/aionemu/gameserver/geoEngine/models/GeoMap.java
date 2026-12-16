@@ -31,7 +31,10 @@ public class GeoMap extends Node {
 	private static final Logger log = LoggerFactory.getLogger(GeoMap.class);
 	public static final float COLLISION_CHECK_Z_OFFSET = 1;
 	private static final float COLLISION_BOUND_OFFSET = 0.5f;
+	private static final float GROUND_ABOVE_TOLERANCE = 0.1f;
+	private static final float GROUND_ABOVE_PENALTY = 10000f;
 	private static final int NODE_CHUNK_SIZE = 256;
+	private static final Vector3f DOWN = new Vector3f(0, 0, -1);
 
 	/**
 	 * Pool de CollisionResults por thread para canPassPhysical — elimina alocação de heap em hot path.
@@ -108,6 +111,10 @@ public class GeoMap extends Node {
 		this.terrain = terrain;
 	}
 
+	public Terrain getTerrain() {
+		return terrain;
+	}
+
 	private Node getOrCreateChunk(Spatial child) {
 		// Guard against null worldBound (e.g. Geometry with 0 vertices / empty stub mesh)
 		if (child.getWorldBound() == null) {
@@ -147,18 +154,83 @@ public class GeoMap extends Node {
 	 * Also returns {@link Float#NaN} if ignoreSlopingSurface is true and the surface angle is >45° (too steep to safely stand on).
 	 */
 	public float getZ(float x, float y, float zMax, float zMin, int instanceId, boolean ignoreSlopingSurface) {
+		if (zMax < zMin)
+			return Float.NaN;
 		CollisionResults results = new CollisionResults(CollisionIntention.PHYSICAL.getId(), instanceId);
 		results.setInvalidateSlopingSurface(ignoreSlopingSurface);
-		Vector3f origin = new Vector3f(x, y, zMax);
-		Vector3f target = new Vector3f(x, y, zMin);
-		target.subtractLocal(origin).normalizeLocal(); // convert to direction vector
-		Ray r = new Ray(origin, target);
+		Ray r = new Ray(new Vector3f(x, y, zMax), DOWN);
 		r.setLimit(zMax - zMin);
 		collideWith(r, results);
 		if (terrain != null)
 			terrain.collideAtOrigin(r, results);
 		CollisionResult closestCollision = results.getClosestCollision();
 		return closestCollision == null ? Float.NaN : closestCollision.getContactPoint().z;
+	}
+
+	/**
+	 * @return The upward unit normal of the surface whose z {@link #getZ(float, float, float, float, int)} returns, or null if none.
+	 */
+	public Vector3f getSurfaceNormal(float x, float y, float zMax, float zMin, int instanceId) {
+		if (zMax < zMin)
+			return null;
+		CollisionResults results = new CollisionResults(CollisionIntention.PHYSICAL.getId(), instanceId);
+		results.setCollectSurfaceNormals(true);
+		Ray r = new Ray(new Vector3f(x, y, zMax), DOWN);
+		r.setLimit(zMax - zMin);
+		collideWith(r, results);
+		if (terrain != null)
+			terrain.collideAtOrigin(r, results);
+		CollisionResult closestCollision = results.getClosestCollision();
+		return closestCollision == null ? null : closestCollision.getSurfaceNormal();
+	}
+
+	/**
+	 * Ground height at (x, y) that is closest to checkZ (preferring surfaces at or below checkZ).
+	 */
+	public float getBestGroundZ(float x, float y, float checkZ, float maxDistance, int instanceId) {
+		CollisionResults results = new CollisionResults(
+			(byte) (CollisionIntention.PHYSICAL.getId() | CollisionIntention.PHYSICAL_SEE_THROUGH.getId()),
+			instanceId, IgnoreProperties.ANY_RACE);
+		Ray r = new Ray(new Vector3f(x, y, checkZ + maxDistance), DOWN);
+		r.setLimit(2 * maxDistance);
+		collideWith(r, results);
+
+		float best = Float.NaN;
+		float bestScore = 0f;
+		float terrainHeight = terrain == null ? Float.NaN : terrain.getBilinearZAt(x, y);
+		if (!Float.isNaN(terrainHeight) && Math.abs(checkZ - terrainHeight) <= maxDistance) {
+			best = terrainHeight;
+			bestScore = groundScore(checkZ, terrainHeight);
+		}
+		for (CollisionResult result : results) {
+			float h = result.getContactPoint().z;
+			float score = groundScore(checkZ, h);
+			if (Float.isNaN(best) || score < bestScore) {
+				best = h;
+				bestScore = score;
+			}
+		}
+		return best;
+	}
+
+	private static float groundScore(float checkZ, float height) {
+		float d = checkZ - height;
+		float score = d;
+		if (d < 0) {
+			score = -d;
+			if (score > GROUND_ABOVE_TOLERANCE)
+				score += GROUND_ABOVE_PENALTY;
+		}
+		return score;
+	}
+
+	/**
+	 * Nearest hit on the segment from (x, y, z) to (targetX, targetY, targetZ).
+	 */
+	public Vector3f getNearestCollisionPoint(float x, float y, float z, float targetX, float targetY, float targetZ, int instanceId, byte intentions,
+		IgnoreProperties ignoreProperties) {
+		CollisionResult closestCollision = getCollisions(x, y, z, targetX, targetY, targetZ, instanceId, intentions, ignoreProperties).getClosestCollision();
+		return closestCollision == null ? null : closestCollision.getContactPoint();
 	}
 
 	public Vector3f getClosestCollision(float x, float y, float z, float targetX, float targetY, float targetZ, boolean atNearGroundZ, int instanceId,
@@ -382,6 +454,45 @@ public class GeoMap extends Node {
 		if (node != null) {
 			node.setActive(instanceId, false);
 		}
+	}
+
+	/**
+	 * Clears the despawnable states of a destroyed instance.
+	 */
+	public void removeInstance(int instanceId) {
+		for (DespawnableNode node : despawnables.values())
+			node.setActive(instanceId, false);
+		for (DespawnableNode node : despawnableHouseDoors.values())
+			node.setActive(instanceId, false);
+		for (DespawnableNode[] doors : despawnableDoors.values()) {
+			for (DespawnableNode door : doors) {
+				if (door != null)
+					door.setActive(instanceId, false);
+			}
+		}
+	}
+
+	/**
+	 * Whether the despawnable with the baked type and id is active for the instance.
+	 */
+	public boolean isDespawnableActive(int type, int id, int instanceId) {
+		return switch (type) {
+			case 1 -> com.aionemu.gameserver.services.event.EventService.getInstance().getEventTheme().getId() == id;
+			case 2 -> {
+				DespawnableNode placeable = despawnables.get(id);
+				yield placeable != null && placeable.isActive(instanceId);
+			}
+			case 4 -> {
+				DespawnableNode houseDoor = despawnableHouseDoors.get(id);
+				yield houseDoor != null && houseDoor.isActive(instanceId);
+			}
+			case 6, 7 -> {
+				DespawnableNode[] doors = despawnableDoors.get(id);
+				DespawnableNode door = doors == null ? null : doors[type == 6 ? 0 : 1];
+				yield door != null && door.isActive(instanceId);
+			}
+			default -> false;
+		};
 	}
 
 	public void setDoorState(int instanceId, int doorId, boolean open) {

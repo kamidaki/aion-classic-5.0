@@ -47,62 +47,32 @@ public class GeoDataConfig {
 	public static boolean GEO_SHIELDS_ENABLE;
 
 	/**
+	 * Enable BANV v2 navigation graphs ({@code data/navigation/<mapId>.nav}) for NPC pathfinding and movement.
 	 */
+	@Property(key = "gameserver.navigation.enable", defaultValue = "true")
+	public static boolean NAVIGATION_ENABLE;
 
 	/**
+	 * Directory containing BANV v2 {@code <mapId>.nav} navigation graph files.
 	 */
+	@Property(key = "gameserver.navigation.directory", defaultValue = "data/navigation")
+	public static String NAVIGATION_DIRECTORY;
 
 	/**
-	 * Enable NavMesh system
+	 * Load navigation graphs lazily when real players enter a map and evict idle empty maps automatically.
 	 */
-	@Property(key = "gameserver.geodata.nav.enable", defaultValue = "true")
-	public static boolean GEO_NAV_ENABLE;
+	@Property(key = "gameserver.navigation.lazy.enable", defaultValue = "true")
+	public static boolean NAVIGATION_LAZY_ENABLE;
 
 	/**
-	 * NavMesh data directory
+	 * Maximum number of decoded navigation maps retained simultaneously in the LRU cache (active maps are never evicted).
 	 */
-	@Property(key = "gameserver.geodata.nav.dir", defaultValue = "data/nav/")
-	public static String GEO_NAV_DIR;
+	@Property(key = "gameserver.navigation.cache.max_maps", defaultValue = "15")
+	public static int NAVIGATION_CACHE_MAX_MAPS;
 
 	/**
-	 * Enable forced movement nav fallback
+	 * Idle timeout in seconds before an empty map's navigation graph is unloaded from memory (minimum 60s).
 	 */
-	@Property(key = "gameserver.geodata.forced_move.nav_fallback", defaultValue = "true")
-	public static boolean FORCED_MOVE_NAV_FALLBACK;
-
-	/**
-	 * Official navigation grid (client levels/X-path.dat in data/native-path/) for NPC chase and return to spawn. The navmesh stays as
-	 * fallback where the grid finds no path.
-	 */
-	@Property(key = "gameserver.geodata.pathdat.enable", defaultValue = "true")
-	public static boolean PATHDAT_ENABLE;
-
-	@Property(key = "gameserver.geodata.pathdat.dir", defaultValue = "data/native-path/")
-	public static String PATHDAT_DIR;
-
-	/**
-	 * Split straight path segments where the interpolated height leaves the floor by more than 0.5 m (the official server sends one straight
-	 * segment and the NPC visibly cuts through ramps and stairs). false = exactly as official.
-	 */
-	@Property(key = "gameserver.geodata.pathdat.follow_floor", defaultValue = "true")
-	public static boolean PATHDAT_FOLLOW_FLOOR;
-
-	/**
-	 * Max A* nodes per search on the path.dat grid.
-	 */
-	@Property(key = "gameserver.geodata.pathdat.max_nodes", defaultValue = "100000")
-	public static int PATHDAT_MAX_NODES;
-
-	/**
-	 * Chase: a walking route longer than this (meters) makes the target unreachable (the NPC gives up).
-	 */
-	@Property(key = "gameserver.geodata.pathdat.max_path_length", defaultValue = "100")
-	public static float PATHDAT_MAX_PATH_LENGTH;
-
-	/**
-	 * Allow NPCs to drop from ledges (path.dat drop links). The official server does it; false = always walk (ramp/stairs).
-	 */
-	@Property(key = "gameserver.geodata.pathdat.allow_drop", defaultValue = "false")
-	public static boolean PATHDAT_ALLOW_DROP;
-
+	@Property(key = "gameserver.navigation.cache.idle_unload_seconds", defaultValue = "300")
+	public static int NAVIGATION_CACHE_IDLE_UNLOAD_SECONDS;
 }

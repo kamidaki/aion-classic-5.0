@@ -13,7 +13,6 @@ import com.aionemu.gameserver.utils.PositionUtil;
 import com.aionemu.gameserver.world.World;
 import com.aionemu.gameserver.configs.main.GeoDataConfig;
 import com.aionemu.gameserver.world.geo.GeoService;
-import com.lostacademy.nav.NavService;
 
 /**
  * @author Lost Academy Team & Durak
@@ -37,8 +36,8 @@ public class DashEffect extends DamageEffect {
 			float targetX = closestCollision.getX();
 			float targetY = closestCollision.getY();
 			float targetZ = closestCollision.getZ();
-			if (GeoDataConfig.GEO_NAV_ENABLE) {
-				float navZ = NavService.getInstance().getNavSurfaceZ(effect.getEffector().getWorldId(), targetX, targetY, targetZ);
+			if (GeoDataConfig.NAVIGATION_ENABLE) {
+				float navZ = GeoService.getInstance().getNavigationSurfaceZ(effect.getEffector().getWorldId(), targetX, targetY, targetZ);
 				if (!Float.isNaN(navZ)) {
 					targetZ = navZ;
 				}
