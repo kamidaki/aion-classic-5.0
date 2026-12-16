@@ -25,7 +25,7 @@ Esta documentação centraliza os links oficiais de download, conteúdo técnico
 
 | Data da Publicação | Identificação | Conteúdo do Patch | Link Oficial de Download | Status |
 | :---: | :--- | :--- | :--- | :---: |
-| **24/11/2026** | Patch Final Client 5.0 | Patch final do Client 5.0, incluindo portabilidade do Bard em 60% | [Google Drive](https://drive.google.com/file/d/1HG40mYkXW5872ObBTJ8sk5kyw1SqGJwr/view?usp=sharing) | **Atual** |
+| **24/11/2026** | Patch Final Client 5.0 | Patch final do Client 5.0, incluindo portabilidade do Bard | [Google Drive](https://drive.google.com/file/d/1HG40mYkXW5872ObBTJ8sk5kyw1SqGJwr/view?usp=sharing) | **Atual** |
 
 ---
 
