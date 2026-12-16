@@ -11,6 +11,8 @@ import com.aionemu.gameserver.services.globaltrade.GlobalTradeService;
 /**
  * C_GLOBAL_TRADE_COMMIT, decodificado 0x117 (cru 0x1ED): [D objeto][Q preço total][Q quantidade][D moeda], 24 bytes (2 de 2 capturas).
  * O cru 0x1ED estava com o CM_GUILD_SEARCH da 4.x, que não fazia nada.
+ *
+ * @author Lost Academy Group
  */
 public class CM_GLOBAL_TRADE_COMMIT extends AionClientPacket {
 

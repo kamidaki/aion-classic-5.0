@@ -9,7 +9,7 @@ import com.aionemu.gameserver.model.templates.item.actions.ItemActions;
 import com.aionemu.gameserver.model.templates.recipe.RecipeTemplate;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class BrokerRecipeFilter extends BrokerFilter {
 

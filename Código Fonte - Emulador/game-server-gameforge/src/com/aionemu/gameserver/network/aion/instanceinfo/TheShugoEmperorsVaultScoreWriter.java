@@ -6,6 +6,8 @@ import com.aionemu.gameserver.model.instance.instancescore.NormalScore;
 
 /**
  * Created by Yeats on 01.05.2016.
+ *
+ * @author Lost Academy Group
  */
 public class TheShugoEmperorsVaultScoreWriter extends InstanceScoreWriter<NormalScore> {
 

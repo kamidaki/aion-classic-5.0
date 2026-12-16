@@ -6,6 +6,8 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
  * Jakunerk Game (IDPogusgame) - Classic 5.0 24-player event instance.
+ *
+ * @author Lost Academy Group
  */
 @InstanceID(330010000)
 public class JakunerkGameInstance extends AbstractClassic50Instance {

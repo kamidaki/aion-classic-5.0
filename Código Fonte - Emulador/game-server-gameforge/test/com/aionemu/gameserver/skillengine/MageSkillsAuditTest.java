@@ -34,6 +34,8 @@ import com.aionemu.gameserver.skillengine.model.SkillTemplate;
 
 /**
  * Validates full XSD compliance and Classic 5.0 Sorcerer & Spiritmaster audit fixes.
+ *
+ * @author Lost Academy Group
  */
 class MageSkillsAuditTest {
 

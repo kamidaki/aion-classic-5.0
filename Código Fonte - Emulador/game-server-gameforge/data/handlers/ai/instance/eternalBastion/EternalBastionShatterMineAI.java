@@ -8,7 +8,7 @@ import com.aionemu.gameserver.model.gameobjects.state.CreatureSeeState;
 import com.aionemu.gameserver.skillengine.SkillEngine;
 
 /**
- * @author Estrayl
+ * @author Lost Academy Group
  */
 @AIName("eternal_bastion_shatter_mine")
 public class EternalBastionShatterMineAI extends EternalBastionConstructAI {

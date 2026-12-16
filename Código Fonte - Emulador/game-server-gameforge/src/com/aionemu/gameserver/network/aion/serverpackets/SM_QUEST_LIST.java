@@ -6,6 +6,9 @@ import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.AionServerPacket;
 import com.aionemu.gameserver.questEngine.model.QuestState;
 
+/**
+ * @author Lost Academy Group
+ */
 public class SM_QUEST_LIST extends AionServerPacket {
 
 	private List<QuestState> questStates;

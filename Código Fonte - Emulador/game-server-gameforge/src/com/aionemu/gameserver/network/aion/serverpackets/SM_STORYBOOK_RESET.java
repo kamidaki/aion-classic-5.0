@@ -6,6 +6,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 /**
  * Opcode 0x014F (335) - S_USER_STORY_BOOK_RESET (8 bytes).
  * Game.dll 0x1808CB750: [D playerObjId][D resetFlag].
+ *
+ * @author Lost Academy Group
  */
 public class SM_STORYBOOK_RESET extends AionServerPacket {
 

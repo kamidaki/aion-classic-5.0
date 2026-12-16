@@ -9,7 +9,7 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 
 /**
- * @author Tibald, Estrayl
+ * @author Lost Academy Group
  */
 @AIName("eternal_bastion_construct")
 public class EternalBastionConstructAI extends NpcAI {

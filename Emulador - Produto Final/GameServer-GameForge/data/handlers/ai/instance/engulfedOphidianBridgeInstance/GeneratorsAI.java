@@ -7,7 +7,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import ai.ActionItemNpcAI;
 
 /**
- * @author Cheatkiller
+ * @author Lost Academy Group
  */
 @AIName("engulfedophidiangens")
 public class GeneratorsAI extends ActionItemNpcAI {

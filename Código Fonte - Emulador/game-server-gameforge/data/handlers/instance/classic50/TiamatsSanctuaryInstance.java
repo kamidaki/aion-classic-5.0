@@ -6,6 +6,8 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
  * Tiamat's Sanctuary (IDDragonlord) - Classic 5.0 endgame 6-player raid.
+ *
+ * @author Lost Academy Group
  */
 @InstanceID(301000000)
 public class TiamatsSanctuaryInstance extends AbstractClassic50Instance {

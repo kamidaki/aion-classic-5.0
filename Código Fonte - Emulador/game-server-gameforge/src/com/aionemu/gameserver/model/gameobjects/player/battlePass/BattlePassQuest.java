@@ -7,6 +7,9 @@ import com.aionemu.gameserver.model.templates.battle_pass.BattlePassActionTempla
 import com.aionemu.gameserver.model.templates.battle_pass.BattlePassMissionTemplate;
 import com.aionemu.gameserver.model.templates.battle_pass.BattleQuestType;
 
+/**
+ * @author Lost Academy Group
+ */
 public class BattlePassQuest {
 
 	private final int objectId;

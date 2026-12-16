@@ -14,6 +14,9 @@ import com.aionemu.gameserver.questEngine.model.QuestStatus;
 import com.aionemu.gameserver.services.QuestService;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 
+/**
+ * @author Lost Academy Group
+ */
 public class _3095ADecisiveClue extends AbstractQuestHandler {
 
 	public _3095ADecisiveClue() {

@@ -7,6 +7,8 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
  * Vindachinerk's Infinity Cube (IDCubeQ) - Classic 5.0 solo timed cube challenge.
+ *
+ * @author Lost Academy Group
  */
 @InstanceID(300710000)
 public class VindachinerksInfinityCubeInstance extends AbstractClassic50Instance {

@@ -24,6 +24,8 @@ import com.aionemu.gameserver.model.gameobjects.player.Player;
  *   <li>Exact binary wire framing: {@code [4B LE totalLen][4B LE uncompLen][zlib(0xCD 0x00 0x01 0x00 + UTF-16LE XML + 0x00 0x00)]}.</li>
  * </ul>
  * Only applied to brand-new characters whose {@code shortcuts} blob is null; never overwrites existing characters.
+ *
+ * @author Lost Academy Group
  */
 public final class QuickbarPresetService {
 

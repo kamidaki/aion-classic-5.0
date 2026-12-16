@@ -16,6 +16,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 /**
  * Teste unitario de conformidade do pacote SM_L2AUTH_LOGIN_CHECK (0xC6 / 198)
  * com as capturas oficiais do Aion Classic 5.0 (Wireshark).
+ *
+ * @author Lost Academy Group
  */
 class L2AuthLoginCheckTest {
 

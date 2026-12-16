@@ -64,6 +64,8 @@ import com.aionemu.gameserver.services.shop.CosmeticExclusivityIndex;
  *   <li>Orthogonal {@code BattlePassEventDispatcher} (SUM, SLIDING_WINDOW, DISTINCT, COMPOSITE, resets, profile isolation)</li>
  *   <li>Dynamic 3-month exclusivity index in {@code AionLookShopService} (catalog filter + purchase lock + year wrap)</li>
  * </ul>
+ *
+ * @author Lost Academy Group
  */
 class DaevaPassAndShopStaticDataTest {
 

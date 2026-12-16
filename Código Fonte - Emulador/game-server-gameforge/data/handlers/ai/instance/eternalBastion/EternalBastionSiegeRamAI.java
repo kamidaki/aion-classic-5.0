@@ -7,7 +7,7 @@ import com.aionemu.gameserver.skillengine.SkillEngine;
 import com.aionemu.gameserver.skillengine.model.SkillTemplate;
 
 /**
- * @author Estrayl
+ * @author Lost Academy Group
  */
 @AIName("eternal_bastion_siege_ram")
 public class EternalBastionSiegeRamAI extends EternalBastionAssaulterNpcAI {

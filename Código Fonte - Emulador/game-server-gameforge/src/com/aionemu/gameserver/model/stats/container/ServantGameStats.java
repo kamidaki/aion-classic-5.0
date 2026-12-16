@@ -5,7 +5,7 @@ import com.aionemu.gameserver.model.stats.calc.Stat2;
 import com.aionemu.gameserver.utils.stats.CalculationType;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class ServantGameStats extends SummonedObjectGameStats {
 

@@ -16,6 +16,8 @@ import com.aionemu.commons.database.DatabaseFactory;
 
 /**
  * Persistence for Rank #1 Combat Talent ranking comments (MySQL + SQLite HA compatible).
+ *
+ * @author Lost Academy Group
  */
 public final class RankingCommentDAO {
 

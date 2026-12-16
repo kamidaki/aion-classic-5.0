@@ -16,7 +16,7 @@ import com.aionemu.gameserver.world.WorldType;
 import com.aionemu.gameserver.world.zone.ZoneAttributes;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "map")
 @XmlAccessorType(XmlAccessType.NONE)

@@ -9,7 +9,7 @@ import com.aionemu.commons.scripting.classlistener.ClassListener;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class AIHandlerClassListener implements ClassListener {
 

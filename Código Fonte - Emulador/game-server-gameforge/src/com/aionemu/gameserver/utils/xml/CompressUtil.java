@@ -5,7 +5,7 @@ import java.util.zip.Deflater;
 import java.util.zip.Inflater;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public final class CompressUtil {
 

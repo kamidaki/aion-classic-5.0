@@ -10,7 +10,7 @@ import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.services.TradeService;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CM_BUY_TRADE_IN_TRADE extends AionClientPacket {
 

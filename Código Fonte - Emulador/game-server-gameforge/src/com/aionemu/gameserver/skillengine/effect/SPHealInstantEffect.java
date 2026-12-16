@@ -13,7 +13,7 @@ import com.aionemu.gameserver.skillengine.model.EffectReserved.ResourceType;
 /**
  * Ganho de SP (energia do Revenant): EX_SP_Recover_10/20/30 pelo penalty_skill_succ dos golpes, TH_ElectricCharge, poções de SP.
  *
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "SPHealInstantEffect")

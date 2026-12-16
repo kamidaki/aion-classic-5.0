@@ -6,6 +6,8 @@ import com.aionemu.gameserver.model.gameobjects.Npc;
 
 /**
  * Created by Yeats on 01.05.2016.
+ *
+ * @author Lost Academy Group
  */
 @AIName("IDSweep_Boss")
 public class IDSweep_Bosses extends IDSweep_Shugos {

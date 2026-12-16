@@ -9,6 +9,8 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_CHARACTER_CHANGE_RES
 /**
  * Opcode wire 0x0228 - C_CHARACTER_CHANGE_REQUEST.
  * Payload: [D targetOrFlag] (4 bytes). Responds with S_CHARACTER_CHANGE_RESULT (0x01B6).
+ *
+ * @author Lost Academy Group
  */
 public class CM_CHARACTER_CHANGE_REQUEST extends AionClientPacket {
 

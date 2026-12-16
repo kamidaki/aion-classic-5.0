@@ -19,7 +19,7 @@ import com.aionemu.gameserver.world.WorldPosition;
 import ai.GeneralNpcAI;
 
 /**
- * @author xTz
+ * @author Lost Academy Group
  */
 @AIName("reian_bomber")
 public class ReianBomberAI extends GeneralNpcAI {

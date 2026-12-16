@@ -6,6 +6,8 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
  * Udas Temple (IDTemple_Up) - Classic 6-player dungeon with 4 static doors.
+ *
+ * @author Lost Academy Group
  */
 @InstanceID(300150000)
 public class UdasTempleInstance extends AbstractClassic50Instance {

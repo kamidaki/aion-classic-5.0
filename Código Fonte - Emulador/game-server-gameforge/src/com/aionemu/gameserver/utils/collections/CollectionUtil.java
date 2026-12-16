@@ -5,6 +5,9 @@ import java.util.function.Supplier;
 
 import org.slf4j.LoggerFactory;
 
+/**
+ * @author Lost Academy Group
+ */
 public class CollectionUtil {
 
 	private CollectionUtil() {

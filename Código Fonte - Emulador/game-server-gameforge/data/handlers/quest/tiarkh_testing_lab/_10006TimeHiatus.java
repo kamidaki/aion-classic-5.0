@@ -14,7 +14,7 @@ import com.aionemu.gameserver.services.QuestService;
  * Title: Time Hiatus
  * Zone: Tiarkh Testing Lab
  * 
- * @author Aion Classic 5.0 Parser Pipeline
+ * @author Lost Academy Group
  */
 public class _10006TimeHiatus extends AbstractQuestHandler {
 

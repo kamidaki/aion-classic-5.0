@@ -17,7 +17,7 @@ import com.aionemu.gameserver.world.geo.GeoService;
 import ai.ActionItemNpcAI;
 
 /**
- * @author Sykra
+ * @author Lost Academy Group
  */
 @AIName("chest_teleporter")
 public class ChestTeleporterAI extends ActionItemNpcAI {

@@ -3,6 +3,9 @@ package com.aionemu.gameserver.utils.cron;
 import com.aionemu.gameserver.services.cron.RunnableRunner;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 
+/**
+ * @author Lost Academy Group
+ */
 public class ThreadPoolManagerRunnableRunner extends RunnableRunner {
 
 	@Override

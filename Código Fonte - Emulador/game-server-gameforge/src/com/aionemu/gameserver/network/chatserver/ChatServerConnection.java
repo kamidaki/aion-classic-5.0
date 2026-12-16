@@ -17,7 +17,7 @@ import com.aionemu.gameserver.network.chatserver.serverpackets.SM_CS_AUTH;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class ChatServerConnection extends AConnection<CsServerPacket> {
 

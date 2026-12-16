@@ -14,6 +14,8 @@ import javax.xml.bind.annotation.XmlType;
 /**
  * Nível de crescimento da Legion (legion/legion_growth.xml, gerado do PC/client_guild_growth.xml): exp para chegar a cada nível (o contador
  * zera a cada nível) e o que a Legion ganha ao chegar nele.
+ *
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "legion_growth")
 @XmlAccessorType(XmlAccessType.FIELD)

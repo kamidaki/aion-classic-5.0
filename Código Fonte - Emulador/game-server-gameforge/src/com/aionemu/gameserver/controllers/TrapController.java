@@ -3,6 +3,9 @@ package com.aionemu.gameserver.controllers;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.services.summons.TrapService;
 
+/**
+ * @author Lost Academy Group
+ */
 public class TrapController extends NpcController {
 
 	@Override

@@ -6,7 +6,7 @@ import com.aionemu.gameserver.model.instance.instancescore.InstanceScore;
 import com.aionemu.gameserver.network.PacketWriteHelper;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public abstract class InstanceScoreWriter<T extends InstanceScore<?>> extends PacketWriteHelper {
 

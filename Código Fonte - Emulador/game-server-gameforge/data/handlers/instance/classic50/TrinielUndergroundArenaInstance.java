@@ -7,6 +7,8 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
  * Triniel Underground Arena (Map 320090000) - Aion Classic 5.0 instance handler.
+ *
+ * @author Lost Academy Group
  */
 @InstanceID(320090000)
 public class TrinielUndergroundArenaInstance extends AbstractClassic50Instance {

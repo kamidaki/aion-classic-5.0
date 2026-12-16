@@ -28,7 +28,7 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 import ai.AggressiveNpcAI;
 
 /**
- * @author xTz, Yeats, Estrayl
+ * @author Lost Academy Group
  */
 @AIName("brigade_general_vasharti")
 public class BrigadeGeneralVashartiAI extends AggressiveNpcAI implements HpPhases.PhaseHandler {

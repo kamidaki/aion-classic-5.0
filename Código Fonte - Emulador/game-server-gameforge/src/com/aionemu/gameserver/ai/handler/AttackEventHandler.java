@@ -25,7 +25,7 @@ import com.aionemu.gameserver.world.geo.GeoService;
 import com.aionemu.gameserver.configs.main.GeoDataConfig;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class AttackEventHandler {
 

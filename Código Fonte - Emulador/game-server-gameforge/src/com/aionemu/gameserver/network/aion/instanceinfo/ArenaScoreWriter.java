@@ -8,7 +8,7 @@ import com.aionemu.gameserver.model.templates.rewards.ArenaRewardItem;
 import com.aionemu.gameserver.model.templates.rewards.RewardItem;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class ArenaScoreWriter extends InstanceScoreWriter<PvPArenaScore> {
 

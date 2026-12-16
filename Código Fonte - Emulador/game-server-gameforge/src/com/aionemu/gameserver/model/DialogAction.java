@@ -5,7 +5,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public final class DialogAction {
 

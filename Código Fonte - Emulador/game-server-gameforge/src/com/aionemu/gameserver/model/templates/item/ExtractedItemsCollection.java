@@ -6,7 +6,7 @@ import javax.xml.bind.annotation.XmlType;
 import com.aionemu.gameserver.model.Chance;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlType(name = "ExtractedItemsCollection")
 public class ExtractedItemsCollection extends ResultedItemsCollection implements Chance {

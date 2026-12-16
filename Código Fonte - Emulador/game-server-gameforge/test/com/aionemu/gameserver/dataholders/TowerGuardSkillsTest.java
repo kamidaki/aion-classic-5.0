@@ -20,6 +20,8 @@ import com.aionemu.gameserver.model.templates.npcskill.NpcSkillTemplates;
 /**
  * Listas dos guardas de torre de Tiamaranta (fix_50_torre_skills.py): carregam pelo JAXB do servidor, nenhum guarda tem lista
  * em outro arquivo (o NpcSkillData fica só com a primeira) e a cadeia fecha em laço.
+ *
+ * @author Lost Academy Group
  */
 class TowerGuardSkillsTest {
 

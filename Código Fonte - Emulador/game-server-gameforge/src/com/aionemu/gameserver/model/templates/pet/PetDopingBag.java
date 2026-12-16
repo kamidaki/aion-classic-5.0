@@ -3,7 +3,7 @@ package com.aionemu.gameserver.model.templates.pet;
 import java.util.Arrays;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class PetDopingBag {
 

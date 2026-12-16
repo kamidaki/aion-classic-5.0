@@ -13,7 +13,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 
 /**
- * @author Cheatkiller
+ * @author Lost Academy Group
  */
 @AIName("kharun")
 public class KharunAI extends NpcAI {

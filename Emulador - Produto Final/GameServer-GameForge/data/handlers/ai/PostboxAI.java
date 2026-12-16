@@ -10,7 +10,7 @@ import com.aionemu.gameserver.services.player.PlayerMailboxState;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 
 /**
- * @author ATracer
+ * @author Lost Academy Group
  */
 @AIName("postbox")
 public class PostboxAI extends NpcAI {

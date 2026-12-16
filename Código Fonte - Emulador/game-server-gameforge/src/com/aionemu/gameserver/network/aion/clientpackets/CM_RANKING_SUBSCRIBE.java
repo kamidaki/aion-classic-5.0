@@ -13,6 +13,8 @@ import com.aionemu.gameserver.services.ranking.RankingService;
 /**
  * Opcode wire 0x0181 (dec 0x00F3) - CM_RANKING_SUBSCRIBE
  * Sent by client on login with [D tipo][C isLocalServer].
+ *
+ * @author Lost Academy Group
  */
 public class CM_RANKING_SUBSCRIBE extends AionClientPacket {
 

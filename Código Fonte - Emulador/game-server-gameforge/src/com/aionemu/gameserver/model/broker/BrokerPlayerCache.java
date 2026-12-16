@@ -6,7 +6,7 @@ import java.util.List;
 import com.aionemu.gameserver.model.gameobjects.BrokerItem;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class BrokerPlayerCache {
 

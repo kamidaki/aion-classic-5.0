@@ -11,6 +11,9 @@ import java.nio.ByteBuffer;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * @author Lost Academy Group
+ */
 public class AionPacketHandler {
 
 	private static final Logger log = LoggerFactory.getLogger(AionPacketHandler.class);

@@ -24,6 +24,8 @@ import com.aionemu.gameserver.model.items.ItemId;
  * <p>
  * A lista de uma Legion são as receitas da raça dela, na ordem do id (S 0x15A). Kinah e itens são doados pelos membros (C_GUILD 0x14); o kinah
  * vai no pacote como o item {@link ItemId#KINAH}. Essência e fragmento de essência não são doáveis.
+ *
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "legion_craft")
 @XmlAccessorType(XmlAccessType.FIELD)

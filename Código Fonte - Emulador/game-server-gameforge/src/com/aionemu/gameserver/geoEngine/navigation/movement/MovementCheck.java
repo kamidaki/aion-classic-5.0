@@ -29,6 +29,8 @@ import com.aionemu.gameserver.utils.PositionUtil;
  *
  * <p>The stop point: a blocked walk reports the last ground point the step walk
  * reached, or {@code from} when no step was made. See {@link #walkStop}.</p>
+ *
+ * @author Lost Academy Group
  */
 public final class MovementCheck implements WalkChecks {
 

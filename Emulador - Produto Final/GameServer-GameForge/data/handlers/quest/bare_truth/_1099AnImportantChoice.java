@@ -14,7 +14,7 @@ import com.aionemu.gameserver.services.QuestService;
  * Title: An Important Choice
  * Zone: The Hidden Truth
  * 
- * @author Aion Classic 5.0 Parser Pipeline
+ * @author Lost Academy Group
  */
 public class _1099AnImportantChoice extends AbstractQuestHandler {
 

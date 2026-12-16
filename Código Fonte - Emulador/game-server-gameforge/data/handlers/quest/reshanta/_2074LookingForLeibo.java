@@ -14,7 +14,7 @@ import com.aionemu.gameserver.services.QuestService;
  * Title: Looking for Leibo
  * Zone: Reshanta
  * 
- * @author Aion Classic 5.0 Parser Pipeline
+ * @author Lost Academy Group
  */
 public class _2074LookingForLeibo extends AbstractQuestHandler {
 

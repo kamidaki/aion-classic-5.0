@@ -29,7 +29,7 @@ import com.aionemu.gameserver.utils.xml.XmlUtil;
 import com.sun.xml.bind.v2.util.ByteArrayOutputStreamEx;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class XmlMerger {
 

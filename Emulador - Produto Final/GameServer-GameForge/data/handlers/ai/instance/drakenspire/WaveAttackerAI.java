@@ -8,7 +8,7 @@ import com.aionemu.gameserver.model.gameobjects.Npc;
 import ai.AggressiveNoLootNpcAI;
 
 /**
- * @author Estrayl
+ * @author Lost Academy Group
  */
 @AIName("wave_attacker")
 public class WaveAttackerAI extends AggressiveNoLootNpcAI {

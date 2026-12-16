@@ -14,7 +14,7 @@ import com.aionemu.gameserver.services.QuestService;
  * Title: First Steps of the Revenant
  * Zone: Path of the Daeva Ceremony
  * 
- * @author Aion Classic 5.0 Parser Pipeline
+ * @author Lost Academy Group
  */
 public class _20110FirstStepsOfTheRevenant extends AbstractQuestHandler {
 

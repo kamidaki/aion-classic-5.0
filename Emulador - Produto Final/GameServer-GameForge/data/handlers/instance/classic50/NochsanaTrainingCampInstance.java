@@ -6,6 +6,8 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
  * Nochsana Training Camp (IDAb1_MiniCastle) - Classic Abyss training fortress.
+ *
+ * @author Lost Academy Group
  */
 @InstanceID(300030000)
 public class NochsanaTrainingCampInstance extends AbstractClassic50Instance {

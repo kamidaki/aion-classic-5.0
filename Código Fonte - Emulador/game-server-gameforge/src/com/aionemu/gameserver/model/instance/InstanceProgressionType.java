@@ -1,7 +1,7 @@
 package com.aionemu.gameserver.model.instance;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public enum InstanceProgressionType {
 	REINFORCE_MEMBER(12 * 1024 * 1024), // 12582912

@@ -30,7 +30,7 @@ import com.aionemu.gameserver.model.templates.quest.Rewards;
 import com.aionemu.gameserver.model.templates.quest.XMLStartCondition;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Quest")
@@ -233,10 +233,7 @@ public class QuestTemplate implements L10n {
 			case TEMPLAR:
 				return knightSelectableReward == null ? Collections.emptyList() : knightSelectableReward;
 			case GUNNER:
-			case PHOENIX:
 				return gunnerSelectableReward == null ? Collections.emptyList() : gunnerSelectableReward;
-			case BARD:
-				return bardSelectableReward == null ? Collections.emptyList() : bardSelectableReward;
 		}
 		return Collections.emptyList();
 	}

@@ -25,7 +25,7 @@ import com.aionemu.gameserver.world.World;
 import ai.AggressiveNpcAI;
 
 /**
- * @author Yeats
+ * @author Lost Academy Group
  */
 @AIName("enraged_queen_modor")
 public class EnragedQueenModorAI extends AggressiveNpcAI implements HpPhases.PhaseHandler {

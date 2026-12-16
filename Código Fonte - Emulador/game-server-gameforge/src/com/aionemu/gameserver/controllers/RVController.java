@@ -1,21 +1,14 @@
 package com.aionemu.gameserver.controllers;
 
-import java.util.HashMap;
-import java.util.Map;
 
 import com.aionemu.gameserver.configs.administration.AdminConfig;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.player.RequestResponseHandler;
-import com.aionemu.gameserver.model.team.alliance.PlayerAllianceService;
-import com.aionemu.gameserver.model.team.group.PlayerGroup;
-import com.aionemu.gameserver.model.team.group.PlayerGroupService;
 import com.aionemu.gameserver.model.templates.spawns.SpawnTemplate;
-import com.aionemu.gameserver.model.vortex.VortexLocation;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_QUESTION_WINDOW;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.services.RiftService;
-import com.aionemu.gameserver.services.VortexService;
 import com.aionemu.gameserver.services.rift.RiftEnum;
 import com.aionemu.gameserver.services.rift.RiftInformer;
 import com.aionemu.gameserver.services.rift.RiftManager;
@@ -24,15 +17,13 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.audit.AuditLogger;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class RVController extends NpcController {
 
 	private boolean isMaster = false;
-	private boolean isVortex = false;
 	private boolean isVolatile = false;
 	private boolean isInvasion = false;
-	private final Map<Integer, Player> passedPlayers = new HashMap<>();
 	private SpawnTemplate slaveSpawnTemplate;
 	private Npc slave;
 	private Integer maxEntries;
@@ -48,12 +39,10 @@ public class RVController extends NpcController {
 	 */
 	public RVController(Npc slave, RiftEnum riftTemplate) {
 		this.riftTemplate = riftTemplate;
-		this.isVortex = riftTemplate.isVortex();
 		this.maxEntries = riftTemplate.getEntries();
 		this.minLevel = riftTemplate.getMinLevel();
 		this.maxLevel = riftTemplate.getMaxLevel();
-		this.deSpawnedTime = ((int) (System.currentTimeMillis() / 1000))
-			+ (isVortex ? VortexService.getInstance().getDuration() * 3600 : RiftService.getInstance().getDuration() * 3600);
+		this.deSpawnedTime = ((int) (System.currentTimeMillis() / 1000)) + (RiftService.getInstance().getDuration() * 3600);
 		this.isInvasion = riftTemplate.isInvasionRift();
 
 		if (slave != null)// master rift should be created
@@ -67,12 +56,10 @@ public class RVController extends NpcController {
 
 	public RVController(Npc slave, RiftEnum riftTemplate, boolean isWithGuards) {
 		this.riftTemplate = riftTemplate;
-		this.isVortex = riftTemplate.isVortex();
 		this.maxEntries = riftTemplate.getEntries();
 		this.minLevel = riftTemplate.getMinLevel();
 		this.maxLevel = riftTemplate.getMaxLevel();
-		this.deSpawnedTime = ((int) (System.currentTimeMillis() / 1000))
-			+ (isVortex ? VortexService.getInstance().getDuration() * 3600 : RiftService.getInstance().getDuration() * 3600);
+		this.deSpawnedTime = ((int) (System.currentTimeMillis() / 1000)) + (RiftService.getInstance().getDuration() * 3600);
 		this.isInvasion = riftTemplate.isInvasionRift();
 
 		if (slave != null)// master rift should be created
@@ -95,60 +82,27 @@ public class RVController extends NpcController {
 	}
 
 	private void onRequest(Player player) {
-		if (isVortex) {
-			RequestResponseHandler<Npc> responseHandler = new RequestResponseHandler<Npc>(getOwner()) {
+		RequestResponseHandler<Npc> responseHandler = new RequestResponseHandler<Npc>(getOwner()) {
 
-				@Override
-				public void acceptRequest(Npc requester, Player responder) {
-					if (onAccept(responder)) {
-						if (responder.isInTeam()) {
-							if (responder.getCurrentTeam() instanceof PlayerGroup) {
-								PlayerGroupService.removePlayer(responder);
-							} else {
-								PlayerAllianceService.removePlayer(responder);
-							}
-						}
+			@Override
+			public void acceptRequest(Npc requester, Player responder) {
+				if (onAccept(responder)) {
+					int worldId = slaveSpawnTemplate.getWorldId();
+					float x = slaveSpawnTemplate.getX();
+					float y = slaveSpawnTemplate.getY();
+					float z = slaveSpawnTemplate.getZ();
 
-						VortexLocation loc = VortexService.getInstance().getLocationByRift(requester.getNpcId());
-						TeleportService.teleportTo(responder, loc.getStartPoint());
-
-						PacketSendUtility.sendPacket(responder, SM_SYSTEM_MESSAGE.STR_MSG_INVADE_DIRECT_PORTAL_OPEN_NOTICE());
-
-						// Update passed players count
-						passedPlayers.put(responder.getObjectId(), responder);
-						syncPassed(true);
-					}
+					TeleportService.teleportTo(responder, worldId, x, y, z);
+					// Update passed players count
+					syncPassed();
 				}
-
-			};
-
-			boolean requested = player.getResponseRequester().putRequest(904304, responseHandler);
-			if (requested) {
-				PacketSendUtility.sendPacket(player, new SM_QUESTION_WINDOW(904304, getOwner().getObjectId(), 5));
 			}
-		} else {
-			RequestResponseHandler<Npc> responseHandler = new RequestResponseHandler<Npc>(getOwner()) {
 
-				@Override
-				public void acceptRequest(Npc requester, Player responder) {
-					if (onAccept(responder)) {
-						int worldId = slaveSpawnTemplate.getWorldId();
-						float x = slaveSpawnTemplate.getX();
-						float y = slaveSpawnTemplate.getY();
-						float z = slaveSpawnTemplate.getZ();
+		};
 
-						TeleportService.teleportTo(responder, worldId, x, y, z);
-						// Update passed players count
-						syncPassed(false);
-					}
-				}
-
-			};
-
-			boolean requested = player.getResponseRequester().putRequest(SM_QUESTION_WINDOW.STR_ASK_PASS_BY_DIRECT_PORTAL, responseHandler);
-			if (requested) {
-				PacketSendUtility.sendPacket(player, new SM_QUESTION_WINDOW(SM_QUESTION_WINDOW.STR_ASK_PASS_BY_DIRECT_PORTAL, 0, 0));
-			}
+		boolean requested = player.getResponseRequester().putRequest(SM_QUESTION_WINDOW.STR_ASK_PASS_BY_DIRECT_PORTAL, responseHandler);
+		if (requested) {
+			PacketSendUtility.sendPacket(player, new SM_QUESTION_WINDOW(SM_QUESTION_WINDOW.STR_ASK_PASS_BY_DIRECT_PORTAL, 0, 0));
 		}
 	}
 
@@ -168,10 +122,6 @@ public class RVController extends NpcController {
 			return false;
 		}
 
-		if (isVortex && getUsedEntries() >= getMaxEntries()) {
-			return false;
-		}
-
 		return true;
 	}
 
@@ -184,10 +134,6 @@ public class RVController extends NpcController {
 
 	public boolean isMaster() {
 		return isMaster;
-	}
-
-	public boolean isVortex() {
-		return isVortex;
 	}
 
 	/**
@@ -244,12 +190,8 @@ public class RVController extends NpcController {
 		return isInvasion;
 	}
 
-	public Map<Integer, Player> getPassedPlayers() {
-		return passedPlayers;
-	}
-
-	public void syncPassed(boolean invasion) {
-		usedEntries = invasion ? passedPlayers.size() : ++usedEntries;
+	public void syncPassed() {
+		++usedEntries;
 		RiftInformer.sendRiftInfo(getWorldsList(this));
 	}
 

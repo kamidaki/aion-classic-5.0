@@ -8,6 +8,9 @@ import javax.xml.bind.Unmarshaller;
 import javax.xml.bind.annotation.*;
 import com.aionemu.gameserver.model.templates.item.SielHammerTable;
 
+/**
+ * @author Lost Academy Group
+ */
 @XmlRootElement(name = "siel_hammer")
 @XmlAccessorType(XmlAccessType.FIELD)
 public class SielHammerData {

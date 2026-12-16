@@ -20,6 +20,8 @@ import com.aionemu.gameserver.services.item.ItemPacketService.ItemUpdateType;
 
 /**
  * S 0xAA (S_CHANGE_WAREHOUSE_ITEM_DESC) contra a captura oficial aumentariventario_2026-09-19, que tem os dois únicos 0xAA das capturas 5.0.
+ *
+ * @author Lost Academy Group
  */
 class WarehouseUpdateItemTest {
 

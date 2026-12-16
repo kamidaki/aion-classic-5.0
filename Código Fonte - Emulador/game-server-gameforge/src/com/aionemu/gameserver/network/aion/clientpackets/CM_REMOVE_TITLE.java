@@ -10,6 +10,8 @@ import com.aionemu.gameserver.network.aion.AionConnection.State;
  * Wire 0x011E (native 0x008C) - C_REMOVE_TITLE (Game.dll 0x18060FFBD).
  * Removes/deletes an expired or player-deleted title.
  * Payload (4 bytes): [D titleId]
+ *
+ * @author Lost Academy Group
  */
 public class CM_REMOVE_TITLE extends AionClientPacket {
 

@@ -1,7 +1,7 @@
 package com.aionemu.gameserver.model;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public enum DuelResult {
 	DUEL_WON(1300098, (byte) 2),

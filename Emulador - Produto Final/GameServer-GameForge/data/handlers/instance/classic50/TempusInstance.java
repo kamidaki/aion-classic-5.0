@@ -6,6 +6,8 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
  * Tempus (IDF4Re_Solo) - Classic 5.0 solo timed dungeon.
+ *
+ * @author Lost Academy Group
  */
 @InstanceID(300500000)
 public class TempusInstance extends AbstractClassic50Instance {

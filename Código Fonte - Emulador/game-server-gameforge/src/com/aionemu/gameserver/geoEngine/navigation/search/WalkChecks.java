@@ -3,6 +3,8 @@ package com.aionemu.gameserver.geoEngine.navigation.search;
 /**
  * Movement check that belongs to the walk step, not to this search. The search only asks; the walk step decides.
  * The link walk is not part of it, because it only reads the graph and is computed by {@link LinkWalk}.
+ *
+ * @author Lost Academy Group
  */
 public interface WalkChecks {
 

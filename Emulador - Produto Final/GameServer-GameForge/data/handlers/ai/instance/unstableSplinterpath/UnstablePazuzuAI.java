@@ -14,7 +14,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.AggressiveNpcAI;
 
 /**
- * @author Luzien, Cheatkiller
+ * @author Lost Academy Group
  */
 @AIName("unstablepazuzu")
 public class UnstablePazuzuAI extends AggressiveNpcAI {

@@ -8,7 +8,7 @@ import com.aionemu.gameserver.model.gameobjects.state.CreatureState;
 import ai.AggressiveNpcAI;
 
 /**
- * @author Yeats, Pad
+ * @author Lost Academy Group
  */
 @AIName("nidalber_balaur")
 public class NidalberBalaurAI extends AggressiveNpcAI {

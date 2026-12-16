@@ -10,7 +10,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @InstanceID(300200000)
 public class HaramelInstance extends GeneralInstanceHandler {

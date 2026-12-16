@@ -11,7 +11,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import ai.AggressiveNpcAI;
 
 /**
- * @author Ritsu
+ * @author Lost Academy Group
  */
 @AIName("shugo_tomb_ghost")
 public class ShugoTombGhostAI extends AggressiveNpcAI {

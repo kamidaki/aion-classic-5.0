@@ -11,7 +11,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.AggressiveNpcAI;
 
 /**
- * @author Ritsu, Estrayl
+ * @author Lost Academy Group
  */
 @AIName("rock_slide")
 public class RockSlideAI extends AggressiveNpcAI {

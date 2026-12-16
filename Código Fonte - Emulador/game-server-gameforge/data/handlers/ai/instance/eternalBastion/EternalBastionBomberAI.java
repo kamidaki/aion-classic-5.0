@@ -15,7 +15,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 
 /**
- * @author Cheatkiller, Estrayl
+ * @author Lost Academy Group
  */
 @AIName("eternal_bastion_bomber")
 public class EternalBastionBomberAI extends EternalBastionAggressiveNpcAI {

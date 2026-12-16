@@ -3,7 +3,7 @@ package com.aionemu.gameserver.model.geometry;
 import com.aionemu.gameserver.geoEngine.math.Vector3f;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class Plane3D {
 

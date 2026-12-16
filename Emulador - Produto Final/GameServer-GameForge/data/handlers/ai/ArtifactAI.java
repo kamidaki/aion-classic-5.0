@@ -36,7 +36,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 
 /**
- * @author ATracer, Source
+ * @author Lost Academy Group
  */
 @AIName("artifact")
 public class ArtifactAI extends NpcAI {

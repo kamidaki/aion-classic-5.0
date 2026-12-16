@@ -18,7 +18,11 @@ import com.aionemu.gameserver.services.item.ItemService;
 import com.aionemu.gameserver.services.item.ItemService.ItemUpdatePredicate;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 
-/** Official Classic 5.0 Combat Talent milestone rewards. */
+/**
+ * Official Classic 5.0 Combat Talent milestone rewards.
+ *
+ * @author Lost Academy Group
+ */
 public final class CombatTalentRewardService {
 
 	private static final ItemUpdatePredicate REWARD_ADD = new ItemUpdatePredicate(ItemAddType.COMBAT_TALENT_REWARD,

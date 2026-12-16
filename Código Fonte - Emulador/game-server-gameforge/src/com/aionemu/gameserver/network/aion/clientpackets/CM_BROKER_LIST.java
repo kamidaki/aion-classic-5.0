@@ -10,7 +10,7 @@ import com.aionemu.gameserver.services.BrokerService;
 import com.aionemu.gameserver.utils.audit.AuditLogger;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CM_BROKER_LIST extends AionClientPacket {
 

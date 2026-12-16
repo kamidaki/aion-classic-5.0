@@ -7,6 +7,9 @@ import com.aionemu.gameserver.services.RiftService;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.chathandlers.AdminCommand;
 
+/**
+ * @author Lost Academy Group
+ */
 public class Rift extends AdminCommand {
 
 	private static final String COMMAND_OPEN = "open";

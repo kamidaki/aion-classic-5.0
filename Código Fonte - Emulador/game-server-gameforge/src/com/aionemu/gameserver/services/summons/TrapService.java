@@ -9,7 +9,7 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 import com.aionemu.gameserver.model.gameobjects.Trap;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class TrapService {
 

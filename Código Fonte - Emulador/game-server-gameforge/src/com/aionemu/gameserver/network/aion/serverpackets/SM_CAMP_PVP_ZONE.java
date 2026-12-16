@@ -12,7 +12,7 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * <p>
  * O nome vem do {@code client_world_ldf4b.xml}; 1 liga (torre vulneravel, PvP liberado na area), 0 desliga.
  *
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class SM_CAMP_PVP_ZONE extends AionServerPacket {
 

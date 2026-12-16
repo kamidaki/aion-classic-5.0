@@ -12,7 +12,7 @@ import com.aionemu.gameserver.model.Chance;
 import com.aionemu.gameserver.model.templates.rewards.BonusType;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "BonusItemGroup")

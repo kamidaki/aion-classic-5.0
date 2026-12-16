@@ -13,7 +13,7 @@ import com.aionemu.gameserver.model.Race;
 import com.aionemu.gameserver.model.templates.L10n;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "RecipeTemplate")

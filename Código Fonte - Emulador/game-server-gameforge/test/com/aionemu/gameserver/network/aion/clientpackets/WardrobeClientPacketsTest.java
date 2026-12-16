@@ -15,6 +15,8 @@ import com.aionemu.gameserver.network.aion.AionConnection.State;
 
 /**
  * Pedidos do Wardrobe capturados em 06_Sistemas_Novos_5.0 de 2026-09-21 (14:56 e 15:16), lidos com os opcodes crus do registro.
+ *
+ * @author Lost Academy Group
  */
 class WardrobeClientPacketsTest {
 

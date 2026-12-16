@@ -11,7 +11,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.GeneralNpcAI;
 
 /**
- * @author Estrayl
+ * @author Lost Academy Group
  */
 @AIName("wave_event_executor")
 public class WaveEventExecutorAI extends GeneralNpcAI {

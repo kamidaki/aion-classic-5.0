@@ -11,6 +11,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * <li>na 5ª carga o acúmulo vira Fire Frenzy (9186/9188/9190, 5 s): [D ms restantes][D 0];</li>
  * <li>sem nenhum dos dois: [D 0][D 0].</li>
  * </ul>
+ *
+ * @author Lost Academy Group
  */
 public class SM_CLASS_SKILL_STACK_INFO extends AionServerPacket {
 

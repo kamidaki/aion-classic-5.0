@@ -15,7 +15,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.world.World;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class RiftInformer {
 
@@ -140,10 +140,6 @@ public class RiftInformer {
 	private static Map<Integer, Integer> calcRiftsData(RVController rift, Map<Integer, Integer> local) {
 		if (rift.isMaster()) {
 			switch (rift.getRiftTemplate()) {
-				case MARCHUTAN_AM:
-				case KAISINEL_AM:
-					local.put(1, local.get(1) + 1); // vortex rift
-					break;
 				case MORHEIM_AM:
 				case MORHEIM_BM:
 				case MORHEIM_CM:

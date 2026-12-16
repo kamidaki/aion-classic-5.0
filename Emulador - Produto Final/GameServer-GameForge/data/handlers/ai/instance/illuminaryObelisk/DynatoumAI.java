@@ -14,7 +14,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.SummonerAI;
 
 /**
- * @author Estrayl
+ * @author Lost Academy Group
  */
 @AIName("dynatoum")
 public class DynatoumAI extends SummonerAI {

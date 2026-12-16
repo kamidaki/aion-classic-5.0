@@ -11,7 +11,7 @@ import com.aionemu.gameserver.services.QuestService;
 import com.aionemu.gameserver.services.craft.CraftSkillUpdateService;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class _19055ExpertConstructorsFinalExam extends AbstractQuestHandler {
 

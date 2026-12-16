@@ -7,6 +7,8 @@ import com.aionemu.gameserver.network.aion.AionConnection;
 
 /**
  * S_USER_CLASSIC_WARDROBE_LOAD (0x122): o guarda-roupa inteiro, no login entre o 0x117 e o 0x138 (58 de 58 capturas).
+ *
+ * @author Lost Academy Group
  */
 public class SM_USER_CLASSIC_WARDROBE_LOAD extends AbstractWardrobePacket {
 

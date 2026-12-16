@@ -5,6 +5,8 @@ import java.util.concurrent.atomic.AtomicInteger;
 /**
  * The cached state of one instance in {@link BlockedNodes}: the last snapshot of the instance and the version that counts its activity
  * changes. A search that still holds this entry after its instance was removed writes into an object that nobody reads any more.
+ *
+ * @author Lost Academy Group
  */
 final class BlockedInstance {
 

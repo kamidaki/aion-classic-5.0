@@ -13,7 +13,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import ai.ActionItemNpcAI;
 
 /**
- * @author xTz
+ * @author Lost Academy Group
  */
 @AIName("cruciblerift")
 public class CrucibleRiftAI extends ActionItemNpcAI {

@@ -6,6 +6,9 @@ import com.aionemu.gameserver.model.siege.SiegeLocation;
 import com.aionemu.gameserver.services.SiegeService;
 import com.aionemu.gameserver.services.siege.Siege;
 
+/**
+ * @author Lost Academy Group
+ */
 public abstract class AbstractSiegeProtectorAI extends SiegeNpcAI {
 
 	public AbstractSiegeProtectorAI(Npc owner) {

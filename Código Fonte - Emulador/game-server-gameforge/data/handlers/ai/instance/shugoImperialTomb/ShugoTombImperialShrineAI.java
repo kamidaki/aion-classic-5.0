@@ -21,7 +21,7 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 import ai.GeneralNpcAI;
 
 /**
- * @author Ritsu
+ * @author Lost Academy Group
  */
 @AIName("shugo_tomb_imperial_shrine")
 public class ShugoTombImperialShrineAI extends GeneralNpcAI {

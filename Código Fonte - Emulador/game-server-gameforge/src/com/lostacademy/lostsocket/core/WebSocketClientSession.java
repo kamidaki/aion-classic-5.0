@@ -19,6 +19,8 @@ import org.slf4j.LoggerFactory;
  * RFC 6455 compliant WebSocket client session handler running in a Virtual Thread.
  * Enforces mandatory X-Token security check before upgrading connection.
  * Features 100% non-blocking async dispatch queue ensuring game server combat loops never stall.
+ *
+ * @author Lost Academy Group
  */
 public class WebSocketClientSession implements Runnable {
 

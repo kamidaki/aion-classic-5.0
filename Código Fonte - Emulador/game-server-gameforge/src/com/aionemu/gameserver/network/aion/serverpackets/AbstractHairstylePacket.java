@@ -10,6 +10,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * Captura de 2026-09-21: objeto c081b22e, Q 842, dono = o personagem, item 169800480, 0, 1, 0, 0. A lista do cliente só guarda objeto, item,
  * favorito, o H e o último D, e o S 0x177 só aceita o registro com o 2º C = 1 (0x8CC654). O Q e o dono não são lidos; o Q vai 0 por falta de
  * prova do que é.
+ *
+ * @author Lost Academy Group
  */
 public abstract class AbstractHairstylePacket extends AionServerPacket {
 

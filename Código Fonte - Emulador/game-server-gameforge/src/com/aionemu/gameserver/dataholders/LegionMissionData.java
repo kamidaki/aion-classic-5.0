@@ -21,6 +21,8 @@ import com.aionemu.gameserver.model.Race;
 
 /**
  * Missões da Legion (legion/legion_mission.xml, gerado do europe/PC/client_achievement_guild.xml e do PC/client_achievement_guild_action.xml).
+ *
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "legion_mission")
 @XmlAccessorType(XmlAccessType.FIELD)

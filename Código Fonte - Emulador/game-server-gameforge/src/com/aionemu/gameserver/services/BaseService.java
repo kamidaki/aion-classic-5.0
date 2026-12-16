@@ -14,7 +14,7 @@ import com.aionemu.gameserver.model.siege.CampLocation;
 import com.aionemu.gameserver.model.templates.base.BaseTemplate;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class BaseService {
 

@@ -16,6 +16,8 @@ import com.aionemu.gameserver.services.QuestService;
  * Quest ID: 1010
  * Title: Ascend
  * Zone: Sub-Class Selection (Elyos)
+ *
+ * @author Lost Academy Group
  */
 public class _1010Ascend extends AbstractQuestHandler {
 

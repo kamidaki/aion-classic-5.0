@@ -14,7 +14,7 @@ import com.aionemu.gameserver.services.QuestService;
  * Title: Petrifying Elim
  * Zone: Morheim
  * 
- * @author Aion Classic 5.0 Parser Pipeline
+ * @author Lost Academy Group
  */
 public class _2031PetrifyingElim extends AbstractQuestHandler {
 

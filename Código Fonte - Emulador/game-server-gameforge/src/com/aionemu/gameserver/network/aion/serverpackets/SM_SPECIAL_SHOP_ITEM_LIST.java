@@ -6,6 +6,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 /**
  * Opcode 0x0113 (275) - SM_SPECIAL_SHOP_ITEM_LIST (756 bytes)
  * Official Classic 5.0: Special shop & event pass currency item list (58 baseline entries).
+ *
+ * @author Lost Academy Group
  */
 public class SM_SPECIAL_SHOP_ITEM_LIST extends AionServerPacket {
 

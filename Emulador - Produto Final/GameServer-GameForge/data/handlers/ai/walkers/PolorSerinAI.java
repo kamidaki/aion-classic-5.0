@@ -6,7 +6,7 @@ import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.state.CreatureState;
 
 /**
- * @author Rolandas
+ * @author Lost Academy Group
  */
 @AIName("polorserin")
 public class PolorSerinAI extends WalkGeneralRunnerAI {

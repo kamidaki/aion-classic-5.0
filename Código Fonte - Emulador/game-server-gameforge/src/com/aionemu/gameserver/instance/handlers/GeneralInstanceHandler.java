@@ -24,7 +24,7 @@ import com.aionemu.gameserver.world.WorldType;
 import com.aionemu.gameserver.world.zone.ZoneInstance;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class GeneralInstanceHandler implements InstanceHandler {
 

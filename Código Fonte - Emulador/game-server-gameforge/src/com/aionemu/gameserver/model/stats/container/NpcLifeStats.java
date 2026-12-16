@@ -4,7 +4,7 @@ import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.services.LifeStatsRestoreService;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class NpcLifeStats extends CreatureLifeStats<Npc> {
 

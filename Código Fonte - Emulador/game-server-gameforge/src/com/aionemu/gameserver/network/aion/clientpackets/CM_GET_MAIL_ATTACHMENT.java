@@ -8,7 +8,7 @@ import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.services.mail.MailService;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CM_GET_MAIL_ATTACHMENT extends AionClientPacket {
 

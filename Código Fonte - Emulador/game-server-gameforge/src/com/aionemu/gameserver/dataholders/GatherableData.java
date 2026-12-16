@@ -10,7 +10,7 @@ import javax.xml.bind.annotation.*;
 import com.aionemu.gameserver.model.templates.gather.GatherableTemplate;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "gatherable_templates")
 @XmlAccessorType(XmlAccessType.FIELD)

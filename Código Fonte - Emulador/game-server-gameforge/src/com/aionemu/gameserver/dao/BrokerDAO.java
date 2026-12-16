@@ -18,6 +18,9 @@ import com.aionemu.gameserver.model.gameobjects.BrokerItem;
 import com.aionemu.gameserver.model.gameobjects.Item;
 import com.aionemu.gameserver.model.gameobjects.Persistable.PersistentState;
 
+/**
+ * @author Lost Academy Group
+ */
 public class BrokerDAO {
 
 	private static final Logger log = LoggerFactory.getLogger(BrokerDAO.class);

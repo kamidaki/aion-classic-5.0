@@ -69,6 +69,8 @@ import com.aionemu.gameserver.skillengine.model.SkillTemplate;
  * validating wire layouts, cipher bijection, static_data XSD compliance, cooldown namespaces,
  * polymorph gear resolution, starter stigmas, portal/teleport level gating, spawns, Arena of Fate,
  * Internet Cafe Trade, and Daeva Pass rewards.
+ *
+ * @author Lost Academy Group
  */
 class Classic50SystemicAuditRegressionTest {
 

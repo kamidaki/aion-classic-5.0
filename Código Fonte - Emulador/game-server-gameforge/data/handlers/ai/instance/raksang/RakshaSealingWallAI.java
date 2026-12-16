@@ -13,7 +13,7 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 import ai.GeneralNpcAI;
 
 /**
- * @author xTz
+ * @author Lost Academy Group
  */
 @AIName("raksha_sealing_wall")
 public class RakshaSealingWallAI extends GeneralNpcAI {

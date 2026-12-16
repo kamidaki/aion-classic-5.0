@@ -15,6 +15,8 @@ import com.aionemu.gameserver.model.gameobjects.player.WardrobeEntry;
 
 /**
  * Entradas do Wardrobe (player_wardrobe) e o total de slots (players.wardrobe_size). A cor fica em {@link WardrobeEntry#getStoredColor()}.
+ *
+ * @author Lost Academy Group
  */
 public class PlayerWardrobeDAO {
 

@@ -12,7 +12,7 @@ import com.aionemu.gameserver.questEngine.model.QuestStatus;
 import com.aionemu.gameserver.services.QuestService;
 
 /**
- * @author Rikka
+ * @author Lost Academy Group
  */
 public class _30361StrangeFragment extends AbstractQuestHandler {
 

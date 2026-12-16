@@ -11,7 +11,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 /**
  * Created on June 24th, 2016
  *
- * @author Estrayl
+ * @author Lost Academy Group
  * @since AION 4.8
  */
 @AIName("illusion_gate")

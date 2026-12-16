@@ -15,7 +15,7 @@ import com.aionemu.gameserver.services.globaltrade.GlobalTradeService;
 import com.aionemu.gameserver.services.player.PlayerService;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CM_DELETE_CHARACTER extends AionClientPacket {
 

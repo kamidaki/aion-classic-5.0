@@ -9,7 +9,7 @@ import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
 
 /**
- * @author Rikka
+ * @author Lost Academy Group
  */
 public class _30363FoolsRushIn extends AbstractQuestHandler {
 

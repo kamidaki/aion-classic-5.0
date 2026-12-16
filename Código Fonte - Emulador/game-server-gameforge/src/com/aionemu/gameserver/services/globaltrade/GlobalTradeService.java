@@ -62,6 +62,8 @@ import com.aionemu.gameserver.world.World;
  * Toda mudança de anúncio passa pelo lock deste serviço. O item anunciado fica no inventory com o local GLOBAL_TRADE e o vendedor como dono;
  * as operações gravam a linha do anúncio antes de mexer em item e kinah, e gravam o item logo depois, para uma queda do servidor não
  * duplicar item.
+ *
+ * @author Lost Academy Group
  */
 public final class GlobalTradeService {
 

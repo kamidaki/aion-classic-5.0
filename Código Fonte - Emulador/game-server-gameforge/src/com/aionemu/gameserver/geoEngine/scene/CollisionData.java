@@ -6,7 +6,7 @@ import com.aionemu.gameserver.geoEngine.collision.CollisionResults;
 import com.aionemu.gameserver.geoEngine.math.Matrix4f;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public interface CollisionData {
     public int collideWith(Collidable other,

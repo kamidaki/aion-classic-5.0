@@ -14,7 +14,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 
 /**
- * @author Tiger0319, xTz, Gigi
+ * @author Lost Academy Group
  */
 @AIName("plegeton")
 public class PlegetonAI extends NpcAI {

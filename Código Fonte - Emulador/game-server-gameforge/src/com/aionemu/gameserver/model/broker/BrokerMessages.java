@@ -1,7 +1,7 @@
 package com.aionemu.gameserver.model.broker;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public enum BrokerMessages {
 	CANT_REGISTER_ITEM(2),

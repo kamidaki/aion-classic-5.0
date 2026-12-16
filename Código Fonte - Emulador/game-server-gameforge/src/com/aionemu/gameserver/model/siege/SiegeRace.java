@@ -4,7 +4,7 @@ import com.aionemu.gameserver.model.Race;
 import com.aionemu.gameserver.utils.ChatUtil;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public enum SiegeRace {
 	ELYOS(Race.ELYOS),

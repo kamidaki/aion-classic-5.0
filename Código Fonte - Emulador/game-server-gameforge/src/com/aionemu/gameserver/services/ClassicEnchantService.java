@@ -15,7 +15,11 @@ import com.aionemu.gameserver.services.item.ItemPacketService.ItemUpdateType;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 
-/** Classic 5.0 essence enchanting, with costs and transitions from client_enchant_count_prob. */
+/**
+ * Classic 5.0 essence enchanting, with costs and transitions from client_enchant_count_prob.
+ *
+ * @author Lost Academy Group
+ */
 public final class ClassicEnchantService {
 	private ClassicEnchantService() {}
 

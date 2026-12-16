@@ -13,7 +13,7 @@ import com.aionemu.gameserver.world.WorldPosition;
 import ai.GeneralNpcAI;
 
 /**
- * @author Estrayl
+ * @author Lost Academy Group
  */
 @AIName("orissan_summon_helper")
 public class OrissanSummonHelperAI extends GeneralNpcAI {

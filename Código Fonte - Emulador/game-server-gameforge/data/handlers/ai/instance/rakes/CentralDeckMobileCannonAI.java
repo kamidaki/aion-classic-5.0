@@ -10,7 +10,7 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 import ai.ActionItemNpcAI;
 
 /**
- * @author xTz
+ * @author Lost Academy Group
  */
 @AIName("centralcannon")
 public class CentralDeckMobileCannonAI extends ActionItemNpcAI {

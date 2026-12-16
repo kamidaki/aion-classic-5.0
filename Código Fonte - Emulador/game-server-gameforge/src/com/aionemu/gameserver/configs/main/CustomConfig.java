@@ -6,6 +6,9 @@ import org.quartz.CronExpression;
 
 import com.aionemu.commons.configuration.Property;
 
+/**
+ * @author Lost Academy Group
+ */
 public class CustomConfig {
 
 	/**
@@ -178,15 +181,6 @@ public class CustomConfig {
 	public static boolean RIFT_ENABLED;
 	@Property(key = "gameserver.rift.duration", defaultValue = "1")
 	public static int RIFT_DURATION;
-
-	@Property(key = "gameserver.vortex.enable", defaultValue = "true")
-	public static boolean VORTEX_ENABLED;
-	@Property(key = "gameserver.vortex.brusthonin.schedule", defaultValue = "0 0 16 ? * SAT")
-	public static CronExpression VORTEX_BRUSTHONIN_SCHEDULE;
-	@Property(key = "gameserver.vortex.theobomos.schedule", defaultValue = "0 0 16 ? * SUN")
-	public static CronExpression VORTEX_THEOBOMOS_SCHEDULE;
-	@Property(key = "gameserver.vortex.duration", defaultValue = "1")
-	public static int VORTEX_DURATION;
 
 	/**
 	 * Limits Config

@@ -12,6 +12,8 @@ import com.aionemu.gameserver.skillengine.model.EffectReserved.ResourceType;
 /**
  * Ganho de EP (Ki do Brawler). No cliente é ClassPointHeal_Instant com reserved3=EP: EP_Recover_10..50 disparados pelo penalty_skill_succ dos golpes,
  * ST_recover e ST_SuperRecover. Ao chegar a 100 entra o Fever (ver {@link com.aionemu.gameserver.model.stats.container.PlayerLifeStats#increaseEp}).
+ *
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "ClassPointHealInstantEffect")

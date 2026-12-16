@@ -3,7 +3,7 @@ package com.aionemu.gameserver.model.instance.instancescore;
 import com.aionemu.gameserver.model.instance.playerreward.InstancePlayerReward;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class DarkPoetaScore extends InstanceScore<InstancePlayerReward> {
 

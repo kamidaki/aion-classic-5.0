@@ -5,6 +5,9 @@ import org.quartz.JobDataMap;
 import org.quartz.JobExecutionContext;
 import org.quartz.JobExecutionException;
 
+/**
+ * @author Lost Academy Group
+ */
 public abstract class RunnableRunner implements Job {
 
 	public static final String KEY_RUNNABLE_OBJECT = "cronservice.scheduled.runnable.instance";

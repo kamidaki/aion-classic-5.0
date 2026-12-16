@@ -7,7 +7,7 @@ import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.network.chatserver.ChatServer;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CM_CHAT_AUTH extends AionClientPacket {
 

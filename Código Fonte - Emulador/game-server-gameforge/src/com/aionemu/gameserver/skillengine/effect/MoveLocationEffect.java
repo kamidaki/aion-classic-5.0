@@ -19,6 +19,8 @@ import com.aionemu.gameserver.world.geo.GeoService;
 
 /**
  * Flash até o alvo (MoveLocation no cliente, reserved2 = alcance): ST_tele_G1, ALL_teleport e a arrancada dos ALL_GlideATK_*.
+ *
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "MoveLocationEffect")

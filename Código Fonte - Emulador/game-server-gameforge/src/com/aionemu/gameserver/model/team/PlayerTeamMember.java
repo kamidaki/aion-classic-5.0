@@ -3,7 +3,7 @@ package com.aionemu.gameserver.model.team;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class PlayerTeamMember implements TeamMember<Player> {
 

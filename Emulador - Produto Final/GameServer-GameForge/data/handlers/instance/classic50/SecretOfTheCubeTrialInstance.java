@@ -6,6 +6,8 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
  * Secret of the Cube Trial (IDCubeM) - Classic 5.0 6-player Lv65-75 trial.
+ *
+ * @author Lost Academy Group
  */
 @InstanceID(300720000)
 public class SecretOfTheCubeTrialInstance extends AbstractClassic50Instance {

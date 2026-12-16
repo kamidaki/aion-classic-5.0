@@ -3,7 +3,7 @@ package com.aionemu.gameserver.model.broker.filter;
 import com.aionemu.gameserver.model.templates.item.ItemTemplate;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class BrokerMinMaxFilter extends BrokerFilter {
 

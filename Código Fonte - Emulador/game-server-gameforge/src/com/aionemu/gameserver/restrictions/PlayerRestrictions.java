@@ -22,7 +22,6 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_ATTACK_RESPONSE;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.questEngine.QuestEngine;
 import com.aionemu.gameserver.services.AutoGroupService;
-import com.aionemu.gameserver.services.VortexService;
 import com.aionemu.gameserver.services.ban.ChatBanService;
 import com.aionemu.gameserver.services.player.PlayerChatService;
 import com.aionemu.gameserver.skillengine.effect.AbnormalState;
@@ -35,7 +34,7 @@ import com.aionemu.gameserver.utils.audit.AuditLogger;
 import com.aionemu.gameserver.world.zone.ZoneName;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class PlayerRestrictions {
 
@@ -182,23 +181,6 @@ public class PlayerRestrictions {
 				}
 			} else {
 				PacketSendUtility.sendPacket(player, targetTeam instanceof PlayerAlliance ? SM_SYSTEM_MESSAGE.STR_FORCE_ALREADY_OTHER_FORCE(target.getName()) : SM_SYSTEM_MESSAGE.STR_PARTY_HE_IS_ALREADY_MEMBER_OF_OTHER_PARTY(target.getName()));
-				return false;
-			}
-		}
-		if (team instanceof PlayerAlliance alliance && alliance.getTeamType().isDefence()) {
-			if (targetTeam != null) {
-				for (Player tm : targetTeam.getMembers()) {
-					if (tm.isInInstance()) {
-						PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_FORCE_CANT_INVITE_WHEN_HE_IS_IN_INSTANCE());
-						return false;
-					} else if (!VortexService.getInstance().isInsideVortexZone(tm)) {
-						// TODO: chk on retail
-						PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_PARTY_ALLIANCE_CANT_INVITE_WHEN_HE_IS_ASKED_QUESTION(tm.getName()));
-						return false;
-					}
-				}
-			} else if (!VortexService.getInstance().isInsideVortexZone(target)) {
-				PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_CANNOT_INVITE_DEFENSE_FORCE());
 				return false;
 			}
 		}

@@ -4,6 +4,9 @@ import com.aionemu.gameserver.configs.main.GSConfig;
 import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.AionServerPacket;
 
+/**
+ * @author Lost Academy Group
+ */
 public class S_SERVER_ENV extends AionServerPacket {
 
     @Override

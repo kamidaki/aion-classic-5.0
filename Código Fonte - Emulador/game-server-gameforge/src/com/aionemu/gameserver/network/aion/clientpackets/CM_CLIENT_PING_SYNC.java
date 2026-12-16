@@ -7,6 +7,8 @@ import java.util.Set;
 
 /**
  * Client ping sync packet (decOp 0x00A3, wire 0x0151, len 1 in 5.0 Classic).
+ *
+ * @author Lost Academy Group
  */
 public class CM_CLIENT_PING_SYNC extends AionClientPacket {
 

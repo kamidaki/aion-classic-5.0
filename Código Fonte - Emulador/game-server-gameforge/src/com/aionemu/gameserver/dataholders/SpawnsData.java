@@ -28,7 +28,6 @@ import com.aionemu.gameserver.model.templates.spawns.mercenaries.MercenarySpawn;
 import com.aionemu.gameserver.model.templates.spawns.mercenaries.MercenaryZone;
 import com.aionemu.gameserver.model.templates.spawns.riftspawns.RiftSpawn;
 import com.aionemu.gameserver.model.templates.spawns.siegespawns.SiegeSpawn;
-import com.aionemu.gameserver.model.templates.spawns.vortexspawns.VortexSpawn;
 import com.aionemu.gameserver.model.templates.world.WorldMapTemplate;
 import com.aionemu.gameserver.spawnengine.SpawnHandlerType;
 import com.aionemu.gameserver.utils.PositionUtil;
@@ -37,7 +36,7 @@ import com.aionemu.gameserver.world.WorldPosition;
 import com.aionemu.gameserver.world.WorldType;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "spawns")
 @XmlType(namespace = "", name = "SpawnsData")
@@ -57,8 +56,6 @@ public class SpawnsData {
 	private final Map<Integer, List<SpawnGroup>> riftSpawnMaps = new HashMap<>();
 	@XmlTransient
 	private final Map<Integer, List<SpawnGroup>> siegeSpawnMaps = new HashMap<>();
-	@XmlTransient
-	private final Map<Integer, List<SpawnGroup>> vortexSpawnMaps = new HashMap<>();
 	@XmlTransient
 	private final Map<Integer, MercenarySpawn> mercenarySpawns = new HashMap<>();
 
@@ -80,7 +77,6 @@ public class SpawnsData {
 				addBaseSpawns(map);
 				addRiftSpawns(map);
 				addSiegeSpawns(map);
-				addVortexSpawns(map);
 				addMercenarySpawns(map);
 			}
 			for (SpawnMap map : customMaps) {
@@ -88,7 +84,6 @@ public class SpawnsData {
 				addBaseSpawns(map);
 				addRiftSpawns(map);
 				addSiegeSpawns(map);
-				addVortexSpawns(map);
 				addMercenarySpawns(map);
 			}
 		}
@@ -167,23 +162,6 @@ public class SpawnsData {
 		}
 	}
 
-	private void addVortexSpawns(SpawnMap map) {
-		if (map.getVortexSpawns() == null)
-			return;
-		for (VortexSpawn vortexSpawn : map.getVortexSpawns()) {
-			int id = vortexSpawn.getId();
-			List<SpawnGroup> vortexSpawns = vortexSpawnMaps.computeIfAbsent(id, _ -> new ArrayList<>());
-			if (vortexSpawn.getStateTemplates() == null)
-				continue;
-			for (VortexSpawn.VortexStateTemplate type : vortexSpawn.getStateTemplates()) {
-				if (type.getSpawns() == null)
-					continue;
-				for (Spawn spawn : type.getSpawns())
-					vortexSpawns.add(new SpawnGroup(map.getMapId(), spawn, id, type.getStateType()));
-			}
-		}
-	}
-
 	private void addMercenarySpawns(SpawnMap map) {
 		if (map.getMercenarySpawns() == null)
 			return;
@@ -228,11 +206,6 @@ public class SpawnsData {
 
 	public List<SpawnGroup> getSiegeSpawnsByLocId(int siegeId) {
 		List<SpawnGroup> spawns = siegeSpawnMaps.get(siegeId);
-		return spawns != null ? spawns : Collections.emptyList();
-	}
-
-	public List<SpawnGroup> getVortexSpawnsByLocId(int id) {
-		List<SpawnGroup> spawns = vortexSpawnMaps.get(id);
 		return spawns != null ? spawns : Collections.emptyList();
 	}
 
@@ -580,7 +553,7 @@ public class SpawnsData {
 			.flatMap(z -> z.getSpawns().stream())
 			.map(Spawn::getNpcId)
 			.forEach(npcIds::add);
-		Stream.of(baseSpawnMaps, riftSpawnMaps, siegeSpawnMaps, vortexSpawnMaps)
+		Stream.of(baseSpawnMaps, riftSpawnMaps, siegeSpawnMaps)
 			.flatMap(map -> map.values().stream())
 			.flatMap(Collection::stream)
 			.map(SpawnGroup::getNpcId)

@@ -5,6 +5,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 
 /**
  * S 0x157, pontos de produção da Legion no dia: [D pontos] (0 na criação, 1 a 10 nas produções do Kodra, 22/09).
+ *
+ * @author Lost Academy Group
  */
 public class SM_LEGION_DONATION_POINTS extends AionServerPacket {
 

@@ -46,7 +46,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.world.zone.ZoneInstance;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class DialogService {
 
@@ -317,10 +317,6 @@ public class DialogService {
 				PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(npc.getObjectId(), 0));
 				return;
 			}
-		} else if (dialogActionId == QUEST_ACCEPT_SIMPLE || dialogActionId == QUEST_REFUSE_SIMPLE) {
-			// Action codes 20000/20001 are never valid client HtmlPageIds; close cleanly if unhandled.
-			PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(npc.getObjectId(), 0));
-			return;
 		}
 		// action id = next page id
 		PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(npc.getObjectId(), dialogActionId, questId));

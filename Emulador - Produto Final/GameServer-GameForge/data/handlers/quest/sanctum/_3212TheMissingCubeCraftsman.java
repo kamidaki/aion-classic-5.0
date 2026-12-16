@@ -17,7 +17,7 @@ import com.aionemu.gameserver.questEngine.task.QuestTasks;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class _3212TheMissingCubeCraftsman extends AbstractQuestHandler {
 

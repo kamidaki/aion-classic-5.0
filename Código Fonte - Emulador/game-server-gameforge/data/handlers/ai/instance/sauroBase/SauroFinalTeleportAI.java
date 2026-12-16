@@ -13,7 +13,7 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 
 /**
- * @author Cheatkiller
+ * @author Lost Academy Group
  */
 @AIName("saurohiddenpassage")
 public class SauroFinalTeleportAI extends NpcAI {

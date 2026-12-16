@@ -5,6 +5,8 @@ package com.aionemu.gameserver.geoEngine.navigation.model;
  * built from the {@link RawSector} of the file when a map is loaded. UNIFORM and DENSE sectors use {@code heights} (one value or 1024), {@code intraLinks}
  * (null: no link is cut) and the edge fields; SPARSE sectors use the record fields. Explicit and far links are sorted by
  * their index ({@code d * 32 + n} for edges, {@code record * 4 + d} for records).
+ *
+ * @author Lost Academy Group
  */
 record Sector(int tileX, int tileY, int layer, SectorKind kind, int rules, int firstNodeId, float[] heights, byte[] intraLinks,
 		byte[][] edgeLayers, byte[] explicitEdgeIndices, int[] explicitEdgeTargets, char[] cells, int[] recordZ, short[] links,

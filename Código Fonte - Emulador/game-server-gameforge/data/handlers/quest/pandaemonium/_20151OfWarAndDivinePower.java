@@ -14,7 +14,7 @@ import com.aionemu.gameserver.services.QuestService;
  * Title: Of War and Divine Power
  * Zone: Pandaemonium
  * 
- * @author Aion Classic 5.0 Parser Pipeline
+ * @author Lost Academy Group
  */
 public class _20151OfWarAndDivinePower extends AbstractQuestHandler {
 

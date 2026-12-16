@@ -26,7 +26,7 @@ import com.aionemu.gameserver.world.WorldPosition;
 import ai.AggressiveNpcAI;
 
 /**
- * @author Estrayl
+ * @author Lost Academy Group
  */
 @AIName("sematariux")
 public class SematariuxAI extends AggressiveNpcAI implements HpPhases.PhaseHandler {

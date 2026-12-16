@@ -10,6 +10,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * Opcode 0x01AC (428) - S_COMBAT_POWER_TOP_USER_LIST (legacy name SM_MAP_ZONE_BOUNDS).
  * Game.dll 0x1808D5FE0 / helper 0x1808DA120:
  * [Q groupCount] + groupCount * ([D groupId][H userCount] + userCount * [D playerObjId]).
+ *
+ * @author Lost Academy Group
  */
 public class SM_MAP_ZONE_BOUNDS extends AionServerPacket {
 

@@ -10,7 +10,7 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * Na 5.0 o mesmo pacote avisa o logoff de quem continua na Legion: flag 1, hora da saída, sem mensagem e sem nomes (17 b, Kamidakii 22/09, 3 de 3).
  * Saída e expulsão (flag 0) seguem o layout da 4.8: PENDENTE_DE_COMPROVACAO, nenhuma captura tem uma.
  *
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class SM_LEGION_LEAVE_MEMBER extends AionServerPacket {
 

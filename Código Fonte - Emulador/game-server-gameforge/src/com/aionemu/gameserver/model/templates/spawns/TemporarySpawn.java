@@ -14,7 +14,7 @@ import com.aionemu.gameserver.utils.time.ServerTime;
 import com.aionemu.gameserver.utils.time.gametime.GameTime;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.NONE)
 @XmlType(name = "TemporarySpawn")

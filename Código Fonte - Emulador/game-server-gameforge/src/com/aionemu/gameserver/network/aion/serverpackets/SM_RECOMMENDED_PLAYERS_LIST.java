@@ -16,6 +16,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  *   - writeH(count)
  *   - for each player: writeS(playerName) [UTF-16LE null-terminated]
  * When no recommendations are available: writeH(0) (2 bytes).
+ *
+ * @author Lost Academy Group
  */
 public class SM_RECOMMENDED_PLAYERS_LIST extends AionServerPacket {
 	private final List<String> playerNames;

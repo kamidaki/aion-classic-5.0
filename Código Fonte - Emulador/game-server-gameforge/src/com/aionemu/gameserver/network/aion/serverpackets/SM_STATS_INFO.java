@@ -13,7 +13,7 @@ import com.aionemu.gameserver.utils.stats.CalculationType;
 
 /**
  * SM_STATS_INFO (0x0001) - 412 bytes payload verified against official Classic 5.0 PCAP.
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class SM_STATS_INFO extends AionServerPacket {
 

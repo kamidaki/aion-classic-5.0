@@ -10,7 +10,7 @@ import com.aionemu.gameserver.questEngine.model.QuestStatus;
 import com.aionemu.gameserver.world.zone.ZoneName;
 
 /**
- * @author Pad
+ * @author Lost Academy Group
  */
 public class _26987ExploretheElyosCorridor extends AbstractQuestHandler {
 

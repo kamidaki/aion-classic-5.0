@@ -2,6 +2,8 @@ package com.aionemu.gameserver.geoEngine.navigation;
 
 /**
  * Decides whether a despawnable object is active in an instance. {@link BlockedNodes} asks it for every baked key.
+ *
+ * @author Lost Academy Group
  */
 @FunctionalInterface
 public interface ActivityCheck {

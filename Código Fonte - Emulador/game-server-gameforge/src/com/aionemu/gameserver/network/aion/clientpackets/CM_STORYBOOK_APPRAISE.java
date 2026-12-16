@@ -12,6 +12,8 @@ import com.aionemu.gameserver.services.player.StorybookService;
 /**
  * Identificação de fragmentos desconhecidos do Book of Legends, decodificado 0xDC (cru 0x196). Captura (1 de 1, 50 b): 4 pilhas inteiras de
  * fragmentos desconhecidos. Layout no {@link CM_ITEM_COUNT_LIST}.
+ *
+ * @author Lost Academy Group
  */
 public class CM_STORYBOOK_APPRAISE extends CM_ITEM_COUNT_LIST {
 

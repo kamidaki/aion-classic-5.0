@@ -6,6 +6,9 @@ import java.util.*;
 import javax.xml.bind.Unmarshaller;
 import javax.xml.bind.annotation.*;
 
+/**
+ * @author Lost Academy Group
+ */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "DoorRepairData")
 public class DoorRepairData {

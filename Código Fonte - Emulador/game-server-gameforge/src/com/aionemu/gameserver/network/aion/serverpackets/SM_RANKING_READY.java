@@ -10,7 +10,7 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * Observado duas vezes no PCAP com corpo: 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF (12 bytes).
  * Provavelmente é uma notificação de "ranking não disponível" ou "lista pronta".
  *
- * @author Lost Academy Team / Durak
+ * @author Lost Academy Group
  */
 public class SM_RANKING_READY extends AionServerPacket {
 

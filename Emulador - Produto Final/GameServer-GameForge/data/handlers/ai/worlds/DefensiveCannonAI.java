@@ -12,7 +12,7 @@ import com.aionemu.gameserver.skillengine.SkillEngine;
 import ai.ActionItemNpcAI;
 
 /**
- * @author xTz, Neon
+ * @author Lost Academy Group
  */
 @AIName("defensive_cannon")
 public class DefensiveCannonAI extends ActionItemNpcAI {

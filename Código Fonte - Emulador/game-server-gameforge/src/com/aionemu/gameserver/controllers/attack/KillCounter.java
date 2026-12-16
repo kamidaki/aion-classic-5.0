@@ -9,7 +9,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import com.aionemu.gameserver.configs.main.CustomConfig;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class KillCounter {
 

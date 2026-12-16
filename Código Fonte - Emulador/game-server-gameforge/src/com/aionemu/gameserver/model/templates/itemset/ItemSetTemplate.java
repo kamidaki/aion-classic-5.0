@@ -12,7 +12,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 import com.aionemu.gameserver.model.stats.calc.StatOwner;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "itemset")
 @XmlAccessorType(XmlAccessType.FIELD)

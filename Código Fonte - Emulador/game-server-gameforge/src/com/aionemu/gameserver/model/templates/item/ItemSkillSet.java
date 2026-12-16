@@ -14,6 +14,8 @@ import com.aionemu.commons.utils.Rnd;
 /**
  * Conjunto de skills de equipamento (client_item_skill_enchant.xml): o item com este skill_set_name ganha uma delas ao ser obtido
  * ("Assign Skill on Loot"), e o Reassign sorteia de novo. prob por mil.
+ *
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "ItemSkillSet")

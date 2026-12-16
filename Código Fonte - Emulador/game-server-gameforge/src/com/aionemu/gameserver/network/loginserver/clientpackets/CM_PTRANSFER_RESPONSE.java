@@ -6,7 +6,7 @@ import com.aionemu.gameserver.services.transfers.PlayerTransfer;
 import com.aionemu.gameserver.services.transfers.PlayerTransferService;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CM_PTRANSFER_RESPONSE extends LsClientPacket {
 

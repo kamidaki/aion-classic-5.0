@@ -17,7 +17,7 @@ import com.aionemu.gameserver.spawnengine.WalkerGroupShift;
 import com.aionemu.gameserver.spawnengine.WalkerGroupType;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "walker_template")
 @XmlAccessorType(XmlAccessType.FIELD)

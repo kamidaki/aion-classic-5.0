@@ -8,6 +8,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * Opcode 0x0038 (56) - S_MOVE_OBJECT (Game.dll 0x1808A0174).
  * Relocates a visible world object to target coordinates and heading.
  * Wire (17 bytes): [D objectId][F x][F y][F z][C (heading & 0x7F) | (instant ? 0x80 : 0)]
+ *
+ * @author Lost Academy Group
  */
 public class SM_MOVE_OBJECT extends AionServerPacket {
 

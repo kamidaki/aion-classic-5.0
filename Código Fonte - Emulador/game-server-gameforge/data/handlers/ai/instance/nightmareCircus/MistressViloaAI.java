@@ -8,7 +8,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import ai.SummonerAI;
 
 /**
- * @author Farlon
+ * @author Lost Academy Group
  */
 @AIName("mistressviloa")
 public class MistressViloaAI extends SummonerAI {

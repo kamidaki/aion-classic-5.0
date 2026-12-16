@@ -11,7 +11,7 @@ import com.aionemu.gameserver.skillengine.model.Effect;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 
 /**
- * @author Ritsu, Estrayl
+ * @author Lost Academy Group
  */
 @AIName("repelling_flame_cannon")
 public class RepellingFlameCannonAI extends NpcAI {

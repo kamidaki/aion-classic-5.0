@@ -11,7 +11,7 @@ import com.aionemu.gameserver.model.Race;
 import com.aionemu.gameserver.model.skill.PlayerSkillList;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "skill")

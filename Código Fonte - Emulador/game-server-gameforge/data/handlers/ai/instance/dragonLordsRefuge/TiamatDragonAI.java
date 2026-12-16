@@ -12,7 +12,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.AggressiveNpcAI;
 
 /**
- * @author Estrayl March 10th, 2018
+ * @author Lost Academy Group
  */
 @AIName("tiamat_dragon")
 public class TiamatDragonAI extends AggressiveNpcAI {

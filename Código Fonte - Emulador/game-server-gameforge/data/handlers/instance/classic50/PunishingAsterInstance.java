@@ -6,6 +6,8 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
  * Punishing Aster (IDFist) - Classic 5.0 solo combat trial.
+ *
+ * @author Lost Academy Group
  */
 @InstanceID(330020000)
 public class PunishingAsterInstance extends AbstractClassic50Instance {

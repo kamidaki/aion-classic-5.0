@@ -14,7 +14,7 @@ import com.aionemu.gameserver.model.team.league.League;
 import com.aionemu.gameserver.utils.idfactory.IDFactory;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class PlayerAlliance extends TemporaryPlayerTeam<PlayerAllianceMember> {
 

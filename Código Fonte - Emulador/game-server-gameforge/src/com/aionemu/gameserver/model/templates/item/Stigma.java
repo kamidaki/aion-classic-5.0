@@ -14,7 +14,7 @@ import javax.xml.bind.annotation.XmlTransient;
  * Classic 5.0 stigma stone, generated from client_items by fix_50_stigma.py. It teaches exactly its gain skills (not the whole skill group
  * as in 4.8) and, for greater stigmas, requires one skill of each required group to be active on the stigma page.
  *
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.NONE)
 @XmlRootElement(name = "Stigma")

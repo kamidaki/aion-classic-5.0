@@ -14,6 +14,9 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+/**
+ * @author Lost Academy Group
+ */
 public class CM_EQUIPMENT_CHANGE_USE extends AionClientPacket {
 
 	private int size;

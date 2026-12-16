@@ -1,5 +1,8 @@
 package com.aionemu.gameserver.model.animations;
 
+/**
+ * @author Lost Academy Group
+ */
 public enum AttackHandAnimation {
 
 	MAIN_HAND(0),

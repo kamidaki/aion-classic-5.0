@@ -12,7 +12,7 @@ import com.aionemu.gameserver.utils.collections.SplitList;
 import com.aionemu.gameserver.world.World;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class Guild extends ConsoleCommand {
 

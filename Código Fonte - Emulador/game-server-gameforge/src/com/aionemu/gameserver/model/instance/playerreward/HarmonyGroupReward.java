@@ -7,7 +7,7 @@ import com.aionemu.gameserver.model.autogroup.AGPlayer;
 import com.aionemu.gameserver.model.templates.rewards.ArenaRewardItem;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class HarmonyGroupReward extends PvPArenaPlayerReward {
 

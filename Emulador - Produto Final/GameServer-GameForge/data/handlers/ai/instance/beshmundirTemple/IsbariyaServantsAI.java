@@ -8,7 +8,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.AggressiveNpcAI;
 
 /**
- * @author Luzien TODO: Random aggro switch
+ * @author Lost Academy Group
  */
 @AIName("isbariyaServants")
 public class IsbariyaServantsAI extends AggressiveNpcAI {

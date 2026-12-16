@@ -4,7 +4,7 @@ import com.aionemu.gameserver.configs.main.WorldConfig;
 import com.aionemu.gameserver.dataholders.DataManager;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class WorldZoneTemplate extends ZoneTemplate {
 

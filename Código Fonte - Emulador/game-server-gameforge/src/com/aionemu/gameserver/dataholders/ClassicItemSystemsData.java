@@ -6,7 +6,11 @@ import java.util.Map;
 import javax.xml.bind.Unmarshaller;
 import javax.xml.bind.annotation.*;
 
-/** Rules imported from the official Classic 5.0 client; no estimated gameplay constants. */
+/**
+ * Rules imported from the official Classic 5.0 client; no estimated gameplay constants.
+ *
+ * @author Lost Academy Group
+ */
 @XmlRootElement(name = "classic_item_systems")
 @XmlAccessorType(XmlAccessType.FIELD)
 public class ClassicItemSystemsData {

@@ -20,6 +20,8 @@ import com.aionemu.gameserver.model.globaltrade.GlobalTradeCurrency;
 
 /**
  * Itens anunciáveis na Global Auction House, por categoria (items/global_trade.xml, gerado do client_items.xml).
+ *
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "global_trade")
 @XmlAccessorType(XmlAccessType.FIELD)

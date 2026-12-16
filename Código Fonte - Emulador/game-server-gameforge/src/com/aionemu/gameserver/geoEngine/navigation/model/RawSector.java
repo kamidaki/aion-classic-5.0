@@ -15,6 +15,8 @@ package com.aionemu.gameserver.geoEngine.navigation.model;
  *
  * <p>{@code rules} carries the two behaviours that the stored cells cannot express (see
  * {@link #RULE_OPEN} and {@link #RULE_WHOLE_CENTIMETRES}); SPARSE sectors have none.
+ *
+ * @author Lost Academy Group
  */
 public record RawSector(
 		int tileX,

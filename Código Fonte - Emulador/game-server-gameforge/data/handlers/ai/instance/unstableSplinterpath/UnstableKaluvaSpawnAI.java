@@ -14,6 +14,9 @@ import com.aionemu.gameserver.utils.PositionUtil;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 import com.aionemu.gameserver.world.WorldPosition;
 
+/**
+ * @author Lost Academy Group
+ */
 @AIName("unstablekaluvaspawn")
 public class UnstableKaluvaSpawnAI extends NpcAI {
 

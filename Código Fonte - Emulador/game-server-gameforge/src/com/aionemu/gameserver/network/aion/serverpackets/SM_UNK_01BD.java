@@ -5,6 +5,7 @@ import com.aionemu.gameserver.network.aion.AionConnection;
 /**
  * Legacy alias for SM_HUNT_OBJECTIVE_PROGRESS (0x01BD).
  * @deprecated Use {@link SM_HUNT_OBJECTIVE_PROGRESS} instead.
+ * @author Lost Academy Group
  */
 @Deprecated
 public class SM_UNK_01BD extends SM_HUNT_OBJECTIVE_PROGRESS {

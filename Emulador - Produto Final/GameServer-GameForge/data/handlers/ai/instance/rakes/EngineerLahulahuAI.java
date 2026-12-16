@@ -12,7 +12,7 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 import ai.AggressiveNpcAI;
 
 /**
- * @author xTz
+ * @author Lost Academy Group
  */
 @AIName("engineerlahulahu")
 public class EngineerLahulahuAI extends AggressiveNpcAI implements HpPhases.PhaseHandler {

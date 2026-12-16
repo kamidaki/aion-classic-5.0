@@ -14,7 +14,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.GeneralNpcAI;
 
 /**
- * @author Luzien, Estrayl
+ * @author Lost Academy Group
  */
 @AIName("ultimate_atrocity")
 public class UltimateAtrocityAI extends GeneralNpcAI {

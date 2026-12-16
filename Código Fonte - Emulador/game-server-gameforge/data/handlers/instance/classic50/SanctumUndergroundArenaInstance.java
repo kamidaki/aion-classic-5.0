@@ -7,6 +7,8 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
  * Sanctum Underground Arena (Map 310080000) - Aion Classic 5.0 instance handler.
+ *
+ * @author Lost Academy Group
  */
 @InstanceID(310080000)
 public class SanctumUndergroundArenaInstance extends AbstractClassic50Instance {

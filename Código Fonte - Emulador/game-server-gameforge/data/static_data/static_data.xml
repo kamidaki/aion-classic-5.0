@@ -104,7 +104,6 @@
 	<import file="global_drops/global_npc_exclusions.xml" />
 	<import file="global_drops/rules" singleRootTag="true" />
 	<import file="goodslists/goodslists.xml" />
-	<import file="guides/guide.xml" />
 	<import file="hotspot_template.xml" />
 	<import file="instance_bonusattr/instance_bonusattr.xml" />
 	<import file="instance_cooltimes/instance_cooltimes.xml" />
@@ -149,7 +148,6 @@
 	<import file="storage_expander/warehouse_expander.xml" />
 	<import file="teleport_location.xml" />
 	<import file="tribe/tribe_relations.xml" />
-	<import file="vortex/dimensional_vortex.xml" />
 	<import file="walker_versions.xml" />
 	<import file="weather_table.xml" />
 	<import file="windstreams/windstreams.xml" />

@@ -12,7 +12,7 @@ import com.aionemu.gameserver.dao.*;
 import com.aionemu.gameserver.model.gameobjects.AionObject;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class IDFactory {
 
@@ -186,7 +186,6 @@ public class IDFactory {
 		lockIds(InventoryDAO.getUsedIDs());
 		lockIds(LegionDAO.getUsedIDs());
 		lockIds(MailDAO.getUsedIDs());
-		lockIds(GuideDAO.getUsedIDs());
 		lockIds(PlayerPetsDAO.getUsedIDs());
 		lockIds(PlayerWardrobeDAO.getUsedIDs());
 		lockIds(PlayerHairstyleDAO.getUsedIDs());

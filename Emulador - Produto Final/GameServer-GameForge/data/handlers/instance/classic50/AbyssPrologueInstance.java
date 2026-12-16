@@ -7,6 +7,8 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
  * IDAbPro Abyss Prologue (Map 300010000) - Aion Classic 5.0 instance handler.
+ *
+ * @author Lost Academy Group
  */
 @InstanceID(300010000)
 public class AbyssPrologueInstance extends AbstractClassic50Instance {

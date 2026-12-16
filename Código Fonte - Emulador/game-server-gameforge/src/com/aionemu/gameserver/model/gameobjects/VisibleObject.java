@@ -8,7 +8,7 @@ import com.aionemu.gameserver.world.*;
 import com.aionemu.gameserver.world.knownlist.KnownList;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public abstract class VisibleObject extends AionObject {
 

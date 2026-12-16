@@ -1,7 +1,7 @@
 package com.aionemu.gameserver.model.summons;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public enum UnsummonType {
 

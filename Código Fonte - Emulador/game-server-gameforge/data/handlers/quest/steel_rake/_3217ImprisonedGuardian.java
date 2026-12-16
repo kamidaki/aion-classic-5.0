@@ -10,6 +10,8 @@ import com.aionemu.gameserver.questEngine.model.QuestStatus;
 
 /**
  * Steel Rake Quest 3217.
+ *
+ * @author Lost Academy Group
  */
 public class _3217ImprisonedGuardian extends AbstractQuestHandler {
 

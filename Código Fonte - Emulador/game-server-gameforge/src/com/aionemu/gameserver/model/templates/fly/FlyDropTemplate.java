@@ -11,6 +11,9 @@ import com.aionemu.gameserver.model.drop.Drop;
 import com.aionemu.gameserver.model.drop.FlyRewardType;
 import com.aionemu.gameserver.model.templates.item.ItemTemplate;
 
+/**
+ * @author Lost Academy Group
+ */
 @XmlRootElement(name = "drop")
 @XmlAccessorType(XmlAccessType.FIELD)
 public class FlyDropTemplate {

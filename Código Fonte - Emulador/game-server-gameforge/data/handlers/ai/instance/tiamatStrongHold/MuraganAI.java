@@ -19,7 +19,7 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 import ai.GeneralNpcAI;
 
 /**
- * @author Cheatkiller
+ * @author Lost Academy Group
  */
 @AIName("muragan")
 public class MuraganAI extends GeneralNpcAI {

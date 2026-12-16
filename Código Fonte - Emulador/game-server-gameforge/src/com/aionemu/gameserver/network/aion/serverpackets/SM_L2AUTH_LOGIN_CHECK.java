@@ -13,6 +13,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * - H qtd_mapas (2 bytes): 117 entradas
  * - 117 x [D map_id, H canais] (702 bytes)
  * - S accountName (UTF-16LE com terminador nulo, sem prefixo "_sd_")
+ *
+ * @author Lost Academy Group
  */
 public class SM_L2AUTH_LOGIN_CHECK extends AionServerPacket {
 

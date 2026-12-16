@@ -3,7 +3,7 @@ package com.aionemu.gameserver.model.stats.calc;
 import com.aionemu.gameserver.model.PlayerClass;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class PlayerStatCalculator {
 

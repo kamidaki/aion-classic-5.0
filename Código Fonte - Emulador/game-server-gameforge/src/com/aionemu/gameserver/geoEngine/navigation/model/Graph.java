@@ -20,6 +20,8 @@ import com.aionemu.gameserver.utils.PositionUtil;
  *   <li>SPARSE records keep their cell inside the sector (one char), their height and a 16-bit delta per link to the
  *       record's own node id; the few links further away are listed explicitly.</li>
  * </ul>
+ *
+ * @author Lost Academy Group
  */
 public final class Graph {
 

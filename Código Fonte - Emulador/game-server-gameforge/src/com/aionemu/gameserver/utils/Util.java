@@ -3,7 +3,7 @@ package com.aionemu.gameserver.utils;
 import com.aionemu.gameserver.configs.main.NameConfig;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class Util {
 

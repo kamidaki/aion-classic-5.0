@@ -22,7 +22,7 @@ import com.aionemu.gameserver.utils.captcha.CAPTCHAUtil;
 import com.aionemu.gameserver.world.geo.GeoService;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class GatherableController extends VisibleObjectController<Gatherable> {
 

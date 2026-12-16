@@ -16,6 +16,8 @@ import com.aionemu.gameserver.model.templates.storybook.StorybookTemplate;
 /**
  * items/item_upgrade.xml, moros/moros.xml e storybook/storybook.xml (gerados por parse_item_upgrade_50.py, parse_moros_50.py e
  * parse_storybook_50.py) contra o que as capturas mostraram.
+ *
+ * @author Lost Academy Group
  */
 class ClassicProgressionDataTest {
 

@@ -6,7 +6,7 @@ import com.aionemu.gameserver.utils.chathandlers.AdminCommand;
 /**
  * Alias "//fix" para o comando FixSpawn.
  *
- * @author Lost Academy Team & Antigravity
+ * @author Lost Academy Group
  */
 public class Fix extends AdminCommand {
 

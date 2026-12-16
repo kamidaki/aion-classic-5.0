@@ -8,7 +8,7 @@ import com.aionemu.gameserver.services.teleport.TeleportService;
 import ai.ActionItemNpcAI;
 
 /**
- * @author Ritsu
+ * @author Lost Academy Group
  */
 @AIName("teleportation_device")
 public class AbyssalSplinterPortalAI extends ActionItemNpcAI {

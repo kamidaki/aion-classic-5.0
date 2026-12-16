@@ -8,6 +8,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * Displays a motion/animation on an NPC entity.
  * Wire: writeD(npcObjectId) + writeC(action) + writeD(motionId) + writeD(param).
  * Note: Game.dll ignores the packet when motionId == 0.
+ *
+ * @author Lost Academy Group
  */
 public class SM_CREATURE_STATE_UPDATE extends AionServerPacket {
 	private final int targetId;

@@ -48,6 +48,8 @@ import com.aionemu.gameserver.world.World;
  *   <li>C 0x0232 ({@code C_REQ_LOGIN_EVENT_INAROW_REWARD}, nat 0x0140): claims consecutive-day milestone chests.</li>
  *   <li>C 0x0233 ({@code C_REQ_LOGIN_EVENT_REPLENISH_REWARD}, nat 0x0141): replenishes missed days for events whose official template enables replenish (Kinah/Quna/item), strictly after claiming today's reward.</li>
  * </ul>
+ *
+ * @author Lost Academy Group
  */
 public final class LoginEventService {
 

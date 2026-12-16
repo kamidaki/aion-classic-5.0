@@ -2,6 +2,9 @@ package com.aionemu.gameserver.skillengine.model;
 
 import com.aionemu.gameserver.model.gameobjects.Creature;
 
+/**
+ * @author Lost Academy Group
+ */
 public class PenaltySkill extends Skill {
 
     public PenaltySkill(SkillTemplate skillTemplate, Creature effector, int skillLevel) {

@@ -10,7 +10,11 @@ import com.aionemu.gameserver.network.aion.AionClientPacket;
 import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.services.craft.SielAnvilService;
 
-/** Classic 5.0 C_SPECIAL_CRAFT, decoded 0x108 / wire 0x1FA. */
+/**
+ * Classic 5.0 C_SPECIAL_CRAFT, decoded 0x108 / wire 0x1FA.
+ *
+ * @author Lost Academy Group
+ */
 public class CM_SIEL_ANVIL extends AionClientPacket {
 	private int recipeId;
 	private Map<Integer, Long> materials;

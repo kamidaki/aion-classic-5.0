@@ -11,7 +11,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.ActionItemNpcAI;
 
 /**
- * @author Ritsu, Estrayl
+ * @author Lost Academy Group
  */
 @AIName("flame_vent")
 public class FlameVentAI extends ActionItemNpcAI {

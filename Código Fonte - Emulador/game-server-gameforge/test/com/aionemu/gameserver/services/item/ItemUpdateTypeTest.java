@@ -12,6 +12,8 @@ import com.aionemu.gameserver.services.item.ItemPacketService.ItemUpdateType;
 
 /**
  * Trailer [D motivo][C 0] do S_CHANGE_ITEM_DESC (0x1D) contra o levantamento das capturas oficiais 5.0.
+ *
+ * @author Lost Academy Group
  */
 class ItemUpdateTypeTest {
 

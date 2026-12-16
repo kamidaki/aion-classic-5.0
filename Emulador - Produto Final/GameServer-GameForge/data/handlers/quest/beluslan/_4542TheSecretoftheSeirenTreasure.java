@@ -9,6 +9,9 @@ import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
 
+/**
+ * @author Lost Academy Group
+ */
 public class _4542TheSecretoftheSeirenTreasure extends AbstractQuestHandler {
 
 	private final static int[] npc_ids = { 204768, 204743, 204808 };

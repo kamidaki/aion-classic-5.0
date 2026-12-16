@@ -7,6 +7,9 @@ import com.aionemu.gameserver.services.CubeExpandService;
 
 import java.util.Set;
 
+/**
+ * @author Lost Academy Group
+ */
 public class CM_CUBE_EXPAND extends AionClientPacket {
 
 	private int type;

@@ -6,6 +6,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 /**
  * Opcode 0x0110 (272) - SM_ACHIEVEMENT_SEASON_EVENT_INFO (36 bytes)
  * Official Classic 5.0: Active achievement season & battlepass event synchronization.
+ *
+ * @author Lost Academy Group
  */
 public class SM_ACHIEVEMENT_SEASON_EVENT_INFO extends AionServerPacket {
 

@@ -21,7 +21,7 @@ import com.aionemu.gameserver.world.WorldMapType;
 import com.aionemu.gameserver.world.geo.GeoService;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class GoTo extends AdminCommand {
 

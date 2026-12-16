@@ -6,6 +6,8 @@ import com.aionemu.gameserver.geoEngine.navigation.model.Graph;
  * Link walk: a Bresenham line over the half-metre cells from one node to another, along the grid
  * neighbours. A step that costs 500 or more (a creature) stops the walk, and so does a blocked node. A node of an open sector
  * that holds both ends ends the walk as a success at once, whatever lies between.
+ *
+ * @author Lost Academy Group
  */
 public final class LinkWalk {
 

@@ -7,7 +7,7 @@ import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 
 /**
- * @author Source
+ * @author Lost Academy Group
  */
 @AIName("siege_mine")
 public class MineAI extends SiegeNpcAI {

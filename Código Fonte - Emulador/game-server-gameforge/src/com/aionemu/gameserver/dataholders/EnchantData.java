@@ -13,7 +13,7 @@ import com.aionemu.gameserver.model.enchants.EnchantTemplateData;
 import com.aionemu.gameserver.model.templates.item.ItemTemplate;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "enchant_templates")
 @XmlAccessorType(XmlAccessType.FIELD)

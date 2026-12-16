@@ -12,7 +12,7 @@ import com.aionemu.gameserver.skillengine.model.SkillTemplate;
 import ai.AggressiveNpcAI;
 
 /**
- * @author Cheatkiller, Estrayl
+ * @author Lost Academy Group
  */
 @AIName("adjutantanuhart")
 public class AdjutantAnuhartAI extends AggressiveNpcAI implements HpPhases.PhaseHandler {

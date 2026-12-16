@@ -16,7 +16,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.AggressiveNpcAI;
 
 /**
- * @author xTz
+ * @author Lost Academy Group
  */
 @AIName("ashunatal_shadowslip")
 public class AshunatalShadowslipAI extends AggressiveNpcAI {

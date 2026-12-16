@@ -12,7 +12,7 @@ import com.aionemu.gameserver.world.WorldPosition;
 import ai.AggressiveNpcAI;
 
 /**
- * @author Luzien
+ * @author Lost Academy Group
  */
 @AIName("mage_preceptor")
 public class MagePreceptorAI extends AggressiveNpcAI implements HpPhases.PhaseHandler {

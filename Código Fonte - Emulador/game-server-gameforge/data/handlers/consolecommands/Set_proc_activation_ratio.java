@@ -13,7 +13,7 @@ import com.aionemu.gameserver.utils.chathandlers.ConsoleCommand;
  * <p>
  * Both are runtime only, on the whole server, and go back to config/main/custom.properties on the next restart.
  *
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class Set_proc_activation_ratio extends ConsoleCommand {
 

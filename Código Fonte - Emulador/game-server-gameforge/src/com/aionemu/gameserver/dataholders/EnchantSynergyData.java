@@ -19,6 +19,8 @@ import com.aionemu.gameserver.model.templates.item.EnchantSynergyLevel;
 /**
  * Sinergia de encantamento (items/enchant_synergy.xml, gerado do client_accumulated_enchant_effect.xml): nível = soma dos encantamentos
  * dos itens equipados com accumulated_enchant_effect; vale o maior nível com sum <= soma.
+ *
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "enchant_synergy")
 @XmlAccessorType(XmlAccessType.FIELD)

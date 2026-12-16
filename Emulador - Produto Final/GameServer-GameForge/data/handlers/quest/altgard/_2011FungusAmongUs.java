@@ -14,7 +14,7 @@ import com.aionemu.gameserver.services.QuestService;
  * Title: Fungus Among Us
  * Zone: Altgard
  * 
- * @author Aion Classic 5.0 Parser Pipeline
+ * @author Lost Academy Group
  */
 public class _2011FungusAmongUs extends AbstractQuestHandler {
 

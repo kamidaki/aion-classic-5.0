@@ -16,6 +16,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * in {@code Game.dll} memory from {@code /data/static_data/battle_pass/}.
  * <p>
  * Strictly STANDARD-only: Premium/Unlock reward slots are ALWAYS zeroed.
+ *
+ * @author Lost Academy Group
  */
 public class SM_DAEVAPASS_SYNC extends AionServerPacket {
 

@@ -10,6 +10,8 @@ import org.slf4j.LoggerFactory;
  * Pacote C_Opcode 0x0122 (Fio 0x01D0) - 10 bytes.
  * Resposta de handshake/ping de versao de protocolo ("2/0/0\0").
  * Payload oficial medido: f1 fc 38 76 32 2f 30 2f 30 00.
+ *
+ * @author Lost Academy Group
  */
 public class CM_PROTOCOL_PING_ACK extends AionClientPacket {
 

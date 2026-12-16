@@ -6,7 +6,7 @@ import com.aionemu.gameserver.model.instance.instancescore.InstanceScore;
 import com.aionemu.gameserver.model.instance.playerreward.CruciblePlayerReward;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CrucibleScoreWriter extends InstanceScoreWriter<InstanceScore<CruciblePlayerReward>> {
 

@@ -7,6 +7,8 @@ import java.util.Set;
 
 /**
  * Client sync action packet (decOp 0x0002, wire 0x00F0, len 1 in 5.0 Classic).
+ *
+ * @author Lost Academy Group
  */
 public class CM_CLIENT_SYNC_ACTION extends AionClientPacket {
 

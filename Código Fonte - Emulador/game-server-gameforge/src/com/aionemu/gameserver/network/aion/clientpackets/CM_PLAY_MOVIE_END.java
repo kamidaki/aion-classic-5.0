@@ -12,7 +12,7 @@ import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.utils.audit.AuditLogger;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CM_PLAY_MOVIE_END extends AionClientPacket {
 

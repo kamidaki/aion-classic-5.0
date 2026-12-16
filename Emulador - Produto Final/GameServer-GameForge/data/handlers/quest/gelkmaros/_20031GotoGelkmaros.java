@@ -14,6 +14,7 @@ import com.aionemu.gameserver.world.zone.ZoneName;
 
 /**
  * @Author Majka
+ * @author Lost Academy Group
  */
 public class _20031GotoGelkmaros extends AbstractQuestHandler {
 

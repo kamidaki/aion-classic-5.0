@@ -10,7 +10,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.ActionItemNpcAI;
 
 /**
- * @author Estrayl
+ * @author Lost Academy Group
  */
 @AIName("shugo_tomb_transformation_device")
 public class ShugoTombTransformationDeviceAI extends ActionItemNpcAI {

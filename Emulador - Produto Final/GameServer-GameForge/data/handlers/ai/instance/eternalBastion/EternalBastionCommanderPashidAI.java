@@ -15,7 +15,7 @@ import com.aionemu.gameserver.utils.PositionUtil;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 
 /**
- * @author Estrayl
+ * @author Lost Academy Group
  */
 @AIName("eternal_bastion_commander_pashid")
 public class EternalBastionCommanderPashidAI extends EternalBastionAggressiveNpcAI {

@@ -21,6 +21,8 @@ import com.aionemu.gameserver.model.globaltrade.GlobalTradeListing.State;
 /**
  * Anúncios da Global Auction House (tabela global_trade_listings, criada pelo DatabaseSchemaService). O item anunciado fica no inventory
  * com item_location 125; a linha do anúncio guarda o item_unique_id dele.
+ *
+ * @author Lost Academy Group
  */
 public final class GlobalTradeDAO {
 

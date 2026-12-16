@@ -10,7 +10,7 @@ import com.aionemu.gameserver.services.siege.Siege;
 import ai.AggressiveNpcAI;
 
 /**
- * @author ATracer
+ * @author Lost Academy Group
  */
 public class SiegeNpcAI extends AggressiveNpcAI {
 

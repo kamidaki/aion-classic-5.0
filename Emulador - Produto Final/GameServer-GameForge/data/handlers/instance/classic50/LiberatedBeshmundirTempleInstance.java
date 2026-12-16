@@ -6,6 +6,8 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
  * Liberated Beshmundir Temple (IDCatacombs_Hell) - Classic 5.0 high-difficulty catacombs.
+ *
+ * @author Lost Academy Group
  */
 @InstanceID(300490000)
 public class LiberatedBeshmundirTempleInstance extends AbstractClassic50Instance {

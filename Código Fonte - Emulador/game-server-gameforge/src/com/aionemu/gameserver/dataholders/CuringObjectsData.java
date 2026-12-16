@@ -14,7 +14,7 @@ import javax.xml.bind.annotation.XmlType;
 import com.aionemu.gameserver.model.templates.curingzones.CuringTemplate;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "", propOrder = { "curingObject" })

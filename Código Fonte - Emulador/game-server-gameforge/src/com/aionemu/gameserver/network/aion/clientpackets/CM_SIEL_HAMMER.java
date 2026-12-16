@@ -7,7 +7,11 @@ import com.aionemu.gameserver.network.aion.AionClientPacket;
 import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.services.craft.SielHammerService;
 
-/** C_ITEM_CRUSH, captured decoded 0xFF / wire 0x1F5. H count, (D objectId, Q quantity). */
+/**
+ * C_ITEM_CRUSH, captured decoded 0xFF / wire 0x1F5. H count, (D objectId, Q quantity).
+ *
+ * @author Lost Academy Group
+ */
 public class CM_SIEL_HAMMER extends AionClientPacket {
 	private Map<Integer, Long> selected;
 	private boolean valid;

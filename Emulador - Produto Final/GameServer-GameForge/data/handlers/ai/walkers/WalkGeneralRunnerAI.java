@@ -7,7 +7,7 @@ import com.aionemu.gameserver.model.gameobjects.state.CreatureState;
 import ai.GeneralNpcAI;
 
 /**
- * @author Rolandas
+ * @author Lost Academy Group
  */
 @AIName("generalrunner")
 public class WalkGeneralRunnerAI extends GeneralNpcAI {

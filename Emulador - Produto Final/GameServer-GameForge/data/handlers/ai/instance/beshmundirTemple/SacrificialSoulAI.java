@@ -10,7 +10,7 @@ import com.aionemu.gameserver.skillengine.SkillEngine;
 import ai.GeneralNpcAI;
 
 /**
- * @author Luzien
+ * @author Lost Academy Group
  */
 @AIName("templeSoul")
 public class SacrificialSoulAI extends GeneralNpcAI {

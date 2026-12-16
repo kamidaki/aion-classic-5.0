@@ -12,6 +12,8 @@ import com.aionemu.gameserver.services.item.ItemUpgradeService;
  * <p>
  * Captura (1 de 1, 12 b): [D receita][D objeto][D opção], com a receita 1070 (uma opção só) e opção 0. As receitas de duas opções diferem só no
  * material, então o último D é o índice da opção escolhida.
+ *
+ * @author Lost Academy Group
  */
 public class CM_ITEM_UPGRADE extends AionClientPacket {
 

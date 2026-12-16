@@ -37,6 +37,8 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
  * <p>
  * Cancelamento (Outros/outros_2026-09-21_14-43-57, 2 de 2): C 0x142 [D itemId de origem] durante o 1 s do Ascend, e o oficial responde
  * S 0x1AD [D 0][C 2][D 0], sem mensagem e sem gastar nada. Sem Ascend em andamento o mesmo pedido fica sem resposta.
+ *
+ * @author Lost Academy Group
  */
 public final class ItemUpgradeService {
 

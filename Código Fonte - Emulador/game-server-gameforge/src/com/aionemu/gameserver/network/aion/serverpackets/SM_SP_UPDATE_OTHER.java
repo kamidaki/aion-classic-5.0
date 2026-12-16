@@ -5,6 +5,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 
 /**
  * SP de um jogador para quem o vê, o próprio incluído. 5.0 oficial: 0x166, 6 b, no mesmo tick do 0x14B.
+ *
+ * @author Lost Academy Group
  */
 public class SM_SP_UPDATE_OTHER extends AionServerPacket {
 

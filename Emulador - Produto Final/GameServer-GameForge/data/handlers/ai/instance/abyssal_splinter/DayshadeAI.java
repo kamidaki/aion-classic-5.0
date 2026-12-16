@@ -11,7 +11,7 @@ import com.aionemu.gameserver.model.gameobjects.Npc;
 import ai.AggressiveNpcAI;
 
 /**
- * @author Luzien, Ritsu
+ * @author Lost Academy Group
  */
 @AIName("dayshade")
 public class DayshadeAI extends AggressiveNpcAI {

@@ -12,6 +12,8 @@ import com.aionemu.gameserver.geoEngine.math.Vector3f;
  * instances must be returned via TempVars.release().
  * This returns an available instance of the TempVar class ensuring this 
  * particular instance is never used elsewhere in the meantime.
+ *
+ * @author Lost Academy Group
  */
 public class TempVars {
 

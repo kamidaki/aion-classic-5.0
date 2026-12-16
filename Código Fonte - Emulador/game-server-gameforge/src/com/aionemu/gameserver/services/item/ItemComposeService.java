@@ -33,6 +33,8 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
  * Sequência da captura: S 0x1A6 [receita][1][1000 ms]; 1 s depois kinah (0x1D motivo 0x120), materiais (0x1C/0x1D motivo 0x11D),
  * S 0x1A7 com o resultado e o S_ADD_INVENTORY (cabeçalho 0x11E). O C_CANCEL_ITEM_COMPOSE existe no cliente mas não foi capturado; a fusão só
  * é interrompida pelo logout.
+ *
+ * @author Lost Academy Group
  */
 public final class ItemComposeService {
 

@@ -5,7 +5,7 @@ import java.time.LocalDateTime;
 import javax.xml.bind.annotation.adapters.XmlAdapter;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class LocalDateTimeAdapter extends XmlAdapter<String, LocalDateTime> {
 

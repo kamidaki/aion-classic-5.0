@@ -22,7 +22,7 @@ import java.util.concurrent.Future;
 import ai.GeneralNpcAI;
 
 /**
- * @author xTz, bobobear, Lost Academy port
+ * @author Lost Academy Group
  */
 @AIName("world_blesser")
 public class WorldBlesserAI extends GeneralNpcAI {

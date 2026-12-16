@@ -6,6 +6,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 /**
  * Opcode 0x0155 (341) - S_CHANGE_GUILD_JOIN_APPLICANT_INFO.
  * Game.dll 0x1808B3F20: [D playerObjId][S name][C classId][C genderId][H level].
+ *
+ * @author Lost Academy Group
  */
 public class SM_LEGION_APPLICANT_UPDATE extends AionServerPacket {
 

@@ -6,7 +6,7 @@ import com.aionemu.gameserver.model.gameobjects.Npc;
 import ai.AggressiveNpcAI;
 
 /**
- * @author Cheatkiller
+ * @author Lost Academy Group
  */
 @AIName("infiltrator")
 public class InfiltratorsAI extends AggressiveNpcAI {

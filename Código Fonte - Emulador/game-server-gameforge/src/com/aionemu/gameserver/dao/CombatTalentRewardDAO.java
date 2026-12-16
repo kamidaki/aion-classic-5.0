@@ -10,7 +10,11 @@ import org.slf4j.LoggerFactory;
 import com.aionemu.commons.database.DatabaseFactory;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 
-/** Persistent per-character bitset for the 32 reward flags carried by S 0x0148. */
+/**
+ * Persistent per-character bitset for the 32 reward flags carried by S 0x0148.
+ *
+ * @author Lost Academy Group
+ */
 public final class CombatTalentRewardDAO {
 
 	private static final Logger log = LoggerFactory.getLogger(CombatTalentRewardDAO.class);

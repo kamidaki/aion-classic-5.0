@@ -17,6 +17,8 @@ import com.aionemu.gameserver.services.AccountService;
  * aumentariventario) e o resto (0 a 5) por último com tipo 2; sem página cheia, um tipo 0 vazio vai
  * antes. Em todas as capturas oficiais: 1, 2 e 4 personagens = 0 vazio + 2; 6 = 0 (6) + 2 vazio; 8, 9 e 10 = 0 (6) + 2 (resto). O emulador
  * mandava tudo num tipo 2 só, e com 8 personagens a tela de seleção mostrava 6.
+ *
+ * @author Lost Academy Group
  */
 public class SM_CHARACTER_LIST extends AbstractPlayerInfoPacket {
 

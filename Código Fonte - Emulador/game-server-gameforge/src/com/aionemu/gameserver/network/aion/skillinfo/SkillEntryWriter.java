@@ -6,6 +6,9 @@ import java.util.function.Function;
 import com.aionemu.gameserver.model.skill.PlayerSkillEntry;
 import com.aionemu.gameserver.network.PacketWriteHelper;
 
+/**
+ * @author Lost Academy Group
+ */
 public class SkillEntryWriter extends PacketWriteHelper {
 
 	public static final Function<PlayerSkillEntry, Integer> DYNAMIC_BODY_PART_SIZE_CALCULATOR = (skill) -> 11;

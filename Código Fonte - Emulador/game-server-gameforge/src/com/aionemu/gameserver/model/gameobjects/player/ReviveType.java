@@ -1,5 +1,8 @@
 package com.aionemu.gameserver.model.gameobjects.player;
 
+/**
+ * @author Lost Academy Group
+ */
 public enum ReviveType {
 	/**
 	 * Revive to bindpoint

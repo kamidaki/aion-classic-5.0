@@ -8,7 +8,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 
 /**
- * @author Estrayl
+ * @author Lost Academy Group
  */
 @AIName("infernal_dynatoum")
 public class InfernalDynatoumAI extends DynatoumAI {

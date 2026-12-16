@@ -9,7 +9,7 @@ import com.aionemu.commons.configuration.Property;
 import com.aionemu.gameserver.utils.stats.AbyssRankEnum;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class RankingConfig {
 

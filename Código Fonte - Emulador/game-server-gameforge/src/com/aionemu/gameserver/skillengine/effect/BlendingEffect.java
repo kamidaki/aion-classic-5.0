@@ -20,7 +20,7 @@ import com.aionemu.gameserver.skillengine.model.Effect;
  * 3. Expiração: quando o efeito no alvo termina por tempo ou morte, BlendingState é resetado.
  * 4. Resolução de combo: remove os efeitos de notas do alvo antes de aplicar o finalizador.
  *
- * @author Antigravity
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "BlendingEffect")

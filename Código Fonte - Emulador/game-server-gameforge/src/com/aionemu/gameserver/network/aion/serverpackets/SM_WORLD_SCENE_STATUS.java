@@ -7,7 +7,7 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * SM_WORLD_SCENE_STATUS (Opcode 0x008B / 139 dec).
  * Comanda o cliente Classic 5.0 a fechar a cena/HUD de carregamento e entrar no modo de jogo.
  *
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class SM_WORLD_SCENE_STATUS extends AionServerPacket {
 

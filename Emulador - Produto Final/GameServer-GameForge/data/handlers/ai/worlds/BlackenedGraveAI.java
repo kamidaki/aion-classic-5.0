@@ -7,7 +7,7 @@ import com.aionemu.gameserver.model.gameobjects.Npc;
 import ai.GeneralNpcAI;
 
 /**
- * @author Tibald
+ * @author Lost Academy Group
  */
 @AIName("blackened_grave")
 public class BlackenedGraveAI extends GeneralNpcAI {

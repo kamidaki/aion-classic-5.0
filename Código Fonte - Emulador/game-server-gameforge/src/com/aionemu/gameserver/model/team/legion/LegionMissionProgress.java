@@ -10,6 +10,8 @@ import java.util.stream.Collectors;
  * <p>
  * Dono: a diária e a de retorno são por personagem e a semanal é da Legion (escolha do usuário em 29/09; as capturas só têm um membro por Legion,
  * então não mostram de quem é o progresso).
+ *
+ * @author Lost Academy Group
  */
 public class LegionMissionProgress {
 

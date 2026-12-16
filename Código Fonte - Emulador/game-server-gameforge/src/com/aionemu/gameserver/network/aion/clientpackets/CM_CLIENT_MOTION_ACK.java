@@ -7,6 +7,8 @@ import java.util.Set;
 
 /**
  * Client motion / posture state acknowledgment (decOp 0x00F3, wire 0x0181, len 5 in 5.0 Classic).
+ *
+ * @author Lost Academy Group
  */
 public class CM_CLIENT_MOTION_ACK extends AionClientPacket {
 

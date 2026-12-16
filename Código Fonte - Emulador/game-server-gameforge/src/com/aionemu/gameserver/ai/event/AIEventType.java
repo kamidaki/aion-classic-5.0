@@ -1,7 +1,7 @@
 package com.aionemu.gameserver.ai.event;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public enum AIEventType {
 	NONE,

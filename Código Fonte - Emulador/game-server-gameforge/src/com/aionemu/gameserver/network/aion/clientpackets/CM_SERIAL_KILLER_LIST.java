@@ -10,6 +10,8 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_CONQUEROR_PROTECTOR;
 /**
  * Wire 0x01A7 (native 0x00C5) - C_REQUEST_SERIAL_KILLER_LIST (Game.dll 0x1805B5120, 0 bytes).
  * Requests the current Conqueror/Protector / Serial Killer list for the map.
+ *
+ * @author Lost Academy Group
  */
 public class CM_SERIAL_KILLER_LIST extends AionClientPacket {
 

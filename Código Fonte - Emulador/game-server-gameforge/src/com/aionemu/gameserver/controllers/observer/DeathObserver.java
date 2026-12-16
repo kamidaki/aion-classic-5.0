@@ -4,6 +4,9 @@ import java.util.function.Consumer;
 
 import com.aionemu.gameserver.model.gameobjects.Creature;
 
+/**
+ * @author Lost Academy Group
+ */
 public class DeathObserver extends ActionObserver {
 
 	private final Consumer<Creature> actionOnDeath;

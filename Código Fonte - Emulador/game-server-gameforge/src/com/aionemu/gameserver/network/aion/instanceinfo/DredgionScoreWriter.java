@@ -10,7 +10,7 @@ import com.aionemu.gameserver.model.instance.instancescore.PvpInstanceScore;
 import com.aionemu.gameserver.model.instance.playerreward.PvpInstancePlayerReward;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class DredgionScoreWriter extends InstanceScoreWriter<PvpInstanceScore<PvpInstancePlayerReward>> {
 

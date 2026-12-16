@@ -11,7 +11,7 @@ import com.aionemu.gameserver.model.templates.stats.AbsoluteStatsTemplate;
 import com.aionemu.gameserver.model.templates.stats.ModifiersTemplate;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "", propOrder = { "absoluteStats" })

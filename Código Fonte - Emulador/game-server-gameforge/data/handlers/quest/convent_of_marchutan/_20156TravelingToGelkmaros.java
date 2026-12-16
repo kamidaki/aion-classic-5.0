@@ -14,6 +14,8 @@ import com.aionemu.gameserver.services.teleport.TeleportService;
 /**
  * Campanha 20156 Traveling to Gelkmaros (Classic 5.0).
  * Referência oficial: ScriptDLL64.dll (CQTigrina / CQHler) e dialogs/20000_29999/quest_q20156.html.
+ *
+ * @author Lost Academy Group
  */
 public class _20156TravelingToGelkmaros extends CampaignQuestHandler {
 

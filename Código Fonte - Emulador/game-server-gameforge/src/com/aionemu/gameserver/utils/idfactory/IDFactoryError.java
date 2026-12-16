@@ -1,7 +1,7 @@
 package com.aionemu.gameserver.utils.idfactory;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class IDFactoryError extends Error {
 

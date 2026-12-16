@@ -3,7 +3,11 @@ package com.aionemu.gameserver.network.aion.serverpackets;
 import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.AionServerPacket;
 
-/** Official payload: D recipe, C accepted, D milliseconds. */
+/**
+ * Official payload: D recipe, C accepted, D milliseconds.
+ *
+ * @author Lost Academy Group
+ */
 public class SM_SIEL_ANVIL_START extends AionServerPacket {
 	private final int recipeId;
 	private final int duration;

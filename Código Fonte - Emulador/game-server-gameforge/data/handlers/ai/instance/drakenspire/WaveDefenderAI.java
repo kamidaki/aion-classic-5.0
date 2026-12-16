@@ -10,7 +10,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.AggressiveNpcAI;
 
 /**
- * @author Estrayl
+ * @author Lost Academy Group
  */
 @AIName("wave_defender")
 public class WaveDefenderAI extends AggressiveNpcAI {

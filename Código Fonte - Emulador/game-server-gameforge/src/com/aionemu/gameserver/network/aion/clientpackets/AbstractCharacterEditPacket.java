@@ -11,7 +11,7 @@ import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.utils.Util;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public abstract class AbstractCharacterEditPacket extends AionClientPacket {
 

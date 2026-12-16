@@ -8,7 +8,7 @@ import com.aionemu.gameserver.model.gameobjects.Npc;
 import ai.AggressiveNpcAI;
 
 /**
- * @author xTz
+ * @author Lost Academy Group
  */
 @AIName("monolithicambusher")
 public class MonolithicAmbusherAI extends AggressiveNpcAI {

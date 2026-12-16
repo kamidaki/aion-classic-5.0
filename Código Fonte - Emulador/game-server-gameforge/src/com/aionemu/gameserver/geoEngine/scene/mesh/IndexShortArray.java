@@ -4,6 +4,9 @@ import java.nio.ShortBuffer;
 
 import com.aionemu.gameserver.geoEngine.utils.TempVars;
 
+/**
+ * @author Lost Academy Group
+ */
 public record IndexShortArray(short[] buf) implements IndexArray {
 
 	public IndexShortArray(ShortBuffer buf) {

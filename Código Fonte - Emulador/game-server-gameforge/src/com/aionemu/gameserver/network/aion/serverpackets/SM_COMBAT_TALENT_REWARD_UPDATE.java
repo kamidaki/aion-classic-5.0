@@ -3,7 +3,11 @@ package com.aionemu.gameserver.network.aion.serverpackets;
 import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.AionServerPacket;
 
-/** S 0x0149: update one claimed-reward flag, payload [H rewardId][C claimed]. */
+/**
+ * S 0x0149: update one claimed-reward flag, payload [H rewardId][C claimed].
+ *
+ * @author Lost Academy Group
+ */
 public class SM_COMBAT_TALENT_REWARD_UPDATE extends AionServerPacket {
 
 	private final int rewardId;

@@ -19,7 +19,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 
 /**
- * @author bobobear, Estrayl
+ * @author Lost Academy Group
  */
 @AIName("IDTiamat_2_Kahrun_Talk")
 public class IDTiamat_2_KahrunTalkAI extends NpcAI {

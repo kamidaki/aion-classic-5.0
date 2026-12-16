@@ -9,7 +9,7 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_PONG;
 import com.aionemu.gameserver.utils.audit.AuditLogger;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CM_PING extends AionClientPacket {
 

@@ -14,7 +14,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.aionemu.commons.database.DatabaseFactory;
-import com.aionemu.gameserver.dao.ParticipationPointsDAO;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.player.CustomPlayerState;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
@@ -32,22 +31,18 @@ import com.aionemu.gameserver.utils.time.ServerTime;
 
 /**
  * Serviço completo de gerenciamento do Altar / Modo Eltar FFA (Secure Area / Battle Zone).
- * Controla ativação, confirmação com popup de custo, contagem de baixas, pontuação do Livro de Eltar,
+ * Controla ativação, contagem de baixas, pontuação do Livro de Eltar,
  * recompensas e sincronização de pacotes de rede (CM_SERVER_PVP_ACK <> SM_ALTER_INFO).
  *
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class SecureAreaService {
 
 	private static final Logger log = LoggerFactory.getLogger(SecureAreaService.class);
-
-	public static final long FFA_COST_POINTS                    = 100L;
 	public static final long FFA_CHARGE_MS                      = 10_000L;
 	public static final long FFA_COOLDOWN_MS                    = 3_600_000L; // 1 hora
 	public static final int  FFA_MIN_LEVEL                      = 50;
 	public static final int  FFA_POINTS_PER_KILL                = 100;
-	public static final long FFA_PARTICIPATION_REWARD_PER_KILL = 25L;
-	public static final int  QUESTION_WINDOW_USE_COST_ID        = 160016; // STR_ASK_USE_ARTIFACT ("Using requires %1 %0. Proceed?")
 
 	private static final ConcurrentHashMap<Integer, Long>             cooldownMap    = new ConcurrentHashMap<>();
 	private static final ConcurrentHashMap<Integer, Future<?>>        pendingCharges = new ConcurrentHashMap<>();
@@ -113,73 +108,24 @@ public class SecureAreaService {
 		if (player.isInCustomState(CustomPlayerState.ENEMY_OF_ALL_PLAYERS)) {
 			deactivateFfa(player);
 		} else {
-			requestActivationWithConfirm(player);
+			activateFfa(player);
 		}
 	}
 
 	/**
-	 * Emite a janela de confirmação de custo antes de iniciar a ativação do modo FFA.
-	 */
-	private void requestActivationWithConfirm(Player player) {
-		String fail = checkConditions(player, true);
-		if (fail != null) {
-			PacketSendUtility.sendMessage(player, "[Secure Area] " + fail);
-			return;
-		}
-
-		if (player.getAccount() == null)
-			return;
-
-		int accountId = player.getAccount().getId();
-		long currentPoints = ParticipationPointsDAO.getPoints(accountId);
-		if (currentPoints < FFA_COST_POINTS) {
-			PacketSendUtility.sendMessage(player, "[Secure Area] Pontos insuficientes: " + FFA_COST_POINTS + " pts de Participação necessários (Saldo: " + currentPoints + ").");
-			return;
-		}
-
-		RequestResponseHandler<Player> responseHandler = new RequestResponseHandler<>(player) {
-			@Override
-			public void acceptRequest(Player requester, Player responder) {
-				activateFfa(responder);
-			}
-
-			@Override
-			public void denyRequest(Player requester, Player responder) {
-				PacketSendUtility.sendMessage(responder, "[Secure Area] Ativação do modo FFA cancelada pelo jogador.");
-			}
-		};
-
-		boolean requested = player.getResponseRequester().putRequest(QUESTION_WINDOW_USE_COST_ID, responseHandler);
-		if (requested) {
-			PacketSendUtility.sendPacket(player, new SM_QUESTION_WINDOW(
-				QUESTION_WINDOW_USE_COST_ID,
-				0,
-				0,
-				"Pontos de Participação",
-				String.valueOf(FFA_COST_POINTS)
-			));
-			PacketSendUtility.sendMessage(player, "[Secure Area] Deseja quebrar o pacto e ativar o Modo Altar FFA por " + FFA_COST_POINTS + " Pontos de Participação?");
-		}
-	}
-
-	/**
-	 * Aplica a cobrança de pontos e ativa o modo FFA do Altar.
+	 * Ativa o modo FFA do Altar.
 	 */
 	private void activateFfa(Player player) {
-		if (player == null || !player.isOnline())
+		if (player == null || !player.isOnline() || player.getAccount() == null)
 			return;
 
-		String fail = checkConditions(player, false);
+		String fail = checkConditions(player, true);
 		if (fail != null) {
 			PacketSendUtility.sendMessage(player, "[Secure Area] Falha ao ativar: " + fail);
 			return;
 		}
 
 		int accountId = player.getAccount().getId();
-		if (!ParticipationPointsDAO.tryDebitPoints(accountId, FFA_COST_POINTS)) {
-			PacketSendUtility.sendMessage(player, "[Secure Area] Falha ao debitar " + FFA_COST_POINTS + " Pontos de Participação.");
-			return;
-		}
 
 		player.setCustomState(CustomPlayerState.ENEMY_OF_ALL_PLAYERS);
 		long cdEnd = System.currentTimeMillis() + FFA_COOLDOWN_MS;
@@ -192,8 +138,8 @@ public class SecureAreaService {
 		PacketSendUtility.sendPacket(player, new SM_ALTER_INFO(player.getObjectId(), cdEnd, stats.alterPoints));
 		broadcastPlayerInfo(player);
 
-		PacketSendUtility.sendMessage(player, "[Secure Area] Modo FFA/Altar ATIVADO! Custo: " + FFA_COST_POINTS + " pts. Duração/Cooldown: 1h.");
-		log.info("[SecureArea] {} (account={}) ativou o modo FFA do Altar. {} pts debitados.", player.getName(), accountId, FFA_COST_POINTS);
+		PacketSendUtility.sendMessage(player, "[Secure Area] Modo FFA/Altar ATIVADO! Duração/Cooldown: 1h.");
+		log.info("[SecureArea] {} (account={}) ativou o modo FFA do Altar.", player.getName(), accountId);
 		saveFfaRecord(accountId, true);
 	}
 
@@ -242,16 +188,13 @@ public class SecureAreaService {
 			stats.lastKillTime = System.currentTimeMillis();
 			saveStats(stats);
 
-			// Premiação por baixa de Altar: +25 Pontos de Participação
-			ParticipationPointsDAO.addPoints(winner.getAccount().getId(), FFA_PARTICIPATION_REWARD_PER_KILL);
-
 			// Atualiza a interface do cliente via SM_ALTER_INFO
 			long cdEnd = getCooldownEndTime(winner);
 			PacketSendUtility.sendPacket(winner, new SM_ALTER_INFO(winner.getObjectId(), cdEnd, stats.alterPoints));
 
 			PacketSendUtility.sendMessage(winner, String.format(
-				"[Altar] Inimigo abatido! +%d Pontos Eltar, +%d Pontos de Participação. Total de baixas: %d (Hoje: %d, Semana: %d).",
-				FFA_POINTS_PER_KILL, FFA_PARTICIPATION_REWARD_PER_KILL, stats.alterKills, stats.dailyKills, stats.weeklyKills
+				"[Altar] Inimigo abatido! +%d Pontos Eltar. Total de baixas: %d (Hoje: %d, Semana: %d).",
+				FFA_POINTS_PER_KILL, stats.alterKills, stats.dailyKills, stats.weeklyKills
 			));
 
 			checkRankMilestone(winner, stats.alterPoints);

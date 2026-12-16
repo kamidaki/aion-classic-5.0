@@ -14,7 +14,7 @@ import com.aionemu.gameserver.services.trade.PricesService;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 
 /**
- * @author xTz
+ * @author Lost Academy Group
  */
 @AIName("portal_request")
 public class PortalRequestAI extends PortalAI {

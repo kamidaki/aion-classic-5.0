@@ -10,7 +10,7 @@ import javax.xml.bind.annotation.*;
 import com.aionemu.gameserver.model.templates.chest.ChestTemplate;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "chest_templates")
 @XmlAccessorType(XmlAccessType.FIELD)

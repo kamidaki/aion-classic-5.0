@@ -6,7 +6,7 @@ import com.aionemu.commons.configuration.TransformationTypeInfo;
 import com.aionemu.commons.configuration.transformers.PropertyTransformer;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CronExpressionTransformer extends PropertyTransformer<CronExpression> {
 

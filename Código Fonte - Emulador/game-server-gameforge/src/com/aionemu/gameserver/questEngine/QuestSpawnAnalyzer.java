@@ -25,6 +25,9 @@ import com.aionemu.gameserver.model.templates.quest.XMLStartCondition;
 import com.aionemu.gameserver.questEngine.handlers.AbstractQuestHandler;
 import com.aionemu.gameserver.questEngine.handlers.models.XMLQuest;
 
+/**
+ * @author Lost Academy Group
+ */
 public class QuestSpawnAnalyzer {
 
 	private static final Logger log = LoggerFactory.getLogger(QuestSpawnAnalyzer.class);

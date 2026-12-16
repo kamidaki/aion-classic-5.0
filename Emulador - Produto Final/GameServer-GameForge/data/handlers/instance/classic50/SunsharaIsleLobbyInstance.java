@@ -7,6 +7,8 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
  * Sunshara Isle Lobby (Map 800050000) - Aion Classic 5.0 instance handler.
+ *
+ * @author Lost Academy Group
  */
 @InstanceID(800050000)
 public class SunsharaIsleLobbyInstance extends AbstractClassic50Instance {

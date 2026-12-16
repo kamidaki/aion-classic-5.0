@@ -11,7 +11,7 @@ import com.aionemu.gameserver.services.QuestService;
 import com.aionemu.gameserver.world.zone.ZoneName;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class _1607MappingTheRevolutionaries extends AbstractQuestHandler {
 

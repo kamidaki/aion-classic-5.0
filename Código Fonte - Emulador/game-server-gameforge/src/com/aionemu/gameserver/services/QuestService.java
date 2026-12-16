@@ -62,7 +62,7 @@ import com.aionemu.gameserver.utils.time.ServerTime;
 import com.aionemu.gameserver.dataholders.LegionMissionData;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public final class QuestService {
 

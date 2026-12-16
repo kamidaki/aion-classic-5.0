@@ -5,7 +5,11 @@ import com.aionemu.gameserver.network.aion.AionClientPacket;
 import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.services.craft.SielAnvilService;
 
-/** C_CANCLE_SPECIAL_COMBINE: wire 0x1FB, one recipe id. */
+/**
+ * C_CANCLE_SPECIAL_COMBINE: wire 0x1FB, one recipe id.
+ *
+ * @author Lost Academy Group
+ */
 public class CM_SIEL_ANVIL_CANCEL extends AionClientPacket {
 	private int recipeId;
 	private boolean valid;

@@ -16,6 +16,8 @@ import com.aionemu.gameserver.dataholders.LegionDonationData;
  * Capturas oficiais (27 listas de 06/09 a 28/09): a lista é da Legion, igual em todas as sessões do dia, e só muda no primeiro acesso depois do
  * reset. PENDENTE_DE_COMPROVACAO: o índice de cada grupo é sorteado com chance igual (o client_guild_donation.xml não tem peso nem ordem, e
  * os índices vistos não seguem padrão).
+ *
+ * @author Lost Academy Group
  */
 public class LegionDonationBoard {
 

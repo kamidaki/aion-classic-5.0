@@ -53,6 +53,8 @@ import com.aionemu.gameserver.world.WorldPosition;
 /**
  * Automated wire-protocol and state-safety tests for Classic 5.0 Group, Alliance, and League systems.
  * Verified byte-for-byte against official Classic 5.0 capture 06_Sistemas_Novos_5.0_2026-10-19_22-54-40.
+ *
+ * @author Lost Academy Group
  */
 class GroupAllianceLeagueWireTest {
 

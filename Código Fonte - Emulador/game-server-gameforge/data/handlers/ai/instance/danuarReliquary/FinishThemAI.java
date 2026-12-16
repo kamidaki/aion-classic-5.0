@@ -8,7 +8,7 @@ import com.aionemu.gameserver.skillengine.model.SkillTemplate;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 
 /**
- * @author Estrayl October 28th, 2017.
+ * @author Lost Academy Group
  */
 @AIName("finish_them")
 public class FinishThemAI extends NpcAI {

@@ -16,7 +16,7 @@ import com.aionemu.gameserver.services.teleport.TeleportService;
 import ai.ActionItemNpcAI;
 
 /**
- * @author xTz
+ * @author Lost Academy Group
  */
 @AIName("portal")
 public class PortalAI extends ActionItemNpcAI {

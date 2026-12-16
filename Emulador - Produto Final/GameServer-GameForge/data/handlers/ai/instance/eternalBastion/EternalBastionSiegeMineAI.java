@@ -10,7 +10,7 @@ import com.aionemu.gameserver.skillengine.model.SkillTemplate;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 
 /**
- * @author ViAl, Estrayl
+ * @author Lost Academy Group
  */
 @AIName("eternal_bastion_siege_mine")
 public class EternalBastionSiegeMineAI extends EternalBastionConstructAI {

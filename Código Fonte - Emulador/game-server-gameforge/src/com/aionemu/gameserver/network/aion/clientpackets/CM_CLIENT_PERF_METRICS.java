@@ -8,6 +8,8 @@ import java.util.Set;
 /**
  * Client performance and telemetry metrics packet (decOp 0x00C5, wire 0x01BF in 5.0 Classic).
  * 21 bytes sent periodically by official client.
+ *
+ * @author Lost Academy Group
  */
 public class CM_CLIENT_PERF_METRICS extends AionClientPacket {
 

@@ -28,6 +28,8 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
  * Synchronizes authoritative GameServer XML item stats and strictly localized ENG/BRA
  * item & NPC names into the client's in-memory CItemDesc and StringTable via
  * SM_BR_TEMPLATE_SYNC (0x1E3 / wire 0x273), preserving genuine item level restrictions.
+ *
+ * @author Lost Academy Group
  */
 public final class ClientTemplateSyncService {
 

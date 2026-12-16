@@ -6,6 +6,7 @@ package com.aionemu.gameserver.geoEngine.navigation.search;
  *
  * @param clear true when the whole walk is free
  * @param point the point the walk reaches
+ * @author Lost Academy Group
  */
 public record WalkStop(boolean clear, float[] point) {
 }

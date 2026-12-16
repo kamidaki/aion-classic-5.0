@@ -3,7 +3,7 @@ package com.aionemu.gameserver.model.assemblednpc;
 import com.aionemu.gameserver.model.templates.assemblednpc.AssembledNpcTemplate.AssembledNpcPartTemplate;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class AssembledNpcPart {
 

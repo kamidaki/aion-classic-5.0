@@ -11,6 +11,7 @@ import com.aionemu.gameserver.world.zone.ZoneName;
 
 /**
  * @Author Majka
+ * @author Lost Academy Group
  */
 public class _10035SoartotheCorridor extends AbstractQuestHandler {
 

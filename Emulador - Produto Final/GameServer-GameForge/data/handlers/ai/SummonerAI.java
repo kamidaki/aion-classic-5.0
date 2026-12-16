@@ -18,7 +18,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import com.aionemu.gameserver.world.World;
 
 /**
- * @author xTz
+ * @author Lost Academy Group
  */
 @AIName("summoner")
 public class SummonerAI extends AggressiveNpcAI {

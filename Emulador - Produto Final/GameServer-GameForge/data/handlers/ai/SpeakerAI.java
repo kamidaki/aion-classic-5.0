@@ -8,7 +8,7 @@ import com.aionemu.gameserver.model.templates.npcshout.ShoutEventType;
 import com.aionemu.gameserver.services.SiegeService;
 
 /**
- * @author Rolandas
+ * @author Lost Academy Group
  */
 @AIName("speaker")
 public class SpeakerAI extends GeneralNpcAI {

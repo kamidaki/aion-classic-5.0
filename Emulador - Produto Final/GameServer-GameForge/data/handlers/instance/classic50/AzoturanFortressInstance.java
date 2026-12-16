@@ -6,6 +6,8 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
  * Azoturan Fortress (IDLF3_Castle_Lehpar) - Classic Elyos Lepharist fortress.
+ *
+ * @author Lost Academy Group
  */
 @InstanceID(310100000)
 public class AzoturanFortressInstance extends AbstractClassic50Instance {

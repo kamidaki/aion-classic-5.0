@@ -8,6 +8,9 @@ import javax.xml.bind.Unmarshaller;
 import javax.xml.bind.annotation.*;
 import com.aionemu.gameserver.model.templates.item.SielAnvilRecipe;
 
+/**
+ * @author Lost Academy Group
+ */
 @XmlRootElement(name = "siel_anvil_recipes")
 @XmlAccessorType(XmlAccessType.FIELD)
 public class SielAnvilData {

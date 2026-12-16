@@ -16,7 +16,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import ai.GeneralNpcAI;
 
 /**
- * @author Ritsu
+ * @author Lost Academy Group
  */
 @AIName("nightmareharlequin")
 public class NightmareHarlequinAI extends GeneralNpcAI {

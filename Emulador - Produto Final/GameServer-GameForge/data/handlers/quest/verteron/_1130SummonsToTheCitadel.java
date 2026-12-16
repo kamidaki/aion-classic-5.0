@@ -14,7 +14,7 @@ import com.aionemu.gameserver.services.QuestService;
  * Title: Summons to the Citadel
  * Zone: Verteron
  * 
- * @author Aion Classic 5.0 Parser Pipeline
+ * @author Lost Academy Group
  */
 public class _1130SummonsToTheCitadel extends AbstractQuestHandler {
 

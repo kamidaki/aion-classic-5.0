@@ -8,7 +8,7 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * SM_PLAYER_SPAWN / S_WORLD (Opcode 15 / 0x000F).
  * Payload de 42 bytes oficial do Classic 5.0 para inicialização e carregamento do mapa/mundo.
  *
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class SM_PLAYER_SPAWN extends AionServerPacket {
 

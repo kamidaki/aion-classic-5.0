@@ -4,6 +4,9 @@ import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.AionServerPacket;
 
+/**
+ * @author Lost Academy Group
+ */
 public class SM_GM_SEARCH extends AionServerPacket {
 
     private Player player;

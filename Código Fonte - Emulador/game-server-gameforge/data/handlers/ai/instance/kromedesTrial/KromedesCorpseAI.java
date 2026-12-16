@@ -13,7 +13,7 @@ import com.aionemu.gameserver.services.item.ItemService;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 
 /**
- * @author Gigi
+ * @author Lost Academy Group
  */
 @AIName("krcorpse")
 public class KromedesCorpseAI extends NpcAI {

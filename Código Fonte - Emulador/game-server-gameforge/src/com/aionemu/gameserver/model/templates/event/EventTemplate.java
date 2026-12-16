@@ -16,7 +16,7 @@ import com.aionemu.gameserver.model.EventTheme;
 import com.aionemu.gameserver.model.templates.globaldrops.GlobalRule;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "EventTemplate")
@@ -55,10 +55,6 @@ public class EventTemplate {
 
 	@XmlElement(name = "inventory_drop")
 	private InventoryDrop inventoryDrop;
-
-	@XmlList
-	@XmlElement(name = "surveys")
-	private List<String> surveys;
 
 	@XmlElementWrapper(name = "buffs")
 	@XmlElement(name = "buff")
@@ -116,10 +112,6 @@ public class EventTemplate {
 
 	public boolean isInEventPeriod(LocalDateTime time) {
 		return (startDate == null || !time.isBefore(startDate)) && (endDate == null || time.isBefore(endDate));
-	}
-
-	public List<String> getSurveys() {
-		return surveys;
 	}
 
 	public List<Buff> getBuffs() {

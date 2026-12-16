@@ -4,7 +4,7 @@ import com.aionemu.gameserver.ai.AIName;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 
 /**
- * @author Estrayl
+ * @author Lost Academy Group
  */
 @AIName("guardian_general")
 public class GuardianGeneralAI extends SiegeNpcAI {

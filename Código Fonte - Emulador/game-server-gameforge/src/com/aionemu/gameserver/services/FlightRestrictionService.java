@@ -31,6 +31,8 @@ import com.aionemu.gameserver.world.zone.ZoneName;
  *   <li>Independent global, category, and per-entry enable/disable controls</li>
  *   <li>Blocking activation and cancelling active flight/gliding upon entering a restricted area</li>
  * </ul>
+ *
+ * @author Lost Academy Group
  */
 public final class FlightRestrictionService {
 

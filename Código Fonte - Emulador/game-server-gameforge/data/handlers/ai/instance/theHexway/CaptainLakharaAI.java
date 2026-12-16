@@ -11,7 +11,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.SummonerAI;
 
 /**
- * @author Sykra
+ * @author Lost Academy Group
  */
 @AIName("captain_lakhara")
 public class CaptainLakharaAI extends SummonerAI {

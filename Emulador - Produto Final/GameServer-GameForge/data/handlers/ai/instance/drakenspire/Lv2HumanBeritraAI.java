@@ -23,7 +23,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
  * - Follows a player for 20s
  * - Dies after 20s, leaving a poison skill area that deals damage and debuffs players within it
  *
- * @author Estrayl
+ * @author Lost Academy Group
  */
 @AIName("drakenspire_lv2_human_beritra")
 public class Lv2HumanBeritraAI extends Lv1HumanBeritraAI {

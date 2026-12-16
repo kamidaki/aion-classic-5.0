@@ -7,10 +7,10 @@ import java.util.Set;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
 import com.aionemu.gameserver.network.aion.AionConnection.State;
-import com.aionemu.gameserver.services.HTMLService;
+import com.aionemu.gameserver.services.SurveyService;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CM_QUESTIONNAIRE extends AionClientPacket {
 
@@ -41,7 +41,7 @@ public class CM_QUESTIONNAIRE extends AionClientPacket {
 	protected void runImpl() {
 		if (objectId != 0) {
 			Player player = getConnection().getActivePlayer();
-			HTMLService.getReward(player, objectId, items);
+			SurveyService.getInstance().isActive(player, objectId);
 		}
 	}
 }

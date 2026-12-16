@@ -14,7 +14,7 @@ import com.aionemu.gameserver.services.QuestService;
  * Title: The Final Consolation
  * Zone: Fond Farewell
  * 
- * @author Aion Classic 5.0 Parser Pipeline
+ * @author Lost Academy Group
  */
 public class _30089TheFinalConsolation extends AbstractQuestHandler {
 

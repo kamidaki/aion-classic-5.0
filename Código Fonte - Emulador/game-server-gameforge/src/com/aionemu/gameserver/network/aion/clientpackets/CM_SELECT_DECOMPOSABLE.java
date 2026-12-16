@@ -24,7 +24,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
  * "desembrulhou", a caixa sai, S_SELECT_DISASSEMBLY_ITEM_RESULT (0x105) [obj][0][0] e o item escolhido entra. Se o cast e interrompido: "cancelado",
  * S_SELECT_DISASSEMBLY_ITEM_RESULT [0][0][3] e S_USE_ITEM [end=3]; a janela nao volta (o jogador usa a caixa de novo).
  *
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CM_SELECT_DECOMPOSABLE extends AionClientPacket {
 

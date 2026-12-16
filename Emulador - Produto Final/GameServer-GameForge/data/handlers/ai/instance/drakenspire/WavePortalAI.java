@@ -12,7 +12,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.NoActionAI;
 
 /**
- * @author Estrayl
+ * @author Lost Academy Group
  */
 @AIName("wave_portal")
 public class WavePortalAI extends NoActionAI {

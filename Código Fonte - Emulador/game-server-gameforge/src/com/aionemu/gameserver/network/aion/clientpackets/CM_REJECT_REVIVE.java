@@ -12,7 +12,7 @@ import com.aionemu.gameserver.world.World;
  * Wire 0x0160 (native 0x0092) - C_REJECT_RESURRECT_BY_OTHER (Game.dll 0x1809F5160, 0 bytes).
  * Sent when a dead player declines a resurrection offer from another player (SM_RESURRECT).
  *
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CM_REJECT_REVIVE extends AionClientPacket {
 

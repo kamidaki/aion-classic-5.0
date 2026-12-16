@@ -12,6 +12,8 @@ import java.util.Arrays;
  * Its capacity is a power of two of at least twice POOL_CAPACITY, so it never fills. An entry counts only
  * while its stamp equals the generation of the pool, so {@link #reset} clears the table by changing the generation.
  * The position arrays of the slots are kept across searches.
+ *
+ * @author Lost Academy Group
  */
 final class SearchMemory {
 

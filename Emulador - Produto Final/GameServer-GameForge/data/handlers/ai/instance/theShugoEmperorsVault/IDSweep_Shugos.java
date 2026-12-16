@@ -12,7 +12,7 @@ import com.aionemu.gameserver.skillengine.model.Effect;
 import ai.AggressiveNoLootNpcAI;
 
 /**
- * @author Yeats
+ * @author Lost Academy Group
  */
 @AIName("IDSweep_shugos")
 public class IDSweep_Shugos extends AggressiveNoLootNpcAI {

@@ -8,7 +8,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 import com.aionemu.gameserver.model.templates.L10n;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "teleloc_template")
 @XmlAccessorType(XmlAccessType.NONE)

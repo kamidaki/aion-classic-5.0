@@ -9,6 +9,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 /**
  * Opcode 0x013A (314) - S_RANKING_BADGE_LIST (legacy name SM_LEGION_HOUSING_NOTICE).
  * Game.dll 0x1808CAF90: [D activeBadgeId][H count] + count * ([D badgeId][D param1][D expireTime]).
+ *
+ * @author Lost Academy Group
  */
 public class SM_LEGION_HOUSING_NOTICE extends AionServerPacket {
 

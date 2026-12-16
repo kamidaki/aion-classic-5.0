@@ -5,6 +5,9 @@ import java.util.List;
 
 import javax.xml.bind.annotation.*;
 
+/**
+ * @author Lost Academy Group
+ */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Rewards", propOrder = { "selectableRewardItem", "rewardItem" })
 public class Rewards {

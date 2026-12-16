@@ -1,7 +1,7 @@
 package com.aionemu.gameserver.services.ban;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public enum BanAction {
 	UNBAN(0),

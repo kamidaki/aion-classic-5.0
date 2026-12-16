@@ -1,5 +1,8 @@
 package com.aionemu.gameserver.world;
 
+/**
+ * @author Lost Academy Group
+ */
 public enum WorldMapType {
 	// Asmodae
 	PANDAEMONIUM(120010000),

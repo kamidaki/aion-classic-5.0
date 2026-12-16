@@ -22,6 +22,8 @@ import com.aionemu.gameserver.model.templates.item.enums.ItemGroup;
  * client_combat_power_rule.xml categories loaded in {@link ClassicItemSystemsData}:
  * character_level, character_exp, moros_level, item_quality, item_level,
  * enchant_count, additional_option, enchant_option, skill, and title.
+ *
+ * @author Lost Academy Group
  */
 public final class CombatTalentService {
 

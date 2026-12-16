@@ -9,7 +9,7 @@ import com.aionemu.gameserver.skillengine.model.SkillTemplate;
 import ai.GeneralNpcAI;
 
 /**
- * @author Estrayl
+ * @author Lost Academy Group
  */
 @AIName("IDTiamat_2_NPC_Tiamat")
 public class IDTiamat_2_NPC_TiamatAI extends GeneralNpcAI {

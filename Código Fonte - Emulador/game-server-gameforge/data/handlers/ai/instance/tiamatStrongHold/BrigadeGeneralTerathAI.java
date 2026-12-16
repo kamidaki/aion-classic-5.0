@@ -24,7 +24,7 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 import ai.AggressiveNpcAI;
 
 /**
- * @author Cheatkiller
+ * @author Lost Academy Group
  */
 @AIName("brigadegeneralterath")
 public class BrigadeGeneralTerathAI extends AggressiveNpcAI implements HpPhases.PhaseHandler {

@@ -15,7 +15,7 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 import ai.GeneralNpcAI;
 
 /**
- * @author Tibald
+ * @author Lost Academy Group
  */
 @AIName("aethic_field_generator")
 public class AethicFieldGeneratorAI extends GeneralNpcAI implements HpPhases.PhaseHandler {

@@ -8,6 +8,9 @@ import com.aionemu.gameserver.skillengine.SkillEngine;
 
 import ai.ActionItemNpcAI;
 
+/**
+ * @author Lost Academy Group
+ */
 @AIName("big_badaboom")
 public class BigBadaboomAI extends ActionItemNpcAI {
 

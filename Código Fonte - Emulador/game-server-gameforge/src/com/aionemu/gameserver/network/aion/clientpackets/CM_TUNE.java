@@ -11,7 +11,7 @@ import com.aionemu.gameserver.services.item.ItemActionService;
 import com.aionemu.gameserver.utils.audit.AuditLogger;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CM_TUNE extends AionClientPacket {
 

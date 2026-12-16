@@ -16,6 +16,9 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 
 import ai.AggressiveNpcAI;
 
+/**
+ * @author Lost Academy Group
+ */
 @AIName("guard_captain_ahuradim")
 public class GuardCaptainAhuradim extends AggressiveNpcAI implements HpPhases.PhaseHandler {
 

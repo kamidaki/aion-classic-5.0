@@ -9,7 +9,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.GeneralNpcAI;
 
 /**
- * @author Estrayl
+ * @author Lost Academy Group
  */
 @AIName("orissan_door_destroyer")
 public class OrissanDoorDestroyerAI extends GeneralNpcAI {

@@ -13,7 +13,7 @@ import com.aionemu.gameserver.model.templates.ai.BombTemplate;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 
 /**
- * @author xTz, Sykra
+ * @author Lost Academy Group
  */
 @AIName("bomb")
 public class BombAI extends AggressiveNpcAI {

@@ -10,6 +10,9 @@ import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
 import com.aionemu.gameserver.services.QuestService;
 
+/**
+ * @author Lost Academy Group
+ */
 public class _18035ShebasSurveillance extends AbstractQuestHandler {
 
 	private static final int TALK_NPC_ID = 801281; // Demades

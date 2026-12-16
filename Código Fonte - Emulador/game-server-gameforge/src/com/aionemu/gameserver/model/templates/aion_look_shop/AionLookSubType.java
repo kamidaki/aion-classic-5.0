@@ -3,6 +3,9 @@ package com.aionemu.gameserver.model.templates.aion_look_shop;
 import javax.xml.bind.annotation.XmlEnum;
 import javax.xml.bind.annotation.XmlType;
 
+/**
+ * @author Lost Academy Group
+ */
 @XmlType(name = "AionLookSubType")
 @XmlEnum
 public enum AionLookSubType {

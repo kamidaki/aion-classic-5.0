@@ -10,6 +10,8 @@ import com.aionemu.gameserver.services.LoginEventService;
 /**
  * Opcode wire 0x0232 (nat 0x0140) - C_REQ_LOGIN_EVENT_INAROW_REWARD (Game.dll 0x18089A30E).
  * Payload: [D eventId][D rewardDay] (8 bytes). Responds with S_LOGIN_EVENT_INFO (0x01AA).
+ *
+ * @author Lost Academy Group
  */
 public class CM_REQ_LOGIN_EVENT_INAROW_REWARD extends AionClientPacket {
 

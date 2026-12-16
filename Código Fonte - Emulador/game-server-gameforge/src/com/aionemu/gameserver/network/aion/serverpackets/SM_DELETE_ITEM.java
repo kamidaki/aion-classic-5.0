@@ -6,6 +6,9 @@ import com.aionemu.gameserver.services.item.ItemPacketService.ItemDeleteType;
 
 //Author Avol
 
+/**
+ * @author Lost Academy Group
+ */
 public class SM_DELETE_ITEM extends AionServerPacket {
 
 	private final int itemObjectId;

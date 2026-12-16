@@ -6,6 +6,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 /**
  * Opcode 0x0132 (306) - S_RESULT_PASSPORT_FIRST (13 bytes).
  * Game.dll 0x1808A5AF0: [D eventId][D rewardDay][C resultFlag][D param].
+ *
+ * @author Lost Academy Group
  */
 public class SM_RESULT_PASSPORT_FIRST extends AionServerPacket {
 

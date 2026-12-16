@@ -3,7 +3,7 @@ package com.aionemu.gameserver.model.gameobjects.player;
 import com.aionemu.gameserver.model.gameobjects.Persistable;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class PlayerSettings implements Persistable {
 

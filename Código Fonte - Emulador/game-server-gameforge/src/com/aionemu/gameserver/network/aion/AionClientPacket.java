@@ -10,7 +10,7 @@ import com.aionemu.commons.network.packet.BaseClientPacket;
 import com.aionemu.gameserver.network.aion.AionConnection.State;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public abstract class AionClientPacket extends BaseClientPacket<AionConnection> implements Cloneable {
 

@@ -3,7 +3,7 @@ package com.aionemu.gameserver.controllers.attack;
 import com.aionemu.gameserver.skillengine.model.HitType;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class AttackResult {
 

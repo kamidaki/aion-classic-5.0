@@ -14,6 +14,8 @@ import com.aionemu.gameserver.model.globaltrade.GlobalTradeListing.State;
 /**
  * Ordem e categoria do C_GLOBAL_TRADE_LIST contra as listas capturadas (06_Sistemas_Novos_Global_Auction_House_5.0, categoria 3010000:
  * 25 anúncios da mesma essência).
+ *
+ * @author Lost Academy Group
  */
 class GlobalTradeServiceTest {
 

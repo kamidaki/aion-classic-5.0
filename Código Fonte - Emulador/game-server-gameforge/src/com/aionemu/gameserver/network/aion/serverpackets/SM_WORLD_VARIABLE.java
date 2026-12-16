@@ -9,7 +9,7 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * Medido na captura oficial 5.0 de 2026-09-16 ao entrar em Tiamaranta Mesa: {@code disable_pvp}, {@code disable_pvp_e}
  * e {@code disable_pvp_w} com valor 1 (32 e 36 bytes). Na de 2026-09-15 vem ainda {@code DOWN_PVP_Mark} = -1.
  *
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class SM_WORLD_VARIABLE extends AionServerPacket {
 

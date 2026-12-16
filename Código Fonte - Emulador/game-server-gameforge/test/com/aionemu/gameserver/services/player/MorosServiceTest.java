@@ -18,6 +18,8 @@ import com.aionemu.gameserver.model.gameobjects.player.PlayerMoros;
 
 /**
  * Pontos e níveis do Moreth sobre o moros/moros.xml, e os registros que voltam.
+ *
+ * @author Lost Academy Group
  */
 class MorosServiceTest {
 

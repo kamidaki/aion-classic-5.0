@@ -1,5 +1,8 @@
 package com.aionemu.gameserver.services.siege;
 
+/**
+ * @author Lost Academy Group
+ */
 public class SiegeException extends RuntimeException {
 
 	private static final long serialVersionUID = 8834569185793190327L;

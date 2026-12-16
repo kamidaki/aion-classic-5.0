@@ -6,7 +6,7 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 /**
  * SM_CHANNEL_CHATTING_BLACKLIST_SETTING (Opcode 0x012C / 300 dec).
  *
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class SM_CHANNEL_CHATTING_BLACKLIST_SETTING extends AionServerPacket {
 

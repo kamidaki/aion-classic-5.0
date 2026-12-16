@@ -7,6 +7,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 /**
  * S 0x153, candidato novo para o membro online: [D personagem][S nome][C classe][C sexo][H nível][S apresentação][D hora], a mesma entrada do
  * S 0x152 (Nova Pasta 2026-09-29 18:08: a candidatura da Kimmie chegou ao Kodra online, 32 b, sem mensagem).
+ *
+ * @author Lost Academy Group
  */
 public class SM_LEGION_APPLICANT_ADD extends AionServerPacket {
 

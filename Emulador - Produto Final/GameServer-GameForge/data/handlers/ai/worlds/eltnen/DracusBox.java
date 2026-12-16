@@ -12,7 +12,7 @@ import ai.OneDmgNoActionAI;
 /**
  * Spawns Chaos Dracus after the Mysterious Crate dies, and schedules Crate respawn after Dracus dies.
  * 
- * @author Neon
+ * @author Lost Academy Group
  */
 @AIName("dracusbox")
 public class DracusBox extends OneDmgNoActionAI {

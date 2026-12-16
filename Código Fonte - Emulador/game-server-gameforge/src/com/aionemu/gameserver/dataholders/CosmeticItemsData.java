@@ -13,7 +13,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 import com.aionemu.gameserver.model.templates.cosmeticitems.CosmeticItemTemplate;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "cosmetic_items")
 @XmlAccessorType(XmlAccessType.FIELD)

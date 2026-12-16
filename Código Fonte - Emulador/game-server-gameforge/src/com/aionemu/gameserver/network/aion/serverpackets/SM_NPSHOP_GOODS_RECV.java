@@ -7,6 +7,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * [S_RESPONSE_NPSHOP_GOODS_RECV] (0x10D): resposta a cada C_SA_CONFIRMGOODS (0x9E), {@code [Q id][D resultado]}. A captura oficial só tem
  * sucesso (resultado 0, 4 de 4). O botão "Receber tudo" do mailbox_dialog manda o próximo 0x9E só depois desta resposta, então a falha
  * também precisa ser respondida; o código 1 não foi visto em captura.
+ *
+ * @author Lost Academy Group
  */
 public class SM_NPSHOP_GOODS_RECV extends AionServerPacket {
 

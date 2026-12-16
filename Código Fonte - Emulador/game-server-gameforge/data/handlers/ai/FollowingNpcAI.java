@@ -8,7 +8,7 @@ import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 
 /**
- * @author ATracer
+ * @author Lost Academy Group
  */
 @AIName("following")
 public class FollowingNpcAI extends GeneralNpcAI {

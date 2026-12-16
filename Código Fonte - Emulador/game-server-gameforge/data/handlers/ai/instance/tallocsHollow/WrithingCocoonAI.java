@@ -12,7 +12,7 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 
 /**
- * @author xTz
+ * @author Lost Academy Group
  */
 @AIName("writhingcocoon")
 public class WrithingCocoonAI extends NpcAI {

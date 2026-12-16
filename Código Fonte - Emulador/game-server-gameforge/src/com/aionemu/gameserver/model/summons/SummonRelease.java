@@ -4,6 +4,8 @@ import java.util.concurrent.Future;
 
 /**
  * Scheduled or already running release of a summon, see {@link com.aionemu.gameserver.model.gameobjects.Summon#registerRelease(SummonRelease)}.
+ *
+ * @author Lost Academy Group
  */
 public class SummonRelease {
 

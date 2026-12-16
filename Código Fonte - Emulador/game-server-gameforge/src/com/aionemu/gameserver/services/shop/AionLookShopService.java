@@ -48,6 +48,8 @@ import com.aionemu.gameserver.world.World;
  *   <li>100% identical class across GameForge, Remake, and Battle Royale (server-specific capability
  *       flags and template sync callbacks are injected at boot).</li>
  * </ul>
+ *
+ * @author Lost Academy Group
  */
 public final class AionLookShopService {
 

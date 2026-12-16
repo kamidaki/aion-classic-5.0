@@ -21,7 +21,7 @@ import ai.AggressiveNpcAI;
 /**
  * Still not retail-like and fully refactored.
  * 
- * @author xTz, Estrayl
+ * @author Lost Academy Group
  */
 @AIName("kuhara_the_volatile")
 public class KuharaTheVolatileAI extends AggressiveNpcAI {

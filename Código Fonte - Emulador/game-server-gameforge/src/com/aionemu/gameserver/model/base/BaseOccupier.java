@@ -3,7 +3,7 @@ package com.aionemu.gameserver.model.base;
 import com.aionemu.gameserver.model.Race;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public enum BaseOccupier {
 

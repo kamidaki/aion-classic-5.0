@@ -19,7 +19,7 @@ import com.aionemu.gameserver.utils.audit.AuditLogger;
 import ai.ActionItemNpcAI;
 
 /**
- * @author Ritsu
+ * @author Lost Academy Group
  */
 @AIName("nightmare_crate")
 public class NightmareCrateAI extends ActionItemNpcAI {

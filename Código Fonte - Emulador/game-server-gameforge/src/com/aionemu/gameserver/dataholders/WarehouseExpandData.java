@@ -10,7 +10,7 @@ import javax.xml.bind.annotation.*;
 import com.aionemu.gameserver.model.templates.StorageExpansionTemplate;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "warehouse_expander")
 @XmlAccessorType(XmlAccessType.FIELD)

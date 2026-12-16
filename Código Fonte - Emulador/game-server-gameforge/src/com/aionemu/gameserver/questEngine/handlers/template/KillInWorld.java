@@ -13,16 +13,14 @@ import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.rift.RiftLocation;
 import com.aionemu.gameserver.model.templates.world.WorldMapTemplate;
-import com.aionemu.gameserver.model.vortex.VortexLocation;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
 import com.aionemu.gameserver.services.QuestService;
 import com.aionemu.gameserver.services.RiftService;
-import com.aionemu.gameserver.services.VortexService;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class KillInWorld extends AbstractTemplateQuestHandler {
 
@@ -125,10 +123,9 @@ public class KillInWorld extends AbstractTemplateQuestHandler {
 	public boolean onEnterWorldEvent(QuestEnv env) {
 		Player player = env.getPlayer();
 		QuestState qs = player.getQuestStateList().getQuestState(questId);
-		VortexLocation vortexLoc = VortexService.getInstance().getLocationByWorld(invasionWorldId);
 		if (player.getWorldId() == invasionWorldId) {
 			if (qs == null || qs.isStartable()) {
-				if (vortexLoc != null && vortexLoc.isActive() || searchOpenRift())
+				if (searchOpenRift())
 					return QuestService.startQuest(env);
 			}
 		}

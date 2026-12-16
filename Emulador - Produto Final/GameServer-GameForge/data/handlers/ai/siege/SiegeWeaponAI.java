@@ -16,7 +16,7 @@ import com.aionemu.gameserver.model.templates.npcskill.NpcSkillTemplates;
 import com.aionemu.gameserver.services.summons.SummonsService;
 
 /**
- * @author xTz
+ * @author Lost Academy Group
  */
 @AIName("siege_weapon")
 public class SiegeWeaponAI extends AITemplate<Summon> {

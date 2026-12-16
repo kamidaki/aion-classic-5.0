@@ -11,7 +11,7 @@ import com.aionemu.gameserver.services.AccountService;
 import com.aionemu.gameserver.services.player.PlayerService;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CM_RESTORE_CHARACTER extends AionClientPacket {
 

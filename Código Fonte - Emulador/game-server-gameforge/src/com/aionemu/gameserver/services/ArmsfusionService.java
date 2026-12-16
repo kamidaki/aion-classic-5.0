@@ -23,7 +23,7 @@ import com.aionemu.gameserver.utils.audit.AuditLogger;
 import com.aionemu.gameserver.utils.idfactory.IDFactory;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class ArmsfusionService {
 
@@ -81,11 +81,6 @@ public class ArmsfusionService {
 		// Second weapon must have inferior or equal lvl. in relation to first weapon
 		if (fuseWeapon.getItemTemplate().getLevel() > mainWeapon.getItemTemplate().getLevel()) {
 			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_COMPOUND_ERROR_MAIN_REQUIRE_HIGHER_LEVEL());
-			return;
-		}
-
-		if (!player.getEquipment().canUseItemRequirements(mainWeapon, true)
-			|| !player.getEquipment().canUseItemRequirements(fuseWeapon, true)) {
 			return;
 		}
 

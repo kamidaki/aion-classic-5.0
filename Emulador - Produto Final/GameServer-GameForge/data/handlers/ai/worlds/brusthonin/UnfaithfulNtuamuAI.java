@@ -10,7 +10,7 @@ import com.aionemu.gameserver.model.gameobjects.Npc;
 import ai.AggressiveNpcAI;
 
 /**
- * @author Cheatkiller, Neon
+ * @author Lost Academy Group
  */
 @AIName("unfaithfulntuamu")
 public class UnfaithfulNtuamuAI extends AggressiveNpcAI implements HpPhases.PhaseHandler {

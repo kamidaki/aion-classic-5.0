@@ -1,7 +1,7 @@
 package com.aionemu.gameserver.model.templates.zone;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public enum ZoneType {
 

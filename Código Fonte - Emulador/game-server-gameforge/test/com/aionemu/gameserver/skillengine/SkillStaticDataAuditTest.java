@@ -32,6 +32,8 @@ import com.aionemu.gameserver.skillengine.effect.UtilityEffect;
  * Estes testes nao afirmam equivalencia funcional com o oficial. Eles impedem
  * regressao estrutural e tornam as lacunas conhecidas explicitas ate que sejam
  * corrigidas com evidencia.
+ *
+ * @author Lost Academy Group
  */
 class SkillStaticDataAuditTest {
 

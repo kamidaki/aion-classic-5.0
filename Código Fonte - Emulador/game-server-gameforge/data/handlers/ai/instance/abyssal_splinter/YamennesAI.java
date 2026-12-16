@@ -17,7 +17,7 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 import ai.AggressiveNpcAI;
 
 /**
- * @author Ritsu, Luzien
+ * @author Lost Academy Group
  */
 @AIName("yamennes")
 public class YamennesAI extends AggressiveNpcAI {

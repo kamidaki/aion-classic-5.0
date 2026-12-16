@@ -8,6 +8,9 @@ import java.util.*;
 import com.aionemu.gameserver.geoEngine.navigation.LoadedNavigation;
 
 
+/**
+ * @author Lost Academy Group
+ */
 public final class NavigationCodec {
 	static final byte[] MAGIC = {'B', 'A', 'N', 'V'};
 	/**

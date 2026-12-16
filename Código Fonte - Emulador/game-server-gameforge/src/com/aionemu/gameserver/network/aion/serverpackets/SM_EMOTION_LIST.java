@@ -6,6 +6,9 @@ import com.aionemu.gameserver.model.gameobjects.player.emotion.Emotion;
 import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.AionServerPacket;
 
+/**
+ * @author Lost Academy Group
+ */
 public class SM_EMOTION_LIST extends AionServerPacket {
 
 	private final byte action;

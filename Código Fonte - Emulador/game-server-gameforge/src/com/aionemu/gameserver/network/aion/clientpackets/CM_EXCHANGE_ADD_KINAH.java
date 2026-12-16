@@ -7,7 +7,7 @@ import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.services.ExchangeService;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CM_EXCHANGE_ADD_KINAH extends AionClientPacket {
 

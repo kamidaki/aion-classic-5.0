@@ -6,6 +6,9 @@ import java.util.Set;
 import com.aionemu.commons.configuration.Property;
 import com.aionemu.gameserver.model.templates.npc.NpcRating;
 
+/**
+ * @author Lost Academy Group
+ */
 public class InstanceConfig {
 
 	@Property(key = "gameserver.instance.cooldown_rate", defaultValue = "1")

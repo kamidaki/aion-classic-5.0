@@ -9,6 +9,8 @@ import java.util.List;
  * <p>
  * Cada registro gasto volta sozinho depois de {@code MorosService.RESTORE_MILLIS}: na captura do Book of Legends o registro gasto às 18:26:21 voltou
  * às 18:56:27, e o personagem que estava com 0 às 02:57 tinha 20 às 08:44.
+ *
+ * @author Lost Academy Group
  */
 public final class PlayerMoros {
 

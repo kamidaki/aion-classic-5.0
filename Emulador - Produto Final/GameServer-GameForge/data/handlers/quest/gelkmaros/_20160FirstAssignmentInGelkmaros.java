@@ -5,6 +5,8 @@ import com.aionemu.gameserver.questEngine.handlers.CampaignQuestHandler;
 /**
  * Campanha 20160 First Assignment in Gelkmaros. Tabela gerada por 6 - Ferramentas/parsersXML/gera_handlers_campanhas_50.py a partir de
  * dialogs/quest/quest_q20160.html e Quest/quest_script_monster.csv do cliente 5.0.
+ *
+ * @author Lost Academy Group
  */
 public class _20160FirstAssignmentInGelkmaros extends CampaignQuestHandler {
 

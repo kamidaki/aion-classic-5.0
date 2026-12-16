@@ -9,7 +9,7 @@ import com.aionemu.gameserver.services.DialogService;
 import com.aionemu.gameserver.services.QuestService;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public enum DialogPage {
 

@@ -12,6 +12,9 @@ import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.network.aion.AionPacketHandler;
 import com.aionemu.gameserver.network.aion.clientpackets.*;
 
+/**
+ * @author Lost Academy Group
+ */
 public class AionPacketHandlerFactory {
 
 	private static final Logger log = LoggerFactory.getLogger(AionPacketHandlerFactory.class);

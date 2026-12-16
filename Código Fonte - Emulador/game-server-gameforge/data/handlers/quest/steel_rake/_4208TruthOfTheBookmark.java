@@ -10,6 +10,8 @@ import com.aionemu.gameserver.questEngine.model.QuestStatus;
 
 /**
  * Steel Rake Quest 4208: Truth of the Bookmark.
+ *
+ * @author Lost Academy Group
  */
 public class _4208TruthOfTheBookmark extends AbstractQuestHandler {
 

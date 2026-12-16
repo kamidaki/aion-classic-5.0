@@ -8,7 +8,7 @@ import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 
 /**
- * @author Cheatkiller
+ * @author Lost Academy Group
  */
 @AIName("Q20060")
 public class GarnonQ20060AI extends NpcAI {

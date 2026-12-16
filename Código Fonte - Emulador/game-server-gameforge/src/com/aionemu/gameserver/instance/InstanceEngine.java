@@ -17,7 +17,7 @@ import com.aionemu.gameserver.model.GameEngine;
 import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class InstanceEngine implements GameEngine {
 

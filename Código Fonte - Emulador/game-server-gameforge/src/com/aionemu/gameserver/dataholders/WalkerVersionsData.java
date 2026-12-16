@@ -15,6 +15,9 @@ import javax.xml.bind.annotation.XmlType;
 import com.aionemu.gameserver.model.templates.walker.RouteParent;
 import com.aionemu.gameserver.model.templates.walker.RouteVersion;
 
+/**
+ * @author Lost Academy Group
+ */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "", propOrder = { "routeGroups" })
 @XmlRootElement(name = "walker_versions")

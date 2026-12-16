@@ -13,7 +13,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import com.aionemu.gameserver.world.World;
 
 /**
- * @author -Nemesiss-, Neon
+ * @author Lost Academy Group
  */
 @AIName("deliveryman")
 public class DeliveryManAI extends FollowingNpcAI {

@@ -18,6 +18,8 @@ import com.aionemu.gameserver.services.item.ItemSocketService;
 /**
  * Item de um {@link DecomposableSet}: quantidade, peso na lista e, pelo client_disassembly_item_Customize, o encanto e as manastones com
  * que ele sai da caixa.
+ *
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "DecomposableSetItem")

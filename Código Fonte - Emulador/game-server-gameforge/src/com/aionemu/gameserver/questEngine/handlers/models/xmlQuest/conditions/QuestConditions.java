@@ -13,7 +13,7 @@ import com.aionemu.gameserver.questEngine.model.ConditionUnionType;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "QuestConditions", propOrder = { "conditions" })

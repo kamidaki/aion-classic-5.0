@@ -1,7 +1,7 @@
 package com.aionemu.gameserver.questEngine.handlers;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public enum HandlerResult {
 	UNKNOWN, // allow other handlers to process

@@ -2,6 +2,9 @@ package com.aionemu.gameserver.utils.stats;
 
 import java.util.NoSuchElementException;
 
+/**
+ * @author Lost Academy Group
+ */
 public enum DropRewardEnum {
 	MINUS_10(-10, 0),
 	MINUS_9(-9, 40),

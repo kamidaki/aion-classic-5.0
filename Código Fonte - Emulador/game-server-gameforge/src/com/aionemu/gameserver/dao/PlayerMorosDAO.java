@@ -17,6 +17,8 @@ import com.aionemu.gameserver.model.gameobjects.player.PlayerMoros;
 
 /**
  * Moreth, Chronicle of Time por personagem: nível, pontos no nível e a hora (epoch ms) em que cada registro gasto volta, separadas por vírgula.
+ *
+ * @author Lost Academy Group
  */
 public final class PlayerMorosDAO {
 

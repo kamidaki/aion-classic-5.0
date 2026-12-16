@@ -10,7 +10,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import ai.AggressiveNpcAI;
 
 /**
- * @author Estrayl, Yeats
+ * @author Lost Academy Group
  */
 @AIName("brigade_general_sheba")
 public class BrigadeGeneralShebaAI extends AggressiveNpcAI {

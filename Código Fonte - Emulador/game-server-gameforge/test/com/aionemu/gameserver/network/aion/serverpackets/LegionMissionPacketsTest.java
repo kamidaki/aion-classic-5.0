@@ -26,6 +26,8 @@ import com.aionemu.gameserver.services.LegionMissionService;
 
 /**
  * Missões da Legion contra a criação da Lost Academy (outros2 2026-09-22 10:23) e a recompensa de estágio (outros2 2026-09-22 19:22).
+ *
+ * @author Lost Academy Group
  */
 class LegionMissionPacketsTest {
 

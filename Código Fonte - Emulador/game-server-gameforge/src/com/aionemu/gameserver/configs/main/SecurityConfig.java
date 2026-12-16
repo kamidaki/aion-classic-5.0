@@ -4,6 +4,9 @@ import java.util.Set;
 
 import com.aionemu.commons.configuration.Property;
 
+/**
+ * @author Lost Academy Group
+ */
 public class SecurityConfig {
 
 	/**

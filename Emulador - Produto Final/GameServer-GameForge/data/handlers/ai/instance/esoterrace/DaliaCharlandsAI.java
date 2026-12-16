@@ -14,7 +14,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import ai.AggressiveNpcAI;
 
 /**
- * @author xTz
+ * @author Lost Academy Group
  */
 @AIName("dalia_charlands")
 public class DaliaCharlandsAI extends AggressiveNpcAI implements HpPhases.PhaseHandler {

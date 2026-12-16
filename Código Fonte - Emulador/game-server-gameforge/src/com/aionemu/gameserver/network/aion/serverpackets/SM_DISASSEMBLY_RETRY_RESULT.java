@@ -11,6 +11,8 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_TUTORIAL_LOAD_COMPLE
  * Opcode 0x01C1 (449) - S_DISASSEMBLY_RETRY_RESULT (252 bytes).
  * Game.dll 0x1808D1610 / helper 0x18089F1E0:
  * [Q uniqueId][D param1][D param2][Q param3] + 19 * ([D itemId][Q itemCount]).
+ *
+ * @author Lost Academy Group
  */
 public class SM_DISASSEMBLY_RETRY_RESULT extends AionServerPacket {
 

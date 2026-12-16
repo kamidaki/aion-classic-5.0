@@ -13,7 +13,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import ai.ActionItemNpcAI;
 
 /**
- * @author Сheatkiller
+ * @author Lost Academy Group
  */
 @AIName("linkgateFoundrySecretRoomTeleport")
 public class LinkgateFoundrySecretTeleportAI extends ActionItemNpcAI {

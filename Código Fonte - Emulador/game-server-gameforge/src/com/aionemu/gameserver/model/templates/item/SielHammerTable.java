@@ -4,7 +4,11 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.xml.bind.annotation.*;
 
-/** Official crushing tables: independent normal/bonus rolls, denominator 1000. */
+/**
+ * Official crushing tables: independent normal/bonus rolls, denominator 1000.
+ *
+ * @author Lost Academy Group
+ */
 @XmlAccessorType(XmlAccessType.FIELD)
 public class SielHammerTable {
 

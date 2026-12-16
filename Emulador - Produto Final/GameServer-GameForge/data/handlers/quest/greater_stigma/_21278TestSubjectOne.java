@@ -14,7 +14,7 @@ import com.aionemu.gameserver.services.QuestService;
  * Title: Test Subject One
  * Zone: Greater Stigma
  * 
- * @author Aion Classic 5.0 Parser Pipeline
+ * @author Lost Academy Group
  */
 public class _21278TestSubjectOne extends AbstractQuestHandler {
 

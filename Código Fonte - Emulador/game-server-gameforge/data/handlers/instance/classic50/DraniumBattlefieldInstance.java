@@ -8,6 +8,8 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
  * Dranium Battlefield (IDDranamine_War) - Classic 5.0 8v8 PvPvE battlefield.
+ *
+ * @author Lost Academy Group
  */
 @InstanceID(300650000)
 public class DraniumBattlefieldInstance extends AbstractClassic50Instance {

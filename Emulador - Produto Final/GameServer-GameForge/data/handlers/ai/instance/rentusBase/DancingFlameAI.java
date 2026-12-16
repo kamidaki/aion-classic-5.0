@@ -13,7 +13,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.GeneralNpcAI;
 
 /**
- * @author xTz, Estrayl
+ * @author Lost Academy Group
  */
 @AIName("dancing_flame")
 public class DancingFlameAI extends GeneralNpcAI {

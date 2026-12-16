@@ -10,7 +10,7 @@ import com.aionemu.gameserver.skillengine.model.Effect;
 import ai.AggressiveNpcAI;
 
 /**
- * @author Estrayl
+ * @author Lost Academy Group
  */
 @AIName("sematariux_thunder_shield")
 public class SematariuxThunderShieldAI extends AggressiveNpcAI {

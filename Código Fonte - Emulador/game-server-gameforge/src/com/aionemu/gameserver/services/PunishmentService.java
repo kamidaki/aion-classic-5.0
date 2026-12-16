@@ -16,7 +16,7 @@ import com.aionemu.gameserver.world.World;
 import com.aionemu.gameserver.world.WorldMapType;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class PunishmentService {
 
@@ -122,7 +122,7 @@ public class PunishmentService {
 	}
 
 	/**
-	 * @author Lost Academy Team & Durak
+	 * @author Lost Academy Group
 	 */
 	public static void setIsNotGatherable(Player player, int captchaCount, boolean state, long delay) {
 		if (state) {
@@ -144,7 +144,7 @@ public class PunishmentService {
 	}
 
 	/**
-	 * @author Lost Academy Team & Durak
+	 * @author Lost Academy Group
 	 */
 	public enum PunishmentType {
 		PRISON,

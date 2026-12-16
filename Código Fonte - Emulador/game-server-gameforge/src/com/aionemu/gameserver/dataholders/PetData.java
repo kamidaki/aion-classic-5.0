@@ -11,7 +11,7 @@ import javax.xml.bind.annotation.*;
 import com.aionemu.gameserver.model.templates.pet.PetTemplate;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "pets")
 @XmlAccessorType(XmlAccessType.FIELD)

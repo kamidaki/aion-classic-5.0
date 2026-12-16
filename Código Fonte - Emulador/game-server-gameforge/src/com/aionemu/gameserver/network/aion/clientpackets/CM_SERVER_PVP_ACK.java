@@ -11,7 +11,7 @@ import com.lostacademy.lostsocket.secure.SecureAreaService;
  * Pacote disparado quando o jogador clica no botão com espadas cruzadas do console de Altar / Secure Area.
  * Opcode wire: 0x03DC (decodificado: 806 / 0x0326).
  *
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CM_SERVER_PVP_ACK extends AionClientPacket {
 

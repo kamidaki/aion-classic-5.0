@@ -16,7 +16,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import ai.AggressiveNpcAI;
 
 /**
- * @author Cheatkiller
+ * @author Lost Academy Group
  */
 @AIName("xdrakanpriest")
 public class DrakanPriestAI extends AggressiveNpcAI {

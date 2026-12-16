@@ -14,7 +14,7 @@ import com.aionemu.gameserver.services.QuestService;
  * Title: Understanding of Language and Flight
  * Zone: Sanctum
  * 
- * @author Aion Classic 5.0 Parser Pipeline
+ * @author Lost Academy Group
  */
 public class _10152UnderstandingOfLanguageAndFlight extends AbstractQuestHandler {
 

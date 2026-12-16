@@ -22,7 +22,7 @@ import com.aionemu.gameserver.world.zone.ZoneName;
 /**
  * While using the restorative the player should be ambushed by some drakans.
  *
- * @author Estrayl
+ * @author Lost Academy Group
  */
 public class _30771ImpendingDebrisEnergy extends AbstractQuestHandler {
 

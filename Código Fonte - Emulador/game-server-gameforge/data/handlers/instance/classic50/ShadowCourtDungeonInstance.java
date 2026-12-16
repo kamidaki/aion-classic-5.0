@@ -6,6 +6,8 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
  * Shadow Court Dungeon (IDDC1_Arena_3F) - Classic Asmodian dungeon with 11 static doors.
+ *
+ * @author Lost Academy Group
  */
 @InstanceID(320120000)
 public class ShadowCourtDungeonInstance extends AbstractClassic50Instance {

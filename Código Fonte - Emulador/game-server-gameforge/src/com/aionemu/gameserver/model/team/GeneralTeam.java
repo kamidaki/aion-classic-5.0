@@ -21,7 +21,7 @@ import com.aionemu.gameserver.model.team.common.legacy.LootGroupRules;
 import com.aionemu.gameserver.network.aion.AionServerPacket;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public abstract class GeneralTeam<M extends AionObject, TM extends TeamMember<M>> extends AionObject {
 

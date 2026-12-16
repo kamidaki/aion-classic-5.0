@@ -9,7 +9,7 @@ import com.aionemu.gameserver.model.templates.spawns.SpawnTemplate;
 import com.aionemu.gameserver.world.knownlist.NpcKnownList;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class Trap extends SummonedObject<Creature> {
 

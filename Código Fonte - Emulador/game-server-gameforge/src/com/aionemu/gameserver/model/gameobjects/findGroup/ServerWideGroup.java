@@ -8,6 +8,9 @@ import com.aionemu.gameserver.model.Race;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.team.TemporaryPlayerTeam;
 
+/**
+ * @author Lost Academy Group
+ */
 public final class ServerWideGroup implements FindGroupEntry {
 
 	private final List<Player> members = new ArrayList<>();

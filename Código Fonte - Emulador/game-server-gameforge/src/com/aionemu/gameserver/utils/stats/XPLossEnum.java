@@ -1,7 +1,7 @@
 package com.aionemu.gameserver.utils.stats;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public enum XPLossEnum {
 	LEVEL_6(6, 1.0),

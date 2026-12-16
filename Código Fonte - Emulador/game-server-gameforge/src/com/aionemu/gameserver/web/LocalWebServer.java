@@ -29,6 +29,8 @@ import java.util.concurrent.atomic.AtomicInteger;
 /**
  * Servidor Web Local Integrado para Aion Shop (Black Cloud Marketplace), Aion Today
  * e API de Controle Seguro para o Aion Cloud Port Manager.
+ *
+ * @author Lost Academy Group
  */
 public class LocalWebServer {
 

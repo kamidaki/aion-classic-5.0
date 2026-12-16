@@ -12,7 +12,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.AggressiveNoLootNpcAI;
 
 /**
- * @author Ritsu, Estrayl, Yeats
+ * @author Lost Academy Group
  */
 @AIName("modors_clone")
 public class ModorsCloneAI extends AggressiveNoLootNpcAI {

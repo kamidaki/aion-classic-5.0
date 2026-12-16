@@ -14,7 +14,7 @@ import com.aionemu.gameserver.services.QuestService;
  * Title: Bound for Inggison!
  * Zone: Cloister of Kaisinel
  * 
- * @author Aion Classic 5.0 Parser Pipeline
+ * @author Lost Academy Group
  */
 public class _10001BoundForInggison extends AbstractQuestHandler {
 

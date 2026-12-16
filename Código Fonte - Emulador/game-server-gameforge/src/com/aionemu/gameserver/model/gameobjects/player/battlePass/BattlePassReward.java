@@ -3,6 +3,9 @@ package com.aionemu.gameserver.model.gameobjects.player.battlePass;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.templates.battle_pass.BattlePassRewardTemplate;
 
+/**
+ * @author Lost Academy Group
+ */
 public class BattlePassReward {
 
 	private final int id;

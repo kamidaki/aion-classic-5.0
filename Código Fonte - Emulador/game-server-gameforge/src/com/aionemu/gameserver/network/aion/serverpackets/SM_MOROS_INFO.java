@@ -9,6 +9,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * <p>
  * Capturas (40 de 40, 11/09 a 21/09): nível 1 com 1281 pontos e 20 registros; depois de gravar um capacete, 1283 e 19; 30 min depois, 20 de
  * novo. Nível 2 com 1390, 2990 e 3257 pontos. O terceiro campo nunca saiu de 0.
+ *
+ * @author Lost Academy Group
  */
 public class SM_MOROS_INFO extends AionServerPacket {
 

@@ -8,6 +8,9 @@ import com.aionemu.gameserver.skillengine.model.SkillTemplate;
 
 import ai.NoActionAI;
 
+/**
+ * @author Lost Academy Group
+ */
 @AIName("guard_captain_ahuradim_generator")
 public class GuardCaptainAhuradimGenerator extends NoActionAI {
 

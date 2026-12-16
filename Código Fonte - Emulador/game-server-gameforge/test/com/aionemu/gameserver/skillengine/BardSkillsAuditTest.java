@@ -41,6 +41,8 @@ import com.aionemu.gameserver.skillengine.model.SkillTemplate;
 /**
  * Validates custom Bard (Songweaver) skills, charge chains, harp weapon conditions,
  * and cross-class DispelEffect / StatDown / StatUp sign regression fixes.
+ *
+ * @author Lost Academy Group
  */
 class BardSkillsAuditTest {
 

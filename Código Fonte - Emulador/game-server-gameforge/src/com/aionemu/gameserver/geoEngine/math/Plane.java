@@ -2,6 +2,9 @@ package com.aionemu.gameserver.geoEngine.math;
 
 import java.util.logging.Logger;
 
+/**
+ * @author Lost Academy Group
+ */
 public class Plane implements Cloneable {
 
 	private static final Logger logger = Logger.getLogger(Plane.class.getName());

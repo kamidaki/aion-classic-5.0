@@ -19,7 +19,7 @@ import com.aionemu.gameserver.world.WorldPosition;
 import ai.GeneralNpcAI;
 
 /**
- * @author Estrayl
+ * @author Lost Academy Group
  */
 @AIName("wounded_scar")
 public class WoundedScarAI extends GeneralNpcAI {

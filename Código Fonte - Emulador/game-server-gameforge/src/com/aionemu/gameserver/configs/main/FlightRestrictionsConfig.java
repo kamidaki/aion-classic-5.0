@@ -5,6 +5,8 @@ import com.aionemu.commons.configuration.Property;
 /**
  * Server-side configurable flight and gliding restrictions by full map ID and/or specific map region/zone.
  * Loaded automatically from {@code config/main/flight_restrictions.properties}.
+ *
+ * @author Lost Academy Group
  */
 public class FlightRestrictionsConfig {
 

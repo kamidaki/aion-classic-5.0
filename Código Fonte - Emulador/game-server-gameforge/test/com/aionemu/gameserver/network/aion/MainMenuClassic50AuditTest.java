@@ -101,6 +101,8 @@ import com.aionemu.gameserver.world.WorldPosition;
  * 6. Siel's Anvil, 7. Manastone/Godstone Removal, 8. Altar of Transcendence, 9. Abyss Ranking,
  * 10. Ranking, 11. Combat Talent, 12. Legion, 13. Find Legion, 14. Alliance, 15. League,
  * 16. Macro, 17. Login Reward Event.
+ *
+ * @author Lost Academy Group
  */
 class MainMenuClassic50AuditTest {
 

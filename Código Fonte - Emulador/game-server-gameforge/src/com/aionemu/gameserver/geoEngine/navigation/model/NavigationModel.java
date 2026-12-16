@@ -2,6 +2,9 @@ package com.aionemu.gameserver.geoEngine.navigation.model;
 
 import java.util.List;
 
+/**
+ * @author Lost Academy Group
+ */
 public final class NavigationModel {
 	private final int tiles;
 	private final RawSector[] sectors;

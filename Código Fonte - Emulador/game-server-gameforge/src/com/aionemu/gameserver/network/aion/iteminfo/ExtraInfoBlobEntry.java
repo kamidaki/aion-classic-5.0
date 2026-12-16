@@ -7,6 +7,8 @@ import java.nio.ByteBuffer;
 /**
  * Etiqueta 0x12: entrada nova na 5.0 Classic, ausente nas versoes anteriores.
  * Na captura oficial ela aparece em todo item equipavel, sempre com dois bytes zerados.
+ *
+ * @author Lost Academy Group
  */
 public class ExtraInfoBlobEntry extends ItemBlobEntry {
 

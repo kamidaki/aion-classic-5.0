@@ -23,7 +23,7 @@ import com.aionemu.gameserver.dataholders.LegionMissionData;
 import com.aionemu.gameserver.services.LegionMissionService;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public abstract class Storage implements IStorage {
 

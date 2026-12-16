@@ -5,7 +5,7 @@ import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.AionServerPacket;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 // TODO Rename
 public class SM_ABYSS_RANK_UPDATE extends AionServerPacket {

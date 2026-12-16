@@ -9,6 +9,8 @@ import com.aionemu.gameserver.skillengine.model.Effect;
 /**
  * Marca a passiva que habilita o Quick Glide. A ativação e a velocidade são
  * tratadas pelo FlyController quando o cliente envia FLY_SPRINT.
+ *
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "FlyBoostEffect")

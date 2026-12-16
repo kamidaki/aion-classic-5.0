@@ -11,7 +11,7 @@ import com.aionemu.gameserver.services.teleport.TeleportService;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 
 /**
- * @author xTz
+ * @author Lost Academy Group
  */
 @AIName("arbiter")
 public class ArbiterAI extends NpcAI {

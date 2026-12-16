@@ -16,6 +16,8 @@ import com.aionemu.gameserver.services.player.PlayerWardrobeService;
  * no cliente real em 21/09: pagando com Quna, o corpo veio 01 00 01. O 2 = item é a nota da fonte 2.4 ("use key in official = 01 00 02").
  * <p>
  * O corpo inteiro vai para o log, para conferir a forma de pagamento por item quando ela for usada.
+ *
+ * @author Lost Academy Group
  */
 public class CM_USER_CLASSIC_WARDROBE_EXTEND extends AionClientPacket {
 

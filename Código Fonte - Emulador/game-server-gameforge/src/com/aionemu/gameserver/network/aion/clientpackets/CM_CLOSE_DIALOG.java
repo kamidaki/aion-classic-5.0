@@ -9,6 +9,9 @@ import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_LOOKATOBJECT;
 import com.aionemu.gameserver.services.DialogService;
 
+/**
+ * @author Lost Academy Group
+ */
 public class CM_CLOSE_DIALOG extends AionClientPacket {
 
 	/**

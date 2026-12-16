@@ -10,7 +10,7 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * (caixas wrap_newc_supply_enchant_*): [D obj][D 0][D 1][D 0][C n] e, por opcao, [C indice][D item][D qtd][C 0][C 0][C 15][C 1].
  * O cliente responde com C_SELECT_DISASSEMBLY_ITEM trazendo o indice.
  *
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class SM_FIRST_SHOW_DECOMPOSABLE extends AionServerPacket {
 

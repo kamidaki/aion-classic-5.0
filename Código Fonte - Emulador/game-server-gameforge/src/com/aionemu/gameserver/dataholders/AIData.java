@@ -10,7 +10,7 @@ import javax.xml.bind.annotation.*;
 import com.aionemu.gameserver.model.templates.ai.AITemplate;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "ai_templates")
 @XmlAccessorType(XmlAccessType.FIELD)

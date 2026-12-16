@@ -21,6 +21,8 @@ import javax.xml.bind.annotation.XmlValue;
  * <p>
  * Níveis de 1 ao máximo, sem buraco: {@code points} é o que falta para chegar ao nível (o contador zera a cada nível), {@code rate} o valor em %
  * do ponto gravado naquele nível e a passiva do nível. Item fora de toda categoria não pode ser gravado.
+ *
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "moros")
 @XmlAccessorType(XmlAccessType.FIELD)

@@ -22,7 +22,7 @@ import com.aionemu.gameserver.services.abyss.AbyssRankingCache;
  * A 4.8 mandava Q de contribuição, horário de dissolução e três D de Legion Dominion no lugar do bloco de 16 b, e não tinha descrição nem o
  * bloco final de 43 b.
  *
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class SM_LEGION_INFO extends AionServerPacket {
 

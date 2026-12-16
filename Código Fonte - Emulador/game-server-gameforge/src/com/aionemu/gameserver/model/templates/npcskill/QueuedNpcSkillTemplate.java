@@ -1,7 +1,7 @@
 package com.aionemu.gameserver.model.templates.npcskill;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class QueuedNpcSkillTemplate extends NpcSkillTemplate {
 

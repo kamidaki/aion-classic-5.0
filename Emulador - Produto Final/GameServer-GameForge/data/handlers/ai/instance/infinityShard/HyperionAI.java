@@ -28,7 +28,7 @@ import com.aionemu.gameserver.world.WorldPosition;
 import ai.AggressiveNpcAI;
 
 /**
- * @author Cheatkiller, Yeats, Estrayl
+ * @author Lost Academy Group
  */
 @AIName("hyperion")
 public class HyperionAI extends AggressiveNpcAI implements HpPhases.PhaseHandler {

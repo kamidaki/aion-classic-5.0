@@ -12,7 +12,7 @@ import com.aionemu.gameserver.services.item.ItemService;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 
 /**
- * @author cheatkiller
+ * @author Lost Academy Group
  */
 @AIName("hariken_supply_chest")
 public class HarikenSupplyChestAI extends NpcAI {

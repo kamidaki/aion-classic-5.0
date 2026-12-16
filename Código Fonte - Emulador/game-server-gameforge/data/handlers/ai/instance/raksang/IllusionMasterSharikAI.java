@@ -20,7 +20,7 @@ import com.aionemu.gameserver.world.WorldPosition;
 import ai.AggressiveNpcAI;
 
 /**
- * @author xTz
+ * @author Lost Academy Group
  */
 @AIName("illusion_maseter_sharik")
 public class IllusionMasterSharikAI extends AggressiveNpcAI implements HpPhases.PhaseHandler {

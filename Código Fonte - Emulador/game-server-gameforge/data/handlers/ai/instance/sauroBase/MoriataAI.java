@@ -13,7 +13,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.AggressiveNpcAI;
 
 /**
- * @author Estrayl March 22nd, 2018
+ * @author Lost Academy Group
  */
 @AIName("moriata")
 public class MoriataAI extends AggressiveNpcAI {

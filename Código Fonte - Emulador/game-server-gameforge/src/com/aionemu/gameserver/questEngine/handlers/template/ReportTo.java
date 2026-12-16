@@ -17,7 +17,7 @@ import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class ReportTo extends AbstractTemplateQuestHandler {
 
@@ -74,13 +74,11 @@ public class ReportTo extends AbstractTemplateQuestHandler {
 				}
 			}
 		} else if (qs.getStatus() == QuestStatus.START) {
-			boolean remoteAllowed = targetId == 0 && DataManager.QUEST_DATA.getQuestById(questId).isCanReport();
-			if (endNpcIds.contains(targetId) || remoteAllowed) {
+			if (endNpcIds.contains(targetId)) {
 				switch (dialogActionId) {
 					case QUEST_SELECT:
 						return sendQuestDialog(env, isDataDriven ? 10002 : 2375);
 					case SELECT_QUEST_REWARD:
-					case SELECT_QUEST_REWARD_REMOTE:
 						if (workItems != null) {
 							for (QuestItems item : workItems) {
 								long currentCount = player.getInventory().getItemCountByItemId(item.getItemId());
@@ -100,8 +98,8 @@ public class ReportTo extends AbstractTemplateQuestHandler {
 				}
 			}
 		} else if (qs.getStatus() == QuestStatus.REWARD) {
-			boolean remoteAllowed = targetId == 0 && DataManager.QUEST_DATA.getQuestById(questId).isCanReport();
-			if (endNpcIds.contains(targetId) || remoteAllowed) {
+
+			if (endNpcIds.contains(targetId)) {
 				return sendQuestEndDialog(env);
 			}
 		}

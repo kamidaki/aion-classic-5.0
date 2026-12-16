@@ -16,7 +16,7 @@ import com.aionemu.gameserver.services.KiskService;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 
 /**
- * @author ATracer, Source
+ * @author Lost Academy Group
  */
 @AIName("kisk")
 public class KiskAI extends NpcAI {

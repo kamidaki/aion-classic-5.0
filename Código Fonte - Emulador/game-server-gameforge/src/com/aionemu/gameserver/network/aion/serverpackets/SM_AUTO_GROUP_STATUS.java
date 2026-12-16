@@ -7,6 +7,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * Opcode 0x0135 (309) - SM_AUTO_GROUP_STATUS (19 bytes)
  * Official Classic 5.0: Automatic group / instance matchmaking registration status.
  * Payload pattern: writeD(instanceId) + writeC(status) + writeC(subStatus) + writeD(minLevel) + writeD(maxLevel) + writeD(0) + writeC(0)
+ *
+ * @author Lost Academy Group
  */
 public class SM_AUTO_GROUP_STATUS extends AionServerPacket {
 

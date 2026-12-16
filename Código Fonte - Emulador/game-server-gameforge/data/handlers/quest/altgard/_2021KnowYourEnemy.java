@@ -14,7 +14,7 @@ import com.aionemu.gameserver.services.QuestService;
  * Title: Know Your Enemy
  * Zone: Altgard
  * 
- * @author Aion Classic 5.0 Parser Pipeline
+ * @author Lost Academy Group
  */
 public class _2021KnowYourEnemy extends AbstractQuestHandler {
 

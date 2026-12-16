@@ -44,6 +44,9 @@ import com.aionemu.gameserver.network.aion.iteminfo.ItemInfoBlob.ItemBlobType;
 import com.aionemu.gameserver.network.aion.serverpackets.S_SERVER_ENV;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 
+/**
+ * @author Lost Academy Group
+ */
 class ClassicItemSystemsTest {
 	@BeforeAll static void loadOfficialRules() throws Exception {
 		DataManager.CLASSIC_ITEM_SYSTEMS_DATA = (ClassicItemSystemsData) JAXBContext.newInstance(ClassicItemSystemsData.class)

@@ -17,7 +17,6 @@ import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.team.TeamMember;
 import com.aionemu.gameserver.model.team.TemporaryPlayerTeam;
-import com.aionemu.gameserver.model.templates.Guides.GuideTemplate;
 import com.aionemu.gameserver.model.templates.QuestTemplate;
 import com.aionemu.gameserver.model.templates.event.EventTemplate;
 import com.aionemu.gameserver.model.templates.event.InventoryDrop;
@@ -46,7 +45,7 @@ import com.aionemu.gameserver.world.WorldMap;
 import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class Event {
 
@@ -109,14 +108,6 @@ public class Event {
 			}, 0, inventoryDrop.getInterval() * 60000);
 		}
 
-		if (eventTemplate.getSurveys() != null) {
-			for (String survey : eventTemplate.getSurveys()) {
-				GuideTemplate template = DataManager.GUIDE_HTML_DATA.getTemplateByTitle(survey);
-				if (template != null)
-					template.setActivated(true);
-			}
-		}
-
 		if (eventTemplate.getBuffs() != null)
 			eventBuffHandler = new EventBuffHandler(eventTemplate.getName(), eventTemplate.getBuffs());
 
@@ -166,14 +157,6 @@ public class Event {
 		if (inventoryDropTask != null) {
 			inventoryDropTask.cancel(false);
 			inventoryDropTask = null;
-		}
-
-		if (eventTemplate.getSurveys() != null) {
-			for (String survey : eventTemplate.getSurveys()) {
-				GuideTemplate template = DataManager.GUIDE_HTML_DATA.getTemplateByTitle(survey);
-				if (template != null)
-					template.setActivated(false);
-			}
 		}
 
 		if (eventBuffHandler != null) {

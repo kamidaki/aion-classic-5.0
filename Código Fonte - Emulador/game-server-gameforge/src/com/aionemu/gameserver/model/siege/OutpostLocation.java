@@ -5,7 +5,7 @@ import java.util.List;
 import com.aionemu.gameserver.model.templates.siegelocation.SiegeLocationTemplate;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class OutpostLocation extends SiegeLocation {
 

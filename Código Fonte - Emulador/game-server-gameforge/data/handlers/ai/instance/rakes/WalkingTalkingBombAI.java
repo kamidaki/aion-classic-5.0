@@ -9,6 +9,9 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 
 import ai.AggressiveNpcAI;
 
+/**
+ * @author Lost Academy Group
+ */
 @AIName("walkingtalkingbomb")
 public class WalkingTalkingBombAI extends AggressiveNpcAI {
 

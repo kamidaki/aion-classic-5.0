@@ -20,6 +20,8 @@ import com.aionemu.gameserver.world.geo.GeoService;
 /**
  * Classic 5.0 {@code BlinkAtk}: leaps backward away from the target without inflicting a separate physical weapon hit
  * (damage is handled by the chained effect such as {@code SpellATK_Instant} with {@code preeffect="1"}, e.g. Luminess Instant Leap).
+ *
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "BlinkAtkEffect")

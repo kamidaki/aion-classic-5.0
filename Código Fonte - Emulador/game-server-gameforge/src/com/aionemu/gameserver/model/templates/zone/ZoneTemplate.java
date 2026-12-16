@@ -12,7 +12,7 @@ import javax.xml.bind.annotation.XmlType;
 import com.aionemu.gameserver.world.zone.ZoneName;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.NONE)
 @XmlType(name = "Zone")

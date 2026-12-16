@@ -11,7 +11,7 @@ import ai.AggressiveNpcAI;
 /**
  * Spawns Harpback when Kratia dies, and schedules respawn of Kratia when Harpback dies.
  * 
- * @author Neon
+ * @author Lost Academy Group
  */
 @AIName("kratia")
 public class Kratia extends AggressiveNpcAI {

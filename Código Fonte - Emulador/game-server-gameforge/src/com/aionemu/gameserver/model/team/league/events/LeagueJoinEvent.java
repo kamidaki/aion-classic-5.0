@@ -7,7 +7,7 @@ import com.aionemu.gameserver.model.team.league.LeagueMember;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_ALLIANCE_INFO;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class LeagueJoinEvent implements TeamEvent {
 

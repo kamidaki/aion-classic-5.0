@@ -7,7 +7,7 @@ import com.aionemu.gameserver.model.stats.calc.Stat2;
 import com.aionemu.gameserver.model.stats.container.StatEnum;
 
 /**
- * @author ATracer
+ * @author Lost Academy Group
  */
 @AIName("artifact_protector")
 public class ArtifactProtectorAI extends AbstractSiegeProtectorAI {

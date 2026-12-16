@@ -10,6 +10,8 @@ import com.aionemu.gameserver.services.player.PlayerWardrobeService;
 /**
  * Marcar ou desmarcar favorito, decodificado 0xF9 (cru 0x18B): [D entrada][C 1 marca, 0 desmarca]. Captura 14:56 (1 de 1, marcando): S 0x124
  * ação 4 e msg 1401543.
+ *
+ * @author Lost Academy Group
  */
 public class CM_USER_CLASSIC_WARDROBE_FAVORITE extends AionClientPacket {
 

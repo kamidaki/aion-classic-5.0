@@ -11,7 +11,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.GeneralNpcAI;
 
 /**
- * @author Tibald
+ * @author Lost Academy Group
  */
 @AIName("forgottengrave")
 public class ForgottenGraveAI extends GeneralNpcAI {

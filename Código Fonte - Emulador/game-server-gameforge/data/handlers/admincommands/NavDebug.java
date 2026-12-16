@@ -11,6 +11,8 @@ import com.aionemu.gameserver.world.geo.GeoService;
 
 /**
  * Inspects BANV v2 navigation searches and route diagnostics.
+ *
+ * @author Lost Academy Group
  */
 public class NavDebug extends AdminCommand {
 

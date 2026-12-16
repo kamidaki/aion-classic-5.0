@@ -5,7 +5,7 @@ import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 
 /**
- * @author Estrayl
+ * @author Lost Academy Group
  */
 @AIName("southern_generator")
 public class ShieldGeneratorSouthAI extends ShieldGeneratorAI {

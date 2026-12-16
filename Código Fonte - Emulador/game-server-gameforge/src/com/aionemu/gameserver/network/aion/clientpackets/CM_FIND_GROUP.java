@@ -10,7 +10,7 @@ import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.services.findgroup.FindGroupService;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CM_FIND_GROUP extends AionClientPacket {
 

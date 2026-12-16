@@ -9,7 +9,7 @@ import com.aionemu.commons.configs.CommonsConfig;
 import com.aionemu.commons.utils.concurrent.RunnableStatsManager;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public abstract class AbstractFIFOPeriodicTaskManager<T> extends AbstractPeriodicTaskManager {
 

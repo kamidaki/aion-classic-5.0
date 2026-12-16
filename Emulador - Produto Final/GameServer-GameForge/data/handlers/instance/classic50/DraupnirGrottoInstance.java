@@ -6,6 +6,8 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
  * Draupnir Grotto (IDDF3_Dragon_Boss) - Classic 5.0 6-player boss dungeon with 10 static doors.
+ *
+ * @author Lost Academy Group
  */
 @InstanceID(300480000)
 public class DraupnirGrottoInstance extends AbstractClassic50Instance {

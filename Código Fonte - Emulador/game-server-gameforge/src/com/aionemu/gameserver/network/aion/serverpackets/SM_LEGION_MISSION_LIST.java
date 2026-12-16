@@ -15,6 +15,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  *
  * Conferido nos 25 pacotes das capturas (sobra 0 em todos). Período 1 diária, 2 semanal, 7 retorno; estado 1 = em andamento.
  * PENDENTE_DE_COMPROVACAO: o estado de uma ação já concluída neste pacote (nenhum login com ação concluída); usa-se o 2 do S 0x15D.
+ *
+ * @author Lost Academy Group
  */
 public class SM_LEGION_MISSION_LIST extends AionServerPacket {
 

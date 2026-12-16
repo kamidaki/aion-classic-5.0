@@ -3,6 +3,9 @@ package com.aionemu.gameserver.network.aion.serverpackets;
 import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.AionServerPacket;
 
+/**
+ * @author Lost Academy Group
+ */
 public class SM_ATTACK_RESPONSE extends AionServerPacket {
 
     private int message; // 3 unk

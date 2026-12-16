@@ -5,6 +5,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 
 /**
  * S_GLOBAL_TRADE_BUY (0x13E), depois da compra: [C 0][Q anúncio][D quantidade][D 0] (2 de 2 nas capturas).
+ *
+ * @author Lost Academy Group
  */
 public class SM_GLOBAL_TRADE_BUY extends AionServerPacket {
 

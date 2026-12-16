@@ -6,6 +6,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 /**
  * Opcode 0x005F (95) - SM_SPECIAL_CURRENCY_SLOTS (134 bytes)
  * Special currency / token slot table baseline.
+ *
+ * @author Lost Academy Group
  */
 public class SM_SPECIAL_CURRENCY_SLOTS extends AionServerPacket {
     private static final byte[] BASELINE = new byte[] {

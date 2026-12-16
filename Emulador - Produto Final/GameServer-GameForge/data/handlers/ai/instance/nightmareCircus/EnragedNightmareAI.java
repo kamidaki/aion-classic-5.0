@@ -20,7 +20,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.AggressiveNpcAI;
 
 /**
- * @author Ritsu
+ * @author Lost Academy Group
  */
 @AIName("enragednightmare")
 public class EnragedNightmareAI extends AggressiveNpcAI {

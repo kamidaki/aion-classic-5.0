@@ -28,7 +28,11 @@ import com.aionemu.gameserver.services.item.ItemService.ItemUpdatePredicate;
 import com.aionemu.gameserver.skillengine.task.AbstractInteractionTask;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 
-/** Menu-based Siel's Hammer, driven by the official can_crush/crush_name tables. */
+/**
+ * Menu-based Siel's Hammer, driven by the official can_crush/crush_name tables.
+ *
+ * @author Lost Academy Group
+ */
 public final class SielHammerService {
 	private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(SielHammerService.class);
 	private static final int DURATION = 2000;

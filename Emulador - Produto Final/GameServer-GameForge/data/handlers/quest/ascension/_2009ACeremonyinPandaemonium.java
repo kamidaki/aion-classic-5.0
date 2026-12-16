@@ -15,7 +15,7 @@ import com.aionemu.gameserver.services.teleport.TeleportService;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 
 /**
- * @author MrPoke
+ * @author Lost Academy Group
  */
 public class _2009ACeremonyinPandaemonium extends AbstractQuestHandler {
 

@@ -3,7 +3,7 @@ package com.aionemu.gameserver.model.gameobjects;
 import java.util.function.Predicate;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public interface Persistable {
 

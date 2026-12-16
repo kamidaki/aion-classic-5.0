@@ -3,6 +3,9 @@ package com.aionemu.gameserver.model.instance.instancescore;
 import com.aionemu.gameserver.model.Race;
 import com.aionemu.gameserver.model.instance.playerreward.InstancePlayerReward;
 
+/**
+ * @author Lost Academy Group
+ */
 public class PvpInstanceScore<T extends InstancePlayerReward> extends InstanceScore<T> {
 
 	private final int winnerApReward;

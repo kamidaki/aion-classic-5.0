@@ -39,6 +39,8 @@ import com.aionemu.gameserver.skillengine.model.WeaponTypeWrapper;
 
 /**
  * Behavioral and schema-binding verification tests for Classic 5.0 Core SkillEngine fixes.
+ *
+ * @author Lost Academy Group
  */
 class CoreSkillEngineAuditTest {
 

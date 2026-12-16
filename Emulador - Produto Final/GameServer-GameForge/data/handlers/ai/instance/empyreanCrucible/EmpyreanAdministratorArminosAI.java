@@ -6,7 +6,7 @@ import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 
 /**
- * @author xTz
+ * @author Lost Academy Group
  */
 @AIName("empadministratorarminos")
 public class EmpyreanAdministratorArminosAI extends NpcAI {

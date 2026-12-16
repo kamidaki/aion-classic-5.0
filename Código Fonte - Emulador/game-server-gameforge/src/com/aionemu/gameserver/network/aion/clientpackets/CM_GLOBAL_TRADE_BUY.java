@@ -12,6 +12,8 @@ import com.aionemu.gameserver.services.globaltrade.GlobalTradeService;
  * <p>
  * Compra dividida: o cliente 5.0 tem a janela de quantidade da aba Kinah (DlgVendorBuyEach, "분할 구매"), mas o pacote não leva a
  * quantidade escolhida. O version.dll (globaltrade_fix.h) acrescenta [D quantidade] quando a compra sai dessa janela.
+ *
+ * @author Lost Academy Group
  */
 public class CM_GLOBAL_TRADE_BUY extends AionClientPacket {
 

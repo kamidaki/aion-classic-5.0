@@ -6,6 +6,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 /**
  * Opcode 0x015B (347) - S_CLEAN_GUILD_IN_LOBBY (6 bytes).
  * Game.dll 0x1808B5FE0: [C mode][C result][D legionId].
+ *
+ * @author Lost Academy Group
  */
 public class SM_LEGION_CLEAN_LOBBY extends AionServerPacket {
 

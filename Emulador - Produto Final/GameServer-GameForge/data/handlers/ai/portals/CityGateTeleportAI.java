@@ -35,6 +35,8 @@ import ai.GeneralNpcAI;
  * STR_CHAT_LC1a_LGuard_GUIDE_02 = 465354 / STR_CHAT_DC1a_DGuard_GUIDE_02 = 465358) once on approach
  * with anti-spam range latch and per-player cooldown, and updates bind point to the normal capital
  * when teleporting the player inside.
+ *
+ * @author Lost Academy Group
  */
 @AIName("city_gate_teleport")
 public class CityGateTeleportAI extends GeneralNpcAI {

@@ -19,6 +19,8 @@ import com.aionemu.gameserver.skillengine.model.SkillTemplate;
  * <p>
  * Capturas 06_Sistemas_Novos 2026-10-20 02:17 e 02:23: aba 1002 com -1 e aba 1003 com a classe 16. A resposta é o Kinah (S 0x1D, motivo 0x10E)
  * e o buff no S 0x31 (3914 e 3923, 2 h). O preço é o buff_kina (11.500 e 7.300). A confirmação é só do cliente: cancelar não manda nada.
+ *
+ * @author Lost Academy Group
  */
 public class CM_COMBAT_POWER_RANK_BUFF extends AionClientPacket {
 

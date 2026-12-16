@@ -18,7 +18,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.NoActionAI;
 
 /**
- * @author Estrayl
+ * @author Lost Academy Group
  */
 @AIName("idf5_u3_vortex")
 public class IDF5_U3_VortexAI extends NoActionAI {

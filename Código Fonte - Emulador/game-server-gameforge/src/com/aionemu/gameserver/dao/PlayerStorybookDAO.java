@@ -15,6 +15,8 @@ import com.aionemu.gameserver.model.gameobjects.player.PlayerStorybook;
 
 /**
  * Book of Legends por personagem: o que foi registrado em cada livro (player_storybook_items) e os livros completos (player_storybook_finished).
+ *
+ * @author Lost Academy Group
  */
 public final class PlayerStorybookDAO {
 

@@ -1,7 +1,7 @@
 package com.aionemu.gameserver.utils.time.gametime;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public enum DayTime {
 	MORNING,

@@ -9,7 +9,7 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_SECURITY_TOKEN;
 import com.aionemu.gameserver.services.player.SecurityTokenService;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CM_SECURITY_TOKEN extends AionClientPacket {
 

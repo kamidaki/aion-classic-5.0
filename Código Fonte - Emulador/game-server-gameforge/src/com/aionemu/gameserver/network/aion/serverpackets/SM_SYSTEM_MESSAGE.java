@@ -9,7 +9,7 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 import com.aionemu.gameserver.utils.stats.AbyssRankEnum;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public final class SM_SYSTEM_MESSAGE extends AionServerPacket {
 

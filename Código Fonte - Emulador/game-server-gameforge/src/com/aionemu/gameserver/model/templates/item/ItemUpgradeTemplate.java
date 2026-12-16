@@ -15,6 +15,8 @@ import javax.xml.bind.annotation.XmlType;
  * Receita do Ascend (client_item_upgrade.xml): troca o item de origem, com encantamento entre {@code enchant_min} e {@code enchant_max}, pelo
  * resultado sorteado de uma das opções. A opção é escolhida pelo cliente (índice no C 0x106) e tem o custo e as faixas FAIL/UP/TOP, com chance em
  * 1/10000.
+ *
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 public class ItemUpgradeTemplate {

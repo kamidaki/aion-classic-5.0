@@ -1,7 +1,7 @@
 package com.aionemu.gameserver.controllers.attack;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public enum AttackStatus {
 	DODGE(0, true, false),

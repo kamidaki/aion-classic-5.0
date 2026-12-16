@@ -5,6 +5,8 @@ import com.aionemu.gameserver.network.aion.AionConnection;
 
 /**
  * S_USER_CLASSIC_WARDROBE_DATA_UPDATED (0x124): [C ação] + a entrada no formato do 0x122, com o estado depois da ação (5 de 5 nas capturas).
+ *
+ * @author Lost Academy Group
  */
 public class SM_USER_CLASSIC_WARDROBE_DATA_UPDATED extends AbstractWardrobePacket {
 

@@ -3,7 +3,7 @@ package com.aionemu.gameserver.configs.main;
 import com.aionemu.commons.configuration.Property;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class HTMLConfig {
 
@@ -12,12 +12,6 @@ public class HTMLConfig {
 	 */
 	@Property(key = "gameserver.html.welcome.enable", defaultValue = "false")
 	public static boolean ENABLE_HTML_WELCOME;
-
-	/**
-	 * Enable HTML Guide Message
-	 */
-	@Property(key = "gameserver.html.guides.enable", defaultValue = "false")
-	public static boolean ENABLE_GUIDES;
 
 	/**
 	 * Html files directory

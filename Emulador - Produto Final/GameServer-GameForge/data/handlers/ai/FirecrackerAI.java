@@ -4,7 +4,7 @@ import com.aionemu.gameserver.ai.AIName;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 
 /**
- * @author Rolandas
+ * @author Lost Academy Group
  */
 @AIName("firecracker")
 public class FirecrackerAI extends GeneralNpcAI {

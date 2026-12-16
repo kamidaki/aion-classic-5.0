@@ -3,7 +3,7 @@ package com.aionemu.gameserver.skillengine.effect;
 /**
  * Notas musicais da mecânica de Blending da classe Luminess (A = Lu, B = La, C = Fe).
  *
- * @author Antigravity
+ * @author Lost Academy Group
  */
 public enum BlendingNote {
 	A,

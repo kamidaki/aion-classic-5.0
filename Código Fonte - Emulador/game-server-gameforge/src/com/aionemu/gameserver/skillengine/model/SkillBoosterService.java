@@ -17,6 +17,8 @@ import com.aionemu.gameserver.utils.stats.CalculationType;
 
 /**
  * Evaluates Classic 5.0 SkillBooster rules (Soul Reaper PhyAttack <-> MagicalSkillBoost hybrid scaling).
+ *
+ * @author Lost Academy Group
  */
 public final class SkillBoosterService {
 

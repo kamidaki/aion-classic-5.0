@@ -44,6 +44,8 @@ import com.aionemu.gameserver.world.World;
  * <p>
  * Só quem tem a permissão Invite/Approve vê e responde os candidatos. A busca por texto segue a contribuição (ordem oficial desconhecida).
  * PENDENTE_DE_COMPROVACAO: o pacote que tira o candidato da aba do líder online quando ele cancela (aqui o S 0x152 de novo).
+ *
+ * @author Lost Academy Group
  */
 public class LegionApplicantService {
 

@@ -27,7 +27,7 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 import com.aionemu.gameserver.world.WorldPosition;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @InstanceID(300520000)
 public class DragonLordsRefugeInstance extends GeneralInstanceHandler {

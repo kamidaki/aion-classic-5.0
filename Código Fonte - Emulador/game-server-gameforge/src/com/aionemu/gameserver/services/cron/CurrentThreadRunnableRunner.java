@@ -1,5 +1,8 @@
 package com.aionemu.gameserver.services.cron;
 
+/**
+ * @author Lost Academy Group
+ */
 public class CurrentThreadRunnableRunner extends RunnableRunner {
 
 	@Override

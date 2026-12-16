@@ -1,7 +1,7 @@
 package com.aionemu.gameserver.services.player;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class PlayerMailboxState {
 

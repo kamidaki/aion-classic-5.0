@@ -50,7 +50,7 @@ import com.aionemu.gameserver.model.templates.itemgroups.OreGroup;
 import com.aionemu.gameserver.model.templates.pet.FoodType;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "item_groups")
 @XmlAccessorType(XmlAccessType.NONE)

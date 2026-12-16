@@ -8,7 +8,7 @@ import com.aionemu.gameserver.skillengine.model.SkillTemplate;
 import ai.GeneralNpcAI;
 
 /**
- * @author Estrayl
+ * @author Lost Academy Group
  */
 @AIName("dynatoum_healer")
 public class DynatoumHealerAI extends GeneralNpcAI {

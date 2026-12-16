@@ -21,6 +21,8 @@ import com.aionemu.gameserver.services.mail.BlackCloudMailService;
  * No PCAP oficial, a resposta a este pacote conclui o carregamento enviando:
  * SM_ABYSS_RANKING_PLAYERS, SM_NPSHOP_GOODS_COUNT, SM_RANKING_READY,
  * SM_SECURITY_TOKEN e SM_INVINCIBLE_TIME, permitindo que o cliente envie CM_LEVEL_READY.
+ *
+ * @author Lost Academy Group
  */
 public class CM_INIT_LEVEL extends AionClientPacket {
 

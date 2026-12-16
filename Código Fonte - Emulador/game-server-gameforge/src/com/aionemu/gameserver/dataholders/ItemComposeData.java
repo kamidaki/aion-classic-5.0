@@ -16,6 +16,8 @@ import com.aionemu.gameserver.model.templates.item.ItemComposeRecipe;
 
 /**
  * Receitas do Altar of Transcendence (items/item_compose.xml, gerado do client_item_compose.xml).
+ *
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "item_composes")
 @XmlAccessorType(XmlAccessType.FIELD)

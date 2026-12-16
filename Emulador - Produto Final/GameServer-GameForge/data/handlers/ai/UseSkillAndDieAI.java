@@ -13,7 +13,7 @@ import com.aionemu.gameserver.skillengine.model.Effect;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 
 /**
- * @author Yeats
+ * @author Lost Academy Group
  */
 @AIName("useSkillAndDie")
 public class UseSkillAndDieAI extends NpcAI {

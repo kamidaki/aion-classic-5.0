@@ -14,7 +14,7 @@ import com.aionemu.gameserver.services.QuestService;
  * Title: A Request From Atropos
  * Zone: Theobomos
  * 
- * @author Aion Classic 5.0 Parser Pipeline
+ * @author Lost Academy Group
  */
 public class _1091ARequestFromAtropos extends AbstractQuestHandler {
 

@@ -26,6 +26,8 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
  * <p>
  * Cancelamento (Balic Elyos.pcapng): o jogador começa a andar → S 0x195 estado 4 com o progresso em que parou e STR_NEW_LOOTING_DISCONNECT
  * (1403759). Também para, sem pacote, se o jogador morrer, sair ou o objeto sumir.
+ *
+ * @author Lost Academy Group
  */
 @AIName("tdown_drana_tin")
 public class TDownDranaTinAI extends NpcAI {

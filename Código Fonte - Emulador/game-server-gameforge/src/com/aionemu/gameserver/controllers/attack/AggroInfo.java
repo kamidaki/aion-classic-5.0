@@ -3,7 +3,7 @@ package com.aionemu.gameserver.controllers.attack;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class AggroInfo {
 

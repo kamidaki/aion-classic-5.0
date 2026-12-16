@@ -14,7 +14,7 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_ABYSS_RANKING_LEGION
 import com.aionemu.gameserver.services.abyss.AbyssRankingCache;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CM_ABYSS_RANKING_LEGIONS extends AionClientPacket {
 

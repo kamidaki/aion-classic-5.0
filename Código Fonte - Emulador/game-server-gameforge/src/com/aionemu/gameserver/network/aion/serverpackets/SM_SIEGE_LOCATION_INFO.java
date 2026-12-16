@@ -16,7 +16,7 @@ import com.aionemu.gameserver.services.LegionService;
 import com.aionemu.gameserver.services.SiegeService;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class SM_SIEGE_LOCATION_INFO extends AionServerPacket {
 

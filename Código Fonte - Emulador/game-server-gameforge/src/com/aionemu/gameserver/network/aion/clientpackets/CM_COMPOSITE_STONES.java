@@ -11,6 +11,8 @@ import com.aionemu.gameserver.restrictions.PlayerRestrictions;
 
 /**
  * Created with IntelliJ IDEA. User: pixfid Date: 7/14/13 Time: 5:30 PM
+ *
+ * @author Lost Academy Group
  */
 public class CM_COMPOSITE_STONES extends AionClientPacket {
 

@@ -2,6 +2,9 @@ package com.aionemu.gameserver.model.gameobjects.findGroup;
 
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 
+/**
+ * @author Lost Academy Group
+ */
 public final class GroupApplication implements FindGroupEntry {
 
 	private final Player player;

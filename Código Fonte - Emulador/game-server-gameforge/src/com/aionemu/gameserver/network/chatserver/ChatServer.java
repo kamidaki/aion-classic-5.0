@@ -19,7 +19,7 @@ import com.aionemu.gameserver.network.chatserver.serverpackets.SM_CS_PLAYER_LOGO
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class ChatServer {
 

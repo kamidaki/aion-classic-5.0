@@ -14,6 +14,8 @@ import com.aionemu.gameserver.utils.stats.StatFunctions;
  * Golpes PvP oficiais 5.0 (Gladiador nv60 x Chanter nv61, os dois clientes na mesma captura) passados pela conta do servidor:
  * (ataque + skill − PDef/10) × PVP_DAMAGE_RATIO × (1 + ΔPvP/1000). O ataque do player sorteia entre o mínimo e o máximo da arma, então
  * o teste confere a média da razão oficial/servidor, por grupo (atacante, golpe normal ou skill) e no total.
+ *
+ * @author Lost Academy Group
  */
 class PvpDamageReplayTest {
 

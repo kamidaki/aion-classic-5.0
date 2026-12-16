@@ -10,6 +10,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 
 /**
  * zzsort, Sykra
+ *
+ * @author Lost Academy Group
  */
 public class SM_RECIPE_COOLDOWN extends AionServerPacket {
 

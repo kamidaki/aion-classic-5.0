@@ -31,6 +31,8 @@ import com.aionemu.gameserver.services.shop.AionLookGoods;
  * Single Source of Truth for the Aion Look Shop (SHIFT+R -> SHOP) catalog, categories,
  * and deterministic rotation configuration loaded strictly from
  * {@code /data/static_data/aion_look_shop/} ({@code <aion_look_shop_data>}).
+ *
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "aion_look_shop_data")
 @XmlAccessorType(XmlAccessType.FIELD)

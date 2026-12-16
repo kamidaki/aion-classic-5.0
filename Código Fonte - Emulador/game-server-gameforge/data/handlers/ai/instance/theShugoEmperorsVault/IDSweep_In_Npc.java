@@ -15,7 +15,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import ai.GeneralNpcAI;
 
 /**
- * @author Yeats
+ * @author Lost Academy Group
  */
 @AIName("idsweep_in_npc")
 public class IDSweep_In_Npc extends GeneralNpcAI {

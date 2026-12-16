@@ -3,7 +3,7 @@ package com.aionemu.gameserver.model.team.legion;
 import com.aionemu.gameserver.model.gameobjects.Persistable;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class LegionEmblem implements Persistable {
 

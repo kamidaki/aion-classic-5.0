@@ -10,7 +10,7 @@ import com.aionemu.gameserver.instance.InstanceHandlerClassListener;
 import com.aionemu.gameserver.world.zone.ZoneService;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class ZoneHandlerClassListener implements ClassListener {
 

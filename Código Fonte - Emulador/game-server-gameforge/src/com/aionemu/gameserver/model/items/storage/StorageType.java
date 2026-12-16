@@ -1,7 +1,7 @@
 package com.aionemu.gameserver.model.items.storage;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public enum StorageType {
 	CUBE(0, 27, 9, 102),

@@ -2,6 +2,9 @@ package com.aionemu.gameserver.model.gameobjects.player.equipmentset;
 
 import java.util.List;
 
+/**
+ * @author Lost Academy Group
+ */
 public class EquipmentSetting {
 
 	private int playerId;

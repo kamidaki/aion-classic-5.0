@@ -13,7 +13,7 @@ import javax.xml.bind.annotation.XmlType;
 import com.aionemu.gameserver.model.limiteditems.LimitedItem;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "GoodsList")

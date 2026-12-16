@@ -9,7 +9,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.SummonerAI;
 
 /**
- * @author xTz
+ * @author Lost Academy Group
  */
 @AIName("gunnerkoakoa")
 public class ChiefGunnerKoakoaAI extends SummonerAI {

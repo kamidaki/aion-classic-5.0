@@ -14,7 +14,7 @@ import com.aionemu.gameserver.services.QuestService;
  * Title: Explore Telos
  * Zone: Telos
  * 
- * @author Aion Classic 5.0 Parser Pipeline
+ * @author Lost Academy Group
  */
 public class _10101ExploreTelos extends AbstractQuestHandler {
 

@@ -11,7 +11,7 @@ import com.aionemu.gameserver.configs.schedule.WorldRaidSchedules;
 import com.aionemu.gameserver.services.WorldRaidService;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class WorldRaidRunnable implements Runnable {
 

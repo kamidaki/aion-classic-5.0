@@ -8,7 +8,7 @@ import javax.xml.bind.annotation.XmlType;
 import com.aionemu.gameserver.model.stats.container.StatEnum;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlType(name = "enchant_stat")
 @XmlAccessorType(XmlAccessType.FIELD)

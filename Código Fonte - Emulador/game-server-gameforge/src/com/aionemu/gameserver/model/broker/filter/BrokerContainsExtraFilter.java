@@ -5,7 +5,7 @@ import org.apache.commons.lang3.ArrayUtils;
 import com.aionemu.gameserver.model.templates.item.ItemTemplate;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class BrokerContainsExtraFilter extends BrokerFilter {
 

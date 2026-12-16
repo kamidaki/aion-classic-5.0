@@ -15,19 +15,17 @@ import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.rift.RiftLocation;
 import com.aionemu.gameserver.model.templates.quest.QuestCategory;
 import com.aionemu.gameserver.model.templates.quest.QuestItems;
-import com.aionemu.gameserver.model.vortex.VortexLocation;
 import com.aionemu.gameserver.questEngine.handlers.models.Monster;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
 import com.aionemu.gameserver.services.QuestService;
 import com.aionemu.gameserver.services.RiftService;
-import com.aionemu.gameserver.services.VortexService;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.world.zone.ZoneName;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class MonsterHunt extends AbstractTemplateQuestHandler {
 
@@ -119,11 +117,10 @@ public class MonsterHunt extends AbstractTemplateQuestHandler {
 				}
 			}
 		} else if (qs.getStatus() == QuestStatus.START) {
-			boolean remoteAllowed = targetId == 0 && DataManager.QUEST_DATA.getQuestById(questId).isCanReport();
-			if (endNpcIds.contains(targetId) || remoteAllowed) {
+			if (endNpcIds.contains(targetId)) {
 				if (dialogActionId == QUEST_SELECT) {
 					return sendQuestDialog(env, endDialogId != 0 ? endDialogId : 1352);
-				} else if (dialogActionId == SELECT_QUEST_REWARD || dialogActionId == SELECT_QUEST_REWARD_REMOTE) {
+				} else if (dialogActionId == SELECT_QUEST_REWARD) {
 					for (Monster mi : monsters) {
 						int endVar = mi.getEndVar();
 						int varId = mi.getVar();
@@ -142,19 +139,17 @@ public class MonsterHunt extends AbstractTemplateQuestHandler {
 					}
 					qs.setStatus(QuestStatus.REWARD);
 					updateQuestStatus(env);
-					return sendQuestDialog(env, dialogActionId == SELECT_QUEST_REWARD_REMOTE ? 56 : 5);
+					return sendQuestDialog(env, 5);
 				}
 			}
 		} else if (qs.getStatus() == QuestStatus.REWARD) {
-			boolean remoteAllowed = targetId == 0 && DataManager.QUEST_DATA.getQuestById(questId).isCanReport();
-			if (endNpcIds.contains(targetId) || remoteAllowed) {
+			if (endNpcIds.contains(targetId)) {
 				if (!aggroNpcIds.isEmpty() || isDataDriven) {
 					switch (dialogActionId) {
 						case QUEST_SELECT:
 						case USE_OBJECT:
 							return sendQuestDialog(env, 10002);
 						case SELECT_QUEST_REWARD:
-						case SELECT_QUEST_REWARD_REMOTE:
 							if (workItems != null) {
 								for (QuestItems item : workItems) {
 									long currentCount = player.getInventory().getItemCountByItemId(item.getItemId());
@@ -267,10 +262,9 @@ public class MonsterHunt extends AbstractTemplateQuestHandler {
 	public boolean onEnterWorldEvent(QuestEnv env) {
 		Player player = env.getPlayer();
 		QuestState qs = player.getQuestStateList().getQuestState(questId);
-		VortexLocation vortexLoc = VortexService.getInstance().getLocationByWorld(invasionWorldId);
 		if (player.getWorldId() == invasionWorldId) {
 			if (qs == null || qs.isStartable()) {
-				if (vortexLoc != null && vortexLoc.isActive() || searchOpenRift())
+				if (searchOpenRift())
 					return QuestService.startQuest(env);
 			}
 		}

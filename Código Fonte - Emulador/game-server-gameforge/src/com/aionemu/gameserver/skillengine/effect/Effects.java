@@ -10,7 +10,7 @@ import javax.xml.bind.annotation.*;
 import static com.aionemu.gameserver.skillengine.effect.EffectType.*;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Effects")

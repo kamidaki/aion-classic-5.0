@@ -25,7 +25,7 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 import ai.AggressiveNpcAI;
 
 /**
- * @author xTz
+ * @author Lost Academy Group
  */
 @AIName("captain_xasta")
 public class CaptainXastaAI extends AggressiveNpcAI {

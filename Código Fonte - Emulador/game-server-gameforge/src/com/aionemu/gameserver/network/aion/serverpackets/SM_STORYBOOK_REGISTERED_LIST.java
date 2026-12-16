@@ -10,6 +10,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * [D jogador][H n][n x (D jogador, D livro, D item, D quantidade)].
  * <p>
  * Capturas: 146 entradas em 7 livros (2342 b) e 5 entradas do livro 2 (86 b), todas com quantidade 1 (livros de fragmento).
+ *
+ * @author Lost Academy Group
  */
 public class SM_STORYBOOK_REGISTERED_LIST extends AionServerPacket {
 

@@ -13,7 +13,7 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
  * Pedido de uma página do histórico da Legion: dec 0xFFFF [D página][C aba]. O cliente pede as abas 0 a 3 no login e, depois de cada S 0x9D 08/0A/0D,
  * a que mudou; a resposta é o S 0x0C da aba (Nova Pasta 2026-09-29 16:02: 0 e 3 depois de produzir, 0 e 2 depois de mexer no armazém).
  *
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CM_LEGION_HISTORY extends AionClientPacket {
 

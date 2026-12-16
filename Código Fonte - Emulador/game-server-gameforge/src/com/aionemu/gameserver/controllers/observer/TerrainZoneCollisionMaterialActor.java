@@ -14,6 +14,9 @@ import com.aionemu.gameserver.model.templates.materials.MaterialTemplate;
 import com.aionemu.gameserver.world.geo.GeoService;
 
 
+/**
+ * @author Lost Academy Group
+ */
 public class TerrainZoneCollisionMaterialActor extends AbstractMaterialSkillActor {
 
 	private volatile int lastMatId = 0;

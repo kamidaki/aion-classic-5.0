@@ -11,7 +11,7 @@ import com.aionemu.gameserver.world.zone.handler.QuestZoneHandler;
 import com.aionemu.gameserver.world.zone.handler.ZoneNameAnnotation;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @ZoneNameAnnotation(
 	value = "LF1A_SENSORYAREA_Q1012_2_206005_4_210030000 LF1A_SENSORYAREA_Q1012_3_206006_6_210030000 LF1A_SENSORYAREA_Q1012_1_206004_8_210030000",

@@ -21,7 +21,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import ai.ActionItemNpcAI;
 
 /**
- * @author Gigi, vlog
+ * @author Lost Academy Group
  */
 @AIName("beshmundirswalk")
 public class BeshmundirsWalkAI extends ActionItemNpcAI {

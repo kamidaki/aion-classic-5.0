@@ -7,6 +7,9 @@ import com.aionemu.gameserver.network.aion.AionClientPacket;
 import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.utils.chathandlers.ChatProcessor;
 
+/**
+ * @author Lost Academy Group
+ */
 public abstract class AbstractGmCommandPacket extends AionClientPacket {
 
 	public static final String UNSUPPORTED_COMMAND_CHAR_PLACEHOLDER = "?"; // client sends this for each unsupported char in the command

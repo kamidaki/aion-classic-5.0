@@ -9,6 +9,8 @@ import java.util.stream.Collectors;
 
 /**
  * Quanto de cada componente os membros já doaram para cada receita de produção da Legion (S 0x15A).
+ *
+ * @author Lost Academy Group
  */
 public class LegionCraftBoard {
 

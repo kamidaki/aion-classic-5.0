@@ -6,7 +6,7 @@ import com.aionemu.gameserver.ai.poll.AIQuestion;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 
 /**
- * @author ATracer
+ * @author Lost Academy Group
  */
 @AIName("homing")
 public class HomingNpcAI extends GeneralNpcAI {

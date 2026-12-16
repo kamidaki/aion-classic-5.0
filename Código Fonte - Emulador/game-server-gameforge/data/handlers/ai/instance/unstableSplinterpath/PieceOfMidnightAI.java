@@ -9,7 +9,7 @@ import com.aionemu.gameserver.utils.PositionUtil;
 import ai.AggressiveNpcAI;
 
 /**
- * @author Cheatkiller
+ * @author Lost Academy Group
  */
 @AIName("pieceofmidnight")
 public class PieceOfMidnightAI extends AggressiveNpcAI {

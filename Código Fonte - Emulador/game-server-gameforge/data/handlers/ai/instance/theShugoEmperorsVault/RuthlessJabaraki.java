@@ -10,7 +10,7 @@ import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 
 /**
- * @author Yeats
+ * @author Lost Academy Group
  */
 @AIName("ruthless_jabaraki")
 public class RuthlessJabaraki extends IDSweep_Bosses implements HpPhases.PhaseHandler {

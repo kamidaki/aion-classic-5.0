@@ -6,6 +6,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 /**
  * Opcode 0x012D (301) - S_REMOVE_CHANNEL_CHATTING_BLACKLIST.
  * Game.dll 0x1808CA2A0: [S name].
+ *
+ * @author Lost Academy Group
  */
 public class SM_CHANNEL_CHAT_BLACKLIST_REMOVE extends AionServerPacket {
 

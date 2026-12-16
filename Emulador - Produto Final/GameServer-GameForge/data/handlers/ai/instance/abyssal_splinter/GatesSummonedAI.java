@@ -16,7 +16,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.GeneralNpcAI;
 
 /**
- * @author Ritsu
+ * @author Lost Academy Group
  */
 @AIName("gatessummoned")
 public class GatesSummonedAI extends GeneralNpcAI {

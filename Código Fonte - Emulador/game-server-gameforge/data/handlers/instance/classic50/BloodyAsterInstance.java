@@ -6,6 +6,8 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
  * Bloody Aster (IDFist_01) - Classic 5.0 hard solo combat trial.
+ *
+ * @author Lost Academy Group
  */
 @InstanceID(330030000)
 public class BloodyAsterInstance extends AbstractClassic50Instance {

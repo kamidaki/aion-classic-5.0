@@ -18,7 +18,7 @@ import com.aionemu.gameserver.services.worldraid.WorldRaid;
 import com.aionemu.gameserver.services.worldraid.WorldRaidRunnable;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class WorldRaidService {
 

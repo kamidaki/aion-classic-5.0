@@ -3,6 +3,9 @@ package com.aionemu.gameserver.model.templates.battle_pass;
 import javax.xml.bind.annotation.XmlEnum;
 import javax.xml.bind.annotation.XmlType;
 
+/**
+ * @author Lost Academy Group
+ */
 @XmlType(name = "BattlePassTrigger")
 @XmlEnum
 public enum BattlePassTrigger {
@@ -17,7 +20,6 @@ public enum BattlePassTrigger {
 	GATHER,
 	QUEST_COMPLETE,
 	ZONE_ENTER,
-	INSTANCE_ENTER,
 	TIME_TICK,
 	CHEST_OPEN,
 	BR_PHASE_SURVIVE,

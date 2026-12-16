@@ -16,7 +16,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.AggressiveNoLootNpcAI;
 
 /**
- * @author Estrayl
+ * @author Lost Academy Group
  */
 @AIName("orissan")
 public class OrissanAI extends AggressiveNoLootNpcAI {

@@ -8,6 +8,8 @@ import com.aionemu.gameserver.utils.PositionUtil;
  * Only ground walkers are covered.
  * The link walk ({@link LinkWalk}) runs on the same edge costs ({@link EdgeCost}). The movement check comes in through
  * {@link WalkChecks}, obstacles through {@link EdgeObstacles}.
+ *
+ * @author Lost Academy Group
  */
 public final class PathSearch {
 

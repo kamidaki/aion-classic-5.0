@@ -11,7 +11,7 @@ import com.aionemu.gameserver.model.siege.*;
 import com.aionemu.gameserver.model.templates.siegelocation.SiegeLocationTemplate;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "siege_locations")
 @XmlAccessorType(XmlAccessType.FIELD)

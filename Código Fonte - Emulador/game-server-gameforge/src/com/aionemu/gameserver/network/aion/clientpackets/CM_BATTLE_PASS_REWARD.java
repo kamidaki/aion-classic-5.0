@@ -10,6 +10,8 @@ import com.aionemu.gameserver.services.player.BattlePassService;
 /**
  * CM_BATTLE_PASS_REWARD (wire 0x018F, Game.dll 0x895290):
  * [D seasonId][C getAllFlag][D level][D track]
+ *
+ * @author Lost Academy Group
  */
 public class CM_BATTLE_PASS_REWARD extends AionClientPacket {
 

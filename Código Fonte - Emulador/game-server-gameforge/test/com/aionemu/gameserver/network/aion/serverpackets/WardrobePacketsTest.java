@@ -19,6 +19,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 /**
  * Wardrobe contra as capturas oficiais 06_Sistemas_Novos_5.0 de 2026-09-21 14:56 (login com 3 entradas, tingir, favoritar) e 15:16 (registrar,
  * apagar, login vazio).
+ *
+ * @author Lost Academy Group
  */
 class WardrobePacketsTest {
 

@@ -5,6 +5,8 @@ import com.aionemu.gameserver.questEngine.handlers.CampaignQuestHandler;
 /**
  * Campanha 10165 The Obelisk of Inggison. Tabela gerada por 6 - Ferramentas/parsersXML/gera_handlers_campanhas_50.py a partir de
  * dialogs/quest/quest_q10165.html e Quest/quest_script_monster.csv do cliente 5.0.
+ *
+ * @author Lost Academy Group
  */
 public class _10165TheObeliskOfInggison extends CampaignQuestHandler {
 

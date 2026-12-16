@@ -2,6 +2,9 @@ package com.aionemu.gameserver.geoEngine.collision;
 
 import com.aionemu.gameserver.model.Race;
 
+/**
+ * @author Lost Academy Group
+ */
 public class IgnoreProperties {
 
 	public static final IgnoreProperties ELYOS = new IgnoreProperties(Race.ELYOS, 0);

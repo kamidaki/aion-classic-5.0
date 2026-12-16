@@ -13,6 +13,8 @@ import com.aionemu.gameserver.network.aion.AionConnection;
  * - Executing commands prefixed by ///// in the command tab of the GM Panel (Shift + F1) if "Builder command (//)" is selected in the settings tab of
  *   the GM Dialog (Shift + G)<br>
  * - Executing commands prefixed by //// in macros if the console has been activated via "\con_disable_console 0" from the command tab of the GM Panel<br>
+ *
+ * @author Lost Academy Group
  */
 public class CM_DEBUG_COMMAND extends AbstractGmCommandPacket {
 

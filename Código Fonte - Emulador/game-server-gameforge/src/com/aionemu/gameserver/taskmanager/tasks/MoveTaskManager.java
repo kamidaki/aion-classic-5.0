@@ -11,7 +11,7 @@ import com.aionemu.gameserver.taskmanager.AbstractPeriodicTaskManager;
 import com.aionemu.gameserver.world.zone.ZoneUpdateService;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class MoveTaskManager extends AbstractPeriodicTaskManager {
 

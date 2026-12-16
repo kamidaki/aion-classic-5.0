@@ -3,7 +3,7 @@ package com.aionemu.gameserver.utils.collections;
 import java.util.List;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class FixedElementCountSplitList<Type> extends SplitList<Type> {
 

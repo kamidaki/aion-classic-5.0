@@ -1,7 +1,7 @@
 package com.aionemu.gameserver.geoEngine.collision;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public interface Collidable {
 

@@ -14,7 +14,7 @@ import com.aionemu.gameserver.spawnengine.SpawnHandlerType;
  * <li>nao existe assalto aleatorio nem outrider: a torre so troca de dono quando alguem mata o boss.</li>
  * </ul>
  *
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CampBase extends Base<BaseLocation> implements CampWarService.CampBaseHolder {
 

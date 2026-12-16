@@ -11,6 +11,8 @@ import com.aionemu.gameserver.services.globaltrade.GlobalTradeService;
 /**
  * C_GLOBAL_TRADE_MYLIST, decodificado 0x115 (cru 0x1EF): [D moeda]. Mandado ao escolher kinah (1) ou Luna (0) na aba de registro, antes
  * do C_GLOBAL_TRADE_AVG_PRICE (2 de 2 na captura), e respondido pelo S_GLOBAL_TRADE_MYLIST (0x13D).
+ *
+ * @author Lost Academy Group
  */
 public class CM_GLOBAL_TRADE_MYLIST extends AionClientPacket {
 

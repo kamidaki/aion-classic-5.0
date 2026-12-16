@@ -9,6 +9,8 @@ import com.aionemu.gameserver.services.QuestService;
 
 /**
  * Hidden Quest 9615: Unlimited Battle Hidden Quest.
+ *
+ * @author Lost Academy Group
  */
 public class _9615UnlimitedBattleHiddenQuest extends AbstractQuestHandler {
 

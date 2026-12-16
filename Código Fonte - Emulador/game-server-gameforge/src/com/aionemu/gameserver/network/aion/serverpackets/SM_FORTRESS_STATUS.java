@@ -9,6 +9,9 @@ import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.AionServerPacket;
 import com.aionemu.gameserver.services.SiegeService;
 
+/**
+ * @author Lost Academy Group
+ */
 public class SM_FORTRESS_STATUS extends AionServerPacket {
 
 	@Override

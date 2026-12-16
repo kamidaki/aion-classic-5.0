@@ -16,6 +16,8 @@ import com.aionemu.gameserver.model.gameobjects.BlackCloudGoods;
 /**
  * Fila de mercadorias do Black Cloud Mail por conta. A linha não é apagada no resgate: {@code received_time} e {@code received_player_id}
  * ficam como histórico da entrega, e só as linhas sem {@code received_time} aparecem para o cliente.
+ *
+ * @author Lost Academy Group
  */
 public final class BlackCloudGoodsDAO {
 

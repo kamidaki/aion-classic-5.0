@@ -19,6 +19,8 @@ import com.aionemu.gameserver.model.stats.container.StatEnum;
 
 /**
  * Canonical Classic 5.0 Legion Buff Trees imported from PC/client_guild_buff.xml and guild/client_guild_buff_config.xml.
+ *
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "legion_buffs")
 @XmlAccessorType(XmlAccessType.FIELD)

@@ -5,6 +5,9 @@ import com.aionemu.gameserver.network.aion.AionConnection.State;
 
 import java.util.Set;
 
+/**
+ * @author Lost Academy Group
+ */
 public class CM_BOARD_BUSINESS extends AionClientPacket {
 
 	public CM_BOARD_BUSINESS(int opcode, State state, State... restStates) {

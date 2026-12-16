@@ -14,6 +14,8 @@ import com.aionemu.gameserver.services.LegionService;
 /**
  * Opcode wire 0x01E9 (nat 0x010B) - C_CLEAN_GUILD_IN_LOBBY (Game.dll 0x180895BC0).
  * Payload: [D legionId][D unk][C mode][D targetId][S text].
+ *
+ * @author Lost Academy Group
  */
 public class CM_LEGION_CLEAN_LOBBY extends AionClientPacket {
 

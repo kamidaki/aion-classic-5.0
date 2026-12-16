@@ -22,7 +22,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.GeneralNpcAI;
 
 /**
- * @author Yeats
+ * @author Lost Academy Group
  */
 @AIName("emperorsVaultMorphNPC")
 public class ShugoMorpher extends GeneralNpcAI {

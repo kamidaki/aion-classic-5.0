@@ -11,7 +11,7 @@ import com.aionemu.gameserver.model.templates.item.purification.ItemPurification
 import com.aionemu.gameserver.model.templates.item.purification.PurificationResult;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "item_purifications")
 @XmlAccessorType(XmlAccessType.FIELD)

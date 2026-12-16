@@ -11,7 +11,7 @@ import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.services.summons.SummonsService;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CM_SUMMON_COMMAND extends AionClientPacket {
 

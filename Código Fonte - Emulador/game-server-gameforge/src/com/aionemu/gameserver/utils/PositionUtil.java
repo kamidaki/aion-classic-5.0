@@ -12,7 +12,7 @@ import com.aionemu.gameserver.model.templates.zone.Point2D;
 import com.aionemu.gameserver.skillengine.properties.AreaDirections;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class PositionUtil {
 

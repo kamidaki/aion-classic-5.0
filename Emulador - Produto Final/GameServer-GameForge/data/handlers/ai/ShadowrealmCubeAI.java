@@ -13,6 +13,8 @@ import com.aionemu.gameserver.skillengine.model.Effect;
  * A captura oficial confirma dano fixo de 1, o primeiro crescimento no primeiro acerto e ate quatro formas
  * (skills 19981-19984). Crescimentos posteriores variam entre execucoes; 10% e a taxa inferida da amostra atual
  * (4 crescimentos adicionais em 54 oportunidades), isolada aqui para ser refinada com novas capturas.
+ *
+ * @author Lost Academy Group
  */
 @AIName("shadowrealm_cube")
 public class ShadowrealmCubeAI extends GeneralNpcAI {

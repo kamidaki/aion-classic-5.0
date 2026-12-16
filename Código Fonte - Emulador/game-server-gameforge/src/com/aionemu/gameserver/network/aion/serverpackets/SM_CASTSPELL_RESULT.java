@@ -15,7 +15,7 @@ import com.aionemu.gameserver.skillengine.model.EffectResult;
 import com.aionemu.gameserver.skillengine.model.Skill;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class SM_CASTSPELL_RESULT extends AionServerPacket {
 

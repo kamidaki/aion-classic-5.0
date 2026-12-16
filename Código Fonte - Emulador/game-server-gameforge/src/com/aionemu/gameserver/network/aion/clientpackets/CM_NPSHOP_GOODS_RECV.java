@@ -9,6 +9,8 @@ import com.aionemu.gameserver.services.mail.BlackCloudMailService;
 
 /**
  * [C_SA_CONFIRMGOODS] (0x9E, 8 b): {@code [Q id da mercadoria]}, um por mercadoria, inclusive no "Receber tudo".
+ *
+ * @author Lost Academy Group
  */
 public class CM_NPSHOP_GOODS_RECV extends AionClientPacket {
 

@@ -12,7 +12,7 @@ import com.aionemu.gameserver.world.WorldPosition;
 import ai.AggressiveNpcAI;
 
 /**
- * @author xTz
+ * @author Lost Academy Group
  */
 @AIName("vasharti_assassin")
 public class VashartiAssassinAI extends AggressiveNpcAI {

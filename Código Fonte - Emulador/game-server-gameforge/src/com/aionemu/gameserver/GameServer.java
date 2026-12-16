@@ -59,7 +59,7 @@ import com.aionemu.gameserver.world.geo.GeoService;
 import com.aionemu.gameserver.world.zone.ZoneService;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class GameServer {
 
@@ -104,7 +104,6 @@ public class GameServer {
 		// BaseService.getInstance(); // 4.8 retail residue
 		SiegeService.getInstance();
 		// WorldRaidService.getInstance().initWorldRaidLocations(); // 4.8 retail residue
-		// VortexService.getInstance().initVortexLocations(); // 4.8 retail residue
 		RiftService.getInstance().initRiftLocations();
 
 		SpawnEngine.spawnAll();

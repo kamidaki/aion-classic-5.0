@@ -14,7 +14,7 @@ import com.aionemu.gameserver.services.QuestService;
  * Title: Abyss Battle Training
  * Zone: Reshanta
  * 
- * @author Aion Classic 5.0 Parser Pipeline
+ * @author Lost Academy Group
  */
 public class _2072AbyssBattleTraining extends AbstractQuestHandler {
 

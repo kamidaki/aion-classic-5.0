@@ -13,6 +13,8 @@ import com.aionemu.gameserver.model.templates.item.ItemTemplate;
 /**
  * Pedras de ressurreição no item_templates.xml (fix_50_item_self_resurrect.py e fix_50_item_activation_skill.py): as de auto-ressurreição
  * têm a marca I_RESURRECT do cliente, e todas usam a skill 9912 item_soulstone_resurrect_01 (captura de 2026-09-21, C_DEAD_RESTART tipo 2).
+ *
+ * @author Lost Academy Group
  */
 class ReviveStoneDataTest {
 

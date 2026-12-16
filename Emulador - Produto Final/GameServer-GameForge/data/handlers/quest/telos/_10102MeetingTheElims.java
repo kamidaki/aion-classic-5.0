@@ -14,7 +14,7 @@ import com.aionemu.gameserver.services.QuestService;
  * Title: Meeting the Elims
  * Zone: Telos
  * 
- * @author Aion Classic 5.0 Parser Pipeline
+ * @author Lost Academy Group
  */
 public class _10102MeetingTheElims extends AbstractQuestHandler {
 

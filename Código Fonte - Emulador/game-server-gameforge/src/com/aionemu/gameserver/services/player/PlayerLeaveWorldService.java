@@ -45,7 +45,7 @@ import com.aionemu.gameserver.world.WorldPosition;
  * Serialized per {@code objectId} with {@link PlayerEnterWorldService} so mid-login crashes
  * or concurrent {@code CM_QUIT} / {@code onDisconnect} / shutdown calls can never race or run twice.
  *
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class PlayerLeaveWorldService {
 

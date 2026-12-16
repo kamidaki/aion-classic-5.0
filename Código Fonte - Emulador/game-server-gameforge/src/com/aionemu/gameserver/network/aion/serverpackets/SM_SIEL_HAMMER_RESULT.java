@@ -4,7 +4,11 @@ import java.util.List;
 import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.AionServerPacket;
 
-/** S_ITEM_CRUSH_RESULT: D status, H count, (D itemId, Q quantity, C bonus). */
+/**
+ * S_ITEM_CRUSH_RESULT: D status, H count, (D itemId, Q quantity, C bonus).
+ *
+ * @author Lost Academy Group
+ */
 public class SM_SIEL_HAMMER_RESULT extends AionServerPacket {
 	public record Result(int itemId, long count, boolean bonus) { }
 	private final int status;

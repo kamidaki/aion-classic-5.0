@@ -25,7 +25,7 @@ import com.aionemu.gameserver.utils.PositionUtil;
  * Supports both interaction (use-item / open) and combat destruction.
  * Protects against double-loot via AtomicBoolean.
  *
- * @author Lost Academy & Antigravity
+ * @author Lost Academy Group
  */
 @AIName("fly_loot")
 public class FlyLootAI extends ActionItemNpcAI {

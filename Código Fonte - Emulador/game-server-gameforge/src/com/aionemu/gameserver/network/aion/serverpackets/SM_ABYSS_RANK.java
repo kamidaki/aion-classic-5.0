@@ -9,7 +9,7 @@ import com.aionemu.gameserver.utils.stats.AbyssRankEnum;
 
 /**
  * SM_ABYSS_RANK (0x00ED) - Exactly 69 bytes payload verified against official Classic 5.0 PCAP.
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class SM_ABYSS_RANK extends AionServerPacket {
 

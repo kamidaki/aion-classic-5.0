@@ -7,6 +7,8 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
  * Sliver of Darkness (Stigma) (Map 310070000) - Aion Classic 5.0 instance handler.
+ *
+ * @author Lost Academy Group
  */
 @InstanceID(310070000)
 public class SliverOfDarknessStigmaInstance extends AbstractClassic50Instance {

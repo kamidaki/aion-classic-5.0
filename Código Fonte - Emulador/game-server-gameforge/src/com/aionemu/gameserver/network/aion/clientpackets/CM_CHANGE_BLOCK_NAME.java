@@ -14,6 +14,8 @@ import com.aionemu.gameserver.services.player.PlayerService;
  * Wire 0x014B (native 0x00A9) - C_CHANGE_BLOCK_NAME (Game.dll 0x1801A4576).
  * Synchronizes a blocked player's name after a character rename.
  * Payload: [S oldName][S newName]
+ *
+ * @author Lost Academy Group
  */
 public class CM_CHANGE_BLOCK_NAME extends AionClientPacket {
 

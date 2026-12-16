@@ -44,7 +44,7 @@ import com.aionemu.gameserver.world.geo.GeoService;
 import com.aionemu.gameserver.world.zone.ZoneName;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public abstract class AbstractQuestHandler {
 
@@ -449,12 +449,9 @@ public abstract class AbstractQuestHandler {
 			return false; // reward packet exploitation fix (or buggy quest handler)
 
 		int dialogActionId = env.getDialogActionId();
-		if ((dialogActionId >= SELECTED_QUEST_REWARD1 && dialogActionId <= SELECTED_QUEST_NOREWARD)
-			|| (dialogActionId >= SELECTED_QUEST_AUTO_REWARD && dialogActionId <= SELECTED_QUEST_AUTO_REWARD15)) {
+		if (dialogActionId >= SELECTED_QUEST_REWARD1 && dialogActionId <= SELECTED_QUEST_NOREWARD) {
 			if (QuestService.finishQuest(env)) {
-				if (!(env.getVisibleObject() instanceof Npc npc)) {
-					return closeDialogWindow(env);
-				}
+				Npc npc = (Npc) env.getVisibleObject();
 				QuestNpc questNpc = QuestEngine.getInstance().getQuestNpc(npc.getNpcId());
 				boolean npcHasActiveQuest = false;
 				for (Integer questId : questNpc.getOnTalkEvent()) { // all quest IDs that have registered talk events for this npc
@@ -500,27 +497,16 @@ public abstract class AbstractQuestHandler {
 					// functions; the reward page only opens when the player picks the quest (QUEST_SELECT)
 					if (env.getVisibleObject() instanceof Npc talkedNpc && talkedNpc.getObjectTemplate().isDialogNpc())
 						return false;
-					return showRewardSelectionDialog(env, qs, dialogActionId);
 				case QUEST_SELECT: // start talking to npc
 				case SELECT_QUEST_REWARD: // report to end npc
-				case SELECT_QUEST_REWARD_REMOTE: // remote report to end npc
 				case CHECK_USER_HAS_QUEST_ITEM: // report to end npc with collect item checks
-				case CHECK_USER_HAS_QUEST_ITEM_REMOTE: // remote report with collect item checks
 				case CHECK_USER_HAS_QUEST_ITEM_SIMPLE: // report to end npc with collect item checks
-					return showRewardSelectionDialog(env, qs, dialogActionId);
+					QuestService.validateAndFixRewardGroup(qs, questId); // fixes the reward group if necessary
+					// show reward selection page
+					return sendQuestDialog(env, DialogPage.getRewardPageByIndex(qs.getRewardGroup()).id());
 			}
 		}
 		return false;
-	}
-
-	private boolean showRewardSelectionDialog(QuestEnv env, QuestState qs, int dialogActionId) {
-		QuestService.validateAndFixRewardGroup(qs, questId); // fixes the reward group if necessary
-		// show reward selection page
-		int rewardPageId = (dialogActionId == SELECT_QUEST_REWARD_REMOTE || dialogActionId == CHECK_USER_HAS_QUEST_ITEM_REMOTE)
-			&& (qs.getRewardGroup() == null || qs.getRewardGroup() == 0)
-				? DialogPage.SELECT_QUEST_REWARD_WINDOW_REMOTE1.id()
-				: DialogPage.getRewardPageByIndex(qs.getRewardGroup()).id();
-		return sendQuestDialog(env, rewardPageId);
 	}
 
 	private boolean isAcceptableQuest(QuestTemplate quest) {

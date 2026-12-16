@@ -12,6 +12,8 @@ import com.aionemu.gameserver.services.player.StorybookService;
 /**
  * Desmontagem de fragmentos do Book of Legends, decodificado 0xDD (cru 0x197). Captura (1 de 1, 62 b): 5 pilhas inteiras de fragmentos repetidos.
  * Layout no {@link CM_ITEM_COUNT_LIST}.
+ *
+ * @author Lost Academy Group
  */
 public class CM_STORYBOOK_DISASSEMBLE extends CM_ITEM_COUNT_LIST {
 

@@ -14,7 +14,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
- * @author Estrayl
+ * @author Lost Academy Group
  */
 @AIName("hm_tiamat_weakened_dragon")
 public class HM_TiamatWeakenedDragonAI extends TiamatWeakenedDragonAI {

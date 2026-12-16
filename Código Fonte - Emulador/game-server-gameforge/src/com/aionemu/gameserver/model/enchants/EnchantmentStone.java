@@ -3,7 +3,7 @@ package com.aionemu.gameserver.model.enchants;
 import com.aionemu.gameserver.model.templates.item.ItemQuality;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public enum EnchantmentStone {
 

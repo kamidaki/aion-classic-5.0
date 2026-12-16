@@ -6,6 +6,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 /**
  * Opcode 0x0197 (407) - SM_AVATAR_PRESENCE_INIT (6 bytes)
  * Local avatar presence confirmation.
+ *
+ * @author Lost Academy Group
  */
 public class SM_AVATAR_PRESENCE_INIT extends AionServerPacket {
     private final int objectId;

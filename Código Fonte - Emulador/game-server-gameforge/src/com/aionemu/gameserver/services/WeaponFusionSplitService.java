@@ -26,6 +26,8 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 /**
  * WeaponFusionSplitService - Classic 5.0.
  * Splits weapon fusions stored by legacy pre-5.0 systems on login.
+ *
+ * @author Lost Academy Group
  */
 public class WeaponFusionSplitService {
 

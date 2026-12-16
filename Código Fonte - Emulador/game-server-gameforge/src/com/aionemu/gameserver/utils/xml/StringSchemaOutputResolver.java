@@ -6,6 +6,9 @@ import javax.xml.bind.SchemaOutputResolver;
 import javax.xml.transform.Result;
 import javax.xml.transform.stream.StreamResult;
 
+/**
+ * @author Lost Academy Group
+ */
 public class StringSchemaOutputResolver extends SchemaOutputResolver {
 
 	private StringWriter sw = null;

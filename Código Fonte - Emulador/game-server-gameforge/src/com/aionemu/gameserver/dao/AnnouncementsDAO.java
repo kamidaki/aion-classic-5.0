@@ -13,7 +13,7 @@ import com.aionemu.commons.database.ReadStH;
 import com.aionemu.gameserver.model.Announcement;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class AnnouncementsDAO {
 

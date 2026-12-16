@@ -41,6 +41,8 @@ import com.aionemu.gameserver.services.player.QunaService;
  * <p>
  * Holds server policy, documented Action definitions, and all 12 independent monthly seasons
  * ({@code temporada_01..temporada_12}) with strict boot-time integrity validation.
+ *
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "battle_pass_data")
 @XmlAccessorType(XmlAccessType.FIELD)

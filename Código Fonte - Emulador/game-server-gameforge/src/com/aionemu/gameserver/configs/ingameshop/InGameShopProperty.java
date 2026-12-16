@@ -13,7 +13,7 @@ import com.aionemu.gameserver.model.templates.ingameshop.IGCategory;
 import com.aionemu.gameserver.utils.xml.JAXBUtil;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlRootElement(name = "in_game_shop")

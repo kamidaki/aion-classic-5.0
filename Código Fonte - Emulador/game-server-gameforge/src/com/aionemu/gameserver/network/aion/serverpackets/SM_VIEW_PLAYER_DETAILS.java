@@ -20,7 +20,7 @@ import com.aionemu.gameserver.network.aion.iteminfo.ItemInfoBlob;
  * Item [D 0][D template][blob completo], sem o nameId (como no inventário do 5.0), em pacotes de até 8192 b (7.891, 7.992 e 4.558 b no
  * oficial). O dono do item não é lido pelas entradas do blob, então serve também para jogador offline.
  *
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class SM_VIEW_PLAYER_DETAILS extends AionServerPacket {
 

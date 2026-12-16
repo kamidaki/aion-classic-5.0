@@ -7,6 +7,8 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
  * Ataxiar (IDAbProD3) (Map 320140000) - Aion Classic 5.0 instance handler.
+ *
+ * @author Lost Academy Group
  */
 @InstanceID(320140000)
 public class AtaxiarThreeInstance extends AbstractClassic50Instance {

@@ -14,6 +14,8 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 /**
  * Opção "mostrar ranking badge" das configurações do jogo, C 0xC8 [D objeto][D badgeId][C mostrar] (9 b; captura 06_Sistemas_Novos 2026-10-20
  * 02:17, 0 e depois 1). A resposta é o S 0x138 e o S 0x139, que também vai para quem está vendo o jogador.
+ *
+ * @author Lost Academy Group
  */
 public class CM_RANKING_BADGE_DISPLAY extends AionClientPacket {
 

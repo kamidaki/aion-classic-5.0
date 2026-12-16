@@ -9,6 +9,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 /**
  * Opcode 0x01B4 (436) - S_RES_EXP_REWARD_RESULT.
  * Game.dll 0x1808D6160: [H count] + count * ([D rewardId][C success]) (2 + 5*n bytes).
+ *
+ * @author Lost Academy Group
  */
 public class SM_RES_EXP_REWARD_RESULT extends AionServerPacket {
 

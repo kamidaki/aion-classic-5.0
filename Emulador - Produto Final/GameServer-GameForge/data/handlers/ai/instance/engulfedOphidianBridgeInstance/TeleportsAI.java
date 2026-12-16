@@ -13,7 +13,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import ai.ActionItemNpcAI;
 
 /**
- * @author cheatkiller
+ * @author Lost Academy Group
  */
 @AIName("engulfedophidianteleport")
 public class TeleportsAI extends ActionItemNpcAI {

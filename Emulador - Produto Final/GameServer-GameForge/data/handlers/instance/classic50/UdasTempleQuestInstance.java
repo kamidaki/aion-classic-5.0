@@ -6,6 +6,8 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
  * Udas Temple Solo Quest (IDTemple_UpQ) - Classic 5.0 solo mission instance.
+ *
+ * @author Lost Academy Group
  */
 @InstanceID(300151000)
 public class UdasTempleQuestInstance extends AbstractClassic50Instance {

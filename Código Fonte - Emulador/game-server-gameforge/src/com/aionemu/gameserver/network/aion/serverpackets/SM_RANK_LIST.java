@@ -10,6 +10,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * Opcode 0x0130 (304) - SM_RANK_LIST (S_RANK_LIST)
  * Official Classic 5.0 ranking list packet.
  * Chunked in parts of up to 94 entries (8003 bytes max).
+ *
+ * @author Lost Academy Group
  */
 public class SM_RANK_LIST extends AionServerPacket {
 

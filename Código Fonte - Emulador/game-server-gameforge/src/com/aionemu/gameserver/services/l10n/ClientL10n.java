@@ -11,6 +11,8 @@ import com.aionemu.gameserver.model.templates.world.WorldMapTemplate;
  *   <li>ENG client (-lang:ENG / \l10n\ENG\) -> strictly uses {@code name_en} and English strings.</li>
  *   <li>BRA client (-lang:BRA / \l10n\BRA\) -> strictly uses {@code name_pt} and Portuguese strings.</li>
  * </ul>
+ *
+ * @author Lost Academy Group
  */
 public final class ClientL10n {
 

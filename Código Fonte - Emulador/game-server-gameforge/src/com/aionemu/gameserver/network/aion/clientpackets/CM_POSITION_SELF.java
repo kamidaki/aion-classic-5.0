@@ -8,6 +8,8 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_POSITION_SELF;
 
 /**
  * Client sends this in response to {@link SM_POSITION_SELF}
+ *
+ * @author Lost Academy Group
  */
 public class CM_POSITION_SELF extends AionClientPacket {
 

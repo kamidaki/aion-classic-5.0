@@ -6,6 +6,9 @@ import java.util.concurrent.ConcurrentHashMap;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.templates.battle_pass.BattlePassSeasonTemplate;
 
+/**
+ * @author Lost Academy Group
+ */
 public class BattlePassSeason {
 
 	private final int id;

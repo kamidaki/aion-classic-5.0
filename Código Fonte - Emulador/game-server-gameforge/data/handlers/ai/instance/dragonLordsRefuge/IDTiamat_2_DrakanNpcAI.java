@@ -15,7 +15,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import ai.OneDmgAI;
 
 /**
- * @author Estrayl March 10th, 2018
+ * @author Lost Academy Group
  */
 @AIName("IDTiamat_2_Drakan_NPC")
 public class IDTiamat_2_DrakanNpcAI extends OneDmgAI {

@@ -9,6 +9,8 @@ import java.util.Arrays;
  *
  * <p>An instance must live for one call only (the navigator creates one per moveToGoal call). Doors and creatures can change between
  * calls, so the memory is never kept longer than that.
+ *
+ * @author Lost Academy Group
  */
 public final class MemoWalkChecks implements WalkChecks {
 

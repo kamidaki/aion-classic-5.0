@@ -6,6 +6,8 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
  * Alquimia Research Centre (IDDF3_LP) - Classic Asmodian dungeon with 2 static doors.
+ *
+ * @author Lost Academy Group
  */
 @InstanceID(320110000)
 public class AlquimiaResearchCenterInstance extends AbstractClassic50Instance {

@@ -9,7 +9,7 @@ import com.aionemu.gameserver.skillengine.model.Effect;
 import ai.GeneralNpcAI;
 
 /**
- * @author Tibald
+ * @author Lost Academy Group
  */
 @AIName("ancientdanuarcoffin")
 public class AncientDanuarCoffinAI extends GeneralNpcAI {

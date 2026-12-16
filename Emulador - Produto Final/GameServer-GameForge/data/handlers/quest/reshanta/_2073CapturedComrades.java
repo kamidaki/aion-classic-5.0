@@ -14,7 +14,7 @@ import com.aionemu.gameserver.services.QuestService;
  * Title: Captured Comrades
  * Zone: Reshanta
  * 
- * @author Aion Classic 5.0 Parser Pipeline
+ * @author Lost Academy Group
  */
 public class _2073CapturedComrades extends AbstractQuestHandler {
 

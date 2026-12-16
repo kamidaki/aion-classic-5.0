@@ -6,7 +6,7 @@ import com.aionemu.gameserver.model.stats.calc.Stat2;
 import com.aionemu.gameserver.model.stats.container.StatEnum;
 
 /**
- * @author Estrayl
+ * @author Lost Academy Group
  */
 @AIName("rift_protector")
 public class RiftProtectorAI extends AggressiveNpcAI {

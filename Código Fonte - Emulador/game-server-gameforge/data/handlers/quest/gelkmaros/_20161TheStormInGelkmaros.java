@@ -7,6 +7,8 @@ import com.aionemu.gameserver.questEngine.handlers.CampaignQuestHandler;
 /**
  * Campanha 20161 The Storm in Gelkmaros. Tabela gerada por 6 - Ferramentas/parsersXML/gera_handlers_campanhas_50.py a partir de
  * dialogs/quest/quest_q20161.html e Quest/quest_script_monster.csv do cliente 5.0.
+ *
+ * @author Lost Academy Group
  */
 public class _20161TheStormInGelkmaros extends CampaignQuestHandler {
 

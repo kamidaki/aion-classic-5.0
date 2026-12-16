@@ -8,7 +8,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.SummonerAI;
 
 /**
- * @author xTz
+ * @author Lost Academy Group
  */
 @AIName("brasseyegrogget")
 public class BrassEyeGroggetAI extends SummonerAI {

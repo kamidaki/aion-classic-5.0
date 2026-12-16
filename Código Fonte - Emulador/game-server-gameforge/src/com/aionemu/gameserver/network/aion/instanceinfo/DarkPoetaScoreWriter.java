@@ -5,7 +5,7 @@ import java.nio.ByteBuffer;
 import com.aionemu.gameserver.model.instance.instancescore.DarkPoetaScore;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class DarkPoetaScoreWriter extends InstanceScoreWriter<DarkPoetaScore> {
 

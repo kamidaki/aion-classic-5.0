@@ -6,6 +6,8 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
  * Aetherogenetics Lab (IDLF3Lp) - Classic Elyos dungeon with 7 static doors.
+ *
+ * @author Lost Academy Group
  */
 @InstanceID(310050000)
 public class AetherogeneticsLabInstance extends AbstractClassic50Instance {

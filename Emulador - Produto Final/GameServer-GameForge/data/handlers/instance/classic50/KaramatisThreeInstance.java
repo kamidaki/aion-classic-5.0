@@ -7,6 +7,8 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
  * Karamatis (IDAbProL3) (Map 310120000) - Aion Classic 5.0 instance handler.
+ *
+ * @author Lost Academy Group
  */
 @InstanceID(310120000)
 public class KaramatisThreeInstance extends AbstractClassic50Instance {

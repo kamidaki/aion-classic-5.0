@@ -18,6 +18,8 @@ import com.aionemu.gameserver.model.gameobjects.player.Player;
 /**
  * Um set do client_disassembly_item 5.0: sorteado sozinho com rate/1000 e, se passar, da um dos seus itens escolhido pelo peso (a
  * disassemble_set_list aponta para uma lista do client_disassembly_item_SetList, cujos rates somam 10000).
+ *
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "DecomposableSet")

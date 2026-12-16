@@ -15,6 +15,9 @@ import com.aionemu.gameserver.geoEngine.scene.CollisionData;
 import com.aionemu.gameserver.geoEngine.scene.Mesh;
 import com.aionemu.gameserver.geoEngine.utils.TempVars;
 
+/**
+ * @author Lost Academy Group
+ */
 public class BIHTree implements CollisionData {
 
     public static final int MAX_TREE_DEPTH     = 100;

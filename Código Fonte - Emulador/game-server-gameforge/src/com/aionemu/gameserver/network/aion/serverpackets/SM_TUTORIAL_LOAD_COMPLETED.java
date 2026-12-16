@@ -10,6 +10,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * Opcode 0x01C0 (448) - S_DISASSEMBLY_RETRY_INFO_LIST (legacy name SM_TUTORIAL_LOAD_COMPLETED).
  * Game.dll 0x1808D1330: [H count] + count * ([Q uniqueId][D param1][D param2][Q param3] + 19 * ([D itemId][Q itemCount])).
  * Default constructor writes [H 0] (2 bytes) matching Classic 5.0 enter-world warmup.
+ *
+ * @author Lost Academy Group
  */
 public class SM_TUTORIAL_LOAD_COMPLETED extends AionServerPacket {
 

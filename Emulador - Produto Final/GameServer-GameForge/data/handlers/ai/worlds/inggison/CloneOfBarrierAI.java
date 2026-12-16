@@ -8,7 +8,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.AggressiveNpcAI;
 
 /**
- * @author Luzien
+ * @author Lost Academy Group
  */
 @AIName("omegaclone")
 public class CloneOfBarrierAI extends AggressiveNpcAI {

@@ -14,7 +14,7 @@ import com.aionemu.gameserver.services.QuestService;
  * Title: A Desperate Rescue
  * Zone: High Daeva Act 2
  * 
- * @author Aion Classic 5.0 Parser Pipeline
+ * @author Lost Academy Group
  */
 public class _30076ADesperateRescue extends AbstractQuestHandler {
 

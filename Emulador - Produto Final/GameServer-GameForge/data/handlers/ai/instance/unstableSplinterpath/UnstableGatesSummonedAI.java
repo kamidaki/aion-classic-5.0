@@ -16,7 +16,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.GeneralNpcAI;
 
 /**
- * @author Ritsu, Cheatkiller
+ * @author Lost Academy Group
  */
 @AIName("summonedunstablelapilima")
 public class UnstableGatesSummonedAI extends GeneralNpcAI {

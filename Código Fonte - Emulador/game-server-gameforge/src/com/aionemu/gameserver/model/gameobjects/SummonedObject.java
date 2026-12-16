@@ -10,7 +10,7 @@ import com.aionemu.gameserver.model.stats.container.SummonedObjectGameStats;
 import com.aionemu.gameserver.model.templates.spawns.SpawnTemplate;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class SummonedObject<T extends VisibleObject> extends Npc {
 

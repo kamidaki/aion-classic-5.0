@@ -8,7 +8,7 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_GROUP_MEMBER_INFO;
 import com.aionemu.gameserver.utils.collections.Predicates;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class PlayerGroupUpdateEvent extends AlwaysTrueTeamEvent {
 

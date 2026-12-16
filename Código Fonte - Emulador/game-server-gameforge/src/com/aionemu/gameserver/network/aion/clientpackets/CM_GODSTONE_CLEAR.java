@@ -13,7 +13,7 @@ import com.aionemu.gameserver.services.item.ItemSocketService;
  * Godstone removal through the Classic 5.0 option clear window (game menu, no NPC). An item holds a single godstone, so
  * the client sends only the item (measured on the official server).
  *
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CM_GODSTONE_CLEAR extends AionClientPacket {
 

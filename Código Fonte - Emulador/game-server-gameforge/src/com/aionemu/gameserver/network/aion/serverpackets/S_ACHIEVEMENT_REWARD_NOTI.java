@@ -5,6 +5,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 
 /**
  * Achievement reward notification (Opcode 0x0114 in 5.0 Classic).
+ *
+ * @author Lost Academy Group
  */
 public class S_ACHIEVEMENT_REWARD_NOTI extends AionServerPacket {
 

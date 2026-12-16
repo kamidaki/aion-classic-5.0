@@ -8,7 +8,7 @@ import com.aionemu.gameserver.skillengine.SkillEngine;
 import ai.AggressiveNpcAI;
 
 /**
- * @author xTz
+ * @author Lost Academy Group
  */
 @AIName("kinquid_debuff")
 public class KinquidDebuffAI extends AggressiveNpcAI {

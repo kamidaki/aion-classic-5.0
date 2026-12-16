@@ -13,6 +13,8 @@ import com.aionemu.gameserver.services.sync.ClientTemplateSyncService.StringOver
 /**
  * Unified server packet (dec 0x1E3, wire 0x273) intercepted by version.dll to sync
  * localized ENG/BRA item & NPC names and authoritative server XML stats into client memory.
+ *
+ * @author Lost Academy Group
  */
 public class SM_BR_TEMPLATE_SYNC extends AionServerPacket {
 

@@ -7,7 +7,7 @@ import com.aionemu.gameserver.model.gameobjects.Npc;
 import ai.NoActionAI;
 
 /**
- * @author Sykra
+ * @author Lost Academy Group
  */
 @AIName("drakanbarricade")
 public class DrakanBarricadeAI extends NoActionAI {

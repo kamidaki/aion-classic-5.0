@@ -6,7 +6,7 @@ import com.aionemu.gameserver.ai.NpcAI;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 
 /**
- * @author xTz
+ * @author Lost Academy Group
  */
 @AIName("barrel")
 public class BarrelAI extends NpcAI {

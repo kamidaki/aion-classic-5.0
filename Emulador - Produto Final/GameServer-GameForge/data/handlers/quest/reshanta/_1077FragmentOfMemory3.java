@@ -14,7 +14,7 @@ import com.aionemu.gameserver.services.QuestService;
  * Title: Fragment of Memory 3
  * Zone: Reshanta
  * 
- * @author Aion Classic 5.0 Parser Pipeline
+ * @author Lost Academy Group
  */
 public class _1077FragmentOfMemory3 extends AbstractQuestHandler {
 

@@ -6,6 +6,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 /**
  * NetPasskey auth token packet.
  * Opcode: 264 (0x108)
+ *
+ * @author Lost Academy Group
  */
 public class SM_REPLY_NP_AUTH_TOKEN extends AionServerPacket {
 

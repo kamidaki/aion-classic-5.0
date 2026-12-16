@@ -21,6 +21,8 @@ import com.aionemu.gameserver.services.LegionDonationService;
 /**
  * Produção de moedas da Legion contra as capturas oficiais: as dez produções do Kodra na criação da Lost Academy (outros2 2026-09-22 10:23),
  * a de Inshagle (2026-09-12) e as listas do dia de 06/09 a 28/09.
+ *
+ * @author Lost Academy Group
  */
 class LegionDonationTest {
 

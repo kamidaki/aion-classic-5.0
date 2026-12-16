@@ -47,6 +47,8 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
  * PENDENTE_DE_COMPROVACAO: o limite diário (gameserver.legion.donation.dailylimit; nas capturas só se chegou a 10 sem erro), o sorteio da
  * lista (ver {@link LegionDonationBoard}), quem além do produtor recebe o S 0x156 e o S 0x157 (a captura tem um membro só) e a entrega das
  * recompensas por dias seguidos e por pontos da Legion (client_guild_donation_reward), que nenhuma captura mostra.
+ *
+ * @author Lost Academy Group
  */
 public class LegionDonationService {
 

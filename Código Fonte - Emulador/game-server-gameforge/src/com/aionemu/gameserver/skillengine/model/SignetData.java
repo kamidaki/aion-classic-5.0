@@ -5,6 +5,9 @@ import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlAttribute;
 import javax.xml.bind.annotation.XmlType;
 
+/**
+ * @author Lost Academy Group
+ */
 @XmlType(name = "signet_data")
 @XmlAccessorType(XmlAccessType.FIELD)
 public class SignetData {

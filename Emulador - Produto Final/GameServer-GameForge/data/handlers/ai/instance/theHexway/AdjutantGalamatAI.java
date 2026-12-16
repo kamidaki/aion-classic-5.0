@@ -20,7 +20,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.SummonerAI;
 
 /**
- * @author Sykra
+ * @author Lost Academy Group
  */
 @AIName("adjutant_galamat")
 public class AdjutantGalamatAI extends SummonerAI {

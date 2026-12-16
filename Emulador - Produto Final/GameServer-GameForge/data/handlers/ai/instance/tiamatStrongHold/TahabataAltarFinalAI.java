@@ -10,7 +10,7 @@ import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 
 /**
- * @author Luzien
+ * @author Lost Academy Group
  */
 @AIName("tahabataaltar2")
 public class TahabataAltarFinalAI extends NpcAI {

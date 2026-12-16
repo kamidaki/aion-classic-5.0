@@ -11,6 +11,8 @@ import com.aionemu.gameserver.services.PetitionService;
  * Wire 0x0098 (native 0x001A) - C_PETITION (Game.dll 0x180784970).
  * Submits, queries, or cancels a GM support petition.
  * Payload: [C action][C subType][S title][S content]
+ *
+ * @author Lost Academy Group
  */
 public class CM_PETITION extends AionClientPacket {
 

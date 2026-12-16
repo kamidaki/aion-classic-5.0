@@ -14,7 +14,7 @@ import com.aionemu.gameserver.services.QuestService;
  * Title: The Brutal Truth
  * Zone: High Daeva Act 3
  * 
- * @author Aion Classic 5.0 Parser Pipeline
+ * @author Lost Academy Group
  */
 public class _30082TheBrutalTruth extends AbstractQuestHandler {
 

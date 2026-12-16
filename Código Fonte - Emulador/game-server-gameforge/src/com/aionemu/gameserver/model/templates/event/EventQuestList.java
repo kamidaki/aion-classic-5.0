@@ -10,7 +10,7 @@ import javax.xml.bind.annotation.XmlList;
 import javax.xml.bind.annotation.XmlType;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlType(name = "EventQuestList")
 @XmlAccessorType(XmlAccessType.FIELD)

@@ -7,6 +7,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * Opcode 0x0109 (265) - SM_TUTORIAL_GUIDE_STATE (3 bytes)
  * Official Classic 5.0: writeH(guideId) + writeC(state).
  * Controls quick guide / tutorial completion indicator in UI.
+ *
+ * @author Lost Academy Group
  */
 public class SM_TUTORIAL_GUIDE_STATE extends AionServerPacket {
 

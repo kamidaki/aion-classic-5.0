@@ -9,7 +9,7 @@ import com.aionemu.gameserver.model.templates.rift.OpenRift;
 import com.aionemu.gameserver.utils.xml.JAXBUtil;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "rift_schedule")
 @XmlAccessorType(XmlAccessType.FIELD)

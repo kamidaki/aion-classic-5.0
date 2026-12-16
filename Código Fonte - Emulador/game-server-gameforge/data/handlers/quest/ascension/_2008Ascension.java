@@ -29,7 +29,7 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 import com.aionemu.gameserver.world.WorldMapType;
 
 /**
- * @author MrPoke
+ * @author Lost Academy Group
  */
 public class _2008Ascension extends AbstractQuestHandler {
 

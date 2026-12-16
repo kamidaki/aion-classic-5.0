@@ -5,7 +5,11 @@ import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.AionServerPacket;
 import com.aionemu.gameserver.services.CombatTalentService;
 
-/** S 0x0148: current Combat Talent followed by 32 claimed-reward flags. */
+/**
+ * S 0x0148: current Combat Talent followed by 32 claimed-reward flags.
+ *
+ * @author Lost Academy Group
+ */
 public class SM_COMBAT_TALENT_REWARDS extends AionServerPacket {
 
 	private final Player player;

@@ -9,6 +9,7 @@ import ai.ActionItemNpcAI;
 
 /**
  * @Author Majka
+ * @author Lost Academy Group
  */
 @AIName("quest_use_npc")
 public class QuestUseNpcAI extends ActionItemNpcAI {

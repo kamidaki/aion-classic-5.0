@@ -14,6 +14,9 @@ import com.aionemu.commons.database.DatabaseFactory;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.player.PortalCooldown;
 
+/**
+ * @author Lost Academy Group
+ */
 public class PortalCooldownsDAO {
 
 	private static final Logger log = LoggerFactory.getLogger(PortalCooldownsDAO.class);

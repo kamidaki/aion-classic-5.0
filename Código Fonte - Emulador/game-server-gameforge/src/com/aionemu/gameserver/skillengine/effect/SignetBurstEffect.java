@@ -14,7 +14,7 @@ import com.aionemu.gameserver.skillengine.model.SignetData;
 import com.aionemu.gameserver.skillengine.model.SignetEnum;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "SignetBurstEffect")

@@ -3,7 +3,7 @@ package com.aionemu.gameserver.skillengine.effect;
 /**
  * Combinações das 3 notas de Blending da Luminess mapeadas para as habilidades finalizadoras oficiais (9000..9008).
  *
- * @author Antigravity
+ * @author Lost Academy Group
  */
 public enum BlendingCombo {
 	AAA(9000),

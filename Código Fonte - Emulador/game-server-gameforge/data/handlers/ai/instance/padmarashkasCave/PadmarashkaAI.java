@@ -20,7 +20,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.AggressiveNpcAI;
 
 /**
- * @author Ritsu, Luzien
+ * @author Lost Academy Group
  */
 @AIName("padmarashka")
 public class PadmarashkaAI extends AggressiveNpcAI implements HpPhases.PhaseHandler {

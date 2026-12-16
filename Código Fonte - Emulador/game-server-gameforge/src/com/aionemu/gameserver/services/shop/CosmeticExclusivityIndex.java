@@ -22,6 +22,8 @@ import com.aionemu.gameserver.model.templates.battle_pass.BattlePassRewardTempla
  *   <li>Month 12 (Dec) reward: blocked Dec (12), Jan (1), Feb (2); unlocked Mar (3)</li>
  * </ul>
  * Adding or moving a skin/wings item in XML automatically updates shop exclusivity with zero code edits.
+ *
+ * @author Lost Academy Group
  */
 public final class CosmeticExclusivityIndex {
 

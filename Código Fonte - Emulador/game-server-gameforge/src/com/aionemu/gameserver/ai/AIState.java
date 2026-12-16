@@ -5,7 +5,7 @@ import java.util.EnumSet;
 import com.aionemu.gameserver.ai.event.AIEventType;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public enum AIState {
 	CREATED(AIEventType.BEFORE_SPAWNED, AIEventType.SPAWNED),

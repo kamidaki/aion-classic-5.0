@@ -9,7 +9,7 @@ import com.aionemu.gameserver.skillengine.model.ChargeSkillEntry;
 import com.aionemu.gameserver.skillengine.model.SkillTemplate;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "", propOrder = { "chargeSkills" })

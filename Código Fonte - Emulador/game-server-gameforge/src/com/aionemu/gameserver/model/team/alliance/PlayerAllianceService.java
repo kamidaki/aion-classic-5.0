@@ -24,14 +24,13 @@ import com.aionemu.gameserver.model.team.league.events.LeagueLeftEvent;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_QUESTION_WINDOW;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.restrictions.PlayerRestrictions;
-import com.aionemu.gameserver.services.VortexService;
 import com.aionemu.gameserver.services.findgroup.FindGroupService;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 import com.aionemu.gameserver.utils.TimeUtil;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class PlayerAllianceService {
 
@@ -150,9 +149,6 @@ public class PlayerAllianceService {
 	public static final void removePlayer(Player player) {
 		PlayerAlliance alliance = player.getPlayerAlliance();
 		if (alliance != null) {
-			if (alliance.getTeamType().isDefence()) {
-				VortexService.getInstance().removeDefenderPlayer(player);
-			}
 			alliance.onEvent(new PlayerAllianceLeavedEvent(alliance, player));
 		}
 	}
@@ -172,8 +168,6 @@ public class PlayerAllianceService {
 			} else if (alliance.getTeamType() == TeamType.AUTO_ALLIANCE) {
 				PacketSendUtility.sendPacket(banGiver, SM_SYSTEM_MESSAGE.STR_MSG_PARTY_FORCE_NO_RIGHT_TO_DECIDE());
 			} else {
-				if (alliance.getTeamType().isDefence())
-					VortexService.getInstance().removeDefenderPlayer(bannedPlayer);
 				if (alliance.hasMember(bannedPlayer.getObjectId()))
 					alliance.onEvent(new PlayerAllianceLeavedEvent(alliance, bannedPlayer, LeaveReson.BAN, banGiver.getName()));
 				else
@@ -273,9 +267,6 @@ public class PlayerAllianceService {
 				alliance.forEachTeamMember(member -> {
 					int kickDelay = alliance.getTeamType().isAutoTeam() ? 60 : GroupConfig.ALLIANCE_REMOVE_TIME;
 					if (!member.isOnline() && TimeUtil.isExpired(member.getLastOnlineTime() + kickDelay * 1000)) {
-						if (alliance.getTeamType().isOffence()) {
-							VortexService.getInstance().removeInvaderPlayer(member.getObject());
-						}
 						alliance.onEvent(new PlayerAllianceLeavedEvent(alliance, member.getObject(), LeaveReson.LEAVE_TIMEOUT));
 					}
 				});

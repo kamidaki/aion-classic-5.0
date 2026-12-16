@@ -8,7 +8,7 @@ import com.aionemu.gameserver.model.gameobjects.Npc;
 import ai.OneDmgNoActionAI;
 
 /**
- * @author Ritsu, Estrayl
+ * @author Lost Academy Group
  */
 @AIName("balaurbarricade")
 public class BalaurBarricadeAI extends OneDmgNoActionAI implements HpPhases.PhaseHandler {

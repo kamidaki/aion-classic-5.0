@@ -4,7 +4,7 @@ import com.aionemu.gameserver.model.gameobjects.Persistable;
 import com.aionemu.gameserver.model.stats.calc.StatOwner;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class ItemStone implements StatOwner, Persistable {
 

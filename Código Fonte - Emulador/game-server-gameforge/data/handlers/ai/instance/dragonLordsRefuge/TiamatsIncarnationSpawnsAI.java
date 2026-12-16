@@ -10,7 +10,7 @@ import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 
 /**
- * @author Estrayl
+ * @author Lost Academy Group
  */
 @AIName("tiamats_incarnation_spawn")
 public class TiamatsIncarnationSpawnsAI extends NpcAI {

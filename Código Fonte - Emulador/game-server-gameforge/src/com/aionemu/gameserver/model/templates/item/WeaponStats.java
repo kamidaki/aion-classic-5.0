@@ -3,7 +3,7 @@ package com.aionemu.gameserver.model.templates.item;
 import javax.xml.bind.annotation.XmlAttribute;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class WeaponStats {
 

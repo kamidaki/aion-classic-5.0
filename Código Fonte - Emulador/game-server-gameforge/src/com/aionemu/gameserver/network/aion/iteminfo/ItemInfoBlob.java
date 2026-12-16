@@ -16,6 +16,8 @@ import com.aionemu.gameserver.network.PacketWriteHelper;
 /**
  * ItemInfoBlob - Canonico Aion Classic 5.0 (EU).
  * Alinhado com o PCAP oficial e comprovado no 7 - BACKUP EMULADOR.
+ *
+ * @author Lost Academy Group
  */
 public class ItemInfoBlob extends PacketWriteHelper {
 

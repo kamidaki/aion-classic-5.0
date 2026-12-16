@@ -7,6 +7,8 @@ import com.aionemu.gameserver.world.zone.ZoneName;
  * Class with basic method implementation for ares.<br>
  * If possible it should be subclassed. <br>
  * In other case {@link com.aionemu.gameserver.model.geometry.Area} should be implemented directly
+ *
+ * @author Lost Academy Group
  */
 public abstract class AbstractArea implements Area {
 

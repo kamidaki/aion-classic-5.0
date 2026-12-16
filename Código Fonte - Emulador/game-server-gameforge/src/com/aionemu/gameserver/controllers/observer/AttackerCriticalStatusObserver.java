@@ -3,7 +3,7 @@ package com.aionemu.gameserver.controllers.observer;
 import com.aionemu.gameserver.controllers.attack.AttackStatus;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class AttackerCriticalStatusObserver extends AttackCalcObserver {
 

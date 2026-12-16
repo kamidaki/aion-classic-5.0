@@ -47,6 +47,8 @@ import com.aionemu.gameserver.services.ranking.RankingService;
 
 /**
  * End-to-end Classic 5.0 CM/SM protocol parity, wire layout, opcode registration, and service flow tests.
+ *
+ * @author Lost Academy Group
  */
 class Classic50ProtocolParityAndFlowTest {
 

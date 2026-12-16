@@ -10,7 +10,7 @@ import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
 
 /**
- * @author Mr. Poke, Bobobear
+ * @author Lost Academy Group
  */
 public class _19070ADispatchtoVerteron extends AbstractQuestHandler {
 

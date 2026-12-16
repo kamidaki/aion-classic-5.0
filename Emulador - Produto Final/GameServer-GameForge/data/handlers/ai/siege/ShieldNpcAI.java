@@ -9,7 +9,7 @@ import com.aionemu.gameserver.services.SiegeService;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 
 /**
- * @author Source
+ * @author Lost Academy Group
  */
 @AIName("siege_shieldnpc")
 public class ShieldNpcAI extends SiegeNpcAI {

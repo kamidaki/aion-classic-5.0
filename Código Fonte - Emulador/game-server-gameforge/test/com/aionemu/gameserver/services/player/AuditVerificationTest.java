@@ -26,6 +26,8 @@ import com.aionemu.gameserver.services.shop.AionLookShopService.PurchaseOrder;
  *   <li>Daeva Pass strictly STANDARD-only protocol ({@code passType = 1})</li>
  *   <li>CM_AIONLOOK_SHOP_BUY prototype isolation (no cart accumulation across purchases)</li>
  * </ul>
+ *
+ * @author Lost Academy Group
  */
 class AuditVerificationTest {
 

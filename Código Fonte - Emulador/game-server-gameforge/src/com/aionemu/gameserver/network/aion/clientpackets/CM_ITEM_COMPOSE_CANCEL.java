@@ -10,6 +10,8 @@ import com.aionemu.gameserver.services.item.ItemComposeService;
 /**
  * Opcode wire 0x022F (nat 0x0155) - C_CANCEL_ITEM_COMPOSE (Game.dll 0x180231D5F).
  * Payload: [D recipeId] (4 bytes).
+ *
+ * @author Lost Academy Group
  */
 public class CM_ITEM_COMPOSE_CANCEL extends AionClientPacket {
 

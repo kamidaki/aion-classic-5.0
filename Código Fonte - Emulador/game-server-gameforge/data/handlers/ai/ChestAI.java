@@ -24,7 +24,7 @@ import com.aionemu.gameserver.utils.PositionUtil;
 import com.aionemu.gameserver.utils.audit.AuditLogger;
 
 /**
- * @author ATracer, xTz
+ * @author Lost Academy Group
  */
 @AIName("chest")
 public class ChestAI extends ActionItemNpcAI {

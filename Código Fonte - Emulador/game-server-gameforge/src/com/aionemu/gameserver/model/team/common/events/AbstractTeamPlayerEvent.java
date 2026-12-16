@@ -5,7 +5,7 @@ import com.aionemu.gameserver.model.team.TeamEvent;
 import com.aionemu.gameserver.model.team.TemporaryPlayerTeam;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public abstract class AbstractTeamPlayerEvent<T extends TemporaryPlayerTeam<?>> implements TeamEvent {
 

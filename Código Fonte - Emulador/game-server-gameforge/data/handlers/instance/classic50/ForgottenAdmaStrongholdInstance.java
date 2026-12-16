@@ -15,6 +15,8 @@ import com.aionemu.gameserver.world.WorldMapInstance;
  * Implements official client_instant_dungeon_idwar.xml rules:
  * 30s preparation wait, 1200s battle duration, 10000 base score (5000 late entry),
  * +15 PvP kill / -10 PvP death, PvE boss bonus points, and 5s rebirth timer.
+ *
+ * @author Lost Academy Group
  */
 @InstanceID(300730000)
 public class ForgottenAdmaStrongholdInstance extends AbstractClassic50Instance {

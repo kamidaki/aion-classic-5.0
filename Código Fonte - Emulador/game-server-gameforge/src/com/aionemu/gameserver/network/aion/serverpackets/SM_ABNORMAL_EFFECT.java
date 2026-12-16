@@ -14,7 +14,7 @@ import com.aionemu.gameserver.skillengine.model.SkillTargetSlot;
 /**
  * S_ABNORMAL_STATUS_OTHER (0x32). 5.0 oficial: cabeçalho de 20 b e 23 b por efeito, o mesmo layout de efeito do 0x31, para NPC e para jogador.
  *
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class SM_ABNORMAL_EFFECT extends AionServerPacket {
 

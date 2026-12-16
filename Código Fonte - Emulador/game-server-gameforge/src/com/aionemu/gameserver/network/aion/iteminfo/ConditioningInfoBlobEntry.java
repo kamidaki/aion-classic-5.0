@@ -5,7 +5,7 @@ import java.nio.ByteBuffer;
 import com.aionemu.gameserver.network.aion.iteminfo.ItemInfoBlob.ItemBlobType;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class ConditioningInfoBlobEntry extends ItemBlobEntry {
 

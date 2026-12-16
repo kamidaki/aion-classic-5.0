@@ -43,7 +43,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
  * <li>the stone teaches exactly its gain skills</li>
  * </ul>
  *
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class StigmaService {
 
@@ -245,20 +245,6 @@ public class StigmaService {
 				continue;
 			if (hasRequiredSkills(otherStigma, other, equippedStigmas, null) && !hasRequiredSkills(otherStigma, other, equippedStigmas, item)) {
 				PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_STIGMA_CANT_UNEQUIP_STONE_FOR_AFTERSKILL(item.getL10n(), other.getL10n()));
-				return false;
-			}
-		}
-		if (player.getEquipment().isAnyDualWeaponEquipped()) {
-			Stigma stigma = item.getItemTemplate().getStigma();
-			java.util.Set<Integer> removedDualSkills = new java.util.HashSet<>();
-			for (StigmaSkill skill : stigma.getGainSkills()) {
-				if (com.aionemu.gameserver.skillengine.effect.WeaponDualEffect.isDualWieldSkill(skill.skillId())) {
-					removedDualSkills.add(skill.skillId());
-				}
-			}
-			if (!removedDualSkills.isEmpty()
-				&& !com.aionemu.gameserver.skillengine.effect.WeaponDualEffect.hasDualWieldEffectExcluding(player, removedDualSkills)) {
-				PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_SKILL_NO_WEAPON_DUEL_SKILL());
 				return false;
 			}
 		}

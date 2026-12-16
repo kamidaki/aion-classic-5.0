@@ -23,6 +23,8 @@ import com.aionemu.gameserver.utils.stats.StatFunctions;
  * <p>
  * Só entram mobs com amostra limpa, pelos mesmos critérios do script: 8+ golpes, nenhum golpe de 1 (roteirizado), p90/p10 ≤ 1,6 e
  * golpes que cabem num ataque só com 80–120%.
+ *
+ * @author Lost Academy Group
  */
 class NpcAttackReplayTest {
 

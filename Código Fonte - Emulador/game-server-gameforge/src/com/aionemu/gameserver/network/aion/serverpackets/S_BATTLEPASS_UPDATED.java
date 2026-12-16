@@ -10,6 +10,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 /**
  * S_BATTLEPASS_UPDATED (0x0118) - Exactly 232 bytes per season (wire verified).
  * Strictly STANDARD-only pass ({@code passType = 1}) with claim flags in level order (1..100).
+ *
+ * @author Lost Academy Group
  */
 public class S_BATTLEPASS_UPDATED extends AionServerPacket {
 

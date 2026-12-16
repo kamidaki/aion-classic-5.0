@@ -33,6 +33,8 @@ import com.aionemu.gameserver.skillengine.model.SkillTemplate;
 
 /**
  * Validates full XSD compliance and Classic 5.0 Assassin & Ranger audit fixes.
+ *
+ * @author Lost Academy Group
  */
 class ScoutSkillsAuditTest {
 

@@ -10,6 +10,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * Opcode 0x00BC (188) - S_LOAD_PVP_ENV (Game.dll 0x1808BE8E0).
  * Loads dynamic PvP environment rules on map entry.
  * Wire (2 + 9*n bytes): [H count] + count * ([C ruleType (0..2)][D targetA][D targetB]).
+ *
+ * @author Lost Academy Group
  */
 public class SM_DEFAULT_EMOTION_LIST extends AionServerPacket {
 

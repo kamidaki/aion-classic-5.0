@@ -12,6 +12,8 @@ import com.aionemu.gameserver.model.team.TemporaryPlayerTeam;
 
 /**
  * List of combined creature damages, grouped by the team they belong to (if present).
+ *
+ * @author Lost Academy Group
  */
 public class TeamDamageList {
 

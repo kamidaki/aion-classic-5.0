@@ -5,7 +5,7 @@ import com.aionemu.gameserver.ai.AbstractAI;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class FreezeEventHandler {
 

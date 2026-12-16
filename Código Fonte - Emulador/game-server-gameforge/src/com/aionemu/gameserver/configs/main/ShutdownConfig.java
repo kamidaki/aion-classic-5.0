@@ -5,7 +5,7 @@ import org.quartz.CronExpression;
 import com.aionemu.commons.configuration.Property;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class ShutdownConfig {
 

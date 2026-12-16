@@ -10,7 +10,7 @@ import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 
 /**
- * @author Luzien, Estrayl
+ * @author Lost Academy Group
  */
 @AIName("gravity_tornado")
 public class GravityTornadoAI extends NpcAI {

@@ -9,7 +9,7 @@ import com.aionemu.gameserver.model.templates.mail.MailPart;
 import com.aionemu.gameserver.model.templates.mail.MailTemplate;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public final class MailFormatter {
 

@@ -9,7 +9,7 @@ import com.aionemu.gameserver.model.gameobjects.Npc;
 import ai.AggressiveNpcAI;
 
 /**
- * @author Antraxx, Neon
+ * @author Lost Academy Group
  */
 @AIName("betrayericaronix")
 public class BetrayerIcaronixAI extends AggressiveNpcAI implements HpPhases.PhaseHandler {

@@ -10,6 +10,8 @@ import com.aionemu.gameserver.services.player.StorybookService;
 /**
  * C_USER_STORY_BOOK_REGISTER_ITEM, decodificado 0xE4 (cru 0x19E): [D livro]. O servidor escolhe o que registrar entre os itens do inventário.
  * Capturas (3 de 3): livros 1, 2 e 6.
+ *
+ * @author Lost Academy Group
  */
 public class CM_STORYBOOK_REGISTER extends AionClientPacket {
 

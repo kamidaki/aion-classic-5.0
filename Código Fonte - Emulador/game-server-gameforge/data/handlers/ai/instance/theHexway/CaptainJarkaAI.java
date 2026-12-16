@@ -8,7 +8,7 @@ import com.aionemu.gameserver.world.WorldPosition;
 import ai.SummonerAI;
 
 /**
- * @author Sykra
+ * @author Lost Academy Group
  */
 @AIName("captain_jarka")
 public class CaptainJarkaAI extends SummonerAI {

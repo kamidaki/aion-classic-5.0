@@ -10,6 +10,8 @@ import com.aionemu.gameserver.services.globaltrade.GlobalTradeService;
 /**
  * C_GLOBAL_TRADE_CANCEL, decodificado 0x100 (cru 0x1F2): [Q anúncio] (2 de 2 na captura de 2026-09-21), respondido pelo
  * S_GLOBAL_TRADE_CANCEL (0x140).
+ *
+ * @author Lost Academy Group
  */
 public class CM_GLOBAL_TRADE_CANCEL extends AionClientPacket {
 

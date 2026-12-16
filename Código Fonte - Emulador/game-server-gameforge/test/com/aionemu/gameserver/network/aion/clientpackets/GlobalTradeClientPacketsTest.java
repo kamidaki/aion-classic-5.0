@@ -17,6 +17,8 @@ import com.aionemu.gameserver.network.aion.AionConnection.State;
 
 /**
  * Leitura dos pedidos do cliente capturados (Altar e busca por nome na Auction House).
+ *
+ * @author Lost Academy Group
  */
 class GlobalTradeClientPacketsTest {
 

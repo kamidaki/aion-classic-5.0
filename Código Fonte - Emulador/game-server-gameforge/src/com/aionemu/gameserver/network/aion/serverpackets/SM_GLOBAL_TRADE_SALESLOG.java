@@ -18,6 +18,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * <p>
  * Entrada de 476 bytes: [D item][Q preço][D quantidade][D 0][D minutos desde 1970 da venda][Q taxa da venda][441 bytes de detalhe][3 bytes 0].
  * O detalhe da venda capturada é lixo de memória: o item já é do comprador.
+ *
+ * @author Lost Academy Group
  */
 public class SM_GLOBAL_TRADE_SALESLOG extends AionServerPacket {
 

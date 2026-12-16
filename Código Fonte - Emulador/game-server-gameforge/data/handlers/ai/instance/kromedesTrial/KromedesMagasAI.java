@@ -13,7 +13,7 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_PLAY_MOVIE;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 
 /**
- * @author Gigi
+ * @author Lost Academy Group
  */
 @AIName("krmagas")
 public class KromedesMagasAI extends NpcAI {

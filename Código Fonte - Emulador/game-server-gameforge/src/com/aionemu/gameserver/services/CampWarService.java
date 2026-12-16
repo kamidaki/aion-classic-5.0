@@ -51,7 +51,7 @@ import com.aionemu.gameserver.world.WorldMapInstance;
  * Torre com {@code camp_reset_time} 0 nao entra no ciclo: fica protegida para sempre, como o oficial mostra para as 14
  * torres que a Gameforge deixou desligadas.
  *
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CampWarService {
 

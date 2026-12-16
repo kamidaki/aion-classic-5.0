@@ -11,7 +11,7 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * Medido na captura oficial 5.0 de 2026-09-16: ao entrar em Tiamaranta Mesa vem em dois pacotes (48 + 26 zonas, 2422 e
  * 924 bytes), sem sobra. E o estado completo de que o {@link SM_CAMP_PVP_ZONE} (0x187) e a atualizacao de uma zona so.
  *
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class SM_ZONE_STATE_LIST extends AionServerPacket {
 

@@ -6,7 +6,7 @@ import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.skillengine.SkillEngine;
 
 /**
- * @author xTz
+ * @author Lost Academy Group
  */
 @AIName("collapsed_reian_building")
 public class CollapsedReianBuildingAI extends NpcAI {

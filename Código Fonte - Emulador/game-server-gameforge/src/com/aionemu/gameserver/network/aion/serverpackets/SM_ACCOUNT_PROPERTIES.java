@@ -6,6 +6,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 
 /**
  * 5.0 Classic S_BUILDER_LEVEL (opcode 0xEE / 238)
+ *
+ * @author Lost Academy Group
  */
 public class SM_ACCOUNT_PROPERTIES extends AionServerPacket {
 

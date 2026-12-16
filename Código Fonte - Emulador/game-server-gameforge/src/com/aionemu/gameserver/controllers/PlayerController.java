@@ -69,7 +69,7 @@ import com.aionemu.gameserver.world.zone.ZoneInstance;
 import com.aionemu.gameserver.world.zone.ZoneName;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class PlayerController extends CreatureController<Player> {
 
@@ -304,8 +304,10 @@ public class PlayerController extends CreatureController<Player> {
 		}
 
 		// Release summon
-		// PvP kills for Daeva Pass are dispatched EXCLUSIVELY through PvpService.java (never from generic death hooks)
 		com.aionemu.gameserver.services.player.BattlePassService.getInstance().onPlayerDeath(player);
+		if (master instanceof Player killer && !killer.equals(player)) {
+			com.aionemu.gameserver.services.player.BattlePassService.getInstance().onKillPlayer(killer, player);
+		}
 		Summon summon = player.getSummon();
 		if (summon != null)
 			SummonsService.release(summon, UnsummonType.MASTER_DEATH);
@@ -619,8 +621,6 @@ public class PlayerController extends CreatureController<Player> {
 		player.getNpcFactions().onLevelUp();
 		QuestEngine.getInstance().onLevelChanged(player);
 		updateNearbyQuests();
-		if (HTMLConfig.ENABLE_GUIDES && player.isSpawned())
-			HTMLService.sendGuideHtml(player, minNewLevel, newLevel);
 		SkillLearnService.learnNewSkills(player, minNewLevel, newLevel);
 		com.aionemu.gameserver.services.player.MorosService.onLevelUp(player);
 	}

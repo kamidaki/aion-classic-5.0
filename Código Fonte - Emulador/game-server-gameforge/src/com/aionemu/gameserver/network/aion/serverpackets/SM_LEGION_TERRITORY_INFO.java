@@ -10,6 +10,8 @@ import com.aionemu.gameserver.services.LegionBuffService.BuffNode;
 /**
  * Opcode 0x015E (350) - S_GUILD_OPENED_BUFF_TREE_INFO (legacy name SM_LEGION_TERRITORY_INFO).
  * Game.dll 0x1808B52A0 / helper 0x1808D9040: [D activeTreeId][H count] + count * ([D treeId][D buffId][D state][D param]).
+ *
+ * @author Lost Academy Group
  */
 public class SM_LEGION_TERRITORY_INFO extends AionServerPacket {
 

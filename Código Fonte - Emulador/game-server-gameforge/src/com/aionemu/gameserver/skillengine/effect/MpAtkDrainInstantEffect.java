@@ -14,6 +14,8 @@ import com.aionemu.gameserver.skillengine.model.EffectReserved.ResourceType;
 
 /**
  * Classic 5.0 {@code MPATKDrain_Instant}: reduces target MP and optionally restores a percentage of drained MP to the caster.
+ *
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "MpAtkDrainInstantEffect")

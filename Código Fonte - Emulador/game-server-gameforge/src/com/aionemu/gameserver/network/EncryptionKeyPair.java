@@ -3,7 +3,7 @@ package com.aionemu.gameserver.network;
 import java.nio.ByteBuffer;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class EncryptionKeyPair {
 

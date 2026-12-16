@@ -7,7 +7,7 @@ import com.aionemu.gameserver.geoEngine.collision.UnsupportedCollisionException;
 import com.aionemu.gameserver.geoEngine.utils.TempVars;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public final class Ray implements Cloneable, Collidable {
 

@@ -15,7 +15,7 @@ import com.aionemu.gameserver.skillengine.model.TransformType;
  * do NPC. As de tipo PC (candies, deuses, apostolos) mantem a do personagem: no candy de panda marinho (captura outros2 de 2026-09-22) o
  * oficial reenviou o S_CHANGE_FLAG de 40 NPCs e cada um ficou com o tipo que tinha no S_PUT_NPC.
  *
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "PolymorphEffect")

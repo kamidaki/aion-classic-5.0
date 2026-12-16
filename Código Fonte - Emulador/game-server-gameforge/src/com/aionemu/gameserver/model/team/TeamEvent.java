@@ -1,7 +1,7 @@
 package com.aionemu.gameserver.model.team;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public interface TeamEvent {
 

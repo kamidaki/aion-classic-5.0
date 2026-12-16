@@ -11,6 +11,8 @@ import org.slf4j.LoggerFactory;
  * Pacote C_Opcode 0x0005 (Fio 0x00FF) - 7 bytes.
  * Confirmacao/Acao enviada pelo cliente durante dialogos de fusao de armas.
  * Payload oficial medido: 08 00 00 00 00 00 00 (action=8, param=0, sub=0).
+ *
+ * @author Lost Academy Group
  */
 public class CM_FUSION_DIALOG_ACK extends AionClientPacket {
 

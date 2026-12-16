@@ -19,7 +19,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.AggressiveNpcAI;
 
 /**
- * @author xTz
+ * @author Lost Academy Group
  */
 @AIName("alarm")
 public class AlarmAI extends AggressiveNpcAI {

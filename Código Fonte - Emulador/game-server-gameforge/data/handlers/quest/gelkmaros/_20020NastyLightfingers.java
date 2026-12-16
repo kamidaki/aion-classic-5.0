@@ -14,7 +14,7 @@ import com.aionemu.gameserver.services.QuestService;
  * Title: Nasty Lightfingers
  * Zone: Gelkmaros
  * 
- * @author Aion Classic 5.0 Parser Pipeline
+ * @author Lost Academy Group
  */
 public class _20020NastyLightfingers extends AbstractQuestHandler {
 

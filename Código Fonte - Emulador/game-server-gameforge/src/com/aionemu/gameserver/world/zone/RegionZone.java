@@ -5,7 +5,7 @@ import com.aionemu.gameserver.model.geometry.AbstractArea;
 import com.aionemu.gameserver.model.geometry.RectangleArea;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class RegionZone extends RectangleArea {
 

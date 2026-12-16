@@ -13,6 +13,8 @@ import com.aionemu.gameserver.services.LegionBuffService.BuyRequest;
 /**
  * Opcode wire 0x019C (nat 0x010E) - C_GUILD_USER_BUY_BUFF (Game.dll 0x180897F20).
  * Payload: [H count] + count * ([D treeId][D buffId][D level][D param]).
+ *
+ * @author Lost Academy Group
  */
 public class CM_LEGION_BUY_BUFF extends AionClientPacket {
 

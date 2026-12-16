@@ -17,6 +17,8 @@ import javax.xml.bind.annotation.XmlType;
 
 /**
  * Canonical Classic 5.0 ranking badges imported from world/client_ranking_badge.xml (ranking/ranking_badges.xml).
+ *
+ * @author Lost Academy Group
  */
 @XmlRootElement(name = "ranking_badges")
 @XmlAccessorType(XmlAccessType.FIELD)

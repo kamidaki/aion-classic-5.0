@@ -6,6 +6,8 @@ import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
  * Arena of Fate (IDEvent_damage_01) - Classic 5.0 solo damage trial.
+ *
+ * @author Lost Academy Group
  */
 @InstanceID(330040000)
 public class ArenaOfFateInstance extends AbstractClassic50Instance {

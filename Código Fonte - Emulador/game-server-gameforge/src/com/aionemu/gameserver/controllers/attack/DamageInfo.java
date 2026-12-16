@@ -2,6 +2,9 @@ package com.aionemu.gameserver.controllers.attack;
 
 import com.aionemu.gameserver.model.gameobjects.AionObject;
 
+/**
+ * @author Lost Academy Group
+ */
 public class DamageInfo<T extends AionObject> {
 
 	private final T attacker;

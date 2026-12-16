@@ -14,7 +14,7 @@ import ai.AggressiveNoLootNpcAI;
 
 /**
  *
- * @author Estrayl
+ * @author Lost Academy Group
  */
 @AIName("drakenspire_dragon_beritra")
 public class DragonBeritraAI extends AggressiveNoLootNpcAI {

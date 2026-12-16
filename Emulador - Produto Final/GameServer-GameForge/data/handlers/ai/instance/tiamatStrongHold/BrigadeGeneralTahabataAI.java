@@ -20,7 +20,7 @@ import com.aionemu.gameserver.world.World;
 import ai.AggressiveNpcAI;
 
 /**
- * @author Cheatkiller, Luzien
+ * @author Lost Academy Group
  */
 @AIName("brigadegeneraltahabata")
 public class BrigadeGeneralTahabataAI extends AggressiveNpcAI implements HpPhases.PhaseHandler {

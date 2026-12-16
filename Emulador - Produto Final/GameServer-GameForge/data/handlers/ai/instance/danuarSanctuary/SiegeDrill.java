@@ -22,7 +22,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 
 /**
- * @author xTz
+ * @author Lost Academy Group
  */
 @AIName("siege_drill")
 public class SiegeDrill extends NpcAI {

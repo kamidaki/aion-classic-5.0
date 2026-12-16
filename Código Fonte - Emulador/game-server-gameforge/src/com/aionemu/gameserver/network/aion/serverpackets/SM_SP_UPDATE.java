@@ -5,6 +5,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 
 /**
  * SP (energia do Revenant) do próprio jogador. 5.0 oficial: 0x14B, 2 b, sai no tick de ~1 s seguinte à mudança e só quando o valor muda.
+ *
+ * @author Lost Academy Group
  */
 public class SM_SP_UPDATE extends AionServerPacket {
 

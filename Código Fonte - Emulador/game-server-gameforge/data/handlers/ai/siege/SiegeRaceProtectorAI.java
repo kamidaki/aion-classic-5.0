@@ -5,7 +5,7 @@ import com.aionemu.gameserver.ai.poll.AIQuestion;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 
 /**
- * @author Source
+ * @author Lost Academy Group
  */
 @AIName("siege_raceprotector")
 public class SiegeRaceProtectorAI extends SiegeNpcAI {

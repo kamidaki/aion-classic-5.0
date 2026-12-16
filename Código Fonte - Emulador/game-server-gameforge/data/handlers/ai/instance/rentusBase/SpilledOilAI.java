@@ -9,7 +9,7 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 import ai.GeneralNpcAI;
 
 /**
- * @author xTz
+ * @author Lost Academy Group
  */
 @AIName("spilled_oil")
 public class SpilledOilAI extends GeneralNpcAI {

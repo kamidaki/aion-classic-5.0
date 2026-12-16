@@ -15,7 +15,7 @@ import com.aionemu.gameserver.questEngine.model.QuestStatus;
  * Adhati (214823), Captain Mituna (216850). Talk with Lavirintos. Fill yourself with Divine Power and take Divine Hoat Stone (186000082) to High
  * Priest Jucleas (203752) for the final blessing ritual. Talk with Lavirintos.
  * 
- * @author vlog, bobobear
+ * @author Lost Academy Group
  */
 public class _3940Loyalty extends AbstractQuestHandler {
 

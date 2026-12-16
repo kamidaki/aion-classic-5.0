@@ -9,7 +9,7 @@ import com.aionemu.gameserver.model.gameobjects.player.Player;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class PvpInstancePlayerReward extends InstancePlayerReward {
 

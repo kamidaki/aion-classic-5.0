@@ -12,7 +12,7 @@ import com.aionemu.gameserver.model.templates.zone.ZoneTemplate;
 import com.aionemu.gameserver.world.zone.ZoneInstance;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public abstract class QuestZoneHandler extends GeneralZoneHandler {
 

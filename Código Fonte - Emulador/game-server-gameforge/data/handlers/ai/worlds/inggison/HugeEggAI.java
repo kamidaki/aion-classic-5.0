@@ -10,7 +10,7 @@ import com.aionemu.gameserver.skillengine.model.Effect;
 import ai.GeneralNpcAI;
 
 /**
- * @author Cheatkiller
+ * @author Lost Academy Group
  */
 @AIName("hugeegg")
 public class HugeEggAI extends GeneralNpcAI {

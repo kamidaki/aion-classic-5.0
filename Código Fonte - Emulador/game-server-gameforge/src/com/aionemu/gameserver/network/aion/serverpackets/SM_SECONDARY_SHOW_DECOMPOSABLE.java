@@ -8,7 +8,7 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  * Subida 1-60 oficial: {@link #OK} com o objeto da caixa depois de entregar o item; {@link #CANCELED} com objeto 0 quando o jogador fecha a
  * janela (o cliente manda C_USE_ITEM com objeto 0) ou interrompe a barra de uso.
  *
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class SM_SECONDARY_SHOW_DECOMPOSABLE extends AionServerPacket {
 

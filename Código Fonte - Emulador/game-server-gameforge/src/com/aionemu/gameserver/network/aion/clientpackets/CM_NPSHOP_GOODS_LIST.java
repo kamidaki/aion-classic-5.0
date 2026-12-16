@@ -10,6 +10,8 @@ import com.aionemu.gameserver.services.mail.BlackCloudMailService;
 /**
  * [C_SA_GOODSLIST] (0x9D, sem corpo): o cliente abre a aba "Black Cloud" da janela do carteiro. Na captura vem logo depois do C_MAIL_LIST
  * (0x8D) e recebe o S_RESPONSE_NPSHOP_GOODS_LIST (0x10C).
+ *
+ * @author Lost Academy Group
  */
 public class CM_NPSHOP_GOODS_LIST extends AionClientPacket {
 

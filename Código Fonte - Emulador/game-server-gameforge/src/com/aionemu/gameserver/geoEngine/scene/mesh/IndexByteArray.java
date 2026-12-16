@@ -4,6 +4,9 @@ import java.nio.ByteBuffer;
 
 import com.aionemu.gameserver.geoEngine.utils.TempVars;
 
+/**
+ * @author Lost Academy Group
+ */
 public record IndexByteArray(byte[] buf) implements IndexArray {
 
 	public IndexByteArray(ByteBuffer buf) {

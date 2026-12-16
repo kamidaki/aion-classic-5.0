@@ -6,6 +6,8 @@ import javax.xml.bind.annotation.XmlAttribute;
 
 /**
  * Removal rule of a socketed manastone or godstone, generated from client_option_clear.xml of the Classic 5.0 client.
+ *
+ * @author Lost Academy Group
  */
 @XmlAccessorType(XmlAccessType.NONE)
 public class OptionClearTemplate {
