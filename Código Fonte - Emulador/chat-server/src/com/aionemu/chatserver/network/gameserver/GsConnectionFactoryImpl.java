@@ -8,7 +8,7 @@ import com.aionemu.commons.network.ConnectionFactory;
 import com.aionemu.commons.network.Dispatcher;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class GsConnectionFactoryImpl implements ConnectionFactory {
 

@@ -8,7 +8,7 @@ import com.aionemu.chatserver.model.message.Message;
 import com.aionemu.chatserver.network.aion.serverpackets.SM_CHANNEL_MESSAGE;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class BroadcastService {
 

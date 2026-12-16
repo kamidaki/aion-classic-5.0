@@ -7,7 +7,7 @@ import org.slf4j.LoggerFactory;
 import com.aionemu.chatserver.network.netty.handler.ClientChannelHandler.ClientChannelHandlerState;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public abstract class AbstractPacketHandler {
 

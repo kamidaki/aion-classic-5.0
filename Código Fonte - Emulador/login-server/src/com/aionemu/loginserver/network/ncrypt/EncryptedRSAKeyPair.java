@@ -5,7 +5,7 @@ import java.security.KeyPair;
 import java.security.interfaces.RSAPublicKey;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class EncryptedRSAKeyPair {
 

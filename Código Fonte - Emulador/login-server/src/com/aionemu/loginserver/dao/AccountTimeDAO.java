@@ -11,7 +11,7 @@ import com.aionemu.commons.database.DatabaseFactory;
 import com.aionemu.loginserver.model.AccountTime;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class AccountTimeDAO {
 

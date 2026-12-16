@@ -8,7 +8,7 @@ import com.aionemu.commons.database.DB;
 import com.aionemu.loginserver.model.BannedIP;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class BannedIpDAO {
 

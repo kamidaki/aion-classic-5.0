@@ -10,7 +10,7 @@ import com.aionemu.loginserver.network.aion.LoginConnection;
 import com.aionemu.loginserver.network.aion.serverpackets.SM_LOGIN_FAIL;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CM_SERVER_LIST extends AionClientPacket {
 

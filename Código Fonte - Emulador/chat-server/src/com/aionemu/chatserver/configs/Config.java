@@ -25,7 +25,7 @@ import com.aionemu.commons.utils.PropertiesUtils;
 import ch.qos.logback.classic.ClassicConstants;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class Config {
 

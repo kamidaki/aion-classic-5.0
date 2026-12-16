@@ -9,7 +9,7 @@ import com.aionemu.loginserver.network.gameserver.serverpackets.SM_MACBAN_LIST;
 import com.aionemu.loginserver.network.gameserver.serverpackets.SM_REQUEST_KICK_ACCOUNT;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CM_ACCOUNT_LIST extends GsClientPacket {
 

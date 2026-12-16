@@ -6,7 +6,7 @@ import com.aionemu.chatserver.common.netty.BaseServerPacket;
 import com.aionemu.chatserver.network.netty.handler.ClientChannelHandler;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public abstract class AbstractServerPacket extends BaseServerPacket {
 

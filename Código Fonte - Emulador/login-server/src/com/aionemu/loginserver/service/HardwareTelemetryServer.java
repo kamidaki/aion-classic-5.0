@@ -25,6 +25,8 @@ import com.sun.net.httpserver.HttpServer;
  * immediately before a client opens port 2106:
  * {@code machine_id} (SHA-256 composite), {@code mac}, {@code hdd_serial},
  * {@code machine_guid}, {@code smbios_uuid}, {@code cpu_sig}, {@code product_id}.
+ *
+ * @author Lost Academy Group
  */
 public final class HardwareTelemetryServer {
 

@@ -8,7 +8,11 @@ import org.slf4j.Logger;
 
 import com.aionemu.chatserver.configs.network.NetworkConfig;
 
-/** Aggregates repeated security events by category and remote IP to prevent log amplification. */
+/**
+ * Aggregates repeated security events by category and remote IP to prevent log amplification.
+ *
+ * @author Lost Academy Group
+ */
 public final class SecurityEventLogger {
 
 	private static final Map<String, EventWindow> WINDOWS = new ConcurrentHashMap<>();

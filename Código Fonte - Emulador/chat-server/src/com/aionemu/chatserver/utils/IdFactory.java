@@ -3,7 +3,7 @@ package com.aionemu.chatserver.utils;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class IdFactory {
 

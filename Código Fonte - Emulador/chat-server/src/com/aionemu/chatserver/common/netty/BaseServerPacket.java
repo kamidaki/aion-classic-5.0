@@ -3,7 +3,7 @@ package com.aionemu.chatserver.common.netty;
 import io.netty.buffer.ByteBuf;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public abstract class BaseServerPacket extends AbstractPacket {
 

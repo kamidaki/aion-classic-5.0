@@ -18,6 +18,8 @@ import com.aionemu.commons.network.GeoIPFilterService;
 
 /**
  * Performs GeoIP, connection, and packet-rate checks before events enter the worker executor.
+ *
+ * @author Lost Academy Group
  */
 public final class ClientAdmissionHandler extends ChannelInboundHandlerAdapter {
 

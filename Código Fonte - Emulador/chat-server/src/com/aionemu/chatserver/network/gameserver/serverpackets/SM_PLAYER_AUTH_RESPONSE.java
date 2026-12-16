@@ -5,7 +5,7 @@ import com.aionemu.chatserver.network.gameserver.GsConnection;
 import com.aionemu.chatserver.network.gameserver.GsServerPacket;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class SM_PLAYER_AUTH_RESPONSE extends GsServerPacket {
 

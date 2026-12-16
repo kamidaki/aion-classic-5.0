@@ -12,7 +12,7 @@ import com.aionemu.chatserver.model.ChatClient;
 import com.aionemu.chatserver.model.Race;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class ChatChannels {
 
@@ -52,7 +52,7 @@ public class ChatChannels {
 	 */
 	public static Channel getOrCreate(ChatClient client, String identifier) {
 		if (LoggingConfig.LOG_CHANNEL_REQUEST)
-			log.debug("{} requested channel: {}", client, identifier);
+			log.info("{} requested channel: {}", client, identifier);
 
 		String[] parts = identifier.split("\u0001"); // { @, trade_Housing_barrack, 1.0.AION.KOR }
 		if (parts.length != 3)

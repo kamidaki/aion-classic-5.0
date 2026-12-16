@@ -4,7 +4,7 @@ import com.aionemu.loginserver.network.gameserver.GsClientPacket;
 import com.aionemu.loginserver.service.PlayerTransferService;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CM_PTRANSFER_CONTROL extends GsClientPacket {
 

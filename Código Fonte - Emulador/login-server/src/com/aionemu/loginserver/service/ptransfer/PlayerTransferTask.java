@@ -1,7 +1,7 @@
 package com.aionemu.loginserver.service.ptransfer;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class PlayerTransferTask {
 

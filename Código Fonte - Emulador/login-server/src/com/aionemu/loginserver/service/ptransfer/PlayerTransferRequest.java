@@ -3,7 +3,7 @@ package com.aionemu.loginserver.service.ptransfer;
 import com.aionemu.loginserver.model.Account;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class PlayerTransferRequest {
 

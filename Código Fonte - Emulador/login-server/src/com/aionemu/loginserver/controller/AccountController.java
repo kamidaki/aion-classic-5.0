@@ -28,7 +28,7 @@ import com.aionemu.loginserver.utils.AccountUtils;
 import com.aionemu.loginserver.utils.ExternalAuth;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class AccountController {
 

@@ -7,7 +7,7 @@ import com.aionemu.chatserver.network.aion.AbstractServerPacket;
 import com.aionemu.chatserver.network.netty.handler.ClientChannelHandler;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class SM_CHANNEL_RESPONSE extends AbstractServerPacket {
 

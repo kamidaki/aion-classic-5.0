@@ -15,7 +15,7 @@ import com.aionemu.chatserver.network.aion.AbstractServerPacket;
 import com.aionemu.chatserver.network.aion.ClientPacketHandler;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class ClientChannelHandler extends AbstractChannelHandler {
 
@@ -34,7 +34,7 @@ public class ClientChannelHandler extends AbstractChannelHandler {
 		state = ClientChannelHandlerState.CONNECTED;
 		inetAddress = ((InetSocketAddress) ctx.channel().remoteAddress()).getAddress();
 		associatedChannel = ctx.channel();
-		log.debug("Channel connected IP: {}", inetAddress.getHostAddress());
+		log.info("Channel connected Ip: {}", inetAddress.getHostAddress());
 	}
 
 	@Override

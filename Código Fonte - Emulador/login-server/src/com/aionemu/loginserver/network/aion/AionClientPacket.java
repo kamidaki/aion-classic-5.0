@@ -9,7 +9,7 @@ import com.aionemu.commons.network.packet.BaseClientPacket;
 import com.aionemu.loginserver.model.Account;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public abstract class AionClientPacket extends BaseClientPacket<LoginConnection> {
 

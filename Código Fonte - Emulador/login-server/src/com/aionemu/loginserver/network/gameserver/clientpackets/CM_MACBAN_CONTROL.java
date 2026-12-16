@@ -4,7 +4,7 @@ import com.aionemu.loginserver.controller.BannedMacManager;
 import com.aionemu.loginserver.network.gameserver.GsClientPacket;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CM_MACBAN_CONTROL extends GsClientPacket {
 

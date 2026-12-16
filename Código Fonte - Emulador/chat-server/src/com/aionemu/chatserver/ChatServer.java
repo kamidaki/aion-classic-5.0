@@ -17,7 +17,7 @@ import com.aionemu.commons.utils.info.VersionInfo;
 import ch.qos.logback.classic.LoggerContext;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 class ChatServer {
 

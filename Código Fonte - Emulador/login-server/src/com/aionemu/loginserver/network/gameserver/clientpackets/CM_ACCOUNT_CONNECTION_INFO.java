@@ -9,7 +9,7 @@ import com.aionemu.loginserver.dao.AccountsLogDAO;
 import com.aionemu.loginserver.network.gameserver.GsClientPacket;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CM_ACCOUNT_CONNECTION_INFO extends GsClientPacket {
 

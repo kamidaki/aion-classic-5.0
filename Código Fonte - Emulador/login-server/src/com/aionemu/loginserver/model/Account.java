@@ -3,7 +3,7 @@ package com.aionemu.loginserver.model;
 import java.sql.Timestamp;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class Account {
 

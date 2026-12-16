@@ -11,6 +11,8 @@ import com.aionemu.loginserver.service.HardwareTelemetryServer.ClientFingerprint
 /**
  * Enforces the daily auto-create account limit (default: max 3 accounts per 24 hours)
  * across IP, MAC, HDD serial, SHA-256 Machine ID, Windows MachineGuid, and SMBIOS UUID.
+ *
+ * @author Lost Academy Group
  */
 public final class AccountCreationGuard {
 

@@ -6,6 +6,9 @@ import org.slf4j.LoggerFactory;
 
 import com.aionemu.commons.utils.NetworkUtils;
 
+/**
+ * @author Lost Academy Group
+ */
 public abstract class BaseClientPacket extends AbstractPacket {
 
 	private static final Logger log = LoggerFactory.getLogger(BaseClientPacket.class);

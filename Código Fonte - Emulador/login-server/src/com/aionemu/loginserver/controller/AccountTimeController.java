@@ -7,7 +7,7 @@ import com.aionemu.loginserver.model.Account;
 import com.aionemu.loginserver.model.AccountTime;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class AccountTimeController {
 

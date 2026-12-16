@@ -14,7 +14,7 @@ import com.aionemu.chatserver.network.gameserver.clientpackets.CM_PLAYER_GAG;
 import com.aionemu.chatserver.network.gameserver.clientpackets.CM_PLAYER_LOGOUT;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class GsPacketHandlerFactory {
 

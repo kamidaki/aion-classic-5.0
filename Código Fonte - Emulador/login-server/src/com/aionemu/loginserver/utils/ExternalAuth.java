@@ -13,7 +13,7 @@ import com.aionemu.loginserver.configs.Config;
 import com.alibaba.fastjson2.JSON;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class ExternalAuth {
 

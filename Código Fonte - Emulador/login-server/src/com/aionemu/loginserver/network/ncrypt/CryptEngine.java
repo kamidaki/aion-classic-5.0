@@ -3,7 +3,7 @@ package com.aionemu.loginserver.network.ncrypt;
 import com.aionemu.commons.utils.Rnd;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CryptEngine {
 

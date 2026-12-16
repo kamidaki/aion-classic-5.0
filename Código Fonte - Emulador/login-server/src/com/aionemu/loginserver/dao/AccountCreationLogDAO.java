@@ -18,6 +18,8 @@ import com.aionemu.loginserver.service.HardwareTelemetryServer.ClientFingerprint
  * Persists every auto-created account together with all collected client trackers
  * (IP, MAC, HDD serial, composite SHA-256 Machine ID, Registry MachineGuid, SMBIOS UUID,
  * CPU signature, Windows ProductId) to enforce the 3-accounts-per-24h anti-abuse limit.
+ *
+ * @author Lost Academy Group
  */
 public final class AccountCreationLogDAO {
 

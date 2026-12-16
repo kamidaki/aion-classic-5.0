@@ -7,7 +7,7 @@ import com.aionemu.chatserver.network.gameserver.GsConnection;
 import com.aionemu.chatserver.service.ChatService;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CM_PLAYER_LOGOUT extends GsClientPacket {
 

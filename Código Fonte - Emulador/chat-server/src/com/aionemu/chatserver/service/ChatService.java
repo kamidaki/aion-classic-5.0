@@ -21,7 +21,7 @@ import com.aionemu.chatserver.network.netty.handler.ClientChannelHandler.ClientC
 import com.aionemu.commons.utils.Rnd;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class ChatService {
 
@@ -62,7 +62,7 @@ public class ChatService {
 		byte[] token = generateToken(accountToken);
 		ChatClient chatClient = new ChatClient(gameServerId, playerId, token, accName, nick, race, accessLevel);
 		players.put(key, chatClient);
-		log.debug("Registered chat player {} (id={}, GS #{})", nick, playerId, gameServerId);
+		log.info("Registered chat player {} (id={}, GS #{})", nick, playerId, gameServerId);
 		return chatClient;
 	}
 
@@ -114,7 +114,7 @@ public class ChatService {
 			channelHandler.setState(ClientChannelHandlerState.AUTHED);
 			channelHandler.setChatClient(chatClient);
 			BroadcastService.getInstance().addClient(chatClient);
-			log.debug("Client connected and authenticated to ChatServer: {} on GS #{}", name, chatClient.getGameServerId());
+			log.info("Client connected and authenticated to ChatServer: {} on GS #{}", name, chatClient.getGameServerId());
 		}
 	}
 
@@ -145,7 +145,7 @@ public class ChatService {
 		}
 		if (chatClient != null) {
 			BroadcastService.getInstance().removeClient(chatClient);
-			log.debug("Player[id={}, gs={}] logged out", playerId, chatClient.getGameServerId());
+			log.info("Player[id={}, gs={}] logged out", playerId, chatClient.getGameServerId());
 			if (chatClient.getChannelHandler() != null)
 				chatClient.getChannelHandler().close();
 			else

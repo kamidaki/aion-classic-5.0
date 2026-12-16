@@ -1,7 +1,7 @@
 package com.aionemu.chatserver.network.gameserver;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public enum GsAuthResponse {
 

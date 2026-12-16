@@ -13,7 +13,7 @@ import org.slf4j.LoggerFactory;
 import com.aionemu.chatserver.common.netty.BaseServerPacket;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public abstract class AbstractChannelHandler extends ChannelInboundHandlerAdapter {
 
@@ -24,7 +24,7 @@ public abstract class AbstractChannelHandler extends ChannelInboundHandlerAdapte
 
 	@Override
 	public void channelInactive(ChannelHandlerContext ctx) throws Exception {
-		log.debug("Channel disconnected IP: {}", inetAddress != null ? inetAddress.getHostAddress() : "UNKNOWN");
+		log.info("Channel disconnected IP: {}", inetAddress != null ? inetAddress.getHostAddress() : "UNKNOWN");
 		super.channelInactive(ctx);
 	}
 

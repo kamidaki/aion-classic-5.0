@@ -2,6 +2,9 @@ package com.aionemu.chatserver.configs.main;
 
 import com.aionemu.commons.configuration.Property;
 
+/**
+ * @author Lost Academy Group
+ */
 public class LoggingConfig {
 
 	/**

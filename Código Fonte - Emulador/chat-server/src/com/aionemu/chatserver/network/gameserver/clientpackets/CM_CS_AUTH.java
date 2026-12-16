@@ -13,7 +13,7 @@ import com.aionemu.chatserver.network.gameserver.serverpackets.SM_GS_AUTH_RESPON
 import com.aionemu.chatserver.service.GameServerService;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class CM_CS_AUTH extends GsClientPacket {
 

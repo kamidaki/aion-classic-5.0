@@ -4,7 +4,7 @@ import java.nio.ByteOrder;
 import io.netty.handler.codec.LengthFieldBasedFrameDecoder;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class PacketFrameDecoder extends LengthFieldBasedFrameDecoder {
 

@@ -5,6 +5,9 @@ import javax.crypto.SecretKey;
 import com.aionemu.loginserver.network.aion.AionServerPacket;
 import com.aionemu.loginserver.network.aion.LoginConnection;
 
+/**
+ * @author Lost Academy Group
+ */
 public final class SM_INIT extends AionServerPacket {
 
 	/**

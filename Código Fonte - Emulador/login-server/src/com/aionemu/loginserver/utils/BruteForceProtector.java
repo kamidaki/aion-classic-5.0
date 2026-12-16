@@ -6,7 +6,7 @@ import java.util.Map;
 import com.aionemu.loginserver.configs.Config;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class BruteForceProtector {
 

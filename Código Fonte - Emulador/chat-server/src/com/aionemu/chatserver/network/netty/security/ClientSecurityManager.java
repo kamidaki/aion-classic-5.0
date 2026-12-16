@@ -9,6 +9,8 @@ import com.aionemu.chatserver.configs.network.NetworkConfig;
 
 /**
  * Tracks per-IP connection rates, active connections, packet rates, and auth attempts.
+ *
+ * @author Lost Academy Group
  */
 public final class ClientSecurityManager {
 

@@ -7,7 +7,7 @@ import com.aionemu.commons.database.DB;
 import com.aionemu.loginserver.GameServerInfo;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class GameServersDAO {
 

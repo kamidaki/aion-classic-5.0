@@ -1,7 +1,7 @@
 package com.aionemu.loginserver.model;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class ReconnectingAccount {
 

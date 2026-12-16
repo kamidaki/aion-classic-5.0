@@ -1,7 +1,7 @@
 package com.aionemu.chatserver.model;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public enum Race {
 

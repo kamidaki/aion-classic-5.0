@@ -9,7 +9,7 @@ import com.aionemu.chatserver.model.ChannelType;
 import com.aionemu.chatserver.model.Race;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class JobChannel extends RaceChannel {
 

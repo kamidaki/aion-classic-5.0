@@ -3,6 +3,9 @@ package com.aionemu.loginserver.network.gameserver.clientpackets;
 import com.aionemu.loginserver.dao.AccountDAO;
 import com.aionemu.loginserver.network.gameserver.GsClientPacket;
 
+/**
+ * @author Lost Academy Group
+ */
 public class CM_CHANGE_ALLOWED_HDD_SERIAL extends GsClientPacket {
 
 	private int accountId;

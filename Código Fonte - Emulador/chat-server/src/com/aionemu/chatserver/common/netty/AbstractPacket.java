@@ -1,7 +1,7 @@
 package com.aionemu.chatserver.common.netty;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public abstract class AbstractPacket {
 

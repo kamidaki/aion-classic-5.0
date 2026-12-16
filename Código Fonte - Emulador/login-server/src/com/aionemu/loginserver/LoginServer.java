@@ -18,7 +18,7 @@ import com.aionemu.loginserver.service.PlayerTransferService;
 import ch.qos.logback.classic.LoggerContext;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 class LoginServer {
 

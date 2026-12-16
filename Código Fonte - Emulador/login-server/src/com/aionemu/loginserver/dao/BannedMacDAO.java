@@ -14,7 +14,7 @@ import com.aionemu.commons.database.DatabaseFactory;
 import com.aionemu.loginserver.model.base.BannedMacEntry;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class BannedMacDAO {
 

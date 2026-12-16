@@ -5,7 +5,7 @@ import com.aionemu.chatserver.model.Race;
 import com.aionemu.chatserver.utils.IdFactory;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public abstract class Channel {
 

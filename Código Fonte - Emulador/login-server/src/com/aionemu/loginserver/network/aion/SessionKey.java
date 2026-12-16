@@ -4,7 +4,7 @@ import com.aionemu.commons.utils.Rnd;
 import com.aionemu.loginserver.model.Account;
 
 /**
- * @author Lost Academy Team & Durak
+ * @author Lost Academy Group
  */
 public class SessionKey {
 
