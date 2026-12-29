@@ -43,9 +43,8 @@ class SkillStaticDataAuditTest {
 	private static final Path NPC_SKILLS = Path.of("data", "static_data", "npc_skills", "npc_skills.xml");
 	private static final Path PRODUCT_SKILLS = Path.of("..", "..", "Emulador Compilado - Compiled Emulator (For Use)", "GameServer-GameForge", "data", "static_data", "skills",
 		"skill_templates.xml");
-	private static final Path CLIENT_DATA = resolveClientData();
-	private static final Path CLIENT_SKILLS = CLIENT_DATA.resolve(Path.of("data", "skills", "client_skills.xml"));
-	private static final Path CLIENT_MESSAGES = CLIENT_DATA.resolve(Path.of("data", "Strings", "client_strings_msg.xml"));
+	private static final Path CLIENT_SKILLS = configuredClientSkills();
+	private static final Path CLIENT_MESSAGES = configuredClientMessages();
 	private static final Path SYSTEM_MESSAGES = Path.of("src", "com", "aionemu", "gameserver", "network", "aion", "serverpackets",
 		"SM_SYSTEM_MESSAGE.java");
 	private static final Path SKILL_ENGINE_SOURCE = Path.of("src", "com", "aionemu", "gameserver", "skillengine");
@@ -53,6 +52,7 @@ class SkillStaticDataAuditTest {
 	private static final Set<Integer> KNOWN_OFFICIAL_MISSING = Set.of(50068);
 	private static final Set<Integer> KNOWN_SERVER_ONLY = Set.of(418, 459, 460, 854, 993, 1120, 1129, 1264, 1266, 1514, 2075, 2381, 2382,
 		2383, 2384, 2385, 2386, 2387, 2388, 8397, 21922, 21923, 21924, 21925, 21926, 21927);
+	private static final Set<Integer> KNOWN_BARD_SERVER_ONLY = knownBardServerOnlyIds();
 	private static final Set<String> SUPPORTED_TARGET_TYPES = Set.of("ONLYONE", "PARTY", "AREA", "PARTY_WITHPET", "POINT");
 
 	@Test
@@ -67,9 +67,25 @@ class SkillStaticDataAuditTest {
 		serverOnly.removeAll(officialIds);
 
 		assertEquals(12_114, officialIds.size(), "A fonte oficial mudou; regenere a matriz antes de aceitar o novo total");
-		assertEquals(12_139, serverIds.size(), "O total de templates mudou; regenere a matriz e classifique cada ID");
+		assertEquals(12_532, serverIds.size(), "O total de templates mudou; regenere a matriz e classifique cada ID");
 		assertEquals(KNOWN_OFFICIAL_MISSING, officialMissing, "Skills oficiais ausentes mudaram sem atualizar a auditoria");
-		assertEquals(KNOWN_SERVER_ONLY, serverOnly, "Templates sem fonte oficial mudaram sem atualizar a auditoria");
+		Set<Integer> knownServerOnly = new HashSet<>(KNOWN_SERVER_ONLY);
+		knownServerOnly.addAll(KNOWN_BARD_SERVER_ONLY);
+		assertEquals(knownServerOnly, serverOnly, "Templates sem fonte oficial mudaram sem atualizar a classificacao (inclui extensoes Bard do servidor)");
+	}
+
+	private static Set<Integer> knownBardServerOnlyIds() {
+		Set<Integer> ids = new HashSet<>();
+		addRange(ids, 22000, 22006);
+		addRange(ids, 22016, 22385);
+		ids.add(22680);
+		addRange(ids, 22728, 22742);
+		return Set.copyOf(ids);
+	}
+
+	private static void addRange(Set<Integer> ids, int first, int last) {
+		for (int id = first; id <= last; id++)
+			ids.add(id);
 	}
 
 	@Test
@@ -194,15 +210,22 @@ class SkillStaticDataAuditTest {
 		return factory.newDocumentBuilder().parse(path.toFile());
 	}
 
-	private static Path resolveClientData() {
-		Path legacy = Path.of("..", "..", "Doc and Tools (Also some Scripts)", "Client e Coletas", "Client 5.0 - Dados Extraidos");
-		Path canonical = Path.of("..", "..", "5 - Documentação e Referências", "3 - Client 5.0 - Dados Extraidos");
-		return Files.exists(canonical) ? canonical : legacy;
+	private static Path configuredClientSkills() {
+		String configured = System.getProperty("aion.client.skills.xml");
+		return configured == null || configured.isBlank() ? null : Path.of(configured);
+	}
+
+	private static Path configuredClientMessages() {
+		String configured = System.getProperty("aion.client.messages.xml");
+		if (configured != null && !configured.isBlank())
+			return Path.of(configured);
+		return Path.of("..", "..", "Doc and Tools (Also some Scripts)", "Client e Coletas", "Client 5.0 - Dados Extraidos",
+			"Idioma em Inglês", "strings", "client_strings_msg.xml");
 	}
 
 	private static void requireClientData() {
-		assumeTrue(Files.exists(CLIENT_SKILLS) && Files.exists(CLIENT_MESSAGES),
-			"Dados extraídos do cliente 5.0 não estão disponíveis neste checkout");
+		assumeTrue(CLIENT_SKILLS != null && Files.exists(CLIENT_SKILLS) && Files.exists(CLIENT_MESSAGES),
+			"XML texto decodificado de client_skills.xml não foi configurado; dados de mensagens ausentes");
 	}
 
 	private static Set<Integer> templateIds(Document document) {
