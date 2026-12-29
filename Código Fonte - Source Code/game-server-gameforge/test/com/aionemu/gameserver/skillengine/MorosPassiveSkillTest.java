@@ -32,14 +32,14 @@ class MorosPassiveSkillTest {
 	private static final Path SKILLS = Path.of("data", "static_data", "skills", "skill_templates.xml");
 	private static final Path PRODUCT_SKILLS = Path.of("..", "..", "Emulador Compilado - Compiled Emulator (For Use)", "GameServer-GameForge", "data", "static_data", "skills",
 		"skill_templates.xml");
-	private static final Path CLIENT_SKILLS = resolveClientData().resolve(Path.of("data", "skills", "client_skills.xml"));
+	private static final Path CLIENT_SKILLS = configuredClientSkills();
 	/** passiva -> proc que ela dispara (effect1_reserved17 do cliente) */
 	private static final Map<Integer, Integer> PASSIVAS = Map.of(2544, 8775, 2550, 9134, 3942, 9134, 4270, 9267);
 	private static final List<Integer> PROCS = List.of(8775, 9134, 9267);
 
 	@Test
 	void provokerChanceComesFromTheClient() throws Exception {
-		assumeTrue(Files.exists(CLIENT_SKILLS) && isTextXml(CLIENT_SKILLS), "Dados extraídos do cliente 5.0 em texto XML não estão disponíveis neste checkout");
+		assumeTrue(CLIENT_SKILLS != null && Files.exists(CLIENT_SKILLS) && isTextXml(CLIENT_SKILLS), "XML texto decodificado de client_skills.xml não foi configurado ou não está disponível neste checkout");
 		Map<Integer, Element> cliente = clientById(parse(CLIENT_SKILLS));
 		Map<Integer, Element> servidor = templateById(parse(SKILLS));
 		for (Map.Entry<Integer, Integer> passiva : PASSIVAS.entrySet()) {
@@ -93,12 +93,10 @@ class MorosPassiveSkillTest {
 		assertTrue(livre.canTargetRace(null), "skill sem restrição continua valendo contra qualquer alvo");
 	}
 
-	private static Path resolveClientData() {
-		Path legacy = Path.of("..", "..", "Doc and Tools (Also some Scripts)", "Client e Coletas", "Client 5.0 - Dados Extraidos");
-		Path canonical = Path.of("..", "..", "5 - Documentação e Referências", "3 - Client 5.0 - Dados Extraidos");
-		return Files.exists(canonical) ? canonical : legacy;
+	private static Path configuredClientSkills() {
+		String configured = System.getProperty("aion.client.skills.xml");
+		return configured == null || configured.isBlank() ? null : Path.of(configured);
 	}
-
 	private static boolean isTextXml(Path path) {
 		try (java.io.InputStream is = Files.newInputStream(path)) {
 			byte[] header = is.readNBytes(5);
